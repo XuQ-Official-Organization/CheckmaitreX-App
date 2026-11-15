@@ -797,3 +797,403 @@ function ProfilePage() {
     </div>
   )
 }
+function GameRows() {
+  return (
+    <div className="cx-profile-game-list">
+      {games.map((game, index) => (
+        <article className="cx-profile-game-row" key={`${game.opponent}-${index}`}>
+          <div className={`cx-profile-game-result ${game.result.toLowerCase()}`}>
+            {game.result === 'Victory' ? '+' : game.result === 'Defeat' ? '−' : '='}
+          </div>
+          <div className="cx-profile-game-info"><strong>{game.opponent}</strong><span>{game.mode} · {game.date}</span></div>
+          <strong className={`cx-profile-game-rating ${game.result.toLowerCase()}`}>{game.rating}</strong>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+function AchievementCards({
+  items,
+  locked,
+  rows,
+  preview = false,
+}: {
+  items: (typeof achievements)[number][]
+  locked: boolean
+  rows: number
+  preview?: boolean
+}) {
+  return (
+    <div
+      className={`cx-achievement-list ${preview ? 'preview' : ''}`}
+      style={{ gridTemplateRows: `repeat(${rows}, minmax(160px, auto))` }}
+    >
+      {items.map((achievement) => (
+        <article
+          className={`cx-profile-achievement-card ${locked ? 'locked' : 'unlocked'}`}
+          key={achievement.name}
+        >
+          <span className="cx-profile-achievement-card-icon">
+            {locked ? <Lock size={21} /> : <Trophy size={22} />}
+          </span>
+          <strong>{achievement.name}</strong>
+          <small>{achievement.rarity}</small>
+          <span>{achievement.description}</span>
+          {locked ? (
+            <small>{achievement.unlock}</small>
+          ) : (
+            <small>{achievement.date}</small>
+          )}
+        </article>
+      ))}
+    </div>
+  )
+}
+
+
+function AchievementsPage() {
+  const [selectedCategory, setSelectedCategory] = useState('All')
+
+  const achievedItems = achievements.filter(
+    (achievement) =>
+      achievement.achieved &&
+      (selectedCategory === 'All' || achievement.category === selectedCategory)
+  )
+
+  const lockedItems = achievements.filter(
+    (achievement) =>
+      !achievement.achieved &&
+      (selectedCategory === 'All' || achievement.category === selectedCategory)
+  )
+
+  const achievedCount = achievements.filter(
+    (achievement) => achievement.achieved
+  ).length
+
+  const achievementProgress = Math.round(
+    (achievedCount / achievements.length) * 100
+  )
+
+  return (
+    <div className="cx-achievements-page">
+      <section className="cx-achievement-progress">
+        <div>
+          <strong>Overall Progress</strong>
+          <span>{achievedCount} / {achievements.length} Achieved</span>
+        </div>
+        <div className="cx-achievement-progress-track">
+          <span style={{ width: `${achievementProgress}%` }} />
+        </div>
+        <small>{achievementProgress}% completed</small>
+      </section>
+
+      <div className="cx-achievement-categories">
+        {achievementCategories.map((category) => (
+          <button
+            key={category}
+            type="button"
+            className={selectedCategory === category ? 'active' : ''}
+            onClick={() => setSelectedCategory(category)}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      <section className="cx-achievement-group">
+        <div className="cx-achievement-group-heading">
+          <h2>Achieved</h2>
+          <span>{achievedItems.length}</span>
+        </div>
+
+        {achievedItems.length > 0 ? (
+          <AchievementCards
+            items={achievedItems}
+            locked={false}
+            rows={2}
+          />
+        ) : (
+          <p className="cx-achievement-empty">
+            No achieved items in this category.
+          </p>
+        )}
+      </section>
+
+      <section className="cx-achievement-group">
+        <div className="cx-achievement-group-heading">
+          <h2>Achievements</h2>
+          <span>{lockedItems.length}</span>
+        </div>
+
+        {lockedItems.length > 0 ? (
+          <AchievementCards
+            items={lockedItems}
+            locked
+            rows={3}
+          />
+        ) : (
+          <p className="cx-achievement-empty">
+            No remaining achievements in this category.
+          </p>
+        )}
+      </section>
+    </div>
+  )
+}
+
+
+export function EditProfilePage() {
+  const navigate = useNavigate()
+
+  const normalizeProfile = (profile: ProfileData): ProfileData => ({
+    ...defaultProfile,
+    ...profile,
+    country:
+      profile.country === 'Philippines' ? 'PH' : profile.country,
+    borders: profile.borders || 'Default Gold',
+  })
+
+  const [original] = useState<ProfileData>(() =>
+    normalizeProfile(readProfile())
+  )
+
+  const [form, setForm] = useState<ProfileData>(() => {
+    const profile = normalizeProfile(readProfile())
+
+    return {
+      ...profile,
+      flair:
+        localStorage.getItem('cx-profile-flair') ??
+        profile.flair,
+      country:
+        localStorage.getItem('cx-profile-country') ??
+        profile.country,
+    }
+  })
+
+  const [preview, setPreview] = useState(false)
+  const [privacy, setPrivacy] = useState('Public')
+
+  const [cropSource, setCropSource] = useState('')
+  const [cropZoom, setCropZoom] = useState(1)
+  const [cropX, setCropX] = useState(50)
+  const [cropY, setCropY] = useState(50)
+
+  const usernameChangedAt = Number(
+    localStorage.getItem('cx-username-changed-at') || 0
+  )
+
+  const countryChangedAt = Number(
+    localStorage.getItem('cx-country-changed-at') || 0
+  )
+
+  const cooldown = 90 * 24 * 60 * 60 * 1000
+  const now = Date.now()
+
+  const usernameLocked =
+    usernameChangedAt > 0 &&
+    now < usernameChangedAt + cooldown
+
+  const countryLocked =
+    countryChangedAt > 0 &&
+    now < countryChangedAt + cooldown
+
+  const getRemainingDays = (timestamp: number) =>
+    Math.max(
+      0,
+      Math.ceil(
+        (timestamp + cooldown - now) /
+        (24 * 60 * 60 * 1000)
+      )
+    )
+
+  const countryName = (code: string) => {
+    if (code.length !== 2) return code
+
+    try {
+      return (
+        new Intl.DisplayNames(['en'], {
+          type: 'region',
+        }).of(code) || code
+      )
+    } catch {
+      return code
+    }
+  }
+
+  const countryFlag = (code: string) => {
+    if (code.length !== 2) return ''
+
+    return String.fromCodePoint(
+      ...code.toUpperCase().split('').map(
+        (letter) => 127397 + letter.charCodeAt(0)
+      )
+    )
+  }
+
+  const countryAlpha3 = (code: string) => {
+    const normalizedCode = code.toUpperCase()
+    return alpha3[normalizedCode] || normalizedCode
+  }
+
+  const update = (
+    key: keyof ProfileData,
+    value: string
+  ) => {
+    setForm((current) => ({
+      ...current,
+      [key]: value,
+    }))
+  }
+
+  const hasChanges = (
+    Object.keys(form) as (keyof ProfileData)[]
+  ).some((key) => form[key] !== original[key])
+
+  const photoChange = (file?: File) => {
+    if (!file) return
+
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image.')
+      return
+    }
+
+    const reader = new FileReader()
+
+    reader.onload = () => {
+      setCropSource(String(reader.result || ''))
+      setCropZoom(1)
+      setCropX(50)
+      setCropY(50)
+    }
+
+    reader.readAsDataURL(file)
+  }
+
+  const confirmCrop = () => {
+    if (!cropSource) return
+
+    const image = new Image()
+
+    image.onload = () => {
+      const size = Math.min(
+        image.naturalWidth,
+        image.naturalHeight
+      ) / cropZoom
+
+      const maxX = image.naturalWidth - size
+      const maxY = image.naturalHeight - size
+
+      const sourceX = maxX * (cropX / 100)
+      const sourceY = maxY * (cropY / 100)
+
+      const canvas = document.createElement('canvas')
+      canvas.width = 512
+      canvas.height = 512
+
+      const context = canvas.getContext('2d')
+
+      if (!context) {
+        alert('Unable to process this photo.')
+        return
+      }
+
+      context.drawImage(
+        image,
+        sourceX,
+        sourceY,
+        size,
+        size,
+        0,
+        0,
+        512,
+        512
+      )
+
+      update(
+        'profilePhoto',
+        canvas.toDataURL('image/jpeg', 0.9)
+      )
+
+      setCropSource('')
+    }
+
+    image.onerror = () => {
+      alert('Unable to load this photo.')
+    }
+
+    image.src = cropSource
+  }
+
+  const removePhoto = () => {
+    update('profilePhoto', '')
+  }
+
+  const save = () => {
+    if (!hasChanges) return
+
+    const username = form.username.trim()
+    const firstName = form.firstName.trim()
+    const lastName = form.lastName.trim()
+    const bio = form.bio.slice(0, 20)
+    const chessIdentity = form.chessIdentity.trim()
+    const personalMotto = form.personalMotto.trim()
+
+if (chessIdentity.length > 30) {
+  alert('Chess Identity must not exceed 30 characters.')
+  return
+}
+
+if (personalMotto.length > 60) {
+  alert('Personal Motto must not exceed 60 characters.')
+  return
+    }
+    if (username.length > 15) {
+      alert('Username must not exceed 15 characters.')
+      return
+    }
+
+    if (/\s/.test(username)) {
+      alert('Username cannot contain spaces.')
+      return
+    }
+
+    if (firstName.length > 10 || lastName.length > 10) {
+      alert('First Name and Last Name have a 10-character limit.')
+      return
+    }
+
+    if (bio.length > 20) {
+      alert('Bio must not exceed 20 characters.')
+      return
+    }
+
+    if (
+      usernameLocked &&
+      username !== original.username
+    ) {
+      alert(
+        `Username can be changed again in ${getRemainingDays(
+          usernameChangedAt
+        )} days.`
+      )
+      return
+    }
+
+    if (
+      countryLocked &&
+      form.country !== original.country
+    ) {
+      alert(
+        `Country can be changed again in ${getRemainingDays(
+          countryChangedAt
+        )} days.`
+      )
+      return
+    }
+
+    const nextProfile: ProfileData = {
+      ...form,
+      username,
+      firstName,
