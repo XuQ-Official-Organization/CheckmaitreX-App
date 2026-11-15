@@ -663,8 +663,7 @@
 .cx-home .cx-friend-status {
   margin-top: 7px;
 
-.cx-home .cx-daily-quote-text {
-  max-width: 850px;
+  color: var(--cx-muted);
   font-size: 9px;
   text-transform: capitalize;
 }
