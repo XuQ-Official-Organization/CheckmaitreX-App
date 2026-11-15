@@ -1,8 +1,10 @@
 export type ChessQuote = {
   id: number
-  category: string
   quote: string
   author: string
+  category: string
   source: string
   sourceUrl: string
+  verificationStatus: 'verified'
+  sourceNote?: string
 }
