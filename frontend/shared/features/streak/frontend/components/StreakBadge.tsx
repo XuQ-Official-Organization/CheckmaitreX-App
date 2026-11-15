@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Flame, Sparkles } from 'lucide-react'
-import './StreakBadge.css'
+import '../styles/StreakBadge.css'
 
 type StreakBadgeProps = {
   days: number
