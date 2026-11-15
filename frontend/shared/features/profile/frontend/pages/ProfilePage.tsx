@@ -1197,3 +1197,403 @@ if (personalMotto.length > 60) {
       ...form,
       username,
       firstName,
+      lastName,
+      bio,
+    chessIdentity,
+   personalMotto,
+      accountName:
+        `${firstName} ${lastName}`.trim() || username,
+      borders: form.borders || 'Default Gold',
+    }
+
+    try {
+      localStorage.setItem(
+        'cx-profile-preview',
+        JSON.stringify(nextProfile)
+      )
+
+      if (username !== original.username) {
+        localStorage.setItem(
+          'cx-username-changed-at',
+          String(Date.now())
+        )
+      }
+
+      if (form.country !== original.country) {
+        localStorage.setItem(
+          'cx-country-changed-at',
+          String(Date.now())
+        )
+      }
+
+      localStorage.removeItem('cx-profile-flair')
+      localStorage.removeItem('cx-profile-country')
+
+      navigate('/profile')
+    } catch {
+      alert(
+        'Unable to save your profile. Your changes may exceed the available browser storage.'
+      )
+    }
+  }
+
+  const cancel = () => {
+    localStorage.removeItem('cx-profile-flair')
+    localStorage.removeItem('cx-profile-country')
+    navigate('/profile')
+  }
+
+  const displayCountry = countryName(form.country)
+  const displayFlag = countryFlag(form.country)
+  const displayAlpha3 = countryAlpha3(form.country)
+
+  return (
+    <div className="cx-profile-subpage">
+      <PageHeader title="Edit Profile" />
+
+      <main className="cx-profile-edit-content">
+        <section className="cx-edit-profile-row">
+          <label>Profile Picture</label>
+
+          <div className="cx-edit-picture-control">
+            <div
+              className="cx-edit-picture-preview"
+              data-border={form.borders || 'Default Gold'}
+            >
+              {form.profilePhoto ? (
+                <img
+                  src={form.profilePhoto}
+                  alt="Profile preview"
+                />
+              ) : (
+                <CircleUserRound size={46} />
+              )}
+            </div>
+
+            {!form.profilePhoto ? (
+              <label className="cx-profile-upload-button">
+                <Camera size={16} />
+                Change Photo
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(event) => {
+                    photoChange(event.target.files?.[0])
+                    event.currentTarget.value = ''
+                  }}
+                />
+              </label>
+            ) : (
+              <button
+                type="button"
+                className="cx-profile-upload-button cx-remove-photo-button"
+                onClick={removePhoto}
+              >
+                <X size={16} />
+                Remove Photo
+              </button>
+            )}
+          </div>
+
+          <span className="cx-edit-field-hint">
+            Profile pictures use a circular 1:1 crop.
+          </span>
+        </section>
+
+        <button
+          type="button"
+          className="cx-edit-profile-row cx-edit-select-row"
+          onClick={() => navigate('/profile/select-flair')}
+        >
+          <span className="cx-edit-row-label">Flair</span>
+          <span className="cx-edit-row-value">
+            {form.flair || 'Choose Flair'}
+            <ChevronRight size={17} />
+          </span>
+        </button>
+
+        <section className="cx-edit-profile-row cx-edit-bio-row">
+          <label htmlFor="profile-bio">Bio</label>
+          <textarea
+            id="profile-bio"
+            rows={1}
+            maxLength={20}
+            value={form.bio}
+            onChange={(event) =>
+              update('bio', event.target.value.slice(0, 20))
+            }
+            placeholder="Tell others about yourself..."
+          />
+          <span className="cx-edit-field-hint">
+            {form.bio.length}/20 characters
+          </span>
+        </section>
+
+        <section className="cx-edit-profile-row">
+          <label htmlFor="profile-username">Username</label>
+          <input
+            id="profile-username"
+            value={form.username}
+            maxLength={15}
+            disabled={usernameLocked}
+            onChange={(event) =>
+              update(
+                'username',
+                event.target.value
+                  .replace(/\s/g, '')
+                  .slice(0, 15)
+              )
+            }
+          />
+          <span className="cx-edit-field-hint">
+            {usernameLocked
+              ? `Locked · Available again in ${getRemainingDays(
+                  usernameChangedAt
+                )} days`
+              : 'Maximum 15 characters · No spaces'}
+          </span>
+        </section>
+
+        <section className="cx-edit-profile-row">
+          <label htmlFor="profile-firstName">First Name</label>
+          <input
+            id="profile-firstName"
+            value={form.firstName}
+            maxLength={10}
+            onChange={(event) =>
+              update(
+                'firstName',
+                event.target.value.slice(0, 10)
+              )
+            }
+          />
+          <span className="cx-edit-field-hint">
+            {form.firstName.length}/10 characters
+          </span>
+        </section>
+
+        <section className="cx-edit-profile-row">
+          <label htmlFor="profile-lastName">Last Name</label>
+          <input
+            id="profile-lastName"
+            value={form.lastName}
+            maxLength={10}
+            onChange={(event) =>
+              update(
+                'lastName',
+                event.target.value.slice(0, 10)
+              )
+            }
+          />
+          <span className="cx-edit-field-hint">
+            {form.lastName.length}/10 characters
+          </span>
+        </section>
+
+        <button
+          type="button"
+          className="cx-edit-profile-row cx-edit-select-row"
+          disabled={countryLocked}
+          onClick={() => navigate('/profile/select-country')}
+        >
+          <span className="cx-edit-row-label">Country</span>
+          <span className="cx-edit-country-value">
+            <span>{displayCountry}</span>
+            <small>{displayAlpha3}</small>
+            <strong>{displayFlag}</strong>
+            {!countryLocked && <ChevronRight size={17} />}
+          </span>
+          {countryLocked && (
+            <span className="cx-edit-field-hint">
+              Locked · Available again in {getRemainingDays(
+                countryChangedAt
+              )} days
+            </span>
+          )}
+        </button>
+
+        <section className="cx-edit-profile-row">
+          <label htmlFor="profile-location">Location</label>
+          <input
+            id="profile-location"
+            value={form.location}
+            onChange={(event) =>
+              update('location', event.target.value)
+            }
+            placeholder="City or region"
+          />
+        </section>
+
+        <section className="cx-edit-profile-row">
+          <label htmlFor="profile-borders">Borders</label>
+          <select
+            id="profile-borders"
+            value={form.borders}
+            onChange={(event) =>
+              update('borders', event.target.value)
+            }
+          >
+            <option>Default Gold</option>
+            <option>Silver</option>
+            <option>Bronze</option>
+            <option>Royal Gold</option>
+            <option>Diamond</option>
+            <option>No Border</option>
+          </select>
+          <span className="cx-edit-field-hint">
+            Choose the outline style for your profile picture.
+          </span>
+        </section>
+
+<section className="cx-edit-profile-player-details">
+  <div className="cx-edit-profile-section-heading">
+    <h2>Player Details</h2>
+    <p>Optional details shown at the bottom of your profile.</p>
+  </div>
+
+  <section className="cx-edit-profile-row">
+    <label htmlFor="profile-chess-identity">Chess Identity</label>
+    <input
+      id="profile-chess-identity"
+      value={form.chessIdentity}
+      maxLength={30}
+      onChange={(event) =>
+        update('chessIdentity', event.target.value.slice(0, 30))
+      }
+      placeholder="e.g. Strategic Thinker"
+    />
+    <span className="cx-edit-field-hint">
+      {form.chessIdentity.length}/30 characters
+    </span>
+  </section>
+
+  <section className="cx-edit-profile-row">
+    <label htmlFor="profile-personal-motto">Personal Motto</label>
+    <input
+      id="profile-personal-motto"
+      value={form.personalMotto}
+      maxLength={60}
+      onChange={(event) =>
+        update('personalMotto', event.target.value.slice(0, 60))
+      }
+      placeholder="Your personal motto"
+    />
+    <span className="cx-edit-field-hint">
+      {form.personalMotto.length}/60 characters
+    </span>
+  </section>
+</section>
+
+        <section className="cx-edit-profile-row">
+          <label htmlFor="profile-privacy">Profile Visibility</label>
+          <select
+            id="profile-privacy"
+            value={privacy}
+            onChange={(event) =>
+              setPrivacy(event.target.value)
+            }
+          >
+            <option>Public</option>
+            <option>Friends Only</option>
+            <option>Private</option>
+          </select>
+          <span className="cx-edit-field-hint">
+            <Lock size={12} />
+            Preview setting only. Backend privacy enforcement is not active.
+          </span>
+        </section>
+
+        <div className="cx-profile-edit-actions">
+          <button
+            type="button"
+            className="cx-profile-secondary-button"
+            onClick={() => setPreview(true)}
+          >
+            <Eye size={16} />
+            Preview Profile
+          </button>
+
+          <button
+            type="button"
+            className="cx-profile-primary-button"
+            onClick={save}
+            disabled={!hasChanges}
+          >
+            <Check size={16} />
+            Save Changes
+          </button>
+        </div>
+
+        <button
+          className="cx-profile-cancel-button"
+          type="button"
+          onClick={cancel}
+        >
+          Cancel
+        </button>
+
+        {!hasChanges && (
+          <p className="cx-edit-field-hint cx-edit-no-changes">
+            No changes to save.
+          </p>
+        )}
+      </main>
+            {cropSource && (
+        <div className="cx-profile-modal-backdrop">
+          <section className="cx-profile-crop-modal">
+            <button
+              className="cx-profile-modal-close"
+              type="button"
+              onClick={() => setCropSource('')}
+              aria-label="Cancel photo crop"
+            >
+              <X size={19} />
+            </button>
+
+            <h2>Adjust Profile Photo</h2>
+            <p>
+              Adjust your image inside the square crop area.
+              It will appear as a circle on your profile.
+            </p>
+
+            <div className="cx-profile-crop-frame">
+              <img
+                src={cropSource}
+                alt="Photo crop preview"
+                style={{
+                  width: `${cropZoom * 100}%`,
+                  height: `${cropZoom * 100}%`,
+                  maxWidth: 'none',
+                  maxHeight: 'none',
+                  objectFit: 'cover',
+                  objectPosition: 'center',
+                  transform: `translate(${(50 - cropX) * 0.02 * cropZoom}%, ${(50 - cropY) * 0.02 * cropZoom}%)`,
+                }}
+              />
+            </div>
+
+            <label className="cx-profile-crop-control">
+              Zoom
+              <input
+                type="range"
+                min="1"
+                max="3"
+                step="0.05"
+                value={cropZoom}
+                onChange={(event) =>
+                  setCropZoom(Number(event.target.value))
+                }
+              />
+            </label>
+
+            <label className="cx-profile-crop-control">
+              Horizontal Position
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={cropX}
+                onChange={(event) =>
+                  setCropX(Number(event.target.value))
+                }
+              />
