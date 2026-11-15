@@ -196,7 +196,8 @@
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
 }
 
-.cx-search-small-heading {  display: flex;
+..cx-search-small-heading {
+  display: flex;
   align-items: center;
   gap: 7px;
   padding: 2px 7px 9px;
