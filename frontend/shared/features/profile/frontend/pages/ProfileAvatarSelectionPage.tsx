@@ -173,40 +173,6 @@ const categories = [
   'Gaming',
   'Abstract',
 ]
-    id: 'gaming-energy',
-    name: 'Volt',
-    category: 'Gaming',
-    icon: Zap,
-    background: 'linear-gradient(145deg, #282516, #82702b)',
-    color: '#fff0a6',
-  },
-  {
-    id: 'abstract-target',
-    name: 'Focus',
-    category: 'Abstract',
-    icon: Target,
-    background: 'linear-gradient(145deg, #1b2931, #356d79)',
-    color: '#b9f2f5',
-  },
-  {
-    id: 'abstract-user',
-    name: 'Identity',
-    category: 'Abstract',
-    icon: UserRound,
-    background: 'linear-gradient(145deg, #29212d, #75516f)',
-    color: '#f0d5ef',
-  },
-]
-
-const categories = [
-  'All',
-  'CheckmaîtréX',
-  'Minimalist',
-  'Nature',
-  'Animals',
-  'Gaming',
-  'Abstract',
-]
 
 function PageHeader({ title }: { title: string }) {
   const navigate = useNavigate()
