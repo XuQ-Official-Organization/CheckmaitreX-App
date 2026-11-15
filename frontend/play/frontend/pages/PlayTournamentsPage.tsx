@@ -30,7 +30,7 @@ import type {
   TournamentStatus,
 } from '../data/tournaments'
 
-import './PlayTournamentsPage.css'
+import '../styles/PlayTournamentsPage.css'
 
 type ViewMode = 'All' | 'My Tournaments' | 'Saved Tournaments'
 
