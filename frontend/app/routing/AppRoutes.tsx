@@ -8,7 +8,7 @@ import {
 import AppLayout from '../layouts/AppLayout'
 
 // HOME
-import HomePage from '../../home/pages/HomePage'
+import HomePage from '../../home/frontend/pages/HomePage'
 
 // PLAY
 import PlayPage from '../../play/pages/PlayPage'
