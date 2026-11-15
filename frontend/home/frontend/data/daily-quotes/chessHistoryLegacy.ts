@@ -147,7 +147,6 @@ export const chessHistoryLegacyQuotes: ChessQuote[] = [
     sourceUrl: 'https://www.chesshistory.com/winter/extra/pondering.html',
     verificationStatus: 'verified',
   },
-]
   {
     id: 16,
     quote: 'We read again that the King’s Gambit is dead. It never quite recovered from its previous deaths.',
