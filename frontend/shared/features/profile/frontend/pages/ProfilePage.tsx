@@ -398,3 +398,402 @@ function ProfilePage() {
       </>
     )}
   </div>
+</div>
+
+              {profile.flair && (
+                <span className="cx-profile-flair-label">
+                  <Sparkles size={13} /> {profile.flair}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <p className="cx-profile-bio">{profile.bio || 'No bio added yet.'}</p>
+
+
+<div className="cx-profile-meta-row">
+  <div className="cx-profile-meta-item">
+    <CalendarDays size={16} />
+    <div>
+      <strong>November 2026</strong>
+      <span>Joined</span>
+    </div>
+  </div>
+
+  <div className="cx-profile-meta-item">
+    <CircleUserRound size={16} />
+    <div>
+      <strong>CMX-P-000001</strong>
+      <span>Player ID</span>
+    </div>
+  </div>
+
+  <div className="cx-profile-meta-item">
+    <Crown size={16} />
+    <div>
+      <strong>Not available yet</strong>
+      <span>Member Since</span>
+    </div>
+  </div>
+
+  <div className="cx-profile-meta-item">
+    <Gem size={16} />
+    <div>
+      <strong>{subscriptionSince}</strong>
+      <span>{`CMX ${subscriptionTier} Since`}</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<div className="cx-profile-stat-groups">
+  <div className="cx-profile-stat-group">
+    <h3>Social Statistics</h3>
+    <div className="cx-profile-stat-track">
+      {[
+        ['—', 'Friends'],
+        ['—', 'Profile Views'],
+        ['—', 'Followers'],
+        ['—', 'Likes'],
+        ['—', 'Following'],
+        ['—', 'Clubs Joined'],
+        ['—', 'Posts'],
+        ['—', 'Comments'],
+        ['—', 'Shares'],
+        ['—', 'Visitors'],
+      ].map(([value, label]) => (
+        <article className="cx-profile-stat" key={label}>
+          <strong>{value}</strong>
+          <span>{label}</span>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div className="cx-profile-stat-group">
+    <h3>Chess Statistics</h3>
+    <div className="cx-profile-stat-track">
+      {[
+        ['—', 'Total Games'],
+        ['—', 'Wins'],
+        ['—', 'Losses'],
+        ['—', 'Draws'],
+        ['—', 'Win Rate'],
+        ['—', 'Puzzles Solved'],
+        ['—', 'Trophies'],
+        ['—', 'Achievements'],
+        ['—', 'Lessons Completed'],
+        ['—', 'Tournaments Played'],
+      ].map(([value, label]) => (
+        <article className="cx-profile-stat" key={label}>
+          <strong>{value}</strong>
+          <span>{label}</span>
+        </article>
+      ))}
+    </div>
+  </div>
+</div>
+
+
+        <section className="cx-profile-actions">
+          <button className="cx-profile-add-friend" type="button" onClick={() => navigate('/profile/friends')}>
+            <UserPlus size={17} /> Add Friend
+          </button>
+          <button className="cx-profile-qr-button" type="button" aria-label="Show QR code" onClick={() => setShowQR(true)}>
+            <QrCode size={21} />
+          </button>
+          <button className="cx-profile-qr-button" type="button" aria-label="Share profile" onClick={shareProfile}>
+            <Share2 size={19} />
+          </button>
+        </section>
+
+        <section className="cx-profile-highlight-row">
+          <button className="cx-profile-highlight" type="button" onClick={() => navigate('/streak')}>
+<StreakBadge days={playerProfile.streak} size="compact" />
+            <div>
+              <strong>{playerProfile.streak} Day Streak</strong>
+              <span>Current streak</span>
+            </div>
+          </button>
+
+          <article className="cx-profile-highlight">
+            <div className="cx-profile-highlight-icon">
+              <Crown size={21} />
+            </div>
+            <div>
+              <strong>CCC Member</strong>
+              <span>Membership</span>
+            </div>
+          </article>
+
+          <article className="cx-profile-highlight">
+            <div className="cx-profile-highlight-icon">
+              <Gem size={21} />
+            </div>
+            <div>
+              <strong>{`CMX ${subscriptionTier}`}</strong>
+              <span>Subscription</span>
+            </div>
+          </article>
+        </section>
+
+        {profileCompletion < 100 && (
+          <section className="cx-profile-completion">
+            <div className="cx-profile-section-heading">
+              <h2>Profile Completion</h2>
+              <strong>{profileCompletion}%</strong>
+            </div>
+
+            <div className="cx-profile-progress-track">
+              <span
+                style={{ width: `${profileCompletion}%` }}
+              />
+            </div>
+
+            <p>
+              Complete your profile to introduce yourself
+              to the CCC community.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => navigate('/profile/edit')}
+            >
+              Complete Profile <ChevronRight size={15} />
+            </button>
+          </section>
+        )}
+
+        <nav className="cx-profile-tabs" aria-label="Profile sections">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              className={activeTab === tab ? 'active' : ''}
+              onClick={() => setActiveTab(tab)}
+            >
+              {tab}
+            </button>
+          ))}
+        </nav>
+
+        {activeTab === 'Overview' && (
+          <>
+            <section className="cx-profile-section">
+              <div className="cx-profile-section-heading">
+                <h2>Ratings</h2>
+                <button className="cx-profile-view-all" onClick={() => navigate('/profile/ratings')} type="button">View All <ChevronRight size={15} /></button>
+              </div>
+              <div className="cx-profile-rating-track">
+                {ratings.map((item) => (
+                  <article className="cx-profile-rating-card" key={item.name}>
+                    <span>{item.name}</span><strong>{item.rating}</strong><small>{item.change}</small>
+                  </article>
+                ))}
+              </div>
+
+<div className="cx-profile-insights-track">
+  <article className="cx-profile-chart-card">
+    <div><ChartNoAxesCombined size={18} /><strong>Rating Progress</strong></div>
+    <p>Rating history will appear here when game data is connected.</p>
+    <div className="cx-profile-chart-placeholder">
+      <span /><span /><span /><span /><span /><span /><span />
+    </div>
+    <small>Sample chart preview · No live rating data</small>
+  </article>
+
+  <article className="cx-profile-chart-card cx-profile-insight-card">
+    <div><ChartNoAxesCombined size={18} /><strong>Rating Distribution</strong></div>
+    <p>Your rating range and consistency will appear here when rating history is available.</p>
+    <div className="cx-profile-insight-placeholder">
+      <span>Rating range</span>
+      <strong>—</strong>
+      <span>Consistency</span>
+      <strong>—</strong>
+    </div>
+    <small>Requires rating history · No live data</small>
+  </article>
+
+  <article className="cx-profile-chart-card cx-profile-insight-card">
+    <div><Trophy size={18} /><strong>Rating Milestones</strong></div>
+    <p>Your reached rating milestones and personal bests will appear here.</p>
+    <div className="cx-profile-insight-placeholder">
+      <span>Highest rating</span>
+      <strong>—</strong>
+      <span>Milestones reached</span>
+      <strong>—</strong>
+    </div>
+    <small>Requires rating history · No live data</small>
+  </article>
+</div>
+
+            </section>
+
+            <section className="cx-profile-section">
+              <div className="cx-profile-section-heading">
+                <h2>Recent Games</h2>
+                <button className="cx-profile-view-all" onClick={() => navigate('/profile/games')} type="button">View All <ChevronRight size={15} /></button>
+              </div>
+              <div className="cx-profile-game-list">
+
+{games.slice(0, 3).map((game, index) => (
+  <article className="cx-profile-game-row" key={`${game.opponent}-${index}`}>
+    <div className={`cx-profile-game-result ${game.result.toLowerCase()}`}>
+      {game.result === 'Victory' ? '+' : game.result === 'Defeat' ? '−' : '='}
+    </div>
+
+    <div className="cx-profile-game-avatar">
+      <CircleUserRound size={21} />
+    </div>
+
+    <div className="cx-profile-game-info">
+      <strong>{game.opponent}</strong>
+      <span>{game.mode} · {game.date}</span>
+    </div>
+
+    <strong className={`cx-profile-game-rating ${game.result.toLowerCase()}`}>
+      {game.rating}
+    </strong>
+    <ChevronRight size={17} />
+  </article>
+))}
+
+              </div>
+              <div className="cx-profile-stat-summary">
+                <span><strong>{totalGames}</strong> Games</span>
+                <span><strong>{wins}</strong> Wins</span>
+                <span><strong>{losses}</strong> Losses</span>
+                <span><strong>{draws}</strong> Draws</span>
+              </div>
+            </section>
+
+            <section className="cx-profile-section">
+              <div className="cx-profile-section-heading">
+                <h2>Friends</h2>
+                <button className="cx-profile-view-all" onClick={() => navigate('/profile/friends')} type="button">View All <ChevronRight size={15} /></button>
+              </div>
+              <div className="cx-profile-friends-track">
+
+{friends.map((friend) => (
+  <article className="cx-profile-friend-card" key={friend.username}>
+    <div className="cx-profile-friend-avatar">
+      <CircleUserRound size={29} />
+    </div>
+    <strong>{friend.name}</strong>
+    <span className="cx-profile-friend-username">@{friend.username}</span>
+    <span className={`cx-profile-friend-status ${friend.status}`}>
+      <i />
+      {friend.status === 'offline'
+        ? `Active ${friend.lastActive} ago`
+        : friend.status === 'online'
+          ? 'Online'
+          : friend.status === 'queue'
+            ? 'Queue'
+            : 'Playing'}
+    </span>
+  </article>
+))}
+
+              </div>
+            </section>
+
+<section className="cx-profile-section">
+  <div className="cx-profile-section-heading">
+    <h2>Achievements</h2>
+    <button
+      className="cx-profile-view-all"
+      onClick={() => navigate('/profile/achievements')}
+      type="button"
+    >
+      View All <ChevronRight size={15} />
+    </button>
+  </div>
+
+  <AchievementCards
+    items={achievements.filter((achievement) => achievement.achieved)}
+    locked={false}
+    rows={1}
+    preview
+  />
+</section>
+
+<section className="cx-profile-section cx-profile-extra-details">
+  <div className="cx-profile-extra-details-heading">
+    <h2>Player Details</h2>
+    <button
+      type="button"
+      onClick={() => navigate('/profile/edit')}
+      aria-label="Edit Player Details"
+      title="Edit Player Details"
+    >
+      <Pencil size={16} />
+    </button>
+  </div>
+
+  <div>
+    <Crown size={17} />
+    <span>Chess Identity</span>
+    <strong>{profile.chessIdentity || 'Not set yet'}</strong>
+  </div>
+
+  <div>
+    <Sparkles size={17} />
+    <span>Personal Motto</span>
+    <strong>{profile.personalMotto || 'Not set yet'}</strong>
+  </div>
+</section>
+          </>
+        )}
+
+        {activeTab === 'Games' && (
+          <section className="cx-profile-section">
+            <div className="cx-profile-section-heading">
+              <h2>Game History</h2>
+              <button
+                className="cx-profile-view-all"
+                onClick={() => navigate('/profile/games')}
+                type="button"
+              >
+                View All <ChevronRight size={15} />
+              </button>
+            </div>
+            <GameRows />
+          </section>
+        )}
+
+        {activeTab === 'Achievements' && (
+          <section className="cx-profile-section">
+            <div className="cx-profile-section-heading">
+              <h2>Achievements</h2>
+              <button
+                className="cx-profile-view-all"
+                onClick={() => navigate('/profile/achievements')}
+                type="button"
+              >
+                View All <ChevronRight size={15} />
+              </button>
+            </div>
+            <AchievementCards
+  items={achievements.filter((achievement) => achievement.achieved)}
+  locked={false}
+  rows={1}
+  preview
+/>
+          </section>
+        )}
+
+        {activeTab === 'Activity' && (
+          <section className="cx-profile-section">
+            <h2>Recent Activity</h2>
+            <div className="cx-profile-activity-empty">
+              <Gamepad2 size={28} />
+              <strong>No recent activity yet</strong>
+              <span>Completed games, puzzles, and lessons will appear here.</span>
+            </div>
+          </section>
+        )}
+      </main>
+      {showQR && <QRPreview onClose={() => setShowQR(false)} />}
+    </div>
+  )
+}
