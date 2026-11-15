@@ -196,7 +196,7 @@ function normalizeToken(value: string) {
   ) {
     return value.slice(0, -1)
   }
-}
+
   return value
 }
 
