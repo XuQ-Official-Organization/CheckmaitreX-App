@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
+import '../styles/HomePage.css'
 import {
   ChevronRight,
   Bell,
