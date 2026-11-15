@@ -43,27 +43,27 @@ import ProfilePage, {
   ProfileGamesPage,
   ProfileFriendsPage,
   ProfileAchievementsPage,
-} from '../../shared/features/profile/pages/ProfilePage'
+} from '../../shared/features/profile/frontend/pages/ProfilePage'
 
-import EditProfilePage from '../../shared/features/profile/pages/EditProfilePage'
-import TitleApplicationPage from '../../shared/features/profile/pages/TitleApplicationPage'
+import EditProfilePage from '../../shared/features/profile/frontend/pages/EditProfilePage'
+import TitleApplicationPage from '../../shared/features/profile/frontend/pages/TitleApplicationPage'
 
 import {
   FlairSelectionPage,
   CountrySelectionPage,
-} from '../../shared/features/profile/pages/ProfileSelectionPages'
+} from '../../shared/features/profile/frontend/pages/ProfileSelectionPages'
 
-import ProfileAvatarSelectionPage from '../../shared/features/profile/pages/ProfileAvatarSelectionPage'
-import ProfileCoverSelectionPage from '../../shared/features/profile/pages/ProfileCoverSelectionPage'
+import ProfileAvatarSelectionPage from '../../shared/features/profile/frontend/pages/ProfileAvatarSelectionPage'
+import ProfileCoverSelectionPage from '../../shared/features/profile/frontend/pages/ProfileCoverSelectionPage'
 
 // SHARED: NOTIFICATIONS
-import NotificationsPage from '../../shared/features/notifications/pages/NotificationsPage'
+import NotificationsPage from '../../shared/features/notifications/frontend/pages/NotificationsPage'
 
 // SHARED: STREAK
-import StreakPage from '../../shared/features/streak/pages/StreakPage'
+import StreakPage from '../../shared/features/streak/frontend/pages/StreakPage'
 
 // SHARED: SEARCH
-import SearchPage from '../../shared/features/search/pages/SearchPage'
+import SearchPage from '../../shared/features/search/frontend/pages/SearchPage'
 
 function AppRoutes() {
   return (
