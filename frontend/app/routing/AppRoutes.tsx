@@ -1,0 +1,269 @@
+
+import {
+  Navigate,
+  Route,
+  Routes,
+} from 'react-router-dom'
+
+import AppLayout from '../layouts/AppLayout'
+
+// HOME
+import HomePage from '../../home/pages/HomePage'
+
+// PLAY
+import PlayPage from '../../play/pages/PlayPage'
+import PlayDestinationPage from '../../play/pages/PlayDestinationPage'
+import PlayComputerPage from '../../play/pages/PlayComputerPage'
+import PlayFriendPage from '../../play/pages/PlayFriendPage'
+import SendChallengeLinkPage from '../../play/pages/SendChallengeLinkPage'
+import PlayCoachPage from '../../play/pages/PlayCoachPage'
+import PlayTournamentsPage from '../../play/pages/PlayTournamentsPage'
+import TournamentDetailsPage from '../../play/pages/TournamentDetailsPage'
+
+// PUZZLES
+import PuzzlesPage from '../../puzzles/pages/PuzzlesPage'
+import PuzzleDestinationPage from '../../puzzles/pages/PuzzleDestinationPage'
+import PlayPuzzlesPage from '../../puzzles/pages/PlayPuzzlesPage'
+import PuzzleLevelPage from '../../puzzles/pages/PuzzleLevelPage'
+
+// LEARN
+import LearnPage from '../../learn/pages/LearnPage'
+
+// WATCH
+import WatchPage from '../../watch/pages/WatchPage'
+
+// MORE
+import MorePage from '../../more/pages/MorePage'
+import CorporatePage from '../../more/pages/CorporatePage'
+import MaitronXPage from '../../more/pages/MaitronXPage'
+
+// SHARED: PROFILE
+import ProfilePage, {
+  ProfileRatingsPage,
+  ProfileGamesPage,
+  ProfileFriendsPage,
+  ProfileAchievementsPage,
+} from '../../shared/features/profile/pages/ProfilePage'
+
+import EditProfilePage from '../../shared/features/profile/pages/EditProfilePage'
+import TitleApplicationPage from '../../shared/features/profile/pages/TitleApplicationPage'
+
+import {
+  FlairSelectionPage,
+  CountrySelectionPage,
+} from '../../shared/features/profile/pages/ProfileSelectionPages'
+
+import ProfileAvatarSelectionPage from '../../shared/features/profile/pages/ProfileAvatarSelectionPage'
+import ProfileCoverSelectionPage from '../../shared/features/profile/pages/ProfileCoverSelectionPage'
+
+// SHARED: NOTIFICATIONS
+import NotificationsPage from '../../shared/features/notifications/pages/NotificationsPage'
+
+// SHARED: STREAK
+import StreakPage from '../../shared/features/streak/pages/StreakPage'
+
+// SHARED: SEARCH
+import SearchPage from '../../shared/features/search/pages/SearchPage'
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<AppLayout />}>
+
+        {/* SHARED FEATURES */}
+
+        <Route
+          path="notifications"
+          element={<NotificationsPage />}
+        />
+
+        <Route
+          path="profile/select-flair"
+          element={<FlairSelectionPage />}
+        />
+
+        <Route
+          path="profile/select-country"
+          element={<CountrySelectionPage />}
+        />
+
+        <Route
+          path="profile/select-avatar"
+          element={<ProfileAvatarSelectionPage />}
+        />
+
+        <Route
+          path="profile/select-cover"
+          element={<ProfileCoverSelectionPage />}
+        />
+
+        <Route
+          path="profile/edit"
+          element={<EditProfilePage />}
+        />
+
+        <Route
+          path="profile/title-application"
+          element={<TitleApplicationPage />}
+        />
+
+        <Route
+          path="profile/ratings"
+          element={<ProfileRatingsPage />}
+        />
+
+        <Route
+          path="profile/games"
+          element={<ProfileGamesPage />}
+        />
+
+        <Route
+          path="profile/friends"
+          element={<ProfileFriendsPage />}
+        />
+
+        <Route
+          path="profile/achievements"
+          element={<ProfileAchievementsPage />}
+        />
+
+        <Route
+          path="profile"
+          element={<ProfilePage />}
+        />
+
+        <Route
+          path="streak"
+          element={<StreakPage />}
+        />
+
+        <Route
+          path="search"
+          element={<SearchPage />}
+        />
+
+        {/* HOME */}
+
+        <Route
+          index
+          element={<HomePage />}
+        />
+
+        {/* MORE */}
+
+        <Route
+          path="corporate"
+          element={<CorporatePage />}
+        />
+
+        <Route
+          path="more"
+          element={<MorePage />}
+        />
+
+        <Route
+          path="maitronx"
+          element={<MaitronXPage />}
+        />
+
+        {/* PLAY */}
+
+        <Route
+          path="play"
+          element={<PlayPage />}
+        />
+
+        <Route
+          path="play/now"
+          element={<PlayDestinationPage title="Play Now" />}
+        />
+
+        <Route
+          path="play/computer"
+          element={<PlayComputerPage />}
+        />
+
+        <Route
+          path="play/friend"
+          element={<PlayFriendPage />}
+        />
+
+        <Route
+          path="invite/:inviteCode"
+          element={<PlayDestinationPage title="Friend Invite" />}
+        />
+
+        <Route
+          path="play/friend/challenge"
+          element={<SendChallengeLinkPage />}
+        />
+
+        <Route
+          path="play/friend/pass-and-play"
+          element={<PlayDestinationPage title="Pass & Play" />}
+        />
+
+        <Route
+          path="play/coach"
+          element={<PlayCoachPage />}
+        />
+
+        <Route
+          path="play/tournaments"
+          element={<PlayTournamentsPage />}
+        />
+
+        <Route
+          path="play/tournaments/:tournamentId"
+          element={<TournamentDetailsPage />}
+        />
+
+        {/* PUZZLES */}
+
+        <Route
+          path="puzzles"
+          element={<PuzzlesPage />}
+        />
+
+        <Route
+          path="puzzles/play"
+          element={<PlayPuzzlesPage />}
+        />
+
+        <Route
+          path="puzzles/area/:areaId/level/:level"
+          element={<PuzzleLevelPage />}
+        />
+
+        <Route
+          path="puzzles/:section"
+          element={<PuzzleDestinationPage />}
+        />
+
+        {/* LEARN */}
+
+        <Route
+          path="learn"
+          element={<LearnPage />}
+        />
+
+        {/* WATCH */}
+
+        <Route
+          path="watch"
+          element={<WatchPage />}
+        />
+
+        {/* FALLBACK */}
+
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
+
+      </Route>
+    </Routes>
+  )
+}
+
+export default AppRoutes
