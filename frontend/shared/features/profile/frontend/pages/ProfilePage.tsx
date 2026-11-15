@@ -1597,3 +1597,403 @@ if (personalMotto.length > 60) {
                   setCropX(Number(event.target.value))
                 }
               />
+            </label>
+
+            <label className="cx-profile-crop-control">
+              Vertical Position
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={cropY}
+                onChange={(event) =>
+                  setCropY(Number(event.target.value))
+                }
+              />
+            </label>
+
+            <div className="cx-profile-crop-actions">
+              <button
+                type="button"
+                className="cx-profile-secondary-button"
+                onClick={() => setCropSource('')}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="cx-profile-primary-button"
+                onClick={confirmCrop}
+              >
+                <Check size={16} />
+                Confirm Photo
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
+
+      {preview && (
+        <div
+          className="cx-profile-modal-backdrop"
+          onClick={() => setPreview(false)}
+        >
+          <section
+            className="cx-profile-preview-modal cx-profile-live-preview"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              className="cx-profile-modal-close"
+              type="button"
+              onClick={() => setPreview(false)}
+              aria-label="Close preview"
+            >
+              <X size={19} />
+            </button>
+
+            <span className="cx-profile-preview-label">
+              PROFILE PREVIEW
+            </span>
+
+            <div className="cx-profile-preview-cover" />
+
+            <div className="cx-profile-preview-identity">
+              <div
+                className="cx-edit-picture-preview"
+                data-border={form.borders || 'Default Gold'}
+              >
+                {form.profilePhoto ? (
+                  <img src={form.profilePhoto} alt="Profile" />
+                ) : (
+                  <CircleUserRound size={42} />
+                )}
+              </div>
+
+              <div>
+                <h2>
+                  {`${form.firstName} ${form.lastName}`.trim() ||
+                    'Player Name'}
+                </h2>
+                <p>{form.username || '@username'}</p>
+              </div>
+            </div>
+
+            {form.flair && (
+              <div className="cx-profile-preview-flair">
+                <Sparkles size={16} />
+                <span>{form.flair}</span>
+              </div>
+            )}
+
+            <p className="cx-profile-preview-bio">
+              {form.bio || 'No bio added yet.'}
+            </p>
+
+{(form.chessIdentity || form.personalMotto) && (
+  <div className="cx-profile-preview-player-details">
+    {form.chessIdentity && (
+      <div>
+        <span>Chess Identity</span>
+        <strong>{form.chessIdentity}</strong>
+      </div>
+    )}
+
+    {form.personalMotto && (
+      <div>
+        <span>Personal Motto</span>
+        <strong>{form.personalMotto}</strong>
+      </div>
+    )}
+  </div>
+)}
+
+            <div className="cx-profile-preview-information">
+              <div>
+                <span>Country</span>
+                <strong>{displayFlag} {displayCountry}</strong>
+              </div>
+              <div>
+                <span>Location</span>
+                <strong>{form.location || 'Not specified'}</strong>
+              </div>
+              <div>
+                <span>Borders</span>
+                <strong>{form.borders}</strong>
+              </div>
+            </div>
+
+            <p className="cx-profile-preview-visibility">
+              Profile Visibility: {privacy}
+            </p>
+
+            <button
+              type="button"
+              className="cx-profile-primary-button"
+              onClick={() => setPreview(false)}
+            >
+              Close Preview
+            </button>
+          </section>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ProfileDetailPage({
+  type,
+}: {
+  type: 'ratings' | 'games' | 'friends' | 'achievements'
+}) {
+  const titles = {
+    ratings: 'All Ratings',
+    games: 'Game History',
+    friends: 'Friends',
+    achievements: 'Achievements',
+  }
+
+  const navigate = useNavigate()
+
+  return (
+    <div className="cx-profile-subpage">
+      <PageHeader title={titles[type]} />
+
+      <main className="cx-profile-detail-content">
+        {type === 'ratings' && (
+          <>
+            <div className="cx-profile-detail-intro">
+              <ChartNoAxesCombined size={24} />
+              <div>
+                <strong>Player Ratings</strong>
+                <span>Sample rating overview</span>
+              </div>
+            </div>
+
+            {ratings.map((item) => (
+              <div className="cx-profile-detail-row" key={item.name}>
+                <span>{item.name}</span>
+                <strong>{item.rating}</strong>
+                <small>{item.change}</small>
+              </div>
+            ))}
+
+            <div className="cx-profile-chart-card">
+              <strong>Rating Progress</strong>
+              <p>
+                Rating chart will be connected to actual game records
+                in the backend phase.
+              </p>
+              <div className="cx-profile-chart-placeholder">
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+          </>
+        )}
+
+        {type === 'games' && (
+          <>
+            <div className="cx-profile-detail-intro">
+              <Gamepad2 size={24} />
+              <div>
+                <strong>Recent Games</strong>
+                <span>Sample game history</span>
+              </div>
+            </div>
+            <GameRows />
+          </>
+        )}
+{type === 'friends' && (
+  <>
+    <div className="cx-profile-detail-friends">
+      {friends.map((friend) => (
+    <div className="cx-profile-detail-friend" key={friend.username}>
+      <CircleUserRound size={32} />
+      <strong>{friend.name}</strong>
+      <span>@{friend.username}</span>
+      <span className={`cx-profile-friend-status ${friend.status}`}>
+        <i />
+        {friend.status === 'offline'
+          ? `Active ${friend.lastActive} ago`
+          : friend.status === 'online'
+            ? 'Online'
+            : friend.status === 'queue'
+              ? 'Queue'
+              : 'Playing'}
+      </span>
+    </div>
+  ))}
+</div>
+
+            <p className="cx-profile-preview-note">
+              Friend search and friend requests will be implemented
+              during the backend phase.
+            </p>
+          </>
+        )}
+
+{type === 'achievements' && (
+  <AchievementsPage />
+)}
+
+        <button
+          className="cx-profile-secondary-button cx-profile-detail-back"
+          type="button"
+          onClick={() => navigate('/profile')}
+        >
+          <ArrowLeft size={16} />
+          Back to Profile
+        </button>
+      </main>
+    </div>
+  )
+}
+
+
+export function ProfileRatingsPage() {
+  const [selectedFormat, setSelectedFormat] = useState('Bullet')
+  const [selectedRange, setSelectedRange] = useState('30D')
+
+
+const standardFormats = ['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily']
+
+const variantFormats = [
+  { name: 'Chess960', description: 'A randomized starting position for a different opening challenge.' },
+  { name: 'King of the Hill', description: 'Win by bringing your king to one of the four center squares.' },
+  { name: 'Three-Check', description: 'The first player to give three checks wins.' },
+  { name: 'Crazyhouse', description: 'Captured pieces can be returned to the board as your own.' },
+  { name: 'Anti-Chess', description: 'Try to lose all your pieces or leave yourself without legal moves.' },
+  { name: 'Atomic', description: 'Captures create explosions that affect nearby pieces.' },
+  { name: 'Horde', description: 'One side starts with a large army of pawns.' },
+  { name: 'Racing Kings', description: 'Race your king to the opposite side of the board.' },
+]
+
+const selectedVariant = variantFormats.find(
+  (variant) => variant.name === selectedFormat
+)
+
+const ranges = ['7D', '30D', '90D', '1Y', 'All']
+
+
+  return (
+    <div className="cx-profile-subpage cx-ratings-page">
+      <PageHeader title="Ratings" />
+
+      <main className="cx-profile-detail-content cx-ratings-content">
+        <div className="cx-ratings-heading">
+          <span className="cx-ratings-overline">
+            YOUR CHESS PERFORMANCE
+          </span>
+          <h2>Rating Dashboard</h2>
+          <p>Select a format to view its rating and history.</p>
+        </div>
+
+
+<section className="cx-ratings-format-section">
+  <div className="cx-ratings-section-heading">
+    <h3>Standard Ratings</h3>
+  </div>
+
+  <div className="cx-ratings-format-list" role="group" aria-label="Standard rating formats">
+    {standardFormats.map((format) => (
+      <button
+        key={format}
+        type="button"
+        className={`cx-ratings-format-button ${selectedFormat === format ? 'active' : ''}`}
+        aria-pressed={selectedFormat === format}
+        onClick={() => setSelectedFormat(format)}
+      >
+        {format}
+      </button>
+    ))}
+  </div>
+</section>
+
+<section className="cx-ratings-format-section">
+  <div className="cx-ratings-section-heading">
+    <div>
+      <h3>Variant Ratings</h3>
+      <p>Separate ratings for each supported game mode.</p>
+    </div>
+  </div>
+
+  <div className="cx-ratings-variant-grid" role="group" aria-label="Variant rating formats">
+    {variantFormats.map((variant) => (
+      <button
+        key={variant.name}
+        type="button"
+        className={`cx-ratings-variant-button ${selectedFormat === variant.name ? 'active' : ''}`}
+        aria-pressed={selectedFormat === variant.name}
+        onClick={() => setSelectedFormat(variant.name)}
+      >
+        <strong>{variant.name}</strong>
+        <span>{variant.description}</span>
+      </button>
+    ))}
+  </div>
+</section>
+
+
+        <section className="cx-ratings-primary-grid">
+          <article className="cx-ratings-value-card">
+            <span>Current Rating</span>
+            <strong>—</strong>
+            <small>{selectedVariant ? 'Variant Rating' : selectedFormat}</small>
+          </article>
+
+          <article className="cx-ratings-value-card">
+            <span><Trophy size={13} /> Highest Rating</span>
+            <strong>—</strong>
+            <small>No peak recorded yet</small>
+          </article>
+        </section>
+
+        <section className="cx-ratings-history-card">
+          <div className="cx-ratings-section-heading">
+            <div>
+              <h3>Rating History</h3>
+              <p>{selectedVariant ? selectedVariant.description : `${selectedFormat} rating over time`}</p>
+            </div>
+            <ChartNoAxesCombined size={19} />
+          </div>
+
+          <div className="cx-ratings-range-list" role="group" aria-label="Rating history timeframe">
+            {ranges.map((range) => (
+              <button
+                key={range}
+                type="button"
+                className={`cx-ratings-range-button ${selectedRange === range ? 'active' : ''}`}
+                aria-pressed={selectedRange === range}
+                onClick={() => setSelectedRange(range)}
+              >
+                {range}
+              </button>
+            ))}
+          </div>
+
+          <div className="cx-ratings-chart-empty">
+            <div className="cx-ratings-chart-grid" aria-hidden="true" />
+            <div className="cx-ratings-empty-message">
+              <ChartNoAxesCombined size={25} />
+              <strong>No rating history yet</strong>
+              <span>
+                Rating progress for {selectedVariant ? selectedVariant.name : selectedFormat} will appear here
+                once rated games are recorded.
+              </span>
+            </div>
+          </div>
+
+          <small className="cx-ratings-chart-note">
+            Highest-rating marker will appear when rating history is available.
+          </small>
+        </section>
+
+        <section className="cx-ratings-progress-card">
+          <h3>Performance Summary</h3>
+
+          <div className="cx-ratings-stat-grid">
