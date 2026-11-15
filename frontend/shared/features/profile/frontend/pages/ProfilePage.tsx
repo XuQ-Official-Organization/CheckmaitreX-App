@@ -1997,3 +1997,35 @@ const ranges = ['7D', '30D', '90D', '1Y', 'All']
           <h3>Performance Summary</h3>
 
           <div className="cx-ratings-stat-grid">
+            <div><span>Rating Change</span><strong>—</strong></div>
+            <div><span>Games Played</span><strong>—</strong></div>
+            <div><span>Wins</span><strong>—</strong></div>
+            <div><span>Draws</span><strong>—</strong></div>
+            <div><span>Losses</span><strong>—</strong></div>
+            <div><span>Win Rate</span><strong>—</strong></div>
+          </div>
+
+          <p>
+            Statistics will be calculated from actual game records
+            when the backend is connected.
+          </p>
+        </section>
+      </main>
+    </div>
+  )
+}
+
+
+export function ProfileGamesPage() {
+  return <ProfileDetailPage type="games" />
+}
+
+export function ProfileFriendsPage() {
+  return <ProfileDetailPage type="friends" />
+}
+
+export function ProfileAchievementsPage() {
+  return <ProfileDetailPage type="achievements" />
+}
+
+export default ProfilePage
