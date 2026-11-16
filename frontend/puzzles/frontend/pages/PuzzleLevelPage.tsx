@@ -2,8 +2,8 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, Lock, Trophy } from 'lucide-react'
 import { puzzleAreas, puzzleRegions } from '../data'
-import './PuzzleLevelPage.css'
-import './PuzzleWorldThemes.css'
+import '../styles/PuzzleLevelPage.css'
+import '../styles/PuzzleWorldThemes.css'
 
 function PuzzleLevelPage() {
   const navigate = useNavigate()
