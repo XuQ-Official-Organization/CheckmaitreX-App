@@ -24,7 +24,7 @@ import TournamentDetailsPage from '../../play/frontend/pages/TournamentDetailsPa
 import PuzzlesPage from '../../puzzles/frontend/pages/PuzzlesPage'
 import PuzzleDestinationPage from '../../puzzles/frontend/pages/PuzzleDestinationPage'
 import PlayPuzzlesPage from '../../puzzles/frontend/pages/PlayPuzzlesPage'
-import PuzzleLevelPage from '../../puzzles/frontend/pages/PuzzleLevelPage''
+import PuzzleLevelPage from '../../puzzles/frontend/pages/PuzzleLevelPage'
 
 // LEARN
 import LearnPage from '../../learn/pages/LearnPage'
