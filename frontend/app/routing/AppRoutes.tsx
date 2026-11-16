@@ -11,14 +11,15 @@ import AppLayout from '../layouts/AppLayout'
 import HomePage from '../../home/frontend/pages/HomePage'
 
 // PLAY
-import PlayPage from '../../play/pages/PlayPage'
-import PlayDestinationPage from '../../play/pages/PlayDestinationPage'
-import PlayComputerPage from '../../play/pages/PlayComputerPage'
-import PlayFriendPage from '../../play/pages/PlayFriendPage'
-import SendChallengeLinkPage from '../../play/pages/SendChallengeLinkPage'
-import PlayCoachPage from '../../play/pages/PlayCoachPage'
-import PlayTournamentsPage from '../../play/pages/PlayTournamentsPage'
-import TournamentDetailsPage from '../../play/pages/TournamentDetailsPage'
+// PLAY
+import PlayPage from '../../play/frontend/pages/PlayPage'
+import PlayDestinationPage from '../../play/frontend/pages/PlayDestinationPage'
+import PlayComputerPage from '../../play/frontend/pages/PlayComputerPage'
+import PlayFriendPage from '../../play/frontend/pages/PlayFriendPage'
+import SendChallengeLinkPage from '../../play/frontend/pages/SendChallengeLinkPage'
+import PlayCoachPage from '../../play/frontend/pages/PlayCoachPage'
+import PlayTournamentsPage from '../../play/frontend/pages/PlayTournamentsPage'
+import TournamentDetailsPage from '../../play/frontend/pages/TournamentDetailsPage'
 
 // PUZZLES
 import PuzzlesPage from '../../puzzles/pages/PuzzlesPage'
