@@ -1,4 +1,3 @@
-
 import {
   regionName as region01Name,
   areaNames as region01Areas,
