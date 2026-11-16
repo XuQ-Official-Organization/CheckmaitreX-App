@@ -23,7 +23,7 @@ import {
   Map,
   BarChart3,
 } from 'lucide-react'
-import { puzzleAreas, puzzleRegions, type PuzzleArea } from '../data/puzzleAreas'
+import { puzzleAreas, puzzleRegions, type PuzzleArea } from '../data'
 import FirstLandsMap from '../components/puzzles/FirstLandsMap'
 import '../styles/PuzzlesPage.css'
 import '../styles/PuzzleWorldThemes.css'
