@@ -1,4 +1,4 @@
-import type { PuzzleArea } from '../../data/puzzleAreas'
+import type { PuzzleArea } from '../data'
 import './FirstLandsMap.css'
 
 type FirstLandsMapProps = {
