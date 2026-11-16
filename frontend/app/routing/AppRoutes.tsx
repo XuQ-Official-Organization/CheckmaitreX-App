@@ -11,7 +11,6 @@ import AppLayout from '../layouts/AppLayout'
 import HomePage from '../../home/frontend/pages/HomePage'
 
 // PLAY
-// PLAY
 import PlayPage from '../../play/frontend/pages/PlayPage'
 import PlayDestinationPage from '../../play/frontend/pages/PlayDestinationPage'
 import PlayComputerPage from '../../play/frontend/pages/PlayComputerPage'
