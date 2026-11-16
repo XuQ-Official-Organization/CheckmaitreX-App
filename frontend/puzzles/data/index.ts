@@ -21,16 +21,19 @@ export type PuzzleRegion = {
   areas: string[]
 }
 
+type PuzzleRegionWithLevels = PuzzleRegion & {
+  levelNamesByAreaNumber?: Record<number, string[]>
+}
+
 export type { PuzzleRegionDefinition }
 
 export { regionDefinitions }
 
-export const puzzleRegions: PuzzleRegion[] = regionDefinitions.map(
-  (region, index) => ({
+export const puzzleRegions: PuzzleRegionWithLevels[] =
+  regionDefinitions.map((region, index) => ({
     ...region,
     id: `region-${String(index + 1).padStart(2, "0")}`,
-  })
-)
+  }))
 
 const originalAreaIds = [
   "opening",
