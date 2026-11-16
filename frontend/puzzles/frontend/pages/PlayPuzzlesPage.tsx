@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Puzzle, Map, ChevronRight, Target } from 'lucide-react'
-import { puzzleAreas, puzzleRegions } from '../data/puzzleAreas'
+import { puzzleAreas, puzzleRegions } from '../data'
 import '../styles/PuzzleWorldThemes.css'
 import '../styles/PlayPuzzlesPage.css'
 
