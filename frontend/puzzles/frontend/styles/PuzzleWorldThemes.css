@@ -437,7 +437,7 @@
   .cx-puzzles-area-card[class*="region-theme-"] {
     flex-basis: 86%;
   }
-   
+
 
 @media (prefers-reduced-motion: reduce) {
   .cx-puzzles-region-tab[class*="region-theme-"],
@@ -447,4 +447,3 @@
   .cx-level-node[class*="level-stage-"] {
     transition: none;
   }
-   
