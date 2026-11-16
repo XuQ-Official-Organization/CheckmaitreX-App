@@ -21,10 +21,10 @@ import PlayTournamentsPage from '../../play/frontend/pages/PlayTournamentsPage'
 import TournamentDetailsPage from '../../play/frontend/pages/TournamentDetailsPage'
 
 // PUZZLES
-import PuzzlesPage from '../../puzzles/pages/PuzzlesPage'
-import PuzzleDestinationPage from '../../puzzles/pages/PuzzleDestinationPage'
-import PlayPuzzlesPage from '../../puzzles/pages/PlayPuzzlesPage'
-import PuzzleLevelPage from '../../puzzles/pages/PuzzleLevelPage'
+import PuzzlesPage from '../../puzzles/frontend/pages/PuzzlesPage'
+import PuzzleDestinationPage from '../../puzzles/frontend/pages/PuzzleDestinationPage'
+import PlayPuzzlesPage from '../../puzzles/frontend/pages/PlayPuzzlesPage'
+import PuzzleLevelPage from '../../puzzles/frontend/pages/PuzzleLevelPage''
 
 // LEARN
 import LearnPage from '../../learn/pages/LearnPage'
