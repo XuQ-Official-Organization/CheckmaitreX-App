@@ -1,4 +1,3 @@
-
 .cx-play-puzzles { min-height: 100vh; padding-bottom: 35px; color: var(--cx-text); background: var(--cx-bg); }
 .cx-play-puzzles * { box-sizing: border-box; }
 .cx-play-puzzles-header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; min-height: 65px; padding: 9px 15px; border-bottom: 1px solid var(--cx-border); background: #0e0e11; }
