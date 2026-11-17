@@ -27,7 +27,7 @@ import PlayPuzzlesPage from '../../puzzles/frontend/pages/PlayPuzzlesPage'
 import PuzzleLevelPage from '../../puzzles/frontend/pages/PuzzleLevelPage'
 
 // LEARN
-import LearnPage from '../../learn/pages/LearnPage'
+import LearnPage from '../../learn/frontend/pages/LearnPage'
 
 // WATCH
 import WatchPage from '../../watch/pages/WatchPage'
