@@ -161,9 +161,9 @@ function AppRoutes() {
         />
 
         <Route
-          path="maitronx"
-          element={<Navigate to="/more" replace />}
-        />
+           path="maitronx"
+          element={<MaitronXPage />}
+         />
 
         {/* PLAY */}
 
