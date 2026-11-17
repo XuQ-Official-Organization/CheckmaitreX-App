@@ -1,0 +1,29 @@
+import { Sparkles } from 'lucide-react'
+import { panelTitles } from '../../data/panelTitles'
+import { PanelIntro } from '../PanelIntro'
+
+type PlaceholderPanelProps = {
+  panel: string
+}
+
+export function PlaceholderPanel({ panel }: PlaceholderPanelProps) {
+  return (
+    <>
+      <PanelIntro
+        eyebrow="CCC ACADEMY"
+        title={panelTitles[panel] || 'Learn'}
+        description="This section is part of the CCC Chess Academy frontend preview."
+      />
+
+      <div className="learn-panel-card">
+        <Sparkles size={25} />
+        <h3>Coming together in the Academy</h3>
+        <p>
+          This is a frontend sample. Real course content, progress tracking,
+          downloads, and account features will be connected in a later
+          development phase.
+        </p>
+      </div>
+    </>
+  )
+}
