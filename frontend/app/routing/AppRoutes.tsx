@@ -6,7 +6,8 @@ import {
 } from 'react-router-dom'
 
 import AppLayout from '../layouts/AppLayout'
-
+// SHARED: ASSISTANT
+import MaitronXPage from '../../shared/features/assistant/frontend/pages/MaitronXPage'
 // HOME
 import HomePage from '../../home/frontend/pages/HomePage'
 
