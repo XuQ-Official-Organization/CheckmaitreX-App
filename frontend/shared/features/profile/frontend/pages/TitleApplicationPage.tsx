@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { ArrowLeft, Award, FileText, ShieldCheck, Upload, Check } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
-
+import '../styles/index.css'
 type Category = 'FIDE' | 'FOA'
 
 const fide = {
