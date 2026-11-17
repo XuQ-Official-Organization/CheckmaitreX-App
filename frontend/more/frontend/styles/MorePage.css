@@ -1,0 +1,141 @@
+
+.more-page {
+  --more-bg: #0b0b0d;
+  --more-surface: #141417;
+  --more-gold: #d9b45b;
+  --more-text: #f3f1eb;
+  --more-muted: #929198;
+  --more-border: rgba(255, 255, 255, 0.075);
+
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--more-text);
+  background: var(--more-bg);
+}
+
+.more-page *,
+.more-page *::before,
+.more-page *::after {
+  box-sizing: border-box;
+}
+
+.more-page-header {
+  display: flex;
+  align-items: center;
+  min-height: 155px;
+  padding: 30px 38px;
+  border-bottom: 1px solid var(--more-border);
+  background:
+    radial-gradient(
+      ellipse at 85% 0%,
+      rgba(217, 180, 91, 0.12),
+      transparent 42%
+    ),
+    #0e0e11;
+}
+
+.more-page-eyebrow {
+  display: block;
+  color: var(--more-gold);
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.more-page-header h1 {
+  margin: 8px 0 6px;
+  color: var(--more-text);
+  font-size: clamp(29px, 4vw, 39px);
+  font-weight: 800;
+  letter-spacing: -1.3px;
+}
+
+.more-page-header p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--more-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.more-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  padding: 35px 20px;
+  margin: 30px 38px;
+  border: 1px dashed rgba(255, 255, 255, 0.13);
+  border-radius: 15px;
+  background: var(--more-surface);
+  text-align: center;
+}
+
+.more-placeholder-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 17px;
+  border: 1px solid rgba(217, 180, 91, 0.25);
+  border-radius: 16px;
+  color: var(--more-gold);
+  background: rgba(217, 180, 91, 0.08);
+}
+
+.more-placeholder-icon span {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.more-placeholder h2 {
+  margin: 0;
+  color: var(--more-text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.more-placeholder p {
+  max-width: 350px;
+  margin: 9px 0 0;
+  color: var(--more-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .more-page-header {
+    min-height: 135px;
+    padding: 25px 22px;
+  }
+
+  .more-placeholder {
+    min-height: 300px;
+    margin: 25px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .more-page-header {
+    min-height: 120px;
+    padding: 20px 16px;
+  }
+
+  .more-page-header h1 {
+    font-size: 29px;
+  }
+
+  .more-page-header p {
+    max-width: 290px;
+    font-size: 10px;
+  }
+
+  .more-placeholder {
+    min-height: 270px;
+    padding: 25px 16px;
+    margin: 22px 15px 95px;
+  }
+}
