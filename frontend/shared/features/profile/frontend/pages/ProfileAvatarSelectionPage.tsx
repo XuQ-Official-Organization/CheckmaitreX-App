@@ -22,7 +22,7 @@ import {
   Leaf,
   UserRound,
 } from 'lucide-react'
-import '../styles/ProfilePage.css'
+import '../styles/index.css'
 
 type AvatarOption = {
   id: string
