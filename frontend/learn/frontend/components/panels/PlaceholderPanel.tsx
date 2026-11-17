@@ -1,12 +1,16 @@
+
 import { Sparkles } from 'lucide-react'
 import { panelTitles } from '../../data/panelTitles'
 import { PanelIntro } from '../PanelIntro'
+import type { LearnPanelKey } from '../../types/learn'
 
 type PlaceholderPanelProps = {
-  panel: string
+  panel: LearnPanelKey
 }
 
-export function PlaceholderPanel({ panel }: PlaceholderPanelProps) {
+export function PlaceholderPanel({
+  panel,
+}: PlaceholderPanelProps) {
   return (
     <>
       <PanelIntro
