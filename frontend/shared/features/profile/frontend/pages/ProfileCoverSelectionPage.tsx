@@ -6,7 +6,7 @@ import {
   Search,
   CircleOff,
 } from 'lucide-react'
-import '../styles/ProfilePage.css'
+import '../styles/index.css'
 
 type CoverOption = {
   id: string
