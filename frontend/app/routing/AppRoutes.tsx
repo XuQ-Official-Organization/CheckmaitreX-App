@@ -30,7 +30,7 @@ import PuzzleLevelPage from '../../puzzles/frontend/pages/PuzzleLevelPage'
 import LearnPage from '../../learn/frontend/pages/LearnPage'
 
 // WATCH
-import WatchPage from '../../watch/pages/WatchPage'
+import WatchPage from '../../watch/frontend/pages/WatchPage'
 
 // MORE
 import MorePage from '../../more/pages/MorePage'
