@@ -5,14 +5,12 @@ import {
   ArrowLeft,
   BookOpen,
   Bookmark,
-  Brain,
   ChevronRight,
   Download,
   Flame,
   Library,
   Menu,
   Play,
-  Search,
   Settings
 } from 'lucide-react'
 
