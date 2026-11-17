@@ -26,7 +26,7 @@ import {
 import { playerProfile } from '../../../../data/playerProfile'
 import { alpha3 } from './ProfileSelectionPages'
 import StreakBadge from '../../../streak/frontend/components/StreakBadge'
-import '../styles/ProfilePage.css'
+import '../styles/index.css'
 
 type ProfileData = {
   accountName: string
