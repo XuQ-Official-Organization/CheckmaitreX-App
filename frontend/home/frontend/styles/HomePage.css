@@ -128,14 +128,25 @@
   letter-spacing: 1.2px;
 }
 
+
 .cx-home .cx-user-streak {
   display: flex;
   align-items: center;
   gap: 5px;
-
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
   color: #e6a15e;
+  background: transparent;
+  font-family: inherit;
   font-size: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
 }
+
 
 .cx-home .cx-user-streak strong {
   color: var(--cx-text);
