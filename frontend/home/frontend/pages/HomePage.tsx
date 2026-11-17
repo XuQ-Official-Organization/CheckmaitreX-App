@@ -388,8 +388,7 @@ function RatingIcon({ name }: { name: string }) {
         </span>
       </div>
     </article>
-  )
-  )
+  ) 
 })}
 </div>
 
