@@ -1540,6 +1540,7 @@ if (personalMotto.length > 60) {
         </div>
       )}
 
+
       {preview && (
         <div
           className="cx-profile-modal-backdrop"
@@ -1551,6 +1552,102 @@ if (personalMotto.length > 60) {
           >
             <button
               className="cx-profile-modal-close"
+              type="button"
+              onClick={() => setPreview(false)}
+              aria-label="Close preview"
+            >
+              <X size={19} />
+            </button>
+
+            <span className="cx-profile-preview-label">
+              PROFILE PREVIEW
+            </span>
+
+            <div className="cx-profile-preview-cover" />
+
+            <div className="cx-profile-preview-identity">
+              <div
+                className="cx-edit-picture-preview"
+                data-border={form.borders || 'Default Gold'}
+              >
+                {form.profilePhoto ? (
+                  <img src={form.profilePhoto} alt="Profile" />
+                ) : (
+                  <CircleUserRound size={42} />
+                )}
+              </div>
+
+              <div>
+                <h2>
+                  {`${form.firstName} ${form.lastName}`.trim() ||
+                    'Player Name'}
+                </h2>
+                <p>{form.username || '@username'}</p>
+              </div>
+            </div>
+
+            {form.flair && (
+              <div className="cx-profile-preview-flair">
+                <Sparkles size={16} />
+                <span>{form.flair}</span>
+              </div>
+            )}
+
+            <p className="cx-profile-preview-bio">
+              {form.bio || 'No bio added yet.'}
+            </p>
+
+            {(form.chessIdentity || form.personalMotto) && (
+              <div className="cx-profile-preview-player-details">
+                {form.chessIdentity && (
+                  <div>
+                    <span>Chess Identity</span>
+                    <strong>{form.chessIdentity}</strong>
+                  </div>
+                )}
+
+                {form.personalMotto && (
+                  <div>
+                    <span>Personal Motto</span>
+                    <strong>{form.personalMotto}</strong>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="cx-profile-preview-information">
+              <div>
+                <span>Country</span>
+                <strong>{displayFlag} {displayCountry}</strong>
+              </div>
+              <div>
+                <span>Location</span>
+                <strong>{form.location || 'Not specified'}</strong>
+              </div>
+              <div>
+                <span>Borders</span>
+                <strong>{form.borders}</strong>
+              </div>
+            </div>
+
+            <p className="cx-profile-preview-visibility">
+              Profile Visibility: {privacy}
+            </p>
+
+            <button
+              type="button"
+              className="cx-profile-primary-button"
+              onClick={() => setPreview(false)}
+            >
+              Close Preview
+            </button>
+          </section>
+        </div>
+      )}
+    </div>
+  )
+}
+
 
 function ProfileDetailPage({
   type,
