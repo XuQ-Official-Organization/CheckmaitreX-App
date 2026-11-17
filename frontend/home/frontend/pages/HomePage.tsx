@@ -350,40 +350,46 @@ function RatingIcon({ name }: { name: string }) {
   ref={featureTrackRef}
   onScroll={updateFeatureIndex}
 >
-  {features.map((feature) => {
-    const Icon = feature.icon
+{features.map((feature) => {
+  const Icon = feature.icon
 
-    const destinations: Record<string, string> = {
-      Puzzles: '/puzzles',
-      'Play Bots': '/play/computer',
-      'Play Coach': '/play/coach',
-      Learn: '/learn',
-      'Daily Puzzle': '/puzzles',
-    }
+  const destinations: Record<string, string> = {
+    Puzzles: '/puzzles',
+    'Play Bots': '/play/computer',
+    'Play Coach': '/play/coach',
+    Learn: '/learn',
+    'Daily Puzzle': '/puzzles',
+  }
 
-    return (
-      <button
-        type="button"
-        className={`cx-feature-card cx-${feature.color}`}
-        key={feature.title}
-        onClick={() => navigate(destinations[feature.title])}
-      >
-        <div className="cx-feature-top">
-          <span>{feature.label}</span>
-          <Icon size={23} />
-        </div>
+  return (
+    <article
+      className={`cx-feature-card cx-${feature.color}`}
+      key={feature.title}
+      onClick={() => navigate(destinations[feature.title])}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          navigate(destinations[feature.title])
+        }
+      }}
+    >
+      <div className="cx-feature-top">
+        <span>{feature.label}</span>
+        <Icon size={23} />
+      </div>
 
-        <div className="cx-feature-bottom">
-          <h2>{feature.title}</h2>
-          <p>{feature.description}</p>
-          <span className="cx-feature-arrow">
-            Explore <ChevronRight size={15} />
-          </span>
-        </div>
-      </button>
-    )
-  })}
-</div>
+      <div className="cx-feature-bottom">
+        <h2>{feature.title}</h2>
+        <p>{feature.description}</p>
+        <span className="cx-feature-arrow">
+          Explore <ChevronRight size={15} />
+        </span>
+      </div>
+    </article>
+  )
+})}
 
           <div className="cx-carousel-indicators" aria-label="Feature slides">
             {features.map((feature, index) => (
