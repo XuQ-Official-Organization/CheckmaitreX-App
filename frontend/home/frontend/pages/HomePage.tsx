@@ -345,16 +345,14 @@ function RatingIcon({ name }: { name: string }) {
   <section className="cx-section">
     <MaitronXAssistant homepageMode />
 
-    <div
-      className="cx-feature-track"
-      ref={featureTrackRef}
-      onScroll={updateFeatureIndex}
-    >
-<button
-  type="button"
-  className={`cx-feature-card cx-${feature.color}`}
-  key={feature.title}
-  onClick={() => {
+<div
+  className="cx-feature-track"
+  ref={featureTrackRef}
+  onScroll={updateFeatureIndex}
+>
+  {features.map((feature) => {
+    const Icon = feature.icon
+
     const destinations: Record<string, string> = {
       Puzzles: '/puzzles',
       'Play Bots': '/play/computer',
@@ -363,24 +361,29 @@ function RatingIcon({ name }: { name: string }) {
       'Daily Puzzle': '/puzzles',
     }
 
-    navigate(destinations[feature.title])
-  }}
->
-  <div className="cx-feature-top">
-    <span>{feature.label}</span>
-    <Icon size={23} />
-  </div>
+    return (
+      <button
+        type="button"
+        className={`cx-feature-card cx-${feature.color}`}
+        key={feature.title}
+        onClick={() => navigate(destinations[feature.title])}
+      >
+        <div className="cx-feature-top">
+          <span>{feature.label}</span>
+          <Icon size={23} />
+        </div>
 
-  <div className="cx-feature-bottom">
-    <h2>{feature.title}</h2>
-    <p>{feature.description}</p>
-    <span className="cx-feature-arrow">
-      Explore <ChevronRight size={15} />
-    </span>
-  </div>
-</button>
-            })}
-          </div>
+        <div className="cx-feature-bottom">
+          <h2>{feature.title}</h2>
+          <p>{feature.description}</p>
+          <span className="cx-feature-arrow">
+            Explore <ChevronRight size={15} />
+          </span>
+        </div>
+      </button>
+    )
+  })}
+</div>
 
           <div className="cx-carousel-indicators" aria-label="Feature slides">
             {features.map((feature, index) => (
