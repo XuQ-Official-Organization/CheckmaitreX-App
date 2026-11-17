@@ -41,7 +41,7 @@ import { MasterclassPanel } from '../components/panels/MasterclassPanel'
 import { LearningPathPanel } from '../components/panels/LearningPathPanel'
 import { PlaceholderPanel } from '../components/panels/PlaceholderPanel'
 
-import './LearnPage.css'
+import '../styles/LearnPage.css'
 
 const menuItems: { label: string; value: LearnPanelKey }[] = [
   { label: 'CCC-Lesson Library', value: 'library' },
