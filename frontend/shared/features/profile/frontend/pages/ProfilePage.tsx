@@ -944,6 +944,100 @@ function AchievementsPage() {
 
 
 
+export function EditProfilePage() {
+  const navigate = useNavigate()
+
+  const normalizeProfile = (profile: ProfileData): ProfileData => ({
+    ...defaultProfile,
+    ...profile,
+    country:
+      profile.country === 'Philippines' ? 'PH' : profile.country,
+    borders: profile.borders || 'Default Gold',
+  })
+
+  const [original] = useState<ProfileData>(() =>
+    normalizeProfile(readProfile())
+  )
+
+  const [form, setForm] = useState<ProfileData>(() => {
+    const profile = normalizeProfile(readProfile())
+
+    return {
+      ...profile,
+      flair:
+        localStorage.getItem('cx-profile-flair') ??
+        profile.flair,
+      country:
+        localStorage.getItem('cx-profile-country') ??
+        profile.country,
+    }
+  })
+
+  const [preview, setPreview] = useState(false)
+  const [privacy, setPrivacy] = useState('Public')
+
+  const [cropSource, setCropSource] = useState('')
+  const [cropZoom, setCropZoom] = useState(1)
+  const [cropX, setCropX] = useState(50)
+  const [cropY, setCropY] = useState(50)
+
+  const usernameChangedAt = Number(
+    localStorage.getItem('cx-username-changed-at') || 0
+  )
+
+  const countryChangedAt = Number(
+    localStorage.getItem('cx-country-changed-at') || 0
+  )
+
+  const cooldown = 90 * 24 * 60 * 60 * 1000
+  const now = Date.now()
+
+  const usernameLocked =
+    usernameChangedAt > 0 &&
+    now < usernameChangedAt + cooldown
+
+  const countryLocked =
+    countryChangedAt > 0 &&
+    now < countryChangedAt + cooldown
+
+  const getRemainingDays = (timestamp: number) =>
+    Math.max(
+      0,
+      Math.ceil(
+        (timestamp + cooldown - now) /
+        (24 * 60 * 60 * 1000)
+      )
+    )
+
+  const countryName = (code: string) => {
+    if (code.length !== 2) return code
+
+    try {
+      return (
+        new Intl.DisplayNames(['en'], {
+          type: 'region',
+        }).of(code) || code
+      )
+    } catch {
+      return code
+    }
+  }
+
+  const countryFlag = (code: string) => {
+    if (code.length !== 2) return ''
+
+    return String.fromCodePoint(
+      ...code.toUpperCase().split('').map(
+        (letter) => 127397 + letter.charCodeAt(0)
+      )
+    )
+  }
+
+  const countryAlpha3 = (code: string) => {
+    const normalizedCode = code.toUpperCase()
+    return alpha3[normalizedCode] || normalizedCode
+  }
+
   const update = (
     key: keyof ProfileData,
     value: string
