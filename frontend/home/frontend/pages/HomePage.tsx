@@ -389,9 +389,11 @@ function RatingIcon({ name }: { name: string }) {
       </div>
     </article>
   )
+  )
 })}
+</div>
 
-          <div className="cx-carousel-indicators" aria-label="Feature slides">
+<div className="cx-carousel-indicators" aria-label="Feature slides">
             {features.map((feature, index) => (
               <button
                 key={feature.title}
