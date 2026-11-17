@@ -30,7 +30,7 @@ import type {
   ProfileBorder,
   ProfileVisibility,
 } from '../types/profileTypes'
-import '../styles/ProfilePage.css'
+import '../styles/index.css'
 
 type ProfileData = {
   accountName: string
