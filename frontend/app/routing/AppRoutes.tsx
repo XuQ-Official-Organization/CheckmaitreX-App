@@ -33,9 +33,7 @@ import LearnPage from '../../learn/frontend/pages/LearnPage'
 import WatchPage from '../../watch/frontend/pages/WatchPage'
 
 // MORE
-import MorePage from '../../more/pages/MorePage'
-import CorporatePage from '../../more/pages/CorporatePage'
-import MaitronXPage from '../../more/pages/MaitronXPage'
+import MorePage from '../../more/frontend/pages/MorePage'
 
 // SHARED: PROFILE
 import ProfilePage, {
@@ -152,18 +150,18 @@ function AppRoutes() {
         {/* MORE */}
 
         <Route
-          path="corporate"
-          element={<CorporatePage />}
-        />
-
-        <Route
           path="more"
           element={<MorePage />}
         />
 
         <Route
+          path="corporate"
+          element={<Navigate to="/more" replace />}
+        />
+
+        <Route
           path="maitronx"
-          element={<MaitronXPage />}
+          element={<Navigate to="/more" replace />}
         />
 
         {/* PLAY */}
