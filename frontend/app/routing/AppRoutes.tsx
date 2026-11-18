@@ -26,6 +26,10 @@ import PuzzlesPage from '../../puzzles/frontend/pages/PuzzlesPage'
 import PuzzleDestinationPage from '../../puzzles/frontend/pages/PuzzleDestinationPage'
 import PlayPuzzlesPage from '../../puzzles/frontend/pages/PlayPuzzlesPage'
 import PuzzleLevelPage from '../../puzzles/frontend/pages/PuzzleLevelPage'
+import PuzzleThemesPage from '../../puzzles/frontend/pages/PuzzleThemesPage'
+import PuzzleThemeCategoryPage from '../../puzzles/frontend/pages/PuzzleThemeCategoryPage'
+import PuzzleThemeDetailPage from '../../puzzles/frontend/pages/PuzzleThemeDetailPage'
+import PuzzleThemeSetPage from '../../puzzles/frontend/pages/PuzzleThemeSetPage'
 
 // LEARN
 import LearnPage from '../../learn/frontend/pages/LearnPage'
@@ -232,6 +236,28 @@ function AppRoutes() {
         <Route
           path="puzzles/area/:areaId/level/:level"
           element={<PuzzleLevelPage />}
+        />
+
+        {/* PUZZLE THEMES */}
+
+        <Route
+          path="puzzles/themes"
+          element={<PuzzleThemesPage />}
+        />
+
+        <Route
+          path="puzzles/themes/:categorySlug"
+          element={<PuzzleThemeCategoryPage />}
+        />
+
+        <Route
+          path="puzzles/themes/:categorySlug/:themeSlug"
+          element={<PuzzleThemeDetailPage />}
+        />
+
+        <Route
+          path="puzzles/themes/:categorySlug/:themeSlug/:setId"
+          element={<PuzzleThemeSetPage />}
         />
 
         <Route
