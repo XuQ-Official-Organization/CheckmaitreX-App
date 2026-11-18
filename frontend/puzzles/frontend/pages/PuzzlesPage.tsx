@@ -32,7 +32,7 @@ const puzzleMenu = [
   { label: 'Play Puzzles', path: 'play', icon: Puzzle },
   { label: 'Daily Puzzle', path: 'daily', icon: CalendarDays },
   { label: 'Puzzle Themes', path: 'themes', icon: Layers },
-  { label: 'Puzzle Streak', path: 'streak', icon: Flame },
+  { label: 'Puzzle XStreak', path: 'streak', icon: Flame },
   { label: 'Puzzle Storm', path: 'storm', icon: Zap },
   { label: 'Puzzle Rush', path: 'rush', icon: Gauge },
   { label: 'Puzzle Battle', path: 'battle', icon: Swords },
