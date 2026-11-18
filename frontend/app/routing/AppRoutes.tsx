@@ -31,6 +31,7 @@ import PuzzleThemeCategoryPage from '../../puzzles/frontend/pages/PuzzleThemeCat
 import PuzzleThemeDetailPage from '../../puzzles/frontend/pages/PuzzleThemeDetailPage'
 import PuzzleThemeSetPage from '../../puzzles/frontend/pages/PuzzleThemeSetPage'
 import PuzzleXStreakPage from '../../puzzles/frontend/pages/PuzzleXStreakPage'
+import PuzzleStormPage from '../../puzzles/frontend/pages/PuzzleStormPage'
 
 // LEARN
 import LearnPage from '../../learn/frontend/pages/LearnPage'
@@ -264,6 +265,11 @@ function AppRoutes() {
         <Route
           path="puzzles/streak"
          element={<PuzzleXStreakPage />}
+        />
+
+       <Route
+           path="puzzles/storm"
+           element={<PuzzleStormPage />}
         />
         
         <Route
