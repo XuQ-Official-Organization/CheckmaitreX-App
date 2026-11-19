@@ -327,6 +327,11 @@ function AppRoutes() {
   element={<SettingsPage />}
 />
 
+        <Route
+  path="settings/account"
+  element={<AccountSettingsPage />}
+/>
+        
 <Route
   path="corporate"
   element={<Navigate to="/more" replace />}
