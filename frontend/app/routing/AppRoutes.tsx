@@ -35,6 +35,7 @@ import PuzzleStormPage from '../../puzzles/frontend/pages/PuzzleStormPage'
 import PuzzleRushPage from '../../puzzles/frontend/pages/PuzzleRushPage'
 import PuzzleBattlePage from '../../puzzles/frontend/pages/PuzzleBattlePage'
 import PuzzleTurboPage from '../../puzzles/frontend/pages/PuzzleTurboPage'
+import PuzzleDashboardPage from '../../puzzles/frontend/pages/PuzzleDashboardPage'
 
 // LEARN
 import LearnPage from '../../learn/frontend/pages/LearnPage'
@@ -238,6 +239,16 @@ function AppRoutes() {
           element={<PlayPuzzlesPage />}
         />
 
+        <Route
+            path="puzzles/dashboard"
+           element={<PuzzleDashboardPage />}
+         />
+
+        <Route
+           path="puzzles/dashboard/:mode"
+         element={<PuzzleDashboardPage />}
+         />
+        
         <Route
           path="puzzles/area/:areaId/level/:level"
           element={<PuzzleLevelPage />}
