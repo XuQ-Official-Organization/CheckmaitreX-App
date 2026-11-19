@@ -1,5 +1,11 @@
 
 import React from 'react'
+import type {
+  TurboMode,
+  TurboStats,
+  TurboResult,
+} from '../../pages/PuzzleTurboPage'
+
 import {
   ArrowLeft,
   Award,
@@ -12,28 +18,6 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react'
-
-type TurboMode = 60 | 30 | 10
-
-type TurboStats = {
-  personalBest: number
-  highestCombo: number
-  totalGames: number
-  totalSolved: number
-  best60: number
-  best30: number
-  best10: number
-}
-
-type TurboResult = {
-  mode: TurboMode
-  score: number
-  puzzlesSolved: number
-  mistakes: number
-  highestCombo: number
-  timeUsed: number
-  isPersonalBest: boolean
-}
 
 type Props = {
   mode: TurboMode
@@ -52,10 +36,10 @@ const TurboResults: React.FC<Props> = ({
 }) => {
   const modeBest =
     mode === 60
-      ? stats.best60
+      ? stats.best60Score
       : mode === 30
-        ? stats.best30
-        : stats.best10
+        ? stats.best30Score
+        : stats.best10Score
 
   return (
     <main className="cx-turbo-page cx-turbo-results-page">
@@ -89,7 +73,7 @@ const TurboResults: React.FC<Props> = ({
             Your {mode}-second Puzzle Turbo session has ended.
           </p>
 
-          {result.isPersonalBest && (
+          {result.personalBest && (
             <div className="cx-turbo-personal-best-banner">
               <Award size={17} />
               <span>New Personal Best</span>
@@ -131,7 +115,7 @@ const TurboResults: React.FC<Props> = ({
               <Trophy size={16} />
               Personal Best
             </span>
-            <strong>{stats.personalBest}</strong>
+            <strong>{stats.highestScore}</strong>
           </div>
 
           <div className="cx-turbo-record-row">
