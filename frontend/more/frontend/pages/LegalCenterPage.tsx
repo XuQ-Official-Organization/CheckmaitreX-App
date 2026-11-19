@@ -389,6 +389,7 @@ const documents: LegalDocument[] = [
       },
       {
         heading: '2. Prohibited Conduct',
+        paragraphs: [],
         bullets: [
           'Using unauthorized chess engines or outside assistance during games where prohibited.',
           'Rating manipulation, deliberate result manipulation, or match fixing.',
@@ -436,6 +437,7 @@ const documents: LegalDocument[] = [
       },
       {
         heading: '3. Child-Friendly Design and Safety',
+        paragraphs: [],
         bullets: [
           'Use clear and age-appropriate privacy explanations.',
           'Provide suitable controls for profile visibility and social interactions.',
