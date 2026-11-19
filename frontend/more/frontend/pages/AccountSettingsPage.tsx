@@ -3,8 +3,6 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
-  BadgeCheck,
-  CalendarDays,
   ChevronRight,
   CircleUserRound,
   Clock3,
@@ -75,8 +73,6 @@ function AccountSettingsPage() {
     setDialog({ title, description, warning })
   }
 
-  const unavailableMessage =
-    'This feature is part of the Account Settings interface. It will become functional when the account backend and authentication system are connected.'
 
   const SectionHeading = ({
     icon: Icon,
