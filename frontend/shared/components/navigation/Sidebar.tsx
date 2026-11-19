@@ -184,15 +184,19 @@ function Sidebar() {
             All rights reserved.
           </div>
 
-                    <div className="sidebar-footer-tagline">
+
+          <div className="sidebar-footer-tagline">
             Calculate. Conquer. Checkmate.
           </div>
 
           <a href="/legal" className="sidebar-footer-legal">
             Legal Center
           </a>
+        </div>
+      </aside>
 
       <nav className="mobile-bottom-nav">
+
         {mobileNavigation.map((item) => {
           const Icon = item.icon
 
