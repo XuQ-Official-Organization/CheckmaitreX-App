@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 
 import {
   Search,
@@ -6,7 +7,7 @@ import {
   X,
 } from 'lucide-react'
 
-import type { BattleMode } from '../../pages/PuzzleBattlePage'
+import type { BattleMode } from '../../pages/PuzzleBattlePage''
 
 type BattleMatchmakingProps = {
   mode: BattleMode
