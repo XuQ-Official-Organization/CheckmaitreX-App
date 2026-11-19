@@ -19,7 +19,6 @@ import {
   Search,
   Settings,
   Shield,
-  Swords,
   Trophy,
   User,
   UserRound,
