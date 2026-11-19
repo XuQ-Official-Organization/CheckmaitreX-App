@@ -48,6 +48,7 @@ import WatchPage from '../../watch/frontend/pages/WatchPage'
 import MorePage from '../../more/frontend/pages/MorePage'
 // SETTINGS
 import SettingsPage from '../../more/frontend/pages/SettingsPage'
+import AccountSettingsPage from '../../more/frontend/pages/AccountSettingsPage'
 // SHARED: PROFILE
 import ProfilePage, {
   ProfileRatingsPage,
