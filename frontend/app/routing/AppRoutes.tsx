@@ -46,7 +46,8 @@ import WatchPage from '../../watch/frontend/pages/WatchPage'
 
 // MORE
 import MorePage from '../../more/frontend/pages/MorePage'
-
+// SETTINGS
+import SettingsPage from '../../settings/frontend/pages/SettingsPage'
 // SHARED: PROFILE
 import ProfilePage, {
   ProfileRatingsPage,
@@ -326,12 +327,22 @@ function AppRoutes() {
           element={<WatchPage />}
         />
 
-        {/* FALLBACK */}
+        {/* MORE */}
 
-        <Route
-          path="*"
-          element={<Navigate to="/" replace />}
-        />
+<Route
+  path="more"
+  element={<MorePage />}
+/>
+
+<Route
+  path="settings"
+  element={<SettingsPage />}
+/>
+
+<Route
+  path="corporate"
+  element={<Navigate to="/more" replace />}
+/>
 
       </Route>
     </Routes>
