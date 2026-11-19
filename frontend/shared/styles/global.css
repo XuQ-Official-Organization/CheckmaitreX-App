@@ -502,7 +502,18 @@ svg {
   font-size: 9px;
   font-weight: 600;
 }
+.sidebar-footer-legal {
+  display: inline-block;
+  margin-top: 9px;
+  color: #85838b;
+  font-size: 10px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
 
+.sidebar-footer-legal:hover {
+  color: var(--cx-gold);
+}
 /* TABLET */
 
 @media (min-width: 761px) and (max-width: 1050px) {
