@@ -160,6 +160,10 @@ function AppRoutes() {
           element={<HomePage />}
         />
 
+        <Route
+            path="maitronx"
+           element={<MaitronXPage />}
+        />
         {/* PLAY */}
 
         <Route
