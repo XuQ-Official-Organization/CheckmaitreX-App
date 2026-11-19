@@ -184,11 +184,13 @@ function Sidebar() {
             All rights reserved.
           </div>
 
-          <div className="sidebar-footer-tagline">
+                    <div className="sidebar-footer-tagline">
             Calculate. Conquer. Checkmate.
           </div>
-        </div>
-      </aside>
+
+          <a href="/legal" className="sidebar-footer-legal">
+            Legal Center
+          </a>
 
       <nav className="mobile-bottom-nav">
         {mobileNavigation.map((item) => {
