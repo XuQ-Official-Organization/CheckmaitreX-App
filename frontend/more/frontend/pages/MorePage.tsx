@@ -83,7 +83,7 @@ const moreSections: MoreSection[] = [
       { label: 'Profile', description: 'View your player profile.', icon: UserRound, path: '/profile' },
       { label: 'Stats', description: 'Review your chess ratings.', icon: BarChart3, path: '/profile/ratings' },
       { label: 'Achievements', description: 'View your earned achievements.', icon: Trophy, path: '/profile/achievements' },
-      { label: 'Settings', description: 'Manage your preferences.', icon: Settings },
+      { label: 'Settings', description: 'Manage your preferences.', icon: Settings, path: '/settings' },
       { label: 'Support', description: 'Get assistance with your account.', icon: Search },
     ],
   },
