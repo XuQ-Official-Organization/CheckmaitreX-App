@@ -34,6 +34,7 @@ import PuzzleXStreakPage from '../../puzzles/frontend/pages/PuzzleXStreakPage'
 import PuzzleStormPage from '../../puzzles/frontend/pages/PuzzleStormPage'
 import PuzzleRushPage from '../../puzzles/frontend/pages/PuzzleRushPage'
 import PuzzleBattlePage from '../../puzzles/frontend/pages/PuzzleBattlePage'
+import PuzzleTurboPage from '../../puzzles/frontend/pages/PuzzleTurboPage'
 
 // LEARN
 import LearnPage from '../../learn/frontend/pages/LearnPage'
@@ -283,6 +284,11 @@ function AppRoutes() {
         path="puzzles/battle"
        element={<PuzzleBattlePage />}
        />
+
+       <Route
+          path="puzzles/turbo"
+          element={<PuzzleTurboPage />}
+        />
         
         <Route
           path="puzzles/:section"
