@@ -89,96 +89,126 @@ const navigation = [
   },
 ]
 
+const mobileNavigation = [
+  { label: 'Home', path: '/', icon: House },
+  { label: 'Puzzles', path: '/puzzles', icon: Puzzle },
+  { label: 'Learn', path: '/learn', icon: GraduationCap },
+  { label: 'Watch', path: '/watch', icon: Video },
+  { label: 'More', path: '/more', icon: AlignJustify },
+]
+
 function Sidebar() {
   return (
-    <aside className="sidebar">
-      <div className="sidebar-brand">
-        <img
-          src={checkmaitrexLogo}
-          alt="CheckmaîtréX Logo"
-          className="sidebar-brand-logo"
-        />
+    <>
+      <aside className="sidebar desktop-sidebar">
+        <div className="sidebar-brand">
+          <img
+            src={checkmaitrexLogo}
+            alt="CheckmaîtréX Logo"
+            className="sidebar-brand-logo"
+          />
 
-        <div className="sidebar-brand-text">
-          <div className="sidebar-brand-name">
-            CheckmaîtréX App
-          </div>
-
-          <div className="sidebar-brand-caption">
-            OFFICIAL WEB PLATFORM
-          </div>
-        </div>
-      </div>
-
-      <nav className="sidebar-navigation">
-        {navigation.map((section) => (
-          <div className="sidebar-section" key={section.title}>
-            <div className="sidebar-section-title">
-              {section.title}
+          <div className="sidebar-brand-text">
+            <div className="sidebar-brand-name">
+              CheckmaîtréX App
             </div>
 
-            {section.items.map((item) => {
-              const Icon = item.icon
-
-              if (item.disabled) {
-                return (
-                  <div
-                    key={item.label}
-                    className="sidebar-link disabled"
-                    aria-disabled="true"
-                    title="Not available yet"
-                  >
-                    <Icon size={18} strokeWidth={1.8} />
-                    <span>{item.label}</span>
-                  </div>
-                )
-              }
-
-              if (item.external) {
-                return (
-                  <a
-                    key={item.label}
-                    href={item.path}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="sidebar-link"
-                  >
-                    <Icon size={18} strokeWidth={1.8} />
-                    <span>{item.label}</span>
-                  </a>
-                )
-              }
-
-              return (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  end={item.path === '/'}
-                  className={({ isActive }) =>
-                    `sidebar-link${isActive ? ' active' : ''}`
-                  }
-                >
-                  <Icon size={18} strokeWidth={1.8} />
-                  <span>{item.label}</span>
-                </NavLink>
-              )
-            })}
+            <div className="sidebar-brand-caption">
+              OFFICIAL WEB PLATFORM
+            </div>
           </div>
-        ))}
+        </div>
+
+        <nav className="sidebar-navigation">
+          {navigation.map((section) => (
+            <div className="sidebar-section" key={section.title}>
+              <div className="sidebar-section-title">
+                {section.title}
+              </div>
+
+              {section.items.map((item) => {
+                const Icon = item.icon
+
+                if (item.disabled) {
+                  return (
+                    <div
+                      key={item.label}
+                      className="sidebar-link disabled"
+                      aria-disabled="true"
+                      title="Not available yet"
+                    >
+                      <Icon size={18} strokeWidth={1.8} />
+                      <span>{item.label}</span>
+                    </div>
+                  )
+                }
+
+                if (item.external) {
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.path}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="sidebar-link"
+                    >
+                      <Icon size={18} strokeWidth={1.8} />
+                      <span>{item.label}</span>
+                    </a>
+                  )
+                }
+
+                return (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    end={item.path === '/'}
+                    className={({ isActive }) =>
+                      `sidebar-link${isActive ? ' active' : ''}`
+                    }
+                  >
+                    <Icon size={18} strokeWidth={1.8} />
+                    <span>{item.label}</span>
+                  </NavLink>
+                )
+              })}
+            </div>
+          ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <div className="sidebar-footer-copyright">
+            © {new Date().getFullYear()} CheckmaîtréX App
+            <span>•</span>
+            All rights reserved.
+          </div>
+
+          <div className="sidebar-footer-tagline">
+            Calculate. Conquer. Checkmate.
+          </div>
+        </div>
+      </aside>
+
+      <nav className="mobile-bottom-nav">
+        {mobileNavigation.map((item) => {
+          const Icon = item.icon
+
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === '/'}
+              className={({ isActive }) =>
+                `mobile-nav-link${isActive ? ' active' : ''}`
+              }
+            >
+              <Icon size={20} strokeWidth={1.8} />
+              <span>{item.label}</span>
+            </NavLink>
+          )
+        })}
       </nav>
-
-      <div className="sidebar-footer">
-        <div className="sidebar-footer-copyright">
-          © {new Date().getFullYear()} CheckmaîtréX App
-          <span>•</span>
-          All rights reserved.
-        </div>
-
-        <div className="sidebar-footer-tagline">
-          Calculate. Conquer. Checkmate.
-        </div>
-      </div>
-    </aside>
+    </>
   )
 }
 
