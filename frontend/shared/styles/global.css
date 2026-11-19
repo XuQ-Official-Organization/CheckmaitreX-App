@@ -220,3 +220,36 @@
     height: 18px;
   }
 }
+
+/* SIDEBAR COPYRIGHT FOOTER */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 8px 5px;
+  border-top: 1px solid var(--cx-border);
+}
+
+.sidebar-footer-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+
+  color: #85838b;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.sidebar-footer-tagline {
+  margin-top: 5px;
+  color: var(--cx-gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+@media (max-width: 760px) {
+  .sidebar-footer {
+    display: none;
+  }
+}
