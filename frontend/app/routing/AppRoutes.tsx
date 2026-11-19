@@ -49,6 +49,7 @@ import MorePage from '../../more/frontend/pages/MorePage'
 // SETTINGS
 import SettingsPage from '../../more/frontend/pages/SettingsPage'
 import AccountSettingsPage from '../../more/frontend/pages/AccountSettingsPage'
+import LegalCenterPage from '../../more/frontend/pages/LegalCenterPage'
 // SHARED: PROFILE
 import ProfilePage, {
   ProfileRatingsPage,
@@ -331,6 +332,68 @@ function AppRoutes() {
   path="settings/account"
   element={<AccountSettingsPage />}
 />
+
+                {/* LEGAL CENTER */}
+
+        <Route
+          path="legal"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="terms"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="privacy"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="cookies"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="copyright"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="licenses"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="community-guidelines"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="fair-play"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="child-safety"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="membership-terms"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="refund-policy"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="ai-policy"
+          element={<LegalCenterPage />}
+        />
         
 <Route
   path="corporate"
