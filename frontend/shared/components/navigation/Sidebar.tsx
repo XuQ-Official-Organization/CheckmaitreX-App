@@ -5,40 +5,86 @@ import {
   Swords,
   Puzzle,
   GraduationCap,
-  AlignJustify,
   Video,
+  BookOpen,
+  Compass,
+  Dumbbell,
+  Lightbulb,
+  Eye,
+  AlignJustify,
   Users,
-  ShoppingBag,
+  Trophy,
   BarChart3,
-  Settings,
+  MessageCircle,
+  Network,
+  UserRound,
+  Award,
+  History,
+  Flame,
   Building2,
+  ShoppingBag,
+  Settings,
+  LifeBuoy,
 } from 'lucide-react'
+
+import checkmaitrexLogo from '../../assets/logos/CheckmaitreX-App-Logo.png'
 
 const navigation = [
   {
     title: 'MAIN',
     items: [
-      { label: 'Home', path: '/', icon: House },
-      { label: 'Play', path: '/play', icon: Swords },
-      { label: 'Puzzles', path: '/puzzles', icon: Puzzle },
-      { label: 'Learn', path: '/learn', icon: GraduationCap },
-      { label: 'Watch', path: '/watch', icon: Video },
+      { label: 'Home', path: '/', icon: House, disabled: false, external: false },
+      { label: 'Play', path: '/play', icon: Swords, disabled: false, external: false },
+      { label: 'Puzzles', path: '/puzzles', icon: Puzzle, disabled: false, external: false },
+      { label: 'Learn', path: '/learn', icon: GraduationCap, disabled: false, external: false },
+      { label: 'Watch', path: '/watch', icon: Video, disabled: false, external: false },
     ],
   },
   {
-    title: 'COMPETITION & COMMUNITY',
+    title: 'CHESS & TRAINING',
     items: [
-      { label: 'More', path: '/more', icon: AlignJustify },
-      { label: 'Community', path: '/community', icon: Users },
-      { label: 'Ratings', path: '/ratings', icon: BarChart3 },
+      { label: 'Analysis', path: '', icon: BookOpen, disabled: true, external: false },
+      { label: 'Opening Explorer', path: '', icon: Compass, disabled: true, external: false },
+      { label: 'Practice', path: '', icon: Dumbbell, disabled: true, external: false },
+      { label: 'Insights', path: '', icon: Lightbulb, disabled: true, external: false },
+      { label: 'Vision', path: '', icon: Eye, disabled: true, external: false },
     ],
   },
   {
-    title: 'COMPANY',
+    title: 'COMMUNITY & COMPETITION',
     items: [
-      { label: 'Corporate Management', path: '/corporate', icon: Building2 },
-      { label: 'Shop', path: '/shop', icon: ShoppingBag },
-      { label: 'Settings', path: '/settings', icon: Settings },
+      { label: 'More', path: '/more', icon: AlignJustify, disabled: false, external: false },
+      { label: 'Community', path: '', icon: Users, disabled: true, external: false },
+      { label: 'Tournaments', path: '/play/tournaments', icon: Trophy, disabled: false, external: false },
+      { label: 'Leaderboard', path: '', icon: BarChart3, disabled: true, external: false },
+      { label: 'Friends', path: '/profile/friends', icon: UserRound, disabled: false, external: false },
+      { label: 'Messages', path: '', icon: MessageCircle, disabled: true, external: false },
+      { label: 'Clubs & Teams', path: '', icon: Network, disabled: true, external: false },
+    ],
+  },
+  {
+    title: 'PLAYER CENTER',
+    items: [
+      { label: 'My Profile', path: '/profile', icon: UserRound, disabled: false, external: false },
+      { label: 'Ratings', path: '/profile/ratings', icon: BarChart3, disabled: false, external: false },
+      { label: 'Achievements', path: '/profile/achievements', icon: Award, disabled: false, external: false },
+      { label: 'Game History', path: '/profile/games', icon: History, disabled: false, external: false },
+      { label: 'Streak', path: '/streak', icon: Flame, disabled: false, external: false },
+    ],
+  },
+  {
+    title: 'PLATFORM & SERVICES',
+    items: [
+      { label: 'Corporate Management', path: '', icon: Building2, disabled: true, external: false },
+      {
+        label: 'Official Store',
+        path: 'https://checkmaitrex-official-store.pages.dev',
+        icon: ShoppingBag,
+        disabled: false,
+        external: true,
+      },
+      { label: 'Settings', path: '', icon: Settings, disabled: true, external: false },
+      { label: 'Help & Support', path: '', icon: LifeBuoy, disabled: true, external: false },
     ],
   },
 ]
@@ -47,10 +93,20 @@ function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
-        <div className="sidebar-brand-mark">C</div>
-        <div>
-          <div className="sidebar-brand-name">CheckmaîtréX</div>
-          <div className="sidebar-brand-caption">OFFICIAL PLATFORM</div>
+        <img
+          src={checkmaitrexLogo}
+          alt="CheckmaîtréX Logo"
+          className="sidebar-brand-logo"
+        />
+
+        <div className="sidebar-brand-text">
+          <div className="sidebar-brand-name">
+            CheckmaîtréX App
+          </div>
+
+          <div className="sidebar-brand-caption">
+            OFFICIAL WEB PLATFORM
+          </div>
         </div>
       </div>
 
@@ -64,6 +120,35 @@ function Sidebar() {
             {section.items.map((item) => {
               const Icon = item.icon
 
+              if (item.disabled) {
+                return (
+                  <div
+                    key={item.label}
+                    className="sidebar-link disabled"
+                    aria-disabled="true"
+                    title="Not available yet"
+                  >
+                    <Icon size={18} strokeWidth={1.8} />
+                    <span>{item.label}</span>
+                  </div>
+                )
+              }
+
+              if (item.external) {
+                return (
+                  <a
+                    key={item.label}
+                    href={item.path}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="sidebar-link"
+                  >
+                    <Icon size={18} strokeWidth={1.8} />
+                    <span>{item.label}</span>
+                  </a>
+                )
+              }
+
               return (
                 <NavLink
                   key={item.path}
@@ -73,7 +158,7 @@ function Sidebar() {
                     `sidebar-link${isActive ? ' active' : ''}`
                   }
                 >
-                  <Icon size={19} strokeWidth={1.8} />
+                  <Icon size={18} strokeWidth={1.8} />
                   <span>{item.label}</span>
                 </NavLink>
               )
@@ -86,6 +171,7 @@ function Sidebar() {
         <div className="sidebar-footer-label">
           CHECKMAÎTRÉX COMPANY
         </div>
+
         <div className="sidebar-footer-version">
           Web Platform
         </div>
