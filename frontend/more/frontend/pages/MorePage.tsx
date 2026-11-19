@@ -73,6 +73,7 @@ const moreSections: MoreSection[] = [
       { label: 'News', description: 'Stay updated with chess news.', icon: Newspaper },
       { label: 'Downloads', description: 'Access available chess resources.', icon: Download },
       { label: 'Help Center', description: 'Find help and platform information.', icon: HelpCircle },
+      { label: 'Legal Center', description: 'Review CheckmaîtréX policies and legal documents.', icon: FileText, path: '/legal' },
     ],
   },
   {
