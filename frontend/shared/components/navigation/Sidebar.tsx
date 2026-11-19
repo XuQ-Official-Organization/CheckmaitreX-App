@@ -91,6 +91,7 @@ const navigation = [
 
 const mobileNavigation = [
   { label: 'Home', path: '/', icon: House },
+  { label: 'Play', path: '/play', icon: Swords },
   { label: 'Puzzles', path: '/puzzles', icon: Puzzle },
   { label: 'Learn', path: '/learn', icon: GraduationCap },
   { label: 'Watch', path: '/watch', icon: Video },
