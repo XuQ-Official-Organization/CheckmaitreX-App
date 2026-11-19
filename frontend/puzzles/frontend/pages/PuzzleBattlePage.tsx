@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import BattleOverview from '../components/puzzle-battle/BattleOverview'
@@ -78,12 +78,6 @@ function readStats(): BattleStats {
   }
 }
 
-function getModeLabel(mode: BattleMode) {
-  if (mode === 60) return '60 Seconds'
-  if (mode === 180) return '3 Minutes'
-  return '5 Minutes'
-}
-
 function PuzzleBattlePage() {
   const navigate = useNavigate()
 
@@ -101,6 +95,24 @@ function PuzzleBattlePage() {
 
   const [stats, setStats] = useState<BattleStats>(readStats)
   const [result, setResult] = useState<BattleResultData | null>(null)
+
+  const matchRef = useRef({
+    screen,
+    mode,
+    score,
+    opponentScore,
+    mistakes,
+    opponentMistakes,
+  })
+
+  matchRef.current = {
+    screen,
+    mode,
+    score,
+    opponentScore,
+    mistakes,
+    opponentMistakes,
+  }
 
   useEffect(() => {
     try {
@@ -140,23 +152,25 @@ function PuzzleBattlePage() {
 
   const finishBattle = (
     forcedOutcome?: BattleOutcome,
-    finalMistakes = mistakes,
-    finalOpponentMistakes = opponentMistakes
+    finalMistakes = matchRef.current.mistakes,
+    finalOpponentMistakes = matchRef.current.opponentMistakes
   ) => {
-    if (screen !== 'active') return
+    const current = matchRef.current
+
+    if (current.screen !== 'active') return
 
     const outcome: BattleOutcome =
       forcedOutcome ??
-      (score > opponentScore
+      (current.score > current.opponentScore
         ? 'victory'
-        : score < opponentScore
+        : current.score < current.opponentScore
           ? 'defeat'
           : 'draw')
 
     setResult({
       outcome,
-      score,
-      opponentScore,
+      score: current.score,
+      opponentScore: current.opponentScore,
       mistakes: finalMistakes,
       opponentMistakes: finalOpponentMistakes,
     })
@@ -166,19 +180,25 @@ function PuzzleBattlePage() {
         ...previous,
         highestBattleScore: Math.max(
           previous.highestBattleScore,
-          score
+          current.score
         ),
         totalWins: previous.totalWins + (outcome === 'victory' ? 1 : 0),
         totalDraws: previous.totalDraws + (outcome === 'draw' ? 1 : 0),
         totalLosses: previous.totalLosses + (outcome === 'defeat' ? 1 : 0),
       }
 
-      if (mode === 60) {
-        next.best60Score = Math.max(previous.best60Score, score)
-      } else if (mode === 180) {
-        next.best3MinuteScore = Math.max(previous.best3MinuteScore, score)
+      if (current.mode === 60) {
+        next.best60Score = Math.max(previous.best60Score, current.score)
+      } else if (current.mode === 180) {
+        next.best3MinuteScore = Math.max(
+          previous.best3MinuteScore,
+          current.score
+        )
       } else {
-        next.best5MinuteScore = Math.max(previous.best5MinuteScore, score)
+        next.best5MinuteScore = Math.max(
+          previous.best5MinuteScore,
+          current.score
+        )
       }
 
       return next
