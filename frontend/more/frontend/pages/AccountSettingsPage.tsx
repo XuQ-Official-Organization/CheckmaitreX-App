@@ -420,7 +420,23 @@ function AccountSettingsPage() {
             />
           </div>
         </section>
+        <section className="cmx-account-section">
+          <SectionHeading
+            icon={FileText}
+            title="Legal & Policies"
+            description="Review the rules, policies, and legal information for CheckmaîtréX."
+          />
 
+          <div className="cmx-account-panel">
+            <ActionRow
+              icon={FileText}
+              title="Legal Center"
+              description="View Terms of Service, Privacy Policy, and other legal documents."
+              actionLabel="View"
+              onClick={() => navigate('/legal')}
+            />
+          </div>
+        </section>
         <section className="cmx-account-section cmx-account-control-section">
           <SectionHeading
             icon={LockKeyhole}
