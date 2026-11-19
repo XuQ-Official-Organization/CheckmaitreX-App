@@ -152,6 +152,21 @@ function Sidebar() {
               return (
                 <NavLink
                   key={item.path}
+                  to={item.path}
+                  end={item.path === '/'}
+                  className={({ isActive }) =>
+                    `sidebar-link${isActive ? ' active' : ''}`
+                  }
+                >
+                  <Icon size={18} strokeWidth={1.8} />
+                  <span>{item.label}</span>
+                </NavLink>
+              )
+            })}
+          </div>
+        ))}
+      </nav>
+
       <div className="sidebar-footer">
         <div className="sidebar-footer-copyright">
           © {new Date().getFullYear()} CheckmaîtréX App
@@ -163,3 +178,8 @@ function Sidebar() {
           Calculate. Conquer. Checkmate.
         </div>
       </div>
+    </aside>
+  )
+}
+
+export default Sidebar
