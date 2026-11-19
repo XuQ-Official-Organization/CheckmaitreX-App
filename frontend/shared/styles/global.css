@@ -409,3 +409,125 @@ svg {
     min-width: 53px;
   }
 }
+ 
+/* =====================================================
+   8. UPDATED DESKTOP SIDEBAR
+===================================================== */
+
+@media (min-width: 1051px) {
+  .sidebar {
+    width: 270px;
+    padding: 20px 14px 14px;
+  }
+
+  .app-main {
+    margin-left: 270px;
+  }
+}
+
+.sidebar-brand {
+  flex-shrink: 0;
+  gap: 11px;
+  padding: 0 8px 18px;
+}
+
+.sidebar-brand-logo {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.sidebar-brand-text {
+  min-width: 0;
+}
+
+.sidebar-brand-name {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.sidebar-brand-caption {
+  font-size: 7px;
+  letter-spacing: 1.2px;
+}
+
+.sidebar-navigation {
+  gap: 17px;
+  padding-top: 19px;
+}
+
+.sidebar-section {
+  gap: 3px;
+}
+
+.sidebar-section-title {
+  margin-bottom: 5px;
+  font-size: 8px;
+  letter-spacing: 1.1px;
+}
+
+.sidebar-link {
+  min-height: 37px;
+  padding: 0 11px;
+  gap: 11px;
+  font-size: 11px;
+  border-radius: 8px;
+}
+
+.sidebar-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sidebar-footer {
+  flex-shrink: 0;
+  margin-top: 18px;
+  padding: 14px 8px 5px;
+}
+
+.sidebar-footer-copyright {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  color: #85838b;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.sidebar-footer-tagline {
+  margin-top: 5px;
+  color: var(--cx-gold);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* TABLET */
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .sidebar {
+    width: 225px;
+  }
+
+  .app-main {
+    margin-left: 225px;
+  }
+}
+
+/* COMPACT TABLET */
+
+@media (min-width: 601px) and (max-width: 760px) {
+  .sidebar {
+    width: 72px;
+  }
+
+  .app-main {
+    margin-left: 72px;
+  }
+
+  .sidebar-brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+}
