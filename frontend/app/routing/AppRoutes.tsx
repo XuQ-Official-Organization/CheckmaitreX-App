@@ -160,23 +160,6 @@ function AppRoutes() {
           element={<HomePage />}
         />
 
-        {/* MORE */}
-
-        <Route
-          path="more"
-          element={<MorePage />}
-        />
-
-        <Route
-          path="corporate"
-          element={<Navigate to="/more" replace />}
-        />
-
-        <Route
-           path="maitronx"
-          element={<MaitronXPage />}
-         />
-
         {/* PLAY */}
 
         <Route
