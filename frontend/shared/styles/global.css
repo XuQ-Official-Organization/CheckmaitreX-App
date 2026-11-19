@@ -621,3 +621,53 @@ svg {
     height: 19px;
   }
 }
+/* =====================================================
+   10. CHECKMAÎTRÉX PREMIUM MOTION SYSTEM
+===================================================== */
+
+:root {
+  --cx-motion-fast: 140ms;
+  --cx-motion-standard: 180ms;
+  --cx-motion-slow: 240ms;
+
+  --cx-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* PAGE ENTRANCE */
+
+@keyframes cx-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* APPLY TO NEWLY MOUNTED PAGES */
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-main > * {
+    animation:
+      cx-page-enter
+      var(--cx-motion-standard)
+      var(--cx-motion-ease)
+      both;
+  }
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
