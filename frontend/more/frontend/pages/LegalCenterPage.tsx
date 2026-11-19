@@ -792,7 +792,7 @@ function LegalCenterPage({ initialSlug }: LegalCenterPageProps) {
 
         <footer className="cmx-legal-footer">
           <p>
-            © 2026 XûQ · CheckmaîtréX. All rights reserved.
+            © 2026 XûQ · CheckmaîtréX • All rights reserved.
           </p>
           <p>
             These draft policies do not replace legal advice or approval.
