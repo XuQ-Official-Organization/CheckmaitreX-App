@@ -238,29 +238,62 @@ function createLoadingScene() {
   }
 }
 
+// Artificial loading duration
+
+function getLoadingDurationSeconds() {
+  const storageKey = 'checkmaitrex-loading-attempt'
+
+  try {
+    const previousAttempt = Number(
+      window.localStorage.getItem(storageKey) || '0',
+    )
+
+    const attempt = Number.isFinite(previousAttempt)
+      ? Math.max(0, Math.floor(previousAttempt)) + 1
+      : 1
+
+    window.localStorage.setItem(
+      storageKey,
+      String(attempt),
+    )
+
+    if (attempt <= 10) {
+      return attempt
+    }
+
+    return Math.floor(Math.random() * 10) + 1
+  } catch {
+    return 1
+  }
+}
+
 const stopLoadingScene = createLoadingScene()
+const loadingDuration = getLoadingDurationSeconds()
+
+// Startup application
 
 function StartupApp() {
   useEffect(() => {
     const loader = document.getElementById('app-loader')
 
-    const frame = window.requestAnimationFrame(() => {
+    const loadingTimer = window.setTimeout(() => {
       loader?.classList.add('is-hidden')
-    })
 
-    const timeout = window.setTimeout(() => {
-      loader?.remove()
-      stopLoadingScene()
-    }, 340)
+      window.setTimeout(() => {
+        loader?.remove()
+        stopLoadingScene()
+      }, 340)
+    }, loadingDuration * 1000)
 
     return () => {
-      window.cancelAnimationFrame(frame)
-      window.clearTimeout(timeout)
+      window.clearTimeout(loadingTimer)
     }
   }, [])
 
   return <App />
 }
+
+// Render application
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
