@@ -326,6 +326,32 @@
           transform: none;
         }
       }
+
+      html:has(#app-loader),
+      body:has(#app-loader) {
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+      }
+
+      #app-loader {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+        touch-action: none !important;
+      }
+
+      #app-loader .loader-bottom {
+        position: absolute;
+        right: 18px;
+        bottom: max(22px, env(safe-area-inset-bottom));
+        left: 18px;
+        pointer-events: none;
+      }
+
     </style>
   </head>
 
