@@ -164,6 +164,7 @@
 
 .cx-home .cx-icon-button {
   position: relative;
+  cursor: pointer;
 
   display: grid;
   place-items: center;
@@ -329,6 +330,7 @@
 
 .cx-home .cx-text-link {
   display: inline-flex;
+  cursor: pointer;
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
@@ -487,6 +489,48 @@
 .cx-home .cx-orange .cx-feature-top {
   color: #e6a15e;
 }
+ 
+.cx-home .cx-carousel-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.cx-home .cx-carousel-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #55535a;
+  cursor: pointer;
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cx-home .cx-carousel-dot.active {
+  width: 22px;
+  background: var(--cx-gold);
+}
+
+.cx-home .cx-carousel-dot:focus-visible,
+.cx-home .cx-icon-button:focus-visible,
+.cx-home .cx-text-link:focus-visible,
+.cx-home .cx-avatar:focus-visible {
+  outline: 2px solid var(--cx-gold-light);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-home .cx-carousel-dot {
+    transition: none;
+  }
+}
+
 
 /* -------------------------
    9. RATINGS
