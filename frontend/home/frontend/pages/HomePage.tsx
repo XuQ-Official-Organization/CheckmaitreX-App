@@ -384,52 +384,29 @@ function RatingIcon({ name }: { name: string }) {
         </div>
 
         <div className="cx-top-actions">
+          <div className="cx-standard-actions" aria-label="Home quick actions">
+            <button className="cx-icon-button" aria-label="Notifications" type="button" onClick={() => navigate('/notifications')}><Bell size={19} /></button>
+            <button className="cx-icon-button" aria-label="Search" type="button" onClick={() => navigate('/search')}><Search size={19} /></button>
+            <button className="cx-icon-button" aria-label="Open CheckmaîtréX Official Store" type="button" onClick={() => window.open('https://checkmaitrex-official-store.pages.dev', '_blank', 'noopener,noreferrer')}><Store size={19} /></button>
+            <a className="cx-icon-button" href="https://checkmaitrex-chess-club.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open CheckmaîtréX Chess Club (opens in a new tab)" title="CheckmaîtréX Chess Club"><UsersRound size={19} aria-hidden="true" /></a>
+            <a className="cx-icon-button" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open CheckmaîtréX Chess Academy (opens in a new tab)" title="CheckmaîtréX Chess Academy"><GraduationCap size={19} aria-hidden="true" /></a>
+          </div>
           <div className="cx-command-dock">
-            <button
-              type="button"
-              className={`cx-command-trigger ${isCommandDockOpen ? 'is-open' : ''}`}
-              aria-label="Open Home command dock"
-              aria-expanded={isCommandDockOpen}
-              aria-controls="cx-home-command-panel"
-              onClick={() => setIsCommandDockOpen((open) => !open)}
-            >
-              <Grid2X2 size={18} aria-hidden="true" />
-              <span>TOOLS</span>
-              <ChevronDown size={14} aria-hidden="true" />
+            <button type="button" className={`cx-command-trigger ${isCommandDockOpen ? 'is-open' : ''}`} aria-label="Open Home command dock" aria-expanded={isCommandDockOpen} aria-controls="cx-home-command-panel" onClick={() => setIsCommandDockOpen((open) => !open)}>
+              <Grid2X2 size={18} aria-hidden="true" /><span>TOOLS</span><ChevronDown size={14} aria-hidden="true" />
             </button>
-
             {isCommandDockOpen && (
               <div className="cx-command-panel" id="cx-home-command-panel" role="group" aria-label="Home tools">
                 <div className="cx-command-panel-heading">
-                  <div>
-                    <span>QUICK ACCESS</span>
-                    <strong>Command Dock</strong>
-                  </div>
-                  <button
-                    type="button"
-                    className="cx-command-close"
-                    aria-label="Close command dock"
-                    onClick={() => setIsCommandDockOpen(false)}
-                  >
-                    ×
-                  </button>
+                  <div><span>QUICK ACCESS</span><strong>Command Dock</strong></div>
+                  <button type="button" className="cx-command-close" aria-label="Close command dock" onClick={() => setIsCommandDockOpen(false)}>×</button>
                 </div>
                 <div className="cx-command-grid">
-                  <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); navigate('/notifications') }}>
-                    <Bell size={19} /><span>Notifications</span>
-                  </button>
-                  <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); navigate('/search') }}>
-                    <Search size={19} /><span>Search</span>
-                  </button>
-                  <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); window.open('https://checkmaitrex-official-store.pages.dev', '_blank', 'noopener,noreferrer') }}>
-                    <Store size={19} /><span>Official Store</span>
-                  </button>
-                  <a className="cx-command-item" href="https://checkmaitrex-chess-club.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}>
-                    <UsersRound size={19} /><span>Chess Club</span>
-                  </a>
-                  <a className="cx-command-item" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}>
-                    <GraduationCap size={19} /><span>Chess Academy</span>
-                  </a>
+                  <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); navigate('/notifications') }}><Bell size={19} /><span>Notifications</span></button>
+                  <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); navigate('/search') }}><Search size={19} /><span>Search</span></button>
+                  <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); window.open('https://checkmaitrex-official-store.pages.dev', '_blank', 'noopener,noreferrer') }}><Store size={19} /><span>Official Store</span></button>
+                  <a className="cx-command-item" href="https://checkmaitrex-chess-club.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}><UsersRound size={19} /><span>Chess Club</span></a>
+                  <a className="cx-command-item" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}><GraduationCap size={19} /><span>Chess Academy</span></a>
                 </div>
               </div>
             )}
