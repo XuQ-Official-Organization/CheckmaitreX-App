@@ -2058,10 +2058,12 @@
   .cx-home .cx-command-dock { display: block; }
 }
 
-/* Fallback for browsers without container-query support. */
-@media (max-width: 680px) {
-  .cx-home .cx-standard-actions { display: none; }
-  .cx-home .cx-command-dock { display: block; }
+/* Viewport fallback only for browsers that do not support container queries. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 680px) {
+    .cx-home .cx-standard-actions { display: none; }
+    .cx-home .cx-command-dock { display: block; }
+  }
 }
 
 /* Compact header only while the Command Dock is active on narrow screens. */
