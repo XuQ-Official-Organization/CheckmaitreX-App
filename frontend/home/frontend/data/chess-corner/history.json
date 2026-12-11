@@ -21,21 +21,21 @@
     },
     {
       "id": "history-003",
-      "monthDay": "05-21",
+      "monthDay": "06-22",
       "year": 1837,
       "title": "Paul Morphy was born",
       "detail": "Morphy became one of the strongest players of the nineteenth century and is remembered for his attacking play.",
-      "sourceTitle": "Encyclopaedia Britannica — Paul Morphy",
-      "sourceUrl": "https://www.britannica.com/biography/Paul-Morphy"
+      "sourceTitle": "American National Biography — Paul Morphy",
+      "sourceUrl": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570495266"
     },
     {
       "id": "history-004",
-      "monthDay": "06-02",
+      "monthDay": "08-17",
       "year": 1911,
       "title": "Mikhail Botvinnik was born",
       "detail": "Botvinnik was a three-time World Champion and a major influence on the Soviet chess school.",
-      "sourceTitle": "Encyclopaedia Britannica — Mikhail Botvinnik",
-      "sourceUrl": "https://www.britannica.com/biography/Mikhail-Botvinnik"
+      "sourceTitle": "WorldCat — Mikhail Botvinnik authority record",
+      "sourceUrl": "https://entities.oclc.org/worldcat/entity/E39PBJk8YK4CYMXCPXcWtwjKVC.html"
     },
     {
       "id": "history-005",
@@ -66,7 +66,7 @@
     },
     {
       "id": "history-008",
-      "monthDay": "12-17",
+      "monthDay": "11-30",
       "year": 1990,
       "title": "Magnus Carlsen was born",
       "detail": "The Norwegian grandmaster became World Champion in 2013 and later reached the highest classical rating recorded at the time.",
