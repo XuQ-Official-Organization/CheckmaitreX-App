@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "tip-001",
+      "text": "Before choosing a move, ask what your opponent is threatening. A good move solves your problem as well as creating one."
+    },
+    {
+      "id": "tip-002",
+      "text": "Use the checks, captures, and threats scan for both sides before committing to a move."
+    },
+    {
+      "id": "tip-003",
+      "text": "Develop your minor pieces toward useful squares before starting a premature attack."
+    },
+    {
+      "id": "tip-004",
+      "text": "When you are ahead in material, look for safe exchanges that reduce your opponent’s counterplay."
+    },
+    {
+      "id": "tip-005",
+      "text": "Improve your least active piece. Often the best plan is to make your worst piece useful."
+    },
+    {
+      "id": "tip-006",
+      "text": "Do not assume a capture is safe. Calculate your opponent’s strongest reply before taking material."
+    },
+    {
+      "id": "tip-007",
+      "text": "In the opening, fight for the centre, develop efficiently, and get your king safe."
+    },
+    {
+      "id": "tip-008",
+      "text": "When calculating a forcing line, stop at the position after the sequence and reassess threats for both sides."
+    },
+    {
+      "id": "tip-009",
+      "text": "Before moving a pawn, consider which squares it will no longer control. Pawn moves create lasting weaknesses."
+    },
+    {
+      "id": "tip-010",
+      "text": "In rook endgames, activity matters: look for checks, passed-pawn support, and ways to activate your rook."
+    }
+  ]
+}
