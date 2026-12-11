@@ -1,5 +1,5 @@
 import { playerProfile } from '../../../shared/data/playerProfile'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
@@ -201,6 +201,15 @@ function RatingIcon({ name }: { name: string }) {
   const navigate = useNavigate() 
   const featureTrackRef = useRef<HTMLDivElement>(null)
   const [featureIndex, setFeatureIndex] = useState(0)
+  const [currentTime, setCurrentTime] = useState(() => new Date())
+
+  useEffect(() => {
+    const clock = window.setInterval(() => {
+      setCurrentTime(new Date())
+    }, 60_000)
+
+    return () => window.clearInterval(clock)
+  }, [])
   const [savedProfile] = useState<{
     accountName?: string
     username?: string
@@ -240,6 +249,41 @@ function RatingIcon({ name }: { name: string }) {
     savedProfile.accountName?.trim() ||
     savedProfile.username?.trim() ||
     playerProfile.accountName
+
+  const welcomeName =
+    (savedProfile.accountName?.trim() &&
+      savedProfile.accountName.trim() !== 'Player Name'
+      ? savedProfile.accountName.trim()
+      : '') ||
+    savedProfile.username?.trim() ||
+    (playerProfile.accountName !== 'Player Name'
+      ? playerProfile.accountName
+      : 'Chess Player')
+
+  const hour = currentTime.getHours()
+  const welcomeGreeting =
+    hour >= 5 && hour < 12
+      ? 'Good morning'
+      : hour >= 12 && hour < 17
+        ? 'Good afternoon'
+        : hour >= 17 && hour < 21
+          ? 'Good evening'
+          : 'Welcome, night owl'
+
+  const welcomeMessage =
+    hour >= 5 && hour < 12
+      ? 'Start your day with a smart move.'
+      : hour >= 12 && hour < 17
+        ? 'Take a moment to sharpen your game.'
+        : hour >= 17 && hour < 21
+          ? 'Your next great move starts here.'
+          : 'A quiet moment for a sharper game.'
+
+  const welcomeDate = new Intl.DateTimeFormat(undefined, {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).format(currentTime)
 
   const verifiedTitle =
     playerProfile.chessTitle &&
@@ -391,6 +435,20 @@ function RatingIcon({ name }: { name: string }) {
       </header>
        <main className="cx-main-content">
   <section className="cx-section">
+    <section className="cx-welcome-card" aria-label="Personalized welcome">
+      <div className="cx-welcome-copy">
+        <span className="cx-welcome-date">{welcomeDate}</span>
+        <h1>
+          {welcomeGreeting}, <span>{welcomeName}</span>
+        </h1>
+        <p>{welcomeMessage}</p>
+      </div>
+      <div className="cx-welcome-emblem" aria-hidden="true">
+        <span>♞</span>
+        <small>MAKE YOUR NEXT MOVE</small>
+      </div>
+    </section>
+
     <MaitronXAssistant homepageMode />
 
 <div
