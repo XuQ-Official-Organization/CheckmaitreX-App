@@ -19,6 +19,7 @@ import {
   Crown,
   Swords,
   CircleUserRound,
+  UsersRound,
 } from 'lucide-react'
 
 const features = [
@@ -366,6 +367,26 @@ function RatingIcon({ name }: { name: string }) {
 >
   <Store size={19} />
 </button>
+<a
+  className="cx-icon-button"
+  href="https://checkmaitrex-chess-club.pages.dev"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Open CheckmaîtréX Chess Club (opens in a new tab)"
+  title="CheckmaîtréX Chess Club"
+>
+  <UsersRound size={19} aria-hidden="true" />
+</a>
+<a
+  className="cx-icon-button"
+  href="https://checkmaitrex-chess-academy.pages.dev"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Open CheckmaîtréX Chess Academy (opens in a new tab)"
+  title="CheckmaîtréX Chess Academy"
+>
+  <GraduationCap size={19} aria-hidden="true" />
+</a>
 </div>
       </header>
        <main className="cx-main-content">
