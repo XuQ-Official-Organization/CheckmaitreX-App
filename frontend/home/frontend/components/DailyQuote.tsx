@@ -19,6 +19,37 @@ type DailyQuoteState = {
   histories: Record<string, CategoryHistory>
 }
 
+function isCategoryHistory(value: unknown): value is CategoryHistory {
+  if (!value || typeof value !== 'object') return false
+
+  const history = value as Record<string, unknown>
+
+  return (
+    Array.isArray(history.remainingIds) &&
+    history.remainingIds.every(Number.isInteger) &&
+    Array.isArray(history.usedIds) &&
+    history.usedIds.every(Number.isInteger) &&
+    Number.isInteger(history.cycle)
+  )
+}
+
+function isDailyQuoteState(value: unknown): value is DailyQuoteState {
+  if (!value || typeof value !== 'object') return false
+
+  const state = value as Record<string, unknown>
+
+  return (
+    state.version === 1 &&
+    typeof state.lastDate === 'string' &&
+    typeof state.lastCategoryId === 'string' &&
+    Number.isInteger(state.lastQuoteId) &&
+    !!state.histories &&
+    typeof state.histories === 'object' &&
+    !Array.isArray(state.histories) &&
+    Object.values(state.histories).every(isCategoryHistory)
+  )
+}
+
 function shuffle<T>(items: T[]): T[] {
   const result = [...items]
 
@@ -130,8 +161,12 @@ function getDailyQuote(): ChessQuote | null {
   try {
     const savedText = localStorage.getItem(STORAGE_KEY)
 
-    let state: DailyQuoteState = savedText
+    const parsedState: unknown = savedText
       ? JSON.parse(savedText)
+      : null
+
+    let state: DailyQuoteState = isDailyQuoteState(parsedState)
+      ? parsedState
       : {
           version: 1,
           lastDate: '',
@@ -156,7 +191,8 @@ function getDailyQuote(): ChessQuote | null {
 
     let usedIds = (previousHistory?.usedIds ?? [])
       .filter((id) => currentIds.includes(id))
-        let remainingIds = (previousHistory?.remainingIds ?? [])
+
+    let remainingIds = (previousHistory?.remainingIds ?? [])
       .filter((id) => currentIds.includes(id))
 
     let cycle = previousHistory?.cycle ?? 0
