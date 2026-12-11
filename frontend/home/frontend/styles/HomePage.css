@@ -1890,6 +1890,7 @@
 .cx-home .cx-topbar {
   position: relative;
   z-index: 30;
+  container-type: inline-size;
 }
 
 .cx-home .cx-top-actions {
@@ -1897,7 +1898,14 @@
   min-width: 0;
 }
 
+.cx-home .cx-standard-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .cx-home .cx-command-dock {
+  display: none;
   position: relative;
 }
 
@@ -2043,7 +2051,20 @@
   background: rgba(217, 180, 91, 0.09);
 }
 
-/* Single-row identity + dock across phone, tablet and desktop widths. */
+/* Retain the original visible buttons while the header has enough room.
+   Use the dock only when the available header width becomes constrained. */
+@container (max-width: 680px) {
+  .cx-home .cx-standard-actions { display: none; }
+  .cx-home .cx-command-dock { display: block; }
+}
+
+/* Fallback for browsers without container-query support. */
+@media (max-width: 680px) {
+  .cx-home .cx-standard-actions { display: none; }
+  .cx-home .cx-command-dock { display: block; }
+}
+
+/* Compact header only while the Command Dock is active on narrow screens. */
 @media (max-width: 480px) {
   .cx-home .cx-topbar {
     flex-wrap: nowrap;
