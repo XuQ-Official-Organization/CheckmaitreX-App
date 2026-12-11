@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
+import { getDailyChessCornerContent } from '../lib/chessCornerContent'
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
 import '../styles/HomePage.css'
 import {
@@ -122,27 +123,6 @@ const games = [
 ]
 
 
-const chessCornerFacts = [
-  'A knight is the only chess piece that can jump over other pieces.',
-  'A queen combines the movement of a rook and a bishop.',
-  'Castling is the only move in chess where two pieces move at once.',
-  'A pawn may capture en passant only immediately after an opposing pawn advances two squares.',
-  'A stalemate is a draw: the player to move has no legal move but is not in check.',
-]
-const chessCornerTips = [
-  'Before moving, check your opponent’s threats. Then look for checks, captures, and attacks.',
-  'Develop your minor pieces before bringing your queen out early.',
-  'When you are ahead in material, consider simplifying with safe exchanges.',
-  'Improve your worst-placed piece before launching an attack.',
-  'Before you release a move, ask: what changed, and what can my opponent do now?',
-]
-const chessHistoryHighlights = [
-  { year: '1886', title: 'The first official World Championship', detail: 'Wilhelm Steinitz defeated Johannes Zukertort in the match widely recognized as the first official World Championship.' },
-  { year: '1972', title: 'A landmark world title match', detail: 'Bobby Fischer defeated Boris Spassky in Reykjavik to become World Champion.' },
-  { year: '1985', title: 'A new generation takes the crown', detail: 'Garry Kasparov defeated Anatoly Karpov to become the youngest World Champion at the time.' },
-  { year: '2000', title: 'A changing of the guard', detail: 'Vladimir Kramnik defeated Garry Kasparov in their World Championship match.' },
-]
-
 function RatingIcon({ name }: { name: string }) {
   const common = {
     width: 25,
@@ -234,6 +214,7 @@ function RatingIcon({ name }: { name: string }) {
   const [chessCornerIndex, setChessCornerIndex] = useState(0)
   const [isCommandDockOpen, setIsCommandDockOpen] = useState(false)
   const [currentTime, setCurrentTime] = useState(() => new Date())
+  const chessCornerContent = getDailyChessCornerContent(currentTime)
 
   useEffect(() => {
     const clock = window.setInterval(() => {
@@ -725,9 +706,9 @@ function RatingIcon({ name }: { name: string }) {
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Fact</h3>
-                <p>{chessCornerFacts[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessCornerFacts.length]}</p>
+                <p>{chessCornerContent.fact.text}</p>
               </div>
-              <span className="cx-corner-card-footnote">A fresh fact every day</span>
+              <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>
             </article>
 
             <article className="cx-corner-card cx-corner-history">
@@ -736,12 +717,12 @@ function RatingIcon({ name }: { name: string }) {
                 <CalendarDays size={22} aria-hidden="true" />
               </div>
               <div className="cx-corner-card-copy">
-                <span className="cx-corner-year">{chessHistoryHighlights[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessHistoryHighlights.length].year}</span>
+                <span className="cx-corner-year">{chessCornerContent.history.year}</span>
                 <h3>Today in Chess</h3>
-                <strong>{chessHistoryHighlights[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessHistoryHighlights.length].title}</strong>
-                <p>{chessHistoryHighlights[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessHistoryHighlights.length].detail}</p>
+                <strong>{chessCornerContent.history.title}</strong>
+                <p>{chessCornerContent.history.detail}</p>
               </div>
-              <span className="cx-corner-card-footnote">A rotating look at chess history</span>
+              <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>
             </article>
 
             <article className="cx-corner-card cx-corner-tip">
@@ -751,7 +732,7 @@ function RatingIcon({ name }: { name: string }) {
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Tip of the Day</h3>
-                <p>{chessCornerTips[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessCornerTips.length]}</p>
+                <p>{chessCornerContent.tip.text}</p>
               </div>
               <span className="cx-corner-card-footnote">Small habits. Stronger decisions.</span>
             </article>
