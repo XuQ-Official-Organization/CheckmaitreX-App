@@ -1707,3 +1707,141 @@
     font-size: 16px;
   }
 }
+
+
+/* Dynamic welcome banner — Home frontend only. */
+.cx-home .cx-welcome-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  margin-bottom: 22px;
+  padding: clamp(20px, 3vw, 32px);
+  overflow: hidden;
+  border: 1px solid rgba(217, 180, 91, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 88% 50%, rgba(217, 180, 91, 0.16), transparent 34%),
+    linear-gradient(115deg, #191817 0%, #111114 58%, #1d1912 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.cx-home .cx-welcome-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.cx-home .cx-welcome-date {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--cx-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.cx-home .cx-welcome-card h1 {
+  margin: 0;
+  color: var(--cx-text);
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 750;
+  line-height: 1.18;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.cx-home .cx-welcome-card h1 span {
+  color: var(--cx-gold-light);
+}
+
+.cx-home .cx-welcome-card p {
+  margin: 10px 0 0;
+  color: var(--cx-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.cx-home .cx-welcome-emblem {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 112px;
+  color: rgba(232, 199, 125, 0.82);
+}
+
+.cx-home .cx-welcome-emblem > span {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 7vw, 76px);
+  line-height: 1;
+  text-shadow: 0 5px 24px rgba(217, 180, 91, 0.2);
+}
+
+.cx-home .cx-welcome-emblem small {
+  color: var(--cx-gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-welcome-card {
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 19px 16px;
+    border-radius: 15px;
+  }
+
+  .cx-home .cx-welcome-date {
+    margin-bottom: 7px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .cx-home .cx-welcome-card h1 {
+    font-size: clamp(20px, 5.5vw, 27px);
+  }
+
+  .cx-home .cx-welcome-card p {
+    max-width: 28ch;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .cx-home .cx-welcome-emblem {
+    min-width: 56px;
+  }
+
+  .cx-home .cx-welcome-emblem > span {
+    font-size: 48px;
+  }
+
+  .cx-home .cx-welcome-emblem small {
+    max-width: 58px;
+    font-size: 6px;
+    letter-spacing: 0.7px;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 350px) {
+  .cx-home .cx-welcome-card {
+    padding: 16px 13px;
+  }
+
+  .cx-home .cx-welcome-emblem {
+    min-width: 42px;
+  }
+
+  .cx-home .cx-welcome-emblem > span {
+    font-size: 38px;
+  }
+}
