@@ -1519,3 +1519,191 @@
     flex: 0 0 40px;
   }
 }
+
+
+/* =====================================================
+   RESPONSIVE HOME HEADER AND CONTENT SAFEGUARDS
+===================================================== */
+
+.cx-home,
+.cx-home .cx-topbar,
+.cx-home .cx-main-content,
+.cx-home .cx-section {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cx-home .cx-topbar {
+  flex-wrap: nowrap;
+}
+
+.cx-home .cx-user-area,
+.cx-home .cx-user-details,
+.cx-home .cx-player-name-line {
+  min-width: 0;
+}
+
+.cx-home .cx-player-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cx-home .cx-top-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(3px, 0.8vw, 8px);
+  min-width: 0;
+}
+
+.cx-home .cx-top-actions .cx-icon-button {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+/* Tablet content beside the desktop sidebar needs a two-row header. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .cx-home .cx-topbar {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 20px;
+  }
+
+  .cx-home .cx-user-area,
+  .cx-home .cx-top-actions {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}
+
+/* At narrow phone widths, keep identity and actions on separate rows. */
+@media (max-width: 480px) {
+  .cx-home .cx-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    min-height: 0;
+    padding: 12px clamp(12px, 3.5vw, 16px);
+  }
+
+  .cx-home .cx-user-area {
+    flex: 1 1 100%;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .cx-home .cx-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .cx-home .cx-user-details {
+    flex: 1 1 auto;
+    width: 0;
+  }
+
+  .cx-home .cx-player-name-line {
+    gap: 6px;
+  }
+
+  .cx-home .cx-player-title {
+    font-size: 9px;
+  }
+
+  .cx-home .cx-player-name {
+    font-size: 12px;
+  }
+
+  .cx-home .cx-top-actions {
+    flex: 1 1 100%;
+    width: 100%;
+    justify-content: flex-end;
+    gap: clamp(3px, 1.2vw, 6px);
+  }
+
+  .cx-home .cx-top-actions .cx-icon-button {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .cx-home .cx-main-content {
+    padding: 20px 14px 30px;
+  }
+
+  .cx-home .cx-section-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .cx-home .cx-section-heading > div {
+    min-width: 0;
+  }
+
+  .cx-home .cx-text-link {
+    max-width: 100%;
+    white-space: nowrap;
+  }
+
+  .cx-home .cx-game-row {
+    gap: 8px;
+    padding: 11px 10px;
+  }
+
+  .cx-home .cx-game-opponent {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .cx-home .cx-game-rating {
+    flex: 0 0 auto;
+  }
+
+  .cx-home .cx-daily-quote-card {
+    padding: 18px 15px;
+  }
+
+  .cx-home .cx-daily-quote-heading {
+    min-width: 0;
+  }
+
+  .cx-home .cx-daily-quote-footer {
+    flex-wrap: wrap;
+  }
+
+  .cx-home .cx-home-footer {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Extra narrow devices retain usable tap targets without clipping actions. */
+@media (max-width: 350px) {
+  .cx-home .cx-topbar {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .cx-home .cx-top-actions {
+    gap: 3px;
+  }
+
+  .cx-home .cx-top-actions .cx-icon-button {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .cx-home .cx-overline {
+    letter-spacing: 1px;
+  }
+
+  .cx-home .cx-section-heading h2 {
+    font-size: 16px;
+  }
+}
