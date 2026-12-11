@@ -752,12 +752,35 @@ body {
   }
 
   .mobile-nav-link {
+    display: flex;
     flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
     min-width: 0;
     max-width: none;
     height: 54px;
     padding: 3px 2px;
+    border-radius: 9px;
+    color: #85838b;
     font-size: clamp(8px, 1.7vw, 10px);
+    font-weight: 600;
+  }
+
+  .mobile-nav-link svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-link.active {
+    color: var(--cx-gold-light);
+    background: rgba(217, 180, 91, 0.09);
+  }
+
+  .mobile-nav-link.active svg {
+    color: var(--cx-gold);
   }
 
   .mobile-nav-link span {
