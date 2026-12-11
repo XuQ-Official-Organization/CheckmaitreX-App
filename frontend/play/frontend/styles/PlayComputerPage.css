@@ -605,3 +605,15 @@
     height: 37px;
   }
 }
+
+
+/* Keep fixed game controls clear of the app-wide compact navigation. */
+@media (max-width: 760px) {
+  .cx-computer-page {
+    padding-bottom: calc(246px + env(safe-area-inset-bottom));
+  }
+
+  .cx-computer-bottom {
+    bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+}
