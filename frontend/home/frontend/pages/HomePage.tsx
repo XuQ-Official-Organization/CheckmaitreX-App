@@ -376,6 +376,9 @@ function RatingIcon({ name }: { name: string }) {
   className="cx-feature-track"
   ref={featureTrackRef}
   onScroll={updateFeatureIndex}
+  role="region"
+  aria-label="Home training and play shortcuts"
+  tabIndex={0}
 >
 {features.map((feature) => {
   const Icon = feature.icon
@@ -408,6 +411,7 @@ function RatingIcon({ name }: { name: string }) {
               <button
                 key={feature.title}
                 className={`cx-carousel-dot ${featureIndex === index ? 'active' : ''}`}
+                type="button"
                 aria-label={`Go to ${feature.title}`}
                 aria-current={featureIndex === index ? 'true' : undefined}
                 onClick={() => goToFeature(index)}
@@ -432,7 +436,7 @@ function RatingIcon({ name }: { name: string }) {
 </button>
 </div>
 
-<div className="cx-rating-track">
+<div className="cx-rating-track" role="region" aria-label="Chess ratings" tabIndex={0}>
             {ratings.map((rating) => (
               <article className="cx-rating-card" key={rating.name}>
                 <div className="cx-rating-icon">
@@ -462,7 +466,7 @@ function RatingIcon({ name }: { name: string }) {
 </button>
 </div>
 
-<div className="cx-friends-track">
+<div className="cx-friends-track" role="region" aria-label="Friends list" tabIndex={0}>
             {visibleFriends.map((friend) => (
               <article className="cx-friend-card" key={friend.username}>
                 <div className="cx-friend-avatar">
