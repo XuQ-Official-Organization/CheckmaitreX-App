@@ -27,9 +27,12 @@ function isHttpsUrl(value) {
 }
 
 function isValidMonthDay(value) {
-  if (typeof value !== 'string' || !/^\\d{2}-\\d{2}$/.test(value)) return false
+  if (typeof value !== 'string' || value.length !== 5 || value[2] !== '-') return false
+  const [month, day] = value.split('-').map(Number)
+  if (!Number.isInteger(month) || !Number.isInteger(day)) return false
   const date = new Date(`2000-${value}T00:00:00Z`)
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(5, 10) === value
+  return month >= 1 && month <= 12 && day >= 1 && day <= 31 &&
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(5, 10) === value
 }
 
 let failed = false
