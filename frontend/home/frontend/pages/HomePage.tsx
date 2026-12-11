@@ -22,6 +22,10 @@ import {
   UsersRound,
   Grid2X2,
   ChevronDown,
+  CalendarDays,
+  Lightbulb,
+  Sparkles,
+  Target,
 } from 'lucide-react'
 
 const features = [
@@ -117,6 +121,28 @@ const games = [
   },
 ]
 
+
+const chessCornerFacts = [
+  'A knight is the only chess piece that can jump over other pieces.',
+  'A queen combines the movement of a rook and a bishop.',
+  'Castling is the only move in chess where two pieces move at once.',
+  'A pawn may capture en passant only immediately after an opposing pawn advances two squares.',
+  'A stalemate is a draw: the player to move has no legal move but is not in check.',
+]
+const chessCornerTips = [
+  'Before moving, check your opponent’s threats. Then look for checks, captures, and attacks.',
+  'Develop your minor pieces before bringing your queen out early.',
+  'When you are ahead in material, consider simplifying with safe exchanges.',
+  'Improve your worst-placed piece before launching an attack.',
+  'Before you release a move, ask: what changed, and what can my opponent do now?',
+]
+const chessHistoryHighlights = [
+  { year: '1886', title: 'The first official World Championship', detail: 'Wilhelm Steinitz defeated Johannes Zukertort in the match widely recognized as the first official World Championship.' },
+  { year: '1972', title: 'A landmark world title match', detail: 'Bobby Fischer defeated Boris Spassky in Reykjavik to become World Champion.' },
+  { year: '1985', title: 'A new generation takes the crown', detail: 'Garry Kasparov defeated Anatoly Karpov to become the youngest World Champion at the time.' },
+  { year: '2000', title: 'A changing of the guard', detail: 'Vladimir Kramnik defeated Garry Kasparov in their World Championship match.' },
+]
+
 function RatingIcon({ name }: { name: string }) {
   const common = {
     width: 25,
@@ -202,7 +228,10 @@ function RatingIcon({ name }: { name: string }) {
   function HomePage() {
   const navigate = useNavigate() 
   const featureTrackRef = useRef<HTMLDivElement>(null)
+  const chessCornerTrackRef = useRef<HTMLDivElement>(null)
+  const autoScrollPauseUntilRef = useRef(0)
   const [featureIndex, setFeatureIndex] = useState(0)
+  const [chessCornerIndex, setChessCornerIndex] = useState(0)
   const [isCommandDockOpen, setIsCommandDockOpen] = useState(false)
   const [currentTime, setCurrentTime] = useState(() => new Date())
 
@@ -212,6 +241,45 @@ function RatingIcon({ name }: { name: string }) {
     }, 60_000)
 
     return () => window.clearInterval(clock)
+  }, [])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      const track = chessCornerTrackRef.current
+      if (
+        !track ||
+        document.visibilityState !== 'visible' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        Date.now() < autoScrollPauseUntilRef.current
+      ) return
+
+      const cards = Array.from(track.children) as HTMLElement[]
+      if (cards.length < 2) return
+
+      let activeIndex = 0
+      let nearestDistance = Number.POSITIVE_INFINITY
+
+      cards.forEach((card, index) => {
+        const distance = Math.abs(
+          card.offsetLeft - track.offsetLeft - track.scrollLeft
+        )
+        if (distance < nearestDistance) {
+          nearestDistance = distance
+          activeIndex = index
+        }
+      })
+
+      const nextIndex = (activeIndex + 1) % cards.length
+      const nextCard = cards[nextIndex]
+
+      track.scrollTo({
+        left: nextCard.offsetLeft - track.offsetLeft,
+        behavior: 'smooth',
+      })
+      setChessCornerIndex(nextIndex)
+    }, 5000)
+
+    return () => window.clearInterval(interval)
   }, [])
   const [savedProfile] = useState<{
     accountName?: string
@@ -600,7 +668,115 @@ function RatingIcon({ name }: { name: string }) {
           </div>
         </section>
 
-         <DailyQuote/>
+        <section className="cx-section cx-chess-corner-section" aria-label="The Chess Corner">
+          <div className="cx-section-heading cx-chess-corner-heading">
+            <div>
+              <span className="cx-overline">DAILY CHESS DISCOVERY</span>
+              <h2>The Chess Corner</h2>
+            </div>
+            <span className="cx-chess-corner-hint">Auto-scroll · Swipe to explore</span>
+          </div>
+
+          <div
+            className="cx-chess-corner-track"
+            ref={chessCornerTrackRef}
+            role="region"
+            aria-label="The Chess Corner cards"
+            aria-roledescription="carousel"
+            tabIndex={0}
+            onPointerEnter={() => { autoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
+            onPointerLeave={() => { autoScrollPauseUntilRef.current = Date.now() + 2500 }}
+            onFocus={() => { autoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
+            onBlur={() => { autoScrollPauseUntilRef.current = Date.now() + 2500 }}
+            onTouchStart={() => { autoScrollPauseUntilRef.current = Date.now() + 10000 }}
+            onScroll={() => {
+              const track = chessCornerTrackRef.current
+              if (!track) return
+              const cards = Array.from(track.children) as HTMLElement[]
+              let closest = 0
+              let distance = Number.POSITIVE_INFINITY
+              cards.forEach((card, index) => {
+                const current = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft)
+                if (current < distance) { distance = current; closest = index }
+              })
+              setChessCornerIndex(closest)
+            }}
+          >
+            <DailyQuote />
+
+            <article className="cx-corner-card cx-corner-challenge">
+              <div className="cx-corner-card-top">
+                <span>PLAY & THINK</span>
+                <Target size={22} aria-hidden="true" />
+              </div>
+              <div className="cx-corner-card-copy">
+                <h3>Daily Chess Challenge</h3>
+                <p>Give your tactical vision a workout. Find a strong move and calculate the response before you play.</p>
+              </div>
+              <button type="button" className="cx-corner-card-action" onClick={() => navigate('/puzzles')}>
+                Explore puzzles <ChevronRight size={15} />
+              </button>
+            </article>
+
+            <article className="cx-corner-card cx-corner-fact">
+              <div className="cx-corner-card-top">
+                <span>KNOW YOUR GAME</span>
+                <Sparkles size={22} aria-hidden="true" />
+              </div>
+              <div className="cx-corner-card-copy">
+                <h3>Chess Fact</h3>
+                <p>{chessCornerFacts[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessCornerFacts.length]}</p>
+              </div>
+              <span className="cx-corner-card-footnote">A fresh fact every day</span>
+            </article>
+
+            <article className="cx-corner-card cx-corner-history">
+              <div className="cx-corner-card-top">
+                <span>FROM THE CHESS ARCHIVE</span>
+                <CalendarDays size={22} aria-hidden="true" />
+              </div>
+              <div className="cx-corner-card-copy">
+                <span className="cx-corner-year">{chessHistoryHighlights[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessHistoryHighlights.length].year}</span>
+                <h3>Today in Chess</h3>
+                <strong>{chessHistoryHighlights[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessHistoryHighlights.length].title}</strong>
+                <p>{chessHistoryHighlights[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessHistoryHighlights.length].detail}</p>
+              </div>
+              <span className="cx-corner-card-footnote">A rotating look at chess history</span>
+            </article>
+
+            <article className="cx-corner-card cx-corner-tip">
+              <div className="cx-corner-card-top">
+                <span>LEVEL UP YOUR PLAY</span>
+                <Lightbulb size={22} aria-hidden="true" />
+              </div>
+              <div className="cx-corner-card-copy">
+                <h3>Chess Tip of the Day</h3>
+                <p>{chessCornerTips[Math.floor(Date.UTC(currentTime.getFullYear(), currentTime.getMonth(), currentTime.getDate()) / 86400000) % chessCornerTips.length]}</p>
+              </div>
+              <span className="cx-corner-card-footnote">Small habits. Stronger decisions.</span>
+            </article>
+          </div>
+
+          <div className="cx-chess-corner-indicators" aria-label="Chess Corner card navigation">
+            {[0, 1, 2, 3, 4].map((index) => (
+              <button
+                key={index}
+                type="button"
+                className={chessCornerIndex === index ? 'active' : ''}
+                aria-label={`Go to Chess Corner card ${index + 1}`}
+                aria-current={chessCornerIndex === index ? 'true' : undefined}
+                onClick={() => {
+                  const track = chessCornerTrackRef.current
+                  const card = track?.children[index] as HTMLElement | undefined
+                  if (!track || !card) return
+                  autoScrollPauseUntilRef.current = Date.now() + 10000
+                  track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' })
+                  setChessCornerIndex(index)
+                }}
+              />
+            ))}
+          </div>
+        </section>
 
         <footer className="cx-home-footer">
           © {new Date().getFullYear()} CheckmaîtréX • All rights reserved.
