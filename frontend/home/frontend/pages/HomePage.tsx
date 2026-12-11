@@ -1,6 +1,6 @@
 import { playerProfile } from '../../../shared/data/playerProfile'
 import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
@@ -9,7 +9,7 @@ import {
   ChevronRight,
   Bell,
   Store,
-  Search, 
+  Search,
   Puzzle,
   Bot,
   GraduationCap,
@@ -58,6 +58,14 @@ const features = [
     color: 'orange',
   },
 ]
+
+const featureDestinations: Record<string, string> = {
+  Puzzles: '/puzzles',
+  'Play Bots': '/play/computer',
+  'Play Coach': '/play/coach',
+  Learn: '/learn',
+  'Daily Puzzle': '/puzzles',
+}
 
 const ratings = [
   { name: 'Bullet', rating: '—' },
@@ -199,11 +207,29 @@ function RatingIcon({ name }: { name: string }) {
   }>(() => {
     try {
       const saved = localStorage.getItem('cx-profile-preview')
-
       if (!saved) return {}
 
-      const parsed = JSON.parse(saved)
-      return parsed && typeof parsed === 'object' ? parsed : {}
+      const parsed: unknown = JSON.parse(saved)
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return {}
+      }
+
+      const profile = parsed as Record<string, unknown>
+
+      return {
+        accountName:
+          typeof profile.accountName === 'string'
+            ? profile.accountName
+            : undefined,
+        username:
+          typeof profile.username === 'string'
+            ? profile.username
+            : undefined,
+        profilePhoto:
+          typeof profile.profilePhoto === 'string'
+            ? profile.profilePhoto
+            : undefined,
+      }
     } catch {
       return {}
     }
@@ -266,6 +292,7 @@ function RatingIcon({ name }: { name: string }) {
       <header className="cx-topbar">
                 <div className="cx-user-area">
           <button
+            type="button"
             className="cx-avatar"
             aria-label="Player profile"
             onClick={() => navigate('/profile')}
@@ -341,7 +368,7 @@ function RatingIcon({ name }: { name: string }) {
 </button>
 </div>
       </header>
-       <main>
+       <main className="cx-main-content">
   <section className="cx-section">
     <MaitronXAssistant homepageMode />
 
@@ -353,27 +380,11 @@ function RatingIcon({ name }: { name: string }) {
 {features.map((feature) => {
   const Icon = feature.icon
 
-  const destinations: Record<string, string> = {
-    Puzzles: '/puzzles',
-    'Play Bots': '/play/computer',
-    'Play Coach': '/play/coach',
-    Learn: '/learn',
-    'Daily Puzzle': '/puzzles',
-  }
-
   return (
-    <article
+    <Link
+      to={featureDestinations[feature.title]}
       className={`cx-feature-card cx-${feature.color}`}
       key={feature.title}
-      onClick={() => navigate(destinations[feature.title])}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault()
-          navigate(destinations[feature.title])
-        }
-      }}
     >
       <div className="cx-feature-top">
         <span>{feature.label}</span>
@@ -387,8 +398,8 @@ function RatingIcon({ name }: { name: string }) {
           Explore <ChevronRight size={15} />
         </span>
       </div>
-    </article>
-  ) 
+    </Link>
+  )
 })}
 </div>
 
