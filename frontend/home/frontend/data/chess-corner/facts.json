@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "fact-001",
+      "text": "A chessboard has 64 squares arranged in an 8×8 grid.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-002",
+      "text": "Each player starts a standard chess game with 16 pieces: one king, one queen, two rooks, two bishops, two knights, and eight pawns.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-003",
+      "text": "The knight is the only piece that can jump over other pieces.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-004",
+      "text": "Castling is the only move in chess in which a player moves two of their own pieces in the same turn.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-005",
+      "text": "En passant is legal only on the move immediately after an opposing pawn advances two squares and lands beside your pawn.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-006",
+      "text": "A stalemate is a draw: the player to move has no legal move and their king is not in check.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-007",
+      "text": "A pawn that reaches the last rank must be promoted to a queen, rook, bishop, or knight; it is not limited to pieces that have already been captured.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-008",
+      "text": "A king may never move onto a square attacked by an opponent's piece.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-009",
+      "text": "A game is drawn by agreement only when both players agree to the draw.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-010",
+      "text": "The queen can move along ranks, files, and diagonals, combining the movement of a rook and a bishop.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    }
+  ]
+}
