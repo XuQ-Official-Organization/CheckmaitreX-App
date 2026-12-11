@@ -1141,10 +1141,6 @@
     padding: 14px;
   }
 
-  .cx-home .cx-rating-card:last-child {
-    grid-column: span 2;
-  }
-
   .cx-home .cx-friends-track {
     grid-auto-columns: 145px;
     gap: 10px;
@@ -1203,4 +1199,283 @@
     font-size: 10px;
   }
 
+}
+
+
+/* =====================================================
+   HOME FINISHING PASS
+   Scoped to the Home page; shared navigation and
+   feature-module styles remain untouched.
+===================================================== */
+
+.cx-home {
+  min-width: 0;
+  isolation: isolate;
+}
+
+.cx-home .cx-topbar {
+  min-height: 78px;
+  padding-inline: clamp(16px, 3vw, 36px);
+  background: linear-gradient(180deg, #111115 0%, #0e0e11 100%);
+}
+
+.cx-home .cx-main-content {
+  max-width: 1360px;
+  padding: clamp(22px, 3vw, 38px) clamp(15px, 3vw, 34px) 48px;
+}
+
+.cx-home .cx-section {
+  margin-top: clamp(30px, 3.2vw, 44px);
+}
+
+.cx-home .cx-section:first-child {
+  margin-top: 0;
+}
+
+.cx-home .cx-section-heading {
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cx-home .cx-overline {
+  line-height: 1.45;
+}
+
+.cx-home .cx-section-heading h2 {
+  line-height: 1.2;
+}
+
+.cx-home .cx-text-link {
+  min-height: 36px;
+  border-radius: 8px;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.cx-home .cx-text-link:hover {
+  color: var(--cx-gold-light);
+  background: rgba(217, 180, 91, 0.07);
+}
+
+.cx-home .cx-icon-button,
+.cx-home .cx-user-streak,
+.cx-home .cx-carousel-dot,
+.cx-home .cx-text-link {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cx-home .cx-feature-track,
+.cx-home .cx-rating-track,
+.cx-home .cx-friends-track {
+  min-width: 0;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cx-home .cx-feature-track:focus-visible,
+.cx-home .cx-rating-track:focus-visible,
+.cx-home .cx-friends-track:focus-visible {
+  outline: 2px solid var(--cx-gold);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.cx-home .cx-feature-card,
+.cx-home .cx-rating-card,
+.cx-home .cx-friend-card,
+.cx-home .cx-history-list,
+.cx-home .cx-daily-quote-card {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.cx-home .cx-feature-card:focus-visible {
+  outline: 2px solid var(--cx-gold-light);
+  outline-offset: 3px;
+}
+
+.cx-home .cx-rating-card:hover {
+  border-color: rgba(217, 180, 91, 0.32);
+  transform: translateY(-2px);
+}
+
+.cx-home .cx-game-row {
+  min-width: 0;
+}
+
+.cx-home .cx-game-opponent,
+.cx-home .cx-game-date {
+  min-width: 0;
+}
+
+.cx-home .cx-game-opponent span {
+  line-height: 1.45;
+}
+
+.cx-home .cx-daily-quote-text {
+  overflow-wrap: anywhere;
+}
+
+.cx-home .cx-daily-quote-author span {
+  line-height: 1.5;
+}
+
+.cx-home .cx-daily-quote-footer a:focus-visible,
+.cx-home .cx-user-streak:focus-visible {
+  outline: 2px solid var(--cx-gold-light);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.cx-home .cx-home-footer {
+  line-height: 1.6;
+}
+
+@media (min-width: 1200px) {
+  .cx-home .cx-feature-track {
+    grid-auto-columns: minmax(0, 1fr);
+    overflow-x: visible;
+  }
+
+  .cx-home .cx-rating-track {
+    grid-auto-flow: initial;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+
+  .cx-home .cx-friends-track {
+    grid-auto-flow: initial;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 900px) {
+  .cx-home .cx-topbar {
+    gap: 12px;
+  }
+
+  .cx-home .cx-rating-track {
+    grid-auto-columns: minmax(145px, 30%);
+  }
+
+  .cx-home .cx-friends-track {
+    grid-auto-columns: minmax(140px, 27%);
+  }
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-topbar {
+    min-height: 64px;
+    padding: 10px 12px;
+  }
+
+  .cx-home .cx-main-content {
+    padding: 20px 14px 30px;
+  }
+
+  .cx-home .cx-section {
+    margin-top: 30px;
+  }
+
+  .cx-home .cx-section-heading {
+    gap: 10px;
+    margin-bottom: 13px;
+  }
+
+  .cx-home .cx-overline {
+    letter-spacing: 1.35px;
+  }
+
+  .cx-home .cx-feature-track {
+    grid-auto-columns: minmax(0, 82%);
+    gap: 10px;
+  }
+
+  .cx-home .cx-feature-card {
+    min-height: 184px;
+    border-radius: 15px;
+  }
+
+  .cx-home .cx-rating-track {
+    grid-auto-columns: minmax(132px, 43%);
+    gap: 9px;
+    scrollbar-width: none;
+  }
+
+  .cx-home .cx-rating-track::-webkit-scrollbar,
+  .cx-home .cx-friends-track::-webkit-scrollbar,
+  .cx-home .cx-feature-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cx-home .cx-friends-track {
+    grid-auto-columns: minmax(132px, 43%);
+    gap: 9px;
+    scrollbar-width: none;
+  }
+
+  .cx-home .cx-game-row {
+    gap: 9px;
+    padding: 12px 11px;
+  }
+
+  .cx-home .cx-game-date {
+    font-size: 9px;
+  }
+
+  .cx-home .cx-home-footer {
+    margin-top: 30px;
+    letter-spacing: 0.55px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cx-home .cx-user-area {
+    gap: 7px;
+  }
+
+  .cx-home .cx-avatar {
+    width: 35px;
+    height: 35px;
+  }
+
+  .cx-home .cx-top-actions {
+    gap: 5px;
+  }
+
+  .cx-home .cx-icon-button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cx-home .cx-player-name-line {
+    gap: 5px;
+  }
+
+  .cx-home .cx-player-title {
+    font-size: 9px;
+  }
+
+  .cx-home .cx-player-name {
+    font-size: 11px;
+  }
+
+  .cx-home .cx-game-date {
+    display: none;
+  }
+
+  .cx-home .cx-game-rating {
+    min-width: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-home *,
+  .cx-home *::before,
+  .cx-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
