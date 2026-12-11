@@ -1845,3 +1845,42 @@
     font-size: 38px;
   }
 }
+
+
+/* Chrome-safe horizontal Home shortcut row.
+   Flex layout avoids implicit-grid sizing differences between browsers. */
+.cx-home .cx-feature-track {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  width: 100%;
+}
+
+.cx-home .cx-feature-card {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 1050px) {
+  .cx-home .cx-feature-card {
+    flex: 0 0 min(42%, 260px);
+  }
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-feature-card {
+    flex: 0 0 78%;
+  }
+}
+
+@media (max-width: 360px) {
+  .cx-home .cx-feature-card {
+    flex-basis: 88%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cx-home .cx-feature-card {
+    flex: 1 1 0;
+  }
+}
