@@ -682,3 +682,144 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================================
+   11. RESPONSIVE APPLICATION SHELL
+   One navigation pattern for phones and compact tablets;
+   full sidebar for wider tablets and desktop.
+===================================================== */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+#root,
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-main {
+  min-width: 0;
+  width: auto;
+}
+
+.app-main > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sidebar {
+  height: 100vh;
+  height: 100dvh;
+  overscroll-behavior: contain;
+}
+
+.mobile-bottom-nav {
+  padding-bottom: max(5px, env(safe-area-inset-bottom));
+}
+
+/* Phones and compact tablets share the same full-width bottom nav. */
+@media (max-width: 760px) {
+  .desktop-sidebar {
+    display: none !important;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 100;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 100%;
+    height: calc(66px + env(safe-area-inset-bottom));
+    padding: 5px 8px max(5px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--cx-border);
+    background: rgba(16, 16, 19, 0.98);
+    backdrop-filter: blur(16px);
+  }
+
+  .mobile-nav-link {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    height: 54px;
+    padding: 3px 2px;
+    font-size: clamp(8px, 1.7vw, 10px);
+  }
+
+  .mobile-nav-link span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .app-main {
+    width: 100%;
+    margin-left: 0;
+    padding-bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Wider tablets retain the labelled sidebar without squeezing content. */
+@media (min-width: 761px) and (max-width: 1050px) {
+  .sidebar {
+    width: 225px;
+  }
+
+  .app-main {
+    margin-left: 225px;
+  }
+}
+
+@media (min-width: 1051px) {
+  .sidebar {
+    width: 270px;
+  }
+
+  .app-main {
+    margin-left: 270px;
+  }
+}
+
+/* Prevent embedded media and long code/data rows from forcing page width. */
+.app-main img,
+.app-main video,
+.app-main canvas,
+.app-main iframe {
+  max-width: 100%;
+}
+
+.app-main pre,
+.app-main table {
+  max-width: 100%;
+}
+
+.app-main pre {
+  overflow-x: auto;
+}
+
+.app-main table {
+  display: block;
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-bottom-nav,
+  .mobile-nav-link {
+    scroll-behavior: auto;
+  }
+}
