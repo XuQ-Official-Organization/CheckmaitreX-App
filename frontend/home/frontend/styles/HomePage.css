@@ -1884,3 +1884,300 @@
     flex: 1 1 0;
   }
 }
+
+
+/* Premium Command Dock — Home header only. */
+.cx-home .cx-topbar {
+  position: relative;
+  z-index: 30;
+}
+
+.cx-home .cx-top-actions {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.cx-home .cx-command-dock {
+  position: relative;
+}
+
+.cx-home .cx-command-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 112px;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid rgba(217, 180, 91, 0.34);
+  border-radius: 12px;
+  color: var(--cx-gold-light);
+  background: linear-gradient(145deg, rgba(217, 180, 91, 0.13), rgba(255, 255, 255, 0.025));
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.cx-home .cx-command-trigger:hover,
+.cx-home .cx-command-trigger.is-open {
+  border-color: var(--cx-gold);
+  background: rgba(217, 180, 91, 0.16);
+}
+
+.cx-home .cx-command-trigger:focus-visible,
+.cx-home .cx-command-item:focus-visible,
+.cx-home .cx-command-close:focus-visible {
+  outline: 2px solid var(--cx-gold-light);
+  outline-offset: 3px;
+}
+
+.cx-home .cx-command-trigger > svg:last-child {
+  transition: transform 180ms ease;
+}
+
+.cx-home .cx-command-trigger.is-open > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.cx-home .cx-command-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 50;
+  width: min(340px, calc(100vw - 24px));
+  padding: 16px;
+  border: 1px solid rgba(217, 180, 91, 0.28);
+  border-radius: 17px;
+  background: linear-gradient(155deg, #1b1a19 0%, #111115 72%);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+  animation: cx-command-enter 160ms ease-out;
+}
+
+@keyframes cx-command-enter {
+  from { opacity: 0; transform: translateY(-5px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cx-home .cx-command-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.cx-home .cx-command-panel-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cx-home .cx-command-panel-heading span {
+  color: var(--cx-gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.cx-home .cx-command-panel-heading strong {
+  color: var(--cx-text);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.cx-home .cx-command-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--cx-border);
+  border-radius: 9px;
+  color: var(--cx-muted);
+  background: var(--cx-surface);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cx-home .cx-command-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.cx-home .cx-command-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 11px;
+  color: var(--cx-text);
+  background: rgba(255, 255, 255, 0.035);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.cx-home .cx-command-item svg {
+  flex: 0 0 auto;
+  color: var(--cx-gold);
+}
+
+.cx-home .cx-command-item span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cx-home .cx-command-item:hover {
+  border-color: rgba(217, 180, 91, 0.38);
+  color: var(--cx-gold-light);
+  background: rgba(217, 180, 91, 0.09);
+}
+
+/* Single-row identity + dock across phone, tablet and desktop widths. */
+@media (max-width: 480px) {
+  .cx-home .cx-topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    min-height: 62px;
+    padding: 9px clamp(9px, 3vw, 14px);
+  }
+
+  .cx-home .cx-user-area {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .cx-home .cx-user-details {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .cx-home .cx-player-name-line {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+  .cx-home .cx-player-name {
+    min-width: 0;
+    font-size: clamp(10px, 3vw, 12px);
+  }
+
+  .cx-home .cx-top-actions {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .cx-home .cx-command-trigger {
+    min-width: 42px;
+    width: 42px;
+    min-height: 42px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .cx-home .cx-command-trigger > span,
+  .cx-home .cx-command-trigger > svg:last-child {
+    display: none;
+  }
+
+  .cx-home .cx-command-trigger > svg:first-child {
+    width: 19px;
+    height: 19px;
+  }
+
+  .cx-home .cx-command-panel {
+    right: -2px;
+    width: min(320px, calc(100vw - 18px));
+  }
+}
+
+@media (max-width: 350px) {
+  .cx-home .cx-topbar {
+    gap: 6px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .cx-home .cx-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cx-home .cx-user-area {
+    gap: 6px;
+  }
+
+  .cx-home .cx-user-streak {
+    gap: 3px;
+  }
+
+  .cx-home .cx-user-streak strong {
+    font-size: 11px;
+  }
+
+  .cx-home .cx-command-trigger {
+    width: 39px;
+    min-width: 39px;
+    min-height: 39px;
+  }
+
+  .cx-home .cx-command-panel {
+    right: -2px;
+    padding: 13px;
+  }
+
+  .cx-home .cx-command-item {
+    gap: 7px;
+    padding: 9px 8px;
+    font-size: 10px;
+  }
+}
+
+/* Avoid content clipping on narrow screens and landscape phones. */
+.cx-home .cx-main-content,
+.cx-home .cx-section,
+.cx-home .cx-welcome-card,
+.cx-home .cx-history-list {
+  min-width: 0;
+}
+
+.cx-home .cx-feature-track {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.cx-home .cx-feature-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .cx-home .cx-topbar {
+    min-height: 56px;
+    padding-block: 7px;
+  }
+
+  .cx-home .cx-main-content {
+    padding-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-home .cx-command-panel {
+    animation: none;
+  }
+}
