@@ -391,3 +391,20 @@
     radial-gradient(circle at 50% 25%, rgba(217,180,91,.10), transparent 60%),
     #141417;
 }
+
+
+/* Keep the puzzle action bar above the app-wide compact navigation. */
+@media (max-width: 760px) {
+  .cx-puzzles-page {
+    padding-bottom: calc(138px + env(safe-area-inset-bottom));
+  }
+
+  .cx-puzzles-bottom-bar {
+    bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+
+  .cx-puzzles-menu-panel {
+    bottom: calc(134px + env(safe-area-inset-bottom));
+    max-height: min(65vh, 560px);
+  }
+}
