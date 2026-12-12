@@ -324,6 +324,69 @@
       "detail": "FIDE's historical timeline records the first recognized FIDE World Championship in blitz chess in Rishon LeZion, Israel; Alexander Grischuk won the event.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-037",
+      "monthDay": null,
+      "year": 1978,
+      "title": "The World Championship match in Baguio became a landmark event in Philippine chess history",
+      "detail": "Anatoly Karpov defended his world title against Viktor Korchnoi in Baguio City, Philippines. The FIDE Chess Museum preserves a medal from the match and records its dramatic conclusion.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-038",
+      "monthDay": null,
+      "year": 1981,
+      "title": "Karpov and Korchnoi met again for the World Championship in Merano",
+      "detail": "Anatoly Karpov defeated Viktor Korchnoi in their 1981 World Championship match in Merano, Italy, following their earlier title match in Baguio.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-039",
+      "monthDay": null,
+      "year": 1984,
+      "title": "The Karpov–Kasparov World Championship match began an extraordinary title contest",
+      "detail": "The 1984 match in Moscow was played under an unlimited-games format and was abandoned after 48 games; a new match was scheduled for 1985.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-040",
+      "monthDay": null,
+      "year": 2012,
+      "title": "Viswanathan Anand retained the world title after a rapid tiebreak in Moscow",
+      "detail": "Anand and Boris Gelfand drew their classical World Championship match 6–6. Anand won the rapid tiebreak 2.5–1.5 to retain the title.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-041",
+      "monthDay": null,
+      "year": 2021,
+      "title": "Magnus Carlsen defended the World Championship title in Dubai",
+      "detail": "Carlsen defeated Ian Nepomniachtchi in the 2021 World Championship match in Dubai, successfully defending his title.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-042",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Ding Liren became China's first undisputed World Chess Champion",
+      "detail": "Ding Liren defeated Ian Nepomniachtchi in the 2023 Astana World Championship match after the classical portion was tied and the title was decided in rapid tiebreaks.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-043",
+      "monthDay": null,
+      "year": 2024,
+      "title": "Gukesh Dommaraju won the World Championship at age 18",
+      "detail": "Gukesh defeated defending champion Ding Liren in Singapore to become the youngest undisputed World Chess Champion.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
     }
   ]
 }
