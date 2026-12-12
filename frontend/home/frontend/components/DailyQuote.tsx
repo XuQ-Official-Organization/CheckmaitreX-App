@@ -249,7 +249,7 @@ function DailyQuote() {
   if (!dailyQuote) return null
 
   return (
-    <section className="cx-section cx-daily-quote">
+    <section className="cx-section cx-daily-quote" role="group" aria-roledescription="slide" aria-label="Slide 1 of 5: Daily Chess Quote">
       <div className="cx-daily-quote-card">
 
         <div className="cx-daily-quote-heading">
