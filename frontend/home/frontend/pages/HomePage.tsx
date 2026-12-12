@@ -682,7 +682,7 @@ function RatingIcon({ name }: { name: string }) {
               const direction = event.key === 'ArrowRight' ? 1 : -1
               const nextIndex = (chessCornerIndex + direction + cards.length) % cards.length
               autoScrollPauseUntilRef.current = Date.now() + 10000
-              track.scrollTo({ left: cards[nextIndex].offsetLeft - track.offsetLeft, behavior: 'smooth' })
+              track.scrollTo({ left: cards[nextIndex].offsetLeft - track.offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
               setChessCornerIndex(nextIndex)
             }}
             onScroll={() => {
@@ -766,7 +766,7 @@ function RatingIcon({ name }: { name: string }) {
                   const card = track?.children[index] as HTMLElement | undefined
                   if (!track || !card) return
                   autoScrollPauseUntilRef.current = Date.now() + 10000
-                  track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' })
+                  track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
                   setChessCornerIndex(index)
                 }}
               />
