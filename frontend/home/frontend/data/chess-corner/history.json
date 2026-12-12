@@ -999,6 +999,96 @@
       "detail": "The London Rules proposed by Capablanca required a challenger to contribute $10,000 to earn a title match; Alekhine raised the amount in 1927.",
       "sourceTitle": "FIDE Open Chess Museum — Capablanca's 1927 World Championship Match Resignation Note",
       "sourceUrl": "https://museum.fide.com/exhibits/capablancas-1927-world-championship-match-resignition-note"
+    },
+    {
+      "id": "history-112",
+      "monthDay": null,
+      "year": 1957,
+      "title": "Vasily Smyslov became World Champion",
+      "detail": "Smyslov defeated Mikhail Botvinnik 12½–9½ in Moscow after winning the 1956 Candidates Tournament.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "history-113",
+      "monthDay": null,
+      "year": 1958,
+      "title": "Mikhail Botvinnik regained the World Championship title",
+      "detail": "Botvinnik won the rematch against Smyslov in 1958 and began his second period as World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Botvinnik",
+      "sourceUrl": "https://museum.fide.com/champions/michael-botvinnik"
+    },
+    {
+      "id": "history-114",
+      "monthDay": null,
+      "year": 1961,
+      "title": "Mikhail Botvinnik regained the title from Mikhail Tal",
+      "detail": "Botvinnik won the 1961 rematch against Tal, beginning his third period as World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Botvinnik",
+      "sourceUrl": "https://museum.fide.com/champions/michael-botvinnik"
+    },
+    {
+      "id": "history-115",
+      "monthDay": null,
+      "year": 1963,
+      "title": "Tigran Petrosian became the ninth World Chess Champion",
+      "detail": "Petrosian defeated Botvinnik in their 1963 title match to take the world crown.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "history-116",
+      "monthDay": null,
+      "year": 1966,
+      "title": "Tigran Petrosian defended his World Championship against Boris Spassky",
+      "detail": "Petrosian retained the title by defeating Spassky 12½–11½ in their 1966 match.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "history-117",
+      "monthDay": null,
+      "year": 1969,
+      "title": "Boris Spassky became World Champion by defeating Tigran Petrosian",
+      "detail": "Spassky won their 1969 Moscow match 12½–10½ to become the tenth World Chess Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Boris Spassky",
+      "sourceUrl": "https://museum.fide.com/champions/boris-spassky"
+    },
+    {
+      "id": "history-118",
+      "monthDay": null,
+      "year": 1972,
+      "title": "Bobby Fischer won the World Championship in Reykjavik",
+      "detail": "Fischer defeated Boris Spassky 12½–8½ in 1972 and became the 11th World Chess Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Robert Fischer",
+      "sourceUrl": "https://museum.fide.com/champions/robert-bobby-fischer"
+    },
+    {
+      "id": "history-119",
+      "monthDay": null,
+      "year": 1975,
+      "title": "Anatoly Karpov became the 12th World Chess Champion",
+      "detail": "Karpov was crowned champion after Bobby Fischer refused to defend his title in 1975.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-120",
+      "monthDay": null,
+      "year": 1985,
+      "title": "Garry Kasparov became World Champion after defeating Anatoly Karpov",
+      "detail": "Kasparov won their 1985 match 13–11 and became the youngest World Champion at the time.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-121",
+      "monthDay": null,
+      "year": 1991,
+      "title": "Vasily Smyslov won the inaugural FIDE Senior World Championship",
+      "detail": "At age 70, Smyslov won the first FIDE Senior World Champion title in 1991.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
     }
   ]
 }
