@@ -3088,6 +3088,86 @@
     {
       "id": "tip-772",
       "text": "When defending a difficult position, keep pieces active and create threats that require attention; passive piece placement often makes the opponent's plan easier."
+    },
+    {
+      "id": "tip-773",
+      "text": "Before making a move that attacks a piece, check whether the target can move with tempo and leave you with a new weakness; an attack is useful only if it gains something concrete."
+    },
+    {
+      "id": "tip-774",
+      "text": "When a rook is trapped behind its own pawns, look for a pawn break or file exchange that gives it activity; moving it without changing the structure may not solve the problem."
+    },
+    {
+      "id": "tip-775",
+      "text": "If your opponent has a strong outpost, identify the pawn or piece that supports it and challenge that support; a direct attack on the outpost may simply waste time."
+    },
+    {
+      "id": "tip-776",
+      "text": "Before pushing a pawn to gain a tempo against a bishop, verify that the bishop has no useful retreat or tactical counterattack; tempo gains can create lasting weaknesses."
+    },
+    {
+      "id": "tip-777",
+      "text": "When a piece is restricted, compare a direct reroute with a pawn break that opens a new route; choose the plan that improves the piece without weakening key squares."
+    },
+    {
+      "id": "tip-778",
+      "text": "If the opponent's queen is active near your king, consider exchanging queens or forcing it away before pursuing a distant pawn; king safety can outweigh a small material gain."
+    },
+    {
+      "id": "tip-779",
+      "text": "When your opponent has a protected passed pawn, blockade it with a piece that can remain supported; attacking it from behind without a stable blockader may fail."
+    },
+    {
+      "id": "tip-780",
+      "text": "Before trading your active rook for an opponent's passive rook, assess whether the resulting pawn ending is favourable and whether your king can enter."
+    },
+    {
+      "id": "tip-781",
+      "text": "If you have two bishops, preserve open diagonals and avoid fixing all your pawns on the same colour unless a concrete positional reason supports it."
+    },
+    {
+      "id": "tip-782",
+      "text": "When you have a knight against a bishop in a closed position, keep the pawn structure stable and seek outposts; opening the position may release the bishop's long-range strength."
+    },
+    {
+      "id": "tip-783",
+      "text": "Before launching a minority attack, identify the pawn weakness you expect to create and the square your pieces will use afterward; the pawn push alone is not the objective."
+    },
+    {
+      "id": "tip-784",
+      "text": "If a pawn break gives your opponent an open file or active bishop, calculate that counterplay before assuming the break improves your position."
+    },
+    {
+      "id": "tip-785",
+      "text": "When you are better, reduce the opponent's active counterplay first; converting an advantage often means preventing the one plan that could change the evaluation."
+    },
+    {
+      "id": "tip-786",
+      "text": "Before defending a pawn with a piece, ask whether the piece has a more valuable active square; sometimes counterplay or a tactical defence is stronger than passive guarding."
+    },
+    {
+      "id": "tip-787",
+      "text": "When the opponent's king is in the centre, open lines only if your pieces are ready to use them; premature pawn breaks can give the king an escape route."
+    },
+    {
+      "id": "tip-788",
+      "text": "If you are under pressure on one file, consider exchanging the most active attacking rook or contesting the file; moving pawns around the target may create new weaknesses."
+    },
+    {
+      "id": "tip-789",
+      "text": "When an exchange creates an isolated queen's pawn, assess both sides' plans: the side with the pawn seeks activity and breaks, while the opponent seeks blockade and exchanges."
+    },
+    {
+      "id": "tip-790",
+      "text": "Before placing a knight on an advanced square, check whether the opponent can challenge it with a pawn and whether your recapture would leave a weak pawn structure."
+    },
+    {
+      "id": "tip-791",
+      "text": "If your opponent has a bishop pair but a fixed pawn structure, seek squares and pawn breaks that limit the bishops' diagonals rather than exchanging pieces without a plan."
+    },
+    {
+      "id": "tip-792",
+      "text": "When you cannot improve your position directly, restrict the opponent's most useful pawn break or piece route; prevention can be a productive improving move."
     }
   ]
 }
