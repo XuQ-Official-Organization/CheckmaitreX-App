@@ -687,7 +687,7 @@ function RatingIcon({ name }: { name: string }) {
               <h2 id="cx-live-showcase-title">Featured Live Games</h2>
               <p className="cx-live-showcase-subtitle">Currently Playing Across All Variants</p>
             </div>
-            <span className="cx-live-showcase-hint">Swipe all 45</span>
+            <span className="cx-live-showcase-hint">Swipe to Explore</span>
           </div>
 
           <div
