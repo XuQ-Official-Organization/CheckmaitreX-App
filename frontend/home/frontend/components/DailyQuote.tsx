@@ -60,7 +60,7 @@ function isDailyQuoteState(value: unknown): value is DailyQuoteState {
   return (
     state.version === 2 &&
     typeof state.lastDate === 'string' &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(state.lastDate) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(state.lastDate) &&
     typeof state.lastCategoryId === 'string' &&
     typeof state.lastQuoteKey === 'string' &&
     !!state.histories &&
@@ -225,7 +225,7 @@ function getDailyQuote(): ChessQuote | null {
   }
 
   const quotes = category.quotes
-  
+
   try {
     const savedText = localStorage.getItem(STORAGE_KEY)
 
