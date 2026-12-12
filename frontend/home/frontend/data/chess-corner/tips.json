@@ -2928,6 +2928,86 @@
     {
       "id": "tip-732",
       "text": "Before committing to a pawn majority advance, identify the opponent's blockade square and decide how you will dislodge or neutralise the blockading piece."
+    },
+    {
+      "id": "tip-733",
+      "text": "When choosing between two candidate moves, compare the opponent's most forcing reply to each; a move is not sound merely because its own plan looks attractive."
+    },
+    {
+      "id": "tip-734",
+      "text": "Before making a natural recapture, check whether an intermediate check, capture, or threat changes the move order."
+    },
+    {
+      "id": "tip-735",
+      "text": "If a combination wins material but leaves your king exposed, calculate the opponent's forcing checks before deciding that the material gain is decisive."
+    },
+    {
+      "id": "tip-736",
+      "text": "When a pinned piece appears overloaded, calculate whether the pin can be increased with tempo; adding an attacker without improving the position may allow an escape."
+    },
+    {
+      "id": "tip-737",
+      "text": "Look for defensive resources as actively as attacking ideas; a quiet intermezzo, exchange, or king move can invalidate an apparently winning combination."
+    },
+    {
+      "id": "tip-738",
+      "text": "Before sacrificing for an attack, count how many of your pieces can join and how many defenders can respond; the number of pieces participating matters more than the visual pressure."
+    },
+    {
+      "id": "tip-739",
+      "text": "When calculating a forcing line, pause at every branch where the opponent has more than one legal response; do not assume the reply you expect is compulsory."
+    },
+    {
+      "id": "tip-740",
+      "text": "If a piece is en prise, verify whether capturing it is safe; the opponent may have a stronger zwischenzug or a discovered attack."
+    },
+    {
+      "id": "tip-741",
+      "text": "After finding a tactical motif, test whether the opponent can decline the sacrifice and keep a playable position; a combination is only useful if the alternatives are understood."
+    },
+    {
+      "id": "tip-742",
+      "text": "Use checks selectively during calculation: a check that improves the opponent's king or forces your own piece onto a worse square may help the defender."
+    },
+    {
+      "id": "tip-743",
+      "text": "When a queen and rook attack together, inspect the back rank and escape squares before assuming the king has no defence."
+    },
+    {
+      "id": "tip-744",
+      "text": "Before moving a defender away from a critical square, list the tactical duties it currently performs; one piece may be protecting several weaknesses at once."
+    },
+    {
+      "id": "tip-745",
+      "text": "If a discovered attack is possible, check whether the moving piece has a stronger direct threat; the discovered line may be a secondary feature rather than the main point."
+    },
+    {
+      "id": "tip-746",
+      "text": "When calculating a promotion race, include checking moves and captures that change the tempo; counting pawn moves alone can give the wrong result."
+    },
+    {
+      "id": "tip-747",
+      "text": "Do not stop calculating after a forced-looking exchange; inspect the resulting position for a recapture that creates a new threat or changes the material balance."
+    },
+    {
+      "id": "tip-748",
+      "text": "Before playing a zwischenzug, verify that the opponent cannot answer with a stronger intermediate threat; the move order must improve your position, not simply surprise."
+    },
+    {
+      "id": "tip-749",
+      "text": "When a tactical line ends in a favourable endgame, evaluate the actual pawn structure and king activity rather than relying on the material count alone."
+    },
+    {
+      "id": "tip-750",
+      "text": "If your opponent threatens a fork, look for a move that both addresses the threat and creates a counter-threat; passive retreat may surrender the initiative."
+    },
+    {
+      "id": "tip-751",
+      "text": "During calculation, track which pieces are undefended after each exchange; a line that appears safe can fail because a piece becomes loose several moves later."
+    },
+    {
+      "id": "tip-752",
+      "text": "After a missed tactic, reconstruct the position one move earlier and identify the cue you overlooked, such as a loose piece, alignment, overloaded defender, or king exposure."
     }
   ]
 }
