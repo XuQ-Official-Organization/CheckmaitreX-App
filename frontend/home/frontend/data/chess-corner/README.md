@@ -2,7 +2,7 @@
 
 These GitHub-managed JSON libraries are the source of truth for the three daily cards:
 
-- `facts.json` — chess rules, history, records, terminology, and chess knowledge.
+- `facts.json` — chess rules, notation, competition procedures, variants, and chess knowledge.
 - `history.json` — verified anniversaries and clearly labelled historical spotlights.
 - `tips.json` — practical lessons progressing from beginner through advanced play.
 
@@ -32,7 +32,7 @@ This is intentional: the three cards are editorial daily content, not live game-
 - Keep IDs unique and stable; append new entries rather than replacing published entries.
 - Keep facts and history entries source-backed with a human-readable source title and HTTPS URL.
 - Tips should be original, actionable, and technically sound; add a difficulty/category tag when the schema is expanded.
-- Aim for at least 365 approved entries per daily library for a one-year no-repeat cycle, then continue expanding.
+- Aim for at least 365 approved entries per daily library for a one-year no-repeat cycle, then continue expanding. Treat 365 as an editorial quality target, not a reason to publish weak or unverified filler. Facts and history require source verification; tips require a distinct, actionable coaching point.
 - Review the inventory at least quarterly. Add a new batch when any library has fewer than 90 unused daily entries remaining.
 - Never generate fake historical dates or unsupported records just to fill the calendar.
 
@@ -52,3 +52,7 @@ Run `npm run validate:chess-corner` and `npm run test:chess-corner` before submi
 Do not add a database or external API solely to serve these three daily cards. If an editor dashboard, scheduled publishing, multi-language editorial workflow, or frequently updated live content becomes necessary, introduce a first-party content API behind the same selector contract. Keep the JSON files as the durable source/export format and preserve an offline bundled fallback. This avoids a rewrite and avoids making the homepage depend on a third-party service.
 
 The existing Daily Chess Quote and Daily Chess Challenge remain separate and must not be changed by edits to these libraries.
+
+## Current reviewed inventory
+
+The content expansion branch currently contains 55 facts, 70 tips, and 36 historical entries. The two added history spotlights are year-based and intentionally have no fabricated month/day. Continue expansion in reviewed batches; do not label a library as a full-year cycle until it contains at least 365 approved unique entries.
