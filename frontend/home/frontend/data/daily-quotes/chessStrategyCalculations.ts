@@ -134,4 +134,14 @@ export const chessStrategyCalculationsQuotes: ChessQuote[] = [
     verificationStatus: 'verified',
     sourceNote: 'Napier’s own observation on the difference between theoretical testing and practical over-the-board play.'
   },
+  {
+    "id": 15,
+    "quote": "Certainty is a far better friend than doubt.",
+    "author": "Wilhelm Steinitz",
+    "category": "Chess Strategy & Calculations",
+    "source": "Napier’s Amenities and Background of Chess-Play, item 264; recollected by W.E. Napier",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/napier.html",
+    "verificationStatus": "verified",
+    "sourceNote": "Napier recalls Steinitz explaining why a knight’s destination is often clearer than a bishop’s; a second-hand recollection."
+  },
 ]
