@@ -2819,3 +2819,78 @@
   .cx-home .cx-news-art-icon { top: 12px; right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .cx-home .cx-news-track { scroll-behavior: auto; } }
+
+
+/* HOME DISCOVERY: DAILY PUZZLE, EVENTS, RANKINGS & HIGHLIGHTS */
+.cx-home .cx-home-discovery { margin-top: 30px; }
+.cx-home .cx-puzzle-day { margin-bottom: 22px; }
+.cx-home .cx-preview-tag,
+.cx-home .cx-event-list em {
+  border: 1px solid var(--cx-border); border-radius: 999px; padding: 5px 9px;
+  color: var(--cx-muted); font-size: 9px; font-style: normal; font-weight: 750; letter-spacing: .08em;
+}
+.cx-home .cx-puzzle-day-card {
+  display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 24px; align-items: center;
+  padding: 20px; border: 1px solid var(--cx-border); border-radius: 18px;
+  background: radial-gradient(circle at 0 0, rgba(217,180,91,.12), transparent 48%), var(--cx-surface);
+}
+.cx-home .cx-puzzle-board {
+  display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: 100%;
+  overflow: hidden; border-radius: 9px; border: 1px solid rgba(0,0,0,.18);
+}
+.cx-home .cx-puzzle-board span {
+  display: grid; place-items: center; aspect-ratio: 1; font-family: "Segoe UI Symbol", serif;
+  font-size: clamp(17px, 3vw, 29px); color: #171717;
+}
+.cx-home .cx-puzzle-board .light { background: #f0d9b5; }
+.cx-home .cx-puzzle-board .dark { background: #b58863; }
+.cx-home .cx-puzzle-copy { min-width: 0; }
+.cx-home .cx-puzzle-kicker { color: var(--cx-gold); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.cx-home .cx-puzzle-copy h3 { margin: 8px 0 7px; color: var(--cx-text); font-size: clamp(20px, 3vw, 27px); letter-spacing: -.5px; }
+.cx-home .cx-puzzle-copy p { max-width: 540px; margin: 0; color: var(--cx-muted); font-size: 12px; line-height: 1.65; }
+.cx-home .cx-puzzle-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 13px 0; color: var(--cx-muted); font-size: 10px; font-weight: 650; }
+.cx-home .cx-discovery-action { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 9px; padding: 10px 13px; background: var(--cx-gold); color: #171717; font-size: 11px; font-weight: 800; cursor: pointer; }
+.cx-home .cx-discovery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.cx-home .cx-discovery-card {
+  min-width: 0; padding: 18px; border: 1px solid var(--cx-border); border-radius: 16px;
+  background: var(--cx-surface);
+}
+.cx-home .cx-discovery-card > .cx-section-heading { align-items: flex-start; margin-bottom: 13px; }
+.cx-home .cx-discovery-card > .cx-section-heading > svg { flex: 0 0 auto; color: var(--cx-gold); margin-top: 5px; }
+.cx-home .cx-discovery-card .cx-section-heading h2 { font-size: 17px; }
+.cx-home .cx-event-list { display: grid; gap: 2px; }
+.cx-home .cx-event-list article { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 10px 0; border-bottom: 1px solid var(--cx-border); }
+.cx-home .cx-event-date { display: grid; place-items: center; flex: 0 0 42px; min-height: 43px; border-radius: 9px; background: rgba(217,180,91,.12); color: var(--cx-gold); font-size: 9px; font-weight: 800; line-height: 1.05; }
+.cx-home .cx-event-date strong { font-size: 17px; }
+.cx-home .cx-event-list article > div { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.cx-home .cx-event-list article > div strong { color: var(--cx-text); font-size: 11px; }
+.cx-home .cx-event-list article > div span { color: var(--cx-muted); font-size: 10px; }
+.cx-home .cx-event-list em { padding: 4px 6px; font-size: 7px; }
+.cx-home .cx-discovery-footnote { margin: 12px 0 0; color: var(--cx-muted); font-size: 9px; line-height: 1.5; }
+.cx-home .cx-calendar-month { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 12px; color: var(--cx-text); font-size: 11px; }
+.cx-home .cx-calendar-month span { color: var(--cx-muted); font-size: 8px; font-weight: 750; letter-spacing: .08em; }
+.cx-home .cx-calendar-weekdays, .cx-home .cx-calendar-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.cx-home .cx-calendar-weekdays { margin-bottom: 5px; color: var(--cx-muted); font-size: 9px; font-weight: 800; }
+.cx-home .cx-calendar-days span { display: grid; place-items: center; min-height: 27px; border-radius: 7px; color: var(--cx-text); font-size: 10px; }
+.cx-home .cx-calendar-days span:empty { visibility: hidden; }
+.cx-home .cx-calendar-days .is-today { background: var(--cx-gold); color: #171717; font-weight: 850; }
+.cx-home .cx-calendar-days .has-event { border: 1px solid rgba(217,180,91,.65); color: var(--cx-gold); font-weight: 800; }
+.cx-home .cx-ranking-list { display: grid; }
+.cx-home .cx-ranking-list article { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--cx-border); }
+.cx-home .cx-ranking-list article > span { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 8px; background: rgba(217,180,91,.12); color: var(--cx-gold); font-size: 11px; font-weight: 850; }
+.cx-home .cx-ranking-list article div { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.cx-home .cx-ranking-list article strong { color: var(--cx-text); font-size: 11px; }
+.cx-home .cx-ranking-list article small { color: var(--cx-muted); font-size: 9px; }
+.cx-home .cx-ranking-list article b { color: var(--cx-muted); font-size: 12px; }
+.cx-home .cx-highlight-list { display: grid; }
+.cx-home .cx-highlight-list article { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--cx-border); }
+.cx-home .cx-highlight-number { color: var(--cx-gold); font-size: 11px; font-weight: 850; }
+.cx-home .cx-highlight-list article div { min-width: 0; }
+.cx-home .cx-highlight-list strong { color: var(--cx-text); font-size: 11px; }
+.cx-home .cx-highlight-list p { margin: 4px 0 0; color: var(--cx-muted); font-size: 10px; line-height: 1.45; }
+@media (max-width: 640px) {
+  .cx-home .cx-puzzle-day-card { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 14px; }
+  .cx-home .cx-puzzle-board { width: min(100%, 280px); margin-inline: auto; }
+  .cx-home .cx-discovery-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cx-home .cx-discovery-card { padding: 15px; }
+}
