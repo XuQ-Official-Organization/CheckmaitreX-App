@@ -1076,6 +1076,86 @@
     {
       "id": "tip-269",
       "text": "Use model games to learn how strong players handle the exact pawn structure you reach, not just the opening name."
+    },
+    {
+      "id": "tip-270",
+      "text": "When you have a central pawn majority, avoid exchanging the pawns that give you space unless the exchange creates a clear passed pawn."
+    },
+    {
+      "id": "tip-271",
+      "text": "When defending against a central pawn majority, challenge the base of the pawn chain before it advances and gains space."
+    },
+    {
+      "id": "tip-272",
+      "text": "Use a rook on an open file to create pressure, but do not occupy the file with every rook if your pieces become disconnected."
+    },
+    {
+      "id": "tip-273",
+      "text": "When your opponent controls an open file, challenge it with a rook or contest the entry squares before shifting to another plan."
+    },
+    {
+      "id": "tip-274",
+      "text": "Before exchanging queens, calculate whether the opponent's king becomes active and whether your own king can reach the key squares first."
+    },
+    {
+      "id": "tip-275",
+      "text": "In queen endings, keep checking distance and king shelter in mind; a material advantage can disappear through perpetual check."
+    },
+    {
+      "id": "tip-276",
+      "text": "Do not trade into a bishop ending if your pawns are fixed on the same colour as your bishop and the opponent can attack them easily."
+    },
+    {
+      "id": "tip-277",
+      "text": "When you have a bishop against a knight, open the position only if your bishop has useful diagonals and the knight cannot establish an outpost."
+    },
+    {
+      "id": "tip-278",
+      "text": "When you have a knight against a bishop, fix pawns on the bishop's colour only if the knight can occupy strong squares."
+    },
+    {
+      "id": "tip-279",
+      "text": "Before advancing a pawn majority, make sure your pieces support the squares the advance will leave behind."
+    },
+    {
+      "id": "tip-280",
+      "text": "Look for a pawn break that opens a file for your rook or a diagonal for your bishop; the best break often improves several pieces at once."
+    },
+    {
+      "id": "tip-281",
+      "text": "Do not exchange a defender simply because it is passive. It may be protecting a critical square or preventing a tactical idea."
+    },
+    {
+      "id": "tip-282",
+      "text": "When an opponent has a weak square, occupy it with a piece and support it with pawns rather than attacking it from a distance."
+    },
+    {
+      "id": "tip-283",
+      "text": "Use a space advantage to restrict the opponent's pieces, but keep your own pieces coordinated so you do not overextend."
+    },
+    {
+      "id": "tip-284",
+      "text": "When you are cramped, seek exchanges that free your pieces and avoid pawn moves that create new targets."
+    },
+    {
+      "id": "tip-285",
+      "text": "Calculate the opponent's forcing replies after a quiet move. A move that looks safe may allow a check, capture, or direct threat."
+    },
+    {
+      "id": "tip-286",
+      "text": "Before sacrificing for an attack, count how many pieces can join and whether the opponent can exchange the main attacker."
+    },
+    {
+      "id": "tip-287",
+      "text": "Use a safe intermediate move when it improves the position; not every tactical sequence requires immediate recapture."
+    },
+    {
+      "id": "tip-288",
+      "text": "When converting an advantage, improve your king and restrict counterplay before forcing a pawn break or exchange."
+    },
+    {
+      "id": "tip-289",
+      "text": "After a tournament game, note the time-control decisions that cost time as well as the chess mistakes. Both affect performance."
     }
   ]
 }
