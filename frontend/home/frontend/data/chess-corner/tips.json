@@ -676,6 +676,86 @@
     {
       "id": "tip-169",
       "text": "Study one model game in the opening you play and note the typical pawn breaks, piece routes, and endgame transitions."
+    },
+    {
+      "id": "tip-170",
+      "text": "Before committing to a pawn structure, consider which side benefits from the resulting open files and fixed weaknesses."
+    },
+    {
+      "id": "tip-171",
+      "text": "When you have a central pawn majority, use it to gain space or create a passed pawn, but keep your pieces supporting the advance."
+    },
+    {
+      "id": "tip-172",
+      "text": "If your opponent has a central majority, challenge its base or occupy the squares in front of the pawns before it advances."
+    },
+    {
+      "id": "tip-173",
+      "text": "Do not exchange a well-placed knight for a passive bishop without checking whether you are giving up control of important squares."
+    },
+    {
+      "id": "tip-174",
+      "text": "When you have the bishop pair, avoid locking all your pawns on the same colour as your bishop; preserve diagonals for both bishops."
+    },
+    {
+      "id": "tip-175",
+      "text": "When a bishop is restricted by its own pawns, consider a pawn break that opens its diagonal before trading it away."
+    },
+    {
+      "id": "tip-176",
+      "text": "Against a bishop pair, establish a blockade and keep the position closed if you can do so without creating exploitable weaknesses."
+    },
+    {
+      "id": "tip-177",
+      "text": "Look for a minority attack when you have fewer pawns on one wing: prepare the pawn advance that can create a backward or isolated pawn."
+    },
+    {
+      "id": "tip-178",
+      "text": "Before launching a minority attack, check whether your opponent can open the centre or start a dangerous kingside attack in response."
+    },
+    {
+      "id": "tip-179",
+      "text": "When your opponent has doubled pawns, target them only if you can increase pressure without allowing active counterplay."
+    },
+    {
+      "id": "tip-180",
+      "text": "Use a protected passed pawn as a space-gaining asset even when it cannot promote immediately; it can tie down enemy pieces."
+    },
+    {
+      "id": "tip-181",
+      "text": "When the opponent's king is vulnerable, bring additional pieces into the attack before sacrificing material."
+    },
+    {
+      "id": "tip-182",
+      "text": "Do not sacrifice a piece just because several of your pieces point toward the king. Calculate whether the opponent can exchange attackers or escape."
+    },
+    {
+      "id": "tip-183",
+      "text": "When defending a difficult position, trade pieces that are attacking your king, not necessarily the pieces that are easiest to exchange."
+    },
+    {
+      "id": "tip-184",
+      "text": "Try to improve your worst piece before making a pawn move that permanently changes the structure."
+    },
+    {
+      "id": "tip-185",
+      "text": "Check the opponent's forcing moves after every pawn push. A pawn move cannot retreat and may create a tactical target."
+    },
+    {
+      "id": "tip-186",
+      "text": "When you are deciding whether to castle, compare king safety on both wings and consider whether the centre is likely to open."
+    },
+    {
+      "id": "tip-187",
+      "text": "Do not castle automatically into an attack. Sometimes keeping the king in the centre briefly is safer if the centre is closed and development is incomplete."
+    },
+    {
+      "id": "tip-188",
+      "text": "In a time scramble, keep your moves legal and your king safe first; avoid speculative complications when a simple move maintains the position."
+    },
+    {
+      "id": "tip-189",
+      "text": "Review your opening preparation after each game by identifying where you first left known ideas and what position you reached."
     }
   ]
 }
