@@ -38,13 +38,14 @@ This is intentional: the three cards are editorial daily content, not live game-
 
 ## Editorial and technical validation
 
-Run `npm run validate:chess-corner` before submitting content changes. The production build runs the same validator before TypeScript and Vite. It checks:
+Run `npm run validate:chess-corner` and `npm run test:chess-corner` before submitting content changes. The production build runs both checks before TypeScript and Vite. It checks:
 
 - schema version and non-empty libraries;
 - unique IDs and duplicate text;
 - required fields and HTTPS source links;
 - valid month/day values and integer history years;
-- deterministic rotation without repeats until each library is exhausted, simulated across five full cycles.
+- deterministic rotation without repeats until each library is exhausted, simulated across five full cycles;
+- a separate behavior test that executes the actual TypeScript daily selector against the JSON libraries, including exact-date anniversaries, stable same-day selection, and historical spotlight labeling.
 
 ## Future API migration
 
