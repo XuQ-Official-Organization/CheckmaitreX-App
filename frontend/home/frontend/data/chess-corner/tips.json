@@ -756,6 +756,86 @@
     {
       "id": "tip-189",
       "text": "Review your opening preparation after each game by identifying where you first left known ideas and what position you reached."
+    },
+    {
+      "id": "tip-190",
+      "text": "When preparing an opening, learn the typical pawn structures and plans instead of memorizing long move sequences without context."
+    },
+    {
+      "id": "tip-191",
+      "text": "After leaving your opening preparation, identify the key strategic feature of the position before choosing a plan."
+    },
+    {
+      "id": "tip-192",
+      "text": "Do not copy a grandmaster move without understanding the threat or positional idea that makes it work in your position."
+    },
+    {
+      "id": "tip-193",
+      "text": "Use training games to practise a specific skill, such as converting an extra pawn or defending a worse endgame, rather than playing every game with the same goal."
+    },
+    {
+      "id": "tip-194",
+      "text": "Study your own recurring mistakes and build a short training routine around the patterns that appear most often."
+    },
+    {
+      "id": "tip-195",
+      "text": "When calculating a forcing line, do not assume the opponent must recapture. Check intermediate checks and zwischenzug ideas."
+    },
+    {
+      "id": "tip-196",
+      "text": "Look for zwischenzug moves when a natural recapture seems automatic; an intermediate threat can change the move order."
+    },
+    {
+      "id": "tip-197",
+      "text": "Before making a move that attacks the queen, check whether the opponent can ignore the threat and create a stronger one."
+    },
+    {
+      "id": "tip-198",
+      "text": "When you are exchanging queens, consider whether your king becomes safer and whether the resulting endgame favours your pawn structure."
+    },
+    {
+      "id": "tip-199",
+      "text": "Do not exchange queens automatically when ahead. Keep them if your king is safe and the queens create decisive threats or restrict the opponent."
+    },
+    {
+      "id": "tip-200",
+      "text": "Use a rook on the seventh rank to attack pawns and restrict the enemy king, but ensure the rook cannot be trapped."
+    },
+    {
+      "id": "tip-201",
+      "text": "Coordinate rooks before doubling them. A rook that cannot join the file may be better placed on an open rank or behind a passed pawn."
+    },
+    {
+      "id": "tip-202",
+      "text": "Place your queen where it supports multiple threats without becoming a target for developing moves."
+    },
+    {
+      "id": "tip-203",
+      "text": "When your opponent has a weak colour complex, exchange the bishop that controls those squares only if the remaining pieces can exploit the weakness."
+    },
+    {
+      "id": "tip-204",
+      "text": "Do not weaken a colour complex to win a pawn unless you can calculate the opponent's activity and long-term pressure."
+    },
+    {
+      "id": "tip-205",
+      "text": "Look for a safe king move in the endgame that improves your king's activity and supports a pawn break at the same time."
+    },
+    {
+      "id": "tip-206",
+      "text": "In a rook-and-pawn ending, calculate checking distance and king shelter before pushing the pawn that seems closest to promotion."
+    },
+    {
+      "id": "tip-207",
+      "text": "During post-game review, separate opening knowledge gaps from calculation errors and strategic misunderstandings; each needs a different training response."
+    },
+    {
+      "id": "tip-208",
+      "text": "Use a short pre-game routine to settle your focus: check your equipment, time control, and opening priorities before the round begins."
+    },
+    {
+      "id": "tip-209",
+      "text": "Between tournament rounds, review only the critical positions and preserve enough rest to maintain concentration for the next game."
     }
   ]
 }
