@@ -1396,6 +1396,86 @@
     {
       "id": "tip-349",
       "text": "Build training sessions around one weakness at a time so you can measure whether the same mistake is becoming less frequent."
+    },
+    {
+      "id": "tip-350",
+      "text": "When your opponent's pieces are more active, avoid opening another line unless it helps you exchange an attacker or create counterplay."
+    },
+    {
+      "id": "tip-351",
+      "text": "Before pushing a pawn to gain space, check whether the opponent can undermine its base with a pawn break."
+    },
+    {
+      "id": "tip-352",
+      "text": "When a pawn chain is locked, attack the base of the chain or prepare a break that changes the structure in your favour."
+    },
+    {
+      "id": "tip-353",
+      "text": "Use a pawn break only when your pieces are ready to occupy the squares and files that become available."
+    },
+    {
+      "id": "tip-354",
+      "text": "Do not exchange a central pawn if doing so gives your opponent an open file and a strong outpost without compensation."
+    },
+    {
+      "id": "tip-355",
+      "text": "When you have a central majority, advance only when the move gains space or creates a passed pawn; do not push just because you can."
+    },
+    {
+      "id": "tip-356",
+      "text": "Before entering a queenless middlegame, compare king activity, pawn weaknesses, and the minor-piece balance."
+    },
+    {
+      "id": "tip-357",
+      "text": "When the queens are exchanged, activate your king and avoid leaving it passive behind its own pawns."
+    },
+    {
+      "id": "tip-358",
+      "text": "Do not trade into a bishop ending when the opponent can create a protected passed pawn on the opposite colour complex."
+    },
+    {
+      "id": "tip-359",
+      "text": "When you have a knight in an endgame, use it to blockade pawns and attack fixed weaknesses from stable squares."
+    },
+    {
+      "id": "tip-360",
+      "text": "Use the bishop's long range to attack weaknesses on both wings, but avoid allowing the opponent to fix your pawns on its colour."
+    },
+    {
+      "id": "tip-361",
+      "text": "When you have an extra pawn, create a second weakness so the defender cannot cover every target with one piece."
+    },
+    {
+      "id": "tip-362",
+      "text": "Before sacrificing a pawn for activity, calculate whether you can recover it or create a lasting initiative."
+    },
+    {
+      "id": "tip-363",
+      "text": "When you are defending, look for exchanges that reduce the opponent's active pieces while preserving your own counterplay."
+    },
+    {
+      "id": "tip-364",
+      "text": "Keep your rooks connected when possible; connected rooks can support each other and contest open files more effectively."
+    },
+    {
+      "id": "tip-365",
+      "text": "Do not place a rook behind a blocked pawn if the file cannot open and the rook has no route to activity."
+    },
+    {
+      "id": "tip-366",
+      "text": "Before choosing a tactical continuation, check whether a quiet move wins by restricting the opponent's pieces."
+    },
+    {
+      "id": "tip-367",
+      "text": "Use the opponent's last move as information: ask which square, line, or piece it has weakened or stopped defending."
+    },
+    {
+      "id": "tip-368",
+      "text": "After a blunder, avoid making a second impulsive move. Reassess the position and choose the best practical defence."
+    },
+    {
+      "id": "tip-369",
+      "text": "During analysis, write down your candidate moves before checking an engine so you can identify gaps in your own calculation."
     }
   ]
 }
