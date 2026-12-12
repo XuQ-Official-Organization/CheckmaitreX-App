@@ -133,7 +133,7 @@ export const chessStrategyCalculationsQuotes: ChessQuote[] = [
     "sourceUrl": "https://www.chesshistory.com/winter/extra/pondering.html",
     "verificationStatus": "verified"  },
   {
-    id: 14,
+    id: 15,
     quote: "Book openings are to a great extent ignored by good players. The stronger the players, the more the book openings are discarded.",
     author: "Johannes Zukertort",
     category: "Chess Strategy & Calculations",
