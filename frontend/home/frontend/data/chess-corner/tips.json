@@ -1316,6 +1316,86 @@
     {
       "id": "tip-329",
       "text": "After a game, compare your clock usage with the critical moments to see whether you spent time on the right decisions."
+    },
+    {
+      "id": "tip-330",
+      "text": "Before choosing a plan, identify the pawn structure and the squares each side is trying to control."
+    },
+    {
+      "id": "tip-331",
+      "text": "When your opponent has a strong pawn centre, challenge it with a prepared break rather than attacking the pawns one by one."
+    },
+    {
+      "id": "tip-332",
+      "text": "If your centre is stable, use it to restrict the opponent's pieces and prepare a flank operation only when the centre cannot be undermined."
+    },
+    {
+      "id": "tip-333",
+      "text": "Do not move a pawn that supports a key outpost unless you have another way to keep the square under control."
+    },
+    {
+      "id": "tip-334",
+      "text": "When you have a good bishop, avoid locking your own pawns on its diagonals; keep the position open enough for it to work."
+    },
+    {
+      "id": "tip-335",
+      "text": "When you have a bad bishop, consider exchanging it or changing the pawn structure before it becomes permanently passive."
+    },
+    {
+      "id": "tip-336",
+      "text": "Before exchanging a bishop for a knight, compare the remaining pawn structure and the squares each piece will control."
+    },
+    {
+      "id": "tip-337",
+      "text": "Use a knight outpost only when it is supported and cannot be chased away by a useful pawn break."
+    },
+    {
+      "id": "tip-338",
+      "text": "Do not place a knight on an outpost that can be exchanged immediately for your opponent's active bishop unless the trade is favourable."
+    },
+    {
+      "id": "tip-339",
+      "text": "When your opponent has a bishop pair, restrict their diagonals and avoid opening the position without a concrete reason."
+    },
+    {
+      "id": "tip-340",
+      "text": "Before launching a pawn storm, check whether your opponent can open the centre and attack your king first."
+    },
+    {
+      "id": "tip-341",
+      "text": "When castling on opposite wings, calculate the speed of both attacks and the effect of opening files before pushing pawns."
+    },
+    {
+      "id": "tip-342",
+      "text": "Use your rooks on open files, but make sure they can penetrate to the seventh rank or attack a fixed target."
+    },
+    {
+      "id": "tip-343",
+      "text": "When doubling rooks, coordinate them so that one rook supports the other and the opponent cannot exchange the lead rook easily."
+    },
+    {
+      "id": "tip-344",
+      "text": "Do not trade into a pawn ending without calculating the king's route, opposition, and passed-pawn races."
+    },
+    {
+      "id": "tip-345",
+      "text": "When ahead in a rook ending, keep the rook active and use the king to support your passed pawn."
+    },
+    {
+      "id": "tip-346",
+      "text": "When defending a rook ending, use checks from the side to keep the enemy king away from your pawns."
+    },
+    {
+      "id": "tip-347",
+      "text": "After a forced exchange, pause to reassess the position. The best plan may change when the pawn structure or piece balance changes."
+    },
+    {
+      "id": "tip-348",
+      "text": "Use a simple post-game review: opening decision, critical calculation, strategic plan, and endgame technique."
+    },
+    {
+      "id": "tip-349",
+      "text": "Build training sessions around one weakness at a time so you can measure whether the same mistake is becoming less frequent."
     }
   ]
 }
