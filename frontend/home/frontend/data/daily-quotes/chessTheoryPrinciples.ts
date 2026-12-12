@@ -271,4 +271,13 @@ export const chessTheoryPrinciplesQuotes: ChessQuote[] = [
     sourceUrl: 'https://www.chesshistory.com/winter/extra/pondering.html',
     verificationStatus: 'verified',
   },
-]
+  {
+    "id": 31,
+    "quote": "In chess there is no strategy, but only tactics.",
+    "author": "J. Krejcik",
+    "category": "Chess Theory & Principles",
+    "source": "Wiener Schachzeitung, August–September 1913, pages 230–232",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/strategytactics.html",
+    "verificationStatus": "verified",
+    "sourceNote": "A deliberately provocative historical view, not a modern consensus definition."
+  }]
