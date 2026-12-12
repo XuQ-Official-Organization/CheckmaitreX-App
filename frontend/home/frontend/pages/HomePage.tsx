@@ -255,7 +255,7 @@ function RatingIcon({ name }: { name: string }) {
 
       track.scrollTo({
         left: nextCard.offsetLeft - track.offsetLeft,
-        behavior: 'smooth',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       })
       setChessCornerIndex(nextIndex)
     }, 5000)
