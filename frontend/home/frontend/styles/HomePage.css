@@ -2894,3 +2894,58 @@
   .cx-home .cx-discovery-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .cx-home .cx-discovery-card { padding: 15px; }
 }
+
+
+/* RESPONSIVE HORIZONTAL DISCOVERY RAIL — four cards */
+.cx-home .cx-discovery-grid {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 14px;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cx-gold) var(--cx-border);
+  outline: none;
+}
+.cx-home .cx-discovery-grid:focus-visible {
+  outline: 2px solid var(--cx-gold);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.cx-home .cx-discovery-grid::-webkit-scrollbar { height: 7px; }
+.cx-home .cx-discovery-grid::-webkit-scrollbar-track { background: var(--cx-border); border-radius: 99px; }
+.cx-home .cx-discovery-grid::-webkit-scrollbar-thumb { background: var(--cx-gold); border-radius: 99px; }
+.cx-home .cx-discovery-card {
+  flex: 0 0 clamp(280px, 43%, 430px);
+  width: clamp(280px, 43%, 430px);
+  max-width: calc(100% - 4px);
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+@media (max-width: 900px) {
+  .cx-home .cx-discovery-grid { gap: 13px; }
+  .cx-home .cx-discovery-card { flex-basis: min(68%, 390px); width: min(68%, 390px); }
+}
+@media (max-width: 640px) {
+  .cx-home .cx-discovery-grid { gap: 12px; padding-bottom: 12px; }
+  .cx-home .cx-discovery-card {
+    flex-basis: min(86%, 360px);
+    width: min(86%, 360px);
+    padding: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .cx-home .cx-discovery-card { flex-basis: calc(100% - 8px); width: calc(100% - 8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-home .cx-discovery-grid { scroll-behavior: auto; }
+}
