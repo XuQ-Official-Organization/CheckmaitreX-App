@@ -340,6 +340,94 @@
     {
       "id": "tip-085",
       "text": "After every game, identify one decision you would make differently and write down the positional or tactical reason."
+    },
+    {
+      "id": "tip-086",
+      "text": "After calculating a forcing line, pause and name the resulting position: better, equal, or worse. Do not stop at the last move you calculated."
+    },
+    {
+      "id": "tip-087",
+      "text": "When you are choosing between two candidate moves, compare the opponent's strongest reply to each one rather than comparing your plans in isolation."
+    },
+    {
+      "id": "tip-088",
+      "text": "Before exchanging pieces, ask whether the trade improves your pawn structure, king safety, or activity. A trade is not automatically good because it is available."
+    },
+    {
+      "id": "tip-089",
+      "text": "If you have a space advantage, avoid unnecessary exchanges that release your opponent's cramped pieces; keep useful pieces on the board and improve them."
+    },
+    {
+      "id": "tip-090",
+      "text": "When defending a worse position, look for active counterplay and practical problems for your opponent instead of making passive moves without a plan."
+    },
+    {
+      "id": "tip-091",
+      "text": "In rook endings, activate your rook before pushing a distant passed pawn. An active rook often matters more than a pawn race started too early."
+    },
+    {
+      "id": "tip-092",
+      "text": "When your opponent has a passed pawn, place your king in front of it when possible and use your rook actively from behind or from the side."
+    },
+    {
+      "id": "tip-093",
+      "text": "In opposite-coloured bishop endings, assess king activity and passed pawns carefully; the position can remain drawish even with a material edge."
+    },
+    {
+      "id": "tip-094",
+      "text": "With a bishop pair, open lines and diagonals when it is safe to do so, because bishops become stronger when they can operate across the board."
+    },
+    {
+      "id": "tip-095",
+      "text": "With knights, look for stable outposts supported by pawns. A protected central outpost can restrict the opponent and create long-term pressure."
+    },
+    {
+      "id": "tip-096",
+      "text": "Before launching a kingside pawn storm, check whether your own king will become exposed and whether the centre can be opened against you."
+    },
+    {
+      "id": "tip-097",
+      "text": "When you are ahead in material, reduce your opponent's active counterplay first; simplify only when the resulting endgame is clearly favourable."
+    },
+    {
+      "id": "tip-098",
+      "text": "When you are behind, avoid automatic exchanges. Keep pieces on the board when they create practical chances for checks, threats, or perpetual attack."
+    },
+    {
+      "id": "tip-099",
+      "text": "Use a blunder-check before committing: identify checks, captures, and direct threats your opponent gains after your intended move."
+    },
+    {
+      "id": "tip-100",
+      "text": "If a move looks tactically attractive, calculate the opponent's forcing resources first. A quiet defensive move can refute an apparent combination."
+    },
+    {
+      "id": "tip-101",
+      "text": "Do not move the same opening piece repeatedly without a concrete reason. Use development tempi to bring new pieces into the game."
+    },
+    {
+      "id": "tip-102",
+      "text": "When the centre is locked, look for pawn breaks on the wings that match your space and piece placement; prepare the break before pushing."
+    },
+    {
+      "id": "tip-103",
+      "text": "When the centre is open, prioritize king safety and piece activity. A premature flank pawn push can create targets without gaining time."
+    },
+    {
+      "id": "tip-104",
+      "text": "After a pawn exchange, reassess the newly opened files and diagonals. The value of a piece can change immediately when lines open."
+    },
+    {
+      "id": "tip-105",
+      "text": "In a queen endgame, king safety and perpetual-check possibilities can outweigh a small material advantage. Calculate checks before entering it."
+    },
+    {
+      "id": "tip-106",
+      "text": "Before playing a forcing move, check whether it improves your worst-placed piece or merely creates a temporary threat that can be parried."
+    },
+    {
+      "id": "tip-107",
+      "text": "At the end of each game, record one opening decision, one middlegame turning point, and one endgame lesson. Keep the review focused and repeatable."
     }
   ]
 }
