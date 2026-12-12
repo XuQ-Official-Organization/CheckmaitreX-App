@@ -1660,6 +1660,30 @@
     {
       "id": "tip-415",
       "text": "In a time scramble, keep the position's main threat in view and prefer sound moves you can verify over speculative complications."
+    },
+    {
+      "id": "tip-416",
+      "text": "Before exchanging a pair of minor pieces, compare the remaining pieces with the pawn structure; the better minor piece may be more valuable than a simplified position."
+    },
+    {
+      "id": "tip-417",
+      "text": "When your opponent creates a threat, check whether you can meet it with development or a useful gain of tempo instead of making a purely defensive move."
+    },
+    {
+      "id": "tip-418",
+      "text": "In an endgame, calculate king routes before pushing a passed pawn; the king may need to escort it or stop the opponent's passer."
+    },
+    {
+      "id": "tip-419",
+      "text": "Place a rook behind a passed pawn when the position allows it, whether the pawn is yours or your opponent's."
+    },
+    {
+      "id": "tip-420",
+      "text": "Before committing to a minority attack, identify the pawn weakness you intend to create and the piece that will pressure it afterward."
+    },
+    {
+      "id": "tip-421",
+      "text": "When you have space, avoid unnecessary exchanges that release the opponent's cramped pieces unless the trade wins something concrete."
     }
   ]
 }
