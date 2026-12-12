@@ -122,7 +122,7 @@ export const chessCompetitionSportsmanshipQuotes: ChessQuote[] = [
     "sourceUrl": "https://www.chesshistory.com/winter/extra/advice.html",
     "verificationStatus": "verified"  },
   {
-    id: 13,
+    id: 14,
     quote: "The art of chess may be called the most tragic of all arts, because the chess artist, in a measure, is dependent on an element outside the scope of his power; that element is the hostile co-workers who through carelessness constantly threaten to wreck a flawless mental edifice.",
     author: "Alexander Alekhine",
     category: "Chess Competition & Sportsmanship",
