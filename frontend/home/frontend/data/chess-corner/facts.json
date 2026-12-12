@@ -1440,6 +1440,66 @@
       "text": "The 2018 Chess Olympiad in Batumi coincided with the election of Arkady Dvorkovich as FIDE President.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
       "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-241",
+      "text": "A player may claim a draw when the same position has appeared at least three times, with the same player to move and the same possible moves.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-242",
+      "text": "A game is drawn automatically when the same position appears at least five times, with the same player to move and the same possible moves.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-243",
+      "text": "A player may claim a draw if each player has made at least 50 consecutive moves without a pawn move or capture.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-244",
+      "text": "A game is drawn automatically after 75 consecutive moves by each player without a pawn move or capture, unless the last move delivers checkmate.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-245",
+      "text": "Stalemate is a draw: the player to move has no legal move and their king is not in check.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-246",
+      "text": "Checkmate ends the game immediately when a king is under attack and no legal move can remove the attack.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-247",
+      "text": "Castling is a king move; the king moves two squares toward a rook, and that rook moves to the square the king crossed.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-248",
+      "text": "En passant is legal only on the move immediately following the opponent's two-square pawn advance.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-249",
+      "text": "A player who promotes a pawn may choose a queen, rook, bishop, or knight; the choice is not limited by pieces already captured.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-250",
+      "text": "The player who has the move is said to be in check when at least one opposing piece attacks their king.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
