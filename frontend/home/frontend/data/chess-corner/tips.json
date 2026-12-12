@@ -1728,6 +1728,26 @@
     {
       "id": "tip-432",
       "text": "If you are materially ahead, identify the opponent's most active piece and consider exchanging or restricting it before collecting extra pawns."
+    },
+    {
+      "id": "tip-433",
+      "text": "When considering a pawn sacrifice for activity, calculate at least one concrete continuation that recovers material or creates a lasting attack; vague initiative is not enough."
+    },
+    {
+      "id": "tip-434",
+      "text": "In a position with opposite-side castling, compare the speed of each pawn storm and check whether opening a file will expose your own king first."
+    },
+    {
+      "id": "tip-435",
+      "text": "Before exchanging your opponent's active defender, ask what becomes weaker after it disappears; removing a good piece can also release a pinned or restricted unit."
+    },
+    {
+      "id": "tip-436",
+      "text": "When a knight has an advanced outpost, support it with pawns or pieces and check that the opponent cannot remove it with a timely pawn break."
+    },
+    {
+      "id": "tip-437",
+      "text": "In rook endgames, activate the rook before pushing distant pawns; passive rook placement often gives the opponent time to build counterplay."
     }
   ]
 }
