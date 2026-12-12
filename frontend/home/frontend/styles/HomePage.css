@@ -2755,3 +2755,11 @@
     font-size: 5.5px;
   }
 }
+
+.cx-home .cx-live-showcase-subtitle {
+  margin: 4px 0 0;
+  color: var(--cx-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+}
