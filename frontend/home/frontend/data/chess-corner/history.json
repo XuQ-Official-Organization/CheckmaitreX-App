@@ -1089,6 +1089,96 @@
       "detail": "At age 70, Smyslov won the first FIDE Senior World Champion title in 1991.",
       "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
       "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "history-122",
+      "monthDay": null,
+      "year": 1953,
+      "title": "Vasily Smyslov won the Candidates Tournament in Zurich",
+      "detail": "Smyslov won the 1953 Candidates Tournament in Zurich and earned the right to challenge World Champion Mikhail Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "history-123",
+      "monthDay": null,
+      "year": 1956,
+      "title": "Vasily Smyslov won the Candidates Tournament in Amsterdam",
+      "detail": "Smyslov won the 1956 Candidates Tournament and qualified for a second World Championship match against Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "history-124",
+      "monthDay": null,
+      "year": 1962,
+      "title": "Tigran Petrosian won the Candidates Tournament in Curaçao",
+      "detail": "Petrosian finished first in the 1962 Candidates Tournament and earned a match against World Champion Mikhail Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "history-125",
+      "monthDay": null,
+      "year": 1970,
+      "title": "Bobby Fischer won the Interzonal in Palma de Mallorca",
+      "detail": "Fischer won the 1970 Interzonal before defeating Taimanov, Larsen, and Petrosian in the Candidates matches.",
+      "sourceTitle": "FIDE Open Chess Museum — Robert Fischer",
+      "sourceUrl": "https://museum.fide.com/champions/robert-bobby-fischer"
+    },
+    {
+      "id": "history-126",
+      "monthDay": null,
+      "year": 1973,
+      "title": "Anatoly Karpov won the Leningrad Interzonal",
+      "detail": "Karpov's strong result at the 1973 Interzonal qualified him for the Candidates matches and his eventual challenge for the world title.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-127",
+      "monthDay": null,
+      "year": 1982,
+      "title": "Garry Kasparov won the Moscow Interzonal",
+      "detail": "Kasparov won the 1982 Interzonal in Moscow and advanced to the Candidates matches on his path to the World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-128",
+      "monthDay": null,
+      "year": 1986,
+      "title": "Garry Kasparov defended the World Championship against Anatoly Karpov",
+      "detail": "Kasparov retained the title in the 1986 London–Leningrad match, winning 12½–11½.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-129",
+      "monthDay": null,
+      "year": 1987,
+      "title": "Kasparov retained the title after a drawn match with Karpov",
+      "detail": "The 1987 World Championship match in Linares ended 12–12, allowing Kasparov to retain the title.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-130",
+      "monthDay": null,
+      "year": 1990,
+      "title": "Garry Kasparov retained the World Championship in New York and Lyon",
+      "detail": "Kasparov defeated Karpov 12½–11½ in their 1990 match, completing another successful title defence.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-131",
+      "monthDay": null,
+      "year": 1995,
+      "title": "Garry Kasparov defended his title against Viswanathan Anand",
+      "detail": "Kasparov defeated Anand 10½–7½ in New York in 1995 to retain the world championship title.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
     }
   ]
 }
