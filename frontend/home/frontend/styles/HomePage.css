@@ -2567,3 +2567,158 @@
     padding: 18px 16px;
   }
 }
+
+
+/* Live Chess Showcase — one independent featured game per playable variant. */
+.cx-home .cx-live-showcase-section {
+  min-width: 0;
+}
+
+.cx-home .cx-live-showcase-heading {
+  align-items: flex-end;
+}
+
+.cx-home .cx-live-showcase-description {
+  margin: 8px 0 0;
+  color: var(--cx-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cx-home .cx-live-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.cx-home .cx-live-board-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(217, 180, 91, 0.2);
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217, 180, 91, 0.09), transparent 38%),
+    var(--cx-surface);
+}
+
+.cx-home .cx-live-board-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 66px;
+  padding: 13px 14px;
+}
+
+.cx-home .cx-live-board-heading > div {
+  min-width: 0;
+}
+
+.cx-home .cx-live-board-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--cx-gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.cx-home .cx-live-board-heading h3 {
+  margin: 0;
+  color: var(--cx-text);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.cx-home .cx-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  color: #e58b82;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.cx-home .cx-live-indicator i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e45d56;
+  box-shadow: 0 0 0 3px rgba(228, 93, 86, 0.13);
+}
+
+.cx-home .cx-live-board-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #171717;
+}
+
+.cx-home .cx-live-board-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #171717;
+}
+
+.cx-home .cx-live-board-open {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 38px;
+  padding: 0 13px;
+  border-top: 1px solid var(--cx-border);
+  color: var(--cx-gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cx-home .cx-live-board-open:hover {
+  color: var(--cx-text);
+  background: rgba(217, 180, 91, 0.07);
+}
+
+.cx-home .cx-live-showcase-attribution {
+  margin: 11px 2px 0;
+  color: var(--cx-muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .cx-home .cx-live-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cx-home .cx-live-showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cx-home .cx-live-board-card {
+    border-radius: 13px;
+  }
+
+  .cx-home .cx-live-board-heading {
+    min-height: 60px;
+    padding: 12px 13px;
+  }
+
+  .cx-home .cx-live-board-frame {
+    aspect-ratio: 1 / 1;
+  }
+
+  .cx-home .cx-live-showcase-heading {
+    align-items: flex-start;
+  }
+}
