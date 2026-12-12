@@ -2707,3 +2707,51 @@
     scroll-behavior: auto;
   }
 }
+
+
+/* All 45 variants stay in one compact horizontal browse row. */
+.cx-home .cx-live-board-card {
+  flex-basis: 142px;
+  min-height: 190px;
+}
+
+.cx-home .cx-live-board-card.is-planned {
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.cx-home .cx-live-board-card.is-planned .cx-live-board-preview {
+  filter: saturate(0.72);
+  opacity: 0.78;
+}
+
+.cx-home .cx-live-board-kicker {
+  min-height: 18px;
+  font-size: 6px;
+  line-height: 1.35;
+  letter-spacing: 0.55px;
+  overflow-wrap: anywhere;
+}
+
+.cx-home .cx-live-board-meta h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 29px;
+  overflow: hidden;
+}
+
+.cx-home .cx-live-showcase-track {
+  scroll-padding-inline: 2px;
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-live-board-card {
+    flex-basis: 136px;
+    min-height: 184px;
+  }
+
+  .cx-home .cx-live-board-kicker {
+    font-size: 5.5px;
+  }
+}
