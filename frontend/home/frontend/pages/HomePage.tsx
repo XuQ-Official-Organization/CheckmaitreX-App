@@ -684,7 +684,8 @@ function RatingIcon({ name }: { name: string }) {
           <div className="cx-section-heading cx-live-showcase-heading">
             <div>
               <span className="cx-overline">45 CHESS VARIANTS</span>
-              <h2 id="cx-live-showcase-title">Variant Boards</h2>
+              <h2 id="cx-live-showcase-title">Featured Live Games</h2>
+              <p className="cx-live-showcase-subtitle">Currently Playing Across All Variants</p>
             </div>
             <span className="cx-live-showcase-hint">Swipe all 45</span>
           </div>
