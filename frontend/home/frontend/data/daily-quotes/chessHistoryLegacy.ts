@@ -299,6 +299,6 @@ export const chessHistoryLegacyQuotes: ChessQuote[] = [
     source: 'Napier’s Amenities and Background of Chess-Play, item 196; description of Nimzowitsch’s play against Yates at Carlsbad, 1923',
     sourceUrl: 'https://www.chesshistory.com/winter/extra/napier.html',
     verificationStatus: 'verified',
-    sourceNote: 'Napier's contemporary literary description of Aron Nimzowitsch's style.'
+    sourceNote: 'Napier’s contemporary literary description of Aron Nimzowitsch’s style.'
   },
 ]
