@@ -6,7 +6,7 @@ const files = [
   ['tips', 'frontend/home/frontend/data/chess-corner/tips.json', (item) =>
     nonEmpty(item.text)],
   ['history', 'frontend/home/frontend/data/chess-corner/history.json', (item) =>
-    isValidMonthDay(item.monthDay) &&
+    (item.monthDay === null || isValidMonthDay(item.monthDay)) &&
     Number.isInteger(item.year) &&
     nonEmpty(item.title) &&
     nonEmpty(item.detail) &&
