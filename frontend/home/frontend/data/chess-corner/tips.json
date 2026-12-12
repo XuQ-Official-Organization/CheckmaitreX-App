@@ -3008,6 +3008,86 @@
     {
       "id": "tip-752",
       "text": "After a missed tactic, reconstruct the position one move earlier and identify the cue you overlooked, such as a loose piece, alignment, overloaded defender, or king exposure."
+    },
+    {
+      "id": "tip-753",
+      "text": "Before committing to a king-side attack, check whether the centre can be opened against your king; a flank initiative is fragile when the central position is unstable."
+    },
+    {
+      "id": "tip-754",
+      "text": "When you have a space advantage, avoid creating unnecessary pawn weaknesses; use the extra room to improve pieces and restrict the opponent's best breaks."
+    },
+    {
+      "id": "tip-755",
+      "text": "If your opponent has a weak colour complex, exchange the piece that controls those squares only when you can replace its influence or exploit the weakness immediately."
+    },
+    {
+      "id": "tip-756",
+      "text": "When a pawn chain locks the centre, attack its base rather than its head; forcing the base to move can undermine several pawns at once."
+    },
+    {
+      "id": "tip-757",
+      "text": "Before advancing the pawn that supports your centre, check whether it leaves a permanent hole or allows an enemy piece to occupy a strong outpost."
+    },
+    {
+      "id": "tip-758",
+      "text": "If you can provoke an opponent pawn move that weakens a square, plan how a piece will occupy or attack that square before making the provocation."
+    },
+    {
+      "id": "tip-759",
+      "text": "When your opponent has a queenside majority, consider whether a central break can distract their pieces or create a passed pawn on the other wing."
+    },
+    {
+      "id": "tip-760",
+      "text": "Do not exchange a well-placed knight for a passive bishop automatically; compare the outpost, colour complexes, and pawn structure that remain."
+    },
+    {
+      "id": "tip-761",
+      "text": "If your bishop is blocked by its own central pawns, decide whether to exchange a pawn or reroute the bishop; a useful diagonal may be worth more than immediate space."
+    },
+    {
+      "id": "tip-762",
+      "text": "When both sides have isolated pawns, assess which side can blockade and attack the weakness with more pieces; the number of targets alone does not determine the ending."
+    },
+    {
+      "id": "tip-763",
+      "text": "Before doubling rooks, identify the square or pawn you intend to pressure; a file operation should lead to an entry point or a concrete concession."
+    },
+    {
+      "id": "tip-764",
+      "text": "If your opponent has a backward pawn, avoid allowing an easy pawn break that activates it; restrain the break before increasing pressure."
+    },
+    {
+      "id": "tip-765",
+      "text": "When a pawn storm is advancing toward your king, consider opening the centre while the opponent's pieces are committed to the flank; counterplay may be more urgent than passive defence."
+    },
+    {
+      "id": "tip-766",
+      "text": "If you are ahead in development, look for a central opening that uses your lead before the opponent completes coordination; delay can erase the advantage."
+    },
+    {
+      "id": "tip-767",
+      "text": "When the position is closed and your pieces have no clear route, improve the pawn structure first by preparing a break rather than moving the same piece repeatedly."
+    },
+    {
+      "id": "tip-768",
+      "text": "Before trading into a bishop ending, compare the bishops' activity and the colour of the fixed pawns; a nominally equal ending can favour one side strongly."
+    },
+    {
+      "id": "tip-769",
+      "text": "When your rook is behind an enemy passed pawn, check whether lateral checks or attacks from the side can restrain it without allowing the enemy king to support promotion."
+    },
+    {
+      "id": "tip-770",
+      "text": "If your king is active in an endgame, use it to attack pawns and support your own majority; avoid drifting toward a target that can be defended easily."
+    },
+    {
+      "id": "tip-771",
+      "text": "Before simplifying a position with a space advantage, ask whether the exchange releases the opponent's cramped pieces or leaves you with a more favourable structure."
+    },
+    {
+      "id": "tip-772",
+      "text": "When defending a difficult position, keep pieces active and create threats that require attention; passive piece placement often makes the opponent's plan easier."
     }
   ]
 }
