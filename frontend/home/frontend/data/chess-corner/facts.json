@@ -2136,6 +2136,126 @@
       "text": "FIDE introduced a major update to its rating system in 2024 to address rating-pool changes associated with a growing population of newer and lower-rated players.",
       "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
       "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-357",
+      "text": "Under FIDE touch-move rules, accidental contact with a piece is treated differently from physical contact that indicates an intention to move or capture it (Article 4.2.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-358",
+      "text": "If a player deliberately touches both colours while intending to move or capture, the first touched opposing piece must be captured with the first touched own piece when that move is legal (Article 4.3.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-359",
+      "text": "If it is unclear which colour's piece was touched first during a touch-move incident, FIDE treats the player's own piece as having been touched first (Article 4.3.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-360",
+      "text": "A player who touches their king and a rook must castle on that side if castling there is legal (Article 4.4.1).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-361",
+      "text": "If a player deliberately touches a rook before touching their king, they cannot castle on that side on that move (Article 4.4.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-362",
+      "text": "When a player begins castling by touching the king and then the rook but that castling is illegal, the player must make another legal king move if one exists (Article 4.4.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-363",
+      "text": "Under FIDE promotion procedure, the player's choice of promoted piece is finalised when the selected piece touches the promotion square (Article 4.4.4).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-364",
+      "text": "A player who touches a piece with the intention of moving or capturing it can lose the right to claim certain touch-move violations by the opponent (Article 4.8).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-365",
+      "text": "If a player cannot physically move the pieces, an assistant acceptable to the arbiter may perform the piece movements for them (Article 4.9).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-366",
+      "text": "During a capture, FIDE considers the move made once the captured piece has been removed and the capturing piece has been released on its destination square (Article 4.7.1).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-367",
+      "text": "During castling, releasing the rook on the square crossed by the king completes the move; releasing the king first restricts the player to completing that castle if it is legal (Article 4.7.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-368",
+      "text": "During promotion, FIDE considers the move made when the new piece is released on the promotion square and the pawn has been removed (Article 4.7.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-369",
+      "text": "Under FIDE clock rules, the time spent between moving a piece and pressing the clock still counts against the moving player's allotted time (Article 6.2.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-370",
+      "text": "FIDE prohibits a player from keeping a finger on the clock button or hovering over it after pressing the clock (Article 6.2.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-371",
+      "text": "In FIDE time-delay mode, a player's main thinking-time countdown begins only after the fixed extra time for that move has expired (Article 6.3.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-372",
+      "text": "If neither player is present when a FIDE event with a non-zero default time begins, White normally loses the time that elapses until White arrives, subject to event rules or an arbiter's decision (Article 6.7.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-373",
+      "text": "If a player pauses the clock without a valid reason while seeking arbiter assistance, the arbiter may impose a penalty under the FIDE Laws (Article 6.11.4).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-374",
+      "text": "If the initial board orientation is wrong but the game has begun, FIDE requires the game to continue and the reached position to be transferred to a correctly oriented board (Article 7.2.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-375",
+      "text": "If a game starts with the colours reversed, FIDE requires a restart only when fewer than ten moves have been made by each player; after that, the game continues (Article 7.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-376",
+      "text": "If a player completes an illegal move by pressing the clock, FIDE requires restoration to the position immediately before the irregularity when that position can be determined (Article 7.5.1).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
