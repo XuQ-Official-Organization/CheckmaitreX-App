@@ -113,4 +113,14 @@ export const chessCompetitionSportsmanshipQuotes: ChessQuote[] = [
     verificationStatus: 'verified',
     sourceNote: 'A direct excerpt from Lasker’s account of Steinitz’s gracious conduct after losing the championship. Keep the attribution to Lasker, not Steinitz.',
   },
+  {
+    id: 13,
+    quote: 'Chess players have a very retentive memory with regard to the games which they win.',
+    author: 'Richard Penn',
+    category: 'Chess Competition & Sportsmanship',
+    source: 'Maxims and Hints of Richard Penn, Chess Player’s Chronicle (1842), pages 398–400 and 413–416',
+    sourceUrl: 'https://www.chesshistory.com/winter/extra/advice.html',
+    verificationStatus: 'verified',
+    sourceNote: 'A humorous observation from Penn's discussion of competitive habits and selective memory.'
+  },
 ]
