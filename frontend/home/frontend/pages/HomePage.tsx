@@ -65,13 +65,6 @@ const features = [
     label: 'EDUCATION',
     color: 'green',
   },
-  {
-    title: 'Daily Puzzle',
-    description: 'A new challenge every day',
-    icon: Crown,
-    label: 'DAILY',
-    color: 'orange',
-  },
 ]
 
 const featureDestinations: Record<string, string> = {
@@ -79,7 +72,6 @@ const featureDestinations: Record<string, string> = {
   'Play Bots': '/play/computer',
   'Play Coach': '/play/coach',
   Learn: '/learn',
-  'Daily Puzzle': '/puzzles',
 }
 
 const ratings = [
@@ -611,6 +603,82 @@ function RatingIcon({ name }: { name: string }) {
           ))}
         </div>
       )}
+    </section>
+
+    <section className="cx-section cx-home-discovery" aria-label="Chess events and daily discovery">
+      <section className="cx-section cx-puzzle-day" aria-labelledby="cx-puzzle-day-title">
+        <div className="cx-section-heading">
+          <div>
+            <span className="cx-overline">DAILY TACTICAL CHALLENGE</span>
+            <h2 id="cx-puzzle-day-title">Puzzle of the Day</h2>
+          </div>
+          <span className="cx-preview-tag">DAILY FEATURE</span>
+        </div>
+        <div className="cx-puzzle-day-card">
+          <div className="cx-puzzle-board" role="img" aria-label="Illustrative chess puzzle board">
+            {['♜','','','♚','','','', '', '','','♟','','♟','','','', '','','','','♙','','','', '','','♙','','','','','', '','','','','♕','','','', '','','','','','','','', '','','','','','','','', '','','','','♔','','',''].map((piece, index) => (
+              <span className={(Math.floor(index / 8) + index % 8) % 2 === 0 ? 'light' : 'dark'} key={index}>{piece}</span>
+            ))}
+          </div>
+          <div className="cx-puzzle-copy">
+            <span className="cx-puzzle-kicker">TODAY'S POSITION · PREVIEW</span>
+            <h3>Find the best move</h3>
+            <p>Test your calculation with one carefully selected position. Solve it to reveal the tactical idea.</p>
+            <div className="cx-puzzle-meta"><span>Difficulty: Intermediate</span><span>White to move</span></div>
+            <button type="button" className="cx-discovery-action" onClick={() => navigate('/puzzles')}>Solve Puzzle <ChevronRight size={16} /></button>
+          </div>
+        </div>
+      </section>
+
+      <div className="cx-discovery-grid">
+        <section className="cx-discovery-card cx-tournaments" aria-labelledby="cx-tournaments-title">
+          <div className="cx-section-heading">
+            <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id="cx-tournaments-title">Upcoming Tournaments</h2></div>
+            <Trophy size={21} />
+          </div>
+          <div className="cx-event-list">
+            <article><span className="cx-event-date">JAN<br /><strong>08</strong></span><div><strong>Open Championship</strong><span>Classical · International</span></div><em>PREVIEW</em></article>
+            <article><span className="cx-event-date">JAN<br /><strong>16</strong></span><div><strong>Rapid Masters</strong><span>Rapid · Open</span></div><em>PREVIEW</em></article>
+            <article><span className="cx-event-date">JAN<br /><strong>24</strong></span><div><strong>Weekend Blitz Cup</strong><span>Blitz · Online</span></div><em>PREVIEW</em></article>
+          </div>
+          <p className="cx-discovery-footnote">Illustrative entries only. Official event data is not connected.</p>
+        </section>
+
+        <section className="cx-discovery-card cx-chess-calendar" aria-labelledby="cx-calendar-title">
+          <div className="cx-section-heading">
+            <div><span className="cx-overline">EVENT SCHEDULE</span><h2 id="cx-calendar-title">Chess Calendar</h2></div>
+            <CalendarDays size={21} />
+          </div>
+          <div className="cx-calendar-month"><strong>December 2026</strong><span>EVENT OVERVIEW</span></div>
+          <div className="cx-calendar-weekdays">{['S','M','T','W','T','F','S'].map((day, i) => <span key={day + i}>{day}</span>)}</div>
+          <div className="cx-calendar-days">{Array.from({length: 35}, (_, i) => i < 2 || i > 32 ? null : i - 1).map((day, i) => <span className={day === 13 ? 'is-today' : [15, 19, 26].includes(day || 0) ? 'has-event' : ''} key={i}>{day}</span>)}</div>
+          <p className="cx-discovery-footnote">Sample calendar layout · event dates require a verified schedule.</p>
+        </section>
+
+        <section className="cx-discovery-card cx-live-rankings" aria-labelledby="cx-rankings-title">
+          <div className="cx-section-heading">
+            <div><span className="cx-overline">PLAYER STANDINGS</span><h2 id="cx-rankings-title">Live Chess Rankings</h2></div>
+            <Crown size={21} />
+          </div>
+          <div className="cx-ranking-list">
+            {['Top-ranked player','Second-ranked player','Third-ranked player'].map((player, i) => <article key={player}><span>{i + 1}</span><div><strong>{player}</strong><small>Global leaderboard preview</small></div><b>—</b></article>)}
+          </div>
+          <p className="cx-discovery-footnote">No live ratings are displayed until a trusted ranking source is connected.</p>
+        </section>
+
+        <section className="cx-discovery-card cx-highlights" aria-labelledby="cx-highlights-title">
+          <div className="cx-section-heading">
+            <div><span className="cx-overline">GAME ANALYSIS & MOMENTS</span><h2 id="cx-highlights-title">Recent Chess Highlights</h2></div>
+            <Sparkles size={21} />
+          </div>
+          <div className="cx-highlight-list">
+            <article><span className="cx-highlight-number">01</span><div><strong>Decisive tactical combinations</strong><p>Key moments that changed the course of a game.</p></div></article>
+            <article><span className="cx-highlight-number">02</span><div><strong>Endgame technique</strong><p>Precision and planning in critical positions.</p></div></article>
+            <article><span className="cx-highlight-number">03</span><div><strong>Opening ideas in practice</strong><p>Practical ideas from high-level chess.</p></div></article>
+          </div>
+          <p className="cx-discovery-footnote">Editorial preview cards · no video or external highlight feed.</p>
+        </section>
+      </div>
     </section>
 
     <MaitronXAssistant homepageMode />
