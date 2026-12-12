@@ -538,7 +538,7 @@ function RatingIcon({ name }: { name: string }) {
     <section className="cx-section cx-news-section" aria-labelledby="cx-news-title">
       <div className="cx-section-heading cx-news-heading">
         <div>
-          <span className="cx-overline">CHESS NEWS & STORIES</span>
+          <span className="cx-overline">LATEST NEWS & UPDATES</span>
           <h2 id="cx-news-title">Chess World Today</h2>
           <p className="cx-news-subtitle">The Latest Stories from the World of Chess</p>
         </div>
