@@ -1596,6 +1596,126 @@
       "text": "In a FIDE rapid game, players are not required to record the moves, but they may ask the arbiter for a scoresheet to write down the moves (Appendix A.2).",
       "sourceTitle": "FIDE Laws of Chess, Appendix A.2",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-267",
+      "text": "Under FIDE's Laws, a pawn captures one square diagonally forward, not straight ahead; its ordinary forward move is to an empty square (Article 3.7.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.7.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-268",
+      "text": "A pawn may capture an opposing pawn en passant when that pawn advances two squares from its starting square and lands beside it; the capture must be made on the immediately following move (Article 3.7.4.1–3.7.4.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.7.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-269",
+      "text": "When a pawn reaches its final rank, it must be exchanged as part of the same move for a queen, rook, bishop, or knight of the same colour (Article 3.7.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.7.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-270",
+      "text": "Promotion is not limited to pieces previously captured; a player may have more than one queen or multiple pieces of the same type after promotion (Article 3.7.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.7.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-271",
+      "text": "FIDE defines castling as a single move of the king and rook, not as two separate moves; the king moves two squares toward the rook and that rook is placed on the square the king crossed (Article 3.8.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-272",
+      "text": "A player loses the right to castle with a rook after that rook has moved, even if the rook later returns to its original square (Article 3.8.2.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-273",
+      "text": "A player loses the right to castle after the king has moved, even if the king later returns to its starting square (Article 3.8.2.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-274",
+      "text": "FIDE prohibits castling while the king is in check, across a square attacked by an opponent's piece, or onto an attacked square (Article 3.8.2.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-275",
+      "text": "A player cannot castle if any piece stands between the king and the rook involved, even if the intervening piece is friendly (Article 3.8.2.2.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-276",
+      "text": "A king is considered in check when attacked by one or more opposing pieces, even if an attacking piece is pinned and cannot legally move without exposing its own king (Article 3.9.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.9.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-277",
+      "text": "A player may not make a move that leaves their own king in check; such a move is illegal under FIDE rules (Articles 3.9.2 and 3.10.2).",
+      "sourceTitle": "FIDE Laws of Chess, Articles 3.9.2 and 3.10.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-278",
+      "text": "A game is drawn by stalemate when the player to move has no legal move and their king is not in check (Article 5.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-279",
+      "text": "A game is drawn when a position arises in which neither player can checkmate the opponent's king by any possible series of legal moves (Article 5.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-280",
+      "text": "Under FIDE rules, a draw may be agreed only after both players have made at least one move, unless event regulations provide otherwise (Article 5.2.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-281",
+      "text": "A player may claim a draw when the same position has appeared at least three times, with the same player to move and the same possible moves, subject to the claim procedure (Article 9.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-282",
+      "text": "A player may claim a draw if at least 50 moves by each player have been completed without a pawn move or capture, subject to the claim procedure (Article 9.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-283",
+      "text": "FIDE's fivefold-repetition rule makes the game automatically drawn when the same position appears at least five times, with the same player to move and the same possible moves (Article 9.6.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.6.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-284",
+      "text": "FIDE's 75-move rule makes a game automatically drawn after 75 moves by each player without a pawn move or capture, except when the last move checkmates (Article 9.6.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.6.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-285",
+      "text": "A player who checkmates the opponent wins immediately; the game ends at once when checkmate is achieved (Article 5.1.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.1.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-286",
+      "text": "A game is won by a player whose opponent resigns, unless the opponent's position makes checkmate impossible by any legal sequence (Article 5.1.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.1.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
