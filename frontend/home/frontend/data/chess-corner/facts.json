@@ -450,6 +450,96 @@
       "text": "The king moves one square in any direction, but may never move onto a square attacked by an opposing piece.",
       "sourceTitle": "FIDE Laws of Chess",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-076",
+      "text": "A player who deliberately touches one or more of their own pieces must move the first touched piece that has a legal move.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-077",
+      "text": "A player who deliberately touches an opponent's piece must capture the first touched opponent's piece if a legal capture is available.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-078",
+      "text": "When a player wishes to adjust a piece on its square, the player should first announce the intention, for example by saying j'adoube or I adjust.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-079",
+      "text": "If a player touches a piece that has no legal move, the touch-move obligation passes to the next touched piece that can legally move.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-080",
+      "text": "A player who releases a piece on a legal square cannot take the move back and choose a different move.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-081",
+      "text": "A move is considered made when the piece has been released on its destination square; pressing the clock is a separate action.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-082",
+      "text": "If a player makes a move with both hands, the arbiter may apply the penalties specified by the competition rules.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-083",
+      "text": "Under standard FIDE over-the-board rules, players must not use notes, sources of information, or analyse another chessboard during play.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-084",
+      "text": "Players are not allowed to distract or annoy their opponent during a game, including by making unreasonable claims or offering repeated draw offers.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-085",
+      "text": "A draw offer should be made after making a move on the board and before pressing the clock, under the standard FIDE procedure.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-086",
+      "text": "A player who claims a draw under the threefold-repetition or fifty-move rule must follow the prescribed claim procedure; the game does not simply end by saying the position is drawn.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-087",
+      "text": "A player may claim a draw when the same position is about to appear for the third time, provided the rules' position-identity conditions are met.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-088",
+      "text": "A chess position is considered the same only when the same player has the move, pieces of the same kind and colour occupy the same squares, and the possible moves are the same.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-089",
+      "text": "Castling rights are part of position identity, so positions with different castling possibilities are not identical for repetition purposes.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-090",
+      "text": "En passant availability also affects position identity, because it can change the set of legal moves.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
