@@ -114,4 +114,14 @@ export const chessPhilosophyQuotes: ChessQuote[] = [
     sourceUrl: 'https://www.fide.com/carlsen-on-ambitions-in-almaty-and-the-greatest-lesson-learnt-from-chess/',
     verificationStatus: 'verified',
   },
+  {
+    id: 13,
+    quote: 'Chess is distinguished from other games, by having long had the suffrages of contemplative men in its favor.',
+    author: 'Peter Pratt',
+    category: 'Chess Philosophy',
+    source: 'Studies of Chess (London, 1803), page iii',
+    sourceUrl: 'https://www.chesshistory.com/winter/extra/quotations.html',
+    verificationStatus: 'verified',
+    sourceNote: 'Exact excerpt from Pratt's description of chess; the full passage continues with examples of its intellectual appeal.'
+  },
 ]
