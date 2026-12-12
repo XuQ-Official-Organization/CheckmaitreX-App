@@ -1788,6 +1788,26 @@
     {
       "id": "tip-447",
       "text": "Before accepting an exchange sacrifice, identify the concrete compensation: king exposure, piece activity, a passed pawn, or a lasting structural target."
+    },
+    {
+      "id": "tip-448",
+      "text": "When a rook is trapped behind its own pawn chain, plan the pawn break or file opening that will give it a route into play before starting a second flank operation."
+    },
+    {
+      "id": "tip-449",
+      "text": "If your opponent has a bishop pair, avoid opening the position automatically; first check whether your knights have stable outposts and whether the centre can remain restricted."
+    },
+    {
+      "id": "tip-450",
+      "text": "In a position with opposite-side attacks, compare the forcing tempo of each attack: count checks and direct threats, not just the number of pawns advanced."
+    },
+    {
+      "id": "tip-451",
+      "text": "Before exchanging the last pair of rooks, evaluate whether your king can reach the opponent's pawn weaknesses and whether the resulting pawn ending is actually favourable."
+    },
+    {
+      "id": "tip-452",
+      "text": "When a pawn break is tactically possible, calculate the opponent's recapture choices and the new open lines before deciding which pawn should capture."
     }
   ]
 }
