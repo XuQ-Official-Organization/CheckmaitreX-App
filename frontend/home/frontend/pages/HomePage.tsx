@@ -669,7 +669,22 @@ function RatingIcon({ name }: { name: string }) {
             onPointerLeave={() => { autoScrollPauseUntilRef.current = Date.now() + 2500 }}
             onFocus={() => { autoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
             onBlur={() => { autoScrollPauseUntilRef.current = Date.now() + 2500 }}
-            onTouchStart={() => { autoScrollPauseUntilRef.current = Date.now() + 10000 }}
+            onTouchStart={() => { autoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
+            onTouchEnd={() => { autoScrollPauseUntilRef.current = Date.now() + 2500 }}
+            onTouchCancel={() => { autoScrollPauseUntilRef.current = Date.now() + 2500 }}
+            onKeyDown={(event) => {
+              if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+              event.preventDefault()
+              const track = chessCornerTrackRef.current
+              if (!track) return
+              const cards = Array.from(track.children) as HTMLElement[]
+              if (!cards.length) return
+              const direction = event.key === 'ArrowRight' ? 1 : -1
+              const nextIndex = (chessCornerIndex + direction + cards.length) % cards.length
+              autoScrollPauseUntilRef.current = Date.now() + 10000
+              track.scrollTo({ left: cards[nextIndex].offsetLeft - track.offsetLeft, behavior: 'smooth' })
+              setChessCornerIndex(nextIndex)
+            }}
             onScroll={() => {
               const track = chessCornerTrackRef.current
               if (!track) return
@@ -685,7 +700,7 @@ function RatingIcon({ name }: { name: string }) {
           >
             <DailyQuote />
 
-            <article className="cx-corner-card cx-corner-challenge">
+            <article className="cx-corner-card cx-corner-challenge" role="group" aria-roledescription="slide" aria-label="Slide 2 of 5: Daily Chess Challenge">
               <div className="cx-corner-card-top">
                 <span>PLAY & THINK</span>
                 <Target size={22} aria-hidden="true" />
@@ -699,7 +714,7 @@ function RatingIcon({ name }: { name: string }) {
               </button>
             </article>
 
-            <article className="cx-corner-card cx-corner-fact">
+            <article className="cx-corner-card cx-corner-fact" role="group" aria-roledescription="slide" aria-label="Slide 3 of 5: Chess Fact">
               <div className="cx-corner-card-top">
                 <span>KNOW YOUR GAME</span>
                 <Sparkles size={22} aria-hidden="true" />
@@ -711,7 +726,7 @@ function RatingIcon({ name }: { name: string }) {
               <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>
             </article>
 
-            <article className="cx-corner-card cx-corner-history">
+            <article className="cx-corner-card cx-corner-history" role="group" aria-roledescription="slide" aria-label="Slide 4 of 5: Today in Chess">
               <div className="cx-corner-card-top">
                 <span>FROM THE CHESS ARCHIVE</span>
                 <CalendarDays size={22} aria-hidden="true" />
@@ -725,7 +740,7 @@ function RatingIcon({ name }: { name: string }) {
               <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>
             </article>
 
-            <article className="cx-corner-card cx-corner-tip">
+            <article className="cx-corner-card cx-corner-tip" role="group" aria-roledescription="slide" aria-label="Slide 5 of 5: Chess Tip of the Day">
               <div className="cx-corner-card-top">
                 <span>LEVEL UP YOUR PLAY</span>
                 <Lightbulb size={22} aria-hidden="true" />
@@ -744,7 +759,7 @@ function RatingIcon({ name }: { name: string }) {
                 key={index}
                 type="button"
                 className={chessCornerIndex === index ? 'active' : ''}
-                aria-label={`Go to Chess Corner card ${index + 1}`}
+                aria-label={`Go to card ${index + 1} of 5`}
                 aria-current={chessCornerIndex === index ? 'true' : undefined}
                 onClick={() => {
                   const track = chessCornerTrackRef.current
