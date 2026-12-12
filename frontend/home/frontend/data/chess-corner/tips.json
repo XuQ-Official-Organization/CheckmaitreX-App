@@ -400,6 +400,86 @@
     {
       "id": "tip-100",
       "text": "At the end of each training session, summarize one lesson you can apply in your next serious game."
+    },
+    {
+      "id": "tip-101",
+      "text": "Before calculating a forcing line, check whether the opponent has an intermediate check that changes the move order."
+    },
+    {
+      "id": "tip-102",
+      "text": "When your opponent attacks a piece, compare moving it, defending it, counterattacking, and allowing the exchange before choosing."
+    },
+    {
+      "id": "tip-103",
+      "text": "Use the opponent's last move as a clue: identify the square it abandoned, the line it opened, and the piece it now leaves less protected."
+    },
+    {
+      "id": "tip-104",
+      "text": "In a position with opposite-coloured bishops, look for targets on the colour complex your bishop controls and avoid creating weaknesses on the other complex."
+    },
+    {
+      "id": "tip-105",
+      "text": "When you have a bishop pair, consider opening the position only if your bishops will gain useful diagonals and your king remains safe."
+    },
+    {
+      "id": "tip-106",
+      "text": "When facing a bishop pair, consider whether a stable pawn structure can restrict the bishops and create useful outposts for your knights."
+    },
+    {
+      "id": "tip-107",
+      "text": "Before trading a rook for a minor piece, evaluate king safety, passed pawns, and the activity of the remaining pieces—not material count alone."
+    },
+    {
+      "id": "tip-108",
+      "text": "Do not place a piece on an attractive outpost until you check whether the opponent can exchange it or undermine its supporting pawn."
+    },
+    {
+      "id": "tip-109",
+      "text": "When you have a space advantage, keep enough pieces on the board to use the extra room, but avoid allowing a clean freeing break."
+    },
+    {
+      "id": "tip-110",
+      "text": "When defending a cramped position, prepare a freeing pawn break with adequate support instead of pushing it simply because it is available."
+    },
+    {
+      "id": "tip-111",
+      "text": "Before creating a pawn majority on one wing, check whether the opponent can generate a passed pawn on the other wing faster."
+    },
+    {
+      "id": "tip-112",
+      "text": "In queen endings, prioritize king safety and perpetual-check possibilities before assuming an extra pawn will decide the game."
+    },
+    {
+      "id": "tip-113",
+      "text": "When queens are exchanged, reassess king activity and pawn weaknesses; the position's priorities may change immediately."
+    },
+    {
+      "id": "tip-114",
+      "text": "In a technical endgame, improve the king and worst-placed piece before advancing pawns that may become fixed targets."
+    },
+    {
+      "id": "tip-115",
+      "text": "Use opposition in king-and-pawn endings only after calculating the exact pawn race and checking for distant passed pawns."
+    },
+    {
+      "id": "tip-116",
+      "text": "When a rook is passive, seek an active checking route or a file entry before committing to a pawn push."
+    },
+    {
+      "id": "tip-117",
+      "text": "Against a strong passed pawn, compare immediate blockade, lateral checks, and counterplay against the opponent's king."
+    },
+    {
+      "id": "tip-118",
+      "text": "Before accepting a sacrifice, calculate whether you can consolidate; material gained is not useful if your king becomes exposed."
+    },
+    {
+      "id": "tip-119",
+      "text": "When you are offered a draw, evaluate the position objectively and consider the match or tournament situation without letting emotion decide."
+    },
+    {
+      "id": "tip-120",
+      "text": "After analysing a game, separate opening knowledge gaps, calculation mistakes, evaluation errors, and time-management problems; each needs a different remedy."
     }
   ]
 }
