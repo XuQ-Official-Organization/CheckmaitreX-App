@@ -1768,6 +1768,26 @@
     {
       "id": "tip-442",
       "text": "When defending against a connected pair of passed pawns, try to block or attack one passer while using your king or rook to restrain the other; do not chase both independently."
+    },
+    {
+      "id": "tip-443",
+      "text": "When attacking a position with one fixed weakness, consider creating a second target on the opposite wing so the defender cannot cover both with the same pieces."
+    },
+    {
+      "id": "tip-444",
+      "text": "In rook endings, use the rook to cut off the opposing king when that restriction can support your king's approach or the advance of a passed pawn."
+    },
+    {
+      "id": "tip-445",
+      "text": "In a bishop ending, place your pawns with regard to your bishop's colour: avoid needlessly locking your own bishop behind pawns on its diagonals."
+    },
+    {
+      "id": "tip-446",
+      "text": "When a knight is defending a key square, look for a route that improves the king while keeping the knight's defensive task covered; moving the knight first may allow a decisive entry."
+    },
+    {
+      "id": "tip-447",
+      "text": "Before accepting an exchange sacrifice, identify the concrete compensation: king exposure, piece activity, a passed pawn, or a lasting structural target."
     }
   ]
 }
