@@ -158,7 +158,7 @@ export const chessLearningMasteryQuotes: ChessQuote[] = [
     "verificationStatus": "verified",
     "sourceNote": "Short excerpt from Mason’s discussion of learning endgame ideas before combining them."  },
   {
-    id: 17,
+    id: 18,
     quote: "Work through all the traps you can. But don’t forget, it is not enough to learn all the tricks of the trade – you must learn the trade.",
     author: "D.J. Morgan",
     category: "Chess Learning & Mastery",
