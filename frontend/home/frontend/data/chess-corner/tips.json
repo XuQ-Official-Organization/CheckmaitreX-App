@@ -1236,6 +1236,86 @@
     {
       "id": "tip-309",
       "text": "After reviewing a game, choose one lesson to apply in the next game rather than trying to correct every weakness at once."
+    },
+    {
+      "id": "tip-310",
+      "text": "When your opponent has a weak pawn, consider whether attacking it improves your piece activity or simply gives them time to organize."
+    },
+    {
+      "id": "tip-311",
+      "text": "Before trading into a rook ending, check whether your rook will be active and whether your king can support the pawns."
+    },
+    {
+      "id": "tip-312",
+      "text": "Use the king actively in rook endings, but keep it safe from checks and tactical rook attacks."
+    },
+    {
+      "id": "tip-313",
+      "text": "When you have a material advantage, avoid allowing perpetual check or a fortress; assess the opponent's most active defensive idea."
+    },
+    {
+      "id": "tip-314",
+      "text": "When you are defending a worse position, look for a fortress structure or a perpetual-check resource before making a risky pawn push."
+    },
+    {
+      "id": "tip-315",
+      "text": "Do not move a pawn that protects an important outpost unless you have a clear plan to replace that support."
+    },
+    {
+      "id": "tip-316",
+      "text": "When your opponent has a strong central knight, challenge its support pawn or exchange it rather than ignoring its influence."
+    },
+    {
+      "id": "tip-317",
+      "text": "Before exchanging your good bishop, consider whether it is the only piece controlling a key colour complex."
+    },
+    {
+      "id": "tip-318",
+      "text": "If you have a bad bishop, look for a pawn break that opens its diagonal or exchange it for an active opposing piece."
+    },
+    {
+      "id": "tip-319",
+      "text": "Keep your pieces coordinated. A piece that is individually active may still be misplaced if it cannot support the rest of your army."
+    },
+    {
+      "id": "tip-320",
+      "text": "Before advancing a pawn to attack a piece, calculate whether the pawn becomes a target after the piece retreats."
+    },
+    {
+      "id": "tip-321",
+      "text": "When a pawn structure is fixed, plan around the squares that cannot be attacked by enemy pawns and use them as outposts."
+    },
+    {
+      "id": "tip-322",
+      "text": "Do not force a tactical sequence when a simple improving move preserves your advantage and leaves fewer defensive chances."
+    },
+    {
+      "id": "tip-323",
+      "text": "When you are under pressure, consider whether a queen exchange removes the opponent's attack or leaves you with a difficult endgame."
+    },
+    {
+      "id": "tip-324",
+      "text": "Use checks selectively. A check that improves the opponent's king position may be worse than a quiet move that restricts it."
+    },
+    {
+      "id": "tip-325",
+      "text": "Before pushing a passed pawn, make sure your pieces are not tied down defending other weaknesses."
+    },
+    {
+      "id": "tip-326",
+      "text": "When you have two bishops, avoid unnecessary exchanges that leave you with only one bishop against a knight in a closed structure."
+    },
+    {
+      "id": "tip-327",
+      "text": "Look for a way to improve your least active piece before starting a second attack on the same target."
+    },
+    {
+      "id": "tip-328",
+      "text": "Use a simple checklist after your opponent moves: checks, captures, threats, loose pieces, and changes to king safety."
+    },
+    {
+      "id": "tip-329",
+      "text": "After a game, compare your clock usage with the critical moments to see whether you spent time on the right decisions."
     }
   ]
 }
