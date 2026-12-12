@@ -100,4 +100,14 @@ export const chessPsychologyMindsetQuotes: ChessQuote[] = [
     sourceUrl: 'https://new.uschess.org/news/inside-story-interview-gm-maurice-ashley',
     verificationStatus: 'verified',
   },
+  {
+    id: 12,
+    quote: 'Be steady, but not to the point of morbid restraint.',
+    author: 'Harry Nelson Pillsbury',
+    category: 'Chess Psychology & Mindset',
+    source: 'Napier’s Amenities and Background of Chess-Play, item 93; recollected by W.E. Napier',
+    sourceUrl: 'https://www.chesshistory.com/winter/extra/napier.html',
+    verificationStatus: 'verified',
+    sourceNote: 'Napier records this as Pillsbury's advice during a conversation at the Thousand Islands tournament in 1897; it is a second-hand recollection.'
+  },
 ]
