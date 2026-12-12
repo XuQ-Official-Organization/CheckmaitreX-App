@@ -2608,6 +2608,86 @@
     {
       "id": "tip-652",
       "text": "When you cannot find a useful move, compare the least active piece on each side and improve yours while limiting the opponent's best improving move."
+    },
+    {
+      "id": "tip-653",
+      "text": "After each serious game, mark the first position where your evaluation changed; analyze that moment before studying the opening or the final blunder."
+    },
+    {
+      "id": "tip-654",
+      "text": "When reviewing a loss, separate calculation errors from planning errors; each needs a different training response."
+    },
+    {
+      "id": "tip-655",
+      "text": "Before checking an engine, write down the candidate moves you considered and the reason you rejected each one; this preserves evidence of your own decision process."
+    },
+    {
+      "id": "tip-656",
+      "text": "Replay a model game by pausing before each critical move and choosing your own continuation; passive watching is less demanding than making a decision."
+    },
+    {
+      "id": "tip-657",
+      "text": "Keep a short record of recurring mistakes, such as overlooking zwischenzugs or weakening dark squares; train the pattern that appears repeatedly in your own games."
+    },
+    {
+      "id": "tip-658",
+      "text": "When solving a tactic, calculate the opponent's strongest defensive reply rather than stopping after finding the first attractive move."
+    },
+    {
+      "id": "tip-659",
+      "text": "Practice visualisation by calculating a short line without moving the pieces, then verify the final position on the board."
+    },
+    {
+      "id": "tip-660",
+      "text": "After solving a puzzle, identify the tactical feature that made the combination possible, such as an overloaded defender, exposed king, or loose piece."
+    },
+    {
+      "id": "tip-661",
+      "text": "Use positions from your own games for calculation practice; familiar mistakes make it easier to connect training with practical decisions."
+    },
+    {
+      "id": "tip-662",
+      "text": "Study one complete annotated game around a clear strategic theme instead of memorising isolated moves without understanding their purpose."
+    },
+    {
+      "id": "tip-663",
+      "text": "When comparing your move with a stronger player's choice, ask what changed in the position's priorities rather than merely memorising the recommended move."
+    },
+    {
+      "id": "tip-664",
+      "text": "Review your opening games to identify where you first left your preparation and whether the resulting position was still playable; do not judge an opening only by memory."
+    },
+    {
+      "id": "tip-665",
+      "text": "Set a training session around one measurable skill, such as candidate-move generation or rook activity, rather than switching between unrelated exercises every few minutes."
+    },
+    {
+      "id": "tip-666",
+      "text": "Revisit difficult positions after a delay and try to solve them again without looking at the solution; spaced retrieval tests whether the idea was retained."
+    },
+    {
+      "id": "tip-667",
+      "text": "During analysis, distinguish a move that is objectively inaccurate from one that is difficult to play in practice; both can teach different lessons."
+    },
+    {
+      "id": "tip-668",
+      "text": "If you repeatedly spend too much time on quiet moves, practise identifying forcing moves first and setting a time limit for routine decisions."
+    },
+    {
+      "id": "tip-669",
+      "text": "Build an endgame notebook from positions you actually encounter, recording the key king route, pawn break, or defensive setup instead of copying entire chapters."
+    },
+    {
+      "id": "tip-670",
+      "text": "When studying a master game, summarise the plan in your own words after every major phase; this checks whether you understand the connection between moves."
+    },
+    {
+      "id": "tip-671",
+      "text": "Compare your initial evaluation of a position with the result of deeper analysis; note whether you consistently overvalue material, activity, or king safety."
+    },
+    {
+      "id": "tip-672",
+      "text": "At the end of each training week, choose one recurring weakness and plan a focused exercise for it; a small targeted adjustment is easier to measure than a vague goal to improve."
     }
   ]
 }
