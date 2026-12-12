@@ -516,6 +516,86 @@
     {
       "id": "tip-129",
       "text": "Do not rely only on engine evaluations when reviewing a game. First explain the plans and tactical ideas in your own words, then compare with analysis."
+    },
+    {
+      "id": "tip-130",
+      "text": "When your opponent has a strong outpost, challenge it with a pawn only if doing so does not create a more serious weakness behind it."
+    },
+    {
+      "id": "tip-131",
+      "text": "Before accepting a sacrifice, calculate whether the opponent gains a lasting attack or simply receives temporary activity."
+    },
+    {
+      "id": "tip-132",
+      "text": "When considering a sacrifice, count the concrete compensation: king exposure, development lead, open lines, or a passed pawn."
+    },
+    {
+      "id": "tip-133",
+      "text": "Do not grab a pawn if doing so loses development or allows your opponent to seize the initiative with tempo."
+    },
+    {
+      "id": "tip-134",
+      "text": "If you are under attack, look for forcing exchanges that reduce the opponent's attacking pieces without worsening your king's safety."
+    },
+    {
+      "id": "tip-135",
+      "text": "When you have the initiative, avoid slow pawn grabs. Use your tempi to improve pieces and keep the opponent answering threats."
+    },
+    {
+      "id": "tip-136",
+      "text": "Place rooks on open files, but check whether the file can actually be contested or whether an opponent's piece can force an exchange."
+    },
+    {
+      "id": "tip-137",
+      "text": "When a file is only half-open, consider placing a rook behind your own pawn or on a file where it can pressure a fixed target."
+    },
+    {
+      "id": "tip-138",
+      "text": "Do not automatically double rooks on a file if the opponent can trade one rook and leave your remaining rook passive."
+    },
+    {
+      "id": "tip-139",
+      "text": "Use a rook lift only when the route is safe and the rook will reach a useful attacking square; otherwise improve a minor piece first."
+    },
+    {
+      "id": "tip-140",
+      "text": "Before advancing a wing pawn, check whether it leaves a permanent hole or weakens squares that your opponent's pieces can occupy."
+    },
+    {
+      "id": "tip-141",
+      "text": "When defending a cramped position, exchange your least useful piece for an active enemy piece if the trade relieves pressure."
+    },
+    {
+      "id": "tip-142",
+      "text": "Look for a useful prophylactic move: identify the opponent's intended plan and make one move that reduces its effectiveness."
+    },
+    {
+      "id": "tip-143",
+      "text": "Do not assume a pinned piece cannot move in every situation. Calculate whether moving it creates a legal tactical resource or exposes the king."
+    },
+    {
+      "id": "tip-144",
+      "text": "When a tactic appears, verify the final position rather than stopping after winning material. Check for a perpetual check or a mating net."
+    },
+    {
+      "id": "tip-145",
+      "text": "In a sharp position, calculate forcing moves with a clear tree: checks first, then captures, then direct threats."
+    },
+    {
+      "id": "tip-146",
+      "text": "When calculating, state your opponent's best defensive move at each branch. Assuming cooperation leads to false combinations."
+    },
+    {
+      "id": "tip-147",
+      "text": "Use your clock to allocate time: spend more on irreversible decisions and critical positions, not on obvious recaptures."
+    },
+    {
+      "id": "tip-148",
+      "text": "If you are short of time, choose a sound move that keeps the position manageable rather than trying to solve every possibility perfectly."
+    },
+    {
+      "id": "tip-149",
+      "text": "After a loss, identify the earliest position where your evaluation changed. The final blunder may only be the last symptom of an earlier mistake."
     }
   ]
 }
