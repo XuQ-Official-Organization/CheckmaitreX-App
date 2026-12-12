@@ -65,7 +65,7 @@ export function getDailyChessCornerContent(date = new Date()) {
   const historyIsExactDate = historyEvent.monthDay === monthDay
 
   return {
-    dateKey: localDateKey(date),
+    dateKey: getLocalDateKey(date),
     fact: selectByDay(facts.items, dayNumber),
     tip: selectByDay(tips.items, dayNumber, 3),
     history: historyEvent,
