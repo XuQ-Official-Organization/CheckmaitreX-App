@@ -148,4 +148,13 @@ export const chessLearningMasteryQuotes: ChessQuote[] = [
     sourceUrl: 'https://www.chess.com/article/view/the-chess-investigator',
     verificationStatus: 'verified',
   },
-]
+  {
+    "id": 17,
+    "quote": "In chess, it is the end we should consider first.",
+    "author": "James Mason",
+    "category": "Chess Learning & Mastery",
+    "source": "The Art of Chess (London, 1898), page ix",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/pondering.html",
+    "verificationStatus": "verified",
+    "sourceNote": "Short excerpt from Mason’s discussion of learning endgame ideas before combining them."
+  }]
