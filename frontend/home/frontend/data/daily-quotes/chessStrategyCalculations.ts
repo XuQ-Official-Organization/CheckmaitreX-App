@@ -124,4 +124,12 @@ export const chessStrategyCalculationsQuotes: ChessQuote[] = [
     sourceUrl: 'https://www.chess.com/news/view/magnus-carlsen-i-appreciate-creating-something-unique',
     verificationStatus: 'verified',
   },
-]
+  {
+    "id": 14,
+    "quote": "The greatest difficulty of the game is to play it as well as one knows how.",
+    "author": "W.E. Napier",
+    "category": "Chess Strategy & Calculations",
+    "source": "Napier’s Amenities and Background of Chess-Play, item 243",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/pondering.html",
+    "verificationStatus": "verified"
+  }]
