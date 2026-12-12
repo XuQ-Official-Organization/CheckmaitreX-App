@@ -7,7 +7,7 @@ const files = [
     nonEmpty(item.text)],
   ['history', 'frontend/home/frontend/data/chess-corner/history.json', (item) =>
     (item.monthDay === null || isValidMonthDay(item.monthDay)) &&
-    Number.isInteger(item.year) &&
+    Number.isInteger(item.year) && item.year > 0 &&
     nonEmpty(item.title) &&
     nonEmpty(item.detail) &&
     nonEmpty(item.sourceTitle) &&
@@ -20,7 +20,8 @@ function nonEmpty(value) {
 
 function isHttpsUrl(value) {
   try {
-    return new URL(value).protocol === 'https:'
+    const url = new URL(value)
+    return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password
   } catch {
     return false
   }
@@ -44,12 +45,14 @@ for (const [name, path, validate] of files) {
     continue
   }
 
+  let fileFailed = false
   const ids = new Set()
   const normalizedTexts = new Set()
   for (const [index, item] of data.items.entries()) {
     if (!item || typeof item !== 'object' || !nonEmpty(item.id) || ids.has(item.id) || !validate(item)) {
       console.error(`✗ ${name}[${index}]: invalid fields, source URL, or duplicate/missing id`)
       failed = true
+      fileFailed = true
     }
     if (item?.id) ids.add(item.id)
     const textValue = typeof item?.text === 'string' ? item.text :
@@ -58,6 +61,7 @@ for (const [name, path, validate] of files) {
     if (normalizedText && normalizedTexts.has(normalizedText)) {
       console.error(`✗ ${name}[${index}]: duplicate content text`)
       failed = true
+      fileFailed = true
     }
     if (normalizedText) normalizedTexts.add(normalizedText)
   }
@@ -74,11 +78,12 @@ for (const [name, path, validate] of files) {
     if (seenInCycle.has(selectedIndex)) {
       console.error(`✗ ${name}: daily rotation repeated before exhausting its library`)
       failed = true
+      fileFailed = true
       break
     }
     seenInCycle.add(selectedIndex)
   }
-  console.log(`${failed ? '•' : '✓'} ${name}: ${data.items.length} entries; five-cycle rotation checked`)
+  console.log(`${fileFailed ? '✗' : '✓'} ${name}: ${data.items.length} entries; five-cycle rotation checked`)
 }
 if (failed) process.exitCode = 1
 else console.log('Chess Corner content validation passed.')
