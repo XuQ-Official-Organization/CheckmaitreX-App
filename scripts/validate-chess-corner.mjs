@@ -57,7 +57,7 @@ for (const [name, path, validate] of files) {
     if (item?.id) ids.add(item.id)
     const textValue = typeof item?.text === 'string' ? item.text :
       typeof item?.detail === 'string' ? `${item.title ?? ''} ${item.detail}` : ''
-    const normalizedText = textValue.trim().toLowerCase().replace(/\\s+/g, ' ')
+    const normalizedText = textValue.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ')
     if (normalizedText && normalizedTexts.has(normalizedText)) {
       console.error(`✗ ${name}[${index}]: duplicate content text`)
       failed = true
