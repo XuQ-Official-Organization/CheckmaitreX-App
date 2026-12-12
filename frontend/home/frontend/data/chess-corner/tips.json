@@ -996,6 +996,86 @@
     {
       "id": "tip-249",
       "text": "At the end of a game, save the critical position and write down the candidate moves you considered before checking an engine."
+    },
+    {
+      "id": "tip-250",
+      "text": "When you have a space advantage, avoid exchanging pieces that help you control the extra space unless the trade wins something concrete."
+    },
+    {
+      "id": "tip-251",
+      "text": "When your opponent has a space advantage, seek timely exchanges and pawn breaks that free your pieces without opening lines against your king."
+    },
+    {
+      "id": "tip-252",
+      "text": "Do not chase a piece with pawns if the chase creates holes that the piece can occupy later."
+    },
+    {
+      "id": "tip-253",
+      "text": "Before making a move that attacks a piece, check whether the piece can move to a stronger square with tempo."
+    },
+    {
+      "id": "tip-254",
+      "text": "When a piece is short of squares, improve its mobility before beginning a pawn attack on the opposite wing."
+    },
+    {
+      "id": "tip-255",
+      "text": "Use a rook behind a passed pawn when possible; the rook supports its advance and can become active if the pawn is exchanged."
+    },
+    {
+      "id": "tip-256",
+      "text": "Before pushing a passed pawn, make sure your king and pieces can support it and that the opponent cannot blockade it safely."
+    },
+    {
+      "id": "tip-257",
+      "text": "Try to create a second weakness when the opponent has defended the first one successfully."
+    },
+    {
+      "id": "tip-258",
+      "text": "When your opponent has a weak pawn, increase pressure with pieces before making a pawn move that allows it to escape."
+    },
+    {
+      "id": "tip-259",
+      "text": "Do not let an opponent's active king reach your pawn weaknesses. Use your pieces to cut it off or create counterplay elsewhere."
+    },
+    {
+      "id": "tip-260",
+      "text": "In a bishop ending, place pawns on the opposite colour of your bishop when possible so the bishop can control both colours."
+    },
+    {
+      "id": "tip-261",
+      "text": "In a knight ending, use the king to support outposts and restrict the opponent's king; knights need stable squares."
+    },
+    {
+      "id": "tip-262",
+      "text": "Before exchanging your last active piece, consider whether the resulting passive position can be defended."
+    },
+    {
+      "id": "tip-263",
+      "text": "When you are ahead, trade the opponent's active pieces first, but keep your own most useful piece if it supports the winning plan."
+    },
+    {
+      "id": "tip-264",
+      "text": "When defending, avoid creating a second weakness unless it is necessary to activate your pieces or simplify into a draw."
+    },
+    {
+      "id": "tip-265",
+      "text": "Calculate pawn races by counting moves to promotion and checking whether either side has a tempo-gaining check or capture."
+    },
+    {
+      "id": "tip-266",
+      "text": "When you see a tactical idea, look for the opponent's defensive resource that changes the move order rather than only the obvious reply."
+    },
+    {
+      "id": "tip-267",
+      "text": "Do not rush to play a discovered attack. Check whether the moved piece creates a stronger threat or simply allows the opponent to escape."
+    },
+    {
+      "id": "tip-268",
+      "text": "When your opponent has a bishop pair, consider exchanging one bishop if it removes a key attacker or improves your pawn structure."
+    },
+    {
+      "id": "tip-269",
+      "text": "Use model games to learn how strong players handle the exact pawn structure you reach, not just the opening name."
     }
   ]
 }
