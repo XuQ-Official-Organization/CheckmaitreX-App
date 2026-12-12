@@ -121,6 +121,6 @@ export const chessCompetitionSportsmanshipQuotes: ChessQuote[] = [
     source: 'Maxims and Hints of Richard Penn, Chess Player’s Chronicle (1842), pages 398–400 and 413–416',
     sourceUrl: 'https://www.chesshistory.com/winter/extra/advice.html',
     verificationStatus: 'verified',
-    sourceNote: 'A humorous observation from Penn's discussion of competitive habits and selective memory.'
+    sourceNote: 'A humorous observation from Penn’s discussion of competitive habits and selective memory.'
   },
 ]
