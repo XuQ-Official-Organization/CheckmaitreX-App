@@ -124,4 +124,14 @@ export const chessStrategyCalculationsQuotes: ChessQuote[] = [
     sourceUrl: 'https://www.chess.com/news/view/magnus-carlsen-i-appreciate-creating-something-unique',
     verificationStatus: 'verified',
   },
+  {
+    id: 14,
+    quote: 'In the laboratory, the gambits all test unfavourably, but the old rule wears well, that all gambits are sound over the board.',
+    author: 'William Ewart Napier',
+    category: 'Chess Strategy & Calculations',
+    source: 'Napier’s Amenities and Background of Chess-Play, item 3',
+    sourceUrl: 'https://www.chesshistory.com/winter/extra/napier.html',
+    verificationStatus: 'verified',
+    sourceNote: 'Napier's own observation on the difference between theoretical testing and practical over-the-board play.'
+  },
 ]
