@@ -1578,6 +1578,24 @@
       "text": "FIDE's standard scoring system awards one point for a win, half a point for a draw, and zero for a loss, unless event regulations specify otherwise (Article 10.1).",
       "sourceTitle": "FIDE Laws of Chess, Article 10.1",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-264",
+      "text": "Under FIDE's standard rules, a player with less than five minutes remaining in the current time period is generally not required to keep a scoresheet when the time control has no increment of at least 30 seconds per move (Article 8.4).",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-265",
+      "text": "When neither player is required to keep a scoresheet under Article 8.4, an arbiter or assistant should try to be present and record the moves; in that case, the arbiter may stop the clocks to complete the record (Article 8.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-266",
+      "text": "In a FIDE rapid game, players are not required to record the moves, but they may ask the arbiter for a scoresheet to write down the moves (Appendix A.2).",
+      "sourceTitle": "FIDE Laws of Chess, Appendix A.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
