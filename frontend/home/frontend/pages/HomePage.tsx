@@ -535,6 +535,85 @@ function RatingIcon({ name }: { name: string }) {
       </div>
     </section>
 
+    <section className="cx-section cx-news-section" aria-labelledby="cx-news-title">
+      <div className="cx-section-heading cx-news-heading">
+        <div>
+          <span className="cx-overline">CHESS NEWS & STORIES</span>
+          <h2 id="cx-news-title">Chess World Today</h2>
+          <p className="cx-news-subtitle">The Latest Stories from the World of Chess</p>
+        </div>
+        <span className="cx-news-hint">Auto-scroll · Swipe to explore</span>
+      </div>
+      <div
+        className="cx-news-track"
+        ref={newsTrackRef}
+        role="region"
+        aria-label="Chess World Today featured stories"
+        aria-roledescription="carousel"
+        tabIndex={0}
+        onScroll={() => {
+          const track = newsTrackRef.current
+          if (!track) return
+          const cards = Array.from(track.children) as HTMLElement[]
+          let closest = 0
+          let distance = Number.POSITIVE_INFINITY
+          cards.forEach((card, index) => {
+            const current = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft)
+            if (current < distance) { distance = current; closest = index }
+          })
+          setNewsIndex(closest)
+        }}
+        onPointerDown={() => { newsAutoScrollPauseUntilRef.current = Date.now() + 10000 }}
+        onTouchStart={() => { newsAutoScrollPauseUntilRef.current = Date.now() + 10000 }}
+        onWheel={() => { newsAutoScrollPauseUntilRef.current = Date.now() + 10000 }}
+        onKeyDown={() => { newsAutoScrollPauseUntilRef.current = Date.now() + 10000 }}
+      >
+        {featuredChessNews.map((story, index) => (
+          <article className={"cx-news-card cx-news-" + story.accent} key={story.headline} role="group" aria-roledescription="slide" aria-label={"Story " + (index + 1) + " of " + featuredChessNews.length}>
+            <div className="cx-news-card-copy">
+              <div className="cx-news-card-topline">
+                <span className="cx-news-category">{story.category}</span>
+                <span className="cx-news-preview-label">{story.label}</span>
+              </div>
+              <h3>{story.headline}</h3>
+              <p>{story.summary}</p>
+              <div className="cx-news-card-footer">
+                <span className="cx-news-author-line" />
+                <strong>{story.meta}</strong>
+              </div>
+            </div>
+            <div className="cx-news-art" aria-hidden="true">
+              <div className="cx-news-art-grid" />
+              <span className="cx-news-art-piece">♞</span>
+              <span className="cx-news-art-mark">{String(index + 1).padStart(2, '0')}</span>
+              <Newspaper className="cx-news-art-icon" size={22} />
+            </div>
+          </article>
+        ))}
+      </div>
+      {featuredChessNews.length > 1 && (
+        <div className="cx-news-indicators" aria-label="Featured news slides">
+          {featuredChessNews.map((story, index) => (
+            <button
+              key={story.headline}
+              type="button"
+              className={"cx-news-dot " + (newsIndex === index ? 'active' : '')}
+              aria-label={"Show story " + (index + 1) + ": " + story.headline}
+              aria-current={newsIndex === index ? 'true' : undefined}
+              onClick={() => {
+                const track = newsTrackRef.current
+                const card = track?.children[index] as HTMLElement | undefined
+                if (!track || !card) return
+                newsAutoScrollPauseUntilRef.current = Date.now() + 10000
+                track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' })
+                setNewsIndex(index)
+              }}
+            />
+          ))}
+        </div>
+      )}
+    </section>
+
     <MaitronXAssistant homepageMode />
 
 <div
