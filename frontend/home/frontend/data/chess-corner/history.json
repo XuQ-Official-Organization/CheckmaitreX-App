@@ -1314,6 +1314,60 @@
       "detail": "Alekhine won the first Soviet championship in 1920 before leaving for Europe and later challenging for the World Championship.",
       "sourceTitle": "FIDE Open Chess Museum — Alexander Alekhine",
       "sourceUrl": "https://museum.fide.com/champions/alexander-alekhin"
+    },
+    {
+      "id": "history-147",
+      "monthDay": null,
+      "year": 1907,
+      "title": "Emanuel Lasker defended his World Championship title against Frank Marshall",
+      "detail": "Lasker successfully defended the title in a match against Frank Marshall, one of several challengers he defeated during his long reign.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-148",
+      "monthDay": null,
+      "year": 1908,
+      "title": "Emanuel Lasker defended his title against Siegbert Tarrasch",
+      "detail": "Lasker retained the World Championship after defeating Tarrasch in their 1908 match.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-149",
+      "monthDay": null,
+      "year": 1910,
+      "title": "Emanuel Lasker faced Carl Schlechter in a World Championship match",
+      "detail": "Lasker defended his title against Schlechter in 1910 as part of his long championship reign.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-150",
+      "monthDay": null,
+      "year": 1910,
+      "title": "Emanuel Lasker defended the title against Dawid Janowski",
+      "detail": "Lasker successfully defended his World Championship title against Janowski in 1910.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-151",
+      "monthDay": null,
+      "year": 1935,
+      "title": "Max Euwe became the fifth World Chess Champion",
+      "detail": "Euwe defeated Alexander Alekhine in 1935 after recovering from a difficult start to their match.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "history-152",
+      "monthDay": null,
+      "year": 1948,
+      "title": "Mikhail Botvinnik won the FIDE World Championship tournament",
+      "detail": "Botvinnik won the 1948 match-tournament in The Hague and Moscow, becoming the first World Champion under FIDE's new championship system.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Botvinnik",
+      "sourceUrl": "https://museum.fide.com/champions/michael-botvinnik"
     }
   ]
 }
