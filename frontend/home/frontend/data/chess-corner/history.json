@@ -1179,6 +1179,69 @@
       "detail": "Kasparov defeated Anand 10½–7½ in New York in 1995 to retain the world championship title.",
       "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
       "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-132",
+      "monthDay": null,
+      "year": 2000,
+      "title": "Vladimir Kramnik defeated Garry Kasparov in London",
+      "detail": "Kramnik won their classical World Championship match 8½–6½ without losing a game, dethroning Kasparov.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "history-133",
+      "monthDay": null,
+      "year": 2004,
+      "title": "Vladimir Kramnik retained his title after a drawn match with Peter Leko",
+      "detail": "Their 2004 match in Brissago ended in a draw, allowing Kramnik to retain the classical World Championship title.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "history-134",
+      "monthDay": null,
+      "year": 2006,
+      "title": "Vladimir Kramnik won the World Championship reunification match",
+      "detail": "Kramnik defeated FIDE champion Veselin Topalov on a tiebreak in Elista to become the undisputed World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "history-135",
+      "monthDay": null,
+      "year": 2007,
+      "title": "Viswanathan Anand won the World Championship tournament in Mexico City",
+      "detail": "Anand won the double round-robin event and became the undisputed World Champion, finishing as the only undefeated player.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "history-136",
+      "monthDay": null,
+      "year": 2008,
+      "title": "Viswanathan Anand defended his title against Vladimir Kramnik",
+      "detail": "Anand won the 2008 World Championship match in Bonn by 6½–4½.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "history-137",
+      "monthDay": null,
+      "year": 2010,
+      "title": "Viswanathan Anand defended his title against Veselin Topalov",
+      "detail": "Anand won their 2010 World Championship match in Sofia by 6½–5½.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "history-138",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Ju Wenjun defended the Women's World Championship against Lei Tingjie",
+      "detail": "Ju Wenjun retained her title in the 2023 match in China, winning 6½–5½ after twelve games.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Trophies",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-trophies"
     }
   ]
 }
