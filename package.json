@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate:chess-corner && tsc -b && vite build",
+    "build": "npm run validate:chess-corner && npm run test:chess-corner && tsc -b && vite build",
     "preview": "vite preview",
-    "validate:chess-corner": "node scripts/validate-chess-corner.mjs"
+    "validate:chess-corner": "node scripts/validate-chess-corner.mjs",
+    "test:chess-corner": "node scripts/test-chess-corner-selector.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
