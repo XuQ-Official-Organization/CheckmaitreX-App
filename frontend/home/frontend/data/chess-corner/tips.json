@@ -1596,6 +1596,38 @@
     {
       "id": "tip-399",
       "text": "After a long forcing sequence, reassess the position from scratch instead of assuming the original plan remains best."
+    },
+    {
+      "id": "tip-400",
+      "text": "Before exchanging queens, identify which king becomes safer and which side gains the more favourable endgame."
+    },
+    {
+      "id": "tip-401",
+      "text": "When your opponent makes an unexpected move, pause and identify its threat before continuing with your original plan."
+    },
+    {
+      "id": "tip-402",
+      "text": "Use a candidate-move list when the position is complex: compare forcing moves first, then include one quiet improving move."
+    },
+    {
+      "id": "tip-403",
+      "text": "Before launching a kingside pawn storm, check whether your own king has enough defenders and whether the centre can open."
+    },
+    {
+      "id": "tip-404",
+      "text": "In rook endings, activate the rook before advancing pawns when doing so improves checking distance or cuts off the opposing king."
+    },
+    {
+      "id": "tip-405",
+      "text": "When defending a worse position, seek a setup that reduces your opponent's active options rather than making passive moves without a plan."
+    },
+    {
+      "id": "tip-406",
+      "text": "After winning material, reassess king safety and piece activity; do not assume the position is automatically easy to convert."
+    },
+    {
+      "id": "tip-407",
+      "text": "Before capturing a central pawn, calculate the opponent's recapture and whether the capture opens a useful file or diagonal for them."
     }
   ]
 }
