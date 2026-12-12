@@ -1500,6 +1500,60 @@
       "text": "The player who has the move is said to be in check when at least one opposing piece attacks their king.",
       "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-251",
+      "text": "A player who deliberately touches one of their own pieces with the intention of moving it must move the first touched piece that can legally be moved.",
+      "sourceTitle": "FIDE Laws of Chess, Article 4.3.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-252",
+      "text": "A player who deliberately touches an opponent's piece with the intention of capturing it must capture the first touched piece that can legally be captured.",
+      "sourceTitle": "FIDE Laws of Chess, Article 4.3.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-253",
+      "text": "A player may adjust pieces on their squares only after first expressing the intention to adjust them, for example by saying “j'adoube”.",
+      "sourceTitle": "FIDE Laws of Chess, Article 4.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-254",
+      "text": "Each move must be played with one hand only under the over-the-board FIDE Laws of Chess.",
+      "sourceTitle": "FIDE Laws of Chess, Article 4.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-255",
+      "text": "A player must press the chessclock with the same hand used to make the move.",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.2.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-256",
+      "text": "A draw by agreement is available only after both players have made at least one move, under the standard FIDE Laws.",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-257",
+      "text": "A position is a dead position when neither player can checkmate the opponent's king by any possible series of legal moves; the game is drawn.",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-258",
+      "text": "A resignation loses the game unless the opponent cannot checkmate the resigning player's king by any possible series of legal moves; then the result is a draw.",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.1.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-259",
+      "text": "In standard over-the-board FIDE play, players are required to record their own moves and their opponent's moves, move after move, subject to stated exceptions.",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.1.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
