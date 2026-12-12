@@ -3248,6 +3248,86 @@
     {
       "id": "tip-812",
       "text": "When you cannot identify a concrete plan, improve the least active piece while preserving the pawn breaks that keep your position flexible."
+    },
+    {
+      "id": "tip-813",
+      "text": "Before a tournament, prepare a compact opening review sheet with your main plans, typical pawn breaks, and recurring tactical motifs rather than trying to memorize every variation."
+    },
+    {
+      "id": "tip-814",
+      "text": "When analysing a game, pause at each critical position and write down the move you considered during play before comparing it with stronger alternatives."
+    },
+    {
+      "id": "tip-815",
+      "text": "Build a personal mistake log that separates missed tactics, inaccurate evaluations, opening unfamiliarity, time management, and endgame technique; review the most frequent category first."
+    },
+    {
+      "id": "tip-816",
+      "text": "Train calculation with a physical board occasionally, then verify the final position by reconstructing every move in the line without moving the pieces."
+    },
+    {
+      "id": "tip-817",
+      "text": "When studying a master game, cover the next move and predict the continuation; explain the positional purpose before revealing the player's choice."
+    },
+    {
+      "id": "tip-818",
+      "text": "After learning an opening variation, test yourself by starting from its key tabiya and finding the plan without looking at notes."
+    },
+    {
+      "id": "tip-819",
+      "text": "Use spaced review for tactical patterns: revisit missed positions after a day, a week, and a month instead of solving each puzzle only once."
+    },
+    {
+      "id": "tip-820",
+      "text": "During post-game analysis, mark positions where your evaluation changed sharply; these are often more instructive than positions where the engine's top move differs slightly from yours."
+    },
+    {
+      "id": "tip-821",
+      "text": "Keep opening preparation proportional to your actual repertoire: deepen lines you meet often before spending time on rare sidelines."
+    },
+    {
+      "id": "tip-822",
+      "text": "Before a long calculation, identify the opponent's forcing replies and write a short variation tree so you do not confuse branches."
+    },
+    {
+      "id": "tip-823",
+      "text": "Practise converting an extra pawn by improving king activity, restricting counterplay, and creating a second weakness instead of rushing to queen a passer."
+    },
+    {
+      "id": "tip-824",
+      "text": "Study rook endings by setting up key defensive positions and practising the drawing method from both sides, not only memorising winning techniques."
+    },
+    {
+      "id": "tip-825",
+      "text": "Use a consistent notation when reviewing your games: record the position, your candidate move, the line you calculated, and what you overlooked."
+    },
+    {
+      "id": "tip-826",
+      "text": "Set a clear objective for each training session, such as evaluating opposite-coloured bishop endings or calculating forcing lines, then review whether the objective was met."
+    },
+    {
+      "id": "tip-827",
+      "text": "Before a match, check the event's time control, increment, draw rules, and equipment regulations so that avoidable procedural surprises do not affect your play."
+    },
+    {
+      "id": "tip-828",
+      "text": "Practise playing with an increment by learning to preserve a small time buffer; do not spend the increment repeatedly on routine recaptures."
+    },
+    {
+      "id": "tip-829",
+      "text": "Compare your opening choices with your own game database and prioritise lines where your results or understanding show a recurring problem."
+    },
+    {
+      "id": "tip-830",
+      "text": "When a tactical puzzle feels unclear, calculate the opponent's best defensive resource and explain why the combination still works before checking the solution."
+    },
+    {
+      "id": "tip-831",
+      "text": "Review your wins as carefully as your losses; look for inaccurate decisions that succeeded only because the opponent missed a chance."
+    },
+    {
+      "id": "tip-832",
+      "text": "After solving an endgame study, reset the position and try to reproduce the key technique from memory several days later."
     }
   ]
 }
