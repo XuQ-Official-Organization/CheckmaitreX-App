@@ -280,6 +280,66 @@
     {
       "id": "tip-070",
       "text": "After a tournament game, record your own thoughts before checking an engine so you can distinguish calculation errors from evaluation errors."
+    },
+    {
+      "id": "tip-071",
+      "text": "At each opponent turn, update your candidate moves; a threat that existed one move ago may no longer matter."
+    },
+    {
+      "id": "tip-072",
+      "text": "Separate calculation from evaluation: first establish what happens after a forcing line, then judge the resulting position."
+    },
+    {
+      "id": "tip-073",
+      "text": "When you are ahead in material, reduce counterplay before chasing additional material."
+    },
+    {
+      "id": "tip-074",
+      "text": "When you are behind, preserve active pieces and seek practical chances rather than trading into a lost ending."
+    },
+    {
+      "id": "tip-075",
+      "text": "Before launching a kingside pawn storm, check whether the centre can open against your own king."
+    },
+    {
+      "id": "tip-076",
+      "text": "Do not automatically retreat a attacked piece; first check whether a counterattack, exchange, or tactical resource is stronger."
+    },
+    {
+      "id": "tip-077",
+      "text": "Use the whole board in your scan: checks and captures on the opposite wing can refute a local-looking threat."
+    },
+    {
+      "id": "tip-078",
+      "text": "When choosing between two safe moves, prefer the one that improves your least active piece."
+    },
+    {
+      "id": "tip-079",
+      "text": "After a central pawn break, reassess every piece because open files and diagonals can change the value of the position."
+    },
+    {
+      "id": "tip-080",
+      "text": "Against a fianchetto, avoid exchanging the key bishop without checking whether the dark or light squares become weak."
+    },
+    {
+      "id": "tip-081",
+      "text": "In queen-and-pawn endings, prioritize king safety and perpetual-check possibilities before pushing passed pawns."
+    },
+    {
+      "id": "tip-082",
+      "text": "In minor-piece endings, compare bishop colour with the fixed pawn structure before deciding which pawns to exchange."
+    },
+    {
+      "id": "tip-083",
+      "text": "When your opponent has a space advantage, avoid creating new pawn weaknesses that give them permanent targets."
+    },
+    {
+      "id": "tip-084",
+      "text": "When defending a rook ending, place the rook actively behind passed pawns when the position allows it."
+    },
+    {
+      "id": "tip-085",
+      "text": "After every game, identify one decision you would make differently and write down the positional or tactical reason."
     }
   ]
 }
