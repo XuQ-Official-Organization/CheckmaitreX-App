@@ -32,7 +32,7 @@ This is intentional: the three cards are editorial daily content, not live game-
 - Keep IDs unique and stable; append new entries rather than replacing published entries.
 - Keep facts and history entries source-backed with a human-readable source title and HTTPS URL.
 - Tips should be original, actionable, and technically sound; add a difficulty/category tag when the schema is expanded.
-- Aim for at least 365 approved entries per daily library for a one-year no-repeat cycle, then continue expanding. Treat 365 as an editorial quality target, not a reason to publish weak or unverified filler. Facts and history require source verification; tips require a distinct, actionable coaching point.
+- Long-term target: at least 10,000 approved, unique entries in each of the three daily libraries and in each of the seven Daily Chess Quote categories. This is a content target, not permission to weaken quality or fabricate entries. Expand in small, source-backed batches; preserve every existing record and behavior.
 - Review the inventory at least quarterly. Add a new batch when any library has fewer than 90 unused daily entries remaining.
 - Never generate fake historical dates or unsupported records just to fill the calendar.
 
@@ -51,8 +51,8 @@ Run `npm run validate:chess-corner` and `npm run test:chess-corner` before submi
 
 Do not add a database or external API solely to serve these three daily cards. If an editor dashboard, scheduled publishing, multi-language editorial workflow, or frequently updated live content becomes necessary, introduce a first-party content API behind the same selector contract. Keep the JSON files as the durable source/export format and preserve an offline bundled fallback. This avoids a rewrite and avoids making the homepage depend on a third-party service.
 
-The existing Daily Chess Quote and Daily Chess Challenge remain separate and must not be changed by edits to these libraries.
+Daily Chess Quote remains a separate, GitHub-managed source with seven existing categories. Its quote records may be expanded additively, but the current category rotation, daily selection behavior, localStorage history, IDs, and UI must remain unchanged. Daily Chess Challenge is also preserved.
 
 ## Current reviewed inventory
 
-The content expansion branch currently contains 240 facts, 369 tips, and 170 historical entries. The added history spotlights are year-based and intentionally have no fabricated month/day. Continue expansion in reviewed batches; do not label a library as a full-year cycle until it contains at least 365 approved unique entries.
+The content expansion branch currently contains 240 facts, 369 tips, and 170 historical entries. The seven Daily Chess Quote categories currently contain 13 Philosophy, 14 Strategy & Calculations, 12 Psychology & Mindset, 17 Learning & Mastery, 13 Competition & Sportsmanship, 31 Theory & Principles, and 31 History & Legacy entries. These are inventory counts, not verified unique-count certifications; legacy duplicates remain preserved. The added history spotlights are year-based and intentionally have no fabricated month/day. Continue additive expansion toward 10,000 entries per category.
