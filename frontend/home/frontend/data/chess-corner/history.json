@@ -531,6 +531,114 @@
       "detail": "The FIDE Chess Museum records that the match format replaced the alternating match and knockout arrangement from 2020 onward.",
       "sourceTitle": "FIDE Open Chess Museum — Interesting Facts About Women's World Champions",
       "sourceUrl": "https://museum.fide.com/exhibits/interesting-facts-womens-world-champions"
+    },
+    {
+      "id": "history-060",
+      "monthDay": null,
+      "year": 1960,
+      "title": "Mikhail Tal became World Champion after defeating Botvinnik",
+      "detail": "Tal won the 1960 World Championship match in Moscow by 12½–8½, earning the title with his dynamic attacking play.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Tal",
+      "sourceUrl": "https://museum.fide.com/champions/mikhail-tal"
+    },
+    {
+      "id": "history-061",
+      "monthDay": null,
+      "year": 1962,
+      "title": "Nona Gaprindashvili became Women's World Champion",
+      "detail": "Gaprindashvili defeated Elisaveta Bykova in 1962 and began a 15-year reign as Women's World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "history-062",
+      "monthDay": null,
+      "year": 1978,
+      "title": "Nona Gaprindashvili became the first woman awarded the International Grandmaster title",
+      "detail": "FIDE awarded Gaprindashvili the International Grandmaster title in 1978, a first for a woman.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "history-063",
+      "monthDay": null,
+      "year": 1985,
+      "title": "Garry Kasparov became the youngest World Champion at the time",
+      "detail": "Kasparov won the World Championship in 1985 at age 22; the age record was later surpassed by Gukesh Dommaraju in 2024.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-064",
+      "monthDay": null,
+      "year": 2010,
+      "title": "Hou Yifan became the youngest Women's World Champion",
+      "detail": "Hou Yifan won the Women's World Championship at age 16, becoming the youngest champion in the event's history.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "history-065",
+      "monthDay": null,
+      "year": 2013,
+      "title": "Magnus Carlsen won his first World Championship title",
+      "detail": "Carlsen defeated Viswanathan Anand 6½–3½ in Chennai after winning the Candidates Tournament earlier that year.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "history-066",
+      "monthDay": null,
+      "year": 2014,
+      "title": "Magnus Carlsen defended his World Championship title against Anand",
+      "detail": "Carlsen defeated Anand 6½–4½ in Sochi to retain the World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "history-067",
+      "monthDay": null,
+      "year": 2016,
+      "title": "Magnus Carlsen retained the World Championship after a rapid tiebreak",
+      "detail": "Carlsen defeated Sergey Karjakin in the rapid tiebreak of their 2016 New York title match.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "history-068",
+      "monthDay": null,
+      "year": 2018,
+      "title": "Magnus Carlsen retained the title after a rapid tiebreak against Fabiano Caruana",
+      "detail": "The classical portion of the London match was drawn, and Carlsen won the rapid tiebreak to remain World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "history-069",
+      "monthDay": null,
+      "year": 2017,
+      "title": "Ding Liren began a historic 100-game unbeaten streak",
+      "detail": "Ding's 100-game unbeaten run spanned 2017–2018 and ended in 2019, becoming one of the notable records of modern elite chess.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "history-070",
+      "monthDay": null,
+      "year": 1988,
+      "title": "Mikhail Tal won the official World Blitz Championship at age 51",
+      "detail": "Tal won the official World Blitz Championship in Saint John in 1988, finishing ahead of reigning World Champion Garry Kasparov.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Tal",
+      "sourceUrl": "https://museum.fide.com/champions/mikhail-tal"
+    },
+    {
+      "id": "history-071",
+      "monthDay": null,
+      "year": 2001,
+      "title": "Zhu Chen became the ninth Women's World Champion",
+      "detail": "Zhu Chen defeated Alexandra Kosteniuk in the 2001 Moscow title final by 5–3 to win the Women's World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Zhu Chen",
+      "sourceUrl": "https://museum.fide.com/champions/zhu-chen"
     }
   ]
 }
