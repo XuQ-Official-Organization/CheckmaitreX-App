@@ -122,6 +122,6 @@ export const chessPhilosophyQuotes: ChessQuote[] = [
     source: 'Studies of Chess (London, 1803), page iii',
     sourceUrl: 'https://www.chesshistory.com/winter/extra/quotations.html',
     verificationStatus: 'verified',
-    sourceNote: 'Exact excerpt from Pratt's description of chess; the full passage continues with examples of its intellectual appeal.'
+    sourceNote: 'Exact excerpt from Pratt’s description of chess; the full passage continues with examples of its intellectual appeal.'
   },
 ]
