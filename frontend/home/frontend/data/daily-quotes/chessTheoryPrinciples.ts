@@ -279,6 +279,6 @@ export const chessTheoryPrinciplesQuotes: ChessQuote[] = [
     source: 'Chess Fundamentals (1921), Part I, Chapter I, Section 5 — Relative Value of the Pieces',
     sourceUrl: 'https://en.wikisource.org/wiki/Chess_Fundamentals/Part_I/5',
     verificationStatus: 'verified',
-    sourceNote: 'Capablanca's explanation of how piece values change as exchanges simplify the position.'
+    sourceNote: 'Capablanca’s explanation of how piece values change as exchanges simplify the position.'
   },
 ]
