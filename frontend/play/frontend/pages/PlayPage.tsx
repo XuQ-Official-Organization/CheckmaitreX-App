@@ -80,55 +80,84 @@ const timeGroups = [
   },
 ]
 
-const variants: {
-  name: string
-  description: string
-  icon: LucideIcon
+const variantGroups: {
+  title: string
+  items: {
+    name: string
+    description: string
+    icon: LucideIcon
+    selectable: boolean
+  }[]
 }[] = [
   {
-    name: 'Standard',
-    description: 'Traditional chess with the usual starting position and rules.',
-    icon: Crown,
+    title: 'Classic & Mainstream Chess',
+    items: [
+      { name: 'Standard', description: 'Traditional chess with the usual starting position and rules.', icon: Crown, selectable: true },
+      { name: 'Chess960', description: 'A randomized starting position for a different opening challenge.', icon: Shuffle, selectable: true },
+      { name: 'King of the Hill', description: 'Win by bringing your king to one of the four center squares.', icon: Mountain, selectable: true },
+      { name: 'Three-Check', description: 'The first player to give three checks wins.', icon: ShieldCheck, selectable: true },
+      { name: 'Crazyhouse', description: 'Captured pieces can be returned to the board as your own.', icon: Package, selectable: true },
+      { name: 'Anti-Chess', description: 'Try to lose all your pieces or leave yourself without legal moves.', icon: Target, selectable: true },
+      { name: 'Atomic', description: 'Captures create explosions that affect nearby pieces.', icon: Flame, selectable: true },
+      { name: 'Horde', description: 'One side starts with a large army of pawns.', icon: Users, selectable: true },
+      { name: 'Racing Kings', description: 'Race your king to the opposite side of the board.', icon: Zap, selectable: true },
+    ],
   },
   {
-    name: 'Chess960',
-    description: 'A randomized starting position for a different opening challenge.',
-    icon: Shuffle,
+    title: 'Advanced Chess Variants',
+    items: [
+      { name: 'Bughouse Chess', description: 'A four-player team game played across two linked boards.', icon: Users, selectable: false },
+      { name: 'Fog of War Chess', description: 'Only the squares visible to each player are revealed.', icon: ShieldCheck, selectable: false },
+      { name: 'Duck Chess', description: 'A neutral duck piece changes how turns and movement work.', icon: Package, selectable: false },
+      { name: 'Four-Player Chess', description: 'Four players compete on a larger shared board.', icon: Users, selectable: false },
+      { name: 'Blindfold Chess', description: 'Players make moves without seeing the pieces on the board.', icon: Target, selectable: false },
+      { name: 'Seirawan Chess', description: 'Introduces two additional piece types and special deployment rules.', icon: Crown, selectable: false },
+      { name: 'No Castling Chess', description: 'Castling is not allowed.', icon: ShieldCheck, selectable: false },
+      { name: 'Torpedo Chess', description: 'Pawns can advance multiple squares on more turns.', icon: Zap, selectable: false },
+      { name: 'Capture Anything Chess', description: 'A variant with altered capture rules.', icon: Flame, selectable: false },
+      { name: 'Chaturanga', description: 'An ancient Indian chess predecessor with historical rules.', icon: Crown, selectable: false },
+      { name: 'Spell Chess', description: 'A fantasy-style chess variant with special abilities.', icon: Zap, selectable: false },
+    ],
   },
   {
-    name: 'King of the Hill',
-    description: 'Win by bringing your king to one of the four center squares.',
-    icon: Mountain,
+    title: 'Multiplayer & Alternative Board Chess',
+    items: [
+      { name: 'Three-Player Chess', description: 'Three players compete on a three-sided board.', icon: Users, selectable: false },
+      { name: 'Five-Player Chess', description: 'A multi-player chess format for five participants.', icon: Users, selectable: false },
+      { name: 'Circular Chess', description: 'Chess played on a circular board layout.', icon: Target, selectable: false },
+      { name: 'Cylinder Chess', description: 'The board wraps horizontally from one edge to the other.', icon: Shuffle, selectable: false },
+      { name: 'Alice Chess', description: 'Two boards and a special transfer rule change piece movement.', icon: Package, selectable: false },
+      { name: 'Capablanca Chess', description: 'Adds the Chancellor and Archbishop to an expanded board.', icon: Crown, selectable: false },
+      { name: 'Grand Chess', description: 'A larger board with additional pieces and starting rules.', icon: Mountain, selectable: false },
+      { name: 'Embassy Chess', description: 'An expanded-board chess variant with additional piece types.', icon: Crown, selectable: false },
+    ],
   },
   {
-    name: 'Three-Check',
-    description: 'The first player to give three checks wins.',
-    icon: ShieldCheck,
+    title: 'International Chess Games',
+    items: [
+      { name: 'Xiangqi (Chinese Chess)', description: 'A strategic Chinese board game with its own pieces and rules.', icon: Crown, selectable: false },
+      { name: 'Shogi (Japanese Chess)', description: 'Japanese chess featuring piece drops and promotion.', icon: Package, selectable: false },
+      { name: 'Makruk (Thai Chess)', description: 'A traditional Thai chess game with distinct piece movement.', icon: Crown, selectable: false },
+      { name: 'Janggi (Korean Chess)', description: 'A Korean strategy board game with unique movement rules.', icon: Crown, selectable: false },
+      { name: 'Sittuyin (Burmese Chess)', description: 'A traditional Burmese chess game with a flexible setup.', icon: Shuffle, selectable: false },
+      { name: 'Shatranj', description: 'A historical chess ancestor with different movement rules.', icon: Crown, selectable: false },
+      { name: 'Ouk Chatrang (Cambodian Chess)', description: 'A traditional Cambodian chess game.', icon: Crown, selectable: false },
+    ],
   },
   {
-    name: 'Crazyhouse',
-    description: 'Captured pieces can be returned to the board as your own.',
-    icon: Package,
-  },
-  {
-    name: 'Anti-Chess',
-    description: 'Try to lose all your pieces or leave yourself without legal moves.',
-    icon: Target,
-  },
-  {
-    name: 'Atomic',
-    description: 'Captures create explosions that affect nearby pieces.',
-    icon: Flame,
-  },
-  {
-    name: 'Horde',
-    description: 'One side starts with a large army of pawns.',
-    icon: Users,
-  },
-  {
-    name: 'Racing Kings',
-    description: 'Race your king to the opposite side of the board.',
-    icon: Zap,
+    title: 'Experimental & Community Variants',
+    items: [
+      { name: 'Gothic Chess', description: 'An expanded-board chess variant with additional piece types.', icon: Crown, selectable: false },
+      { name: 'Omega Chess', description: 'A larger board with corner squares and additional pieces.', icon: Mountain, selectable: false },
+      { name: 'Gothic Random Chess', description: 'A randomized setup for Gothic Chess.', icon: Shuffle, selectable: false },
+      { name: 'Monster Chess', description: 'An asymmetric variant with unusual material balance.', icon: Flame, selectable: false },
+      { name: 'Extinction Chess', description: 'Win by eliminating all pieces of one type.', icon: Target, selectable: false },
+      { name: 'Benedict Chess', description: 'A variant featuring special piece-conversion rules.', icon: ShieldCheck, selectable: false },
+      { name: 'Knightmate Chess', description: 'The king and knight roles are exchanged.', icon: Crown, selectable: false },
+      { name: 'Maharajah and the Sepoys', description: 'An asymmetric game between one powerful piece and an army.', icon: Crown, selectable: false },
+      { name: 'Double Chess', description: 'A larger-format chess variant with expanded armies.', icon: Users, selectable: false },
+      { name: 'Progressive Chess', description: 'Players make progressively longer sequences of moves.', icon: Zap, selectable: false },
+    ],
   },
 ]
 
@@ -445,34 +474,46 @@ function PlayPage() {
               </div>
 
               <div className="cx-play-variant-list">
-                {variants.map((item) => {
-                  const Icon = item.icon
+                {variantGroups.map((group) => (
+                  <section className="cx-play-variant-group" key={group.title}>
+                    <h3>{group.title}</h3>
+                    {group.items.map((item) => {
+                      const Icon = item.icon
 
-                  return (
-                    <button
-                      type="button"
-                      key={item.name}
-                      className={`cx-play-variant-option ${variant === item.name ? 'selected' : ''}`}
-                      onClick={() => {
-                        setVariant(item.name)
-                        setActivePanel(null)
-                      }}
-                    >
-                      <span className="cx-play-variant-icon">
-                        <Icon size={21} />
-                      </span>
+                      return (
+                        <button
+                          type="button"
+                          key={item.name}
+                          disabled={!item.selectable}
+                          aria-disabled={!item.selectable}
+                          className={`cx-play-variant-option ${variant === item.name ? 'selected' : ''} ${!item.selectable ? 'planned' : ''}`}
+                          onClick={() => {
+                            if (!item.selectable) return
+                            setVariant(item.name)
+                            setActivePanel(null)
+                          }}
+                        >
+                          <span className="cx-play-variant-icon">
+                            <Icon size={21} />
+                          </span>
 
-                      <span className="cx-play-variant-copy">
-                        <strong>{item.name}</strong>
-                        <small>{item.description}</small>
-                      </span>
+                          <span className="cx-play-variant-copy">
+                            <strong>{item.name}</strong>
+                            <small>{item.description}</small>
+                          </span>
 
-                      {variant === item.name && (
-                        <Check className="cx-play-selected-check" size={18} />
-                      )}
-                    </button>
-                  )
-                })}
+                          <span className={`cx-play-variant-status ${item.selectable ? 'listed' : 'planned'}`}>
+                            {item.selectable ? 'In menu' : 'Planned'}
+                          </span>
+
+                          {variant === item.name && (
+                            <Check className="cx-play-selected-check" size={18} />
+                          )}
+                        </button>
+                      )
+                    })}
+                  </section>
+                ))}
               </div>
             </section>
           )}
