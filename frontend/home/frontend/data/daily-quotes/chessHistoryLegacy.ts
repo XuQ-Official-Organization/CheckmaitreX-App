@@ -291,4 +291,12 @@ export const chessHistoryLegacyQuotes: ChessQuote[] = [
     sourceNote: 'Excerpt from Napier’s assessment of Frank James Marshall.',
     verificationStatus: 'verified',
   },
-]
+  {
+    "id": 31,
+    "quote": "Chess is a great leveller.",
+    "author": "S. Tinsley (junior)",
+    "category": "Chess History & Legacy",
+    "source": "Across the World (London, 1937)",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/pondering.html",
+    "verificationStatus": "verified"
+  }]
