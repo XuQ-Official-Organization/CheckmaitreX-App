@@ -258,6 +258,15 @@ function RatingIcon({ name }: { name: string }) {
   }, [])
 
   useEffect(() => {
+    if (!isCommandDockOpen) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsCommandDockOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [isCommandDockOpen])
+
+  useEffect(() => {
     const interval = window.setInterval(() => {
       const track = newsTrackRef.current
       if (!track || featuredChessNews.length < 2 || document.visibilityState !== 'visible' ||
@@ -557,7 +566,22 @@ function RatingIcon({ name }: { name: string }) {
         onPointerDown={() => { newsAutoScrollPauseUntilRef.current = Date.now() + 10000 }}
         onTouchStart={() => { newsAutoScrollPauseUntilRef.current = Date.now() + 10000 }}
         onWheel={() => { newsAutoScrollPauseUntilRef.current = Date.now() + 10000 }}
-        onKeyDown={() => { newsAutoScrollPauseUntilRef.current = Date.now() + 10000 }}
+        onKeyDown={(event) => {
+          newsAutoScrollPauseUntilRef.current = Date.now() + 10000
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+          event.preventDefault()
+          const track = newsTrackRef.current
+          if (!track) return
+          const cards = Array.from(track.children) as HTMLElement[]
+          if (!cards.length) return
+          const direction = event.key === 'ArrowRight' ? 1 : -1
+          const nextIndex = (newsIndex + direction + cards.length) % cards.length
+          track.scrollTo({
+            left: cards[nextIndex].offsetLeft - track.offsetLeft,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+          })
+          setNewsIndex(nextIndex)
+        }}
       >
         {featuredChessNews.map((story, index) => (
           <article className={"cx-news-card cx-news-" + story.accent} key={story.headline} role="group" aria-roledescription="slide" aria-label={"Story " + (index + 1) + " of " + featuredChessNews.length}>
