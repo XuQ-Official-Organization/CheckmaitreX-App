@@ -27,7 +27,14 @@ import {
   Lightbulb,
   Sparkles,
   Target,
+  Newspaper,
 } from 'lucide-react'
+
+const featuredChessNews = [
+  { category: 'TOURNAMENT SPOTLIGHT', label: 'SAMPLE STORY', headline: 'The Moments That Define a Championship Run', summary: 'A closer look at preparation, momentum, and the critical decisions that shape elite tournament performances.', meta: 'CHECKMAÎTRÉX NEWS DESK', accent: 'championship' },
+  { category: 'PLAYER STORIES', label: 'SAMPLE STORY', headline: 'How the Next Generation Is Changing the Game', summary: 'New approaches to training, technology, and competition are influencing how ambitious players develop.', meta: 'CHECKMAÎTRÉX NEWS DESK', accent: 'players' },
+  { category: 'CHESS CULTURE', label: 'SAMPLE STORY', headline: 'Beyond the Board: The Global Chess Community', summary: 'From local clubs to international events, explore the people and ideas bringing more players into chess.', meta: 'CHECKMAÎTRÉX NEWS DESK', accent: 'community' },
+]
 
 const features = [
   {
@@ -239,9 +246,12 @@ function RatingIcon({ name }: { name: string }) {
   function HomePage() {
   const navigate = useNavigate() 
   const featureTrackRef = useRef<HTMLDivElement>(null)
+  const newsTrackRef = useRef<HTMLDivElement>(null)
+  const newsAutoScrollPauseUntilRef = useRef(0)
   const chessCornerTrackRef = useRef<HTMLDivElement>(null)
   const autoScrollPauseUntilRef = useRef(0)
   const [featureIndex, setFeatureIndex] = useState(0)
+  const [newsIndex, setNewsIndex] = useState(0)
   const [chessCornerIndex, setChessCornerIndex] = useState(0)
   const [isCommandDockOpen, setIsCommandDockOpen] = useState(false)
   const [currentTime, setCurrentTime] = useState(() => new Date())
