@@ -428,6 +428,94 @@
     {
       "id": "tip-107",
       "text": "At the end of each game, record one opening decision, one middlegame turning point, and one endgame lesson. Keep the review focused and repeatable."
+    },
+    {
+      "id": "tip-108",
+      "text": "Before exchanging your opponent's active piece, ask whether you are removing a defender of a key square or target."
+    },
+    {
+      "id": "tip-109",
+      "text": "When you have a bishop against a knight, assess the pawn structure: open positions often favour the bishop, while fixed blockades can favour the knight."
+    },
+    {
+      "id": "tip-110",
+      "text": "When you have a knight against a bishop, look for outposts and squares the bishop cannot influence; avoid opening the position without a reason."
+    },
+    {
+      "id": "tip-111",
+      "text": "In opposite-coloured bishop middlegames, consider attacking the squares the opponent's bishop cannot defend rather than chasing material."
+    },
+    {
+      "id": "tip-112",
+      "text": "Use your king as an active piece in the endgame. Centralize it when queens are off and immediate tactical dangers have disappeared."
+    },
+    {
+      "id": "tip-113",
+      "text": "In a pawn ending, calculate the king's route and the square of the passed pawn before trading into it. One tempo can decide the result."
+    },
+    {
+      "id": "tip-114",
+      "text": "Before pushing a passed pawn, check whether the push creates a promotion threat or simply gives the opponent a useful blockade square."
+    },
+    {
+      "id": "tip-115",
+      "text": "When defending against a passed pawn, blockade it with a piece in front of the pawn when possible; attacking it from behind may be less effective."
+    },
+    {
+      "id": "tip-116",
+      "text": "Rooks belong behind passed pawns when practical, whether the pawn is yours or your opponent's."
+    },
+    {
+      "id": "tip-117",
+      "text": "In rook endings, keep the rook active and use checks from the side or behind rather than passively guarding pawns."
+    },
+    {
+      "id": "tip-118",
+      "text": "If you have two connected passed pawns, coordinate their advance so that one pawn supports the other instead of allowing the opponent to blockade both."
+    },
+    {
+      "id": "tip-119",
+      "text": "When your opponent has an isolated pawn, occupy the square in front of it with a piece and increase pressure before trying to win it."
+    },
+    {
+      "id": "tip-120",
+      "text": "Against a backward pawn, target the square in front of it and use open files to increase pressure; do not rush into an unfavourable exchange."
+    },
+    {
+      "id": "tip-121",
+      "text": "Do not create a weak pawn merely to avoid doubled pawns. Evaluate whether the open file or active piece play compensates for the structural weakness."
+    },
+    {
+      "id": "tip-122",
+      "text": "When choosing a pawn break, calculate the resulting exchanges and identify which files and diagonals will open for both sides."
+    },
+    {
+      "id": "tip-123",
+      "text": "If your opponent's king is in the centre, open the position only when your own pieces are developed enough to use the open lines."
+    },
+    {
+      "id": "tip-124",
+      "text": "Develop with a purpose: each developing move should improve a piece, contest a central square, or prepare a concrete plan."
+    },
+    {
+      "id": "tip-125",
+      "text": "Before moving a defender, check which squares and pieces it currently protects. A quiet-looking retreat can leave a tactical hole."
+    },
+    {
+      "id": "tip-126",
+      "text": "When a piece is attacked, do not automatically move it. Check whether you can create a stronger threat, defend it, or exchange the attacker."
+    },
+    {
+      "id": "tip-127",
+      "text": "Use a candidate-move list in complex positions: forcing moves first, then improving moves, then prophylactic moves."
+    },
+    {
+      "id": "tip-128",
+      "text": "After your opponent makes an unexpected move, pause and update your candidate moves. Do not continue with a plan based on the previous position."
+    },
+    {
+      "id": "tip-129",
+      "text": "Do not rely only on engine evaluations when reviewing a game. First explain the plans and tactical ideas in your own words, then compare with analysis."
     }
   ]
 }
