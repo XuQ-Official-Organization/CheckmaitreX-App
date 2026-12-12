@@ -1748,6 +1748,26 @@
     {
       "id": "tip-437",
       "text": "In rook endgames, activate the rook before pushing distant pawns; passive rook placement often gives the opponent time to build counterplay."
+    },
+    {
+      "id": "tip-438",
+      "text": "Before using a rook lift, identify the route, the square where the rook will become active, and whether the opponent can interrupt the manoeuvre."
+    },
+    {
+      "id": "tip-439",
+      "text": "In a position where stalemate is possible, check whether a forcing exchange or pawn move removes your opponent's legal moves before assuming the ending is won."
+    },
+    {
+      "id": "tip-440",
+      "text": "When a passed pawn is close to promotion, calculate underpromotion as well as queening; a knight promotion can give a decisive check or avoid stalemate."
+    },
+    {
+      "id": "tip-441",
+      "text": "Use a clearance sacrifice only when the vacated square or line creates a concrete threat that the opponent cannot neutralize by capturing the offering piece."
+    },
+    {
+      "id": "tip-442",
+      "text": "When defending against a connected pair of passed pawns, try to block or attack one passer while using your king or rook to restrain the other; do not chase both independently."
     }
   ]
 }
