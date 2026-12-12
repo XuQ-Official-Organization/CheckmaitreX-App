@@ -1,20 +1,53 @@
-# Chess Corner content libraries
+# Chess Corner content system
 
-These files are the source of truth for the three GitHub-managed daily cards:
+These GitHub-managed JSON libraries are the source of truth for the three daily cards:
 
-- `facts.json` — rules and chess facts, each with an authoritative source link.
-- `history.json` — dated chess-history anniversaries and biographical highlights, each with a source link.
-- `tips.json` — original instructional tips maintained by the CheckmaîtréX editorial team.
+- `facts.json` — chess rules, history, records, terminology, and chess knowledge.
+- `history.json` — verified anniversaries and clearly labelled historical spotlights.
+- `tips.json` — practical lessons progressing from beginner through advanced play.
 
-## Content rules
+## Runtime architecture
 
-1. Keep each `id` unique within its library and stable after publication.
-2. Add entries rather than replacing established content; correct errors with a focused edit.
-3. Facts and history entries must include a human-readable source title and an HTTPS source URL.
-4. Use `MM-DD` for history anniversaries. If no event is recorded for today's local date, the card clearly presents a rotating history spotlight instead of claiming it happened today.
-5. Keep entries concise, accurate, and suitable for a general chess audience.
-6. Run `npm run validate:chess-corner` before submitting content changes. The production build also runs this validation.
+The current implementation is a **static content backend**:
 
-## Rotation and runtime
+1. Editors add and review entries in GitHub.
+2. The JSON libraries are validated during every production build.
+3. Vite bundles the approved content into the application.
+4. A deterministic selector chooses one item per library using the visitor's local calendar date.
+5. No database, runtime API, paid AI, API key, or external runtime service is required.
 
-The content is bundled with the frontend at build time. Selection is deterministic by the visitor's local calendar date, requires no database, network request, account, API key, or runtime service, and remains available offline. Calendar-day arithmetic avoids daylight-saving-time drift. The existing Daily Chess Quote component and its local history/rotation logic are independent and must not be modified as part of these libraries.
+This is intentional: the three cards are editorial daily content, not live game-state data. Bundled content loads quickly, works offline after the app is cached, and cannot fail because a third-party API is unavailable.
+
+## Daily rotation and exhaustion policy
+
+- Each library rotates independently; Facts, Tips, and History do not advance in lockstep.
+- The same local calendar date always selects the same item.
+- Each item is selected once per full library cycle before the sequence repeats.
+- If the library is exhausted, the selector starts the next cycle deterministically. The card never becomes blank.
+- Repetition after exhaustion is an honest fallback, not new content. To avoid frequent repeats, expand libraries before they approach the end of their cycle.
+- Today in Chess uses an exact-date anniversary only when one exists. Otherwise, it displays a historical spotlight and must not claim that the event happened on today's date.
+
+## Content expansion policy
+
+- Keep IDs unique and stable; append new entries rather than replacing published entries.
+- Keep facts and history entries source-backed with a human-readable source title and HTTPS URL.
+- Tips should be original, actionable, and technically sound; add a difficulty/category tag when the schema is expanded.
+- Aim for at least 365 approved entries per daily library for a one-year no-repeat cycle, then continue expanding.
+- Review the inventory at least quarterly. Add a new batch when any library has fewer than 90 unused daily entries remaining.
+- Never generate fake historical dates or unsupported records just to fill the calendar.
+
+## Editorial and technical validation
+
+Run `npm run validate:chess-corner` before submitting content changes. The production build runs the same validator before TypeScript and Vite. It checks:
+
+- schema version and non-empty libraries;
+- unique IDs and duplicate text;
+- required fields and HTTPS source links;
+- valid month/day values and integer history years;
+- deterministic rotation without repeats until each library is exhausted, simulated across five full cycles.
+
+## Future API migration
+
+Do not add a database or external API solely to serve these three daily cards. If an editor dashboard, scheduled publishing, multi-language editorial workflow, or frequently updated live content becomes necessary, introduce a first-party content API behind the same selector contract. Keep the JSON files as the durable source/export format and preserve an offline bundled fallback. This avoids a rewrite and avoids making the homepage depend on a third-party service.
+
+The existing Daily Chess Quote and Daily Chess Challenge remain separate and must not be changed by edits to these libraries.
