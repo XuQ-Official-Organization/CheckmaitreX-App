@@ -280,6 +280,126 @@
     {
       "id": "tip-070",
       "text": "After a tournament game, record your own thoughts before checking an engine so you can distinguish calculation errors from evaluation errors."
+    },
+    {
+      "id": "tip-071",
+      "text": "Before calculating a forcing line, identify every legal check, capture, and direct threat for both sides."
+    },
+    {
+      "id": "tip-072",
+      "text": "When a candidate move looks attractive, pause to ask what your opponent would play next."
+    },
+    {
+      "id": "tip-073",
+      "text": "Compare candidate moves by the problems they solve, not only by the threats they create."
+    },
+    {
+      "id": "tip-074",
+      "text": "Use a blunder-check before releasing a move: king safety, hanging pieces, and forcing replies."
+    },
+    {
+      "id": "tip-075",
+      "text": "Do not assume a pinned piece is completely immobile; check whether it can legally move along the pin or give check."
+    },
+    {
+      "id": "tip-076",
+      "text": "When ahead in material, look for safe simplification rather than forcing complications without a concrete reason."
+    },
+    {
+      "id": "tip-077",
+      "text": "When behind, preserve practical chances by creating active threats instead of passively waiting."
+    },
+    {
+      "id": "tip-078",
+      "text": "Improve your worst-placed piece before launching a pawn storm."
+    },
+    {
+      "id": "tip-079",
+      "text": "Place rooks on open or half-open files and consider doubling them when the position allows it."
+    },
+    {
+      "id": "tip-080",
+      "text": "Put knights on stable outposts that cannot easily be challenged by enemy pawns."
+    },
+    {
+      "id": "tip-081",
+      "text": "Use pawn breaks to change the structure only after checking the resulting open lines and weak squares."
+    },
+    {
+      "id": "tip-082",
+      "text": "Do not push a pawn merely to attack a piece; first consider which squares and weaknesses the push leaves behind."
+    },
+    {
+      "id": "tip-083",
+      "text": "In opposite-side castling positions, calculate king safety before committing to pawn advances."
+    },
+    {
+      "id": "tip-084",
+      "text": "Before exchanging a bishop for a knight, compare the pawn structure, open lines, and color-complex weaknesses."
+    },
+    {
+      "id": "tip-085",
+      "text": "In an endgame, activate your king; it is often a strong fighting piece once queens are off the board."
+    },
+    {
+      "id": "tip-086",
+      "text": "Passed pawns should be evaluated by their support, blockaders, and distance from promotion—not by their existence alone."
+    },
+    {
+      "id": "tip-087",
+      "text": "When defending a rook endgame, study checking distance and whether your rook can become active from behind the passed pawn."
+    },
+    {
+      "id": "tip-088",
+      "text": "Do not rush to trade into a pawn ending; calculate the king routes and pawn races first."
+    },
+    {
+      "id": "tip-089",
+      "text": "Against a fianchetto, examine whether a central pawn break can challenge the bishop's long diagonal."
+    },
+    {
+      "id": "tip-090",
+      "text": "Use a candidate-move list when a position is difficult; it reduces the chance of overlooking a forcing resource."
+    },
+    {
+      "id": "tip-091",
+      "text": "After a tactical sequence, reassess the position from scratch instead of relying on the evaluation you had before the exchange."
+    },
+    {
+      "id": "tip-092",
+      "text": "Track your clock at regular intervals and reserve time for critical decisions rather than spending equally on every move."
+    },
+    {
+      "id": "tip-093",
+      "text": "In rapid games, make a simple plan when no forcing move exists, then reassess after your opponent changes the position."
+    },
+    {
+      "id": "tip-094",
+      "text": "After solving a puzzle, explain why the most tempting alternative fails; this builds transferable calculation habits."
+    },
+    {
+      "id": "tip-095",
+      "text": "Review losses by locating the earliest decision that changed the evaluation, not just the final blunder."
+    },
+    {
+      "id": "tip-096",
+      "text": "Keep a short note of recurring mistakes—such as missed zwischenzugs or weak king safety—and review it before practice."
+    },
+    {
+      "id": "tip-097",
+      "text": "Study model games in the openings you play, focusing on typical plans and pawn breaks rather than memorizing moves alone."
+    },
+    {
+      "id": "tip-098",
+      "text": "Practice calculating without moving the pieces so that your visualization improves under tournament conditions."
+    },
+    {
+      "id": "tip-099",
+      "text": "When choosing an opening, prioritize positions you understand and can explain over novelty for its own sake."
+    },
+    {
+      "id": "tip-100",
+      "text": "At the end of each training session, summarize one lesson you can apply in your next serious game."
     }
   ]
 }
