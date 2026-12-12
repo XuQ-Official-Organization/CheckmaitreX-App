@@ -891,6 +891,60 @@
       "detail": "Ding reached the World Cup final in 2017, becoming the first Chinese player to qualify for a Candidates Tournament.",
       "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
       "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "history-100",
+      "monthDay": null,
+      "year": 1978,
+      "title": "Maia Chiburdanidze became the youngest Women's World Champion at the time",
+      "detail": "At age 17, Chiburdanidze defeated Nona Gaprindashvili in their 1978 title match and took the crown.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "history-101",
+      "monthDay": null,
+      "year": 1988,
+      "title": "Zhu Chen won the World Girls Under-12 Championship",
+      "detail": "Zhu Chen became the first Chinese player to win an international chess competition by taking the World Girls Under-12 title in Romania.",
+      "sourceTitle": "FIDE Open Chess Museum — Zhu Chen",
+      "sourceUrl": "https://museum.fide.com/champions/zhu-chen"
+    },
+    {
+      "id": "history-102",
+      "monthDay": null,
+      "year": 2000,
+      "title": "Xie Jun won the Women's World Championship in the new knockout format",
+      "detail": "After FIDE changed the Women's World Championship to a knockout system, Xie Jun won the title again by defeating Qin Kanying in the final.",
+      "sourceTitle": "FIDE Open Chess Museum — Xie Jun",
+      "sourceUrl": "https://museum.fide.com/champions/xie-jun"
+    },
+    {
+      "id": "history-103",
+      "monthDay": null,
+      "year": 2007,
+      "title": "Hou Yifan became the youngest-ever Chinese women's chess champion",
+      "detail": "At age 13, Hou won the Chinese Women's Championship, marking another major step in her rapid rise.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "history-104",
+      "monthDay": null,
+      "year": 2015,
+      "title": "Ding Liren entered the world's top ten",
+      "detail": "Ding broke into the FIDE top ten in August 2015 with a rating of 2770, becoming the first Chinese player to reach that level.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "history-105",
+      "monthDay": null,
+      "year": 2018,
+      "title": "Ding Liren became the first Chinese player to cross 2800 Elo",
+      "detail": "In 2018 Ding crossed the 2800 rating threshold, becoming the first Chinese player and the 14th player overall to do so.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
     }
   ]
 }
