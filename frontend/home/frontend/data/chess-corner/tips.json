@@ -160,6 +160,126 @@
     {
       "id": "tip-040",
       "text": "At a tournament, manage your clock by spending time on critical positions rather than every routine move."
+    },
+    {
+      "id": "tip-041",
+      "text": "Before every move, identify your opponent's last move and the threat it created; do not play on autopilot."
+    },
+    {
+      "id": "tip-042",
+      "text": "Choose candidate moves before calculating. Compare forcing moves first, then improving moves."
+    },
+    {
+      "id": "tip-043",
+      "text": "When calculating a capture, count the full exchange sequence until the position becomes quiet."
+    },
+    {
+      "id": "tip-044",
+      "text": "Look at the opponent's checks before assuming your attack is forcing."
+    },
+    {
+      "id": "tip-045",
+      "text": "If your king is exposed, consider improving its safety before collecting a distant pawn."
+    },
+    {
+      "id": "tip-046",
+      "text": "Use a blunder-check routine: after choosing a move, ask what the opponent can capture, check, or threaten immediately."
+    },
+    {
+      "id": "tip-047",
+      "text": "When defending, search for counterattacks and zwischenzugs as well as passive protection."
+    },
+    {
+      "id": "tip-048",
+      "text": "Do not exchange your active piece for an opponent's badly placed piece without a concrete positional reason."
+    },
+    {
+      "id": "tip-049",
+      "text": "Place rooks on files where they can become active, not simply on files that look open at first glance."
+    },
+    {
+      "id": "tip-050",
+      "text": "Before advancing a pawn majority, check whether the resulting pawn structure creates a passed pawn or a fixed weakness."
+    },
+    {
+      "id": "tip-051",
+      "text": "When you have a space advantage, avoid unnecessary pawn exchanges that release your opponent's cramped pieces."
+    },
+    {
+      "id": "tip-052",
+      "text": "When cramped, consider timely exchanges that free squares and reduce the opponent's space advantage."
+    },
+    {
+      "id": "tip-053",
+      "text": "Use a minority attack only after checking which pawn weaknesses it can create and whether your pieces can exploit them."
+    },
+    {
+      "id": "tip-054",
+      "text": "Do not leave a backward pawn on an open file without checking whether it can be defended or advanced."
+    },
+    {
+      "id": "tip-055",
+      "text": "Compare the activity of both kings before entering a pawn endgame."
+    },
+    {
+      "id": "tip-056",
+      "text": "In opposite-coloured bishop endings, assess whether the position is likely to be defensible before simplifying."
+    },
+    {
+      "id": "tip-057",
+      "text": "When defending a passed pawn, blockade it with a piece on the square directly in front whenever practical."
+    },
+    {
+      "id": "tip-058",
+      "text": "Before pushing a passed pawn, make sure the advance does not allow a tactical blockade or a decisive check."
+    },
+    {
+      "id": "tip-059",
+      "text": "In rook endings, activate the rook before pushing a distant passed pawn."
+    },
+    {
+      "id": "tip-060",
+      "text": "Use checks to improve your king or rook activity, not just to give harmless repeated checks."
+    },
+    {
+      "id": "tip-061",
+      "text": "Do not rush to trade queens when your king is safer and your attack depends on the queen."
+    },
+    {
+      "id": "tip-062",
+      "text": "When facing an isolated queen's pawn, watch for central breaks and use the outposts it can leave behind."
+    },
+    {
+      "id": "tip-063",
+      "text": "When playing against an isolated pawn, blockade it first and increase pressure before trying to win it."
+    },
+    {
+      "id": "tip-064",
+      "text": "After a pawn exchange, reassess the open files, diagonals, and weak squares that have changed."
+    },
+    {
+      "id": "tip-065",
+      "text": "Study model games from openings you actually play, focusing on plans rather than memorizing long engine lines."
+    },
+    {
+      "id": "tip-066",
+      "text": "Practice visualizing one move deeper by naming the resulting piece locations before moving anything on a study board."
+    },
+    {
+      "id": "tip-067",
+      "text": "Use shorter calculation exercises to improve accuracy: solve a position, then explain why the tempting alternatives fail."
+    },
+    {
+      "id": "tip-068",
+      "text": "Review your opening mistakes by identifying the first move where you stopped following a sound development plan."
+    },
+    {
+      "id": "tip-069",
+      "text": "During time trouble, prefer moves that keep the position understandable and avoid unnecessary complications."
+    },
+    {
+      "id": "tip-070",
+      "text": "After a tournament game, record your own thoughts before checking an engine so you can distinguish calculation errors from evaluation errors."
     }
   ]
 }
