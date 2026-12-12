@@ -1554,6 +1554,30 @@
       "text": "In standard over-the-board FIDE play, players are required to record their own moves and their opponent's moves, move after move, subject to stated exceptions.",
       "sourceTitle": "FIDE Laws of Chess, Article 8.1.1",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-260",
+      "text": "Under FIDE's standard over-the-board rules, a player may not use notes, sources of information or advice, or analyse another chessboard during a game (Article 11.3.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.3.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-261",
+      "text": "Under FIDE's standard over-the-board rules, players are generally forbidden to have an electronic communication device in the playing venue unless the arbiter permits it (Article 11.3.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.3.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-262",
+      "text": "FIDE event regulations may prohibit draw agreements before a specified number of moves or require the arbiter's consent (Article 9.1.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.1.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-263",
+      "text": "FIDE's standard scoring system awards one point for a win, half a point for a draw, and zero for a loss, unless event regulations specify otherwise (Article 10.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 10.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
