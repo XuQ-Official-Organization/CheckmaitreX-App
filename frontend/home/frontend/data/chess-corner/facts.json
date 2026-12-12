@@ -1716,6 +1716,126 @@
       "text": "A game is won by a player whose opponent resigns, unless the opponent's position makes checkmate impossible by any legal sequence (Article 5.1.2).",
       "sourceTitle": "FIDE Laws of Chess, Article 5.1.2",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-287",
+      "text": "Under the standard FIDE Laws, a player must not press the chessclock before making a move, forcefully press it, pick it up, or knock it over; improper handling can be penalised (Article 6.2.4).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.2.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-288",
+      "text": "Only the player whose clock is running is allowed to adjust pieces on the chessboard (Article 6.2.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.2.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-289",
+      "text": "At the scheduled start of a FIDE game, White's clock is started (Article 6.6).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.6",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-290",
+      "text": "A tournament's regulations must specify the default time for late arrival; if no default time is specified, FIDE's default time is zero (Article 6.7.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.7.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-291",
+      "text": "Under FIDE rules, a flag is considered to have fallen when the arbiter observes it or when either player makes a valid claim (Article 6.8).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-292",
+      "text": "A player who runs out of time normally loses, but the game is drawn if the opponent cannot checkmate by any possible series of legal moves (Article 6.9).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.9",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-293",
+      "text": "Chessclock indications are considered conclusive unless there is an evident defect; a defective clock must be replaced by the arbiter (Article 6.10.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.10.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-294",
+      "text": "If an incorrect clock setting is discovered during a game, a player or the arbiter must stop the clock immediately so the arbiter can correct it (Article 6.10.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.10.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-295",
+      "text": "A player may pause the chessclock only to seek the arbiter's assistance, such as when a required promotion piece is unavailable (Article 6.11.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.11.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-296",
+      "text": "Players may not base a claim solely on information displayed on electronic screens or demonstration boards in the playing hall (Article 6.12.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.12.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-297",
+      "text": "If a game begins with the pieces in an incorrect initial arrangement and this is discovered during play, FIDE rules require the game to be cancelled and replayed (Article 7.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-298",
+      "text": "If a game begins with the board oriented incorrectly, play continues, but the position must be transferred to a correctly oriented board (Article 7.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-299",
+      "text": "If players start with the colours reversed, a game is replayed only if fewer than ten moves have been made by each player; otherwise it continues (Article 7.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-300",
+      "text": "A player who displaces one or more pieces must restore the correct position using their own time (Article 7.4.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.4.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-301",
+      "text": "If a player completes a move by pressing the clock after advancing a pawn to the last rank without promoting it, the pawn is replaced by a queen of the same colour (Article 7.5.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.5.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-302",
+      "text": "Pressing the chessclock without making a move is treated as a completed illegal move under the FIDE Laws (Article 7.5.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.5.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-303",
+      "text": "Using two hands to make one move, such as castling, capturing, or promoting, and then pressing the clock is treated as a completed illegal move (Article 7.5.4).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.5.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-304",
+      "text": "Under the standard FIDE illegal-move penalty, the opponent receives two extra minutes after the player's first completed illegal move; a second completed illegal move by the same player loses the game, subject to the dead-position exception (Article 7.5.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.5.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-305",
+      "text": "Players may not write down moves in advance, except when making a permitted draw claim or sealing a move in an adjourned game (Article 8.1.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.1.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-306",
+      "text": "A player is allowed to make a move before recording the opponent's previous move on the scoresheet (Article 8.1.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.1.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
