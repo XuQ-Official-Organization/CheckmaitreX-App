@@ -1836,6 +1836,126 @@
       "text": "A player is allowed to make a move before recording the opponent's previous move on the scoresheet (Article 8.1.3).",
       "sourceTitle": "FIDE Laws of Chess, Article 8.1.3",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-307",
+      "text": "Under FIDE rules, a player wishing to offer a draw should do so after making a move on the board and before pressing the clock (Article 9.1.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.1.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-308",
+      "text": "A FIDE draw offer cannot be withdrawn; it remains valid until accepted, rejected, or the game ends (Article 9.1.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.1.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-309",
+      "text": "A draw offer in a FIDE game is recorded by both players on their scoresheets with the symbol “=” (Article 9.1.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.1.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-310",
+      "text": "A player claiming a threefold repetition before the repeated position appears must indicate the intended move on the scoresheet or electronic scoresheet and declare the claim to the arbiter (Article 9.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-311",
+      "text": "A player may claim a threefold-repetition draw when the repeated position has just appeared and it is that player's turn to move (Article 9.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-312",
+      "text": "A claim under the 50-move rule may be made when the player to move has completed the required claim procedure after 50 moves by each player without a pawn move or capture (Article 9.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-313",
+      "text": "Under FIDE scoring, the total score awarded in a game cannot exceed the normal maximum score for that game (Article 10.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 10.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-314",
+      "text": "FIDE requires players to take no action that brings the game of chess into disrepute (Article 11.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-315",
+      "text": "Players who have finished their games are considered spectators under the FIDE Laws (Article 11.4).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-316",
+      "text": "FIDE prohibits distracting or annoying an opponent, including through unreasonable claims, unreasonable draw offers, or noise in the playing area (Article 11.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-317",
+      "text": "Persistent refusal to comply with the Laws of Chess can result in the offending player losing the game (Article 11.7).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.7",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-318",
+      "text": "If both players are found guilty of persistent refusal to comply with the Laws of Chess, the game is declared lost by both players (Article 11.8).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-319",
+      "text": "A player has the right to ask the arbiter for an explanation of particular points in the Laws of Chess (Article 11.9).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.9",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-320",
+      "text": "Unless event regulations specify otherwise, a player may appeal an arbiter's decision even after signing the scoresheet (Article 11.10).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.10",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-321",
+      "text": "Both players must assist the arbiter when a game position must be reconstructed, including during draw claims (Article 11.11).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.11",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-322",
+      "text": "Under FIDE rules, players themselves are responsible for checking threefold-repetition and 50-move claims under the arbiter's supervision (Article 11.12).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.12",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-323",
+      "text": "The FIDE arbiter is responsible for ensuring that the Laws of Chess are observed (Article 12.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 12.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-324",
+      "text": "The arbiter's duties include ensuring fair play and acting in the best interests of the competition (Articles 12.2.1–12.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Articles 12.2.1–12.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-325",
+      "text": "The arbiter must maintain a good playing environment and ensure that players are not disturbed (Articles 12.2.3–12.2.4).",
+      "sourceTitle": "FIDE Laws of Chess, Articles 12.2.3–12.2.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-326",
+      "text": "FIDE gives the arbiter authority to impose penalties that can include warnings, clock adjustments, score adjustments, or declaring a game lost (Article 12.9).",
+      "sourceTitle": "FIDE Laws of Chess, Article 12.9",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
