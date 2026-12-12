@@ -156,5 +156,14 @@ export const chessLearningMasteryQuotes: ChessQuote[] = [
     "source": "The Art of Chess (London, 1898), page ix",
     "sourceUrl": "https://www.chesshistory.com/winter/extra/pondering.html",
     "verificationStatus": "verified",
-    "sourceNote": "Short excerpt from Mason’s discussion of learning endgame ideas before combining them."
-  }]
+    "sourceNote": "Short excerpt from Mason’s discussion of learning endgame ideas before combining them."  },
+  {
+    id: 17,
+    quote: "Work through all the traps you can. But don’t forget, it is not enough to learn all the tricks of the trade – you must learn the trade.",
+    author: "D.J. Morgan",
+    category: "Chess Learning & Mastery",
+    source: "British Chess Magazine, July 1964, page 213",
+    sourceUrl: "https://www.chesshistory.com/winter/extra/pondering.html",
+    verificationStatus: 'verified',
+  }
+]
