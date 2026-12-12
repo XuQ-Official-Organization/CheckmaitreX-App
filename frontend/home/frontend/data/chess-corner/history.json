@@ -945,6 +945,60 @@
       "detail": "In 2018 Ding crossed the 2800 rating threshold, becoming the first Chinese player and the 14th player overall to do so.",
       "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
       "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "history-106",
+      "monthDay": null,
+      "year": 1921,
+      "title": "José Raúl Capablanca became World Champion by defeating Emanuel Lasker",
+      "detail": "In Havana, Capablanca defeated Lasker without losing a game, scoring four wins and ten draws in the 1921 match.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "history-107",
+      "monthDay": null,
+      "year": 1927,
+      "title": "Alexander Alekhine defeated Capablanca to become the fourth World Champion",
+      "detail": "Alekhine won the Buenos Aires match 18½–15½, with six wins to Capablanca's three and 25 draws.",
+      "sourceTitle": "FIDE Open Chess Museum — Capablanca's 1927 World Championship Match Resignation Note",
+      "sourceUrl": "https://museum.fide.com/exhibits/capablancas-1927-world-championship-match-resignition-note"
+    },
+    {
+      "id": "history-108",
+      "monthDay": null,
+      "year": 1936,
+      "title": "Capablanca won the Moscow International Tournament",
+      "detail": "Despite the decline in his results later in the decade, Capablanca won the Moscow International Tournament in 1936.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "history-109",
+      "monthDay": null,
+      "year": 1937,
+      "title": "Alexander Alekhine reclaimed the World Championship from Max Euwe",
+      "detail": "Alekhine won the 1937 rematch in the Netherlands by 15½–9½, regaining the title he had lost in 1935.",
+      "sourceTitle": "FIDE Open Chess Museum — 1937 World Championship Match",
+      "sourceUrl": "https://museum.fide.com/exhibits/1937-world-championship-match-between-max-euwe-and-alexander-alekhine"
+    },
+    {
+      "id": "history-110",
+      "monthDay": null,
+      "year": 1939,
+      "title": "Capablanca achieved the best first-board result at the Chess Olympiad",
+      "detail": "At the 1939 Olympiad in Buenos Aires, Capablanca recorded the best result on the first board.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "history-111",
+      "monthDay": null,
+      "year": 1922,
+      "title": "Capablanca proposed the London Rules for World Championship challengers",
+      "detail": "The London Rules proposed by Capablanca required a challenger to contribute $10,000 to earn a title match; Alekhine raised the amount in 1927.",
+      "sourceTitle": "FIDE Open Chess Museum — Capablanca's 1927 World Championship Match Resignation Note",
+      "sourceUrl": "https://museum.fide.com/exhibits/capablancas-1927-world-championship-match-resignition-note"
     }
   ]
 }
