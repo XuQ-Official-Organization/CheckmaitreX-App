@@ -2688,6 +2688,86 @@
     {
       "id": "tip-672",
       "text": "At the end of each training week, choose one recurring weakness and plan a focused exercise for it; a small targeted adjustment is easier to measure than a vague goal to improve."
+    },
+    {
+      "id": "tip-673",
+      "text": "After a game, choose one critical position and write your own evaluation before consulting an engine; compare the reasoning, not just the suggested move."
+    },
+    {
+      "id": "tip-674",
+      "text": "Review your games in stages: first without assistance, then with an engine to locate tactical errors, and finally with a clear explanation of the underlying idea."
+    },
+    {
+      "id": "tip-675",
+      "text": "Turn a recurring mistake into a focused exercise; use a small set of positions that train the exact decision you keep mishandling."
+    },
+    {
+      "id": "tip-676",
+      "text": "When a lesson introduces a strategic concept, find a position from your own games where that concept applied and explain what you would do differently."
+    },
+    {
+      "id": "tip-677",
+      "text": "Do not measure a study session only by the number of puzzles completed; record whether you understood the key idea and can recognise it in a new position."
+    },
+    {
+      "id": "tip-678",
+      "text": "After analysing a loss, also inspect one win for missed opportunities; winning does not mean every decision was accurate."
+    },
+    {
+      "id": "tip-679",
+      "text": "Keep a brief candidate-move log during analysis so you can identify whether your errors come from overlooking options, evaluating lines, or choosing a plan."
+    },
+    {
+      "id": "tip-680",
+      "text": "Revisit an analysed position several days later without notes; if you cannot reconstruct the plan, study the position again rather than assuming it is learned."
+    },
+    {
+      "id": "tip-681",
+      "text": "Use annotated games to connect opening decisions with middlegame plans; learn why the pieces belong on particular squares instead of memorising moves alone."
+    },
+    {
+      "id": "tip-682",
+      "text": "When studying an endgame, practise the key position from both sides so you understand not only the winning plan but also the defender's resources."
+    },
+    {
+      "id": "tip-683",
+      "text": "After finding a tactical combination, search for a quiet move that would have improved the position before the tactic became available."
+    },
+    {
+      "id": "tip-684",
+      "text": "Compare your time use across several games and identify the positions where you spend too long without making progress; prepare a simple decision routine for them."
+    },
+    {
+      "id": "tip-685",
+      "text": "Study a model game with a specific question, such as how the player improved the worst piece, and note each move that served that purpose."
+    },
+    {
+      "id": "tip-686",
+      "text": "Use training positions from your own games to make practice relevant, but include unfamiliar examples too so you learn the pattern rather than memorising a solution."
+    },
+    {
+      "id": "tip-687",
+      "text": "Before ending a study session, summarise one lesson in a sentence and name the type of position where you should apply it."
+    },
+    {
+      "id": "tip-688",
+      "text": "When an engine shows a large evaluation swing, reconstruct the human decision that caused it; identify the missed threat, defensive resource, or strategic concession."
+    },
+    {
+      "id": "tip-689",
+      "text": "Analyse a position once with a strict calculation limit and again with more time; compare what extra thinking revealed and whether it changed your candidate moves."
+    },
+    {
+      "id": "tip-690",
+      "text": "Alternate calculation exercises with full-game analysis so tactical accuracy develops alongside positional understanding and practical decision-making."
+    },
+    {
+      "id": "tip-691",
+      "text": "Ask a coach or stronger player to review a small number of your annotated games and focus the discussion on recurring decision patterns."
+    },
+    {
+      "id": "tip-692",
+      "text": "Track improvement by reviewing the same types of positions over time; look for better candidate moves and explanations, not only rating changes."
     }
   ]
 }
