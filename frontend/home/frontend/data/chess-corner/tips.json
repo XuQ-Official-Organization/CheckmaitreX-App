@@ -2768,6 +2768,86 @@
     {
       "id": "tip-692",
       "text": "Track improvement by reviewing the same types of positions over time; look for better candidate moves and explanations, not only rating changes."
+    },
+    {
+      "id": "tip-693",
+      "text": "Before entering a pawn ending, count the tempi to promotion for both sides; a single move can decide whether the king reaches the key square in time."
+    },
+    {
+      "id": "tip-694",
+      "text": "In rook endings, activate your king without abandoning the rook's checking distance; a king that advances too far can allow a dangerous passed pawn."
+    },
+    {
+      "id": "tip-695",
+      "text": "When defending against a connected passed-pawn pair, use your king and rook to blockade or attack their base rather than chasing the front pawn blindly."
+    },
+    {
+      "id": "tip-696",
+      "text": "If you have a bishop against a knight, place pawns on both wings when the position allows it; the knight may struggle to cover distant weaknesses."
+    },
+    {
+      "id": "tip-697",
+      "text": "With a knight against a bishop, seek stable outposts and targets on the colour complex the bishop cannot control; avoid allowing the bishop unrestricted long-range activity."
+    },
+    {
+      "id": "tip-698",
+      "text": "In opposite-coloured bishop endings, do not assume the position is automatically drawn; passed pawns and king entry squares can create decisive threats."
+    },
+    {
+      "id": "tip-699",
+      "text": "When you have an outside passed pawn, use it to draw the enemy king away before switching play to weaknesses on the other side."
+    },
+    {
+      "id": "tip-700",
+      "text": "Before pushing a passed pawn, improve the king and supporting pieces so the pawn advances with protection and does not become an isolated target."
+    },
+    {
+      "id": "tip-701",
+      "text": "In queen endings, coordinate checks with threats to pawns or the king; repeated checks without improving your position may only help the defender organise."
+    },
+    {
+      "id": "tip-702",
+      "text": "When facing a bishop pair, consider fixing pawns on the colour of your opponent's bishop only if doing so does not create accessible entry squares for the other bishop."
+    },
+    {
+      "id": "tip-703",
+      "text": "If your opponent has a backward pawn on an open file, occupy the file first and increase pressure before exchanging the pieces that support the target."
+    },
+    {
+      "id": "tip-704",
+      "text": "When a file is contested, calculate whether doubling rooks creates a real entry point; occupying a file without a target or penetration square may not achieve much."
+    },
+    {
+      "id": "tip-705",
+      "text": "Use a rook lift only after checking the route and the opponent's forcing moves; a rook that leaves the back rank may expose tactical weaknesses."
+    },
+    {
+      "id": "tip-706",
+      "text": "Before advancing a majority on the queenside, check whether the resulting pawn can be blockaded and whether your king can support the advance."
+    },
+    {
+      "id": "tip-707",
+      "text": "When you have space, avoid unnecessary pawn exchanges that release the opponent's cramped pieces; improve your worst-placed piece while maintaining the restriction."
+    },
+    {
+      "id": "tip-708",
+      "text": "If your opponent's pieces are tied to defending a weakness, look for a second target on the opposite wing rather than increasing pressure on the same defended point indefinitely."
+    },
+    {
+      "id": "tip-709",
+      "text": "When your king is exposed in the centre, prioritise completing development and reducing central lines before launching a flank attack."
+    },
+    {
+      "id": "tip-710",
+      "text": "Before accepting doubled pawns, assess the open files, bishop diagonals, and central control you gain; structural damage should be weighed against concrete activity."
+    },
+    {
+      "id": "tip-711",
+      "text": "If a tactical threat forces your opponent into passive defence, improve your pieces and preserve the pressure instead of rushing to win material."
+    },
+    {
+      "id": "tip-712",
+      "text": "In a technical endgame, identify the defender's drawing resource before choosing a plan; knowing what must be prevented makes the winning method clearer."
     }
   ]
 }
