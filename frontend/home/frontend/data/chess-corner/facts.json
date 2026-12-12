@@ -1,0 +1,2393 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "fact-001",
+      "text": "A chessboard has 64 squares arranged in an 8×8 grid.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-002",
+      "text": "Each player starts a standard chess game with 16 pieces: one king, one queen, two rooks, two bishops, two knights, and eight pawns.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-003",
+      "text": "The knight is the only piece that can jump over other pieces.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-004",
+      "text": "Castling is the only move in chess in which a player moves two of their own pieces in the same turn.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-005",
+      "text": "En passant is legal only on the move immediately after an opposing pawn advances two squares and lands beside your pawn.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-006",
+      "text": "A stalemate is a draw: the player to move has no legal move and their king is not in check.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-007",
+      "text": "A pawn that reaches the last rank must be promoted to a queen, rook, bishop, or knight; it is not limited to pieces that have already been captured.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-008",
+      "text": "A king may never move onto a square attacked by an opponent's piece.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-009",
+      "text": "A game is drawn by agreement only when both players agree to the draw.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-010",
+      "text": "The queen can move along ranks, files, and diagonals, combining the movement of a rook and a bishop.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-011",
+      "text": "A king is in check when it is attacked by one or more opposing pieces; the player must answer the check legally.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-012",
+      "text": "A player is not allowed to make a move that leaves or places their own king in check.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-013",
+      "text": "A rook moves any number of squares along a rank or file, provided no piece blocks its path.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-014",
+      "text": "A bishop moves diagonally and remains on the same square colour throughout the game.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-015",
+      "text": "A knight's move forms an L-shape: two squares in one direction and one square perpendicular.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-016",
+      "text": "A pawn normally moves one square forward, but may move two squares from its starting square if both squares are clear.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-017",
+      "text": "Pawns capture one square diagonally forward, not straight ahead.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-018",
+      "text": "A king normally moves one square in any direction, as long as the destination is not attacked.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-019",
+      "text": "Castling is unavailable if the king has already moved, even if it later returns to its original square.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-020",
+      "text": "A player cannot castle while in check, through an attacked square, or onto an attacked square.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-021",
+      "text": "A pawn promotion happens as part of the move when the pawn reaches its last rank.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-022",
+      "text": "A promoted pawn may become a queen, rook, bishop, or knight, regardless of which pieces remain on the board.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-023",
+      "text": "A queen combines the movement patterns of a rook and a bishop.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-024",
+      "text": "A move is legal only when it complies with the movement rules and does not leave the moving side's king in check.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-025",
+      "text": "A game can end in a draw by stalemate even when one side has a large material advantage.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-026",
+      "text": "Threefold repetition can give a player the right to claim a draw when the same position occurs three times under the rules.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-027",
+      "text": "The fifty-move rule concerns 50 moves by each player without a pawn move or capture, subject to the formal claim procedure.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-028",
+      "text": "A captured piece is removed from the board and does not return during that game.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-029",
+      "text": "The player with the White pieces makes the first move in a standard chess game.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-030",
+      "text": "The objective of chess is to checkmate the opponent's king; the king is not actually captured.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-031",
+      "text": "On a scoresheet, files are identified by the letters a through h and ranks by the numbers 1 through 8.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-032",
+      "text": "The square in the lower-right corner from White's perspective is a light square, conventionally h1.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-033",
+      "text": "At the start of a standard game, the queen is placed on a square of her own colour.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-034",
+      "text": "An attack on a square still counts as an attack even if the attacking piece is constrained from moving there because doing so would expose its own king.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-035",
+      "text": "A piece cannot move to a square occupied by another piece of the same colour.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-036",
+      "text": "When a piece captures an opposing piece, the captured piece is removed as part of that same move.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-037",
+      "text": "A bishop, rook, or queen cannot move through an intervening piece.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-038",
+      "text": "A knight's move is not blocked by pieces on the squares it passes over.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-039",
+      "text": "A pawn captures diagonally forward, and its direction of movement depends on its colour.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-040",
+      "text": "En passant is available only immediately after an opposing pawn makes a two-square move from its starting square.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-041",
+      "text": "Castling is not permitted if the king or the rook involved has previously moved.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-042",
+      "text": "Castling is not permitted when the king is in check or crosses or lands on an attacked square.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-043",
+      "text": "During castling, the king moves two squares toward the rook and the rook finishes on the square the king crossed.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-044",
+      "text": "A pawn reaching its final rank is replaced by a queen, rook, bishop, or knight of the same colour as part of the move.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-045",
+      "text": "A player may promote a pawn to a piece even if that piece has not been captured earlier in the game.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-046",
+      "text": "A check must be answered; a player cannot make an unrelated move that leaves their king in check.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-047",
+      "text": "A position is a dead position when neither player can checkmate the opponent by any possible series of legal moves.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-048",
+      "text": "Under the FIDE Laws, five occurrences of the same position make the game drawn automatically.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-049",
+      "text": "Under the FIDE Laws, 75 moves by each player without a pawn move or capture make the game drawn automatically, unless the final move checkmates.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-050",
+      "text": "A correct threefold-repetition draw claim is based on the same position, not merely on repeating the same sequence of moves.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-051",
+      "text": "FIDE's standard over-the-board rules require players to record moves in algebraic notation when the competition rules require a scoresheet.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-052",
+      "text": "A move is completed on a chess clock when the player makes the move and presses the clock, unless the move itself ends the game.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-053",
+      "text": "Only the player whose clock is running is allowed to adjust pieces on the board under the standard clock rules.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-054",
+      "text": "A player must press the clock with the same hand used to make the move.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-055",
+      "text": "FIDE's Chess960 rules retain castling, but the final arrangement of king and rook follows the special Chess960 castling rules.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-056",
+      "text": "Under the FIDE Laws, a game is drawn by stalemate when the player to move has no legal move and their king is not in check.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-057",
+      "text": "Checkmate ends the game immediately when the king is under attack and no legal move can remove the check.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-058",
+      "text": "A player may offer a draw after making a move and before pressing their clock; the offer remains valid until accepted, rejected, or the game ends.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-059",
+      "text": "Under the touch-move rule, a player who deliberately touches one of their own pieces must move it if it has a legal move.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-060",
+      "text": "A player who deliberately touches an opponent's piece must capture it if a legal capture is possible.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-061",
+      "text": "A player who wishes to adjust a piece on its square should first announce the intention, commonly by saying j'adoube or I adjust.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-062",
+      "text": "A game may be won on time if the opponent's flag falls, provided the player claiming the win can possibly checkmate by any series of legal moves.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-063",
+      "text": "A player may resign at any time, and resignation normally ends the game as a loss for the resigning player.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-064",
+      "text": "An illegal move must be corrected according to the competition rules; in standard play the position is restored to the position before the irregularity.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-065",
+      "text": "A draw may arise when both players agree to a draw, subject to the event's rules and any applicable restrictions on draw offers.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-066",
+      "text": "FIDE's Laws distinguish between a position in which a king is attacked (check) and a position in which the king has no legal move but is not attacked (stalemate).",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-067",
+      "text": "In standard chess, a promoted pawn becomes a queen, rook, bishop, or knight; it cannot remain a pawn or become a king.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-068",
+      "text": "A position counts as the same position for repetition only when the same player has the move, the same kinds and colours of pieces occupy the same squares, and the possible moves are the same.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-069",
+      "text": "Castling rights are lost when the king moves, even if the king later returns to its starting square.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-070",
+      "text": "Castling rights are also lost for a rook after that rook has moved; returning it to its original square does not restore the right.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-071",
+      "text": "A player cannot claim a threefold-repetition draw merely because the same moves were played; the resulting positions and available moves must meet the repetition rule.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-072",
+      "text": "A player may claim a draw when the same position is about to occur for the third time, provided the claim is made using the procedure in the Laws.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-073",
+      "text": "Under FIDE rules, five occurrences of the same position result in an automatic draw.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-074",
+      "text": "Under the 75-move rule, the game is automatically drawn after 75 moves by each player without a pawn move or capture, unless the last move checkmates.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-075",
+      "text": "A dead position is drawn because neither player can checkmate by any possible series of legal moves, not simply because one side has too little material to win.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-076",
+      "text": "A lone king against a lone king is a dead position because checkmate is impossible.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-077",
+      "text": "A king and bishop against a lone king cannot produce checkmate, so the position is dead under the Laws of Chess.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-078",
+      "text": "A king and knight against a lone king cannot produce checkmate, so the position is dead under the Laws of Chess.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-079",
+      "text": "If a player's flag falls but the opponent cannot possibly checkmate by any legal sequence, the game is drawn rather than won on time.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-080",
+      "text": "The FIDE Laws define a position by the placement of pieces, the player to move, and relevant move possibilities such as castling and en passant rights.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-081",
+      "text": "An en passant capture can change whether two otherwise identical-looking board arrangements count as the same position for repetition.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-082",
+      "text": "The official FIDE Chess Museum records the 1989 Nikolić–Arsović game as the longest official chess game, ending in a draw after 269 moves.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-083",
+      "text": "The FIDE Chess Museum notes that the theoretical number of possible chess games is estimated at about 10^120, far beyond the estimated number of electrons in the universe.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-084",
+      "text": "The FIDE Chess Museum credits Otto Blathy with composing a chess problem whose solution is mate in 290 moves.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-085",
+      "text": "The FIDE Chess Museum records that the first recognized FIDE World Championship in rapid chess took place in Mazatlan in 1988 and was won by Anatoly Karpov.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-086",
+      "text": "The FIDE Chess Museum records more than 122 million possible knight's tours on the chessboard.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-087",
+      "text": "From the standard starting position, the FIDE Chess Museum lists eight ways to give checkmate in two moves.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-088",
+      "text": "The FIDE Chess Museum lists 355 ways to give checkmate in three moves from the standard starting position.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-089",
+      "text": "A historical form of castling used two separate moves, with the rook moved before the king, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-090",
+      "text": "The FIDE Chess Museum records a 1966 game in which castling occurred as late as move 46.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-091",
+      "text": "Emanuel Lasker held the World Chess Championship for 26 years and 337 days, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-092",
+      "text": "Under FIDE rules, a draw claim based on repetition must be made by the player whose turn it is, following the prescribed procedure.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-093",
+      "text": "Castling is a king move: the king moves two squares toward the rook, while the rook moves to the square the king crossed.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-094",
+      "text": "A rook that has been captured cannot be used to castle, and the loss of the relevant rook removes that castling possibility.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-095",
+      "text": "A draw by agreement requires both players to agree; one player cannot unilaterally declare a draw.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-096",
+      "text": "A player may not stop the clock simply because they believe an opponent has made an illegal move; the arbiter and competition procedure govern the correction.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-097",
+      "text": "In standard FIDE play, a player who makes an illegal move and presses the clock can incur a time penalty under the applicable competition rules.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-098",
+      "text": "An arbiter is responsible for ensuring that the Laws of Chess are observed and for acting in the interests of fair play.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-099",
+      "text": "Chess notation identifies each square by a file letter from a to h and a rank number from 1 to 8.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-100",
+      "text": "The symbols + and # are commonly used in algebraic notation to indicate check and checkmate respectively.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-101",
+      "text": "Nona Gaprindashvili became the first woman to receive the International Grandmaster title, in 1978.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "fact-102",
+      "text": "Hou Yifan became the youngest Women's World Champion at age 16 after winning the 2010 title match cycle.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "fact-103",
+      "text": "Ding Liren recorded a 100-game unbeaten streak in 2017–2018, according to his FIDE Chess Museum biography.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "fact-104",
+      "text": "Magnus Carlsen's peak classical rating of 2882 is listed by the FIDE Chess Museum as the highest in history.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "fact-105",
+      "text": "Magnus Carlsen became World Champion in 2013 after winning the Candidates Tournament in London.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "fact-106",
+      "text": "Mikhail Tal won the 1960 World Championship match against Mikhail Botvinnik by 12½–8½.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Tal",
+      "sourceUrl": "https://museum.fide.com/champions/mikhail-tal"
+    },
+    {
+      "id": "fact-107",
+      "text": "Mikhail Tal recorded a 95-game unbeaten streak between October 1973 and October 1974, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Tal",
+      "sourceUrl": "https://museum.fide.com/champions/mikhail-tal"
+    },
+    {
+      "id": "fact-108",
+      "text": "Judit Polgar's sister Susan became the highest-rated female player in July 1984, at age 15, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — Susan Polgar",
+      "sourceUrl": "https://museum.fide.com/champions/susan-polgar"
+    },
+    {
+      "id": "fact-109",
+      "text": "Xie Jun became the first Asian woman to earn the chess Grandmaster title, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — Xie Jun",
+      "sourceUrl": "https://museum.fide.com/champions/xie-jun"
+    },
+    {
+      "id": "fact-110",
+      "text": "Ju Wenjun won the Women's World Championship in 2018 and successfully defended the title in the knockout championship later that year.",
+      "sourceTitle": "FIDE Open Chess Museum — Ju Wenjun",
+      "sourceUrl": "https://museum.fide.com/champions/ju-wenjun"
+    },
+    {
+      "id": "fact-111",
+      "text": "Gukesh Dommaraju became a Grandmaster in 2019 at 12 years, 7 months, and 17 days of age.",
+      "sourceTitle": "FIDE Open Chess Museum — Gukesh Dommaraju",
+      "sourceUrl": "https://museum.fide.com/champions/gukesh-dommaraju"
+    },
+    {
+      "id": "fact-112",
+      "text": "Hou Yifan earned the Grandmaster title in 2008 before becoming Women's World Champion in 2010.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "fact-113",
+      "text": "Magnus Carlsen has held the No. 1 position on the FIDE rating list since July 1, 2011, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "fact-114",
+      "text": "Nona Gaprindashvili defended her Women's World Championship title four times before losing it in 1978.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "fact-115",
+      "text": "Mikhail Tal was a six-time USSR chess champion and an eight-time winner at the FIDE Chess Olympiads.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Tal",
+      "sourceUrl": "https://museum.fide.com/champions/mikhail-tal"
+    },
+    {
+      "id": "fact-116",
+      "text": "Xie Jun won the Women's World Championship in 1991, becoming the first Chinese player to hold the title.",
+      "sourceTitle": "FIDE Open Chess Museum — Xie Jun",
+      "sourceUrl": "https://museum.fide.com/champions/xie-jun"
+    },
+    {
+      "id": "fact-117",
+      "text": "Elisaveta Bykova won the first Women's Candidates Tournament in Moscow in 1952.",
+      "sourceTitle": "FIDE Open Chess Museum — Elisaveta Bykova",
+      "sourceUrl": "https://museum.fide.com/champions/elisaveta-bykova"
+    },
+    {
+      "id": "fact-118",
+      "text": "Elisaveta Bykova became the first woman to regain the Women's World Championship title, winning it back in 1958.",
+      "sourceTitle": "FIDE Open Chess Museum — Elisaveta Bykova",
+      "sourceUrl": "https://museum.fide.com/champions/elisaveta-bykova"
+    },
+    {
+      "id": "fact-119",
+      "text": "Maia Chiburdanidze successfully defended the Women's World Championship four times during her reign.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "fact-120",
+      "text": "Xie Jun won the Women's World Championship twice, first in 1991 and again in 1999.",
+      "sourceTitle": "FIDE Open Chess Museum — Xie Jun",
+      "sourceUrl": "https://museum.fide.com/champions/xie-jun"
+    },
+    {
+      "id": "fact-121",
+      "text": "Ju Wenjun became the second woman to defend the Women's World Championship in a knockout event, after Xie Jun.",
+      "sourceTitle": "FIDE Open Chess Museum — Ju Wenjun",
+      "sourceUrl": "https://museum.fide.com/champions/ju-wenjun"
+    },
+    {
+      "id": "fact-122",
+      "text": "Ding Liren became the youngest Chinese national champion at age 16 and earned the Grandmaster title in 2009.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "fact-123",
+      "text": "Gukesh Dommaraju was the second-youngest Grandmaster in history when he earned the title in 2019.",
+      "sourceTitle": "FIDE Open Chess Museum — Gukesh Dommaraju",
+      "sourceUrl": "https://museum.fide.com/champions/gukesh-dommaraju"
+    },
+    {
+      "id": "fact-124",
+      "text": "Vera Menchik won eight Women's World Championship titles and recorded at least 59 consecutive wins in those tournaments, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — Vera Menchik",
+      "sourceUrl": "https://museum.fide.com/champions/vera-menchik"
+    },
+    {
+      "id": "fact-125",
+      "text": "Magnus Carlsen became a five-time World Rapid Champion and seven-time World Blitz Champion, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "fact-126",
+      "text": "Maia Chiburdanidze lost the Women's World Championship title to Xie Jun in 1991 after a reign that began in 1978.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "fact-127",
+      "text": "Vera Menchik was the first woman to compete regularly in master-level tournaments against many of the world's strongest players before the Second World War.",
+      "sourceTitle": "FIDE Open Chess Museum — Vera Menchik",
+      "sourceUrl": "https://museum.fide.com/champions/vera-menchik"
+    },
+    {
+      "id": "fact-128",
+      "text": "Elisaveta Bykova won the Soviet Women's Championship in 1946, 1947, and 1950.",
+      "sourceTitle": "FIDE Open Chess Museum — Elisaveta Bykova",
+      "sourceUrl": "https://museum.fide.com/champions/elisaveta-bykova"
+    },
+    {
+      "id": "fact-129",
+      "text": "Maia Chiburdanidze won the 1977 Women's Candidates final before challenging Nona Gaprindashvili for the world title.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "fact-130",
+      "text": "Hou Yifan made her debut for China's national team at the 2006 Chess Olympiad at age 12 and scored 11 points from 13 games.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "fact-131",
+      "text": "Ding Liren became the first Chinese player to qualify for the Candidates Tournament by reaching the World Cup final in 2017.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "fact-132",
+      "text": "Ding Liren became the first Chinese player to cross the 2800 FIDE rating mark in 2018.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "fact-133",
+      "text": "Zhu Chen became the seventh woman in history to earn the Grandmaster title, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — Zhu Chen",
+      "sourceUrl": "https://museum.fide.com/champions/zhu-chen"
+    },
+    {
+      "id": "fact-134",
+      "text": "Ju Wenjun first qualified for the Women's World Championship in 2006 and later won the 2015–2016 FIDE Women's Grand Prix.",
+      "sourceTitle": "FIDE Open Chess Museum — Ju Wenjun",
+      "sourceUrl": "https://museum.fide.com/champions/ju-wenjun"
+    },
+    {
+      "id": "fact-135",
+      "text": "Magnus Carlsen won the Candidates Tournament in London in 2013 on tiebreaks over Vladimir Kramnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "fact-136",
+      "text": "Vera Menchik's eight Women's World Championship titles included a run of at least 59 consecutive wins in championship tournaments.",
+      "sourceTitle": "FIDE Open Chess Museum — Vera Menchik",
+      "sourceUrl": "https://museum.fide.com/champions/vera-menchik"
+    },
+    {
+      "id": "fact-137",
+      "text": "FIDE organized the first official Chess Olympiad in London in 1927, and Hungary won the team competition.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-138",
+      "text": "The first Women's World Chess Championship was held in 1927, and Vera Menchik became its inaugural champion.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-139",
+      "text": "FIDE organized the first World Championship tournament under its own auspices in 1948, won by Mikhail Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-140",
+      "text": "FIDE established the International Grandmaster title in 1950 and awarded it to an inaugural group of 27 players.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-141",
+      "text": "The first Women's Chess Olympiad took place in Emmen in 1957 and was won by the Soviet Union.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-142",
+      "text": "The number of teams at the Chess Olympiad reached 50 for the first time in Tel Aviv in 1964.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-143",
+      "text": "FIDE first published an official rating list in 1971.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-144",
+      "text": "The 1986 Dubai Chess Olympiad featured 108 teams, taking the event beyond 100 participating teams for the first time.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-145",
+      "text": "The International Olympic Committee recognized FIDE in 1999.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-146",
+      "text": "FIDE introduced rating calculations for rapid and blitz chess in 2011.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-147",
+      "text": "The FIDE Chess Museum lists 5,949 moves as the theoretical maximum length of a chess game under the rules it describes.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-148",
+      "text": "The FIDE Chess Museum records 72 consecutive queen moves in the 1882 Mason–Mackenzie game in London.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-149",
+      "text": "The FIDE Chess Museum records a 100-move stretch without a capture in the 1992 Thornton–Walker game.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-150",
+      "text": "Deep Thought became the first computer program to defeat a grandmaster in a regular tournament game when it beat Bent Larsen in 1988, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-151",
+      "text": "Timur Gareyev played 48 simultaneous blindfold games in 2016, winning 35, according to the FIDE Chess Museum's record summary.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-152",
+      "text": "The first chess game played in outer space took place on June 9, 1970, between the Soyuz-9 crew and Earth; it ended in a draw.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-153",
+      "text": "In Shatranj, an early predecessor of chess, the queen's predecessor was a minister or vizier rather than a modern queen.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-154",
+      "text": "José Raúl Capablanca defeated Emanuel Lasker in their 1921 World Championship match without losing a game.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-155",
+      "text": "Alexander Alekhine regained the World Championship in 1937 by defeating Max Euwe 15½–9½.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-156",
+      "text": "Alexander Alekhine is the only World Chess Champion to have died while still holding the title, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-157",
+      "text": "Mikhail Botvinnik held the World Championship title during three separate periods: 1948–1957, 1958–1960, and 1961–1963.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Botvinnik",
+      "sourceUrl": "https://museum.fide.com/champions/michael-botvinnik"
+    },
+    {
+      "id": "fact-158",
+      "text": "Vasily Smyslov won the World Championship in 1957 by defeating Botvinnik 12½–9½ in Moscow.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "fact-159",
+      "text": "Vasily Smyslov won the inaugural FIDE Senior World Championship in 1991 at age 70.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "fact-160",
+      "text": "Tigran Petrosian won the 1962 Candidates Tournament in Curaçao to earn a World Championship match against Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "fact-161",
+      "text": "Tigran Petrosian defeated Botvinnik in 1963 by five wins to two, with fifteen draws, to become World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "fact-162",
+      "text": "Boris Spassky earned the Grandmaster title at age 18, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — Boris Spassky",
+      "sourceUrl": "https://museum.fide.com/champions/boris-spassky"
+    },
+    {
+      "id": "fact-163",
+      "text": "Robert Fischer made his Candidates Tournament debut in 1959 at age 16, becoming the youngest participant at that time.",
+      "sourceTitle": "FIDE Open Chess Museum — Robert Fischer",
+      "sourceUrl": "https://museum.fide.com/champions/robert-bobby-fischer"
+    },
+    {
+      "id": "fact-164",
+      "text": "Robert Fischer defeated Boris Spassky 12½–8½ in Reykjavik in 1972 to become the 11th World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Robert Fischer",
+      "sourceUrl": "https://museum.fide.com/champions/robert-bobby-fischer"
+    },
+    {
+      "id": "fact-165",
+      "text": "Anatoly Karpov became World Champion after Fischer refused to defend his title in 1975.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "fact-166",
+      "text": "Garry Kasparov won the 1985 World Championship match 13–11 and became the youngest World Champion at that time.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "fact-167",
+      "text": "Mikhail Botvinnik played for the Soviet Olympiad team from 1954 to 1964, and the team won gold at every Olympiad in that period.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Botvinnik",
+      "sourceUrl": "https://museum.fide.com/champions/michael-botvinnik"
+    },
+    {
+      "id": "fact-168",
+      "text": "Vasily Smyslov won the Candidates Tournament in Zurich in 1953 to earn his first World Championship match against Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "fact-169",
+      "text": "Vasily Smyslov won the 1956 Candidates Tournament in Amsterdam before defeating Botvinnik for the title in 1957.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "fact-170",
+      "text": "Tigran Petrosian won the 1962 Candidates Tournament in Curaçao before challenging Botvinnik for the world title.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "fact-171",
+      "text": "Bobby Fischer won the 1970 Interzonal in Palma de Mallorca before advancing through the Candidates matches.",
+      "sourceTitle": "FIDE Open Chess Museum — Robert Fischer",
+      "sourceUrl": "https://museum.fide.com/champions/robert-bobby-fischer"
+    },
+    {
+      "id": "fact-172",
+      "text": "Fischer defeated Mark Taimanov 6–0 and Bent Larsen 6–0 in Candidates matches on his way to the 1972 title match.",
+      "sourceTitle": "FIDE Open Chess Museum — Robert Fischer",
+      "sourceUrl": "https://museum.fide.com/champions/robert-bobby-fischer"
+    },
+    {
+      "id": "fact-173",
+      "text": "Anatoly Karpov won the 1973 Leningrad Interzonal and qualified for the Candidates matches.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "fact-174",
+      "text": "Anatoly Karpov became a three-time FIDE World Champion in the 1990s, winning the titles in 1993, 1996, and 1998.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "fact-175",
+      "text": "Garry Kasparov defended his World Championship title against Karpov in three matches between 1986 and 1990.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "fact-176",
+      "text": "Boris Spassky won thirteen medals for team and individual results while representing the Soviet Union and France at Chess Olympiads.",
+      "sourceTitle": "FIDE Open Chess Museum — Boris Spassky",
+      "sourceUrl": "https://museum.fide.com/champions/boris-spassky"
+    },
+    {
+      "id": "fact-177",
+      "text": "Vladimir Kramnik became the No. 1 player on the FIDE rating list in January 1996.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "fact-178",
+      "text": "Kramnik defeated Garry Kasparov 8½–6½ in their 2000 classical World Championship match without losing a game.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "fact-179",
+      "text": "Kramnik retained his classical World Championship title against Peter Leko in 2004 after their match ended in a draw.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "fact-180",
+      "text": "Kramnik won the 2006 reunification match against Veselin Topalov on a tiebreak, becoming the undisputed World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "fact-181",
+      "text": "Viswanathan Anand became the first Grandmaster from India.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "fact-182",
+      "text": "Anand won seven consecutive matches in the 2000 FIDE World Championship knockout event, including the final against Alexei Shirov.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "fact-183",
+      "text": "Anand was the only undefeated player in the 2007 World Championship double round-robin tournament.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "fact-184",
+      "text": "Anand defended his World Championship title against Vladimir Kramnik in 2008 by 6½–4½.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "fact-185",
+      "text": "Anand defended his title against Veselin Topalov in 2010 by 6½–5½.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "fact-186",
+      "text": "Anand retained his title against Boris Gelfand in 2012 by winning the rapid tiebreak after the classical match ended 6–6.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "fact-187",
+      "text": "Wilhelm Steinitz held the first official World Championship title from 1886 to 1894.",
+      "sourceTitle": "FIDE Open Chess Museum — Wilhelm Steinitz",
+      "sourceUrl": "https://museum.fide.com/champions/wilhelm-steinitz"
+    },
+    {
+      "id": "fact-188",
+      "text": "Emanuel Lasker defeated Wilhelm Steinitz in their 1894 World Championship match and won their rematch in 1896–1897.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "fact-189",
+      "text": "Max Euwe was the fifth World Chess Champion and held the title from 1935 to 1937.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "fact-190",
+      "text": "Max Euwe served as FIDE President from 1970 to 1978.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "fact-191",
+      "text": "Max Euwe won the world amateur chess championship in 1928 while leading the Dutch team at international events.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "fact-192",
+      "text": "At age 12, José Raúl Capablanca defeated the Cuban chess champion.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "fact-193",
+      "text": "At age 21, José Raúl Capablanca defeated U.S. champion Frank Marshall.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "fact-194",
+      "text": "Capablanca did not lose a serious game between 1916 and 1924, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "fact-195",
+      "text": "Alexander Alekhine became the champion of Soviet Russia in 1920 before later winning the World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Alexander Alekhine",
+      "sourceUrl": "https://museum.fide.com/champions/alexander-alekhin"
+    },
+    {
+      "id": "fact-196",
+      "text": "At age 66, Emanuel Lasker finished third in the 1935 Moscow International Tournament without losing a game.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "fact-197",
+      "text": "Emanuel Lasker earned a doctorate in philosophy and mathematics while maintaining his career as a world-class chess player.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "fact-198",
+      "text": "Max Euwe was a Doctor of Mathematics and worked as a teacher as well as a chess champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "fact-199",
+      "text": "Wilhelm Steinitz developed a systematic theory of chess that influenced later generations of players.",
+      "sourceTitle": "FIDE Open Chess Museum — Wilhelm Steinitz",
+      "sourceUrl": "https://museum.fide.com/champions/wilhelm-steinitz"
+    },
+    {
+      "id": "fact-200",
+      "text": "Alexander Alekhine held the World Championship from 1927 to 1935 and again from 1937 until his death in 1946.",
+      "sourceTitle": "FIDE Open Chess Museum — Alexander Alekhine",
+      "sourceUrl": "https://museum.fide.com/champions/alexander-alekhin"
+    },
+    {
+      "id": "fact-201",
+      "text": "Max Euwe led the Dutch team at seven Chess Olympiads.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "fact-202",
+      "text": "Emanuel Lasker successfully defended his World Championship title against Frank Marshall, Siegbert Tarrasch, Dawid Janowski, and Carl Schlechter.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "fact-203",
+      "text": "Capablanca won the Moscow International Tournament in 1936 and later achieved the best first-board result at the 1939 Chess Olympiad.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "fact-204",
+      "text": "Vasily Smyslov was known for precise endgame play and also pursued a career as a baritone opera singer.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "fact-205",
+      "text": "Tigran Petrosian represented the Soviet Olympiad team ten times between 1958 and 1978.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "fact-206",
+      "text": "Boris Spassky scored 69 points in 94 Olympiad games, with 45 wins, one loss, and 48 draws.",
+      "sourceTitle": "FIDE Open Chess Museum — Boris Spassky",
+      "sourceUrl": "https://museum.fide.com/champions/boris-spassky"
+    },
+    {
+      "id": "fact-207",
+      "text": "Wilhelm Steinitz defeated Adolf Anderssen in a match in 1866, after which he was regarded as one of the strongest players in the world.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-208",
+      "text": "The first official World Championship match took place in 1886 between Wilhelm Steinitz and Johannes Zukertort.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-209",
+      "text": "Emanuel Lasker became World Champion in 1894 after defeating Steinitz.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-210",
+      "text": "The FIDE Chess Museum records that the first chess game played in outer space took place in 1970 and ended in a draw.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-211",
+      "text": "Deep Thought defeated grandmaster Bent Larsen in a regular tournament game in 1988, marking a milestone in computer chess.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-212",
+      "text": "Timur Gareyev played 48 simultaneous blindfold games in 2016 and won 35 of them.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-213",
+      "text": "The World Chess Hall of Fame created a king chess piece measuring 6.09 metres tall in 2018, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-214",
+      "text": "A chess lesson with 1,459 participants in Muttenz, Switzerland, set a record in 2018, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-215",
+      "text": "The oldest chess manual is attributed by the FIDE Chess Museum to al-Adli ar-Rumi, who lived from 800 to 870.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-216",
+      "text": "Janos French set a 1960 record by playing 52 opponents simultaneously while blindfolded, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-217",
+      "text": "FIDE lifted its ban on chess professionals participating in the International Chess Olympiads in 1930.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-218",
+      "text": "The first post-war FIDE Congress took place in Winterthur in July 1946 and discussed restoring the federation and establishing a world championship system.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-219",
+      "text": "The Soviet Union joined FIDE in 1947.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-220",
+      "text": "In 1976, political tensions led to parallel chess Olympiad events in Haifa and Tripoli.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-221",
+      "text": "The 1986 Dubai Chess Olympiad included 108 teams.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-222",
+      "text": "FIDE was recognized by the International Olympic Committee on June 15, 1999.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-223",
+      "text": "The 1993 Kasparov–Short dispute led to a split in the world championship title structure.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-224",
+      "text": "The 2006 Kramnik–Topalov match reunified the world championship title.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-225",
+      "text": "Arkady Dvorkovich was elected FIDE President in 2018 and re-elected in 2022.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-226",
+      "text": "FIDE officially recognized Fischer Random Chess, also called Chess960, in 2019.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-227",
+      "text": "The 2023 Chess Olympiad for players with disabilities in Belgrade included teams from 26 countries.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-228",
+      "text": "The 45th Chess Olympiad in Budapest in 2024 featured 188 teams in the open section and 169 in the women's section.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-229",
+      "text": "The 1984 Thessaloniki Chess Olympiad featured 88 teams, before the number of participating teams exceeded 100 in 1986.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-230",
+      "text": "The Soviet Union won the 1988 Chess Olympiad open section in Thessaloniki by a six-point margin.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-231",
+      "text": "The 1988 Thessaloniki Olympiad included a historic women's event in which Hungary defeated the Soviet Union.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-232",
+      "text": "The 1992 Manila Olympiad was the first major chess event in the Philippines after the 1978 Karpov–Korchnoi World Championship match in Baguio.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-233",
+      "text": "At the 1992 Manila Olympiad, twelve of the fifteen former Soviet republics competed as independent teams.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-234",
+      "text": "The 2020 Online Chess Olympiad was organized by FIDE during the global pandemic.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-235",
+      "text": "Russia and India shared first place in the 2020 Online Chess Olympiad.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-236",
+      "text": "FIDE's online Olympiad editions in 2020 and 2021 used rapid time controls.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-237",
+      "text": "The 44th Chess Olympiad in Chennai in 2022 represented 186 FIDE member countries.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-238",
+      "text": "The 2024 Budapest Olympiad had 188 teams in the open section and 169 in the women's section.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-239",
+      "text": "The 2023 Chess Olympiad for players with disabilities in Belgrade featured 26 national teams.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-240",
+      "text": "The 2018 Chess Olympiad in Batumi coincided with the election of Arkady Dvorkovich as FIDE President.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-241",
+      "text": "A player may claim a draw when the same position has appeared at least three times, with the same player to move and the same possible moves.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-242",
+      "text": "A game is drawn automatically when the same position appears at least five times, with the same player to move and the same possible moves.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-243",
+      "text": "A player may claim a draw if each player has made at least 50 consecutive moves without a pawn move or capture.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-244",
+      "text": "A game is drawn automatically after 75 consecutive moves by each player without a pawn move or capture, unless the last move delivers checkmate.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-245",
+      "text": "Stalemate is a draw: the player to move has no legal move and their king is not in check.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-246",
+      "text": "Checkmate ends the game immediately when a king is under attack and no legal move can remove the attack.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-247",
+      "text": "Castling is a king move; the king moves two squares toward a rook, and that rook moves to the square the king crossed.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-248",
+      "text": "En passant is legal only on the move immediately following the opponent's two-square pawn advance.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-249",
+      "text": "A player who promotes a pawn may choose a queen, rook, bishop, or knight; the choice is not limited by pieces already captured.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-250",
+      "text": "The player who has the move is said to be in check when at least one opposing piece attacks their king.",
+      "sourceTitle": "FIDE Laws of Chess, Articles 5.1, 5.2, 9.2, 9.3, 3.7 and 3.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-251",
+      "text": "A player who deliberately touches one of their own pieces with the intention of moving it must move the first touched piece that can legally be moved.",
+      "sourceTitle": "FIDE Laws of Chess, Article 4.3.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-252",
+      "text": "A player who deliberately touches an opponent's piece with the intention of capturing it must capture the first touched piece that can legally be captured.",
+      "sourceTitle": "FIDE Laws of Chess, Article 4.3.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-253",
+      "text": "A player may adjust pieces on their squares only after first expressing the intention to adjust them, for example by saying “j'adoube”.",
+      "sourceTitle": "FIDE Laws of Chess, Article 4.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-254",
+      "text": "Each move must be played with one hand only under the over-the-board FIDE Laws of Chess.",
+      "sourceTitle": "FIDE Laws of Chess, Article 4.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-255",
+      "text": "A player must press the chessclock with the same hand used to make the move.",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.2.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-256",
+      "text": "A draw by agreement is available only after both players have made at least one move, under the standard FIDE Laws.",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-257",
+      "text": "A position is a dead position when neither player can checkmate the opponent's king by any possible series of legal moves; the game is drawn.",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-258",
+      "text": "A resignation loses the game unless the opponent cannot checkmate the resigning player's king by any possible series of legal moves; then the result is a draw.",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.1.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-259",
+      "text": "In standard over-the-board FIDE play, players are required to record their own moves and their opponent's moves, move after move, subject to stated exceptions.",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.1.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-260",
+      "text": "Under FIDE's standard over-the-board rules, a player may not use notes, sources of information or advice, or analyse another chessboard during a game (Article 11.3.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.3.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-261",
+      "text": "Under FIDE's standard over-the-board rules, players are generally forbidden to have an electronic communication device in the playing venue unless the arbiter permits it (Article 11.3.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.3.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-262",
+      "text": "FIDE event regulations may prohibit draw agreements before a specified number of moves or require the arbiter's consent (Article 9.1.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.1.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-263",
+      "text": "FIDE's standard scoring system awards one point for a win, half a point for a draw, and zero for a loss, unless event regulations specify otherwise (Article 10.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 10.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-264",
+      "text": "Under FIDE's standard rules, a player with less than five minutes remaining in the current time period is generally not required to keep a scoresheet when the time control has no increment of at least 30 seconds per move (Article 8.4).",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-265",
+      "text": "When neither player is required to keep a scoresheet under Article 8.4, an arbiter or assistant should try to be present and record the moves; in that case, the arbiter may stop the clocks to complete the record (Article 8.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-266",
+      "text": "In a FIDE rapid game, players are not required to record the moves, but they may ask the arbiter for a scoresheet to write down the moves (Appendix A.2).",
+      "sourceTitle": "FIDE Laws of Chess, Appendix A.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-267",
+      "text": "Under FIDE's Laws, a pawn captures one square diagonally forward, not straight ahead; its ordinary forward move is to an empty square (Article 3.7.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.7.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-268",
+      "text": "A pawn may capture an opposing pawn en passant when that pawn advances two squares from its starting square and lands beside it; the capture must be made on the immediately following move (Article 3.7.4.1–3.7.4.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.7.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-269",
+      "text": "When a pawn reaches its final rank, it must be exchanged as part of the same move for a queen, rook, bishop, or knight of the same colour (Article 3.7.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.7.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-270",
+      "text": "Promotion is not limited to pieces previously captured; a player may have more than one queen or multiple pieces of the same type after promotion (Article 3.7.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.7.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-271",
+      "text": "FIDE defines castling as a single move of the king and rook, not as two separate moves; the king moves two squares toward the rook and that rook is placed on the square the king crossed (Article 3.8.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-272",
+      "text": "A player loses the right to castle with a rook after that rook has moved, even if the rook later returns to its original square (Article 3.8.2.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-273",
+      "text": "A player loses the right to castle after the king has moved, even if the king later returns to its starting square (Article 3.8.2.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-274",
+      "text": "FIDE prohibits castling while the king is in check, across a square attacked by an opponent's piece, or onto an attacked square (Article 3.8.2.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-275",
+      "text": "A player cannot castle if any piece stands between the king and the rook involved, even if the intervening piece is friendly (Article 3.8.2.2.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.8.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-276",
+      "text": "A king is considered in check when attacked by one or more opposing pieces, even if an attacking piece is pinned and cannot legally move without exposing its own king (Article 3.9.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 3.9.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-277",
+      "text": "A player may not make a move that leaves their own king in check; such a move is illegal under FIDE rules (Articles 3.9.2 and 3.10.2).",
+      "sourceTitle": "FIDE Laws of Chess, Articles 3.9.2 and 3.10.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-278",
+      "text": "A game is drawn by stalemate when the player to move has no legal move and their king is not in check (Article 5.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-279",
+      "text": "A game is drawn when a position arises in which neither player can checkmate the opponent's king by any possible series of legal moves (Article 5.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-280",
+      "text": "Under FIDE rules, a draw may be agreed only after both players have made at least one move, unless event regulations provide otherwise (Article 5.2.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.2.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-281",
+      "text": "A player may claim a draw when the same position has appeared at least three times, with the same player to move and the same possible moves, subject to the claim procedure (Article 9.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-282",
+      "text": "A player may claim a draw if at least 50 moves by each player have been completed without a pawn move or capture, subject to the claim procedure (Article 9.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-283",
+      "text": "FIDE's fivefold-repetition rule makes the game automatically drawn when the same position appears at least five times, with the same player to move and the same possible moves (Article 9.6.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.6.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-284",
+      "text": "FIDE's 75-move rule makes a game automatically drawn after 75 moves by each player without a pawn move or capture, except when the last move checkmates (Article 9.6.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.6.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-285",
+      "text": "A player who checkmates the opponent wins immediately; the game ends at once when checkmate is achieved (Article 5.1.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.1.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-286",
+      "text": "A game is won by a player whose opponent resigns, unless the opponent's position makes checkmate impossible by any legal sequence (Article 5.1.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 5.1.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-287",
+      "text": "Under the standard FIDE Laws, a player must not press the chessclock before making a move, forcefully press it, pick it up, or knock it over; improper handling can be penalised (Article 6.2.4).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.2.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-288",
+      "text": "Only the player whose clock is running is allowed to adjust pieces on the chessboard (Article 6.2.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.2.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-289",
+      "text": "At the scheduled start of a FIDE game, White's clock is started (Article 6.6).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.6",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-290",
+      "text": "A tournament's regulations must specify the default time for late arrival; if no default time is specified, FIDE's default time is zero (Article 6.7.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.7.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-291",
+      "text": "Under FIDE rules, a flag is considered to have fallen when the arbiter observes it or when either player makes a valid claim (Article 6.8).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-292",
+      "text": "A player who runs out of time normally loses, but the game is drawn if the opponent cannot checkmate by any possible series of legal moves (Article 6.9).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.9",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-293",
+      "text": "Chessclock indications are considered conclusive unless there is an evident defect; a defective clock must be replaced by the arbiter (Article 6.10.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.10.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-294",
+      "text": "If an incorrect clock setting is discovered during a game, a player or the arbiter must stop the clock immediately so the arbiter can correct it (Article 6.10.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.10.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-295",
+      "text": "A player may pause the chessclock only to seek the arbiter's assistance, such as when a required promotion piece is unavailable (Article 6.11.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.11.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-296",
+      "text": "Players may not base a claim solely on information displayed on electronic screens or demonstration boards in the playing hall (Article 6.12.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 6.12.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-297",
+      "text": "If a game begins with the pieces in an incorrect initial arrangement and this is discovered during play, FIDE rules require the game to be cancelled and replayed (Article 7.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-298",
+      "text": "If a game begins with the board oriented incorrectly, play continues, but the position must be transferred to a correctly oriented board (Article 7.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-299",
+      "text": "If players start with the colours reversed, a game is replayed only if fewer than ten moves have been made by each player; otherwise it continues (Article 7.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-300",
+      "text": "A player who displaces one or more pieces must restore the correct position using their own time (Article 7.4.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.4.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-301",
+      "text": "If a player completes a move by pressing the clock after advancing a pawn to the last rank without promoting it, the pawn is replaced by a queen of the same colour (Article 7.5.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.5.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-302",
+      "text": "Pressing the chessclock without making a move is treated as a completed illegal move under the FIDE Laws (Article 7.5.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.5.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-303",
+      "text": "Using two hands to make one move, such as castling, capturing, or promoting, and then pressing the clock is treated as a completed illegal move (Article 7.5.4).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.5.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-304",
+      "text": "Under the standard FIDE illegal-move penalty, the opponent receives two extra minutes after the player's first completed illegal move; a second completed illegal move by the same player loses the game, subject to the dead-position exception (Article 7.5.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 7.5.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-305",
+      "text": "Players may not write down moves in advance, except when making a permitted draw claim or sealing a move in an adjourned game (Article 8.1.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.1.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-306",
+      "text": "A player is allowed to make a move before recording the opponent's previous move on the scoresheet (Article 8.1.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 8.1.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-307",
+      "text": "Under FIDE rules, a player wishing to offer a draw should do so after making a move on the board and before pressing the clock (Article 9.1.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.1.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-308",
+      "text": "A FIDE draw offer cannot be withdrawn; it remains valid until accepted, rejected, or the game ends (Article 9.1.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.1.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-309",
+      "text": "A draw offer in a FIDE game is recorded by both players on their scoresheets with the symbol “=” (Article 9.1.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.1.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-310",
+      "text": "A player claiming a threefold repetition before the repeated position appears must indicate the intended move on the scoresheet or electronic scoresheet and declare the claim to the arbiter (Article 9.2.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.2.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-311",
+      "text": "A player may claim a threefold-repetition draw when the repeated position has just appeared and it is that player's turn to move (Article 9.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-312",
+      "text": "A claim under the 50-move rule may be made when the player to move has completed the required claim procedure after 50 moves by each player without a pawn move or capture (Article 9.3).",
+      "sourceTitle": "FIDE Laws of Chess, Article 9.3",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-313",
+      "text": "Under FIDE scoring, the total score awarded in a game cannot exceed the normal maximum score for that game (Article 10.2).",
+      "sourceTitle": "FIDE Laws of Chess, Article 10.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-314",
+      "text": "FIDE requires players to take no action that brings the game of chess into disrepute (Article 11.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-315",
+      "text": "Players who have finished their games are considered spectators under the FIDE Laws (Article 11.4).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-316",
+      "text": "FIDE prohibits distracting or annoying an opponent, including through unreasonable claims, unreasonable draw offers, or noise in the playing area (Article 11.5).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.5",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-317",
+      "text": "Persistent refusal to comply with the Laws of Chess can result in the offending player losing the game (Article 11.7).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.7",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-318",
+      "text": "If both players are found guilty of persistent refusal to comply with the Laws of Chess, the game is declared lost by both players (Article 11.8).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.8",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-319",
+      "text": "A player has the right to ask the arbiter for an explanation of particular points in the Laws of Chess (Article 11.9).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.9",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-320",
+      "text": "Unless event regulations specify otherwise, a player may appeal an arbiter's decision even after signing the scoresheet (Article 11.10).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.10",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-321",
+      "text": "Both players must assist the arbiter when a game position must be reconstructed, including during draw claims (Article 11.11).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.11",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-322",
+      "text": "Under FIDE rules, players themselves are responsible for checking threefold-repetition and 50-move claims under the arbiter's supervision (Article 11.12).",
+      "sourceTitle": "FIDE Laws of Chess, Article 11.12",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-323",
+      "text": "The FIDE arbiter is responsible for ensuring that the Laws of Chess are observed (Article 12.1).",
+      "sourceTitle": "FIDE Laws of Chess, Article 12.1",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-324",
+      "text": "The arbiter's duties include ensuring fair play and acting in the best interests of the competition (Articles 12.2.1–12.2.2).",
+      "sourceTitle": "FIDE Laws of Chess, Articles 12.2.1–12.2.2",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-325",
+      "text": "The arbiter must maintain a good playing environment and ensure that players are not disturbed (Articles 12.2.3–12.2.4).",
+      "sourceTitle": "FIDE Laws of Chess, Articles 12.2.3–12.2.4",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-326",
+      "text": "FIDE gives the arbiter authority to impose penalties that can include warnings, clock adjustments, score adjustments, or declaring a game lost (Article 12.9).",
+      "sourceTitle": "FIDE Laws of Chess, Article 12.9",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-327",
+      "text": "FIDE was founded in Paris on 20 July 1924, during the first unofficial international team chess tournament held alongside the Olympic Games.",
+      "sourceTitle": "FIDE History – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-328",
+      "text": "Fifteen delegates signed the proclamation act establishing FIDE in Paris in 1924.",
+      "sourceTitle": "FIDE celebrates its centenary anniversary",
+      "sourceUrl": "https://www.fide.com/fide-celebrates-its-centenary-anniversary-with-a-series-of-key-events/"
+    },
+    {
+      "id": "fact-329",
+      "text": "The first unofficial international team chess tournament in Paris in 1924 was won by Czechoslovakia.",
+      "sourceTitle": "FIDE History – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-330",
+      "text": "The first unofficial Paris team event in 1924 included 54 players representing 18 countries.",
+      "sourceTitle": "FIDE Identity Guidelines Manual, September 2013",
+      "sourceUrl": "https://www.fide.com/images/stories/NEWS_2013/Chess_News/FIDE_IDENTITY_MANUAL_and_SPONSORSHIP_GUIDELINES_2013.pdf"
+    },
+    {
+      "id": "fact-331",
+      "text": "Budapest hosted an unofficial team Olympiad in 1926, before the first official Olympiad.",
+      "sourceTitle": "45th FIDE Chess Olympiad Budapest 2024 – Invitation",
+      "sourceUrl": "https://chessolympiad2024.fide.com/documents/Invitation-of-the-45th-Chess-Olympiad.pdf"
+    },
+    {
+      "id": "fact-332",
+      "text": "FIDE organised the first official Chess Olympiad in London in 1927.",
+      "sourceTitle": "Geography of Chess Olympiads – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/exhibits/geography-of-chess-olympiads"
+    },
+    {
+      "id": "fact-333",
+      "text": "The first Women's World Chess Championship was held in London in 1927, and Vera Menchik won it.",
+      "sourceTitle": "FIDE History – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-334",
+      "text": "The 1939 Chess Olympiad in Buenos Aires had 27 participating countries.",
+      "sourceTitle": "FIDE History – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-335",
+      "text": "FIDE's organisational activities were suspended after the outbreak of World War II following the 1939 congress and Olympiad.",
+      "sourceTitle": "FIDE History – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-336",
+      "text": "FIDE established the International Grandmaster title in 1950.",
+      "sourceTitle": "FIDE History – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-337",
+      "text": "The first official Chess Olympiad was held in London in 1927; the event's name 'Olympiad' was introduced later, in 1952.",
+      "sourceTitle": "FIDE: 42nd World Chess Olympiad round 11",
+      "sourceUrl": "https://old.fide.com/component/content/article/1-fide-news/9807-42nd-world-chess-olympiad-round-11.html"
+    },
+    {
+      "id": "fact-338",
+      "text": "Since 1950, Chess Olympiads have generally been held every two years.",
+      "sourceTitle": "Geography of Chess Olympiads – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/exhibits/geography-of-chess-olympiads"
+    },
+    {
+      "id": "fact-339",
+      "text": "The Hamilton-Russell Cup was offered as the prize for the first official Chess Olympiad in London in 1927.",
+      "sourceTitle": "The Hamilton-Russell Cup – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/exhibits/the-hamilton-russell-cup"
+    },
+    {
+      "id": "fact-340",
+      "text": "The winning open-section Chess Olympiad team holds the Hamilton-Russell Cup until the next Olympiad, when it is passed to the next winner.",
+      "sourceTitle": "The Hamilton-Russell Cup – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/exhibits/the-hamilton-russell-cup"
+    },
+    {
+      "id": "fact-341",
+      "text": "FIDE was recognised by the International Olympic Committee as a Global Sporting Organization in 1999.",
+      "sourceTitle": "About FIDE – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/about-fide/"
+    },
+    {
+      "id": "fact-342",
+      "text": "FIDE's headquarters are in Lausanne, Switzerland.",
+      "sourceTitle": "About FIDE – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/about-fide/"
+    },
+    {
+      "id": "fact-343",
+      "text": "The 2020 and 2021 Online Chess Olympiads were held with a rapid time control during the COVID-19 pandemic.",
+      "sourceTitle": "Records of Chess Olympiads – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/exhibits/records-of-chess-olympiads"
+    },
+    {
+      "id": "fact-344",
+      "text": "George Alan Thomas of England and Holger Norman-Hansen of Denmark shared first place in the individual standings at the 1927 Olympiad, each scoring 12 out of 15.",
+      "sourceTitle": "Remarkable performances at Chess Olympiads – FIDE",
+      "sourceUrl": "https://www.fide.com/remarkable-performances-at-chess-olympiads/"
+    },
+    {
+      "id": "fact-345",
+      "text": "FIDE was initially established under the French name Fédération Internationale des Échecs; the acronym FIDE comes from that name.",
+      "sourceTitle": "FIDE Identity Guidelines Manual, September 2013",
+      "sourceUrl": "https://www.fide.com/images/stories/NEWS_2013/Chess_News/FIDE_IDENTITY_MANUAL_and_SPONSORSHIP_GUIDELINES_2013.pdf"
+    },
+    {
+      "id": "fact-346",
+      "text": "FIDE's founding congress in Paris took place during the 1924 Summer Olympics.",
+      "sourceTitle": "FIDE: birthplace and “parents”",
+      "sourceUrl": "https://www.fide.com/fide-birthplace-and-parents/"
+    },
+    {
+      "id": "fact-347",
+      "text": "FIDE officially adopted Arpad Elo’s rating system in 1970.",
+      "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-348",
+      "text": "The first official FIDE rating list was published in 1971, with Bobby Fischer at the top on 2760.",
+      "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-349",
+      "text": "Boris Spassky was second on the first official FIDE rating list, with a rating of 2690.",
+      "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-350",
+      "text": "On the inaugural 1971 FIDE rating list, Fischer was the only player rated above 2700.",
+      "sourceTitle": "FIDE History – Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-351",
+      "text": "The inaugural 1971 FIDE rating list included thirteen players other than Fischer rated above 2600.",
+      "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-352",
+      "text": "FIDE published one rating list per year during the period from 1971 through 1980.",
+      "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-353",
+      "text": "The United States Chess Federation began using Arpad Elo’s rating system in 1960, before FIDE adopted it.",
+      "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-354",
+      "text": "In the Elo model described by FIDE, a player rated 200 points above an opponent is expected to score about 75 percent of the points in their games.",
+      "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-355",
+      "text": "FIDE rating lists moved to a monthly publication schedule after being issued less frequently in earlier decades.",
+      "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-356",
+      "text": "FIDE introduced a major update to its rating system in 2024 to address rating-pool changes associated with a growing population of newer and lower-rated players.",
+      "sourceTitle": "Anniversary of Arpad Elo – International Chess Federation",
+      "sourceUrl": "https://www.fide.com/anniversary-of-arpad-elo-rating-system-that-changed-chess-world/"
+    },
+    {
+      "id": "fact-357",
+      "text": "Under FIDE touch-move rules, accidental contact with a piece is treated differently from physical contact that indicates an intention to move or capture it (Article 4.2.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-358",
+      "text": "If a player deliberately touches both colours while intending to move or capture, the first touched opposing piece must be captured with the first touched own piece when that move is legal (Article 4.3.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-359",
+      "text": "If it is unclear which colour's piece was touched first during a touch-move incident, FIDE treats the player's own piece as having been touched first (Article 4.3.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-360",
+      "text": "A player who touches their king and a rook must castle on that side if castling there is legal (Article 4.4.1).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-361",
+      "text": "If a player deliberately touches a rook before touching their king, they cannot castle on that side on that move (Article 4.4.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-362",
+      "text": "When a player begins castling by touching the king and then the rook but that castling is illegal, the player must make another legal king move if one exists (Article 4.4.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-363",
+      "text": "Under FIDE promotion procedure, the player's choice of promoted piece is finalised when the selected piece touches the promotion square (Article 4.4.4).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-364",
+      "text": "A player who touches a piece with the intention of moving or capturing it can lose the right to claim certain touch-move violations by the opponent (Article 4.8).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-365",
+      "text": "If a player cannot physically move the pieces, an assistant acceptable to the arbiter may perform the piece movements for them (Article 4.9).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-366",
+      "text": "During a capture, FIDE considers the move made once the captured piece has been removed and the capturing piece has been released on its destination square (Article 4.7.1).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-367",
+      "text": "During castling, releasing the rook on the square crossed by the king completes the move; releasing the king first restricts the player to completing that castle if it is legal (Article 4.7.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-368",
+      "text": "During promotion, FIDE considers the move made when the new piece is released on the promotion square and the pawn has been removed (Article 4.7.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-369",
+      "text": "Under FIDE clock rules, the time spent between moving a piece and pressing the clock still counts against the moving player's allotted time (Article 6.2.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-370",
+      "text": "FIDE prohibits a player from keeping a finger on the clock button or hovering over it after pressing the clock (Article 6.2.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-371",
+      "text": "In FIDE time-delay mode, a player's main thinking-time countdown begins only after the fixed extra time for that move has expired (Article 6.3.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-372",
+      "text": "If neither player is present when a FIDE event with a non-zero default time begins, White normally loses the time that elapses until White arrives, subject to event rules or an arbiter's decision (Article 6.7.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-373",
+      "text": "If a player pauses the clock without a valid reason while seeking arbiter assistance, the arbiter may impose a penalty under the FIDE Laws (Article 6.11.4).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-374",
+      "text": "If the initial board orientation is wrong but the game has begun, FIDE requires the game to continue and the reached position to be transferred to a correctly oriented board (Article 7.2.2).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-375",
+      "text": "If a game starts with the colours reversed, FIDE requires a restart only when fewer than ten moves have been made by each player; after that, the game continues (Article 7.3).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-376",
+      "text": "If a player completes an illegal move by pressing the clock, FIDE requires restoration to the position immediately before the irregularity when that position can be determined (Article 7.5.1).",
+      "sourceTitle": "FIDE Laws of Chess taking effect from 1 January 2023 — FIDE Handbook",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-377",
+      "text": "The first official Chess Olympiad in London in 1927 brought together teams from 16 countries.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-378",
+      "text": "Germany won the 1939 Chess Olympiad in Buenos Aires, the last pre-war Olympiad before FIDE's activities were suspended during World War II.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-379",
+      "text": "The first post-war FIDE Congress in Winterthur in July 1946 had nine participants.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-380",
+      "text": "The first FIDE world-championship qualification cycle ran from 1948 to 1951 and concluded with Botvinnik retaining his title against David Bronstein.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-381",
+      "text": "In 1969, FIDE decided that July 20, the anniversary of its founding, would be celebrated as International Chess Day.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-382",
+      "text": "Alexander Grischuk won the first FIDE-recognized World Blitz Championship held in Rishon LeZion in 2006.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-383",
+      "text": "FIDE officially recognized Fischer Random Chess in 2019, and Wesley So won the first world championship in that chess variant.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-384",
+      "text": "Poland won the first Chess Olympiad for players with disabilities, held in Belgrade in 2023.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-385",
+      "text": "At the 1988 World Blitz Championship in Saint John, Mikhail Tal won the title at age 51.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-386",
+      "text": "The 1964 World Chess Olympiad in Tel Aviv marked the first time the event reached 50 participating teams.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-387",
+      "text": "At the 1976 Olympiad in Haifa, 48 teams participated; a separate Counter-Olympiad in Tripoli involved 34 teams.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-388",
+      "text": "FIDE's first official rating list in 1971 ranked Bobby Fischer first at 2760, Boris Spassky second at 2690, and Viktor Korchnoi third at 2670.",
+      "sourceTitle": "FIDE History — Open Chess Museum",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "fact-389",
+      "text": "The first mechanical chess clock is credited to Thomas Wilson in 1883; earlier tournament timekeeping used sandglasses, according to the FIDE Open Chess Museum.",
+      "sourceTitle": "50 Facts About Chess — Open Chess Museum, FIDE",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-390",
+      "text": "Deep Thought became the first computer program to defeat a grandmaster in a regular tournament game when it beat Bent Larsen in 1988, according to the FIDE Open Chess Museum.",
+      "sourceTitle": "50 Facts About Chess — Open Chess Museum, FIDE",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-391",
+      "text": "The first chess game played in outer space took place on 9 June 1970 between the Soyuz-9 crew and Earth; it ended in a draw, according to the FIDE Open Chess Museum.",
+      "sourceTitle": "50 Facts About Chess — Open Chess Museum, FIDE",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-392",
+      "text": "British chess masters Harry Golombek, Stuart Milner-Barry, and Conel Hugh O'Donel Alexander worked on the team that broke the Nazi Enigma code during World War II, according to the FIDE Open Chess Museum.",
+      "sourceTitle": "50 Facts About Chess — Open Chess Museum, FIDE",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-393",
+      "text": "A FIDE Historical Committee investigation found that the 1939 General Assembly had authority under the statutes of the time to replace FIDE President Alexander Rueb, although the accepted motion to do so was never implemented.",
+      "sourceTitle": "Missing FIDE President: Investigation by FIDE Historical Committee",
+      "sourceUrl": "https://www.fide.com/category/chess-history/"
+    },
+    {
+      "id": "fact-394",
+      "text": "Yuri Averbakh's research on chess endings became a five-volume systematic study, described by FIDE as the first systematic endgame study of its kind.",
+      "sourceTitle": "Yuri Averbakh (1922–2022) — FIDE Chess History",
+      "sourceUrl": "https://www.fide.com/category/chess-history/"
+    },
+    {
+      "id": "fact-395",
+      "text": "OlimpBase's historical Chess Olympiad records identify the 1988 Seirawan–Xu game at Thessaloniki as the longest Olympic game in its database: a 190-move draw.",
+      "sourceTitle": "Men's Chess Olympiads Trivia — OlimpBase",
+      "sourceUrl": "https://www.olimpbase.org/articles/trivia.html"
+    },
+    {
+      "id": "fact-396",
+      "text": "OlimpBase records the shortest game in Chess Olympiad history as a three-half-move draw between Fedorov and Kachieshvili at Calvià 2004.",
+      "sourceTitle": "Men's Chess Olympiads Trivia — OlimpBase",
+      "sourceUrl": "https://www.olimpbase.org/articles/trivia.html"
+    },
+    {
+      "id": "fact-397",
+      "text": "In OlimpBase's all-time men's Chess Olympiad records, Lajos Portisch and Eugenio Torre are tied for the most appearances, with 20 each.",
+      "sourceTitle": "Men's Chess Olympiads Trivia — OlimpBase",
+      "sourceUrl": "https://www.olimpbase.org/articles/trivia.html"
+    },
+    {
+      "id": "fact-398",
+      "text": "OlimpBase lists Viktor Korchnoi's 1960–2008 span between first and last Chess Olympiad appearances as a record 48 years.",
+      "sourceTitle": "Men's Chess Olympiads Trivia — OlimpBase",
+      "sourceUrl": "https://www.olimpbase.org/articles/trivia.html"
+    }
+  ]
+}

@@ -1707,3 +1707,863 @@
     font-size: 16px;
   }
 }
+
+
+/* Dynamic welcome banner — Home frontend only. */
+.cx-home .cx-welcome-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  margin-bottom: 22px;
+  padding: clamp(20px, 3vw, 32px);
+  overflow: hidden;
+  border: 1px solid rgba(217, 180, 91, 0.24);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 88% 50%, rgba(217, 180, 91, 0.16), transparent 34%),
+    linear-gradient(115deg, #191817 0%, #111114 58%, #1d1912 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.cx-home .cx-welcome-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.cx-home .cx-welcome-date {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--cx-gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.cx-home .cx-welcome-card h1 {
+  margin: 0;
+  color: var(--cx-text);
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 750;
+  line-height: 1.18;
+  letter-spacing: -0.8px;
+  overflow-wrap: anywhere;
+}
+
+.cx-home .cx-welcome-card h1 span {
+  color: var(--cx-gold-light);
+}
+
+.cx-home .cx-welcome-card p {
+  margin: 10px 0 0;
+  color: var(--cx-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.cx-home .cx-welcome-emblem {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 112px;
+  color: rgba(232, 199, 125, 0.82);
+}
+
+.cx-home .cx-welcome-emblem > span {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 7vw, 76px);
+  line-height: 1;
+  text-shadow: 0 5px 24px rgba(217, 180, 91, 0.2);
+}
+
+.cx-home .cx-welcome-emblem small {
+  color: var(--cx-gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-welcome-card {
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 19px 16px;
+    border-radius: 15px;
+  }
+
+  .cx-home .cx-welcome-date {
+    margin-bottom: 7px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .cx-home .cx-welcome-card h1 {
+    font-size: clamp(20px, 5.5vw, 27px);
+  }
+
+  .cx-home .cx-welcome-card p {
+    max-width: 28ch;
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .cx-home .cx-welcome-emblem {
+    min-width: 56px;
+  }
+
+  .cx-home .cx-welcome-emblem > span {
+    font-size: 48px;
+  }
+
+  .cx-home .cx-welcome-emblem small {
+    max-width: 58px;
+    font-size: 6px;
+    letter-spacing: 0.7px;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 350px) {
+  .cx-home .cx-welcome-card {
+    padding: 16px 13px;
+  }
+
+  .cx-home .cx-welcome-emblem {
+    min-width: 42px;
+  }
+
+  .cx-home .cx-welcome-emblem > span {
+    font-size: 38px;
+  }
+}
+
+
+/* Chrome-safe horizontal Home shortcut row.
+   Flex layout avoids implicit-grid sizing differences between browsers. */
+.cx-home .cx-feature-track {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  width: 100%;
+}
+
+.cx-home .cx-feature-card {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 1050px) {
+  .cx-home .cx-feature-card {
+    flex: 0 0 min(42%, 260px);
+  }
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-feature-card {
+    flex: 0 0 78%;
+  }
+}
+
+@media (max-width: 360px) {
+  .cx-home .cx-feature-card {
+    flex-basis: 88%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cx-home .cx-feature-card {
+    flex: 1 1 0;
+  }
+}
+
+
+/* Premium Command Dock — Home header only. */
+.cx-home .cx-topbar {
+  position: relative;
+  z-index: 30;
+  container-type: inline-size;
+}
+
+.cx-home .cx-top-actions {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.cx-home .cx-standard-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cx-home .cx-command-dock {
+  display: none;
+  position: relative;
+}
+
+.cx-home .cx-command-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 112px;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid rgba(217, 180, 91, 0.34);
+  border-radius: 12px;
+  color: var(--cx-gold-light);
+  background: linear-gradient(145deg, rgba(217, 180, 91, 0.13), rgba(255, 255, 255, 0.025));
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.15px;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.cx-home .cx-command-trigger:hover,
+.cx-home .cx-command-trigger.is-open {
+  border-color: var(--cx-gold);
+  background: rgba(217, 180, 91, 0.16);
+}
+
+.cx-home .cx-command-trigger:focus-visible,
+.cx-home .cx-command-item:focus-visible,
+.cx-home .cx-command-close:focus-visible {
+  outline: 2px solid var(--cx-gold-light);
+  outline-offset: 3px;
+}
+
+.cx-home .cx-command-trigger > svg:last-child {
+  transition: transform 180ms ease;
+}
+
+.cx-home .cx-command-trigger.is-open > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.cx-home .cx-command-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 50;
+  width: min(340px, calc(100vw - 24px));
+  padding: 16px;
+  border: 1px solid rgba(217, 180, 91, 0.28);
+  border-radius: 17px;
+  background: linear-gradient(155deg, #1b1a19 0%, #111115 72%);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+  animation: cx-command-enter 160ms ease-out;
+}
+
+@keyframes cx-command-enter {
+  from { opacity: 0; transform: translateY(-5px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cx-home .cx-command-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.cx-home .cx-command-panel-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cx-home .cx-command-panel-heading span {
+  color: var(--cx-gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.cx-home .cx-command-panel-heading strong {
+  color: var(--cx-text);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.cx-home .cx-command-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--cx-border);
+  border-radius: 9px;
+  color: var(--cx-muted);
+  background: var(--cx-surface);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cx-home .cx-command-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.cx-home .cx-command-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 11px;
+  color: var(--cx-text);
+  background: rgba(255, 255, 255, 0.035);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.cx-home .cx-command-item svg {
+  flex: 0 0 auto;
+  color: var(--cx-gold);
+}
+
+.cx-home .cx-command-item span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cx-home .cx-command-item:hover {
+  border-color: rgba(217, 180, 91, 0.38);
+  color: var(--cx-gold-light);
+  background: rgba(217, 180, 91, 0.09);
+}
+
+/* Retain the original visible buttons while the header has enough room.
+   Use the dock only when the available header width becomes constrained. */
+@container (max-width: 680px) {
+  .cx-home .cx-standard-actions { display: none; }
+  .cx-home .cx-command-dock { display: block; }
+}
+
+/* Viewport fallback only for browsers that do not support container queries. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 680px) {
+    .cx-home .cx-standard-actions { display: none; }
+    .cx-home .cx-command-dock { display: block; }
+  }
+}
+
+/* Compact header only while the Command Dock is active on narrow screens. */
+@media (max-width: 480px) {
+  .cx-home .cx-topbar {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    min-height: 62px;
+    padding: 9px clamp(9px, 3vw, 14px);
+  }
+
+  .cx-home .cx-user-area {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .cx-home .cx-user-details {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .cx-home .cx-player-name-line {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+
+  .cx-home .cx-player-name {
+    min-width: 0;
+    font-size: clamp(10px, 3vw, 12px);
+  }
+
+  .cx-home .cx-top-actions {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .cx-home .cx-command-trigger {
+    min-width: 42px;
+    width: 42px;
+    min-height: 42px;
+    padding: 0;
+    gap: 0;
+  }
+
+  .cx-home .cx-command-trigger > span,
+  .cx-home .cx-command-trigger > svg:last-child {
+    display: none;
+  }
+
+  .cx-home .cx-command-trigger > svg:first-child {
+    width: 19px;
+    height: 19px;
+  }
+
+  .cx-home .cx-command-panel {
+    right: -2px;
+    width: min(320px, calc(100vw - 18px));
+  }
+}
+
+@media (max-width: 350px) {
+  .cx-home .cx-topbar {
+    gap: 6px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .cx-home .cx-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .cx-home .cx-user-area {
+    gap: 6px;
+  }
+
+  .cx-home .cx-user-streak {
+    gap: 3px;
+  }
+
+  .cx-home .cx-user-streak strong {
+    font-size: 11px;
+  }
+
+  .cx-home .cx-command-trigger {
+    width: 39px;
+    min-width: 39px;
+    min-height: 39px;
+  }
+
+  .cx-home .cx-command-panel {
+    right: -2px;
+    padding: 13px;
+  }
+
+  .cx-home .cx-command-item {
+    gap: 7px;
+    padding: 9px 8px;
+    font-size: 10px;
+  }
+}
+
+/* Avoid content clipping on narrow screens and landscape phones. */
+.cx-home .cx-main-content,
+.cx-home .cx-section,
+.cx-home .cx-welcome-card,
+.cx-home .cx-history-list {
+  min-width: 0;
+}
+
+.cx-home .cx-feature-track {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.cx-home .cx-feature-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .cx-home .cx-topbar {
+    min-height: 56px;
+    padding-block: 7px;
+  }
+
+  .cx-home .cx-main-content {
+    padding-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-home .cx-command-panel {
+    animation: none;
+  }
+}
+
+
+/* The Chess Corner — Home-only five-card auto-scrolling carousel. */
+.cx-home .cx-chess-corner-section {
+  min-width: 0;
+}
+
+.cx-home .cx-chess-corner-heading {
+  align-items: flex-end;
+}
+
+.cx-home .cx-chess-corner-hint {
+  color: var(--cx-muted);
+  font-size: 10px;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+}
+
+.cx-home .cx-chess-corner-track {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 3px 2px 12px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cx-home .cx-chess-corner-track::-webkit-scrollbar {
+  display: none;
+}
+
+.cx-home .cx-chess-corner-track:focus-visible {
+  outline: 2px solid var(--cx-gold);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote {
+  display: flex;
+  flex: 0 0 clamp(310px, 42vw, 490px);
+  width: auto;
+  min-width: 0;
+  height: 300px;
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-card {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 100%;
+  padding: clamp(19px, 2.4vw, 27px);
+}
+
+.cx-home .cx-corner-card {
+  display: flex;
+  flex: 0 0 clamp(310px, 42vw, 490px);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+  height: 300px;
+  min-height: 300px;
+  padding: clamp(20px, 2.4vw, 27px);
+  overflow: hidden;
+  border: 1px solid rgba(217, 180, 91, 0.22);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217, 180, 91, 0.12), transparent 42%),
+    linear-gradient(145deg, #1b1a19 0%, #111115 75%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  scroll-snap-align: start;
+}
+
+.cx-home .cx-corner-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--cx-gold);
+}
+
+.cx-home .cx-corner-card-top span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.35px;
+}
+
+.cx-home .cx-corner-card-copy {
+  min-width: 0;
+}
+
+.cx-home .cx-corner-card-copy h3 {
+  margin: 0 0 12px;
+  color: var(--cx-text);
+  font-size: clamp(19px, 2vw, 23px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.cx-home .cx-corner-card-copy p {
+  margin: 0;
+  color: var(--cx-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.cx-home .cx-corner-card-copy > strong {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--cx-gold-light);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.cx-home .cx-corner-year {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--cx-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.cx-home .cx-corner-card-footnote {
+  color: var(--cx-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+}
+
+.cx-home .cx-corner-card-action {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(217, 180, 91, 0.3);
+  border-radius: 9px;
+  color: var(--cx-gold-light);
+  background: rgba(217, 180, 91, 0.08);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cx-home .cx-corner-card-action:hover {
+  border-color: var(--cx-gold);
+  background: rgba(217, 180, 91, 0.15);
+}
+
+.cx-home .cx-corner-card-action:focus-visible,
+.cx-home .cx-chess-corner-indicators button:focus-visible {
+  outline: 2px solid var(--cx-gold-light);
+  outline-offset: 3px;
+}
+
+.cx-home .cx-chess-corner-indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cx-home .cx-chess-corner-indicators button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  transition: width 180ms ease, background-color 180ms ease;
+}
+
+.cx-home .cx-chess-corner-indicators button.active {
+  width: 22px;
+  background: var(--cx-gold);
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-chess-corner-heading {
+    align-items: flex-start;
+  }
+
+  .cx-home .cx-chess-corner-hint {
+    max-width: 115px;
+    white-space: normal;
+    text-align: right;
+    line-height: 1.45;
+  }
+
+  .cx-home .cx-chess-corner-track {
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+
+  .cx-home .cx-chess-corner-track > .cx-daily-quote {
+    flex-basis: 86%;
+    height: 280px;
+  }
+
+  .cx-home .cx-corner-card {
+    flex-basis: 86%;
+    height: 280px;
+    min-height: 280px;
+    padding: 20px 18px;
+    border-radius: 15px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cx-home .cx-chess-corner-track > .cx-daily-quote {
+    flex-basis: 90%;
+  }
+
+  .cx-home .cx-corner-card {
+    flex-basis: 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-home .cx-chess-corner-track {
+    scroll-behavior: auto;
+  }
+
+  .cx-home .cx-chess-corner-indicators button {
+    transition: none;
+  }
+}
+
+
+/* Chess Corner carousel: one full card per viewport, matching Daily Inspiration. */
+.cx-home .cx-chess-corner-track {
+  gap: 0;
+  padding: 0 0 12px;
+  scroll-padding-inline: 0;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote,
+.cx-home .cx-chess-corner-track > .cx-corner-card {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote {
+  height: 300px;
+  min-height: 300px;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-card,
+.cx-home .cx-chess-corner-track > .cx-corner-card {
+  box-sizing: border-box;
+  height: 300px;
+  min-height: 300px;
+  max-height: 300px;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+.cx-home .cx-corner-card-copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.cx-home .cx-corner-card-copy > strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-chess-corner-track {
+    gap: 0;
+    padding-bottom: 10px;
+  }
+
+  .cx-home .cx-chess-corner-track > .cx-daily-quote,
+  .cx-home .cx-chess-corner-track > .cx-corner-card {
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .cx-home .cx-chess-corner-track > .cx-daily-quote,
+  .cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-card,
+  .cx-home .cx-chess-corner-track > .cx-corner-card {
+    height: 280px;
+    min-height: 280px;
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cx-home .cx-chess-corner-track > .cx-daily-quote,
+  .cx-home .cx-chess-corner-track > .cx-corner-card {
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
+
+
+/* Keep Daily Inspiration readable inside the shared fixed-height card frame. */
+.cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: clamp(10px, 1.8vw, 18px) 0;
+  font-size: clamp(18px, 2.1vw, 24px);
+  line-height: 1.35;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-footer {
+  flex-shrink: 0;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-text {
+    -webkit-line-clamp: 3;
+    margin: 12px 0;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-card {
+    padding: 18px 16px;
+  }
+}

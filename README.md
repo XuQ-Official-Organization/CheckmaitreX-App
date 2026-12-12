@@ -63,6 +63,10 @@ Preview production build:
 
 npm run preview
 
+## Implementation Coverage
+
+See [the balanced implementation coverage matrix](docs/IMPLEMENTATION-COVERAGE.md) for the verified baseline across all seven Daily Chess Quote categories, Chess Corner libraries, primary modules, shared features, backend foundations, quality gates, and release work.
+
 ## Repository Purpose
 
 This repository is the organized development structure
