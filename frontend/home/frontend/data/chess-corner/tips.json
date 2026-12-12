@@ -1156,6 +1156,86 @@
     {
       "id": "tip-289",
       "text": "After a tournament game, note the time-control decisions that cost time as well as the chess mistakes. Both affect performance."
+    },
+    {
+      "id": "tip-290",
+      "text": "When your opponent has an isolated pawn, blockade it with a piece and increase pressure before exchanging into a favourable ending."
+    },
+    {
+      "id": "tip-291",
+      "text": "If you have an isolated pawn, use its central control and open lines to generate activity before the opponent can blockade it."
+    },
+    {
+      "id": "tip-292",
+      "text": "Before accepting doubled pawns, check whether the open file and piece activity compensate for the long-term structural weakness."
+    },
+    {
+      "id": "tip-293",
+      "text": "Do not create a backward pawn unless the open file or active piece play gives you enough compensation."
+    },
+    {
+      "id": "tip-294",
+      "text": "When the centre is blocked, prepare a wing break with pieces rather than pushing pawns before your pieces are ready."
+    },
+    {
+      "id": "tip-295",
+      "text": "When the centre is open, prioritize development and king safety; flank pawn advances can become targets if the centre opens."
+    },
+    {
+      "id": "tip-296",
+      "text": "Use a pawn break to challenge the opponent's centre when your pieces are ready to occupy the resulting squares."
+    },
+    {
+      "id": "tip-297",
+      "text": "Before playing a forcing sequence, identify the opponent's most resilient reply rather than the move that looks most natural."
+    },
+    {
+      "id": "tip-298",
+      "text": "Look for a defensive resource that exchanges the opponent's strongest attacker, even if it means returning some material."
+    },
+    {
+      "id": "tip-299",
+      "text": "When your opponent has a bishop pair, try to restrict their diagonals and avoid opening the position without a clear gain."
+    },
+    {
+      "id": "tip-300",
+      "text": "When you have the bishop pair, keep the position flexible and seek pawn breaks that open both diagonals."
+    },
+    {
+      "id": "tip-301",
+      "text": "Do not trade your active knight for a passive bishop simply to simplify; compare the squares each piece controls."
+    },
+    {
+      "id": "tip-302",
+      "text": "When you have a knight outpost, support it with pawns and make sure it cannot be chased away by a simple pawn break."
+    },
+    {
+      "id": "tip-303",
+      "text": "When you are behind in development, avoid opening the centre until your pieces can participate and your king is safe."
+    },
+    {
+      "id": "tip-304",
+      "text": "When you are ahead in development, look for a way to open the position before the opponent catches up."
+    },
+    {
+      "id": "tip-305",
+      "text": "Use a rook lift to transfer a rook to the kingside only after checking that the route is safe and the rook has a concrete target."
+    },
+    {
+      "id": "tip-306",
+      "text": "Before making a queen move, check whether it blocks a rook or bishop from joining the attack."
+    },
+    {
+      "id": "tip-307",
+      "text": "When defending an endgame, keep your king active and avoid passive piece placement that allows the opponent to improve without resistance."
+    },
+    {
+      "id": "tip-308",
+      "text": "Calculate the result of every pawn exchange in an endgame; a single passed pawn or outside passer can decide the position."
+    },
+    {
+      "id": "tip-309",
+      "text": "After reviewing a game, choose one lesson to apply in the next game rather than trying to correct every weakness at once."
     }
   ]
 }
