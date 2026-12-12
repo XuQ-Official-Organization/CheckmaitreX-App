@@ -1684,6 +1684,30 @@
     {
       "id": "tip-421",
       "text": "When you have space, avoid unnecessary exchanges that release the opponent's cramped pieces unless the trade wins something concrete."
+    },
+    {
+      "id": "tip-422",
+      "text": "In a position with an isolated queen's pawn, use the space and activity it provides while watching for exchanges that leave the pawn weak."
+    },
+    {
+      "id": "tip-423",
+      "text": "When facing an isolated queen's pawn, consider blockading it on a square where your pieces can also pressure the surrounding files."
+    },
+    {
+      "id": "tip-424",
+      "text": "Before exchanging into a pawn ending, count the pawn majorities and calculate the kings' routes; small tempo differences can decide the result."
+    },
+    {
+      "id": "tip-425",
+      "text": "If your opponent has a bishop pair, avoid opening the position automatically; first decide whether you can restrict the bishops or create targets."
+    },
+    {
+      "id": "tip-426",
+      "text": "In a queen endgame, check for perpetual-check resources before assuming that an extra pawn guarantees winning chances."
+    },
+    {
+      "id": "tip-427",
+      "text": "When defending a backward pawn, coordinate pieces to control its advance square and seek a timely freeing break rather than passive protection alone."
     }
   ]
 }
