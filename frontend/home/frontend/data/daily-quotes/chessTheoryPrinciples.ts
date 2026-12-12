@@ -279,5 +279,14 @@ export const chessTheoryPrinciplesQuotes: ChessQuote[] = [
     "source": "Wiener Schachzeitung, August–September 1913, pages 230–232",
     "sourceUrl": "https://www.chesshistory.com/winter/extra/strategytactics.html",
     "verificationStatus": "verified",
-    "sourceNote": "A deliberately provocative historical view, not a modern consensus definition."
-  }]
+    "sourceNote": "A deliberately provocative historical view, not a modern consensus definition."  },
+  {
+    id: 31,
+    quote: "Positional play is the treatment of positions in which sound combinative play is not possible. It means strengthening one’s own position or weakening the enemy’s, or, if neither course is possible, a minimum weakening of your own position.",
+    author: "C.J.S. Purdy",
+    category: "Chess Theory & Principles",
+    source: "C.J.S. Purdy: His Life, His Games and His Writings by J. Hammond and R. Jamieson (Melbourne, 1982), page 168",
+    sourceUrl: "https://chesshistory.com/winter/extra/purdy.html",
+    verificationStatus: 'verified',
+  }
+]
