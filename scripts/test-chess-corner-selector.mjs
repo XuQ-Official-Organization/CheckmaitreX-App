@@ -17,6 +17,20 @@ const dateModule = { exports: {} }
 new Function('exports', 'require', 'module', dateCompiled)(dateModule.exports, createRequire(import.meta.url), dateModule)
 assert.equal(dateModule.exports.getLocalDateKey(new Date('2026-07-19T16:30:00.000Z')), '2026-07-20', 'Daily date must follow Asia/Manila local midnight')
 assert.equal(dateModule.exports.getLocalDayNumber(new Date(2026, 0, 1)), 0, 'Daily rotation must start on the local calendar epoch')
+process.env.TZ = 'America/New_York'
+const beforeDst = new Date(2026, 2, 8)
+const afterDst = new Date(2026, 2, 9)
+assert.equal(
+  dateModule.exports.getLocalDayNumber(afterDst) - dateModule.exports.getLocalDayNumber(beforeDst),
+  1,
+  'Daily rotation must advance by one across the spring daylight-saving transition'
+)
+assert.equal(
+  dateModule.exports.getLocalDateKey(new Date('2026-03-08T04:30:00.000Z')),
+  '2026-03-07',
+  'Daily date must follow the local calendar before midnight in a DST-observing timezone'
+)
+process.env.TZ = 'Asia/Manila'
 
 let source = readFileSync(root + '/frontend/home/frontend/lib/chessCornerContent.ts', 'utf8')
 const dateImport = /^import \{ getLocalDateKey, getLocalDayNumber \} from ['"].*dailyDate['"]\s*$/m
@@ -55,6 +69,14 @@ const sampleB = getDailyChessCornerContent(new Date(2026, 6, 20))
 assert.deepEqual(sampleA, sampleB, 'Same local date must produce identical content')
 assert.equal(sampleA.historyIsExactDate, true, 'Known FIDE anniversary must be marked exact')
 assert.equal(sampleA.history.monthDay, '07-20', 'Exact anniversary must match the selected calendar date')
+const historyItems = readJson('frontend/home/frontend/data/chess-corner/history.json').items
+for (const event of historyItems.filter((item) => item.monthDay)) {
+  const [month, day] = event.monthDay.split('-').map(Number)
+  const anniversary = new Date(2026, month - 1, day)
+  const selected = getDailyChessCornerContent(anniversary)
+  assert.equal(selected.history.id, event.id, 'Anniversary must be selected on ' + event.monthDay)
+  assert.equal(selected.historyIsExactDate, true, 'Anniversary must be marked exact on ' + event.monthDay)
+}
 const spotlight = getDailyChessCornerContent(new Date(2026, 1, 1))
 assert.equal(spotlight.historyIsExactDate, false, 'Undated history must be labelled as a spotlight')
 console.log('Chess Corner selector behavior tests passed.')
