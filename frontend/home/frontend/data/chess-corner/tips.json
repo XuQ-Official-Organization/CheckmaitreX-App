@@ -3408,6 +3408,86 @@
     {
       "id": "tip-852",
       "text": "Keep a separate collection of endgame positions you failed to convert or defend; revisit them until you can explain the key method without hints."
+    },
+    {
+      "id": "tip-853",
+      "text": "Before committing to a pawn majority on one wing, check whether the opponent can create a passed pawn elsewhere; compare both races rather than counting pawns in isolation."
+    },
+    {
+      "id": "tip-854",
+      "text": "When a file is contested, calculate whether exchanging one pair of rooks gives you access to the file with the remaining rook or leaves the opponent with the only active rook."
+    },
+    {
+      "id": "tip-855",
+      "text": "In a position with hanging pawns, decide whether to advance them, exchange one, or keep them fixed by checking which central squares each choice concedes."
+    },
+    {
+      "id": "tip-856",
+      "text": "Against a kingside fianchetto, distinguish between a direct attack on the king and a long-term attempt to exchange the fianchetto bishop; the plans require different piece coordination."
+    },
+    {
+      "id": "tip-857",
+      "text": "Before accepting a pawn sacrifice, assess whether the extra pawn can be held without losing development, king safety, or control of key squares."
+    },
+    {
+      "id": "tip-858",
+      "text": "When considering a positional exchange sacrifice, identify the concrete compensation: blockade, passed pawns, king exposure, or lasting control of important squares."
+    },
+    {
+      "id": "tip-859",
+      "text": "In a position with an exchange sacrifice for a pawn or two, calculate the opponent's simplest consolidation plan as well as your most active continuation."
+    },
+    {
+      "id": "tip-860",
+      "text": "When both sides have passed pawns, compare their promotion tempos including checks, captures, and whether either king can stop the opposing passer."
+    },
+    {
+      "id": "tip-861",
+      "text": "In a queen-versus-rook-and-minor-piece imbalance, prioritize king safety and coordination; avoid assuming the side with the queen can force progress without concrete targets."
+    },
+    {
+      "id": "tip-862",
+      "text": "When defending against a kingside attack, consider whether a timely queen exchange removes the main attacker without allowing the opponent to improve their pawn structure."
+    },
+    {
+      "id": "tip-863",
+      "text": "Before fixing your opponent's pawn structure, check whether the fixed pawns will become targets you can attack or useful space that restricts your own pieces."
+    },
+    {
+      "id": "tip-864",
+      "text": "When a pawn chain points toward one wing, use that direction as a planning clue, then verify that the centre is stable enough to support a flank operation."
+    },
+    {
+      "id": "tip-865",
+      "text": "In a position with a protected passed pawn, ask whether advancing it increases its strength or releases a square that an enemy piece can occupy."
+    },
+    {
+      "id": "tip-866",
+      "text": "When you have two bishops against bishop and knight, avoid automatic simplification; preserve open diagonals and create play on both wings if the pawn structure permits."
+    },
+    {
+      "id": "tip-867",
+      "text": "When choosing a square for a rook lift, calculate the route and the opponent's tempo-gaining replies; a rook maneuver is useful only if it arrives before the position changes."
+    },
+    {
+      "id": "tip-868",
+      "text": "Before exchanging a pair of minor pieces, identify which side benefits from the remaining bishop or knight and whether the trade changes control of an outpost."
+    },
+    {
+      "id": "tip-869",
+      "text": "When a central pawn is blockaded, decide whether to support its advance, exchange it, or use it as a restraint; do not spend pieces defending a pawn that cannot move."
+    },
+    {
+      "id": "tip-870",
+      "text": "In a position with opposite-coloured bishops and queens still on the board, assess attacking chances before assuming the ending-like bishop imbalance is drawish."
+    },
+    {
+      "id": "tip-871",
+      "text": "When a tactical sequence wins material but leaves your king exposed, calculate the opponent's forcing checks before evaluating the material balance."
+    },
+    {
+      "id": "tip-872",
+      "text": "After a long manoeuvring phase, reassess the position from scratch: pawn breaks, piece routes, and tactical motifs may have changed even if no material was exchanged."
     }
   ]
 }
