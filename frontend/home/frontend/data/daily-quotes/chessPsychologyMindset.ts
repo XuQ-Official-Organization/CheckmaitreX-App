@@ -110,4 +110,14 @@ export const chessPsychologyMindsetQuotes: ChessQuote[] = [
     verificationStatus: 'verified',
     sourceNote: 'Napier records this as Pillsbury’s advice during a conversation at the Thousand Islands tournament in 1897; it is a second-hand recollection.'
   },
+  {
+    "id": 13,
+    "quote": "Castle because you will or because you must; but not because you can.",
+    "author": "Harry Nelson Pillsbury",
+    "category": "Chess Psychology & Mindset",
+    "source": "Napier’s Amenities and Background of Chess-Play, item 18; recollected by W.E. Napier",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/napier.html",
+    "verificationStatus": "verified",
+    "sourceNote": "Napier reports this as Pillsbury’s personal rule for castling; a second-hand recollection."
+  },
 ]
