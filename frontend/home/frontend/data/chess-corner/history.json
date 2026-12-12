@@ -324,6 +324,96 @@
       "detail": "FIDE's historical timeline records the first recognized FIDE World Championship in blitz chess in Rishon LeZion, Israel; Alexander Grischuk won the event.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-037",
+      "monthDay": null,
+      "year": 1886,
+      "title": "Wilhelm Steinitz became the first recognized World Chess Champion",
+      "detail": "Steinitz defeated Johannes Zukertort in the match generally recognized as the first official World Championship match.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-038",
+      "monthDay": null,
+      "year": 1894,
+      "title": "Emanuel Lasker succeeded Wilhelm Steinitz as World Champion",
+      "detail": "Lasker won the title match against Steinitz and began a reign that lasted until 1921.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-039",
+      "monthDay": null,
+      "year": 1921,
+      "title": "José Raúl Capablanca won the World Championship",
+      "detail": "Capablanca defeated Emanuel Lasker in their title match, becoming the third recognized World Champion.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-040",
+      "monthDay": null,
+      "year": 1935,
+      "title": "Max Euwe defeated Alexander Alekhine for the World Championship",
+      "detail": "Euwe's match victory made him the fifth recognized World Champion; Alekhine regained the title in their 1937 return match.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-041",
+      "monthDay": null,
+      "year": 1972,
+      "title": "Bobby Fischer defeated Boris Spassky in Reykjavik",
+      "detail": "Fischer's match victory made him the eleventh recognized World Champion and brought major international attention to chess.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-042",
+      "monthDay": null,
+      "year": 1985,
+      "title": "Garry Kasparov became World Champion",
+      "detail": "Kasparov defeated Anatoly Karpov in their 1985 match and became the thirteenth recognized World Champion.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-043",
+      "monthDay": null,
+      "year": 2000,
+      "title": "Vladimir Kramnik defeated Garry Kasparov in London",
+      "detail": "Kramnik won their match without losing a game and took the classical World Championship title.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-044",
+      "monthDay": null,
+      "year": 2013,
+      "title": "Magnus Carlsen became World Champion",
+      "detail": "Carlsen defeated Viswanathan Anand in Chennai and began a title reign that lasted until 2023.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-045",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Ding Liren won the World Championship title",
+      "detail": "Ding defeated Ian Nepomniachtchi in the rapid tiebreaks of their Astana match to become World Champion.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-046",
+      "monthDay": null,
+      "year": 2024,
+      "title": "Gukesh Dommaraju became the youngest undisputed World Champion",
+      "detail": "Gukesh won the 2024 World Championship match against Ding Liren, succeeding him as champion.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
     }
   ]
 }
