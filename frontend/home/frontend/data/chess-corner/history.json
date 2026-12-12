@@ -306,6 +306,24 @@
       "detail": "The 45th Chess Olympiad was held in Budapest, with record numbers of teams in the open and women's sections.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-035",
+      "monthDay": null,
+      "year": 1988,
+      "title": "FIDE recognized a World Championship in rapid chess",
+      "detail": "FIDE's historical record identifies 1988 as the year of the first recognized FIDE World Championship in rapid chess, held in Mazatlan, Mexico, and won by Anatoly Karpov.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-036",
+      "monthDay": null,
+      "year": 2006,
+      "title": "FIDE held its first recognized World Championship in blitz chess",
+      "detail": "FIDE's historical timeline records the first recognized FIDE World Championship in blitz chess in Rishon LeZion, Israel; Alexander Grischuk won the event.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
     }
   ]
 }
