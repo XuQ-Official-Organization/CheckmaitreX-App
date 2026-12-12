@@ -630,7 +630,7 @@ function RatingIcon({ name }: { name: string }) {
         </div>
       </section>
 
-      <div className="cx-discovery-grid">
+      <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
         <section className="cx-discovery-card cx-tournaments" aria-labelledby="cx-tournaments-title">
           <div className="cx-section-heading">
             <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id="cx-tournaments-title">Upcoming Tournaments</h2></div>
