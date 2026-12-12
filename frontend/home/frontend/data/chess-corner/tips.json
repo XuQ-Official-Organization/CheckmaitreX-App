@@ -1628,6 +1628,38 @@
     {
       "id": "tip-407",
       "text": "Before capturing a central pawn, calculate the opponent's recapture and whether the capture opens a useful file or diagonal for them."
+    },
+    {
+      "id": "tip-408",
+      "text": "Before trading your active bishop, compare its current targets with the opponent's worst-placed piece; an exchange can relieve their position."
+    },
+    {
+      "id": "tip-409",
+      "text": "When a pawn break looks attractive, calculate the resulting exchanges and identify which side benefits from the new open file."
+    },
+    {
+      "id": "tip-410",
+      "text": "In a position with opposite-coloured bishops, look for ways to create threats on both wings; the defender may struggle to cover both."
+    },
+    {
+      "id": "tip-411",
+      "text": "If you are ahead in development, open the position only when your pieces can use the lines before your opponent catches up."
+    },
+    {
+      "id": "tip-412",
+      "text": "When choosing between two recaptures, compare the resulting pawn structure and piece activity—not just material equality."
+    },
+    {
+      "id": "tip-413",
+      "text": "Before advancing a rook pawn to chase a bishop or knight, check whether the move leaves a lasting weakness near your king."
+    },
+    {
+      "id": "tip-414",
+      "text": "If your attack stalls, improve the piece that contributes least before committing another pawn; extra attackers matter only when they can join."
+    },
+    {
+      "id": "tip-415",
+      "text": "In a time scramble, keep the position's main threat in view and prefer sound moves you can verify over speculative complications."
     }
   ]
 }
