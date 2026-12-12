@@ -1708,6 +1708,26 @@
     {
       "id": "tip-427",
       "text": "When defending a backward pawn, coordinate pieces to control its advance square and seek a timely freeing break rather than passive protection alone."
+    },
+    {
+      "id": "tip-428",
+      "text": "Before playing a forcing move, check whether it improves your position after the opponent's best reply; a check or capture is not automatically useful."
+    },
+    {
+      "id": "tip-429",
+      "text": "When a rook enters the seventh rank, look for concrete targets and mating threats, but keep an escape route for the rook."
+    },
+    {
+      "id": "tip-430",
+      "text": "In opposite-coloured bishop endgames, create threats on both wings when possible; the defending bishop may be unable to cover both fronts."
+    },
+    {
+      "id": "tip-431",
+      "text": "When calculating a pawn break, include the resulting open files and diagonals in your evaluation, not just the immediate pawn exchanges."
+    },
+    {
+      "id": "tip-432",
+      "text": "If you are materially ahead, identify the opponent's most active piece and consider exchanging or restricting it before collecting extra pawns."
     }
   ]
 }
