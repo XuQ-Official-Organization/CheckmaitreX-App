@@ -2763,3 +2763,59 @@
   line-height: 1.4;
   font-weight: 500;
 }
+
+
+/* CHESS WORLD TODAY */
+.cx-home .cx-news-section { margin-top: 30px; }
+.cx-home .cx-news-heading { margin-bottom: 16px; }
+.cx-home .cx-news-subtitle { margin: 6px 0 0; color: var(--cx-muted); font-size: 11px; line-height: 1.45; }
+.cx-home .cx-news-hint { flex-shrink: 0; color: var(--cx-muted); font-size: 10px; font-weight: 650; white-space: nowrap; }
+.cx-home .cx-news-track {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain; outline-offset: 4px;
+}
+.cx-home .cx-news-track::-webkit-scrollbar { display: none; }
+.cx-home .cx-news-card {
+  position: relative; display: flex; flex: 0 0 100%; min-width: 0; min-height: 245px;
+  overflow: hidden; scroll-snap-align: start; border: 1px solid rgba(217,180,91,.25);
+  border-radius: 17px; padding: 25px 27px;
+  background: radial-gradient(circle at 100% 0%, rgba(217,180,91,.13), transparent 54%), var(--cx-surface);
+}
+.cx-home .cx-news-card-copy { position: relative; z-index: 1; display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; min-width: 0; }
+.cx-home .cx-news-card-topline { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.cx-home .cx-news-category { color: var(--cx-gold); font-size: 9px; font-weight: 800; letter-spacing: 1.25px; }
+.cx-home .cx-news-preview-label { border: 1px solid var(--cx-border); border-radius: 999px; padding: 4px 7px; color: var(--cx-muted); font-size: 8px; font-weight: 750; letter-spacing: .8px; }
+.cx-home .cx-news-card h3 { max-width: 690px; margin: 21px 0 9px; color: var(--cx-text); font-size: clamp(20px,2.5vw,28px); font-weight: 720; line-height: 1.22; letter-spacing: -.65px; }
+.cx-home .cx-news-card p { max-width: 690px; margin: 0; color: var(--cx-muted); font-size: 12px; line-height: 1.65; }
+.cx-home .cx-news-card-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 20px; }
+.cx-home .cx-news-author-line { width: 3px; height: 25px; border-radius: 5px; background: var(--cx-gold); }
+.cx-home .cx-news-card-footer strong { color: var(--cx-gold-light); font-size: 9px; font-weight: 750; letter-spacing: .8px; }
+.cx-home .cx-news-art {
+  position: relative; display: grid; flex: 0 0 30%; min-width: 125px; place-items: center;
+  align-self: stretch; margin: -25px -27px -25px 18px; overflow: hidden;
+  border-left: 1px solid rgba(217,180,91,.12);
+  background: linear-gradient(145deg, rgba(217,180,91,.09), rgba(217,180,91,.015));
+}
+.cx-home .cx-news-art-grid {
+  position: absolute; inset: 0; opacity: .25;
+  background-image: linear-gradient(rgba(217,180,91,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(217,180,91,.15) 1px,transparent 1px);
+  background-size: 27px 27px; mask-image: linear-gradient(135deg,transparent,#000);
+}
+.cx-home .cx-news-art-piece { position: relative; z-index: 1; color: var(--cx-gold); font-family: Georgia,serif; font-size: clamp(78px,11vw,130px); line-height: 1; text-shadow: 0 10px 32px rgba(0,0,0,.24); }
+.cx-home .cx-news-art-mark { position: absolute; right: 14px; bottom: 10px; color: rgba(217,180,91,.22); font-size: 40px; font-weight: 850; letter-spacing: -3px; }
+.cx-home .cx-news-art-icon { position: absolute; top: 17px; right: 17px; color: var(--cx-gold); opacity: .75; }
+.cx-home .cx-news-indicators { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 13px; }
+.cx-home .cx-news-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: var(--cx-border); cursor: pointer; transition: width .2s ease,background .2s ease; }
+.cx-home .cx-news-dot.active { width: 21px; background: var(--cx-gold); }
+@media (max-width: 600px) {
+  .cx-home .cx-news-heading { align-items: flex-end; gap: 8px; }
+  .cx-home .cx-news-hint { max-width: 105px; white-space: normal; text-align: right; line-height: 1.4; }
+  .cx-home .cx-news-card { min-height: 255px; padding: 21px 18px; }
+  .cx-home .cx-news-card h3 { max-width: 100%; margin-top: 18px; font-size: 20px; }
+  .cx-home .cx-news-card p { max-width: 100%; font-size: 11px; }
+  .cx-home .cx-news-art { flex-basis: 25%; min-width: 78px; margin: -21px -18px -21px 9px; }
+  .cx-home .cx-news-art-piece { font-size: 76px; }
+  .cx-home .cx-news-art-icon { top: 12px; right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .cx-home .cx-news-track { scroll-behavior: auto; } }
