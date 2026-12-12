@@ -132,6 +132,6 @@ export const chessStrategyCalculationsQuotes: ChessQuote[] = [
     source: 'Napier’s Amenities and Background of Chess-Play, item 3',
     sourceUrl: 'https://www.chesshistory.com/winter/extra/napier.html',
     verificationStatus: 'verified',
-    sourceNote: 'Napier's own observation on the difference between theoretical testing and practical over-the-board play.'
+    sourceNote: 'Napier’s own observation on the difference between theoretical testing and practical over-the-board play.'
   },
 ]
