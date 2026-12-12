@@ -1503,6 +1503,33 @@
       "detail": "The first-ever Olympiad for players with disabilities took place in Belgrade, with 26 national teams participating.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-168",
+      "monthDay": null,
+      "year": 1984,
+      "title": "The Thessaloniki Chess Olympiad featured 88 teams",
+      "detail": "The 26th Olympiad in Thessaloniki in 1984 included 88 teams, before the event exceeded 100 teams in 1986.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 28th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-28th-chess-olympiad"
+    },
+    {
+      "id": "history-169",
+      "monthDay": null,
+      "year": 1988,
+      "title": "The Soviet Union dominated the open section of the Thessaloniki Olympiad",
+      "detail": "The Soviet team won the 1988 Olympiad open section by six points, with world champions Kasparov and Karpov on the top boards.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 28th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-28th-chess-olympiad"
+    },
+    {
+      "id": "history-170",
+      "monthDay": null,
+      "year": 1992,
+      "title": "The Manila Olympiad featured former Soviet republics as independent teams",
+      "detail": "Twelve of the fifteen former Soviet republics competed independently in Manila; Russia won the open section.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 30th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-30th-chess-olympiad"
     }
   ]
 }
