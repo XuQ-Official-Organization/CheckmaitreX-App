@@ -267,6 +267,22 @@ function RatingIcon({ name }: { name: string }) {
 
   useEffect(() => {
     const interval = window.setInterval(() => {
+      const track = newsTrackRef.current
+      if (!track || featuredChessNews.length < 2 || document.visibilityState !== 'visible' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        Date.now() < newsAutoScrollPauseUntilRef.current) return
+      const cards = Array.from(track.children) as HTMLElement[]
+      if (cards.length < 2) return
+      const nextIndex = (newsIndex + 1) % cards.length
+      const nextCard = cards[nextIndex]
+      track.scrollTo({ left: nextCard.offsetLeft - track.offsetLeft, behavior: 'smooth' })
+      setNewsIndex(nextIndex)
+    }, 6500)
+    return () => window.clearInterval(interval)
+  }, [newsIndex])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
       const track = chessCornerTrackRef.current
       if (
         !track ||
