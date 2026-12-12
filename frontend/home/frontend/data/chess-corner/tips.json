@@ -2048,6 +2048,86 @@
     {
       "id": "tip-512",
       "text": "After a forcing sequence, reassess whose pieces are active and which king is safer before deciding whether to continue attacking or switch to consolidation."
+    },
+    {
+      "id": "tip-513",
+      "text": "When defending against a pawn storm, consider whether a timely central break can punish the advancing pawns before they reach your king; do not assume every flank pawn must be met by another pawn."
+    },
+    {
+      "id": "tip-514",
+      "text": "If your rook is passive behind your own pawns, look for a pawn exchange that opens a file or rank; activity may be worth more than preserving a small structural advantage."
+    },
+    {
+      "id": "tip-515",
+      "text": "In a knight ending, compare the knights' routes to the key squares and count how many tempi each needs to reach them before committing to a pawn race."
+    },
+    {
+      "id": "tip-516",
+      "text": "Before allowing an isolated passed pawn, check whether it can be blockaded safely and whether the blockading piece will become vulnerable to a pawn break."
+    },
+    {
+      "id": "tip-517",
+      "text": "When your opponent threatens a discovered attack, move the attacked piece only after checking whether the line-opening move also exposes a more valuable target."
+    },
+    {
+      "id": "tip-518",
+      "text": "If you have two bishops, avoid locking both behind your own pawns; create at least one useful diagonal before the opponent establishes a permanent blockade."
+    },
+    {
+      "id": "tip-519",
+      "text": "When exchanging into an endgame, count not only pawns but also the number of pawn islands and the king's distance from each weakness."
+    },
+    {
+      "id": "tip-520",
+      "text": "If a queen is attacking several targets, test whether a forcing tempo can make it choose between them; adding a defender to every target may leave your pieces passive."
+    },
+    {
+      "id": "tip-521",
+      "text": "In a rook-and-pawn ending, check whether the defending king can reach the checking side of the pawn before advancing it; king placement can decide whether the rook has time to help."
+    },
+    {
+      "id": "tip-522",
+      "text": "When an enemy bishop controls a long diagonal, consider whether a pawn move can close the diagonal without creating a permanent weakness on the squares behind it."
+    },
+    {
+      "id": "tip-523",
+      "text": "Before sacrificing a pawn for development, identify the concrete gain in tempi and the square or file your pieces will occupy; activity alone must be sufficient to justify the material."
+    },
+    {
+      "id": "tip-524",
+      "text": "If your opponent's king is cut off from the centre in a pawn ending, use your king to seize opposition or an entry square before creating a distant passed pawn."
+    },
+    {
+      "id": "tip-525",
+      "text": "When a rook is defending a back-rank weakness, check whether moving it creates a mating threat or allows an invasion; solve the back-rank problem before chasing material."
+    },
+    {
+      "id": "tip-526",
+      "text": "In a closed position, reroute pieces through stable squares rather than forcing exchanges that open lines for the opponent's better-placed pieces."
+    },
+    {
+      "id": "tip-527",
+      "text": "When you have a queenside majority, prepare the pawn advance with king or piece support so the opponent cannot blockade the passer on its first useful square."
+    },
+    {
+      "id": "tip-528",
+      "text": "If your opponent offers a minor-piece exchange, compare the remaining pieces' access to both wings; the side with targets on both sides often benefits from the more mobile bishop."
+    },
+    {
+      "id": "tip-529",
+      "text": "Before pushing a pawn that protects a piece, check whether the pawn's move uncovers an attack on another piece or weakens the square the protected piece may need to retreat to."
+    },
+    {
+      "id": "tip-530",
+      "text": "When defending a worse endgame, keep the rook active and seek checks from the side or behind; passive pawn guarding can allow the enemy king to penetrate."
+    },
+    {
+      "id": "tip-531",
+      "text": "If you can force a favourable pawn structure, verify that your pieces can occupy the resulting weak squares before making the exchange that creates them."
+    },
+    {
+      "id": "tip-532",
+      "text": "At a critical moment, compare the opponent's most forcing reply to your quiet improving move; a positional plan is sound only if it survives the immediate tactical test."
     }
   ]
 }
