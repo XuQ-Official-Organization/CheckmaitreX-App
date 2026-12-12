@@ -55,4 +55,4 @@ The existing Daily Chess Quote and Daily Chess Challenge remain separate and mus
 
 ## Current reviewed inventory
 
-The content expansion branch currently contains 228 facts, 369 tips, and 167 historical entries. The added history spotlights are year-based and intentionally have no fabricated month/day. Continue expansion in reviewed batches; do not label a library as a full-year cycle until it contains at least 365 approved unique entries.
+The content expansion branch currently contains 240 facts, 369 tips, and 170 historical entries. The added history spotlights are year-based and intentionally have no fabricated month/day. Continue expansion in reviewed batches; do not label a library as a full-year cycle until it contains at least 365 approved unique entries.
