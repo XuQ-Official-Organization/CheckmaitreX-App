@@ -1516,6 +1516,46 @@
     {
       "id": "tip-379",
       "text": "Against a flank attack, consider whether a central break can open lines while the opponent's pieces are committed to the wing."
+    },
+    {
+      "id": "tip-380",
+      "text": "Before launching a kingside pawn storm, check whether your own king will lose pawn cover or open files."
+    },
+    {
+      "id": "tip-381",
+      "text": "When choosing a minor-piece exchange, compare the resulting pawn structure and the activity of the remaining pieces, not just the piece values."
+    },
+    {
+      "id": "tip-382",
+      "text": "If you can create a passed pawn, calculate whether the opponent can blockade it before committing to the pawn advance."
+    },
+    {
+      "id": "tip-383",
+      "text": "In rook-and-pawn endings, place your rook behind a passed pawn when that placement gives it activity and supports promotion."
+    },
+    {
+      "id": "tip-384",
+      "text": "When your opponent has a weak square, consider whether you can occupy it with a piece that cannot easily be driven away."
+    },
+    {
+      "id": "tip-385",
+      "text": "Do not automatically recapture toward the centre; first check whether the recapture opens a file, creates a target, or allows a tactical reply."
+    },
+    {
+      "id": "tip-386",
+      "text": "When you are under pressure, look for a forcing exchange or a counter-threat that reduces the opponent's attacking options."
+    },
+    {
+      "id": "tip-387",
+      "text": "Before exchanging queens, assess whether the resulting endgame is actually easier to defend and whether your king can become active."
+    },
+    {
+      "id": "tip-388",
+      "text": "In a closed position, improve your worst-placed piece and prepare a pawn break rather than forcing an attack through blocked lines."
+    },
+    {
+      "id": "tip-389",
+      "text": "At a decision point, compare the opponent's strongest reply to each candidate move before spending time on attractive but non-forcing ideas."
     }
   ]
 }
