@@ -110,7 +110,7 @@ export const chessPsychologyMindsetQuotes: ChessQuote[] = [
     "verificationStatus": "verified",
     "sourceNote": "Short excerpt from a contemporaneous report of Alekhine’s interview."  },
   {
-    id: 12,
+    id: 13,
     quote: "A chess optimist is one who thinks he will never do anything as stupid again.",
     author: "D.J. Morgan",
     category: "Chess Psychology & Mindset",
