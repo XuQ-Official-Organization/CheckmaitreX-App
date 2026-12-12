@@ -402,6 +402,114 @@
       "text": "In standard chess, a promoted pawn becomes a queen, rook, bishop, or knight; it cannot remain a pawn or become a king.",
       "sourceTitle": "FIDE Laws of Chess (2023)",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-068",
+      "text": "A position counts as the same position for repetition only when the same player has the move, the same kinds and colours of pieces occupy the same squares, and the possible moves are the same.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-069",
+      "text": "Castling rights are lost when the king moves, even if the king later returns to its starting square.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-070",
+      "text": "Castling rights are also lost for a rook after that rook has moved; returning it to its original square does not restore the right.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-071",
+      "text": "A player cannot claim a threefold-repetition draw merely because the same moves were played; the resulting positions and available moves must meet the repetition rule.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-072",
+      "text": "A player may claim a draw when the same position is about to occur for the third time, provided the claim is made using the procedure in the Laws.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-073",
+      "text": "Under FIDE rules, five occurrences of the same position result in an automatic draw.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-074",
+      "text": "Under the 75-move rule, the game is automatically drawn after 75 moves by each player without a pawn move or capture, unless the last move checkmates.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-075",
+      "text": "A dead position is drawn because neither player can checkmate by any possible series of legal moves, not simply because one side has too little material to win.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-076",
+      "text": "A lone king against a lone king is a dead position because checkmate is impossible.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-077",
+      "text": "A king and bishop against a lone king cannot produce checkmate, so the position is dead under the Laws of Chess.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-078",
+      "text": "A king and knight against a lone king cannot produce checkmate, so the position is dead under the Laws of Chess.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-079",
+      "text": "If a player's flag falls but the opponent cannot possibly checkmate by any legal sequence, the game is drawn rather than won on time.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-080",
+      "text": "The FIDE Laws define a position by the placement of pieces, the player to move, and relevant move possibilities such as castling and en passant rights.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-081",
+      "text": "An en passant capture can change whether two otherwise identical-looking board arrangements count as the same position for repetition.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-082",
+      "text": "The official FIDE Chess Museum records the 1989 Nikolić–Arsović game as the longest official chess game, ending in a draw after 269 moves.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-083",
+      "text": "The FIDE Chess Museum notes that the theoretical number of possible chess games is estimated at about 10^120, far beyond the estimated number of electrons in the universe.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-084",
+      "text": "The FIDE Chess Museum credits Otto Blathy with composing a chess problem whose solution is mate in 290 moves.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-085",
+      "text": "The FIDE Chess Museum records that the first recognized FIDE World Championship in rapid chess took place in Mazatlan in 1988 and was won by Anatoly Karpov.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
     }
   ]
 }
