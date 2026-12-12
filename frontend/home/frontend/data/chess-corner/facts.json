@@ -510,6 +510,96 @@
       "text": "The FIDE Chess Museum records that the first recognized FIDE World Championship in rapid chess took place in Mazatlan in 1988 and was won by Anatoly Karpov.",
       "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
       "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-086",
+      "text": "The FIDE Chess Museum records more than 122 million possible knight's tours on the chessboard.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-087",
+      "text": "From the standard starting position, the FIDE Chess Museum lists eight ways to give checkmate in two moves.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-088",
+      "text": "The FIDE Chess Museum lists 355 ways to give checkmate in three moves from the standard starting position.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-089",
+      "text": "A historical form of castling used two separate moves, with the rook moved before the king, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-090",
+      "text": "The FIDE Chess Museum records a 1966 game in which castling occurred as late as move 46.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-091",
+      "text": "Emanuel Lasker held the World Chess Championship for 26 years and 337 days, according to the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "fact-092",
+      "text": "Under FIDE rules, a draw claim based on repetition must be made by the player whose turn it is, following the prescribed procedure.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-093",
+      "text": "Castling is a king move: the king moves two squares toward the rook, while the rook moves to the square the king crossed.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-094",
+      "text": "A rook that has been captured cannot be used to castle, and the loss of the relevant rook removes that castling possibility.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-095",
+      "text": "A draw by agreement requires both players to agree; one player cannot unilaterally declare a draw.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-096",
+      "text": "A player may not stop the clock simply because they believe an opponent has made an illegal move; the arbiter and competition procedure govern the correction.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-097",
+      "text": "In standard FIDE play, a player who makes an illegal move and presses the clock can incur a time penalty under the applicable competition rules.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-098",
+      "text": "An arbiter is responsible for ensuring that the Laws of Chess are observed and for acting in the interests of fair play.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-099",
+      "text": "Chess notation identifies each square by a file letter from a to h and a rank number from 1 to 8.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-100",
+      "text": "The symbols + and # are commonly used in algebraic notation to indicate check and checkmate respectively.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
