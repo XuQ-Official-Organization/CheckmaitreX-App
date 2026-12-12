@@ -123,7 +123,7 @@ export const chessPhilosophyQuotes: ChessQuote[] = [
     "sourceUrl": "https://www.chesshistory.com/winter/extra/quotations.html",
     "verificationStatus": "verified"  },
   {
-    id: 13,
+    id: 14,
     quote: "A game consists essentially of a quest, a con-quest and an in-quest.",
     author: 'D.J. Morgan',
     category: 'Chess Philosophy',
