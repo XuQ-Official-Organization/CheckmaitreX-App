@@ -2448,3 +2448,91 @@
     transition: none;
   }
 }
+
+
+/* Chess Corner carousel: one full card per viewport, matching Daily Inspiration. */
+.cx-home .cx-chess-corner-track {
+  gap: 0;
+  padding: 0 0 12px;
+  scroll-padding-inline: 0;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote,
+.cx-home .cx-chess-corner-track > .cx-corner-card {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote {
+  height: 300px;
+  min-height: 300px;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-card,
+.cx-home .cx-chess-corner-track > .cx-corner-card {
+  box-sizing: border-box;
+  height: 300px;
+  min-height: 300px;
+  max-height: 300px;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+.cx-home .cx-corner-card-copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.cx-home .cx-corner-card-copy > strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-chess-corner-track {
+    gap: 0;
+    padding-bottom: 10px;
+  }
+
+  .cx-home .cx-chess-corner-track > .cx-daily-quote,
+  .cx-home .cx-chess-corner-track > .cx-corner-card {
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .cx-home .cx-chess-corner-track > .cx-daily-quote,
+  .cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-card,
+  .cx-home .cx-chess-corner-track > .cx-corner-card {
+    height: 280px;
+    min-height: 280px;
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cx-home .cx-chess-corner-track > .cx-daily-quote,
+  .cx-home .cx-chess-corner-track > .cx-corner-card {
+    flex-basis: 100%;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+}
