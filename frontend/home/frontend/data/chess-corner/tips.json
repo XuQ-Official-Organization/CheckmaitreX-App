@@ -2368,6 +2368,86 @@
     {
       "id": "tip-592",
       "text": "After a pawn break changes the centre, reassess king safety immediately; open lines can make a previously safe king the most urgent feature of the position."
+    },
+    {
+      "id": "tip-593",
+      "text": "When your opponent has a bishop pair, consider fixing pawns on the colour of one bishop only if the resulting dark- or light-square weaknesses can be defended; otherwise you may create targets for the other bishop."
+    },
+    {
+      "id": "tip-594",
+      "text": "Before exchanging a knight for a bishop, assess whether the position is open or closed and which side has useful outposts; the general piece-value rule is less important than the specific structure."
+    },
+    {
+      "id": "tip-595",
+      "text": "If a rook is trapped by its own pawns, identify the pawn break that opens a route for it and calculate whether the opponent can exploit the temporary weakness created by that break."
+    },
+    {
+      "id": "tip-596",
+      "text": "When your opponent threatens to exchange your active bishop, consider whether moving it to a less obvious diagonal preserves its influence better than accepting a passive recapture."
+    },
+    {
+      "id": "tip-597",
+      "text": "In a queenless middlegame, do not assume king safety is settled; open files and active minor pieces can still create mating threats against an exposed king."
+    },
+    {
+      "id": "tip-598",
+      "text": "Before accepting doubled pawns, check whether the open file or central control you gain compensates for the long-term targets; the structure must be evaluated with piece activity."
+    },
+    {
+      "id": "tip-599",
+      "text": "When a rook is attacking a pawn from behind, consider whether the defending king can approach the pawn; rook activity and king access should be calculated together."
+    },
+    {
+      "id": "tip-600",
+      "text": "If your opponent controls a colour complex, exchange the piece that maintains that control only when your remaining pieces can occupy or challenge the weakened squares."
+    },
+    {
+      "id": "tip-601",
+      "text": "Before pushing a pawn to attack a piece, calculate whether the opponent can advance past it, exchange it, or use the square it abandons as an outpost."
+    },
+    {
+      "id": "tip-602",
+      "text": "When you have a bishop against a knight and pawns exist on both wings, test whether the bishop can create a second target before the knight reaches the first one."
+    },
+    {
+      "id": "tip-603",
+      "text": "In a closed centre, prepare a flank attack by improving the pieces that will use the opened files; pawn advances alone do not create an effective attack."
+    },
+    {
+      "id": "tip-604",
+      "text": "If a pawn is blockaded on a dark square, consider whether exchanging the opponent's dark-squared bishop would remove the blockader's support or make the blockade stronger."
+    },
+    {
+      "id": "tip-605",
+      "text": "Before exchanging into a minor-piece ending, compare the number of pawn islands and the location of the kings; a small structural edge may be irrelevant if the opponent's king is more active."
+    },
+    {
+      "id": "tip-606",
+      "text": "When defending against a rook invasion, look for a way to challenge the invading rook with tempo rather than spending several moves guarding every attacked pawn."
+    },
+    {
+      "id": "tip-607",
+      "text": "If your opponent has a protected passed pawn, identify whether you can blockade it with a piece and create counterplay elsewhere before committing your king to stopping it."
+    },
+    {
+      "id": "tip-608",
+      "text": "Before opening the centre while your king is uncastled, calculate forcing checks and captures; development advantage matters only if the lines do not expose your king first."
+    },
+    {
+      "id": "tip-609",
+      "text": "When your opponent's pieces are coordinated on one wing, consider a central exchange that changes the pawn structure and makes their pieces lose time transferring to the other side."
+    },
+    {
+      "id": "tip-610",
+      "text": "In a rook-and-minor-piece ending, coordinate the rook with the minor piece against a fixed target; avoid allowing the rook to become tied to passive pawn defence."
+    },
+    {
+      "id": "tip-611",
+      "text": "If you can exchange your opponent's only active piece, check whether the resulting position is still favourable after their remaining pieces become easier to coordinate."
+    },
+    {
+      "id": "tip-612",
+      "text": "After choosing a plan, identify the opponent's most useful freeing move and decide how you will prevent it; a plan is incomplete if it ignores the opponent's main source of counterplay."
     }
   ]
 }
