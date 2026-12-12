@@ -59,16 +59,35 @@ function selectByDay<T>(items: T[], dayNumber: number, offset = 0): T {
 export function getDailyChessCornerContent(date = new Date()) {
   const dayNumber = getLocalDayNumber(date)
   const monthDay = localDateKey(date).slice(5)
-  const datedHistory = history.items.filter((item) => item.monthDay === monthDay)
-  const historyEvent = datedHistory.length
-    ? selectByDay(datedHistory, dayNumber)
-    : selectByDay(history.items, dayNumber, 2)
+  const historyCycleLength = history.items.length
+  const historyCycleStart = Math.floor(dayNumber / historyCycleLength) * historyCycleLength
+  const historyCycleSlot = dayNumber - historyCycleStart
+  const historyOrder = history.items.map((_, index) =>
+    (historyCycleStart + index + 2) % historyCycleLength
+  )
+
+  // Keep anniversary entries inside the cycle's permutation: move the
+  // matching event into today's slot instead of overriding the daily sequence.
+  for (let slot = 0; slot < historyCycleLength; slot += 1) {
+    const calendarDate = new Date(ROTATION_EPOCH + (historyCycleStart + slot) * 86_400_000)
+    const calendarMonthDay = `${String(calendarDate.getUTCMonth() + 1).padStart(2, '0')}-${String(calendarDate.getUTCDate()).padStart(2, '0')}`
+    const anniversaryIndex = history.items.findIndex((item) => item.monthDay === calendarMonthDay)
+    if (anniversaryIndex < 0) continue
+
+    const currentSlot = historyOrder.indexOf(anniversaryIndex)
+    if (currentSlot !== slot) {
+      ;[historyOrder[slot], historyOrder[currentSlot]] = [historyOrder[currentSlot], historyOrder[slot]]
+    }
+  }
+
+  const historyEvent = history.items[historyOrder[historyCycleSlot]]
+  const historyIsExactDate = historyEvent.monthDay === monthDay
 
   return {
     dateKey: localDateKey(date),
     fact: selectByDay(facts.items, dayNumber),
     tip: selectByDay(tips.items, dayNumber, 3),
     history: historyEvent,
-    historyIsExactDate: datedHistory.length > 0,
+    historyIsExactDate,
   }
 }
