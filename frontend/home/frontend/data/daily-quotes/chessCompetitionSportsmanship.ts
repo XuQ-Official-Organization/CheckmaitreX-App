@@ -133,4 +133,14 @@ export const chessCompetitionSportsmanshipQuotes: ChessQuote[] = [
     "verificationStatus": "verified",
     "sourceNote": "Abrahams’ discussion of a psychological trap and the practical assumption that an opponent will find the best reply."
   },
+  {
+    id: 14,
+    quote: 'There is nothing nobler or more intellectual in sport than chess. It calls out qualities of character – of the heart as well as the head.',
+    author: 'Harry Nelson Pillsbury',
+    category: 'Chess Competition & Sportsmanship',
+    source: 'Interview with the New York Tribune, 29 September 1895, page 15; reproduced by Edward Winter',
+    sourceUrl: 'https://www.chesshistory.com/winter/extra/pillsbury1.html',
+    verificationStatus: 'verified',
+    sourceNote: 'Historical newspaper interview; wording is preserved from the reproduced contemporary text.',
+  },
 ]
