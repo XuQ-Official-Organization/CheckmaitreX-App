@@ -40,6 +40,126 @@
     {
       "id": "tip-010",
       "text": "In rook endgames, activity matters: look for checks, passed-pawn support, and ways to activate your rook."
+    },
+    {
+      "id": "tip-011",
+      "text": "After your opponent moves, pause and ask: what changed, what is attacked, and what became undefended?"
+    },
+    {
+      "id": "tip-012",
+      "text": "On every turn, scan forcing moves in this order: checks, captures, then direct threats."
+    },
+    {
+      "id": "tip-013",
+      "text": "Before launching an attack, make sure your own king is safe and your pieces can join the action."
+    },
+    {
+      "id": "tip-014",
+      "text": "Develop knights and bishops before moving the same piece repeatedly without a concrete reason."
+    },
+    {
+      "id": "tip-015",
+      "text": "Castle when it improves king safety and connects your rooks; do not treat castling as an automatic move."
+    },
+    {
+      "id": "tip-016",
+      "text": "Do not bring your queen out early unless there is a clear tactical reason and you can avoid losing tempi."
+    },
+    {
+      "id": "tip-017",
+      "text": "When you see a loose piece, check whether it is genuinely capturable or protected by a tactical resource."
+    },
+    {
+      "id": "tip-018",
+      "text": "Look for overloaded defenders: one piece may be protecting two important targets at once."
+    },
+    {
+      "id": "tip-019",
+      "text": "Use pins to restrict enemy pieces, but verify whether the pinned piece can legally move or be tactically defended."
+    },
+    {
+      "id": "tip-020",
+      "text": "A fork works best when one move attacks two or more valuable targets and your opponent cannot save them all."
+    },
+    {
+      "id": "tip-021",
+      "text": "When calculating a combination, identify the opponent's strongest reply rather than the move you hope they play."
+    },
+    {
+      "id": "tip-022",
+      "text": "Count attackers and defenders before exchanging on a contested square."
+    },
+    {
+      "id": "tip-023",
+      "text": "Improve your worst-placed piece before starting a pawn advance that creates new weaknesses."
+    },
+    {
+      "id": "tip-024",
+      "text": "Use open files for rooks and try to occupy them with tempo when possible."
+    },
+    {
+      "id": "tip-025",
+      "text": "Place knights on stable outposts where enemy pawns cannot easily drive them away."
+    },
+    {
+      "id": "tip-026",
+      "text": "Do not push pawns simply to gain space; consider the squares and diagonals you weaken behind them."
+    },
+    {
+      "id": "tip-027",
+      "text": "In opposite-side castling positions, calculate king safety carefully before beginning a pawn storm."
+    },
+    {
+      "id": "tip-028",
+      "text": "When ahead in material, reduce counterplay and avoid unnecessary complications unless calculation supports them."
+    },
+    {
+      "id": "tip-029",
+      "text": "When behind, keep pieces active and look for practical chances instead of trading everything automatically."
+    },
+    {
+      "id": "tip-030",
+      "text": "In king-and-pawn endings, calculate the king route and opposition before pushing the pawn."
+    },
+    {
+      "id": "tip-031",
+      "text": "Activate your king in the endgame; it becomes a strong fighting piece when queens and many pieces are gone."
+    },
+    {
+      "id": "tip-032",
+      "text": "Passed pawns are valuable, but support them with your king or pieces before advancing too far."
+    },
+    {
+      "id": "tip-033",
+      "text": "Rooks usually belong behind passed pawns, whether they are your own or your opponent's."
+    },
+    {
+      "id": "tip-034",
+      "text": "Before trading pieces, ask whose position benefits from the simplified structure."
+    },
+    {
+      "id": "tip-035",
+      "text": "Study your losses by finding the earliest critical decision, not just the final blunder."
+    },
+    {
+      "id": "tip-036",
+      "text": "After each game, write down one recurring mistake and one practical adjustment for your next session."
+    },
+    {
+      "id": "tip-037",
+      "text": "Use a candidate-move list: identify two or three sensible moves, then compare their concrete consequences."
+    },
+    {
+      "id": "tip-038",
+      "text": "Watch for zwischenzug moves: an intermediate check or threat may be stronger than the expected recapture."
+    },
+    {
+      "id": "tip-039",
+      "text": "Do not automatically recapture; first check whether an intermediate tactic changes the position."
+    },
+    {
+      "id": "tip-040",
+      "text": "At a tournament, manage your clock by spending time on critical positions rather than every routine move."
     }
   ]
 }
