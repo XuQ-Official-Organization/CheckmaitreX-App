@@ -28,15 +28,16 @@ const libraries = [
 const start = new Date(2026, 0, 1)
 for (const [key, field, length] of libraries) {
   const seen = new Set()
-  for (let day = 0; day < length; day += 1) {
+  for (let day = 0; day < length * 5; day += 1) {
+    if (day % length === 0) seen.clear()
     const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + day)
     const item = getDailyChessCornerContent(date)[field]
     assert.ok(item && item.id, key + ' selector returned no item on ' + date.toDateString())
     assert.ok(!seen.has(item.id), key + ' repeated ' + item.id + ' before exhausting ' + length + ' entries')
     seen.add(item.id)
   }
-  assert.equal(seen.size, length, key + ' did not serve every entry in one full cycle')
-  console.log('✓ ' + key + ': ' + length + ' unique daily selections before repeat')
+  assert.equal(seen.size, length, key + ' did not serve every entry in the final full cycle')
+  console.log('✓ ' + key + ': five cycles checked; ' + length + ' unique daily selections per cycle')
 }
 const sampleA = getDailyChessCornerContent(new Date(2026, 6, 20))
 const sampleB = getDailyChessCornerContent(new Date(2026, 6, 20))
