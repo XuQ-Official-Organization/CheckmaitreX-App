@@ -298,5 +298,14 @@ export const chessHistoryLegacyQuotes: ChessQuote[] = [
     "category": "Chess History & Legacy",
     "source": "Across the World (London, 1937)",
     "sourceUrl": "https://www.chesshistory.com/winter/extra/pondering.html",
-    "verificationStatus": "verified"
-  }]
+    "verificationStatus": "verified"  },
+  {
+    id: 31,
+    quote: "On the Chess-board lie and hypocrisy do not survive long.",
+    author: "Emanuel Lasker",
+    category: "Chess History & Legacy",
+    source: "Lasker’s Manual of Chess (New York, 1927), page 262; translated from Lehrbuch des Schachspiels (Berlin, 1926)",
+    sourceUrl: "https://www.chesshistory.com/winter/extra/quotations.html",
+    verificationStatus: 'verified',
+  }
+]
