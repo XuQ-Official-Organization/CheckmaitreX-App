@@ -1968,6 +1968,86 @@
     {
       "id": "tip-492",
       "text": "Before simplifying into a same-coloured bishop ending, identify the colour-complex weaknesses that remain and whether your bishop can attack them without becoming passive."
+    },
+    {
+      "id": "tip-493",
+      "text": "When a pawn chain points toward one wing, compare a break at its base with a break at its head; the right choice depends on which opening gives your pieces useful lines."
+    },
+    {
+      "id": "tip-494",
+      "text": "Before placing a knight on an outpost, check whether the opponent can exchange it with a bishop or drive it away by changing the pawn structure."
+    },
+    {
+      "id": "tip-495",
+      "text": "In rook endings, use the rook to cut off the enemy king when that restriction supports a concrete pawn advance or king route; avoid cutting it off without a follow-up."
+    },
+    {
+      "id": "tip-496",
+      "text": "If your opponent's queen and rook coordinate against your king, look for a queen exchange or a forcing counter-threat before spending tempi on pawn shelter."
+    },
+    {
+      "id": "tip-497",
+      "text": "When you have a space advantage, keep enough flexibility to meet the opponent's freeing break; occupying more squares is less useful if your structure becomes easy to undermine."
+    },
+    {
+      "id": "tip-498",
+      "text": "Before capturing a central pawn, calculate whether the capture opens a diagonal toward your king or gives an enemy piece a protected entry square."
+    },
+    {
+      "id": "tip-499",
+      "text": "In a bishop ending, place pawns on squares that complement your bishop's colour when possible, while checking that the arrangement does not create a vulnerable fixed target."
+    },
+    {
+      "id": "tip-500",
+      "text": "When an opponent's rook enters your second rank, identify the immediate threats to your king and pawns before trying to trap it; a rook can escape if you ignore its checking resources."
+    },
+    {
+      "id": "tip-501",
+      "text": "If you are defending a pawn majority on one wing, use your king and pieces to restrain the passer before exchanging pawns that could create a second passed pawn."
+    },
+    {
+      "id": "tip-502",
+      "text": "When choosing a pawn break, calculate the position after both sides have completed the likely exchanges; evaluate the resulting files and outposts, not only the first capture."
+    },
+    {
+      "id": "tip-503",
+      "text": "Before moving a defender away from your king, check whether it is guarding a flight square or blocking a line as well as defending the obvious target."
+    },
+    {
+      "id": "tip-504",
+      "text": "In a queen ending, coordinate your king with the queen so that checks also restrict the enemy king; isolated checks may let the defender centralize."
+    },
+    {
+      "id": "tip-505",
+      "text": "When your opponent has a strong central knight, challenge its supporting pawns or exchange the knight only if the resulting squares can be occupied by your remaining pieces."
+    },
+    {
+      "id": "tip-506",
+      "text": "If a rook is behind an advanced passed pawn, verify whether the pawn can advance with tempo; sometimes improving king support first is more effective than pushing immediately."
+    },
+    {
+      "id": "tip-507",
+      "text": "In a position with opposite-coloured bishops, distinguish between attacking chances and drawing chances: extra pawns matter less when the defender can build an unbreakable blockade."
+    },
+    {
+      "id": "tip-508",
+      "text": "When a tactical threat depends on a pinned piece, calculate whether the pin can be broken by moving the king, interposing a piece, or attacking the pinning unit."
+    },
+    {
+      "id": "tip-509",
+      "text": "Before exchanging a pair of minor pieces, identify which side benefits from the remaining bishop or knight and whether the exchange leaves a weak colour complex."
+    },
+    {
+      "id": "tip-510",
+      "text": "When your opponent advances a pawn to gain space, look for the square it has stopped controlling; that weakened square may become a useful outpost or route for your pieces."
+    },
+    {
+      "id": "tip-511",
+      "text": "If you are trying to convert an extra pawn, improve the king and restrict counterplay before creating a second weakness; a single target is often easy to defend."
+    },
+    {
+      "id": "tip-512",
+      "text": "After a forcing sequence, reassess whose pieces are active and which king is safer before deciding whether to continue attacking or switch to consolidation."
     }
   ]
 }
