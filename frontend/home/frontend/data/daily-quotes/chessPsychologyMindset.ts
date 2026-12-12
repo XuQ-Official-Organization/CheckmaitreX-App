@@ -100,4 +100,22 @@ export const chessPsychologyMindsetQuotes: ChessQuote[] = [
     sourceUrl: 'https://new.uschess.org/news/inside-story-interview-gm-maurice-ashley',
     verificationStatus: 'verified',
   },
+  {
+    "id": 12,
+    "quote": "Psychology is the most important factor in chess.",
+    "author": "Alexander Alekhine",
+    "category": "Chess Psychology & Mindset",
+    "source": "Interview in Paris, reported in British Chess Magazine, January 1929, page 19",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/sources.html",
+    "verificationStatus": "verified",
+    "sourceNote": "Short excerpt from a contemporaneous report of Alekhine’s interview."  },
+  {
+    id: 13,
+    quote: "A chess optimist is one who thinks he will never do anything as stupid again.",
+    author: "D.J. Morgan",
+    category: "Chess Psychology & Mindset",
+    source: "British Chess Magazine, November 1975, page 509",
+    sourceUrl: "https://www.chesshistory.com/winter/extra/pondering.html",
+    verificationStatus: 'verified',
+  }
 ]

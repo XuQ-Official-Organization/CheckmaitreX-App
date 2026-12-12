@@ -124,4 +124,21 @@ export const chessStrategyCalculationsQuotes: ChessQuote[] = [
     sourceUrl: 'https://www.chess.com/news/view/magnus-carlsen-i-appreciate-creating-something-unique',
     verificationStatus: 'verified',
   },
+  {
+    "id": 14,
+    "quote": "The greatest difficulty of the game is to play it as well as one knows how.",
+    "author": "W.E. Napier",
+    "category": "Chess Strategy & Calculations",
+    "source": "Napier’s Amenities and Background of Chess-Play, item 243",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/pondering.html",
+    "verificationStatus": "verified"  },
+  {
+    id: 15,
+    quote: "Book openings are to a great extent ignored by good players. The stronger the players, the more the book openings are discarded.",
+    author: "Johannes Zukertort",
+    category: "Chess Strategy & Calculations",
+    source: "Interview in the St Louis Daily Globe-Democrat, 29 December 1883, page 8",
+    sourceUrl: "https://www.chesshistory.com/winter/extra/pondering.html",
+    verificationStatus: 'verified',
+  }
 ]

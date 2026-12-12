@@ -113,4 +113,21 @@ export const chessCompetitionSportsmanshipQuotes: ChessQuote[] = [
     verificationStatus: 'verified',
     sourceNote: 'A direct excerpt from Lasker’s account of Steinitz’s gracious conduct after losing the championship. Keep the attribution to Lasker, not Steinitz.',
   },
+  {
+    "id": 13,
+    "quote": "Chess holds forth to the philosopher relaxation from his severer studies.",
+    "author": "Richard Penn",
+    "category": "Chess Competition & Sportsmanship",
+    "source": "Maxims and Hints for an Angler, with Maxims and Hints for a Chess Player (London, 1833)",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/advice.html",
+    "verificationStatus": "verified"  },
+  {
+    id: 14,
+    quote: "The art of chess may be called the most tragic of all arts, because the chess artist, in a measure, is dependent on an element outside the scope of his power; that element is the hostile co-workers who through carelessness constantly threaten to wreck a flawless mental edifice.",
+    author: "Alexander Alekhine",
+    category: "Chess Competition & Sportsmanship",
+    source: "New York Times, 1 August 1929, pages 21 and 23",
+    sourceUrl: "https://www.chesshistory.com/winter/extra/pondering.html",
+    verificationStatus: 'verified',
+  }
 ]

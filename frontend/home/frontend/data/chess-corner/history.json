@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "history-001",
+      "monthDay": "03-09",
+      "year": 1943,
+      "title": "Bobby Fischer was born",
+      "detail": "The American grandmaster became World Champion in 1972 after defeating Boris Spassky.",
+      "sourceTitle": "Encyclopaedia Britannica — Bobby Fischer",
+      "sourceUrl": "https://www.britannica.com/biography/Bobby-Fischer"
+    },
+    {
+      "id": "history-002",
+      "monthDay": "04-13",
+      "year": 1963,
+      "title": "Garry Kasparov was born",
+      "detail": "Kasparov became World Champion in 1985 and held the title until 2000.",
+      "sourceTitle": "Encyclopaedia Britannica — Garry Kasparov",
+      "sourceUrl": "https://www.britannica.com/biography/Garry-Kasparov"
+    },
+    {
+      "id": "history-003",
+      "monthDay": "06-22",
+      "year": 1837,
+      "title": "Paul Morphy was born",
+      "detail": "Morphy became one of the strongest players of the nineteenth century and is remembered for his attacking play.",
+      "sourceTitle": "American National Biography — Paul Morphy",
+      "sourceUrl": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570495266"
+    },
+    {
+      "id": "history-004",
+      "monthDay": "08-17",
+      "year": 1911,
+      "title": "Mikhail Botvinnik was born",
+      "detail": "Botvinnik was a three-time World Champion and a major influence on the Soviet chess school.",
+      "sourceTitle": "WorldCat — Mikhail Botvinnik authority record",
+      "sourceUrl": "https://entities.oclc.org/worldcat/entity/E39PBJk8YK4CYMXCPXcWtwjKVC.html"
+    },
+    {
+      "id": "history-005",
+      "monthDay": "07-20",
+      "year": 1924,
+      "title": "FIDE was founded in Paris",
+      "detail": "The Fédération Internationale des Échecs was established during the 1924 Summer Olympic period.",
+      "sourceTitle": "FIDE — 100 years since its founding",
+      "sourceUrl": "https://www.fide.com/from-paris-and-the-world-with-chess-fide-celebrates-100-years-since-its-founding/"
+    },
+    {
+      "id": "history-006",
+      "monthDay": "11-19",
+      "year": 1888,
+      "title": "José Raúl Capablanca was born",
+      "detail": "The Cuban grandmaster became World Champion in 1921 and was renowned for his positional clarity and endgame skill.",
+      "sourceTitle": "Encyclopaedia Britannica — José Raúl Capablanca",
+      "sourceUrl": "https://www.britannica.com/biography/Jose-Raul-Capablanca"
+    },
+    {
+      "id": "history-007",
+      "monthDay": "12-11",
+      "year": 1969,
+      "title": "Viswanathan Anand was born",
+      "detail": "The Indian grandmaster became World Champion and helped inspire generations of players in India and worldwide.",
+      "sourceTitle": "Encyclopaedia Britannica — Viswanathan Anand",
+      "sourceUrl": "https://www.britannica.com/biography/Viswanathan-Anand"
+    },
+    {
+      "id": "history-008",
+      "monthDay": "11-30",
+      "year": 1990,
+      "title": "Magnus Carlsen was born",
+      "detail": "The Norwegian grandmaster became World Champion in 2013 and later reached the highest classical rating recorded at the time.",
+      "sourceTitle": "Play Magnus — Magnus Carlsen biography",
+      "sourceUrl": "https://magnuscarlsen.azurewebsites.net/en/bio"
+    },
+    {
+      "id": "history-009",
+      "monthDay": "12-24",
+      "year": 1868,
+      "title": "Emanuel Lasker was born",
+      "detail": "Lasker held the World Championship for 27 years, from 1894 to 1921.",
+      "sourceTitle": "Encyclopaedia Britannica — Emanuel Lasker",
+      "sourceUrl": "https://www.britannica.com/biography/Emanuel-Lasker"
+    },
+    {
+      "id": "history-010",
+      "monthDay": null,
+      "year": 1913,
+      "title": "International chess leaders began an initiative to create a permanent international chess federation; the effort was interrupted by the First World War",
+      "detail": "International chess leaders began an initiative to create a permanent international chess federation; the effort was interrupted by the First World War.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-011",
+      "monthDay": null,
+      "year": 1927,
+      "title": "FIDE organized the first official Chess Olympiad in London",
+      "detail": "FIDE organized the first official Chess Olympiad in London, with Hungary winning the team event.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-012",
+      "monthDay": null,
+      "year": 1927,
+      "title": "The first Women's World Championship was held",
+      "detail": "The first Women's World Championship was held, and Vera Menchik became its inaugural champion.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-013",
+      "monthDay": null,
+      "year": 1930,
+      "title": "FIDE removed the ban on professional players taking part in the International Chess Olympiads",
+      "detail": "FIDE removed the ban on professional players taking part in the International Chess Olympiads.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-014",
+      "monthDay": null,
+      "year": 1939,
+      "title": "The Buenos Aires Olympiad and FIDE Congress became the last pre-war gathering before World War II disrupted international chess",
+      "detail": "The Buenos Aires Olympiad and FIDE Congress became the last pre-war gathering before World War II disrupted international chess.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-015",
+      "monthDay": null,
+      "year": 1946,
+      "title": "FIDE's post-war congress discussed restoring the federation and establishing a new world championship system",
+      "detail": "FIDE's post-war congress discussed restoring the federation and establishing a new world championship system.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-016",
+      "monthDay": null,
+      "year": 1948,
+      "title": "FIDE organized a World Championship tournament in The Hague and Moscow; Mikhail Botvinnik won the title",
+      "detail": "FIDE organized a World Championship tournament in The Hague and Moscow; Mikhail Botvinnik won the title.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-017",
+      "monthDay": null,
+      "year": 1950,
+      "title": "FIDE established the International Grandmaster title and awarded it to 27 players in the inaugural group",
+      "detail": "FIDE established the International Grandmaster title and awarded it to 27 players in the inaugural group.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-018",
+      "monthDay": null,
+      "year": 1951,
+      "title": "The first FIDE qualification cycle culminated in the Botvinnik–Bronstein World Championship match",
+      "detail": "The first FIDE qualification cycle culminated in the Botvinnik–Bronstein World Championship match.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-019",
+      "monthDay": null,
+      "year": 1957,
+      "title": "The first Women's Chess Olympiad took place in Emmen",
+      "detail": "The first Women's Chess Olympiad took place in Emmen, with the Soviet Union winning the team competition.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-020",
+      "monthDay": null,
+      "year": 1964,
+      "title": "The Chess Olympiad in Tel Aviv marked the participation of 50 teams",
+      "detail": "The Chess Olympiad in Tel Aviv marked the participation of 50 teams.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-021",
+      "monthDay": null,
+      "year": 1969,
+      "title": "FIDE decided to celebrate July 20",
+      "detail": "FIDE decided to celebrate July 20, the date of its founding, as International Chess Day.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-022",
+      "monthDay": null,
+      "year": 1971,
+      "title": "FIDE published its first official rating list",
+      "detail": "FIDE published its first official rating list, creating a landmark in modern chess rating history.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-023",
+      "monthDay": null,
+      "year": 1976,
+      "title": "Separate chess Olympiad events took place in Haifa and Tripoli amid political tensions",
+      "detail": "Separate chess Olympiad events took place in Haifa and Tripoli amid political tensions.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-024",
+      "monthDay": null,
+      "year": 1986,
+      "title": "The Dubai Chess Olympiad exceeded 100 participating teams for the first time",
+      "detail": "The Dubai Chess Olympiad exceeded 100 participating teams for the first time.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-025",
+      "monthDay": null,
+      "year": 1993,
+      "title": "The Kasparov–Short dispute led to a split in the world championship title structure",
+      "detail": "The Kasparov–Short dispute led to a split in the world championship title structure.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-026",
+      "monthDay": null,
+      "year": 1999,
+      "title": "The International Olympic Committee recognized FIDE as an international sports federation",
+      "detail": "The International Olympic Committee recognized FIDE as an international sports federation.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-027",
+      "monthDay": null,
+      "year": 2006,
+      "title": "The Kramnik–Topalov reunification match restored a single undisputed World Championship title",
+      "detail": "The Kramnik–Topalov reunification match restored a single undisputed World Championship title.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-028",
+      "monthDay": null,
+      "year": 2011,
+      "title": "FIDE introduced rating calculations for rapid and blitz chess",
+      "detail": "FIDE introduced rating calculations for rapid and blitz chess.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-029",
+      "monthDay": null,
+      "year": 2018,
+      "title": "The 43rd Chess Olympiad was held in Batumi",
+      "detail": "The 43rd Chess Olympiad was held in Batumi, Georgia, and Arkady Dvorkovich was elected FIDE President.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-030",
+      "monthDay": null,
+      "year": 2019,
+      "title": "FIDE officially recognized Fischer Random Chess",
+      "detail": "FIDE officially recognized Fischer Random Chess, also known as Chess960.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-031",
+      "monthDay": null,
+      "year": 2020,
+      "title": "FIDE held its first Online Olympiad during the global pandemic; Russia and India shared first place",
+      "detail": "FIDE held its first Online Olympiad during the global pandemic; Russia and India shared first place.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-032",
+      "monthDay": null,
+      "year": 2022,
+      "title": "The 44th Chess Olympiad took place in Chennai",
+      "detail": "The 44th Chess Olympiad took place in Chennai, India, with record participation.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-033",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Belgrade hosted the first Chess Olympiad for people with disabilities",
+      "detail": "Belgrade hosted the first Chess Olympiad for people with disabilities.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-034",
+      "monthDay": null,
+      "year": 2024,
+      "title": "The 45th Chess Olympiad was held in Budapest",
+      "detail": "The 45th Chess Olympiad was held in Budapest, with record numbers of teams in the open and women's sections.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-035",
+      "monthDay": null,
+      "year": 1988,
+      "title": "FIDE recognized a World Championship in rapid chess",
+      "detail": "FIDE's historical record identifies 1988 as the year of the first recognized FIDE World Championship in rapid chess, held in Mazatlan, Mexico, and won by Anatoly Karpov.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-036",
+      "monthDay": null,
+      "year": 2006,
+      "title": "FIDE held its first recognized World Championship in blitz chess",
+      "detail": "FIDE's historical timeline records the first recognized FIDE World Championship in blitz chess in Rishon LeZion, Israel; Alexander Grischuk won the event.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-037",
+      "monthDay": null,
+      "year": 1886,
+      "title": "Wilhelm Steinitz became the first recognized World Chess Champion",
+      "detail": "Steinitz defeated Johannes Zukertort in the match generally recognized as the first official World Championship match.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-038",
+      "monthDay": null,
+      "year": 1894,
+      "title": "Emanuel Lasker succeeded Wilhelm Steinitz as World Champion",
+      "detail": "Lasker won the title match against Steinitz and began a reign that lasted until 1921.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-039",
+      "monthDay": null,
+      "year": 1921,
+      "title": "José Raúl Capablanca won the World Championship",
+      "detail": "Capablanca defeated Emanuel Lasker in their title match, becoming the third recognized World Champion.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-040",
+      "monthDay": null,
+      "year": 1935,
+      "title": "Max Euwe defeated Alexander Alekhine for the World Championship",
+      "detail": "Euwe's match victory made him the fifth recognized World Champion; Alekhine regained the title in their 1937 return match.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-041",
+      "monthDay": null,
+      "year": 1972,
+      "title": "Bobby Fischer defeated Boris Spassky in Reykjavik",
+      "detail": "Fischer's match victory made him the eleventh recognized World Champion and brought major international attention to chess.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-042",
+      "monthDay": null,
+      "year": 1985,
+      "title": "Garry Kasparov became World Champion",
+      "detail": "Kasparov defeated Anatoly Karpov in their 1985 match and became the thirteenth recognized World Champion.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-043",
+      "monthDay": null,
+      "year": 2000,
+      "title": "Vladimir Kramnik defeated Garry Kasparov in London",
+      "detail": "Kramnik won their match without losing a game and took the classical World Championship title.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-044",
+      "monthDay": null,
+      "year": 2013,
+      "title": "Magnus Carlsen became World Champion",
+      "detail": "Carlsen defeated Viswanathan Anand in Chennai and began a title reign that lasted until 2023.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-045",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Ding Liren won the World Championship title",
+      "detail": "Ding defeated Ian Nepomniachtchi in the rapid tiebreaks of their Astana match to become World Champion.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-046",
+      "monthDay": null,
+      "year": 2024,
+      "title": "Gukesh Dommaraju became the youngest undisputed World Champion",
+      "detail": "Gukesh won the 2024 World Championship match against Ding Liren, succeeding him as champion.",
+      "sourceTitle": "FIDE World Champions Timeline",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    }
+  ]
+}

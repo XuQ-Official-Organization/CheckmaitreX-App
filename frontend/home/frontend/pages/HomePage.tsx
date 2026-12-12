@@ -1,8 +1,9 @@
 import { playerProfile } from '../../../shared/data/playerProfile'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
+import { getDailyChessCornerContent } from '../lib/chessCornerContent'
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
 import '../styles/HomePage.css'
 import {
@@ -20,6 +21,12 @@ import {
   Swords,
   CircleUserRound,
   UsersRound,
+  Grid2X2,
+  ChevronDown,
+  CalendarDays,
+  Lightbulb,
+  Sparkles,
+  Target,
 } from 'lucide-react'
 
 const features = [
@@ -115,6 +122,7 @@ const games = [
   },
 ]
 
+
 function RatingIcon({ name }: { name: string }) {
   const common = {
     width: 25,
@@ -200,7 +208,60 @@ function RatingIcon({ name }: { name: string }) {
   function HomePage() {
   const navigate = useNavigate() 
   const featureTrackRef = useRef<HTMLDivElement>(null)
+  const chessCornerTrackRef = useRef<HTMLDivElement>(null)
+  const autoScrollPauseUntilRef = useRef(0)
   const [featureIndex, setFeatureIndex] = useState(0)
+  const [chessCornerIndex, setChessCornerIndex] = useState(0)
+  const [isCommandDockOpen, setIsCommandDockOpen] = useState(false)
+  const [currentTime, setCurrentTime] = useState(() => new Date())
+  const chessCornerContent = getDailyChessCornerContent(currentTime)
+
+  useEffect(() => {
+    const clock = window.setInterval(() => {
+      setCurrentTime(new Date())
+    }, 60_000)
+
+    return () => window.clearInterval(clock)
+  }, [])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      const track = chessCornerTrackRef.current
+      if (
+        !track ||
+        document.visibilityState !== 'visible' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        Date.now() < autoScrollPauseUntilRef.current
+      ) return
+
+      const cards = Array.from(track.children) as HTMLElement[]
+      if (cards.length < 2) return
+
+      let activeIndex = 0
+      let nearestDistance = Number.POSITIVE_INFINITY
+
+      cards.forEach((card, index) => {
+        const distance = Math.abs(
+          card.offsetLeft - track.offsetLeft - track.scrollLeft
+        )
+        if (distance < nearestDistance) {
+          nearestDistance = distance
+          activeIndex = index
+        }
+      })
+
+      const nextIndex = (activeIndex + 1) % cards.length
+      const nextCard = cards[nextIndex]
+
+      track.scrollTo({
+        left: nextCard.offsetLeft - track.offsetLeft,
+        behavior: 'smooth',
+      })
+      setChessCornerIndex(nextIndex)
+    }, 5000)
+
+    return () => window.clearInterval(interval)
+  }, [])
   const [savedProfile] = useState<{
     accountName?: string
     username?: string
@@ -240,6 +301,41 @@ function RatingIcon({ name }: { name: string }) {
     savedProfile.accountName?.trim() ||
     savedProfile.username?.trim() ||
     playerProfile.accountName
+
+  const welcomeName =
+    (savedProfile.accountName?.trim() &&
+      savedProfile.accountName.trim() !== 'Player Name'
+      ? savedProfile.accountName.trim()
+      : '') ||
+    savedProfile.username?.trim() ||
+    (playerProfile.accountName !== 'Player Name'
+      ? playerProfile.accountName
+      : 'Chess Player')
+
+  const hour = currentTime.getHours()
+  const welcomeGreeting =
+    hour >= 5 && hour < 12
+      ? 'Good morning'
+      : hour >= 12 && hour < 17
+        ? 'Good afternoon'
+        : hour >= 17 && hour < 21
+          ? 'Good evening'
+          : 'Welcome, night owl'
+
+  const welcomeMessage =
+    hour >= 5 && hour < 12
+      ? 'Start your day with a smart move.'
+      : hour >= 12 && hour < 17
+        ? 'Take a moment to sharpen your game.'
+        : hour >= 17 && hour < 21
+          ? 'Your next great move starts here.'
+          : 'A quiet moment for a sharper game.'
+
+  const welcomeDate = new Intl.DateTimeFormat(undefined, {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  }).format(currentTime)
 
   const verifiedTitle =
     playerProfile.chessTitle &&
@@ -336,61 +432,52 @@ function RatingIcon({ name }: { name: string }) {
           </div>
         </div>
 
-                       <div className="cx-top-actions">
-  <button
-  className="cx-icon-button"
-  aria-label="Notifications"
-  type="button"
-  onClick={() => navigate('/notifications')}
->
-  <Bell size={19} />
-</button>
-<button
-  className="cx-icon-button"
-  aria-label="Search"
-  type="button"
-  onClick={() => navigate('/search')}
->
-  <Search size={19} />
-</button>
-<button
-  className="cx-icon-button"
-  aria-label="Open CheckmaîtréX Official Store"
-  type="button"
-  onClick={() =>
-    window.open(
-      'https://checkmaitrex-official-store.pages.dev',
-      '_blank',
-      'noopener,noreferrer'
-    )
-  }
->
-  <Store size={19} />
-</button>
-<a
-  className="cx-icon-button"
-  href="https://checkmaitrex-chess-club.pages.dev"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Open CheckmaîtréX Chess Club (opens in a new tab)"
-  title="CheckmaîtréX Chess Club"
->
-  <UsersRound size={19} aria-hidden="true" />
-</a>
-<a
-  className="cx-icon-button"
-  href="https://checkmaitrex-chess-academy.pages.dev"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Open CheckmaîtréX Chess Academy (opens in a new tab)"
-  title="CheckmaîtréX Chess Academy"
->
-  <GraduationCap size={19} aria-hidden="true" />
-</a>
-</div>
+        <div className="cx-top-actions">
+          <div className="cx-standard-actions" aria-label="Home quick actions">
+            <button className="cx-icon-button" aria-label="Notifications" type="button" onClick={() => navigate('/notifications')}><Bell size={19} /></button>
+            <button className="cx-icon-button" aria-label="Search" type="button" onClick={() => navigate('/search')}><Search size={19} /></button>
+            <button className="cx-icon-button" aria-label="Open CheckmaîtréX Official Store" type="button" onClick={() => window.open('https://checkmaitrex-official-store.pages.dev', '_blank', 'noopener,noreferrer')}><Store size={19} /></button>
+            <a className="cx-icon-button" href="https://checkmaitrex-chess-club.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open CheckmaîtréX Chess Club (opens in a new tab)" title="CheckmaîtréX Chess Club"><UsersRound size={19} aria-hidden="true" /></a>
+            <a className="cx-icon-button" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open CheckmaîtréX Chess Academy (opens in a new tab)" title="CheckmaîtréX Chess Academy"><GraduationCap size={19} aria-hidden="true" /></a>
+          </div>
+          <div className="cx-command-dock">
+            <button type="button" className={`cx-command-trigger ${isCommandDockOpen ? 'is-open' : ''}`} aria-label="Open Home command dock" aria-expanded={isCommandDockOpen} aria-controls="cx-home-command-panel" onClick={() => setIsCommandDockOpen((open) => !open)}>
+              <Grid2X2 size={18} aria-hidden="true" /><span>TOOLS</span><ChevronDown size={14} aria-hidden="true" />
+            </button>
+            {isCommandDockOpen && (
+              <div className="cx-command-panel" id="cx-home-command-panel" role="group" aria-label="Home tools">
+                <div className="cx-command-panel-heading">
+                  <div><span>QUICK ACCESS</span><strong>Command Dock</strong></div>
+                  <button type="button" className="cx-command-close" aria-label="Close command dock" onClick={() => setIsCommandDockOpen(false)}>×</button>
+                </div>
+                <div className="cx-command-grid">
+                  <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); navigate('/notifications') }}><Bell size={19} /><span>Notifications</span></button>
+                  <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); navigate('/search') }}><Search size={19} /><span>Search</span></button>
+                  <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); window.open('https://checkmaitrex-official-store.pages.dev', '_blank', 'noopener,noreferrer') }}><Store size={19} /><span>Official Store</span></button>
+                  <a className="cx-command-item" href="https://checkmaitrex-chess-club.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}><UsersRound size={19} /><span>Chess Club</span></a>
+                  <a className="cx-command-item" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}><GraduationCap size={19} /><span>Chess Academy</span></a>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </header>
        <main className="cx-main-content">
   <section className="cx-section">
+    <section className="cx-welcome-card" aria-label="Personalized welcome">
+      <div className="cx-welcome-copy">
+        <span className="cx-welcome-date">{welcomeDate}</span>
+        <h1>
+          {welcomeGreeting}, <span>{welcomeName}</span>
+        </h1>
+        <p>{welcomeMessage}</p>
+      </div>
+      <div className="cx-welcome-emblem" aria-hidden="true">
+        <span>♞</span>
+        <small>MAKE YOUR NEXT MOVE</small>
+      </div>
+    </section>
+
     <MaitronXAssistant homepageMode />
 
 <div
@@ -562,7 +649,115 @@ function RatingIcon({ name }: { name: string }) {
           </div>
         </section>
 
-         <DailyQuote/>
+        <section className="cx-section cx-chess-corner-section" aria-label="The Chess Corner">
+          <div className="cx-section-heading cx-chess-corner-heading">
+            <div>
+              <span className="cx-overline">DAILY CHESS DISCOVERY</span>
+              <h2>The Chess Corner</h2>
+            </div>
+            <span className="cx-chess-corner-hint">Auto-scroll · Swipe to explore</span>
+          </div>
+
+          <div
+            className="cx-chess-corner-track"
+            ref={chessCornerTrackRef}
+            role="region"
+            aria-label="The Chess Corner cards"
+            aria-roledescription="carousel"
+            tabIndex={0}
+            onPointerEnter={() => { autoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
+            onPointerLeave={() => { autoScrollPauseUntilRef.current = Date.now() + 2500 }}
+            onFocus={() => { autoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
+            onBlur={() => { autoScrollPauseUntilRef.current = Date.now() + 2500 }}
+            onTouchStart={() => { autoScrollPauseUntilRef.current = Date.now() + 10000 }}
+            onScroll={() => {
+              const track = chessCornerTrackRef.current
+              if (!track) return
+              const cards = Array.from(track.children) as HTMLElement[]
+              let closest = 0
+              let distance = Number.POSITIVE_INFINITY
+              cards.forEach((card, index) => {
+                const current = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft)
+                if (current < distance) { distance = current; closest = index }
+              })
+              setChessCornerIndex(closest)
+            }}
+          >
+            <DailyQuote />
+
+            <article className="cx-corner-card cx-corner-challenge">
+              <div className="cx-corner-card-top">
+                <span>PLAY & THINK</span>
+                <Target size={22} aria-hidden="true" />
+              </div>
+              <div className="cx-corner-card-copy">
+                <h3>Daily Chess Challenge</h3>
+                <p>Give your tactical vision a workout. Find a strong move and calculate the response before you play.</p>
+              </div>
+              <button type="button" className="cx-corner-card-action" onClick={() => navigate('/puzzles')}>
+                Explore puzzles <ChevronRight size={15} />
+              </button>
+            </article>
+
+            <article className="cx-corner-card cx-corner-fact">
+              <div className="cx-corner-card-top">
+                <span>KNOW YOUR GAME</span>
+                <Sparkles size={22} aria-hidden="true" />
+              </div>
+              <div className="cx-corner-card-copy">
+                <h3>Chess Fact</h3>
+                <p>{chessCornerContent.fact.text}</p>
+              </div>
+              <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>
+            </article>
+
+            <article className="cx-corner-card cx-corner-history">
+              <div className="cx-corner-card-top">
+                <span>FROM THE CHESS ARCHIVE</span>
+                <CalendarDays size={22} aria-hidden="true" />
+              </div>
+              <div className="cx-corner-card-copy">
+                <span className="cx-corner-year">{chessCornerContent.history.year}</span>
+                <h3>Today in Chess</h3>
+                <strong>{chessCornerContent.history.title}</strong>
+                <p>{chessCornerContent.history.detail}</p>
+              </div>
+              <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>
+            </article>
+
+            <article className="cx-corner-card cx-corner-tip">
+              <div className="cx-corner-card-top">
+                <span>LEVEL UP YOUR PLAY</span>
+                <Lightbulb size={22} aria-hidden="true" />
+              </div>
+              <div className="cx-corner-card-copy">
+                <h3>Chess Tip of the Day</h3>
+                <p>{chessCornerContent.tip.text}</p>
+              </div>
+              <span className="cx-corner-card-footnote">Small habits. Stronger decisions.</span>
+            </article>
+          </div>
+
+          <div className="cx-chess-corner-indicators" aria-label="Chess Corner card navigation">
+            {[0, 1, 2, 3, 4].map((index) => (
+              <button
+                key={index}
+                type="button"
+                className={chessCornerIndex === index ? 'active' : ''}
+                aria-label={`Go to Chess Corner card ${index + 1}`}
+                aria-current={chessCornerIndex === index ? 'true' : undefined}
+                onClick={() => {
+                  const track = chessCornerTrackRef.current
+                  const card = track?.children[index] as HTMLElement | undefined
+                  if (!track || !card) return
+                  autoScrollPauseUntilRef.current = Date.now() + 10000
+                  track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' })
+                  setChessCornerIndex(index)
+                }}
+              />
+            ))}
+          </div>
+        </section>
 
         <footer className="cx-home-footer">
           © {new Date().getFullYear()} CheckmaîtréX • All rights reserved.
