@@ -4,20 +4,31 @@ import { createRequire } from 'node:module'
 import ts from 'typescript'
 
 const root = process.cwd()
+process.env.TZ = 'Asia/Manila'
 const readJson = (path) => JSON.parse(readFileSync(root + '/' + path, 'utf8'))
 const replacements = [
   [/^import factsData from ['"].*facts\.json['"]\s*$/m, 'const factsData = ' + JSON.stringify(readJson('frontend/home/frontend/data/chess-corner/facts.json'))],
   [/^import historyData from ['"].*history\.json['"]\s*$/m, 'const historyData = ' + JSON.stringify(readJson('frontend/home/frontend/data/chess-corner/history.json'))],
   [/^import tipsData from ['"].*tips\.json['"]\s*$/m, 'const tipsData = ' + JSON.stringify(readJson('frontend/home/frontend/data/chess-corner/tips.json'))],
 ]
+const dateSource = readFileSync(root + '/frontend/home/frontend/lib/dailyDate.ts', 'utf8')
+const dateCompiled = ts.transpileModule(dateSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
+const dateModule = { exports: {} }
+new Function('exports', 'require', 'module', dateCompiled)(dateModule.exports, createRequire(import.meta.url), dateModule)
+assert.equal(dateModule.exports.getLocalDateKey(new Date('2026-07-19T16:30:00.000Z')), '2026-07-20', 'Daily date must follow Asia/Manila local midnight')
+assert.equal(dateModule.exports.getLocalDayNumber(new Date(2026, 0, 1)), 0, 'Daily rotation must start on the local calendar epoch')
+
 let source = readFileSync(root + '/frontend/home/frontend/lib/chessCornerContent.ts', 'utf8')
+const dateImport = /^import \{ getLocalDateKey, getLocalDayNumber \} from ['"].*dailyDate['"]\s*$/m
+assert.match(source, dateImport, 'Shared daily date import changed; update the test adapter.')
+source = source.replace(dateImport, 'const { getLocalDateKey, getLocalDayNumber } = __dailyDate')
 for (const [pattern, replacement] of replacements) {
   assert.match(source, pattern, 'Selector data import changed; update the test adapter.')
   source = source.replace(pattern, replacement)
 }
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
 const loaded = { exports: {} }
-new Function('exports', 'require', 'module', compiled)(loaded.exports, createRequire(import.meta.url), loaded)
+new Function('exports', 'require', 'module', '__dailyDate', compiled)(loaded.exports, createRequire(import.meta.url), loaded, dateModule.exports)
 const { getDailyChessCornerContent } = loaded.exports
 assert.equal(typeof getDailyChessCornerContent, 'function')
 const libraries = [
