@@ -60,6 +60,126 @@
       "text": "The queen can move along ranks, files, and diagonals, combining the movement of a rook and a bishop.",
       "sourceTitle": "FIDE Laws of Chess",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-011",
+      "text": "A king is in check when it is attacked by one or more opposing pieces; the player must answer the check legally.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-012",
+      "text": "A player is not allowed to make a move that leaves or places their own king in check.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-013",
+      "text": "A rook moves any number of squares along a rank or file, provided no piece blocks its path.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-014",
+      "text": "A bishop moves diagonally and remains on the same square colour throughout the game.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-015",
+      "text": "A knight's move forms an L-shape: two squares in one direction and one square perpendicular.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-016",
+      "text": "A pawn normally moves one square forward, but may move two squares from its starting square if both squares are clear.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-017",
+      "text": "Pawns capture one square diagonally forward, not straight ahead.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-018",
+      "text": "A king normally moves one square in any direction, as long as the destination is not attacked.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-019",
+      "text": "Castling is unavailable if the king has already moved, even if it later returns to its original square.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-020",
+      "text": "A player cannot castle while in check, through an attacked square, or onto an attacked square.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-021",
+      "text": "A pawn promotion happens as part of the move when the pawn reaches its last rank.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-022",
+      "text": "A promoted pawn may become a queen, rook, bishop, or knight, regardless of which pieces remain on the board.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-023",
+      "text": "A queen combines the movement patterns of a rook and a bishop.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-024",
+      "text": "A move is legal only when it complies with the movement rules and does not leave the moving side's king in check.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-025",
+      "text": "A game can end in a draw by stalemate even when one side has a large material advantage.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-026",
+      "text": "Threefold repetition can give a player the right to claim a draw when the same position occurs three times under the rules.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-027",
+      "text": "The fifty-move rule concerns 50 moves by each player without a pawn move or capture, subject to the formal claim procedure.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-028",
+      "text": "A captured piece is removed from the board and does not return during that game.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-029",
+      "text": "The player with the White pieces makes the first move in a standard chess game.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-030",
+      "text": "The objective of chess is to checkmate the opponent's king; the king is not actually captured.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
