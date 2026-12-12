@@ -2128,6 +2128,86 @@
     {
       "id": "tip-532",
       "text": "At a critical moment, compare the opponent's most forcing reply to your quiet improving move; a positional plan is sound only if it survives the immediate tactical test."
+    },
+    {
+      "id": "tip-533",
+      "text": "When a rook is behind an enemy passed pawn, calculate whether the pawn can advance with check or attack; if not, use the time to activate your king or create a second target."
+    },
+    {
+      "id": "tip-534",
+      "text": "Before trading queens while under attack, check whether the resulting endgame is actually safe; a damaged pawn structure or exposed king can remain a serious liability."
+    },
+    {
+      "id": "tip-535",
+      "text": "In a position with locked centre pawns, identify which flank can be opened without weakening your own king; direct attacks are strongest when your pieces can reach the open lines first."
+    },
+    {
+      "id": "tip-536",
+      "text": "When your bishop is restricted by your own pawns, consider a pawn exchange that opens its diagonal, but verify that the exchange does not give the opponent a dominant outpost."
+    },
+    {
+      "id": "tip-537",
+      "text": "If an enemy piece is overloaded, list every duty it performs and look for a forcing move that makes those duties incompatible; a threat against only one duty may be easily met."
+    },
+    {
+      "id": "tip-538",
+      "text": "In a pawn ending, calculate the king route before the pawn race; the shortest pawn path is not useful if your king cannot support the queening square."
+    },
+    {
+      "id": "tip-539",
+      "text": "When you have a bishop against a knight in an open position, create targets on both wings so the bishop can switch diagonals faster than the knight can transfer."
+    },
+    {
+      "id": "tip-540",
+      "text": "If your opponent has doubled pawns, do not attack them automatically; first restrict their pawn breaks and occupy the squares that the doubled pawns cannot control."
+    },
+    {
+      "id": "tip-541",
+      "text": "Before placing a rook on the seventh rank, check whether the opponent can trade it, chase it with tempo, or use a back-rank tactic to neutralize the invasion."
+    },
+    {
+      "id": "tip-542",
+      "text": "When defending a cramped position, seek a piece exchange that removes the opponent's most influential attacker rather than exchanging whichever piece is easiest to trade."
+    },
+    {
+      "id": "tip-543",
+      "text": "If a pawn capture opens a file toward your king, calculate the opponent's forcing checks and sacrifices before accepting the material gain."
+    },
+    {
+      "id": "tip-544",
+      "text": "In a rook ending with connected passed pawns, keep the rook active enough to support their advance while preventing the enemy king from reaching the pawns' path."
+    },
+    {
+      "id": "tip-545",
+      "text": "When your opponent controls a key file, contest it with a rook only if you can maintain pressure or exchange into a favourable position; occupying the file briefly may achieve nothing."
+    },
+    {
+      "id": "tip-546",
+      "text": "If your knight has no stable outpost, improve the pawn structure or reroute it before launching a flank attack that leaves the knight excluded from play."
+    },
+    {
+      "id": "tip-547",
+      "text": "Before pushing a pawn majority, determine whether the advance creates a passed pawn or merely leaves a backward pawn that the opponent can blockade."
+    },
+    {
+      "id": "tip-548",
+      "text": "When your king is exposed to a bishop-and-queen battery, consider moving the king off the diagonal or interposing a piece before making a seemingly useful pawn move."
+    },
+    {
+      "id": "tip-549",
+      "text": "In opposite-coloured bishop middlegames, coordinate your attacking pieces on the squares your bishop cannot control; the colour imbalance can make a focused attack unusually difficult to defend."
+    },
+    {
+      "id": "tip-550",
+      "text": "When a piece is attacked by a pawn, compare retreating with exchanging or creating a counter-threat; the best response depends on the squares and tempi gained after the pawn advances."
+    },
+    {
+      "id": "tip-551",
+      "text": "If you are materially ahead, avoid unnecessary pawn moves near your king and keep enough pieces active to prevent the opponent from building a dangerous initiative."
+    },
+    {
+      "id": "tip-552",
+      "text": "After a successful exchange sequence, inspect the new pawn structure for fresh weaknesses and candidate breaks before continuing with the plan you had in the previous position."
     }
   ]
 }
