@@ -2288,6 +2288,86 @@
     {
       "id": "tip-572",
       "text": "After your opponent makes a surprising move, identify what changed in the position before reacting; the move may threaten a positional idea rather than an immediate tactic."
+    },
+    {
+      "id": "tip-573",
+      "text": "Before exchanging a defender of a weak square, check whether the replacement piece can occupy that square with tempo; removing a defender may solve your opponent's problem."
+    },
+    {
+      "id": "tip-574",
+      "text": "When your opponent threatens a pawn break, calculate both accepting and declining the break; the capture may open lines that favour the side with better piece activity."
+    },
+    {
+      "id": "tip-575",
+      "text": "If your rook is tied to a passive defence, look for a forcing check or pawn advance that lets it leave the duty without allowing a decisive entry."
+    },
+    {
+      "id": "tip-576",
+      "text": "In a bishop-versus-knight ending, place pawns on both wings only when your bishop can reach both fronts; otherwise the knight may exploit fixed targets."
+    },
+    {
+      "id": "tip-577",
+      "text": "Before advancing a kingside pawn majority, check whether the opponent can create a passed pawn on the other wing faster than your plan can succeed."
+    },
+    {
+      "id": "tip-578",
+      "text": "When defending an exchange sacrifice, prioritize coordination and king safety; returning some material may be better than clinging to the extra rook while under a lasting attack."
+    },
+    {
+      "id": "tip-579",
+      "text": "If a central file is contested, calculate whether doubling rooks actually increases pressure or simply allows the opponent to exchange one pair and relieve the position."
+    },
+    {
+      "id": "tip-580",
+      "text": "In a position with opposite-side castling, compare the speed of each pawn storm and include defensive resources such as closing the centre or exchanging the attacking queen."
+    },
+    {
+      "id": "tip-581",
+      "text": "Before moving a pinned piece, verify the legality of the move by tracing the line to your king; then check whether the opponent can exploit the newly opened line tactically."
+    },
+    {
+      "id": "tip-582",
+      "text": "When a passed pawn is blockaded, consider exchanging the blockading piece only if the resulting pawn ending or piece activity favours you."
+    },
+    {
+      "id": "tip-583",
+      "text": "If your opponent's king is restricted, avoid releasing the pressure with an automatic exchange; improve a piece or create a second target while keeping escape squares controlled."
+    },
+    {
+      "id": "tip-584",
+      "text": "In a rook ending, use lateral checks to gain time only when they improve your rook's position or force the enemy king away from the pawns."
+    },
+    {
+      "id": "tip-585",
+      "text": "Before sacrificing a piece for connected passed pawns, calculate the opponent's blockade squares and whether your king can support the pawns before they are stopped."
+    },
+    {
+      "id": "tip-586",
+      "text": "When a pawn structure is symmetrical, seek a small imbalance through piece placement or a useful pawn break rather than creating weaknesses without a concrete target."
+    },
+    {
+      "id": "tip-587",
+      "text": "If your queen is the only piece attacking the enemy king, bring another piece into the attack before committing to a sacrifice; otherwise the defender may exchange queens or gain tempi."
+    },
+    {
+      "id": "tip-588",
+      "text": "When an opponent's bishop is restricted by its own pawns, preserve the structure that limits it unless a concrete break gives you a better route or target."
+    },
+    {
+      "id": "tip-589",
+      "text": "In a knight ending, avoid placing pawns on squares that permanently restrict your knight unless the structure creates a passed pawn or denies the enemy king entry."
+    },
+    {
+      "id": "tip-590",
+      "text": "Before entering a rook ending with an extra pawn, check whether the opponent can establish an active rook behind your passer and force perpetual checks."
+    },
+    {
+      "id": "tip-591",
+      "text": "When choosing a defensive move, compare the opponent's strongest continuation after each candidate; a move that stops one threat may allow a more dangerous one."
+    },
+    {
+      "id": "tip-592",
+      "text": "After a pawn break changes the centre, reassess king safety immediately; open lines can make a previously safe king the most urgent feature of the position."
     }
   ]
 }
