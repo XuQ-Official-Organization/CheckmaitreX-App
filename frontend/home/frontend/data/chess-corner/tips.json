@@ -596,6 +596,86 @@
     {
       "id": "tip-149",
       "text": "After a loss, identify the earliest position where your evaluation changed. The final blunder may only be the last symptom of an earlier mistake."
+    },
+    {
+      "id": "tip-150",
+      "text": "When a position is strategically closed, improve the piece with the fewest useful squares before starting a pawn attack."
+    },
+    {
+      "id": "tip-151",
+      "text": "Before trading a bishop for a knight, compare the colour complex you will leave behind and the pawn structure that will remain."
+    },
+    {
+      "id": "tip-152",
+      "text": "If your opponent controls an open file, challenge the rook or contest the file before creating a second weakness elsewhere."
+    },
+    {
+      "id": "tip-153",
+      "text": "Keep your queen connected to the rest of your army. Early queen adventures can lose tempi when minor pieces develop with threats."
+    },
+    {
+      "id": "tip-154",
+      "text": "When defending a king attack, identify the opponent's most dangerous attacking piece and consider exchanging it."
+    },
+    {
+      "id": "tip-155",
+      "text": "Do not push a pawn in front of your castled king without checking the dark- and light-square weaknesses it creates."
+    },
+    {
+      "id": "tip-156",
+      "text": "If your king is exposed in the centre, prioritize development and safe castling over collecting material on the flank."
+    },
+    {
+      "id": "tip-157",
+      "text": "When the opponent's king is castled, look for ways to open lines only if your pieces can join the attack quickly."
+    },
+    {
+      "id": "tip-158",
+      "text": "Use a pawn majority to create a passed pawn, but avoid fixing your pawns on squares where the opponent's pieces can blockade them."
+    },
+    {
+      "id": "tip-159",
+      "text": "When you have a queenside majority, create a passed pawn with a prepared pawn break rather than pushing every pawn forward at once."
+    },
+    {
+      "id": "tip-160",
+      "text": "Against a bishop pair, consider closing the position if you can establish a stable blockade and prevent the bishops from opening diagonals."
+    },
+    {
+      "id": "tip-161",
+      "text": "Against a knight outpost, challenge its support pawn or exchange the knight; do not weaken several squares with an unprepared pawn push."
+    },
+    {
+      "id": "tip-162",
+      "text": "Before entering a minor-piece ending, compare the activity of both kings and the quality of each side's pawn structure."
+    },
+    {
+      "id": "tip-163",
+      "text": "Do not trade into a pawn ending just because you are a pawn ahead. Calculate the king routes and opposition first."
+    },
+    {
+      "id": "tip-164",
+      "text": "When you have an extra pawn, create a second weakness so the defender cannot guard every target with one piece."
+    },
+    {
+      "id": "tip-165",
+      "text": "When defending a worse endgame, seek counterplay with an active king or rook instead of passively guarding every pawn."
+    },
+    {
+      "id": "tip-166",
+      "text": "Use the opponent's time on the clock as a reminder to stay focused, not as a reason to play instantly. Recheck forcing replies."
+    },
+    {
+      "id": "tip-167",
+      "text": "After a tactical sequence, count the material and reassess king safety, piece activity, and pawn structure before choosing the next plan."
+    },
+    {
+      "id": "tip-168",
+      "text": "When a position repeats, ask whether you are repeating because it is best or because you have not found a better plan."
+    },
+    {
+      "id": "tip-169",
+      "text": "Study one model game in the opening you play and note the typical pawn breaks, piece routes, and endgame transitions."
     }
   ]
 }
