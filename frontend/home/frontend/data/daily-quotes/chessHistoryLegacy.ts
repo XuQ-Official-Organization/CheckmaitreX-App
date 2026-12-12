@@ -300,7 +300,7 @@ export const chessHistoryLegacyQuotes: ChessQuote[] = [
     "sourceUrl": "https://www.chesshistory.com/winter/extra/pondering.html",
     "verificationStatus": "verified"  },
   {
-    id: 31,
+    id: 32,
     quote: "On the Chess-board lie and hypocrisy do not survive long.",
     author: "Emanuel Lasker",
     category: "Chess History & Legacy",
