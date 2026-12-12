@@ -1755,6 +1755,24 @@
       "detail": "FIDE's retrospective identifies the 1975 Rubinstein Memorial as Averbakh's final major international tournament success.",
       "sourceTitle": "Yuri Averbakh (1922–2022) — FIDE Chess History",
       "sourceUrl": "https://www.fide.com/category/chess-history/"
+    },
+    {
+      "id": "history-196",
+      "monthDay": null,
+      "year": 1851,
+      "title": "Adolf Anderssen won the first international chess tournament in London",
+      "detail": "The 16-player knockout tournament was organized by Howard Staunton alongside the Great Exhibition. Anderssen won the event, while Staunton finished fourth.",
+      "sourceTitle": "The History of Chess in England — ChessBase",
+      "sourceUrl": "https://en.chessbase.com/newsroom/post/the-history-of-chess-in-england?page=0"
+    },
+    {
+      "id": "history-197",
+      "monthDay": "06-21",
+      "year": 1851,
+      "title": "Anderssen and Kieseritzky played the Immortal Game",
+      "detail": "The famous game was played on 21 June 1851 as a casual skittles game after their official first-round match at the London tournament; it was not part of the tournament itself.",
+      "sourceTitle": "50 Games You Should Know: Anderssen vs. Kieseritzky — ChessBase",
+      "sourceUrl": "https://en.chessbase.com/post/50-games-anderssen-kieseritzky-the-immortal-game/"
     }
   ]
 }
