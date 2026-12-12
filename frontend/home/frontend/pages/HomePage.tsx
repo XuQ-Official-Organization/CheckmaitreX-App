@@ -122,6 +122,37 @@ const games = [
   },
 ]
 
+const homeVariantGroups = [
+  { title: 'CLASSIC & MAINSTREAM', items: [
+    ['Standard', true], ['Chess960', true], ['King of the Hill', true], ['Three-Check', true],
+    ['Crazyhouse', true], ['Anti-Chess', true], ['Atomic', true], ['Horde', true], ['Racing Kings', true],
+  ] },
+  { title: 'ADVANCED VARIANTS', items: [
+    ['Bughouse Chess', false], ['Fog of War Chess', false], ['Duck Chess', false], ['Four-Player Chess', false],
+    ['Blindfold Chess', false], ['Seirawan Chess', false], ['No Castling Chess', false], ['Torpedo Chess', false],
+    ['Capture Anything Chess', false], ['Chaturanga', false], ['Spell Chess', false],
+  ] },
+  { title: 'MULTIPLAYER & ALTERNATIVE BOARDS', items: [
+    ['Three-Player Chess', false], ['Five-Player Chess', false], ['Circular Chess', false], ['Cylinder Chess', false],
+    ['Alice Chess', false], ['Capablanca Chess', false], ['Grand Chess', false], ['Embassy Chess', false],
+  ] },
+  { title: 'INTERNATIONAL CHESS GAMES', items: [
+    ['Xiangqi (Chinese Chess)', false], ['Shogi (Japanese Chess)', false], ['Makruk (Thai Chess)', false],
+    ['Janggi (Korean Chess)', false], ['Sittuyin (Burmese Chess)', false], ['Shatranj', false],
+    ['Ouk Chatrang (Cambodian Chess)', false],
+  ] },
+  { title: 'EXPERIMENTAL & COMMUNITY', items: [
+    ['Gothic Chess', false], ['Omega Chess', false], ['Gothic Random Chess', false], ['Monster Chess', false],
+    ['Extinction Chess', false], ['Benedict Chess', false], ['Knightmate Chess', false],
+    ['Maharajah and the Sepoys', false], ['Double Chess', false], ['Progressive Chess', false],
+  ] },
+].flatMap((group) => group.items.map(([name, selectable]) => ({
+  name: String(name),
+  group: group.title,
+  selectable: Boolean(selectable),
+})))
+
+
 
 function RatingIcon({ name }: { name: string }) {
   const common = {
@@ -652,31 +683,21 @@ function RatingIcon({ name }: { name: string }) {
         <section className="cx-section cx-live-showcase-section" aria-labelledby="cx-live-showcase-title">
           <div className="cx-section-heading cx-live-showcase-heading">
             <div>
-              <span className="cx-overline">NINE PLAYABLE VARIANTS</span>
-              <h2 id="cx-live-showcase-title">Chess Boards</h2>
+              <span className="cx-overline">45 CHESS VARIANTS</span>
+              <h2 id="cx-live-showcase-title">Variant Boards</h2>
             </div>
-            <span className="cx-live-showcase-hint">Swipe to explore</span>
+            <span className="cx-live-showcase-hint">Swipe all 45</span>
           </div>
 
           <div
             className="cx-live-showcase-track"
             role="region"
-            aria-label="Chess variant board previews"
+            aria-label="All 45 chess variant board previews"
             aria-roledescription="carousel"
             tabIndex={0}
           >
-            {[
-              'Standard',
-              'Chess960',
-              'King of the Hill',
-              'Three-Check',
-              'Crazyhouse',
-              'Anti-Chess',
-              'Atomic',
-              'Horde',
-              'Racing Kings',
-            ].map((variant) => (
-              <article className="cx-live-board-card" key={variant}>
+            {homeVariantGroups.map((variant) => (
+              <article className={`cx-live-board-card ${variant.selectable ? 'is-selectable' : 'is-planned'}`} key={variant.name}>
                 <div className="cx-live-board-preview" aria-hidden="true">
                   <div className="cx-live-board-pattern">
                     {Array.from({ length: 64 }, (_, index) => (
@@ -689,13 +710,13 @@ function RatingIcon({ name }: { name: string }) {
                   <span className="cx-live-board-knight">♞</span>
                 </div>
                 <div className="cx-live-board-meta">
-                  <span className="cx-live-board-kicker">BOARD PREVIEW</span>
-                  <h3>{variant}</h3>
+                  <span className="cx-live-board-kicker">{variant.selectable ? 'AVAILABLE IN MENU' : 'PLANNED'} · {variant.group}</span>
+                  <h3>{variant.name}</h3>
                 </div>
               </article>
             ))}
           </div>
-          <p className="cx-live-showcase-note">Visual concept only · No live feed or external connection.</p>
+          <p className="cx-live-showcase-note">45 visual previews · 9 currently selectable · 36 planned. Concept boards only; no live games or external feeds.</p>
         </section>
 
         <section className="cx-section cx-chess-corner-section" aria-label="The Chess Corner">
