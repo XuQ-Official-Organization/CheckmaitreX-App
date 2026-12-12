@@ -1242,6 +1242,78 @@
       "detail": "Ju Wenjun retained her title in the 2023 match in China, winning 6½–5½ after twelve games.",
       "sourceTitle": "FIDE Chess Museum — World Championship Trophies",
       "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-trophies"
+    },
+    {
+      "id": "history-139",
+      "monthDay": null,
+      "year": 1886,
+      "title": "Wilhelm Steinitz became the first official World Chess Champion",
+      "detail": "Steinitz defeated Johannes Zukertort in their 1886 match in the United States, establishing the first official World Championship title.",
+      "sourceTitle": "FIDE Open Chess Museum — Wilhelm Steinitz",
+      "sourceUrl": "https://museum.fide.com/champions/wilhelm-steinitz"
+    },
+    {
+      "id": "history-140",
+      "monthDay": null,
+      "year": 1894,
+      "title": "Emanuel Lasker became World Champion by defeating Wilhelm Steinitz",
+      "detail": "Lasker defeated Steinitz in their 1894 World Championship match and began a title reign that lasted until 1921.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-141",
+      "monthDay": null,
+      "year": 1896,
+      "title": "Emanuel Lasker won the World Championship rematch against Steinitz",
+      "detail": "Lasker defeated Steinitz again in the 1896–1897 rematch, reinforcing his hold on the world title.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-142",
+      "monthDay": null,
+      "year": 1928,
+      "title": "Max Euwe won the world amateur chess championship",
+      "detail": "Euwe won the world amateur title in 1928 and later became the fifth World Chess Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "history-143",
+      "monthDay": null,
+      "year": 1935,
+      "title": "Max Euwe was proclaimed World Champion in Amsterdam",
+      "detail": "A diploma signed by FIDE President Alexander Rueb records Euwe's proclamation as World Champion in Amsterdam on December 17, 1935.",
+      "sourceTitle": "FIDE Open Chess Museum — Diploma Awarded to Max Euwe",
+      "sourceUrl": "https://museum.fide.com/exhibits/diploma-awarded-to-world-champion-max-euwe-by-the-international-chess-federation"
+    },
+    {
+      "id": "history-144",
+      "monthDay": null,
+      "year": 1970,
+      "title": "Max Euwe was elected President of FIDE",
+      "detail": "Euwe became FIDE President in 1970 and served two terms, remaining in the role until 1978.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "history-145",
+      "monthDay": null,
+      "year": 1978,
+      "title": "Max Euwe completed his two terms as FIDE President",
+      "detail": "Euwe's presidency of FIDE ran from 1970 to 1978, a period during which he served two terms.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "history-146",
+      "monthDay": null,
+      "year": 1920,
+      "title": "Alexander Alekhine became champion of Soviet Russia",
+      "detail": "Alekhine won the first Soviet championship in 1920 before leaving for Europe and later challenging for the World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Alexander Alekhine",
+      "sourceUrl": "https://museum.fide.com/champions/alexander-alekhin"
     }
   ]
 }
