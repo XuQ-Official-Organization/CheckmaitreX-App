@@ -540,7 +540,6 @@ function RatingIcon({ name }: { name: string }) {
         <div>
           <span className="cx-overline">LATEST NEWS & UPDATES</span>
           <h2 id="cx-news-title">Chess World Today</h2>
-          <p className="cx-news-subtitle">The Latest Stories from the World of Chess</p>
         </div>
         <span className="cx-news-hint">Auto-scroll · Swipe to explore</span>
       </div>
