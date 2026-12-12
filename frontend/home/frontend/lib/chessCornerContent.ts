@@ -16,7 +16,7 @@ export type ChessCornerTip = {
 
 export type ChessHistoryEvent = {
   id: string
-  monthDay: string
+  monthDay: string | null
   year: number
   title: string
   detail: string
