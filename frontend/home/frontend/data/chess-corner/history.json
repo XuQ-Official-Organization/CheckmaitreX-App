@@ -1,0 +1,1778 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "history-001",
+      "monthDay": "03-09",
+      "year": 1943,
+      "title": "Bobby Fischer was born",
+      "detail": "The American grandmaster became World Champion in 1972 after defeating Boris Spassky.",
+      "sourceTitle": "Encyclopaedia Britannica — Bobby Fischer",
+      "sourceUrl": "https://www.britannica.com/biography/Bobby-Fischer"
+    },
+    {
+      "id": "history-002",
+      "monthDay": "04-13",
+      "year": 1963,
+      "title": "Garry Kasparov was born",
+      "detail": "Kasparov became World Champion in 1985 and held the title until 2000.",
+      "sourceTitle": "Encyclopaedia Britannica — Garry Kasparov",
+      "sourceUrl": "https://www.britannica.com/biography/Garry-Kasparov"
+    },
+    {
+      "id": "history-003",
+      "monthDay": "06-22",
+      "year": 1837,
+      "title": "Paul Morphy was born",
+      "detail": "Morphy became one of the strongest players of the nineteenth century and is remembered for his attacking play.",
+      "sourceTitle": "American National Biography — Paul Morphy",
+      "sourceUrl": "https://academic.oup.com/american-national-biography/reference/63042/reference-article-abstract/570495266"
+    },
+    {
+      "id": "history-004",
+      "monthDay": "08-17",
+      "year": 1911,
+      "title": "Mikhail Botvinnik was born",
+      "detail": "Botvinnik was a three-time World Champion and a major influence on the Soviet chess school.",
+      "sourceTitle": "WorldCat — Mikhail Botvinnik authority record",
+      "sourceUrl": "https://entities.oclc.org/worldcat/entity/E39PBJk8YK4CYMXCPXcWtwjKVC.html"
+    },
+    {
+      "id": "history-005",
+      "monthDay": "07-20",
+      "year": 1924,
+      "title": "FIDE was founded in Paris",
+      "detail": "The Fédération Internationale des Échecs was established during the 1924 Summer Olympic period.",
+      "sourceTitle": "FIDE — 100 years since its founding",
+      "sourceUrl": "https://www.fide.com/from-paris-and-the-world-with-chess-fide-celebrates-100-years-since-its-founding/"
+    },
+    {
+      "id": "history-006",
+      "monthDay": "11-19",
+      "year": 1888,
+      "title": "José Raúl Capablanca was born",
+      "detail": "The Cuban grandmaster became World Champion in 1921 and was renowned for his positional clarity and endgame skill.",
+      "sourceTitle": "Encyclopaedia Britannica — José Raúl Capablanca",
+      "sourceUrl": "https://www.britannica.com/biography/Jose-Raul-Capablanca"
+    },
+    {
+      "id": "history-007",
+      "monthDay": "12-11",
+      "year": 1969,
+      "title": "Viswanathan Anand was born",
+      "detail": "The Indian grandmaster became World Champion and helped inspire generations of players in India and worldwide.",
+      "sourceTitle": "Encyclopaedia Britannica — Viswanathan Anand",
+      "sourceUrl": "https://www.britannica.com/biography/Viswanathan-Anand"
+    },
+    {
+      "id": "history-008",
+      "monthDay": "11-30",
+      "year": 1990,
+      "title": "Magnus Carlsen was born",
+      "detail": "The Norwegian grandmaster became World Champion in 2013 and later reached the highest classical rating recorded at the time.",
+      "sourceTitle": "Play Magnus — Magnus Carlsen biography",
+      "sourceUrl": "https://magnuscarlsen.azurewebsites.net/en/bio"
+    },
+    {
+      "id": "history-009",
+      "monthDay": "12-24",
+      "year": 1868,
+      "title": "Emanuel Lasker was born",
+      "detail": "Lasker held the World Championship for 27 years, from 1894 to 1921.",
+      "sourceTitle": "Encyclopaedia Britannica — Emanuel Lasker",
+      "sourceUrl": "https://www.britannica.com/biography/Emanuel-Lasker"
+    },
+    {
+      "id": "history-010",
+      "monthDay": null,
+      "year": 1913,
+      "title": "International chess leaders began an initiative to create a permanent international chess federation; the effort was interrupted by the First World War",
+      "detail": "International chess leaders began an initiative to create a permanent international chess federation; the effort was interrupted by the First World War.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-011",
+      "monthDay": null,
+      "year": 1927,
+      "title": "FIDE organized the first official Chess Olympiad in London",
+      "detail": "FIDE organized the first official Chess Olympiad in London, with Hungary winning the team event.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-012",
+      "monthDay": null,
+      "year": 1927,
+      "title": "The first Women's World Championship was held",
+      "detail": "The first Women's World Championship was held, and Vera Menchik became its inaugural champion.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-013",
+      "monthDay": null,
+      "year": 1930,
+      "title": "FIDE removed the ban on professional players taking part in the International Chess Olympiads",
+      "detail": "FIDE removed the ban on professional players taking part in the International Chess Olympiads.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-014",
+      "monthDay": null,
+      "year": 1939,
+      "title": "The Buenos Aires Olympiad and FIDE Congress became the last pre-war gathering before World War II disrupted international chess",
+      "detail": "The Buenos Aires Olympiad and FIDE Congress became the last pre-war gathering before World War II disrupted international chess.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-015",
+      "monthDay": null,
+      "year": 1946,
+      "title": "FIDE's post-war congress discussed restoring the federation and establishing a new world championship system",
+      "detail": "FIDE's post-war congress discussed restoring the federation and establishing a new world championship system.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-016",
+      "monthDay": null,
+      "year": 1948,
+      "title": "FIDE organized a World Championship tournament in The Hague and Moscow; Mikhail Botvinnik won the title",
+      "detail": "FIDE organized a World Championship tournament in The Hague and Moscow; Mikhail Botvinnik won the title.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-017",
+      "monthDay": null,
+      "year": 1950,
+      "title": "FIDE established the International Grandmaster title and awarded it to 27 players in the inaugural group",
+      "detail": "FIDE established the International Grandmaster title and awarded it to 27 players in the inaugural group.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-018",
+      "monthDay": null,
+      "year": 1951,
+      "title": "The first FIDE qualification cycle culminated in the Botvinnik–Bronstein World Championship match",
+      "detail": "The first FIDE qualification cycle culminated in the Botvinnik–Bronstein World Championship match.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-019",
+      "monthDay": null,
+      "year": 1957,
+      "title": "The first Women's Chess Olympiad took place in Emmen",
+      "detail": "The first Women's Chess Olympiad took place in Emmen, with the Soviet Union winning the team competition.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-020",
+      "monthDay": null,
+      "year": 1964,
+      "title": "The Chess Olympiad in Tel Aviv marked the participation of 50 teams",
+      "detail": "The Chess Olympiad in Tel Aviv marked the participation of 50 teams.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-021",
+      "monthDay": null,
+      "year": 1969,
+      "title": "FIDE decided to celebrate July 20",
+      "detail": "FIDE decided to celebrate July 20, the date of its founding, as International Chess Day.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-022",
+      "monthDay": null,
+      "year": 1971,
+      "title": "FIDE published its first official rating list",
+      "detail": "FIDE published its first official rating list, creating a landmark in modern chess rating history.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-023",
+      "monthDay": null,
+      "year": 1976,
+      "title": "Separate chess Olympiad events took place in Haifa and Tripoli amid political tensions",
+      "detail": "Separate chess Olympiad events took place in Haifa and Tripoli amid political tensions.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-024",
+      "monthDay": null,
+      "year": 1986,
+      "title": "The Dubai Chess Olympiad exceeded 100 participating teams for the first time",
+      "detail": "The Dubai Chess Olympiad exceeded 100 participating teams for the first time.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-025",
+      "monthDay": null,
+      "year": 1993,
+      "title": "The Kasparov–Short dispute led to a split in the world championship title structure",
+      "detail": "The Kasparov–Short dispute led to a split in the world championship title structure.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-026",
+      "monthDay": null,
+      "year": 1999,
+      "title": "The International Olympic Committee recognized FIDE as an international sports federation",
+      "detail": "The International Olympic Committee recognized FIDE as an international sports federation.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-027",
+      "monthDay": null,
+      "year": 2006,
+      "title": "The Kramnik–Topalov reunification match restored a single undisputed World Championship title",
+      "detail": "The Kramnik–Topalov reunification match restored a single undisputed World Championship title.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-028",
+      "monthDay": null,
+      "year": 2011,
+      "title": "FIDE introduced rating calculations for rapid and blitz chess",
+      "detail": "FIDE introduced rating calculations for rapid and blitz chess.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-029",
+      "monthDay": null,
+      "year": 2018,
+      "title": "The 43rd Chess Olympiad was held in Batumi",
+      "detail": "The 43rd Chess Olympiad was held in Batumi, Georgia, and Arkady Dvorkovich was elected FIDE President.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-030",
+      "monthDay": null,
+      "year": 2019,
+      "title": "FIDE officially recognized Fischer Random Chess",
+      "detail": "FIDE officially recognized Fischer Random Chess, also known as Chess960.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-031",
+      "monthDay": null,
+      "year": 2020,
+      "title": "FIDE held its first Online Olympiad during the global pandemic; Russia and India shared first place",
+      "detail": "FIDE held its first Online Olympiad during the global pandemic; Russia and India shared first place.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-032",
+      "monthDay": null,
+      "year": 2022,
+      "title": "The 44th Chess Olympiad took place in Chennai",
+      "detail": "The 44th Chess Olympiad took place in Chennai, India, with record participation.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-033",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Belgrade hosted the first Chess Olympiad for people with disabilities",
+      "detail": "Belgrade hosted the first Chess Olympiad for people with disabilities.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-034",
+      "monthDay": null,
+      "year": 2024,
+      "title": "The 45th Chess Olympiad was held in Budapest",
+      "detail": "The 45th Chess Olympiad was held in Budapest, with record numbers of teams in the open and women's sections.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-035",
+      "monthDay": null,
+      "year": 1988,
+      "title": "FIDE recognized a World Championship in rapid chess",
+      "detail": "FIDE's historical record identifies 1988 as the year of the first recognized FIDE World Championship in rapid chess, held in Mazatlan, Mexico, and won by Anatoly Karpov.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-036",
+      "monthDay": null,
+      "year": 2006,
+      "title": "FIDE held its first recognized World Championship in blitz chess",
+      "detail": "FIDE's historical timeline records the first recognized FIDE World Championship in blitz chess in Rishon LeZion, Israel; Alexander Grischuk won the event.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-037",
+      "monthDay": null,
+      "year": 1978,
+      "title": "The World Championship match in Baguio became a landmark event in Philippine chess history",
+      "detail": "Anatoly Karpov defended his world title against Viktor Korchnoi in Baguio City, Philippines. The FIDE Chess Museum preserves a medal from the match and records its dramatic conclusion.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-038",
+      "monthDay": null,
+      "year": 1981,
+      "title": "Karpov and Korchnoi met again for the World Championship in Merano",
+      "detail": "Anatoly Karpov defeated Viktor Korchnoi in their 1981 World Championship match in Merano, Italy, following their earlier title match in Baguio.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-039",
+      "monthDay": null,
+      "year": 1984,
+      "title": "The Karpov–Kasparov World Championship match began an extraordinary title contest",
+      "detail": "The 1984 match in Moscow was played under an unlimited-games format and was abandoned after 48 games; a new match was scheduled for 1985.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-040",
+      "monthDay": null,
+      "year": 2012,
+      "title": "Viswanathan Anand retained the world title after a rapid tiebreak in Moscow",
+      "detail": "Anand and Boris Gelfand drew their classical World Championship match 6–6. Anand won the rapid tiebreak 2.5–1.5 to retain the title.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-041",
+      "monthDay": null,
+      "year": 2021,
+      "title": "Magnus Carlsen defended the World Championship title in Dubai",
+      "detail": "Carlsen defeated Ian Nepomniachtchi in the 2021 World Championship match in Dubai, successfully defending his title.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-042",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Ding Liren became China's first undisputed World Chess Champion",
+      "detail": "Ding Liren defeated Ian Nepomniachtchi in the 2023 Astana World Championship match after the classical portion was tied and the title was decided in rapid tiebreaks.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-043",
+      "monthDay": null,
+      "year": 2024,
+      "title": "Gukesh Dommaraju won the World Championship at age 18",
+      "detail": "Gukesh defeated defending champion Ding Liren in Singapore to become the youngest undisputed World Chess Champion.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Medals",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-044",
+      "monthDay": null,
+      "year": 1935,
+      "title": "Max Euwe defeated Alexander Alekhine to become World Champion",
+      "detail": "Euwe won the 1935 World Championship match in the Netherlands by 15½–14½, completing a comeback after trailing earlier in the match.",
+      "sourceTitle": "FIDE Chess Museum — 10 Scoresheets from World Championship Matches",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/10-scoresheets-from-world-championship-matches"
+    },
+    {
+      "id": "history-045",
+      "monthDay": null,
+      "year": 1954,
+      "title": "Botvinnik retained the title after a tied World Championship match with Smyslov",
+      "detail": "The 1954 match in Moscow ended 12–12, with seven wins apiece and ten draws; Botvinnik retained the championship under the match rules.",
+      "sourceTitle": "FIDE Chess Museum — 10 Scoresheets from World Championship Matches",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/10-scoresheets-from-world-championship-matches"
+    },
+    {
+      "id": "history-046",
+      "monthDay": null,
+      "year": 1956,
+      "title": "Olga Rubtsova became Women's World Champion",
+      "detail": "Rubtsova won the 1956 Women's World Championship and later became the first player to hold both an over-the-board and a correspondence world title.",
+      "sourceTitle": "FIDE Open Chess Museum — Olga Rubtsova",
+      "sourceUrl": "https://museum.fide.com/champions/olga-rubtsova"
+    },
+    {
+      "id": "history-047",
+      "monthDay": null,
+      "year": 1988,
+      "title": "The Thessaloniki Olympiad featured a landmark women's team victory",
+      "detail": "Hungary's women's team defeated the Soviet Union at the 1988 Chess Olympiad, with the Polgár sisters among the Hungarian players.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 28th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-28th-chess-olympiad"
+    },
+    {
+      "id": "history-048",
+      "monthDay": null,
+      "year": 1992,
+      "title": "Manila hosted the 30th Chess Olympiad",
+      "detail": "The Manila Olympiad reflected the political changes after the fall of the Iron Curtain, with former Soviet republics competing as independent teams; Russia won the open section.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 30th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-30th-chess-olympiad"
+    },
+    {
+      "id": "history-049",
+      "monthDay": null,
+      "year": 2019,
+      "title": "Wesley So became the first Fischer Random World Champion",
+      "detail": "FIDE officially recognized Fischer Random Chess, also called Chess960, and Wesley So won its first world championship.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-050",
+      "monthDay": null,
+      "year": 2020,
+      "title": "FIDE held its first Online Chess Olympiad",
+      "detail": "FIDE organized an Online Olympiad during the pandemic, and Russia and India shared first place.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-051",
+      "monthDay": null,
+      "year": 2021,
+      "title": "The Online Chess Olympiad used a rapid time control",
+      "detail": "FIDE's Olympiad records note that the online editions held during the pandemic used rapid chess time controls.",
+      "sourceTitle": "FIDE Open Chess Museum — Records of Chess Olympiads",
+      "sourceUrl": "https://museum.fide.com/exhibits/records-of-chess-olympiads"
+    },
+    {
+      "id": "history-052",
+      "monthDay": null,
+      "year": 2022,
+      "title": "The Chennai Chess Olympiad set a participation record",
+      "detail": "The 44th Chess Olympiad in Chennai featured 188 teams representing 186 FIDE member countries.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-053",
+      "monthDay": null,
+      "year": 1927,
+      "title": "Vera Menchik won the inaugural Women's World Chess Championship",
+      "detail": "Menchik became the first Women's World Champion in 1927 and went on to dominate the title events before the Second World War.",
+      "sourceTitle": "FIDE Open Chess Museum — Vera Menchik",
+      "sourceUrl": "https://museum.fide.com/champions/vera-menchik"
+    },
+    {
+      "id": "history-054",
+      "monthDay": null,
+      "year": 1937,
+      "title": "The Women's World Championship was contested in a match format",
+      "detail": "The FIDE Chess Museum's history of women's champions notes that a championship match was played in 1937, before the match format became predominant in the 1950s.",
+      "sourceTitle": "FIDE Open Chess Museum — Interesting Facts About Women's World Champions",
+      "sourceUrl": "https://museum.fide.com/exhibits/interesting-facts-womens-world-champions"
+    },
+    {
+      "id": "history-055",
+      "monthDay": null,
+      "year": 1950,
+      "title": "Lyudmila Rudenko won the first post-war Women's World Championship",
+      "detail": "The 1949–50 tournament in Moscow filled the title vacancy after Vera Menchik's death, and Lyudmila Rudenko emerged as champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Women's World Chess Championship 1949–50 Poster",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-posters"
+    },
+    {
+      "id": "history-056",
+      "monthDay": null,
+      "year": 1981,
+      "title": "Maia Chiburdanidze retained the Women's World Championship after a tied match",
+      "detail": "Her title match against Nana Alexandria went the full 16 games and ended 8–8, allowing Chiburdanidze to retain the crown.",
+      "sourceTitle": "FIDE Open Chess Museum — Women's World Championship 1981 Poster",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-posters"
+    },
+    {
+      "id": "history-057",
+      "monthDay": null,
+      "year": 2000,
+      "title": "The Women's World Championship adopted a knockout format",
+      "detail": "The FIDE Chess Museum's overview records the introduction of a new knockout format for the Women's World Championship in 2000.",
+      "sourceTitle": "FIDE Open Chess Museum — Interesting Facts About Women's World Champions",
+      "sourceUrl": "https://museum.fide.com/exhibits/interesting-facts-womens-world-champions"
+    },
+    {
+      "id": "history-058",
+      "monthDay": null,
+      "year": 2011,
+      "title": "The Women's World Championship began alternating between match and knockout formats",
+      "detail": "FIDE's historical overview notes that the match format returned in 2011 on an alternating basis with the knockout format before becoming the sole format again in 2020.",
+      "sourceTitle": "FIDE Open Chess Museum — Interesting Facts About Women's World Champions",
+      "sourceUrl": "https://museum.fide.com/exhibits/interesting-facts-womens-world-champions"
+    },
+    {
+      "id": "history-059",
+      "monthDay": null,
+      "year": 2020,
+      "title": "The Women's World Championship returned to a match-only format",
+      "detail": "The FIDE Chess Museum records that the match format replaced the alternating match and knockout arrangement from 2020 onward.",
+      "sourceTitle": "FIDE Open Chess Museum — Interesting Facts About Women's World Champions",
+      "sourceUrl": "https://museum.fide.com/exhibits/interesting-facts-womens-world-champions"
+    },
+    {
+      "id": "history-060",
+      "monthDay": null,
+      "year": 1960,
+      "title": "Mikhail Tal became World Champion after defeating Botvinnik",
+      "detail": "Tal won the 1960 World Championship match in Moscow by 12½–8½, earning the title with his dynamic attacking play.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Tal",
+      "sourceUrl": "https://museum.fide.com/champions/mikhail-tal"
+    },
+    {
+      "id": "history-061",
+      "monthDay": null,
+      "year": 1962,
+      "title": "Nona Gaprindashvili became Women's World Champion",
+      "detail": "Gaprindashvili defeated Elisaveta Bykova in 1962 and began a 15-year reign as Women's World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "history-062",
+      "monthDay": null,
+      "year": 1978,
+      "title": "Nona Gaprindashvili became the first woman awarded the International Grandmaster title",
+      "detail": "FIDE awarded Gaprindashvili the International Grandmaster title in 1978, a first for a woman.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "history-063",
+      "monthDay": null,
+      "year": 1985,
+      "title": "Garry Kasparov became the youngest World Champion at the time",
+      "detail": "Kasparov won the World Championship in 1985 at age 22; the age record was later surpassed by Gukesh Dommaraju in 2024.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-064",
+      "monthDay": null,
+      "year": 2010,
+      "title": "Hou Yifan became the youngest Women's World Champion",
+      "detail": "Hou Yifan won the Women's World Championship at age 16, becoming the youngest champion in the event's history.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "history-065",
+      "monthDay": null,
+      "year": 2013,
+      "title": "Magnus Carlsen won his first World Championship title",
+      "detail": "Carlsen defeated Viswanathan Anand 6½–3½ in Chennai after winning the Candidates Tournament earlier that year.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "history-066",
+      "monthDay": null,
+      "year": 2014,
+      "title": "Magnus Carlsen defended his World Championship title against Anand",
+      "detail": "Carlsen defeated Anand 6½–4½ in Sochi to retain the World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "history-067",
+      "monthDay": null,
+      "year": 2016,
+      "title": "Magnus Carlsen retained the World Championship after a rapid tiebreak",
+      "detail": "Carlsen defeated Sergey Karjakin in the rapid tiebreak of their 2016 New York title match.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "history-068",
+      "monthDay": null,
+      "year": 2018,
+      "title": "Magnus Carlsen retained the title after a rapid tiebreak against Fabiano Caruana",
+      "detail": "The classical portion of the London match was drawn, and Carlsen won the rapid tiebreak to remain World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Magnus Carlsen",
+      "sourceUrl": "https://museum.fide.com/champions/magnus-carlsen"
+    },
+    {
+      "id": "history-069",
+      "monthDay": null,
+      "year": 2017,
+      "title": "Ding Liren began a historic 100-game unbeaten streak",
+      "detail": "Ding's 100-game unbeaten run spanned 2017–2018 and ended in 2019, becoming one of the notable records of modern elite chess.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "history-070",
+      "monthDay": null,
+      "year": 1988,
+      "title": "Mikhail Tal won the official World Blitz Championship at age 51",
+      "detail": "Tal won the official World Blitz Championship in Saint John in 1988, finishing ahead of reigning World Champion Garry Kasparov.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Tal",
+      "sourceUrl": "https://museum.fide.com/champions/mikhail-tal"
+    },
+    {
+      "id": "history-071",
+      "monthDay": null,
+      "year": 2001,
+      "title": "Zhu Chen became the ninth Women's World Champion",
+      "detail": "Zhu Chen defeated Alexandra Kosteniuk in the 2001 Moscow title final by 5–3 to win the Women's World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Zhu Chen",
+      "sourceUrl": "https://museum.fide.com/champions/zhu-chen"
+    },
+    {
+      "id": "history-072",
+      "monthDay": null,
+      "year": 1953,
+      "title": "Elisaveta Bykova became Women's World Champion",
+      "detail": "Bykova defeated reigning champion Lyudmila Rudenko in 1953 to become the third Women's World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Elisaveta Bykova",
+      "sourceUrl": "https://museum.fide.com/champions/elisaveta-bykova"
+    },
+    {
+      "id": "history-073",
+      "monthDay": null,
+      "year": 1958,
+      "title": "Elisaveta Bykova regained the Women's World Championship",
+      "detail": "After losing the title to Olga Rubtsova in 1956, Bykova won it back in 1958 and became the first woman to regain the crown.",
+      "sourceTitle": "FIDE Open Chess Museum — Elisaveta Bykova",
+      "sourceUrl": "https://museum.fide.com/champions/elisaveta-bykova"
+    },
+    {
+      "id": "history-074",
+      "monthDay": null,
+      "year": 1978,
+      "title": "Maia Chiburdanidze became Women's World Champion at age 17",
+      "detail": "Chiburdanidze defeated Nona Gaprindashvili in their 1978 title match and became the youngest Women's World Champion at the time.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "history-075",
+      "monthDay": null,
+      "year": 1984,
+      "title": "Maia Chiburdanidze defended her title against Irina Levitina",
+      "detail": "Chiburdanidze won their 1984 Women's World Championship match in Volgograd by 5–2, with seven draws.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "history-076",
+      "monthDay": null,
+      "year": 1986,
+      "title": "Maia Chiburdanidze successfully defended her world title in Sofia",
+      "detail": "Chiburdanidze defeated Elena Akhmilovskaya in the 1986 Women's World Championship match.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "history-077",
+      "monthDay": null,
+      "year": 1991,
+      "title": "Xie Jun ended Maia Chiburdanidze's long reign as Women's World Champion",
+      "detail": "Xie Jun defeated Chiburdanidze in 1991 to become the first Chinese Women's World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Xie Jun",
+      "sourceUrl": "https://museum.fide.com/champions/xie-jun"
+    },
+    {
+      "id": "history-078",
+      "monthDay": null,
+      "year": 1996,
+      "title": "Susan Polgar won the Women's World Championship",
+      "detail": "Polgar defeated defending champion Xie Jun in Jaén in 1996, winning the title match with three games to spare.",
+      "sourceTitle": "FIDE Open Chess Museum — Susan Polgar",
+      "sourceUrl": "https://museum.fide.com/champions/susan-polgar"
+    },
+    {
+      "id": "history-079",
+      "monthDay": null,
+      "year": 1999,
+      "title": "Xie Jun regained the Women's World Championship title",
+      "detail": "Xie Jun returned to the top in 1999 by defeating Alisa Galliamova 8½–6½ in the title match.",
+      "sourceTitle": "FIDE Open Chess Museum — Xie Jun",
+      "sourceUrl": "https://museum.fide.com/champions/xie-jun"
+    },
+    {
+      "id": "history-080",
+      "monthDay": null,
+      "year": 2011,
+      "title": "Hou Yifan defended the Women's World Championship without a loss",
+      "detail": "Hou Yifan defeated Humpy Koneru in 2011 with three wins and five draws, without losing a game.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "history-081",
+      "monthDay": null,
+      "year": 2018,
+      "title": "Ju Wenjun defended her Women's World Championship title in a knockout event",
+      "detail": "After winning the title match earlier in 2018, Ju Wenjun defended her crown in the knockout championship in Khanty-Mansiysk.",
+      "sourceTitle": "FIDE Open Chess Museum — Ju Wenjun",
+      "sourceUrl": "https://museum.fide.com/champions/ju-wenjun"
+    },
+    {
+      "id": "history-082",
+      "monthDay": null,
+      "year": 1952,
+      "title": "Elisaveta Bykova won the first Women's Candidates Tournament",
+      "detail": "Bykova won the inaugural Women's Candidates Tournament in Moscow, earning the right to challenge for the world title.",
+      "sourceTitle": "FIDE Open Chess Museum — Elisaveta Bykova",
+      "sourceUrl": "https://museum.fide.com/champions/elisaveta-bykova"
+    },
+    {
+      "id": "history-083",
+      "monthDay": null,
+      "year": 1960,
+      "title": "Elisaveta Bykova successfully defended her Women's World Championship title",
+      "detail": "Bykova defeated Kira Zvorykina in 1960 to retain the Women's World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Elisaveta Bykova",
+      "sourceUrl": "https://museum.fide.com/champions/elisaveta-bykova"
+    },
+    {
+      "id": "history-084",
+      "monthDay": null,
+      "year": 1965,
+      "title": "Nona Gaprindashvili defended her world title against Alla Kushnir",
+      "detail": "Gaprindashvili won their 1965 Women's World Championship match and kept the title.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "history-085",
+      "monthDay": null,
+      "year": 1969,
+      "title": "Nona Gaprindashvili retained the Women's World Championship against Alla Kushnir",
+      "detail": "Gaprindashvili successfully defended her title in their 1969 match, continuing her championship reign.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "history-086",
+      "monthDay": null,
+      "year": 1972,
+      "title": "Nona Gaprindashvili completed another successful title defence",
+      "detail": "Gaprindashvili defeated Alla Kushnir in their 1972 Women's World Championship match.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "history-087",
+      "monthDay": null,
+      "year": 1975,
+      "title": "Nona Gaprindashvili defended her title against Nana Alexandria",
+      "detail": "Gaprindashvili won the 1975 title match against Alexandria, one of four successful defences during her reign.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "history-088",
+      "monthDay": null,
+      "year": 1988,
+      "title": "Maia Chiburdanidze defended the Women's World Championship against Nana Ioseliani",
+      "detail": "Chiburdanidze won their 1988 title match in Telavi, Georgia, by three wins to two, with eleven draws.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "history-089",
+      "monthDay": null,
+      "year": 1993,
+      "title": "Xie Jun successfully defended the Women's World Championship title",
+      "detail": "Xie Jun retained the crown in 1993 by defeating Nana Ioseliani in the title match.",
+      "sourceTitle": "FIDE Open Chess Museum — Xie Jun",
+      "sourceUrl": "https://museum.fide.com/champions/xie-jun"
+    },
+    {
+      "id": "history-090",
+      "monthDay": null,
+      "year": 2013,
+      "title": "Hou Yifan regained the Women's World Championship title",
+      "detail": "Hou Yifan returned to the throne in 2013 by defeating defending champion Anna Ushenina in the title match.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "history-091",
+      "monthDay": null,
+      "year": 2019,
+      "title": "Gukesh Dommaraju earned the Grandmaster title at age 12",
+      "detail": "Gukesh became a Grandmaster at 12 years, 7 months, and 17 days, making him the second-youngest Grandmaster at the time.",
+      "sourceTitle": "FIDE Open Chess Museum — Gukesh Dommaraju",
+      "sourceUrl": "https://museum.fide.com/champions/gukesh-dommaraju"
+    },
+    {
+      "id": "history-092",
+      "monthDay": null,
+      "year": 1959,
+      "title": "Mikhail Tal won the Candidates Tournament and earned a title match",
+      "detail": "Tal won the 1959 Candidates Tournament in Yugoslavia, setting up his 1960 World Championship match against Mikhail Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Tal",
+      "sourceUrl": "https://museum.fide.com/champions/mikhail-tal"
+    },
+    {
+      "id": "history-093",
+      "monthDay": null,
+      "year": 1961,
+      "title": "Nona Gaprindashvili won the Candidates and earned a title match",
+      "detail": "Gaprindashvili won the 1961 Candidates Tournament and qualified to challenge reigning Women's World Champion Elisaveta Bykova.",
+      "sourceTitle": "FIDE Open Chess Museum — Nona Gaprindashvili",
+      "sourceUrl": "https://museum.fide.com/champions/nona-gaprindashvili"
+    },
+    {
+      "id": "history-094",
+      "monthDay": null,
+      "year": 1977,
+      "title": "Maia Chiburdanidze won the Women's Candidates matches",
+      "detail": "Chiburdanidze won the 1977 Candidates final against Alla Kushnir to earn the right to challenge Nona Gaprindashvili.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "history-095",
+      "monthDay": null,
+      "year": 1995,
+      "title": "Susan Polgar won the Candidates playoff and qualified for a title match",
+      "detail": "After tying for first in the 1994 Candidates, Polgar won the 1995 playoff against Maia Chiburdanidze and qualified to challenge Xie Jun.",
+      "sourceTitle": "FIDE Open Chess Museum — Susan Polgar",
+      "sourceUrl": "https://museum.fide.com/champions/susan-polgar"
+    },
+    {
+      "id": "history-096",
+      "monthDay": null,
+      "year": 2001,
+      "title": "Zhu Chen won the Women's World Championship in Moscow",
+      "detail": "Zhu Chen defeated Alexandra Kosteniuk 5–3 in the 2001 final to become the ninth Women's World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Zhu Chen",
+      "sourceUrl": "https://museum.fide.com/champions/zhu-chen"
+    },
+    {
+      "id": "history-097",
+      "monthDay": null,
+      "year": 2006,
+      "title": "Hou Yifan made her Chess Olympiad debut for China at age 12",
+      "detail": "Hou played on China's national team at the 2006 Olympiad and scored 11/13 on the third board.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "history-098",
+      "monthDay": null,
+      "year": 2008,
+      "title": "Hou Yifan earned the Grandmaster title",
+      "detail": "Hou Yifan achieved the Grandmaster title in August 2008, before winning the Women's World Championship in 2010.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "history-099",
+      "monthDay": null,
+      "year": 2017,
+      "title": "Ding Liren qualified for the Candidates Tournament through the World Cup",
+      "detail": "Ding reached the World Cup final in 2017, becoming the first Chinese player to qualify for a Candidates Tournament.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "history-100",
+      "monthDay": null,
+      "year": 1978,
+      "title": "Maia Chiburdanidze became the youngest Women's World Champion at the time",
+      "detail": "At age 17, Chiburdanidze defeated Nona Gaprindashvili in their 1978 title match and took the crown.",
+      "sourceTitle": "FIDE Open Chess Museum — Maia Chiburdanidze",
+      "sourceUrl": "https://museum.fide.com/champions/maia-chiburdanidze"
+    },
+    {
+      "id": "history-101",
+      "monthDay": null,
+      "year": 1988,
+      "title": "Zhu Chen won the World Girls Under-12 Championship",
+      "detail": "Zhu Chen became the first Chinese player to win an international chess competition by taking the World Girls Under-12 title in Romania.",
+      "sourceTitle": "FIDE Open Chess Museum — Zhu Chen",
+      "sourceUrl": "https://museum.fide.com/champions/zhu-chen"
+    },
+    {
+      "id": "history-102",
+      "monthDay": null,
+      "year": 2000,
+      "title": "Xie Jun won the Women's World Championship in the new knockout format",
+      "detail": "After FIDE changed the Women's World Championship to a knockout system, Xie Jun won the title again by defeating Qin Kanying in the final.",
+      "sourceTitle": "FIDE Open Chess Museum — Xie Jun",
+      "sourceUrl": "https://museum.fide.com/champions/xie-jun"
+    },
+    {
+      "id": "history-103",
+      "monthDay": null,
+      "year": 2007,
+      "title": "Hou Yifan became the youngest-ever Chinese women's chess champion",
+      "detail": "At age 13, Hou won the Chinese Women's Championship, marking another major step in her rapid rise.",
+      "sourceTitle": "FIDE Open Chess Museum — Hou Yifan",
+      "sourceUrl": "https://museum.fide.com/champions/hou-yifan"
+    },
+    {
+      "id": "history-104",
+      "monthDay": null,
+      "year": 2015,
+      "title": "Ding Liren entered the world's top ten",
+      "detail": "Ding broke into the FIDE top ten in August 2015 with a rating of 2770, becoming the first Chinese player to reach that level.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "history-105",
+      "monthDay": null,
+      "year": 2018,
+      "title": "Ding Liren became the first Chinese player to cross 2800 Elo",
+      "detail": "In 2018 Ding crossed the 2800 rating threshold, becoming the first Chinese player and the 14th player overall to do so.",
+      "sourceTitle": "FIDE Open Chess Museum — Ding Liren",
+      "sourceUrl": "https://museum.fide.com/champions/ding-liren"
+    },
+    {
+      "id": "history-106",
+      "monthDay": null,
+      "year": 1921,
+      "title": "José Raúl Capablanca became World Champion by defeating Emanuel Lasker",
+      "detail": "In Havana, Capablanca defeated Lasker without losing a game, scoring four wins and ten draws in the 1921 match.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "history-107",
+      "monthDay": null,
+      "year": 1927,
+      "title": "Alexander Alekhine defeated Capablanca to become the fourth World Champion",
+      "detail": "Alekhine won the Buenos Aires match 18½–15½, with six wins to Capablanca's three and 25 draws.",
+      "sourceTitle": "FIDE Open Chess Museum — Capablanca's 1927 World Championship Match Resignation Note",
+      "sourceUrl": "https://museum.fide.com/exhibits/capablancas-1927-world-championship-match-resignition-note"
+    },
+    {
+      "id": "history-108",
+      "monthDay": null,
+      "year": 1936,
+      "title": "Capablanca won the Moscow International Tournament",
+      "detail": "Despite the decline in his results later in the decade, Capablanca won the Moscow International Tournament in 1936.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "history-109",
+      "monthDay": null,
+      "year": 1937,
+      "title": "Alexander Alekhine reclaimed the World Championship from Max Euwe",
+      "detail": "Alekhine won the 1937 rematch in the Netherlands by 15½–9½, regaining the title he had lost in 1935.",
+      "sourceTitle": "FIDE Open Chess Museum — 1937 World Championship Match",
+      "sourceUrl": "https://museum.fide.com/exhibits/1937-world-championship-match-between-max-euwe-and-alexander-alekhine"
+    },
+    {
+      "id": "history-110",
+      "monthDay": null,
+      "year": 1939,
+      "title": "Capablanca achieved the best first-board result at the Chess Olympiad",
+      "detail": "At the 1939 Olympiad in Buenos Aires, Capablanca recorded the best result on the first board.",
+      "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
+      "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca"
+    },
+    {
+      "id": "history-111",
+      "monthDay": null,
+      "year": 1922,
+      "title": "Capablanca proposed the London Rules for World Championship challengers",
+      "detail": "The London Rules proposed by Capablanca required a challenger to contribute $10,000 to earn a title match; Alekhine raised the amount in 1927.",
+      "sourceTitle": "FIDE Open Chess Museum — Capablanca's 1927 World Championship Match Resignation Note",
+      "sourceUrl": "https://museum.fide.com/exhibits/capablancas-1927-world-championship-match-resignition-note"
+    },
+    {
+      "id": "history-112",
+      "monthDay": null,
+      "year": 1957,
+      "title": "Vasily Smyslov became World Champion",
+      "detail": "Smyslov defeated Mikhail Botvinnik 12½–9½ in Moscow after winning the 1956 Candidates Tournament.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "history-113",
+      "monthDay": null,
+      "year": 1958,
+      "title": "Mikhail Botvinnik regained the World Championship title",
+      "detail": "Botvinnik won the rematch against Smyslov in 1958 and began his second period as World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Botvinnik",
+      "sourceUrl": "https://museum.fide.com/champions/michael-botvinnik"
+    },
+    {
+      "id": "history-114",
+      "monthDay": null,
+      "year": 1961,
+      "title": "Mikhail Botvinnik regained the title from Mikhail Tal",
+      "detail": "Botvinnik won the 1961 rematch against Tal, beginning his third period as World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Botvinnik",
+      "sourceUrl": "https://museum.fide.com/champions/michael-botvinnik"
+    },
+    {
+      "id": "history-115",
+      "monthDay": null,
+      "year": 1963,
+      "title": "Tigran Petrosian became the ninth World Chess Champion",
+      "detail": "Petrosian defeated Botvinnik in their 1963 title match to take the world crown.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "history-116",
+      "monthDay": null,
+      "year": 1966,
+      "title": "Tigran Petrosian defended his World Championship against Boris Spassky",
+      "detail": "Petrosian retained the title by defeating Spassky 12½–11½ in their 1966 match.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "history-117",
+      "monthDay": null,
+      "year": 1969,
+      "title": "Boris Spassky became World Champion by defeating Tigran Petrosian",
+      "detail": "Spassky won their 1969 Moscow match 12½–10½ to become the tenth World Chess Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Boris Spassky",
+      "sourceUrl": "https://museum.fide.com/champions/boris-spassky"
+    },
+    {
+      "id": "history-118",
+      "monthDay": null,
+      "year": 1972,
+      "title": "Bobby Fischer won the World Championship in Reykjavik",
+      "detail": "Fischer defeated Boris Spassky 12½–8½ in 1972 and became the 11th World Chess Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Robert Fischer",
+      "sourceUrl": "https://museum.fide.com/champions/robert-bobby-fischer"
+    },
+    {
+      "id": "history-119",
+      "monthDay": null,
+      "year": 1975,
+      "title": "Anatoly Karpov became the 12th World Chess Champion",
+      "detail": "Karpov was crowned champion after Bobby Fischer refused to defend his title in 1975.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-120",
+      "monthDay": null,
+      "year": 1985,
+      "title": "Garry Kasparov became World Champion after defeating Anatoly Karpov",
+      "detail": "Kasparov won their 1985 match 13–11 and became the youngest World Champion at the time.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-121",
+      "monthDay": null,
+      "year": 1991,
+      "title": "Vasily Smyslov won the inaugural FIDE Senior World Championship",
+      "detail": "At age 70, Smyslov won the first FIDE Senior World Champion title in 1991.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "history-122",
+      "monthDay": null,
+      "year": 1953,
+      "title": "Vasily Smyslov won the Candidates Tournament in Zurich",
+      "detail": "Smyslov won the 1953 Candidates Tournament in Zurich and earned the right to challenge World Champion Mikhail Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "history-123",
+      "monthDay": null,
+      "year": 1956,
+      "title": "Vasily Smyslov won the Candidates Tournament in Amsterdam",
+      "detail": "Smyslov won the 1956 Candidates Tournament and qualified for a second World Championship match against Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Vasily Smyslov",
+      "sourceUrl": "https://museum.fide.com/champions/vasily-smyslov"
+    },
+    {
+      "id": "history-124",
+      "monthDay": null,
+      "year": 1962,
+      "title": "Tigran Petrosian won the Candidates Tournament in Curaçao",
+      "detail": "Petrosian finished first in the 1962 Candidates Tournament and earned a match against World Champion Mikhail Botvinnik.",
+      "sourceTitle": "FIDE Open Chess Museum — Tigran Petrosian",
+      "sourceUrl": "https://museum.fide.com/champions/tigran-petrosian"
+    },
+    {
+      "id": "history-125",
+      "monthDay": null,
+      "year": 1970,
+      "title": "Bobby Fischer won the Interzonal in Palma de Mallorca",
+      "detail": "Fischer won the 1970 Interzonal before defeating Taimanov, Larsen, and Petrosian in the Candidates matches.",
+      "sourceTitle": "FIDE Open Chess Museum — Robert Fischer",
+      "sourceUrl": "https://museum.fide.com/champions/robert-bobby-fischer"
+    },
+    {
+      "id": "history-126",
+      "monthDay": null,
+      "year": 1973,
+      "title": "Anatoly Karpov won the Leningrad Interzonal",
+      "detail": "Karpov's strong result at the 1973 Interzonal qualified him for the Candidates matches and his eventual challenge for the world title.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-127",
+      "monthDay": null,
+      "year": 1982,
+      "title": "Garry Kasparov won the Moscow Interzonal",
+      "detail": "Kasparov won the 1982 Interzonal in Moscow and advanced to the Candidates matches on his path to the World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-128",
+      "monthDay": null,
+      "year": 1986,
+      "title": "Garry Kasparov defended the World Championship against Anatoly Karpov",
+      "detail": "Kasparov retained the title in the 1986 London–Leningrad match, winning 12½–11½.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-129",
+      "monthDay": null,
+      "year": 1987,
+      "title": "Kasparov retained the title after a drawn match with Karpov",
+      "detail": "The 1987 World Championship match in Linares ended 12–12, allowing Kasparov to retain the title.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-130",
+      "monthDay": null,
+      "year": 1990,
+      "title": "Garry Kasparov retained the World Championship in New York and Lyon",
+      "detail": "Kasparov defeated Karpov 12½–11½ in their 1990 match, completing another successful title defence.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-131",
+      "monthDay": null,
+      "year": 1995,
+      "title": "Garry Kasparov defended his title against Viswanathan Anand",
+      "detail": "Kasparov defeated Anand 10½–7½ in New York in 1995 to retain the world championship title.",
+      "sourceTitle": "FIDE Open Chess Museum — Garry Kasparov",
+      "sourceUrl": "https://museum.fide.com/champions/garry-kasparov"
+    },
+    {
+      "id": "history-132",
+      "monthDay": null,
+      "year": 2000,
+      "title": "Vladimir Kramnik defeated Garry Kasparov in London",
+      "detail": "Kramnik won their classical World Championship match 8½–6½ without losing a game, dethroning Kasparov.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "history-133",
+      "monthDay": null,
+      "year": 2004,
+      "title": "Vladimir Kramnik retained his title after a drawn match with Peter Leko",
+      "detail": "Their 2004 match in Brissago ended in a draw, allowing Kramnik to retain the classical World Championship title.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "history-134",
+      "monthDay": null,
+      "year": 2006,
+      "title": "Vladimir Kramnik won the World Championship reunification match",
+      "detail": "Kramnik defeated FIDE champion Veselin Topalov on a tiebreak in Elista to become the undisputed World Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Vladimir Kramnik",
+      "sourceUrl": "https://museum.fide.com/champions/vladimir-kramnik"
+    },
+    {
+      "id": "history-135",
+      "monthDay": null,
+      "year": 2007,
+      "title": "Viswanathan Anand won the World Championship tournament in Mexico City",
+      "detail": "Anand won the double round-robin event and became the undisputed World Champion, finishing as the only undefeated player.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "history-136",
+      "monthDay": null,
+      "year": 2008,
+      "title": "Viswanathan Anand defended his title against Vladimir Kramnik",
+      "detail": "Anand won the 2008 World Championship match in Bonn by 6½–4½.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "history-137",
+      "monthDay": null,
+      "year": 2010,
+      "title": "Viswanathan Anand defended his title against Veselin Topalov",
+      "detail": "Anand won their 2010 World Championship match in Sofia by 6½–5½.",
+      "sourceTitle": "FIDE Open Chess Museum — Viswanathan Anand",
+      "sourceUrl": "https://museum.fide.com/champions/viswanathan-anand"
+    },
+    {
+      "id": "history-138",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Ju Wenjun defended the Women's World Championship against Lei Tingjie",
+      "detail": "Ju Wenjun retained her title in the 2023 match in China, winning 6½–5½ after twelve games.",
+      "sourceTitle": "FIDE Chess Museum — World Championship Trophies",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-trophies"
+    },
+    {
+      "id": "history-139",
+      "monthDay": null,
+      "year": 1886,
+      "title": "Wilhelm Steinitz became the first official World Chess Champion",
+      "detail": "Steinitz defeated Johannes Zukertort in their 1886 match in the United States, establishing the first official World Championship title.",
+      "sourceTitle": "FIDE Open Chess Museum — Wilhelm Steinitz",
+      "sourceUrl": "https://museum.fide.com/champions/wilhelm-steinitz"
+    },
+    {
+      "id": "history-140",
+      "monthDay": null,
+      "year": 1894,
+      "title": "Emanuel Lasker became World Champion by defeating Wilhelm Steinitz",
+      "detail": "Lasker defeated Steinitz in their 1894 World Championship match and began a title reign that lasted until 1921.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-141",
+      "monthDay": null,
+      "year": 1896,
+      "title": "Emanuel Lasker won the World Championship rematch against Steinitz",
+      "detail": "Lasker defeated Steinitz again in the 1896–1897 rematch, reinforcing his hold on the world title.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-142",
+      "monthDay": null,
+      "year": 1928,
+      "title": "Max Euwe won the world amateur chess championship",
+      "detail": "Euwe won the world amateur title in 1928 and later became the fifth World Chess Champion.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "history-143",
+      "monthDay": null,
+      "year": 1935,
+      "title": "Max Euwe was proclaimed World Champion in Amsterdam",
+      "detail": "A diploma signed by FIDE President Alexander Rueb records Euwe's proclamation as World Champion in Amsterdam on December 17, 1935.",
+      "sourceTitle": "FIDE Open Chess Museum — Diploma Awarded to Max Euwe",
+      "sourceUrl": "https://museum.fide.com/exhibits/diploma-awarded-to-world-champion-max-euwe-by-the-international-chess-federation"
+    },
+    {
+      "id": "history-144",
+      "monthDay": null,
+      "year": 1970,
+      "title": "Max Euwe was elected President of FIDE",
+      "detail": "Euwe became FIDE President in 1970 and served two terms, remaining in the role until 1978.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "history-145",
+      "monthDay": null,
+      "year": 1978,
+      "title": "Max Euwe completed his two terms as FIDE President",
+      "detail": "Euwe's presidency of FIDE ran from 1970 to 1978, a period during which he served two terms.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "history-146",
+      "monthDay": null,
+      "year": 1920,
+      "title": "Alexander Alekhine became champion of Soviet Russia",
+      "detail": "Alekhine won the first Soviet championship in 1920 before leaving for Europe and later challenging for the World Championship.",
+      "sourceTitle": "FIDE Open Chess Museum — Alexander Alekhine",
+      "sourceUrl": "https://museum.fide.com/champions/alexander-alekhin"
+    },
+    {
+      "id": "history-147",
+      "monthDay": null,
+      "year": 1907,
+      "title": "Emanuel Lasker defended his World Championship title against Frank Marshall",
+      "detail": "Lasker successfully defended the title in a match against Frank Marshall, one of several challengers he defeated during his long reign.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-148",
+      "monthDay": null,
+      "year": 1908,
+      "title": "Emanuel Lasker defended his title against Siegbert Tarrasch",
+      "detail": "Lasker retained the World Championship after defeating Tarrasch in their 1908 match.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-149",
+      "monthDay": null,
+      "year": 1910,
+      "title": "Emanuel Lasker faced Carl Schlechter in a World Championship match",
+      "detail": "Lasker defended his title against Schlechter in 1910 as part of his long championship reign.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-150",
+      "monthDay": null,
+      "year": 1910,
+      "title": "Emanuel Lasker defended the title against Dawid Janowski",
+      "detail": "Lasker successfully defended his World Championship title against Janowski in 1910.",
+      "sourceTitle": "FIDE Open Chess Museum — Emanuel Lasker",
+      "sourceUrl": "https://museum.fide.com/champions/emanuel-lasker"
+    },
+    {
+      "id": "history-151",
+      "monthDay": null,
+      "year": 1935,
+      "title": "Max Euwe became the fifth World Chess Champion",
+      "detail": "Euwe defeated Alexander Alekhine in 1935 after recovering from a difficult start to their match.",
+      "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
+      "sourceUrl": "https://museum.fide.com/champions/max-euwe"
+    },
+    {
+      "id": "history-152",
+      "monthDay": null,
+      "year": 1948,
+      "title": "Mikhail Botvinnik won the FIDE World Championship tournament",
+      "detail": "Botvinnik won the 1948 match-tournament in The Hague and Moscow, becoming the first World Champion under FIDE's new championship system.",
+      "sourceTitle": "FIDE Open Chess Museum — Mikhail Botvinnik",
+      "sourceUrl": "https://museum.fide.com/champions/michael-botvinnik"
+    },
+    {
+      "id": "history-153",
+      "monthDay": null,
+      "year": 1866,
+      "title": "Wilhelm Steinitz defeated Adolf Anderssen in a major match",
+      "detail": "Steinitz won the 1866 match against Anderssen, a victory that strengthened his claim to be the world's strongest player.",
+      "sourceTitle": "FIDE Open Chess Museum — Wilhelm Steinitz",
+      "sourceUrl": "https://museum.fide.com/champions/wilhelm-steinitz"
+    },
+    {
+      "id": "history-154",
+      "monthDay": null,
+      "year": 1970,
+      "title": "The first chess game in outer space ended in a draw",
+      "detail": "On June 9, 1970, the Soyuz-9 crew played a chess game against Earth, and the game ended in a draw.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-155",
+      "monthDay": null,
+      "year": 1988,
+      "title": "Deep Thought defeated grandmaster Bent Larsen in a tournament game",
+      "detail": "The computer program Deep Thought became the first computer to defeat a grandmaster in a regular tournament game when it beat Larsen in 1988.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-156",
+      "monthDay": null,
+      "year": 1992,
+      "title": "A chess game recorded a 100-move stretch without a capture",
+      "detail": "The FIDE Chess Museum records the Thornton–Walker game in 1992 as the record for the most moves without a capture.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-157",
+      "monthDay": null,
+      "year": 2016,
+      "title": "Timur Gareyev played 48 simultaneous blindfold games",
+      "detail": "Gareyev won 35 of 48 simultaneous blindfold games in 2016, according to the FIDE Chess Museum's record summary.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-158",
+      "monthDay": null,
+      "year": 2018,
+      "title": "A record chess lesson gathered 1,459 participants in Switzerland",
+      "detail": "Two chess clubs and two schools in Muttenz held a lesson with 1,459 participants in 2018, as recorded by the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-159",
+      "monthDay": null,
+      "year": 1947,
+      "title": "The Soviet Union joined FIDE",
+      "detail": "The USSR joined the International Chess Federation in 1947, becoming part of the organization that would shape international chess competition.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-160",
+      "monthDay": null,
+      "year": 1951,
+      "title": "Botvinnik retained the World Championship against David Bronstein",
+      "detail": "The first FIDE qualification cycle ended with the 1951 Botvinnik–Bronstein match, in which Botvinnik retained his title.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-161",
+      "monthDay": null,
+      "year": 1976,
+      "title": "Two parallel Chess Olympiad events took place amid political tensions",
+      "detail": "The official Olympiad was held in Haifa while a separate event took place in Tripoli, reflecting the political tensions of the period.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-162",
+      "monthDay": null,
+      "year": 1993,
+      "title": "The Kasparov–Short dispute split the world championship structure",
+      "detail": "Garry Kasparov and Nigel Short played their title match outside FIDE jurisdiction, leading to competing world championship titles.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-163",
+      "monthDay": null,
+      "year": 1993,
+      "title": "Anatoly Karpov won the FIDE World Championship title",
+      "detail": "Karpov became a FIDE World Champion in 1993, beginning a run of three FIDE title victories in the 1990s.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-164",
+      "monthDay": null,
+      "year": 1996,
+      "title": "Anatoly Karpov won another FIDE World Championship title",
+      "detail": "Karpov won the FIDE World Championship in 1996 as part of his three title victories in the 1990s.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-165",
+      "monthDay": null,
+      "year": 1998,
+      "title": "Anatoly Karpov won his third FIDE World Championship title of the 1990s",
+      "detail": "Karpov's 1998 FIDE World Championship victory completed a run of titles in 1993, 1996, and 1998.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-166",
+      "monthDay": null,
+      "year": 2018,
+      "title": "Arkady Dvorkovich was elected FIDE President in Batumi",
+      "detail": "Dvorkovich was elected FIDE President at the 2018 Chess Olympiad in Batumi and was re-elected in 2022.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-167",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Belgrade hosted the first Chess Olympiad for players with disabilities",
+      "detail": "The first-ever Olympiad for players with disabilities took place in Belgrade, with 26 national teams participating.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-168",
+      "monthDay": null,
+      "year": 1984,
+      "title": "The Thessaloniki Chess Olympiad featured 88 teams",
+      "detail": "The 26th Olympiad in Thessaloniki in 1984 included 88 teams, before the event exceeded 100 teams in 1986.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 28th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-28th-chess-olympiad"
+    },
+    {
+      "id": "history-169",
+      "monthDay": null,
+      "year": 1988,
+      "title": "The Soviet Union dominated the open section of the Thessaloniki Olympiad",
+      "detail": "The Soviet team won the 1988 Olympiad open section by six points, with world champions Kasparov and Karpov on the top boards.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 28th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-28th-chess-olympiad"
+    },
+    {
+      "id": "history-170",
+      "monthDay": null,
+      "year": 1992,
+      "title": "The Manila Olympiad featured former Soviet republics as independent teams",
+      "detail": "Twelve of the fifteen former Soviet republics competed independently in Manila; Russia won the open section.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 30th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-30th-chess-olympiad"
+    },
+    {
+      "id": "history-171",
+      "monthDay": null,
+      "year": 1946,
+      "title": "The first post-war FIDE Congress met in Winterthur",
+      "detail": "The July 1946 congress discussed restoring FIDE and creating a world championship system after Alexander Alekhine’s death.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-172",
+      "monthDay": null,
+      "year": 1948,
+      "title": "FIDE organized the World Championship tournament that crowned Mikhail Botvinnik",
+      "detail": "The five-player tournament was held in The Hague and Moscow, and Botvinnik won to become world champion.",
+      "sourceTitle": "FIDE Open Chess Museum — 1948 World Championship Tournament memorabilia",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/1948-world-championship-tournament-memorabilia"
+    },
+    {
+      "id": "history-173",
+      "monthDay": null,
+      "year": 1950,
+      "title": "FIDE established the International Grandmaster title",
+      "detail": "FIDE awarded the new lifetime Grandmaster title to 27 players in its inaugural group.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-174",
+      "monthDay": null,
+      "year": 1999,
+      "title": "The International Olympic Committee recognized FIDE",
+      "detail": "FIDE records the organization’s recognition by the IOC in Seoul on 15 June 1999.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-175",
+      "monthDay": null,
+      "year": 2025,
+      "title": "Ju Wenjun retained the Women's World Championship for a fifth consecutive title",
+      "detail": "Ju Wenjun defeated Tan Zhongyi in the 2025 match in Shanghai and Chongqing, securing a 6.5–2.5 score.",
+      "sourceTitle": "FIDE — Crowning a Champion: Ju Wenjun clinches her fifth title",
+      "sourceUrl": "https://www.fide.com/crowning-a-champion-ju-wenjun-clinches-her-fifth-title/"
+    },
+    {
+      "id": "history-176",
+      "monthDay": null,
+      "year": 2025,
+      "title": "Javokhir Sindarov won the FIDE World Cup and became its youngest champion",
+      "detail": "Sindarov defeated Wei Yi in the final tiebreak of the 2025 World Cup in Goa.",
+      "sourceTitle": "FIDE — Javokhir Sindarov crowned 2025 FIDE World Cup Champion",
+      "sourceUrl": "https://www.fide.com/javokhir-sindarov-crowned-2025-fide-world-cup-champion/"
+    },
+    {
+      "id": "history-177",
+      "monthDay": null,
+      "year": 1999,
+      "title": "Alexander Khalifman won the first knockout FIDE World Championship",
+      "detail": "Khalifman won the 1999 FIDE World Championship in Las Vegas after a series of knockout matches, including the final against Vladimir Akopian.",
+      "sourceTitle": "FIDE World Champions Timeline — Alexander Khalifman",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-178",
+      "monthDay": null,
+      "year": 2000,
+      "title": "Viswanathan Anand won the FIDE World Championship in Tehran",
+      "detail": "Anand won the 2000 FIDE knockout championship, defeating Alexei Shirov in the final after seven consecutive match victories.",
+      "sourceTitle": "FIDE World Champions Timeline — Viswanathan Anand",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-179",
+      "monthDay": null,
+      "year": 2002,
+      "title": "Ruslan Ponomariov became the youngest FIDE World Champion at the time",
+      "detail": "At 18, Ponomariov won the 2002 FIDE World Championship in Moscow, defeating fellow Ukrainian Vasyl Ivanchuk in the final.",
+      "sourceTitle": "FIDE World Champions Timeline — Ruslan Ponomariov",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-180",
+      "monthDay": null,
+      "year": 2004,
+      "title": "Rustam Kasimdzhanov won the FIDE World Championship in Tripoli",
+      "detail": "Kasimdzhanov won the 2004 knockout World Championship in Libya, defeating Michael Adams in the final.",
+      "sourceTitle": "FIDE World Champions Timeline — Rustam Kasimdzhanov",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-181",
+      "monthDay": null,
+      "year": 2005,
+      "title": "Veselin Topalov won the FIDE World Championship tournament in San Luis",
+      "detail": "Topalov won the 2005 eight-player double round-robin World Championship tournament in Argentina and became FIDE World Champion.",
+      "sourceTitle": "FIDE World Champions Timeline — Veselin Topalov",
+      "sourceUrl": "https://worldchesschampionship2023.fide.com/chess-champions"
+    },
+    {
+      "id": "history-182",
+      "monthDay": null,
+      "year": 1958,
+      "title": "Mikhail Tal won the Portorož Interzonal and qualified for the Candidates",
+      "detail": "Tal won the 1958 Interzonal in Portorož, Slovenia, while the event also marked Bobby Fischer's debut in the World Championship cycle.",
+      "sourceTitle": "FIDE Historical Committee — Historical Documents",
+      "sourceUrl": "https://his.fide.com/historical-documents/"
+    },
+    {
+      "id": "history-183",
+      "monthDay": null,
+      "year": 1946,
+      "title": "Reuben Fine declined an invitation to the 1948 World Championship tournament",
+      "detail": "After becoming one of the world's strongest players before the Second World War, Fine declined the invitation for professional reasons and did not compete in the 1948 title tournament.",
+      "sourceTitle": "FIDE Historical Committee — Historical Documents",
+      "sourceUrl": "https://his.fide.com/historical-documents/"
+    },
+    {
+      "id": "history-184",
+      "monthDay": null,
+      "year": 1988,
+      "title": "Anatoly Karpov won the inaugural World Rapid Championship in Mazatlán",
+      "detail": "The 1988 event in Mexico used a 13-round Swiss stage followed by a knockout among the eight leading players.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-185",
+      "monthDay": null,
+      "year": 2003,
+      "title": "Viswanathan Anand won the World Rapid Championship at Cap d’Agde",
+      "detail": "Anand won the 2003 rapid event in France, ahead of Vladimir Kramnik.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-186",
+      "monthDay": null,
+      "year": 2014,
+      "title": "Magnus Carlsen won the World Rapid Championship in Dubai",
+      "detail": "Carlsen took first place in the 2014 open rapid championship, ahead of Fabiano Caruana and Viswanathan Anand.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-187",
+      "monthDay": null,
+      "year": 2016,
+      "title": "Vasyl Ivanchuk won the World Rapid Championship in Doha",
+      "detail": "Ivanchuk finished first in the 2016 open rapid championship in Qatar.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-188",
+      "monthDay": null,
+      "year": 2017,
+      "title": "Viswanathan Anand won the World Rapid Championship in Riyadh",
+      "detail": "Anand took the 2017 open rapid title in Saudi Arabia, ahead of Fedoseev and Nepomniachtchi.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-189",
+      "monthDay": null,
+      "year": 2018,
+      "title": "Daniil Dubov won the World Rapid Championship in Saint Petersburg",
+      "detail": "Dubov won the 2018 open rapid championship in Russia, ahead of Shakhriyar Mamedyarov and Hikaru Nakamura.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-190",
+      "monthDay": null,
+      "year": 1988,
+      "title": "Mikhail Tal won the World Blitz Championship in Saint John",
+      "detail": "Tal won the 1988 knockout blitz event in Canada, with Rafael Vaganian finishing second.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-191",
+      "monthDay": null,
+      "year": 2006,
+      "title": "Alexander Grischuk won the World Blitz Championship in Rishon Le Zion",
+      "detail": "Grischuk finished first in the 2006 16-player round-robin blitz championship in Israel.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-192",
+      "monthDay": null,
+      "year": 2009,
+      "title": "Magnus Carlsen won the World Blitz Championship in Moscow",
+      "detail": "Carlsen topped the 2009 two-round blitz event in Moscow, ahead of Viswanathan Anand and Sergey Karjakin.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-193",
+      "monthDay": null,
+      "year": 2010,
+      "title": "Levon Aronian won the World Blitz Championship in Moscow",
+      "detail": "Aronian won the 2010 Moscow blitz championship, ahead of Teimour Radjabov and Magnus Carlsen.",
+      "sourceTitle": "History of World Rapid and Blitz Championships — FIDE",
+      "sourceUrl": "https://worldrapidandblitz2019.fide.com/history"
+    },
+    {
+      "id": "history-194",
+      "monthDay": null,
+      "year": 1954,
+      "title": "Yuri Averbakh became champion of the Soviet Union",
+      "detail": "Averbakh won the 1954 USSR Championship, one of the defining tournament victories of his playing career.",
+      "sourceTitle": "Yuri Averbakh (1922–2022) — FIDE Chess History",
+      "sourceUrl": "https://www.fide.com/category/chess-history/"
+    },
+    {
+      "id": "history-195",
+      "monthDay": null,
+      "year": 1975,
+      "title": "Yuri Averbakh won the Rubinstein Memorial in Polanica-Zdrój",
+      "detail": "FIDE's retrospective identifies the 1975 Rubinstein Memorial as Averbakh's final major international tournament success.",
+      "sourceTitle": "Yuri Averbakh (1922–2022) — FIDE Chess History",
+      "sourceUrl": "https://www.fide.com/category/chess-history/"
+    },
+    {
+      "id": "history-196",
+      "monthDay": null,
+      "year": 1851,
+      "title": "Adolf Anderssen won the first international chess tournament in London",
+      "detail": "The 16-player knockout tournament was organized by Howard Staunton alongside the Great Exhibition. Anderssen won the event, while Staunton finished fourth.",
+      "sourceTitle": "The History of Chess in England — ChessBase",
+      "sourceUrl": "https://en.chessbase.com/newsroom/post/the-history-of-chess-in-england?page=0"
+    },
+    {
+      "id": "history-197",
+      "monthDay": "06-21",
+      "year": 1851,
+      "title": "Anderssen and Kieseritzky played the Immortal Game",
+      "detail": "The famous game was played on 21 June 1851 as a casual skittles game after their official first-round match at the London tournament; it was not part of the tournament itself.",
+      "sourceTitle": "50 Games You Should Know: Anderssen vs. Kieseritzky — ChessBase",
+      "sourceUrl": "https://en.chessbase.com/post/50-games-anderssen-kieseritzky-the-immortal-game/"
+    }
+  ]
+}

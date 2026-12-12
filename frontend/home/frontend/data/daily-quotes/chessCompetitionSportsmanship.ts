@@ -113,4 +113,34 @@ export const chessCompetitionSportsmanshipQuotes: ChessQuote[] = [
     verificationStatus: 'verified',
     sourceNote: 'A direct excerpt from Lasker’s account of Steinitz’s gracious conduct after losing the championship. Keep the attribution to Lasker, not Steinitz.',
   },
+  {
+    id: 13,
+    quote: 'Chess players have a very retentive memory with regard to the games which they win.',
+    author: 'Richard Penn',
+    category: 'Chess Competition & Sportsmanship',
+    source: 'Maxims and Hints of Richard Penn, Chess Player’s Chronicle (1842), pages 398–400 and 413–416',
+    sourceUrl: 'https://www.chesshistory.com/winter/extra/advice.html',
+    verificationStatus: 'verified',
+    sourceNote: 'A humorous observation from Penn’s discussion of competitive habits and selective memory.'
+  },
+  {
+    "id": 14,
+    "quote": "After all, one plays chess on the assumption that the opponent sees everything.",
+    "author": "Gerald Abrahams",
+    "category": "Chess Competition & Sportsmanship",
+    "source": "Not Only Chess (London, 1974), pages 24–25",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/abrahams.html",
+    "verificationStatus": "verified",
+    "sourceNote": "Abrahams’ discussion of a psychological trap and the practical assumption that an opponent will find the best reply."
+  },
+  {
+    id: 14,
+    quote: 'There is nothing nobler or more intellectual in sport than chess. It calls out qualities of character – of the heart as well as the head.',
+    author: 'Harry Nelson Pillsbury',
+    category: 'Chess Competition & Sportsmanship',
+    source: 'Interview with the New York Tribune, 29 September 1895, page 15; reproduced by Edward Winter',
+    sourceUrl: 'https://www.chesshistory.com/winter/extra/pillsbury1.html',
+    verificationStatus: 'verified',
+    sourceNote: 'Historical newspaper interview; wording is preserved from the reproduced contemporary text.',
+  },
 ]

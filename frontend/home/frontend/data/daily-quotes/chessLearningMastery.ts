@@ -148,4 +148,14 @@ export const chessLearningMasteryQuotes: ChessQuote[] = [
     sourceUrl: 'https://www.chess.com/article/view/the-chess-investigator',
     verificationStatus: 'verified',
   },
+  {
+    id: 17,
+    quote: 'In these tournaments it is never enough to be a connoisseur of chess; one must also play well.',
+    author: 'Siegbert Tarrasch',
+    category: 'Chess Learning & Mastery',
+    source: 'Napier’s Amenities and Background of Chess-Play, item 72; recollected by W.E. Napier',
+    sourceUrl: 'https://www.chesshistory.com/winter/extra/napier.html',
+    verificationStatus: 'verified',
+    sourceNote: 'Napier recounts Tarrasch giving him this advice after a difficult tournament game at Monte Carlo in 1902.'
+  },
 ]
