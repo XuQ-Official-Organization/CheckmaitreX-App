@@ -836,6 +836,86 @@
     {
       "id": "tip-209",
       "text": "Between tournament rounds, review only the critical positions and preserve enough rest to maintain concentration for the next game."
+    },
+    {
+      "id": "tip-210",
+      "text": "When an opponent attacks a piece, calculate whether moving it improves your position or whether a counterattack creates a stronger problem."
+    },
+    {
+      "id": "tip-211",
+      "text": "Before playing a move that opens a file, check whether your opponent can occupy it first or use it to attack your king."
+    },
+    {
+      "id": "tip-212",
+      "text": "Use your pawns to support pieces on strong squares, but avoid creating a chain of pawns that can be attacked at its base."
+    },
+    {
+      "id": "tip-213",
+      "text": "When you have a backward pawn, defend it with pieces and seek counterplay before it becomes a permanent target."
+    },
+    {
+      "id": "tip-214",
+      "text": "Do not rush to exchange an isolated queen's pawn. It can provide space and piece activity if you use the central squares well."
+    },
+    {
+      "id": "tip-215",
+      "text": "When playing against an isolated queen's pawn, block its advance and exchange pieces when doing so leaves the pawn weak."
+    },
+    {
+      "id": "tip-216",
+      "text": "If you have an isolated queen's pawn, use the space it gives you to create activity and prepare a timely central break."
+    },
+    {
+      "id": "tip-217",
+      "text": "When a position contains opposite-side castling, assess the race carefully: development, open files, and king safety matter more than pawn count alone."
+    },
+    {
+      "id": "tip-218",
+      "text": "In opposite-side castling positions, do not launch pawns automatically. Calculate whether the centre can open against your own king."
+    },
+    {
+      "id": "tip-219",
+      "text": "When castled on the same side, avoid weakening the pawn cover unless you have a concrete reason or a favourable endgame transition."
+    },
+    {
+      "id": "tip-220",
+      "text": "Use a prophylactic move to stop a key pawn break or piece route before it becomes dangerous."
+    },
+    {
+      "id": "tip-221",
+      "text": "Before exchanging a pair of minor pieces, check whether the remaining piece is better suited to the pawn structure."
+    },
+    {
+      "id": "tip-222",
+      "text": "Keep a flexible pawn structure when the opponent has not committed to a plan; avoid creating fixed weaknesses too early."
+    },
+    {
+      "id": "tip-223",
+      "text": "When you are better, improve the position of your king and worst-placed piece before forcing a tactical solution."
+    },
+    {
+      "id": "tip-224",
+      "text": "When you are worse, seek a position with practical decisions for the opponent instead of making a passive move that leaves no counterplay."
+    },
+    {
+      "id": "tip-225",
+      "text": "Do not overestimate a passed pawn if it is blockaded and unsupported. Improve your pieces before pushing it."
+    },
+    {
+      "id": "tip-226",
+      "text": "When a passed pawn is supported by your king, calculate whether advancing it gains a tempo or allows the opponent to blockade it."
+    },
+    {
+      "id": "tip-227",
+      "text": "Try to identify the opponent's only active piece and restrict it; limiting one key defender can be more effective than attacking several pawns."
+    },
+    {
+      "id": "tip-228",
+      "text": "During analysis, compare the move you played with the strongest alternative and explain the difference in plans, not just the engine score."
+    },
+    {
+      "id": "tip-229",
+      "text": "Keep a small notebook of recurring tactical motifs you miss, then solve positions built around those exact patterns."
     }
   ]
 }
