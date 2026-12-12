@@ -121,5 +121,14 @@ export const chessPhilosophyQuotes: ChessQuote[] = [
     "category": "Chess Philosophy",
     "source": "Our Boys, Act I; first performed in London in 1875 and published in 1880",
     "sourceUrl": "https://www.chesshistory.com/winter/extra/quotations.html",
-    "verificationStatus": "verified"
-  }]
+    "verificationStatus": "verified"  },
+  {
+    id: 13,
+    quote: "A game consists essentially of a quest, a con-quest and an in-quest.",
+    author: 'D.J. Morgan',
+    category: 'Chess Philosophy',
+    source: 'British Chess Magazine, January 1955, page 32',
+    sourceUrl: 'https://www.chesshistory.com/winter/extra/pondering.html',
+    verificationStatus: 'verified',
+  }
+]
