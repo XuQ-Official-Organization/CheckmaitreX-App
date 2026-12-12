@@ -2252,6 +2252,7 @@
   flex: 0 0 clamp(310px, 42vw, 490px);
   width: auto;
   min-width: 0;
+  height: 300px;
   margin: 0;
   scroll-snap-align: start;
 }
@@ -2268,11 +2269,12 @@
 
 .cx-home .cx-corner-card {
   display: flex;
-  flex: 0 0 clamp(270px, 30vw, 350px);
+  flex: 0 0 clamp(310px, 42vw, 490px);
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
   min-width: 0;
+  height: 300px;
   min-height: 300px;
   padding: clamp(20px, 2.4vw, 27px);
   overflow: hidden;
@@ -2415,10 +2417,12 @@
 
   .cx-home .cx-chess-corner-track > .cx-daily-quote {
     flex-basis: 86%;
+    height: 280px;
   }
 
   .cx-home .cx-corner-card {
-    flex-basis: 82%;
+    flex-basis: 86%;
+    height: 280px;
     min-height: 280px;
     padding: 20px 18px;
     border-radius: 15px;
