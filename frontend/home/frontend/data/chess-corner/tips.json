@@ -1556,6 +1556,46 @@
     {
       "id": "tip-389",
       "text": "At a decision point, compare the opponent's strongest reply to each candidate move before spending time on attractive but non-forcing ideas."
+    },
+    {
+      "id": "tip-390",
+      "text": "Before committing to a pawn-majority plan, check whether the resulting passed pawn can be supported by your king and pieces."
+    },
+    {
+      "id": "tip-391",
+      "text": "When defending a cramped position, identify safe squares for your pieces before exchanges create new weaknesses."
+    },
+    {
+      "id": "tip-392",
+      "text": "If a file is likely to open, prepare to contest it with a rook before the opponent occupies it first."
+    },
+    {
+      "id": "tip-393",
+      "text": "Do not trade an active piece for an opponent's passive piece without a concrete positional or tactical reason."
+    },
+    {
+      "id": "tip-394",
+      "text": "Before pushing a pawn that protects your king, calculate which diagonals and files will become available to the opponent."
+    },
+    {
+      "id": "tip-395",
+      "text": "In opposite-side castling positions, compare the speed of both pawn storms and calculate forcing checks before advancing more pawns."
+    },
+    {
+      "id": "tip-396",
+      "text": "When a knight is strong on an outpost, support it with a pawn only if doing so does not create a more important weakness elsewhere."
+    },
+    {
+      "id": "tip-397",
+      "text": "Use a quiet improving move when there is no sound forcing continuation; avoid manufacturing tactics that the position does not support."
+    },
+    {
+      "id": "tip-398",
+      "text": "In a bishop-versus-knight ending, assess the pawn structure and whether there are targets on both wings before choosing a plan."
+    },
+    {
+      "id": "tip-399",
+      "text": "After a long forcing sequence, reassess the position from scratch instead of assuming the original plan remains best."
     }
   ]
 }
