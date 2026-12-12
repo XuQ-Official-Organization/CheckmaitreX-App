@@ -1888,6 +1888,86 @@
     {
       "id": "tip-472",
       "text": "After reaching a technically favourable ending, identify the opponent's drawing resource—active king, rook activity, fortress, or perpetual checks—and prevent it before pushing for a win."
+    },
+    {
+      "id": "tip-473",
+      "text": "When a pawn is attacked by more pieces than defend it, look for a tactical counterattack or a way to move the target with tempo before adding another defender."
+    },
+    {
+      "id": "tip-474",
+      "text": "If your opponent's pieces are tied to defending a weakness, create a second point of pressure only when your pieces can switch between the targets faster than the defender can."
+    },
+    {
+      "id": "tip-475",
+      "text": "Before entering a rook ending with an extra pawn, compare king activity and rook placement; a passive rook can make a nominal material advantage difficult to convert."
+    },
+    {
+      "id": "tip-476",
+      "text": "When your bishop is restricted by your own pawns, consider a pawn exchange that opens its diagonal, but verify that the exchange does not expose a more important square."
+    },
+    {
+      "id": "tip-477",
+      "text": "In a closed centre, do not begin a wing attack solely because the centre is blocked; first establish which wing your pieces can reach and which pawn break supports the plan."
+    },
+    {
+      "id": "tip-478",
+      "text": "If an opponent's piece is overloaded, calculate whether removing one of its duties is stronger than attacking the piece itself; a deflection can win time or material."
+    },
+    {
+      "id": "tip-479",
+      "text": "When a passed pawn is supported from behind, check whether the supporting rook can be exchanged or displaced before relying on the pawn's advance."
+    },
+    {
+      "id": "tip-480",
+      "text": "Before accepting doubled pawns in an exchange, assess whether the new open file and central control compensate for the structural weakness."
+    },
+    {
+      "id": "tip-481",
+      "text": "When your king is exposed to queen checks, choose a shelter square and calculate the opponent's checking routes before advancing pawns that open more lines."
+    },
+    {
+      "id": "tip-482",
+      "text": "In a minor-piece ending, use pawn moves to restrict the opposing king only when the squares you give up cannot become useful entry points."
+    },
+    {
+      "id": "tip-483",
+      "text": "If your opponent threatens a fork, check whether the threatened pieces can be coordinated on a protected square or whether one can move with a stronger counter-threat."
+    },
+    {
+      "id": "tip-484",
+      "text": "When a rook attacks a pawn from the side, compare lateral defence with king support; a pawn that can be defended only passively may become a target for king entry."
+    },
+    {
+      "id": "tip-485",
+      "text": "Before advancing a central pawn majority, calculate whether the advance creates a passed pawn or simply leaves backward pawns on open files."
+    },
+    {
+      "id": "tip-486",
+      "text": "When you have the bishop pair but a closed structure, prepare a pawn break that opens diagonals without allowing the opponent's pieces to seize the newly opened squares."
+    },
+    {
+      "id": "tip-487",
+      "text": "If your opponent offers a queen exchange, evaluate the resulting king-and-pawn races and piece activity rather than assuming the exchange is favourable because you are ahead."
+    },
+    {
+      "id": "tip-488",
+      "text": "When defending a cramped position, seek a freeing exchange that removes the opponent's space advantage without opening a file toward your king."
+    },
+    {
+      "id": "tip-489",
+      "text": "If a rook can invade the seventh rank only by abandoning a defended pawn, calculate whether the invasion creates a concrete threat before allowing that pawn to fall."
+    },
+    {
+      "id": "tip-490",
+      "text": "In a pawn ending, count tempi for both kings and include opposition after each possible pawn capture; a single tempo can change the result."
+    },
+    {
+      "id": "tip-491",
+      "text": "When an attack seems to require one more piece, identify the route and the tempo needed to bring it in; an attack without a realistic reinforcement plan may be premature."
+    },
+    {
+      "id": "tip-492",
+      "text": "Before simplifying into a same-coloured bishop ending, identify the colour-complex weaknesses that remain and whether your bishop can attack them without becoming passive."
     }
   ]
 }
