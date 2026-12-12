@@ -387,6 +387,96 @@
       "detail": "Gukesh defeated defending champion Ding Liren in Singapore to become the youngest undisputed World Chess Champion.",
       "sourceTitle": "FIDE Chess Museum — World Championship Medals",
       "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals"
+    },
+    {
+      "id": "history-044",
+      "monthDay": null,
+      "year": 1935,
+      "title": "Max Euwe defeated Alexander Alekhine to become World Champion",
+      "detail": "Euwe won the 1935 World Championship match in the Netherlands by 15½–14½, completing a comeback after trailing earlier in the match.",
+      "sourceTitle": "FIDE Chess Museum — 10 Scoresheets from World Championship Matches",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/10-scoresheets-from-world-championship-matches"
+    },
+    {
+      "id": "history-045",
+      "monthDay": null,
+      "year": 1954,
+      "title": "Botvinnik retained the title after a tied World Championship match with Smyslov",
+      "detail": "The 1954 match in Moscow ended 12–12, with seven wins apiece and ten draws; Botvinnik retained the championship under the match rules.",
+      "sourceTitle": "FIDE Chess Museum — 10 Scoresheets from World Championship Matches",
+      "sourceUrl": "https://museum.fide.com/thematic_collections/10-scoresheets-from-world-championship-matches"
+    },
+    {
+      "id": "history-046",
+      "monthDay": null,
+      "year": 1956,
+      "title": "Olga Rubtsova became Women's World Champion",
+      "detail": "Rubtsova won the 1956 Women's World Championship and later became the first player to hold both an over-the-board and a correspondence world title.",
+      "sourceTitle": "FIDE Open Chess Museum — Olga Rubtsova",
+      "sourceUrl": "https://museum.fide.com/champions/olga-rubtsova"
+    },
+    {
+      "id": "history-047",
+      "monthDay": null,
+      "year": 1988,
+      "title": "The Thessaloniki Olympiad featured a landmark women's team victory",
+      "detail": "Hungary's women's team defeated the Soviet Union at the 1988 Chess Olympiad, with the Polgár sisters among the Hungarian players.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 28th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-28th-chess-olympiad"
+    },
+    {
+      "id": "history-048",
+      "monthDay": null,
+      "year": 1992,
+      "title": "Manila hosted the 30th Chess Olympiad",
+      "detail": "The Manila Olympiad reflected the political changes after the fall of the Iron Curtain, with former Soviet republics competing as independent teams; Russia won the open section.",
+      "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 30th Chess Olympiad",
+      "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-30th-chess-olympiad"
+    },
+    {
+      "id": "history-049",
+      "monthDay": null,
+      "year": 2019,
+      "title": "Wesley So became the first Fischer Random World Champion",
+      "detail": "FIDE officially recognized Fischer Random Chess, also called Chess960, and Wesley So won its first world championship.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-050",
+      "monthDay": null,
+      "year": 2020,
+      "title": "FIDE held its first Online Chess Olympiad",
+      "detail": "FIDE organized an Online Olympiad during the pandemic, and Russia and India shared first place.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-051",
+      "monthDay": null,
+      "year": 2021,
+      "title": "The Online Chess Olympiad used a rapid time control",
+      "detail": "FIDE's Olympiad records note that the online editions held during the pandemic used rapid chess time controls.",
+      "sourceTitle": "FIDE Open Chess Museum — Records of Chess Olympiads",
+      "sourceUrl": "https://museum.fide.com/exhibits/records-of-chess-olympiads"
+    },
+    {
+      "id": "history-052",
+      "monthDay": null,
+      "year": 2022,
+      "title": "The Chennai Chess Olympiad set a participation record",
+      "detail": "The 44th Chess Olympiad in Chennai featured 188 teams representing 186 FIDE member countries.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-053",
+      "monthDay": null,
+      "year": 1927,
+      "title": "Vera Menchik won the inaugural Women's World Chess Championship",
+      "detail": "Menchik became the first Women's World Champion in 1927 and went on to dominate the title events before the Second World War.",
+      "sourceTitle": "FIDE Open Chess Museum — Vera Menchik",
+      "sourceUrl": "https://museum.fide.com/champions/vera-menchik"
     }
   ]
 }
