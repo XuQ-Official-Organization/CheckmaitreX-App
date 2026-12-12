@@ -1368,6 +1368,60 @@
       "detail": "Botvinnik won the 1948 match-tournament in The Hague and Moscow, becoming the first World Champion under FIDE's new championship system.",
       "sourceTitle": "FIDE Open Chess Museum — Mikhail Botvinnik",
       "sourceUrl": "https://museum.fide.com/champions/michael-botvinnik"
+    },
+    {
+      "id": "history-153",
+      "monthDay": null,
+      "year": 1866,
+      "title": "Wilhelm Steinitz defeated Adolf Anderssen in a major match",
+      "detail": "Steinitz won the 1866 match against Anderssen, a victory that strengthened his claim to be the world's strongest player.",
+      "sourceTitle": "FIDE Open Chess Museum — Wilhelm Steinitz",
+      "sourceUrl": "https://museum.fide.com/champions/wilhelm-steinitz"
+    },
+    {
+      "id": "history-154",
+      "monthDay": null,
+      "year": 1970,
+      "title": "The first chess game in outer space ended in a draw",
+      "detail": "On June 9, 1970, the Soyuz-9 crew played a chess game against Earth, and the game ended in a draw.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-155",
+      "monthDay": null,
+      "year": 1988,
+      "title": "Deep Thought defeated grandmaster Bent Larsen in a tournament game",
+      "detail": "The computer program Deep Thought became the first computer to defeat a grandmaster in a regular tournament game when it beat Larsen in 1988.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-156",
+      "monthDay": null,
+      "year": 1992,
+      "title": "A chess game recorded a 100-move stretch without a capture",
+      "detail": "The FIDE Chess Museum records the Thornton–Walker game in 1992 as the record for the most moves without a capture.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-157",
+      "monthDay": null,
+      "year": 2016,
+      "title": "Timur Gareyev played 48 simultaneous blindfold games",
+      "detail": "Gareyev won 35 of 48 simultaneous blindfold games in 2016, according to the FIDE Chess Museum's record summary.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-158",
+      "monthDay": null,
+      "year": 2018,
+      "title": "A record chess lesson gathered 1,459 participants in Switzerland",
+      "detail": "Two chess clubs and two schools in Muttenz held a lesson with 1,459 participants in 2018, as recorded by the FIDE Chess Museum.",
+      "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
+      "sourceUrl": "https://museum.fide.com/"
     }
   ]
 }
