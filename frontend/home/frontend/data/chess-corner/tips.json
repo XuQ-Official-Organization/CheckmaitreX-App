@@ -3488,6 +3488,86 @@
     {
       "id": "tip-872",
       "text": "After a long manoeuvring phase, reassess the position from scratch: pawn breaks, piece routes, and tactical motifs may have changed even if no material was exchanged."
+    },
+    {
+      "id": "tip-873",
+      "text": "Before choosing a quiet move, identify the opponent's strongest improving move and ask whether one of your candidate moves prevents it without creating a new weakness."
+    },
+    {
+      "id": "tip-874",
+      "text": "When calculating a forcing line, pause at the first position where checks and captures end; reassess the position instead of automatically extending the original variation."
+    },
+    {
+      "id": "tip-875",
+      "text": "If a defender protects several important squares or pieces, test whether it is overloaded by creating a second threat that cannot be met at the same time."
+    },
+    {
+      "id": "tip-876",
+      "text": "Look for zwischenzug opportunities whenever an expected recapture seems automatic; an intermediate check or threat may improve the move order."
+    },
+    {
+      "id": "tip-877",
+      "text": "Before sacrificing to open a file or diagonal, verify that your pieces can use the newly opened line before the opponent consolidates."
+    },
+    {
+      "id": "tip-878",
+      "text": "When your opponent attacks a piece, compare moving it, defending it, counterattacking, and ignoring the threat; the most active response is not always the safest one."
+    },
+    {
+      "id": "tip-879",
+      "text": "In a position with a space advantage, avoid unnecessary pawn advances that create holes; improve your pieces while keeping the opponent short of useful squares."
+    },
+    {
+      "id": "tip-880",
+      "text": "When defending a worse position, identify the opponent's most difficult conversion task and make them solve that problem rather than seeking speculative counterplay immediately."
+    },
+    {
+      "id": "tip-881",
+      "text": "Before exchanging queens, evaluate the resulting king activity, pawn weaknesses, and available piece targets; a queen trade can change the character of the position more than the material count suggests."
+    },
+    {
+      "id": "tip-882",
+      "text": "When you control an open file, check whether an invasion square actually exists; occupying the file without a route to the seventh rank or a useful target may not create progress."
+    },
+    {
+      "id": "tip-883",
+      "text": "Use a clearance move only after calculating what the vacated square or line enables and whether the opponent can exploit the piece's departure with tempo."
+    },
+    {
+      "id": "tip-884",
+      "text": "When a pinned piece is attacked, calculate whether the pin is absolute or relative and whether the opponent can remove the pin with a forcing move."
+    },
+    {
+      "id": "tip-885",
+      "text": "Before launching a pawn storm, count the tempi required to open lines and compare them with the opponent's central break or counterattack."
+    },
+    {
+      "id": "tip-886",
+      "text": "When choosing between two recaptures, compare the resulting pawn structure and piece activity, not just which option restores material most neatly."
+    },
+    {
+      "id": "tip-887",
+      "text": "If your opponent has a strong outpost, consider exchanging the supporting piece or challenging the pawn that controls the square before trying to occupy it yourself."
+    },
+    {
+      "id": "tip-888",
+      "text": "In a rook ending, activate the king before defending passive pawns whenever the position allows; a rook that only guards weaknesses often leaves the opponent free to improve."
+    },
+    {
+      "id": "tip-889",
+      "text": "When a passed pawn is blockaded, examine whether exchanging the blockading piece creates a stronger passer or merely gives the opponent a favourable simplification."
+    },
+    {
+      "id": "tip-890",
+      "text": "Before playing a forcing check, ask whether it improves your position after the king responds; a check that helps the opponent coordinate may waste a tempo."
+    },
+    {
+      "id": "tip-891",
+      "text": "After finding a tactical motif, search for the opponent's defensive resource that changes the move order, such as an intermezzo, countercheck, or zwischenzug capture."
+    },
+    {
+      "id": "tip-892",
+      "text": "At the end of each calculation, compare the final positions by king safety, piece activity, pawn structure, and initiative before deciding which line is best."
     }
   ]
 }
