@@ -1422,6 +1422,87 @@
       "detail": "Two chess clubs and two schools in Muttenz held a lesson with 1,459 participants in 2018, as recorded by the FIDE Chess Museum.",
       "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
       "sourceUrl": "https://museum.fide.com/"
+    },
+    {
+      "id": "history-159",
+      "monthDay": null,
+      "year": 1947,
+      "title": "The Soviet Union joined FIDE",
+      "detail": "The USSR joined the International Chess Federation in 1947, becoming part of the organization that would shape international chess competition.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-160",
+      "monthDay": null,
+      "year": 1951,
+      "title": "Botvinnik retained the World Championship against David Bronstein",
+      "detail": "The first FIDE qualification cycle ended with the 1951 Botvinnik–Bronstein match, in which Botvinnik retained his title.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-161",
+      "monthDay": null,
+      "year": 1976,
+      "title": "Two parallel Chess Olympiad events took place amid political tensions",
+      "detail": "The official Olympiad was held in Haifa while a separate event took place in Tripoli, reflecting the political tensions of the period.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-162",
+      "monthDay": null,
+      "year": 1993,
+      "title": "The Kasparov–Short dispute split the world championship structure",
+      "detail": "Garry Kasparov and Nigel Short played their title match outside FIDE jurisdiction, leading to competing world championship titles.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-163",
+      "monthDay": null,
+      "year": 1993,
+      "title": "Anatoly Karpov won the FIDE World Championship title",
+      "detail": "Karpov became a FIDE World Champion in 1993, beginning a run of three FIDE title victories in the 1990s.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-164",
+      "monthDay": null,
+      "year": 1996,
+      "title": "Anatoly Karpov won another FIDE World Championship title",
+      "detail": "Karpov won the FIDE World Championship in 1996 as part of his three title victories in the 1990s.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-165",
+      "monthDay": null,
+      "year": 1998,
+      "title": "Anatoly Karpov won his third FIDE World Championship title of the 1990s",
+      "detail": "Karpov's 1998 FIDE World Championship victory completed a run of titles in 1993, 1996, and 1998.",
+      "sourceTitle": "FIDE Open Chess Museum — Anatoly Karpov",
+      "sourceUrl": "https://museum.fide.com/champions/anatoly-karpov"
+    },
+    {
+      "id": "history-166",
+      "monthDay": null,
+      "year": 2018,
+      "title": "Arkady Dvorkovich was elected FIDE President in Batumi",
+      "detail": "Dvorkovich was elected FIDE President at the 2018 Chess Olympiad in Batumi and was re-elected in 2022.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
+    },
+    {
+      "id": "history-167",
+      "monthDay": null,
+      "year": 2023,
+      "title": "Belgrade hosted the first Chess Olympiad for players with disabilities",
+      "detail": "The first-ever Olympiad for players with disabilities took place in Belgrade, with 26 national teams participating.",
+      "sourceTitle": "FIDE Open Chess Museum — FIDE History",
+      "sourceUrl": "https://museum.fide.com/fide-history"
     }
   ]
 }
