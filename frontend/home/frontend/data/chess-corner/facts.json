@@ -330,6 +330,78 @@
       "text": "FIDE's Chess960 rules retain castling, but the final arrangement of king and rook follows the special Chess960 castling rules.",
       "sourceTitle": "FIDE Laws of Chess (2023)",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-056",
+      "text": "Under the FIDE Laws, a game is drawn by stalemate when the player to move has no legal move and their king is not in check.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-057",
+      "text": "Checkmate ends the game immediately when the king is under attack and no legal move can remove the check.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-058",
+      "text": "A player may offer a draw after making a move and before pressing their clock; the offer remains valid until accepted, rejected, or the game ends.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-059",
+      "text": "Under the touch-move rule, a player who deliberately touches one of their own pieces must move it if it has a legal move.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-060",
+      "text": "A player who deliberately touches an opponent's piece must capture it if a legal capture is possible.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-061",
+      "text": "A player who wishes to adjust a piece on its square should first announce the intention, commonly by saying j'adoube or I adjust.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-062",
+      "text": "A game may be won on time if the opponent's flag falls, provided the player claiming the win can possibly checkmate by any series of legal moves.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-063",
+      "text": "A player may resign at any time, and resignation normally ends the game as a loss for the resigning player.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-064",
+      "text": "An illegal move must be corrected according to the competition rules; in standard play the position is restored to the position before the irregularity.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-065",
+      "text": "A draw may arise when both players agree to a draw, subject to the event's rules and any applicable restrictions on draw offers.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-066",
+      "text": "FIDE's Laws distinguish between a position in which a king is attacked (check) and a position in which the king has no legal move but is not attacked (stalemate).",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-067",
+      "text": "In standard chess, a promoted pawn becomes a queen, rook, bishop, or knight; it cannot remain a pawn or become a king.",
+      "sourceTitle": "FIDE Laws of Chess (2023)",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
