@@ -3648,6 +3648,86 @@
     {
       "id": "tip-912",
       "text": "Practise converting small advantages by setting a concrete objective for each phase—improve the worst piece, create a second weakness, or force a favourable exchange—and reassess after each change."
+    },
+    {
+      "id": "tip-913",
+      "text": "Turn a difficult position from your own game into a flashcard: hide the continuation, record the side to move, and solve it again several days later without looking at the answer."
+    },
+    {
+      "id": "tip-914",
+      "text": "Use spaced repetition for critical opening positions: revisit them after increasing intervals and test yourself from the board position rather than rereading the move list."
+    },
+    {
+      "id": "tip-915",
+      "text": "After solving a calculation exercise, write down the candidate moves you considered and the opponent's best reply; this reveals whether the error came from move selection or calculation."
+    },
+    {
+      "id": "tip-916",
+      "text": "Practise blindfold visualisation with short, legal variations and reconstruct the final position before checking it on a board; shorten the line if the piece locations become uncertain."
+    },
+    {
+      "id": "tip-917",
+      "text": "Replay a model game from a familiar pawn structure and pause at each major decision to state the plan before revealing the played move."
+    },
+    {
+      "id": "tip-918",
+      "text": "Keep a separate list of recurring evaluation errors, such as overvaluing space or underestimating king safety, and review it before your next training session."
+    },
+    {
+      "id": "tip-919",
+      "text": "Build a personal endgame set from positions you misplayed; practise each position with both colours so you understand the defensive resources as well as the winning plan."
+    },
+    {
+      "id": "tip-920",
+      "text": "When reviewing an opening, separate forced moves from practical choices and label the positions where you must understand a plan rather than memorise a continuation."
+    },
+    {
+      "id": "tip-921",
+      "text": "Set one measurable objective for a training block, such as accurately calculating forcing lines or converting a rook ending, and review only evidence related to that objective."
+    },
+    {
+      "id": "tip-922",
+      "text": "After a puzzle, explain why the tempting alternatives fail; identifying the defensive resource is more useful than remembering the winning move alone."
+    },
+    {
+      "id": "tip-923",
+      "text": "Use a training diary to record the position, your evaluation, the move you chose, and what changed your mind; avoid recording only whether the result was a win or loss."
+    },
+    {
+      "id": "tip-924",
+      "text": "Compare two model games with the same pawn structure but different piece placements to see which plans depend on the structure and which depend on the specific position."
+    },
+    {
+      "id": "tip-925",
+      "text": "Before memorising a new opening line, identify its typical middlegame structure and at least one plan for each side; this makes the line usable when preparation ends."
+    },
+    {
+      "id": "tip-926",
+      "text": "Review your opening repertoire after encountering a new move, but update the file only after checking the position and the practical alternatives rather than copying a single engine suggestion."
+    },
+    {
+      "id": "tip-927",
+      "text": "Practise converting an advantage from a position with no immediate tactic; choose a useful improvement move, predict the opponent's reply, and reassess after each exchange."
+    },
+    {
+      "id": "tip-928",
+      "text": "During calculation practice, stop at a quiet intermediate position and list the material, king safety, pawn structure, and active pieces before continuing the variation."
+    },
+    {
+      "id": "tip-929",
+      "text": "Use a short post-game review before consulting an engine: mark the moments where you were unsure, record your intended plan, and write the question you want the analysis to answer."
+    },
+    {
+      "id": "tip-930",
+      "text": "Revisit mistakes after a delay instead of immediately repeating the same exercise; a fresh attempt tests whether the idea was learned rather than temporarily remembered."
+    },
+    {
+      "id": "tip-931",
+      "text": "Choose a small set of representative positions from each opening you play and practise explaining the plans aloud without relying on move-order memory."
+    },
+    {
+      "id": "tip-932",
+      "text": "When studying a master game, track one piece from its starting square to its final role and identify which pawn moves made that route possible."
     }
   ]
 }
