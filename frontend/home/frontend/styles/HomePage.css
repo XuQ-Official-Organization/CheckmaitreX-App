@@ -2536,3 +2536,34 @@
     max-width: 100%;
   }
 }
+
+
+/* Keep Daily Inspiration readable inside the shared fixed-height card frame. */
+.cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: clamp(10px, 1.8vw, 18px) 0;
+  font-size: clamp(18px, 2.1vw, 24px);
+  line-height: 1.35;
+}
+
+.cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-footer {
+  flex-shrink: 0;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-text {
+    -webkit-line-clamp: 3;
+    margin: 12px 0;
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .cx-home .cx-chess-corner-track > .cx-daily-quote .cx-daily-quote-card {
+    padding: 18px 16px;
+  }
+}
