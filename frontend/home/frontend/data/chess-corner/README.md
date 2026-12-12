@@ -32,7 +32,7 @@ This is intentional: the three cards are editorial daily content, not live game-
 - Keep IDs unique and stable; append new entries rather than replacing published entries.
 - Keep facts and history entries source-backed with a human-readable source title and HTTPS URL.
 - Tips should be original, actionable, and technically sound; add a difficulty/category tag when the schema is expanded.
-- Long-term target: at least 10,000 approved, unique entries in each of the three daily libraries and in each of the seven Daily Chess Quote categories. This is a content target, not permission to weaken quality or fabricate entries. Expand in small, source-backed batches; preserve every existing record and behavior.
+- Long-term target: at least 10,000 approved, unique entries in each of the three daily libraries and 1,500 approved, unique entries in each of the seven Daily Chess Quote categories (10,500 quotes total). This is a content target, not permission to weaken quality or fabricate entries. Expand in small, source-backed batches; preserve every existing record and behavior.
 - Review the inventory at least quarterly. Add a new batch when any library has fewer than 90 unused daily entries remaining.
 - Never generate fake historical dates or unsupported records just to fill the calendar.
 
@@ -55,4 +55,4 @@ Daily Chess Quote remains a separate, GitHub-managed source with seven existing 
 
 ## Current reviewed inventory
 
-The content expansion branch currently contains 250 facts, 379 tips, and 174 historical entries. The seven Daily Chess Quote categories currently contain 13 Philosophy, 15 Strategy & Calculations, 13 Psychology & Mindset, 17 Learning & Mastery, 14 Competition & Sportsmanship, 31 Theory & Principles, 31 History & Legacy entries. These are inventory counts, not verified unique-count certifications; legacy duplicates remain preserved. The added history spotlights are year-based and intentionally have no fabricated month/day. Continue additive expansion toward 10,000 entries per category.
+The content expansion branch currently contains 250 facts, 389 tips, and 174 historical entries. The seven Daily Chess Quote categories currently contain 13 Philosophy, 15 Strategy & Calculations, 13 Psychology & Mindset, 17 Learning & Mastery, 14 Competition & Sportsmanship, 31 Theory & Principles, 31 History & Legacy entries (134 total; target 1,500 per category / 10,500 total). These are inventory counts, not verified unique-count certifications; legacy duplicates remain preserved. The added history spotlights are year-based and intentionally have no fabricated month/day. Continue additive expansion toward 10,000 entries in each of the three daily libraries and 1,500 entries in each Daily Chess Quote category.
