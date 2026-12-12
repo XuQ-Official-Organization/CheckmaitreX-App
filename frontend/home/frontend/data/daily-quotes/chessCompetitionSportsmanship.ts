@@ -123,4 +123,14 @@ export const chessCompetitionSportsmanshipQuotes: ChessQuote[] = [
     verificationStatus: 'verified',
     sourceNote: 'A humorous observation from Penn’s discussion of competitive habits and selective memory.'
   },
+  {
+    "id": 14,
+    "quote": "After all, one plays chess on the assumption that the opponent sees everything.",
+    "author": "Gerald Abrahams",
+    "category": "Chess Competition & Sportsmanship",
+    "source": "Not Only Chess (London, 1974), pages 24–25",
+    "sourceUrl": "https://www.chesshistory.com/winter/extra/abrahams.html",
+    "verificationStatus": "verified",
+    "sourceNote": "Abrahams’ discussion of a psychological trap and the practical assumption that an opponent will find the best reply."
+  },
 ]
