@@ -1808,6 +1808,86 @@
     {
       "id": "tip-452",
       "text": "When a pawn break is tactically possible, calculate the opponent's recapture choices and the new open lines before deciding which pawn should capture."
+    },
+    {
+      "id": "tip-453",
+      "text": "When your opponent's king is still in the centre, open lines only if your development can use them first; an open file benefits the side whose pieces arrive with tempo."
+    },
+    {
+      "id": "tip-454",
+      "text": "Before fixing the pawn structure with a capture, compare the resulting pawn majorities and identify which side gains a useful lever for a later break."
+    },
+    {
+      "id": "tip-455",
+      "text": "If you can occupy a seventh-rank square with a rook, check whether it attacks pawns, restricts the king, or supports a passed pawn; the rank itself is not a goal."
+    },
+    {
+      "id": "tip-456",
+      "text": "When defending a pinned piece, test whether moving the pinning piece with tempo or interposing another defender is safer than adding a second passive guard."
+    },
+    {
+      "id": "tip-457",
+      "text": "In a position with an exchange sacrifice, compare the opponent's extra rook with your compensation over several moves: activity, king exposure, coordination, and passed pawns can matter more than an immediate count."
+    },
+    {
+      "id": "tip-458",
+      "text": "Before pushing a pawn to attack a piece, check whether the pawn becomes a permanent target or leaves a square that the enemy can occupy."
+    },
+    {
+      "id": "tip-459",
+      "text": "When a file is contested, calculate whether you can exchange the opponent's controlling rook before occupying it; entering a file that can be challenged immediately may waste a tempo."
+    },
+    {
+      "id": "tip-460",
+      "text": "In a bishop-versus-knight ending, keep track of which pawns are fixed on the bishop's colour and whether the knight can establish a blockade that limits the bishop."
+    },
+    {
+      "id": "tip-461",
+      "text": "If your opponent threatens a pawn break, identify the square the break is meant to weaken; preventing the break is useful only when the restriction does not create a worse weakness elsewhere."
+    },
+    {
+      "id": "tip-462",
+      "text": "When choosing a king route in the endgame, calculate the opponent's checking distance and opposition squares before committing; the shortest path is not always the safest."
+    },
+    {
+      "id": "tip-463",
+      "text": "Before exchanging queens while under pressure, check whether the resulting minor-piece or rook ending removes your opponent's attack without leaving a technically lost structure."
+    },
+    {
+      "id": "tip-464",
+      "text": "If two of your pieces compete for the same useful square, improve their coordination by rerouting one of them rather than forcing a pawn move that weakens the position."
+    },
+    {
+      "id": "tip-465",
+      "text": "When you have a protected passed pawn, use it to restrict enemy pieces only if your remaining forces can exploit the squares it controls; do not advance it merely to make it look closer to promotion."
+    },
+    {
+      "id": "tip-466",
+      "text": "In a tactical sequence, include quiet defensive replies in your calculation. The strongest answer may decline the apparent threat and create a counter-threat of its own."
+    },
+    {
+      "id": "tip-467",
+      "text": "When defending against a rook-and-pawn attack, seek a checking or attacking rook placement that forces the enemy king to respond before you spend a tempo on passive pawn protection."
+    },
+    {
+      "id": "tip-468",
+      "text": "Before trading a bishop for a knight, inspect the pawn structure after the exchange: doubled pawns may be acceptable if they open a file or create a strong passed pawn."
+    },
+    {
+      "id": "tip-469",
+      "text": "If your opponent has a weak back rank, first remove their escape square or restrict a flight route; a back-rank motif is strongest when the king's mobility is genuinely limited."
+    },
+    {
+      "id": "tip-470",
+      "text": "When a pawn is blockaded, ask whether exchanging the blockading piece helps the pawn advance or instead leaves a different piece able to maintain the blockade."
+    },
+    {
+      "id": "tip-471",
+      "text": "In a queen-and-rook middlegame, coordinate checks with attacks on loose pieces; repeated checks without improving the position can allow the defender to consolidate."
+    },
+    {
+      "id": "tip-472",
+      "text": "After reaching a technically favourable ending, identify the opponent's drawing resource—active king, rook activity, fortress, or perpetual checks—and prevent it before pushing for a win."
     }
   ]
 }
