@@ -1,6 +1,7 @@
 import { Quote, ExternalLink } from 'lucide-react'
 import { dailyQuoteCategories } from '../data/daily-quotes'
 import type { ChessQuote } from '../data/daily-quotes/types'
+import { getLocalDateKey, getLocalDayNumber } from '../lib/dailyDate'
 
 const ROTATION_START_DATE = '2026-01-01'
 const STORAGE_KEY = 'cx-daily-quotes-history-v1'
@@ -93,30 +94,12 @@ function seededShuffle<T>(items: T[], seed: string): T[] {
 
 function getDateInformation() {
   const now = new Date()
-
-  const today = Date.UTC(
-    now.getUTCFullYear(),
-    now.getUTCMonth(),
-    now.getUTCDate()
-  )
-
-  const [year, month, day] = ROTATION_START_DATE
-    .split('-')
-    .map(Number)
-
-  const startDate = Date.UTC(
-    year,
-    month - 1,
-    day
-  )
-
-  const elapsedDays = Math.max(
-    0,
-    Math.floor((today - startDate) / 86400000)
-  )
+  const [year, month, day] = ROTATION_START_DATE.split('-').map(Number)
+  const startDate = Date.UTC(year, month - 1, day)
+  const elapsedDays = getLocalDayNumber(now, startDate)
 
   return {
-    dateKey: now.toISOString().slice(0, 10),
+    dateKey: getLocalDateKey(now),
     elapsedDays,
     categoryIndex: elapsedDays % 7,
     categoryOccurrence: Math.floor(elapsedDays / 7),
