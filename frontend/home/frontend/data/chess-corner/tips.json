@@ -1476,6 +1476,46 @@
     {
       "id": "tip-369",
       "text": "During analysis, write down your candidate moves before checking an engine so you can identify gaps in your own calculation."
+    },
+    {
+      "id": "tip-370",
+      "text": "Before calculating a forcing line, identify the opponent's most active defensive resource, not merely the most natural reply."
+    },
+    {
+      "id": "tip-371",
+      "text": "When considering a pawn break, calculate the resulting open files and diagonals before deciding whether the space gain is worth the structural change."
+    },
+    {
+      "id": "tip-372",
+      "text": "If your opponent has a bishop pair, avoid opening the position automatically; first assess whether your pieces can challenge the bishops."
+    },
+    {
+      "id": "tip-373",
+      "text": "In a position with opposite-coloured bishops and queens on the board, king safety and attacking chances can matter more than a small material edge."
+    },
+    {
+      "id": "tip-374",
+      "text": "When defending a worse position, look for a fortress, perpetual-check resource, or a blockade before trading into a lost ending."
+    },
+    {
+      "id": "tip-375",
+      "text": "Use a prophylactic move when it prevents a concrete plan; do not make passive moves simply because they look safe."
+    },
+    {
+      "id": "tip-376",
+      "text": "Compare candidate moves by asking what each one improves, what it weakens, and what forcing reply the opponent has."
+    },
+    {
+      "id": "tip-377",
+      "text": "In a rook ending, activate your rook before pushing a passed pawn if the pawn advance would leave your rook passive."
+    },
+    {
+      "id": "tip-378",
+      "text": "When you have an isolated queen's pawn, seek active piece play and timely breaks rather than allowing the pawn to become a static target."
+    },
+    {
+      "id": "tip-379",
+      "text": "Against a flank attack, consider whether a central break can open lines while the opponent's pieces are committed to the wing."
     }
   ]
 }
