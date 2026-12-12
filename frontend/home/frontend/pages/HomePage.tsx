@@ -652,65 +652,50 @@ function RatingIcon({ name }: { name: string }) {
         <section className="cx-section cx-live-showcase-section" aria-labelledby="cx-live-showcase-title">
           <div className="cx-section-heading cx-live-showcase-heading">
             <div>
-              <span className="cx-overline">LIVE GAMES · TOP RATED</span>
-              <h2 id="cx-live-showcase-title">Live Chess Showcase</h2>
-              <p className="cx-live-showcase-description">
-                One featured live game for each playable chess variant.
-              </p>
+              <span className="cx-overline">NINE PLAYABLE VARIANTS</span>
+              <h2 id="cx-live-showcase-title">Chess Boards</h2>
             </div>
-            <a
-              className="cx-text-link"
-              href="https://lichess.org/tv"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Explore live games <ChevronRight size={15} />
-            </a>
+            <span className="cx-live-showcase-hint">Swipe to explore</span>
           </div>
 
-          <div className="cx-live-showcase-grid">
+          <div
+            className="cx-live-showcase-track"
+            role="region"
+            aria-label="Chess variant board previews"
+            aria-roledescription="carousel"
+            tabIndex={0}
+          >
             {[
-              { name: 'Standard', channel: 'best', label: 'Standard Chess' },
-              { name: 'Chess960', channel: 'chess960', label: 'Chess960' },
-              { name: 'King of the Hill', channel: 'kingOfTheHill', label: 'King of the Hill' },
-              { name: 'Three-Check', channel: 'threeCheck', label: 'Three-Check' },
-              { name: 'Crazyhouse', channel: 'crazyhouse', label: 'Crazyhouse' },
-              { name: 'Anti-Chess', channel: 'antichess', label: 'Anti-Chess' },
-              { name: 'Atomic', channel: 'atomic', label: 'Atomic Chess' },
-              { name: 'Horde', channel: 'horde', label: 'Horde' },
-              { name: 'Racing Kings', channel: 'racingKings', label: 'Racing Kings' },
-            ].map((board) => (
-              <article className="cx-live-board-card" key={board.channel}>
-                <div className="cx-live-board-heading">
-                  <div>
-                    <span className="cx-live-board-kicker">FEATURED LIVE GAME</span>
-                    <h3>{board.name}</h3>
+              'Standard',
+              'Chess960',
+              'King of the Hill',
+              'Three-Check',
+              'Crazyhouse',
+              'Anti-Chess',
+              'Atomic',
+              'Horde',
+              'Racing Kings',
+            ].map((variant) => (
+              <article className="cx-live-board-card" key={variant}>
+                <div className="cx-live-board-preview" aria-hidden="true">
+                  <div className="cx-live-board-pattern">
+                    {Array.from({ length: 64 }, (_, index) => (
+                      <span
+                        className={(Math.floor(index / 8) + index % 8) % 2 === 0 ? 'light' : 'dark'}
+                        key={index}
+                      />
+                    ))}
                   </div>
-                  <span className="cx-live-indicator"><i aria-hidden="true" /> LIVE</span>
+                  <span className="cx-live-board-knight">♞</span>
                 </div>
-                <div className="cx-live-board-frame">
-                  <iframe
-                    title={`Top-rated live ${board.label} game on Lichess`}
-                    src={`https://lichess.org/tv/frame?bg=dark&theme=brown&pieceSet=cburnett&channel=${board.channel}`}
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allow="fullscreen"
-                  />
+                <div className="cx-live-board-meta">
+                  <span className="cx-live-board-kicker">BOARD PREVIEW</span>
+                  <h3>{variant}</h3>
                 </div>
-                <a
-                  className="cx-live-board-open"
-                  href={`https://lichess.org/tv/${board.channel === 'best' ? '' : board.channel}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open full game <ChevronRight size={14} />
-                </a>
               </article>
             ))}
           </div>
-          <p className="cx-live-showcase-attribution">
-            Live boards and featured-game selection are provided by Lichess TV. If a variant has no active featured game, its board will show the provider’s current availability.
-          </p>
+          <p className="cx-live-showcase-note">Visual concept only · No live feed or external connection.</p>
         </section>
 
         <section className="cx-section cx-chess-corner-section" aria-label="The Chess Corner">
