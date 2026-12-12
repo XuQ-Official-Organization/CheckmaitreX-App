@@ -2208,6 +2208,86 @@
     {
       "id": "tip-552",
       "text": "After a successful exchange sequence, inspect the new pawn structure for fresh weaknesses and candidate breaks before continuing with the plan you had in the previous position."
+    },
+    {
+      "id": "tip-553",
+      "text": "When a pawn is blockading an enemy passer, protect the blockader with pieces rather than pawns when possible; a pawn defender may become a target for the very advance you are trying to stop."
+    },
+    {
+      "id": "tip-554",
+      "text": "If your opponent has a bishop pair, avoid opening every diagonal without a reason; keep central tension or choose a structure that limits the bishops' long-range scope."
+    },
+    {
+      "id": "tip-555",
+      "text": "Before advancing a rook pawn to chase a bishop, check whether the move weakens your king or leaves a permanent hole that the bishop or a knight can occupy."
+    },
+    {
+      "id": "tip-556",
+      "text": "In a minor-piece ending, compare the value of each remaining piece with the pawn structure; a theoretically strong bishop can be poor when its own pawns block its diagonals."
+    },
+    {
+      "id": "tip-557",
+      "text": "When you have an initiative, use forcing moves to keep the opponent responding, but stop checking when a quiet move would improve your position or prevent counterplay more effectively."
+    },
+    {
+      "id": "tip-558",
+      "text": "If a central pawn is pinned, do not assume it cannot move; calculate whether moving it is legal and whether the pinning piece can be captured or deflected."
+    },
+    {
+      "id": "tip-559",
+      "text": "When defending against a passed pawn supported by its king, try to cut the king off or attack the pawn from behind before the king escorts it too far."
+    },
+    {
+      "id": "tip-560",
+      "text": "Before exchanging your active rook for a passive one, check whether the opponent's remaining rook gains access to your weaknesses after the trade."
+    },
+    {
+      "id": "tip-561",
+      "text": "If your opponent's pieces are tied to defending several pawns, create a second weakness on the opposite wing rather than repeatedly attacking the same defended target."
+    },
+    {
+      "id": "tip-562",
+      "text": "In a queen-and-pawn ending, keep your king sheltered from checks while advancing; a passed pawn can be lost if the queen is forced into passive defence."
+    },
+    {
+      "id": "tip-563",
+      "text": "When a bishop is trapped behind a pawn chain, look for a safe pawn break that releases it before moving the bishop's supporting pawns and creating new holes."
+    },
+    {
+      "id": "tip-564",
+      "text": "If your opponent can exchange your only active piece, consider repositioning it to a square where the exchange gives you a useful recapture or opens a line for another unit."
+    },
+    {
+      "id": "tip-565",
+      "text": "When calculating a sacrifice, include the opponent's strongest simplifying reply; if they can return material and reach a safe endgame, the attack may not justify the investment."
+    },
+    {
+      "id": "tip-566",
+      "text": "In a rook ending, place your king where it supports the pawns and limits enemy checks; a king stranded on the edge can make even an extra pawn difficult to convert."
+    },
+    {
+      "id": "tip-567",
+      "text": "Before creating a weak pawn, check whether it can be defended by a piece from an active square; a nominal weakness may be harmless if attacking it costs the opponent time."
+    },
+    {
+      "id": "tip-568",
+      "text": "When your opponent threatens to occupy a strong square, challenge its supporting pawn or exchange the piece that would use it before the outpost becomes permanent."
+    },
+    {
+      "id": "tip-569",
+      "text": "If you are playing against a fianchettoed bishop, consider whether a pawn advance can restrict its diagonal, but avoid opening lines toward your own king in the process."
+    },
+    {
+      "id": "tip-570",
+      "text": "When a pawn is one step from promotion, calculate all checks and captures before pushing; the opponent may have a forcing resource that changes the promotion race."
+    },
+    {
+      "id": "tip-571",
+      "text": "If your pieces are crowded on one file, look for a lateral route or a pawn exchange that gives them separate tasks instead of adding another piece to the same congestion."
+    },
+    {
+      "id": "tip-572",
+      "text": "After your opponent makes a surprising move, identify what changed in the position before reacting; the move may threaten a positional idea rather than an immediate tactic."
     }
   ]
 }
