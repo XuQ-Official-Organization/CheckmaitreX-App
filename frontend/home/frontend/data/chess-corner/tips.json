@@ -3568,6 +3568,86 @@
     {
       "id": "tip-892",
       "text": "At the end of each calculation, compare the final positions by king safety, piece activity, pawn structure, and initiative before deciding which line is best."
+    },
+    {
+      "id": "tip-893",
+      "text": "Before exchanging a bishop for a knight, compare the pawn structure and colour complex that will remain; the value of the bishop pair depends on the position, not a fixed rule."
+    },
+    {
+      "id": "tip-894",
+      "text": "When you have a space advantage, keep enough pieces on the board to use the extra room, but avoid refusing every exchange if it leaves your own pieces cramped."
+    },
+    {
+      "id": "tip-895",
+      "text": "If an opponent's rook reaches your second rank, look for a way to challenge its access squares or exchange it; passive pawn defence may allow the rook to dominate."
+    },
+    {
+      "id": "tip-896",
+      "text": "Before advancing a rook pawn to chase a bishop, check whether the move weakens your king or creates a permanent entry square for an enemy piece."
+    },
+    {
+      "id": "tip-897",
+      "text": "When defending an isolated queen's pawn, coordinate pieces around its advance and central control; do not let the pawn become a fixed target without compensation."
+    },
+    {
+      "id": "tip-898",
+      "text": "Against an isolated queen's pawn, blockade the pawn with a piece when possible and use the square in front of it as a stable outpost."
+    },
+    {
+      "id": "tip-899",
+      "text": "When a pawn capture opens a file, calculate which side can occupy it first and whether the newly opened line also exposes your own king."
+    },
+    {
+      "id": "tip-900",
+      "text": "In opposite-side castling positions, compare the speed of each pawn storm and identify the opponent's forcing defensive resources before committing your king-side pawns."
+    },
+    {
+      "id": "tip-901",
+      "text": "Before moving a piece away from a defensive square, list every important square and piece it currently protects; a quiet retreat can create a tactical vulnerability."
+    },
+    {
+      "id": "tip-902",
+      "text": "When you are ahead in material, prefer lines that reduce the opponent's active counterplay, but do not simplify into a drawn or fortress-like ending without checking it."
+    },
+    {
+      "id": "tip-903",
+      "text": "When behind in material, seek activity and concrete threats rather than making passive moves that allow the opponent to coordinate and exchange pieces safely."
+    },
+    {
+      "id": "tip-904",
+      "text": "Use a candidate-move list in critical positions: identify forcing checks, captures, and threats first, then compare quieter moves that improve coordination."
+    },
+    {
+      "id": "tip-905",
+      "text": "When calculating a sacrifice, include the opponent's option to decline it; evaluate whether your move still improves the position if the material is not accepted."
+    },
+    {
+      "id": "tip-906",
+      "text": "If a pawn break is the key to your plan, prepare it with the right pieces and calculate the resulting exchanges before pushing; a premature break may leave weak squares."
+    },
+    {
+      "id": "tip-907",
+      "text": "When a knight is posted on an outpost, check whether it can be exchanged or driven away by a pawn; support the square before investing several tempi in the manoeuvre."
+    },
+    {
+      "id": "tip-908",
+      "text": "In a bishop-versus-knight ending, assess whether the pawns are fixed on one colour and whether the position is open enough for the bishop to operate on both wings."
+    },
+    {
+      "id": "tip-909",
+      "text": "Before trading your active rook for a passive rook, calculate whether the resulting pawn ending is favourable; rook activity can be worth more than a nominal structural improvement."
+    },
+    {
+      "id": "tip-910",
+      "text": "When your opponent creates a threat, ask whether the threat is immediate, positional, or merely apparent; spend a tempo responding only when the consequence justifies it."
+    },
+    {
+      "id": "tip-911",
+      "text": "After a tournament game, record the first position where your evaluation changed and the reason; this is often more useful for training than annotating every move."
+    },
+    {
+      "id": "tip-912",
+      "text": "Practise converting small advantages by setting a concrete objective for each phase—improve the worst piece, create a second weakness, or force a favourable exchange—and reassess after each change."
     }
   ]
 }
