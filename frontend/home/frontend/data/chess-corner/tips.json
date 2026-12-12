@@ -3328,6 +3328,86 @@
     {
       "id": "tip-832",
       "text": "After solving an endgame study, reset the position and try to reproduce the key technique from memory several days later."
+    },
+    {
+      "id": "tip-833",
+      "text": "Create a small opening repertoire file that records the position you are aiming for, the pawn structure, and the typical piece placement—not just a sequence of moves."
+    },
+    {
+      "id": "tip-834",
+      "text": "When an opponent surprises you in the opening, spend time identifying the strategic point of the move before trying to punish it immediately."
+    },
+    {
+      "id": "tip-835",
+      "text": "Practise converting notation into board positions by setting up random positions from annotated games; accurate visualization makes later analysis more reliable."
+    },
+    {
+      "id": "tip-836",
+      "text": "During analysis, distinguish a move that is objectively inaccurate from one that is difficult to find at the board; this helps choose realistic training priorities."
+    },
+    {
+      "id": "tip-837",
+      "text": "Use a game score to reconstruct the exact position before analysing a remembered moment; small memory errors can lead to incorrect conclusions."
+    },
+    {
+      "id": "tip-838",
+      "text": "Train defensive calculation by solving positions where you must find the opponent's best resource, not only positions where you have a winning combination."
+    },
+    {
+      "id": "tip-839",
+      "text": "Before a tournament round, check that your scoresheet, pen, clock settings, and any permitted equipment are ready so practical issues do not consume playing time."
+    },
+    {
+      "id": "tip-840",
+      "text": "After a long game, write a brief factual summary before resting: opening choice, critical moment, time trouble, and one question for later analysis."
+    },
+    {
+      "id": "tip-841",
+      "text": "Use a weekly review to compare your recurring mistakes with the previous week; change the training plan only when the evidence shows a persistent pattern."
+    },
+    {
+      "id": "tip-842",
+      "text": "When analysing an opening, identify the typical pawn breaks for both sides and the conditions that make each break safe."
+    },
+    {
+      "id": "tip-843",
+      "text": "Practise defending cramped positions by finding exchanges that improve piece mobility without conceding a decisive square or pawn weakness."
+    },
+    {
+      "id": "tip-844",
+      "text": "When a position contains opposite-side castling, calculate central breaks as well as flank attacks; opening the centre may be more urgent than advancing wing pawns."
+    },
+    {
+      "id": "tip-845",
+      "text": "Study a rook-and-pawn ending from both sides of the board so you understand not only the winning plan but also the defender's drawing resources."
+    },
+    {
+      "id": "tip-846",
+      "text": "Before exchanging into a bishop ending, map which colour complexes will remain weak and whether your bishop can attack pawns on both wings."
+    },
+    {
+      "id": "tip-847",
+      "text": "Use a board editor or analysis board to save critical positions from your own games, each with a short note explaining the decision you faced."
+    },
+    {
+      "id": "tip-848",
+      "text": "Set a fixed time limit for routine opening review and reserve deeper calculation practice for positions where several candidate moves genuinely compete."
+    },
+    {
+      "id": "tip-849",
+      "text": "When preparing against a known opponent, study their recurring structures and decision patterns rather than trying to predict a specific move in every position."
+    },
+    {
+      "id": "tip-850",
+      "text": "Practise converting a positional advantage by improving one piece at a time and checking whether each improvement creates a concrete new weakness."
+    },
+    {
+      "id": "tip-851",
+      "text": "After an engine review, replay the critical line without engine arrows and explain the tactical or positional reason behind the suggested move in your own words."
+    },
+    {
+      "id": "tip-852",
+      "text": "Keep a separate collection of endgame positions you failed to convert or defend; revisit them until you can explain the key method without hints."
     }
   ]
 }
