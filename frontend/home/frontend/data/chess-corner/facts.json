@@ -330,6 +330,126 @@
       "text": "FIDE's Chess960 rules retain castling, but the final arrangement of king and rook follows the special Chess960 castling rules.",
       "sourceTitle": "FIDE Laws of Chess (2023)",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-056",
+      "text": "Checkmate ends the game immediately; the king is not physically captured.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-057",
+      "text": "A player may not make a move that leaves their own king under attack.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-058",
+      "text": "Castling is unavailable if the king has already moved, even if it later returns to its starting square.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-059",
+      "text": "Castling is also unavailable if the chosen rook has previously moved.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-060",
+      "text": "A king may not castle out of check, through an attacked square, or into check.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-061",
+      "text": "The squares between the king and rook must be vacant for castling.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-062",
+      "text": "En passant is available only on the move immediately following an opposing pawn's two-square advance.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-063",
+      "text": "A pawn reaching the last rank must be promoted as part of that same move.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-064",
+      "text": "A pawn may promote to a queen, rook, bishop, or knight; the choice is not limited to pieces previously captured.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-065",
+      "text": "Promotion can produce more than one queen of the same color on the board.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-066",
+      "text": "A stalemate occurs when the player to move has no legal move and their king is not in check; the game is drawn.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-067",
+      "text": "A position is drawn when neither side can checkmate the opponent by any possible series of legal moves.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-068",
+      "text": "A player can claim a draw when the same position is about to appear for the third time, subject to the Laws of Chess.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-069",
+      "text": "Under the fivefold-repetition rule, a game is drawn when the same position has appeared at least five times.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-070",
+      "text": "The seventy-five-move rule makes a game drawn after each player has made 75 moves without a pawn move or capture, subject to checkmate on the last move taking precedence.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-071",
+      "text": "A player who deliberately touches one of their own pieces that can be moved must move it, subject to the touch-move rule.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-072",
+      "text": "If a player touches an opponent's piece that can be captured, they must capture it if a legal capture is available.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-073",
+      "text": "A move is completed when the player releases the piece on its destination square, subject to the applicable rules.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-074",
+      "text": "In standard chess notation, the symbol '+' commonly indicates check and '#' indicates checkmate.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
+    },
+    {
+      "id": "fact-075",
+      "text": "The king moves one square in any direction, but may never move onto a square attacked by an opposing piece.",
+      "sourceTitle": "FIDE Laws of Chess",
+      "sourceUrl": "https://handbook.fide.com/chapter/E012023"
     }
   ]
 }
