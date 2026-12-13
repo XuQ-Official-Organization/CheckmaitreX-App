@@ -405,7 +405,7 @@ async function createLoadingScene(): Promise<() => void> {
     particles.rotation.y += delta * 0.025
 
     const positions = particleGeometry.attributes
-      .position as three.BufferAttribute
+      .position as import('three').BufferAttribute
 
     for (let i = 0; i < particleCount; i++) {
       const index = i * 3 + 1
