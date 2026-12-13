@@ -86,7 +86,7 @@ function WatchPage() {
   }
 
   const shareVideo = async (video: WatchItem) => {
-    const shareText = `${video.title} — CheckmaîtréX Chess Club`
+    const shareText = `${video.title} — CheckmaîtréX App`
 
     if (navigator.share) {
       try {
