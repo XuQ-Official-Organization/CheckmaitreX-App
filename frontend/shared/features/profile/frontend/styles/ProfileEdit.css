@@ -648,3 +648,112 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Accessible, branded upload controls: hide the browser's raw file input. */
+.cx-profile-edit-content label.cx-profile-upload-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 1px solid rgba(217, 180, 91, 0.45);
+  border-radius: 8px;
+  color: var(--cx-gold);
+  background: rgba(217, 180, 91, 0.08);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.cx-profile-edit-content label.cx-profile-upload-button:hover {
+  border-color: var(--cx-gold);
+  background: rgba(217, 180, 91, 0.15);
+}
+
+.cx-profile-edit-content label.cx-profile-upload-button:focus-within {
+  outline: 2px solid var(--cx-gold);
+  outline-offset: 3px;
+}
+
+.cx-profile-edit-content label.cx-profile-upload-button input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.cx-profile-crop-frame {
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: #111;
+}
+
+.cx-profile-crop-frame-cover {
+  aspect-ratio: 3 / 1;
+}
+
+.cx-profile-crop-zoom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  color: var(--cx-text);
+  font-size: 12px;
+}
+
+.cx-profile-crop-zoom input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: var(--cx-gold);
+}
+
+.cx-profile-crop-zoom button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 1px solid var(--cx-border);
+  border-radius: 7px;
+  color: var(--cx-text);
+  background: var(--cx-surface);
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.cx-profile-crop-zoom button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cx-profile-crop-zoom output {
+  min-width: 34px;
+  color: var(--cx-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 380px) {
+  .cx-profile-crop-zoom {
+    gap: 5px;
+  }
+
+  .cx-profile-crop-zoom button {
+    width: 29px;
+    height: 29px;
+    flex-basis: 29px;
+  }
+}
