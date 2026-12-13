@@ -206,7 +206,7 @@ const achievements = [
 
 const achievementCategories = ['All', 'Games', 'Puzzles', 'Lessons', 'Streaks', 'Tournaments', 'Social']
 
-const tabs = ['Overview', 'Ratings', 'Activity', 'Games', 'Friends', 'Achievements', 'Details']
+const tabs = ['Overview', 'Highlights', 'Ratings', 'Activity', 'Games', 'Friends', 'Achievements', 'Journey', 'Details']
 // Frontend preview only. Backend presence integration will come later.
 type ProfilePresence = 'online' | 'queue' | 'playing' | 'offline'
 
@@ -695,7 +695,10 @@ function ProfilePage() {
         {activeTab === 'Overview' && (
           <div role="tabpanel" id="cx-profile-panel-overview" aria-labelledby="cx-profile-tab-overview" tabIndex={0}>
             <section className="cx-profile-section">
-              <div className="cx-profile-section-heading"><h2>Player Overview</h2></div>
+              <div className="cx-profile-section-heading">
+                <div><h2>Player Overview</h2><p className="cx-profile-preview-note">Your at-a-glance playing record and profile snapshot.</p></div>
+                <CircleUserRound size={19} aria-hidden="true" />
+              </div>
               <div className="cx-profile-stat-summary">
                 <span><strong>{totalGames}</strong> Games</span>
                 <span><strong>{wins}</strong> Wins</span>
@@ -703,22 +706,39 @@ function ProfilePage() {
                 <span><strong>{losses}</strong> Losses</span>
               </div>
               <div className="cx-profile-section-heading" style={{ marginTop: 22 }}>
-                <h2>Recent Highlights</h2>
+                <div><h2>Recent Highlights</h2><p className="cx-profile-preview-note">A short editorial snapshot of notable moments—not another activity list.</p></div>
+                <Sparkles size={19} aria-hidden="true" />
               </div>
               <div className="cx-profile-overview-highlights">
                 <article className="cx-profile-chart-card">
-                  <div><ChartNoAxesCombined size={18} /><strong>Ratings</strong></div>
-                  <p>Review your chess formats, current ratings and rating progress.</p>
-                  <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Ratings')}>View Ratings <ChevronRight size={15} /></button>
+                  <div><Trophy size={18} /><strong>Achievement Spotlight</strong></div>
+                  <p>{achievements.find((item) => item.achieved)?.name || 'Your first achievement'} — {achievements.filter((item) => item.achieved).length} achievements currently shown in this profile preview.</p>
+                  <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Achievements')}>Explore Achievements <ChevronRight size={15} /></button>
                 </article>
                 <article className="cx-profile-chart-card">
-                  <div><Activity size={18} /><strong>Latest Activity</strong></div>
-                  <p>See your five most recent player activities.</p>
+                  <div><Gamepad2 size={18} /><strong>Recent Result</strong></div>
+                  <p>{games[0].result} against {games[0].opponent} in {games[0].mode}. Review the recent match list for more context.</p>
+                  <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Games')}>View Games <ChevronRight size={15} /></button>
+                </article>
+                <article className="cx-profile-chart-card">
+                  <div><Activity size={18} /><strong>Latest Milestone</strong></div>
+                  <p>Follow your five latest chess-related actions in the activity timeline, separately from match results and achievements.</p>
                   <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Activity')}>View Activity <ChevronRight size={15} /></button>
                 </article>
               </div>
             </section>
           </div>
+        )}
+
+        {activeTab === 'Highlights' && (
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-highlights" aria-labelledby="cx-profile-tab-highlights" tabIndex={0}>
+            <div className="cx-profile-section-heading"><div><h2>Recent Highlights</h2><p className="cx-profile-preview-note">A curated snapshot of standout profile moments, separate from your full activity timeline.</p></div><Sparkles size={20} /></div>
+            <div className="cx-profile-overview-highlights">
+              <article className="cx-profile-chart-card"><div><Trophy size={18} /><strong>Achievement Spotlight</strong></div><p>{achievements.find((item) => item.achieved)?.name || 'Your first achievement'} — {achievements.filter((item) => item.achieved).length} achievements currently shown in this profile preview.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Achievements')}>Explore Achievements <ChevronRight size={15} /></button></article>
+              <article className="cx-profile-chart-card"><div><Gamepad2 size={18} /><strong>Recent Result</strong></div><p>{games[0].result} against {games[0].opponent} in {games[0].mode}. Review the recent match list for more context.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Games')}>View Games <ChevronRight size={15} /></button></article>
+              <article className="cx-profile-chart-card"><div><Activity size={18} /><strong>Activity Pulse</strong></div><p>See your five latest chess-related actions in chronological order, without mixing them into match history.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Activity')}>View Activity <ChevronRight size={15} /></button></article>
+            </div>
+          </section>
         )}
 
         {(activeTab === 'Overview' || activeTab === 'Ratings') && (
@@ -836,45 +856,44 @@ function ProfilePage() {
           </section>
         )}
 
-        {(activeTab === 'Overview' || activeTab === 'Details') && (
-          <section className="cx-profile-section cx-profile-chess-journey" role="tabpanel" id="cx-profile-panel-details" aria-labelledby="cx-profile-tab-details" tabIndex={0}>
+        {(activeTab === 'Overview' || activeTab === 'Journey') && (
+          <section className="cx-profile-section cx-profile-chess-journey" role="tabpanel" id="cx-profile-panel-journey" aria-labelledby="cx-profile-tab-journey" tabIndex={0}>
             <div className="cx-profile-section-heading">
-              <div>
-                <span style={{ display: 'block', color: 'var(--cx-muted)', fontSize: 10, fontWeight: 750, letterSpacing: '.13em', textTransform: 'uppercase', marginBottom: 5 }}>YOUR PROGRESS</span>
-                <h2 style={{ margin: 0 }}>Chess Journey</h2>
-              </div>
+              <div><span style={{ display: 'block', color: 'var(--cx-muted)', fontSize: 10, fontWeight: 750, letterSpacing: '.13em', textTransform: 'uppercase', marginBottom: 5 }}>PLAYER DEVELOPMENT</span><h2 style={{ margin: 0 }}>Chess Journey</h2><p className="cx-profile-preview-note">A structured view of your playing progress, personal records and next goals.</p></div>
               <Trophy size={21} aria-hidden="true" />
             </div>
-
-            <article style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, .85fr)', gap: 14, marginTop: 16 }}>
-              <div style={{ minWidth: 0, padding: '20px 18px', borderRadius: 14, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 7, color: 'var(--cx-muted)', fontSize: 11, fontWeight: 650 }}><Crown size={15} /> PERSONAL BEST</span>
-                <strong style={{ display: 'block', marginTop: 12, color: 'var(--cx-text)', fontSize: 'clamp(30px, 7vw, 42px)', lineHeight: 1, letterSpacing: '-.04em' }}>—</strong>
-                <span style={{ display: 'block', marginTop: 9, color: 'var(--cx-muted)', fontSize: 11 }}>Peak rating not recorded</span>
-                <span style={{ display: 'block', marginTop: 15, paddingTop: 12, borderTop: '1px solid var(--cx-border)', color: 'var(--cx-muted)', fontSize: 11 }}>Format <strong style={{ color: 'var(--cx-text)', fontWeight: 650, marginLeft: 5 }}>—</strong></span>
-              </div>
-
-              <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '20px 16px', borderRadius: 14, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 7, color: 'var(--cx-muted)', fontSize: 11, fontWeight: 650 }}><ChartNoAxesCombined size={15} /> CURRENT RATING</span>
-                <strong style={{ display: 'block', marginTop: 14, color: 'var(--cx-text)', fontSize: 'clamp(26px, 6vw, 34px)', lineHeight: 1, letterSpacing: '-.04em' }}>—</strong>
-                <span style={{ display: 'block', marginTop: 9, color: 'var(--cx-muted)', fontSize: 11 }}>No rating data yet</span>
-              </div>
-            </article>
-
-            <article style={{ marginTop: 14, padding: '18px', borderRadius: 14, border: '1px solid var(--cx-border)', background: 'var(--cx-surface)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                <span style={{ width: 34, height: 34, display: 'grid', placeItems: 'center', flex: '0 0 34px', borderRadius: 10, color: 'var(--cx-accent, #d6ad55)', background: 'var(--cx-surface-2)' }}><Sparkles size={17} /></span>
-                <div style={{ minWidth: 0 }}>
-                  <strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 13 }}>Next Milestone</strong>
-                  <span style={{ display: 'block', marginTop: 3, color: 'var(--cx-muted)', fontSize: 11 }}>Your next rating goal</span>
-                </div>
-              </div>
-              <p style={{ margin: '15px 0 0', color: 'var(--cx-muted)', fontSize: 12, lineHeight: 1.55 }}>Your next milestone will take shape once your rating history is available. Your progress can then be measured against a goal you choose.</p>
-              <div aria-hidden="true" style={{ height: 5, marginTop: 15, overflow: 'hidden', borderRadius: 999, background: 'var(--cx-surface-2)' }}><span style={{ display: 'block', width: '0%', height: '100%', borderRadius: 999, background: 'var(--cx-border)' }} /></div>
-              <span style={{ display: 'block', marginTop: 8, color: 'var(--cx-muted)', fontSize: 10 }}>Progress will appear when a goal is set</span>
-            </article>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))', gap: 10, marginTop: 16 }}>
+              <article style={{ padding: '16px', borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>GAMES PLAYED</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 27 }}>{totalGames}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Across listed formats</small></article>
+              <article style={{ padding: '16px', borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>WIN RATE</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 27 }}>{totalGames ? Math.round((wins / totalGames) * 100) : 0}%</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Based on listed games</small></article>
+              <article style={{ padding: '16px', borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>ACHIEVEMENTS</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 27 }}>{achievements.filter((item) => item.achieved).length}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Earned in this preview</small></article>
+            </div>
+            <div style={{ marginTop: 16, padding: 18, borderRadius: 14, border: '1px solid var(--cx-border)', background: 'var(--cx-surface)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}><strong style={{ color: 'var(--cx-text)', fontSize: 13 }}>Your development path</strong><span style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Progress updates with verified player data</span></div>
+              <ol style={{ listStyle: 'none', padding: 0, margin: '17px 0 0', display: 'grid', gap: 14 }}>
+                <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-accent, #d6ad55)' }}><Check size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Your games record</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>A starting snapshot of wins, draws and losses is available above.</small></span></li>
+                <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-accent, #d6ad55)' }}><Trophy size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Achievement collection</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>{achievements.filter((item) => item.achieved).length} earned achievements are represented in this preview.</small></span></li>
+                <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-muted)' }}><ChartNoAxesCombined size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Rating milestones</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Personal bests and rating milestones will populate when verified rating history is connected.</small></span></li>
+              </ol>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 14 }}>
+              <article style={{ padding: 16, borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>PERSONAL BEST</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 25 }}>—</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Peak rating not recorded</small></article>
+              <article style={{ padding: 16, borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>NEXT GOAL</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 14 }}>Set a rating target</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>A measurable target appears once rating history is available.</small></article>
+            </div>
           </section>
         )}
+
+        {(activeTab === 'Overview' || activeTab === 'Details') && (
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-details" aria-labelledby="cx-profile-tab-details" tabIndex={0}>
+            <div className="cx-profile-section-heading"><div><h2>Player Details</h2><p className="cx-profile-preview-note">The personal information and chess identity you choose to share.</p></div><BookOpen size={19} aria-hidden="true" /></div>
+            <div className="cx-profile-detail-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 14 }}>
+              <article className="cx-profile-chart-card"><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>CHESS IDENTITY</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 15 }}>{profile.chessIdentity || 'Not added yet'}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Your playing style or chess persona</small></article>
+              <article className="cx-profile-chart-card"><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>PERSONAL MOTTO</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 15 }}>{profile.personalMotto || 'Not added yet'}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>A phrase that represents your approach</small></article>
+              <article className="cx-profile-chart-card"><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>LOCATION</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 15 }}>{profile.location || profile.country || 'Not added yet'}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Your profile location</small></article>
+              <article className="cx-profile-chart-card"><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>BIOGRAPHY</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 13, lineHeight: 1.5 }}>{profile.bio && profile.bio !== 'Add your bio here.' ? profile.bio : 'No biography added yet'}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>A short introduction to your profile</small></article>
+            </div>
+            <div style={{ marginTop: 14 }}><button className="cx-profile-view-all" type="button" onClick={() => navigate('/profile/edit')}>Edit Player Details <Pencil size={14} /></button></div>
+          </section>
+        )}}
 
       </main>
       {showQR && <QRPreview onClose={() => setShowQR(false)} />}
