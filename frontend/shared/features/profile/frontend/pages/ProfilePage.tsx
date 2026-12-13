@@ -292,13 +292,6 @@ const activitySamples = [
 ]
 
 function ActivityTimeline() {
-  const [filter, setFilter] = useState('All')
-  const filters = ['All', 'Games', 'Learning', 'Achievements', 'Community']
-  const visible = activitySamples
-    .slice()
-    .sort((a, b) => b.sortOrder - a.sortOrder)
-    .filter((item) => filter === 'All' || item.category === filter)
-    .slice(0, 5)
   const iconFor = (category: string) => {
     if (category === 'Games') return <Gamepad2 size={16} />
     if (category === 'Learning') return <BookOpen size={16} />
@@ -310,53 +303,38 @@ function ActivityTimeline() {
     if (category === 'Learning') return '#78a9dc'
     return '#75b995'
   }
+
+  const latestFive = activitySamples
+    .slice()
+    .sort((a, b) => b.sortOrder - a.sortOrder)
+    .slice(0, 5)
+
   return (
-    <section className="cx-profile-section" aria-labelledby="cx-profile-activity-title">
-      <div className="cx-profile-section-heading">
-        <div>
-          <h2 id="cx-profile-activity-title">Latest Activity</h2>
-          <small style={{ color: 'var(--cx-muted)' }}>The five most recent things this player has done</small>
-        </div>
-        <Activity size={19} color="var(--cx-gold)" />
-      </div>
-      <div className="cx-profile-chart-card">
-        <div role="group" aria-label="Filter recent activity" style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 14 }}>
-          {filters.map((value) => (
-            <button key={value} type="button"
-              className={'cx-profile-secondary-button ' + (filter === value ? 'active' : '')}
-              aria-pressed={filter === value}
-              onClick={() => setFilter(value)}>
-              {value}
-            </button>
-          ))}
-        </div>
-        {visible.length > 0 ? (
-          <ol aria-label="Five most recent activities" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            {visible.map((item, index) => {
-              const tone = toneFor(item.category)
-              const isLast = index === visible.length - 1
-              return (
-                <li key={item.id} style={{ display: 'grid', gridTemplateColumns: '28px minmax(0, 1fr)', columnGap: 12, minHeight: 78 }}>
-                  <span aria-hidden="true" style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
-                    {!isLast && <span style={{ position: 'absolute', top: 27, bottom: -1, width: 2, background: 'var(--cx-border)' }} />}
-                    <span style={{ position: 'relative', zIndex: 1, width: 27, height: 27, flex: '0 0 27px', display: 'grid', placeItems: 'center', borderRadius: '50%', color: tone, background: 'var(--cx-surface-2)', border: '2px solid ' + tone }}>
-                      {iconFor(item.category)}
-                    </span>
-                  </span>
-                  <span style={{ minWidth: 0, padding: '2px 0 19px', borderBottom: isLast ? 'none' : '1px solid var(--cx-border)' }}>
-                    <strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12, lineHeight: 1.4 }}>{item.title}</strong>
-                    <span style={{ display: 'block', marginTop: 4, color: 'var(--cx-muted)', fontSize: 10 }}>{item.detail}</span>
-                    <small style={{ display: 'block', marginTop: 6, color: 'var(--cx-muted)', fontSize: 9 }}>{item.time} · {item.category}</small>
-                  </span>
-                </li>
-              )
-            })}
-          </ol>
-        ) : (
-          <div className="cx-profile-activity-empty"><Activity size={25} /><strong>No {filter.toLowerCase()} activity in this preview</strong><span>Recent entries will appear here when account activity is available.</span></div>
-        )}
-        <small style={{ display: 'block', marginTop: 12, color: 'var(--cx-muted)' }}>Frontend preview examples only · Not connected to live account activity</small>
-      </div>
+    <section className="cx-profile-section" aria-label="Five most recent activities">
+      <ol className="cx-profile-activity-list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        {latestFive.map((item, index) => {
+          const tone = toneFor(item.category)
+          const isLast = index === latestFive.length - 1
+          return (
+            <li key={item.id} style={{ display: 'grid', gridTemplateColumns: '36px minmax(0, 1fr)', columnGap: 13, minHeight: 88 }}>
+              <span aria-hidden="true" style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+                {!isLast && <span style={{ position: 'absolute', top: 34, bottom: -1, width: 2, background: 'var(--cx-border)' }} />}
+                <span style={{ position: 'relative', zIndex: 1, width: 34, height: 34, flex: '0 0 34px', display: 'grid', placeItems: 'center', borderRadius: '50%', color: tone, background: 'var(--cx-surface-2)', border: '1.5px solid ' + tone, boxShadow: '0 0 0 4px var(--cx-surface)' }}>
+                  {iconFor(item.category)}
+                </span>
+              </span>
+              <span style={{ minWidth: 0, padding: '2px 0 20px', borderBottom: isLast ? 'none' : '1px solid var(--cx-border)' }}>
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                  <strong style={{ color: 'var(--cx-text)', fontSize: 13, fontWeight: 650, lineHeight: 1.45 }}>{item.title}</strong>
+                  <small style={{ color: 'var(--cx-muted)', fontSize: 10, whiteSpace: 'nowrap' }}>{item.time}</small>
+                </span>
+                <span style={{ display: 'block', marginTop: 5, color: 'var(--cx-muted)', fontSize: 11, lineHeight: 1.45 }}>{item.detail}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', marginTop: 8, padding: '3px 8px', borderRadius: 999, color: tone, background: tone + '18', fontSize: 9, fontWeight: 650, letterSpacing: '.02em' }}>{item.category}</span>
+              </span>
+            </li>
+          )
+        })}
+      </ol>
     </section>
   )
 }
