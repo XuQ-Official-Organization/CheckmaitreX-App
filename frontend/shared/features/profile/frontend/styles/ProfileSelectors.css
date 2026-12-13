@@ -314,3 +314,26 @@
     margin: 0 8px 8px;
   }
 }
+
+
+/* Selector dialogs render at document level so parent stacking contexts
+   cannot cover them or clip their overlay. */
+.cx-profile-selector-backdrop {
+  z-index: 10000;
+  isolation: isolate;
+  flex: none;
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cx-profile-selector-dialog {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.cx-profile-selector-option > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
