@@ -15,6 +15,7 @@ import {
   Gem, 
   MapPin,
   Settings,
+  Pencil,
   QrCode,
   Share2,
   Sparkles,
