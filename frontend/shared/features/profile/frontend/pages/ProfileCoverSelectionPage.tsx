@@ -353,9 +353,13 @@ export default function ProfileCoverSelectionPage() {
     (cover) => createCoverSvg(cover) === selected
   )
   const confirmSelection = () => {
-  localStorage.setItem('cx-profile-cover', selected)
-  navigate('/profile/edit')
-}
+    try {
+      localStorage.setItem('cx-profile-cover', selected)
+      navigate('/profile/edit')
+    } catch {
+      window.alert('Unable to save this selection. Please check your browser storage settings and try again.')
+    }
+  }
 
 
   const clearSelection = () => {

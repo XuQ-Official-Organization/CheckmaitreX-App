@@ -238,8 +238,12 @@ export default function ProfileAvatarSelectionPage() {
   )
 
   const confirmSelection = () => {
-    localStorage.setItem('cx-profile-avatar', selected)
-    navigate('/profile/edit')
+    try {
+      localStorage.setItem('cx-profile-avatar', selected)
+      navigate('/profile/edit')
+    } catch {
+      window.alert('Unable to save this selection. Please check your browser storage settings and try again.')
+    }
   }
 
   const removeSelection = () => {

@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Check, ChevronDown, X } from 'lucide-react'
 import type { ProfileSelectorProps } from '../types/profileTypes'
 import '../styles/ProfileSelectors.css'
@@ -41,7 +42,56 @@ useEffect(() => {
     window.scrollTo(0, scrollY)
   }
 }, [open])
-  
+
+  useEffect(() => {
+    if (!open) return
+
+    const previousFocus = document.activeElement as HTMLElement | null
+    const dialog = document.querySelector<HTMLElement>(
+      '.cx-profile-selector-dialog'
+    )
+    if (!dialog) return
+
+    const focusableSelector =
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+    const getFocusable = () =>
+      Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector))
+
+    ;(getFocusable()[0] || dialog).focus()
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setOpen(false)
+        return
+      }
+
+      if (event.key !== 'Tab') return
+      const focusable = getFocusable()
+      if (!focusable.length) {
+        event.preventDefault()
+        dialog.focus()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      previousFocus?.focus()
+    }
+  }, [open])
+
   const selectedOption =
     options.find((option) => option.value === value) ??
     options[0]
@@ -64,6 +114,13 @@ useEffect(() => {
         aria-haspopup="dialog"
         aria-expanded={open}
       >
+        {label === 'Profile Border' && (
+          <span
+            className="cx-profile-border-swatch"
+            data-border={selectedOption?.value ?? value}
+            aria-hidden="true"
+          />
+        )}
         <span className="cx-profile-selector-trigger-text">
           <strong>
             {selectedOption?.label ?? value}
@@ -83,7 +140,7 @@ useEffect(() => {
         </span>
       )}
 
-      {open && (
+      {open && createPortal(
         <div
           className="cx-profile-selector-backdrop"
           onClick={() => setOpen(false)}
@@ -93,6 +150,7 @@ useEffect(() => {
             role="dialog"
             aria-modal="true"
             aria-label={`Choose ${label}`}
+            tabIndex={-1}
             onClick={(event) => event.stopPropagation()}
           >
             <header className="cx-profile-selector-header">
@@ -127,7 +185,14 @@ useEffect(() => {
                       chooseOption(option.value)
                     }
                   >
-                    <span>
+                    {label === 'Profile Border' && (
+                      <span
+                        className="cx-profile-border-swatch"
+                        data-border={option.value}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="cx-profile-selector-option-copy">
                       <strong>{option.label}</strong>
 
                       {option.description && (
@@ -151,7 +216,8 @@ useEffect(() => {
               Done
             </button>
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   )
