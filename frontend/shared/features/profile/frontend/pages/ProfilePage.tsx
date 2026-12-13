@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -346,6 +346,9 @@ function ProfilePage() {
   const [activeTab, setActiveTab] = useState('Overview')
   const [showQR, setShowQR] = useState(false)
   const [showProfileSettings, setShowProfileSettings] = useState(false)
+  const [settingsPosition, setSettingsPosition] = useState({ top: 60, right: 12 })
+  const profileSettingsRef = useRef<HTMLDivElement>(null)
+  const profileSettingsButtonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     if (!showQR) return
@@ -367,12 +370,24 @@ function ProfilePage() {
   useEffect(() => {
     if (!showProfileSettings) return
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setShowProfileSettings(false)
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!profileSettingsRef.current?.contains(event.target as Node)) {
+        setShowProfileSettings(false)
+      }
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowProfileSettings(false)
+        profileSettingsButtonRef.current?.focus()
+      }
     }
 
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', closeOnOutsidePointer)
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointer)
+      window.removeEventListener('keydown', closeOnEscape)
+    }
   }, [showProfileSettings])
 
   const profileCompletion = calculateProfileCompletion(profile)
@@ -433,22 +448,36 @@ function ProfilePage() {
         ) : (
           <div className="cx-profile-cover-placeholder" />
         )}
-        <div
-          className="cx-profile-settings"
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-              setShowProfileSettings(false)
-            }
-          }}
-        >
+        <div className="cx-profile-settings" ref={profileSettingsRef}>
           <button
+            ref={profileSettingsButtonRef}
             className="cx-profile-edit-button"
             type="button"
             aria-label="Profile settings"
+            aria-haspopup="true"
             aria-expanded={showProfileSettings}
             aria-controls="cx-profile-settings-panel"
             title="Profile settings"
-            onClick={() => setShowProfileSettings((open) => !open)}
+            onClick={() => {
+              if (showProfileSettings) {
+                setShowProfileSettings(false)
+                return
+              }
+
+              const rect = profileSettingsButtonRef.current?.getBoundingClientRect()
+              if (rect) {
+                const panelHeight = Math.min(window.innerHeight * 0.6, 260)
+                const preferredTop = rect.bottom + 8
+                const top = preferredTop + panelHeight <= window.innerHeight - 12
+                  ? preferredTop
+                  : Math.max(12, rect.top - panelHeight - 8)
+                setSettingsPosition({
+                  top,
+                  right: Math.max(12, window.innerWidth - rect.right),
+                })
+              }
+              setShowProfileSettings(true)
+            }}
           >
             <Settings size={18} />
           </button>
@@ -457,6 +486,10 @@ function ProfilePage() {
               className="cx-profile-settings-panel"
               id="cx-profile-settings-panel"
               aria-label="Profile settings"
+              style={{
+                top: settingsPosition.top,
+                right: settingsPosition.right,
+              }}
             >
               <div className="cx-profile-settings-heading">
                 <strong>Profile Settings</strong>
