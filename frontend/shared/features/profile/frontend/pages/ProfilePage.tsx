@@ -893,7 +893,7 @@ function ProfilePage() {
             </div>
             <div style={{ marginTop: 14 }}><button className="cx-profile-view-all" type="button" onClick={() => navigate('/profile/edit')}>Edit Player Details <Pencil size={14} /></button></div>
           </section>
-        )}}
+        )}
 
       </main>
       {showQR && <QRPreview onClose={() => setShowQR(false)} />}
