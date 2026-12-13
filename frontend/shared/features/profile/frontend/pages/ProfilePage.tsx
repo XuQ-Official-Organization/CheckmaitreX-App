@@ -806,13 +806,42 @@ function ProfilePage() {
         )}
 
         {activeTab === 'Details' && (
-          <section className="cx-profile-section cx-profile-extra-details" role="tabpanel" id="cx-profile-panel-details" aria-labelledby="cx-profile-tab-details" tabIndex={0}>
-            <div className="cx-profile-extra-details-heading">
-              <h2>Player Details</h2>
-              <button type="button" onClick={() => navigate('/profile/edit')} aria-label="Edit Player Details" title="Edit Player Details"><Pencil size={16} /></button>
+          <section className="cx-profile-section cx-profile-chess-journey" role="tabpanel" id="cx-profile-panel-details" aria-labelledby="cx-profile-tab-details" tabIndex={0}>
+            <div className="cx-profile-section-heading">
+              <div>
+                <span style={{ display: 'block', color: 'var(--cx-muted)', fontSize: 10, fontWeight: 750, letterSpacing: '.13em', textTransform: 'uppercase', marginBottom: 5 }}>YOUR PROGRESS</span>
+                <h2 style={{ margin: 0 }}>Chess Journey</h2>
+              </div>
+              <Trophy size={21} aria-hidden="true" />
             </div>
-            <div><Crown size={17} /><span>Chess Identity</span><strong>{profile.chessIdentity || 'Not set yet'}</strong></div>
-            <div><Sparkles size={17} /><span>Personal Motto</span><strong>{profile.personalMotto || 'Not set yet'}</strong></div>
+
+            <article style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, .85fr)', gap: 14, marginTop: 16 }}>
+              <div style={{ minWidth: 0, padding: '20px 18px', borderRadius: 14, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 7, color: 'var(--cx-muted)', fontSize: 11, fontWeight: 650 }}><Crown size={15} /> PERSONAL BEST</span>
+                <strong style={{ display: 'block', marginTop: 12, color: 'var(--cx-text)', fontSize: 'clamp(30px, 7vw, 42px)', lineHeight: 1, letterSpacing: '-.04em' }}>—</strong>
+                <span style={{ display: 'block', marginTop: 9, color: 'var(--cx-muted)', fontSize: 11 }}>Peak rating not recorded</span>
+                <span style={{ display: 'block', marginTop: 15, paddingTop: 12, borderTop: '1px solid var(--cx-border)', color: 'var(--cx-muted)', fontSize: 11 }}>Format <strong style={{ color: 'var(--cx-text)', fontWeight: 650, marginLeft: 5 }}>—</strong></span>
+              </div>
+
+              <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '20px 16px', borderRadius: 14, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 7, color: 'var(--cx-muted)', fontSize: 11, fontWeight: 650 }}><ChartNoAxesCombined size={15} /> CURRENT RATING</span>
+                <strong style={{ display: 'block', marginTop: 14, color: 'var(--cx-text)', fontSize: 'clamp(26px, 6vw, 34px)', lineHeight: 1, letterSpacing: '-.04em' }}>—</strong>
+                <span style={{ display: 'block', marginTop: 9, color: 'var(--cx-muted)', fontSize: 11 }}>No rating data yet</span>
+              </div>
+            </article>
+
+            <article style={{ marginTop: 14, padding: '18px', borderRadius: 14, border: '1px solid var(--cx-border)', background: 'var(--cx-surface)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+                <span style={{ width: 34, height: 34, display: 'grid', placeItems: 'center', flex: '0 0 34px', borderRadius: 10, color: 'var(--cx-accent, #d6ad55)', background: 'var(--cx-surface-2)' }}><Sparkles size={17} /></span>
+                <div style={{ minWidth: 0 }}>
+                  <strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 13 }}>Next Milestone</strong>
+                  <span style={{ display: 'block', marginTop: 3, color: 'var(--cx-muted)', fontSize: 11 }}>Your next rating goal</span>
+                </div>
+              </div>
+              <p style={{ margin: '15px 0 0', color: 'var(--cx-muted)', fontSize: 12, lineHeight: 1.55 }}>Your next milestone will take shape once your rating history is available. Your progress can then be measured against a goal you choose.</p>
+              <div aria-hidden="true" style={{ height: 5, marginTop: 15, overflow: 'hidden', borderRadius: 999, background: 'var(--cx-surface-2)' }}><span style={{ display: 'block', width: '0%', height: '100%', borderRadius: 999, background: 'var(--cx-border)' }} /></div>
+              <span style={{ display: 'block', marginTop: 8, color: 'var(--cx-muted)', fontSize: 10 }}>Progress will appear when a goal is set</span>
+            </article>
           </section>
         )}
 
