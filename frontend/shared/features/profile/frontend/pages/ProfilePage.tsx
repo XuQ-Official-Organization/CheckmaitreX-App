@@ -76,10 +76,22 @@ function readProfile(): ProfileData {
 }
 
 
+function getCountryDisplayName(code: string): string {
+  try {
+    if (typeof Intl.DisplayNames === 'function') {
+      return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code
+    }
+  } catch {
+    // Older browsers may not implement Intl.DisplayNames.
+  }
+
+  return code
+}
+
 function calculateProfileCompletion(profile: ProfileData): number {
   const country = profile.country.trim()
   const countryName = /^[A-Z]{2}$/i.test(country)
-    ? new Intl.DisplayNames(['en'], { type: 'region' }).of(country.toUpperCase()) || country
+    ? getCountryDisplayName(country.toUpperCase())
     : country
 
   const location = profile.location.trim()
@@ -134,17 +146,12 @@ function calculateProfileCompletion(profile: ProfileData): number {
 
 function countryFlag(country: string) {
   const normalized = country.trim().toUpperCase()
-  const displayNames = new Intl.DisplayNames(
-    ['en'],
-    { type: 'region' }
-  )
-
   const code = /^[A-Z]{2}$/.test(normalized)
     ? normalized
     : Object.keys(alpha3).find(
         (key) =>
           alpha3[key] === normalized ||
-          displayNames.of(key)?.toUpperCase() === normalized
+          getCountryDisplayName(key).toUpperCase() === normalized
       ) || ''
 
   if (!/^[A-Z]{2}$/.test(code)) return ''
@@ -1223,11 +1230,7 @@ export function EditProfilePage() {
     if (code.length !== 2) return code
 
     try {
-      return (
-        new Intl.DisplayNames(['en'], {
-          type: 'region',
-        }).of(code) || code
-      )
+      return getCountryDisplayName(code)
     } catch {
       return code
     }
