@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -252,6 +252,9 @@ function QRPreview({ onClose }: { onClose: () => void }) {
     <div className="cx-profile-modal-backdrop" onClick={onClose}>
       <section
         className="cx-profile-qr-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cx-profile-qr-title"
         onClick={(event) => event.stopPropagation()}
       >
         <button className="cx-profile-modal-close" onClick={onClose} type="button" aria-label="Close">
@@ -259,7 +262,7 @@ function QRPreview({ onClose }: { onClose: () => void }) {
         </button>
         <div className="cx-profile-qr-heading">
           <QrCode size={23} />
-          <h2>Player QR Code</h2>
+          <h2 id="cx-profile-qr-title">Player QR Code</h2>
         </div>
         <div className="cx-profile-qr-sample" aria-label="Decorative sample QR code">
           {cells.map((active, index) => (
@@ -283,6 +286,23 @@ function ProfilePage() {
   const [activeTab, setActiveTab] = useState('Overview')
   const [showQR, setShowQR] = useState(false)
 
+  useEffect(() => {
+    if (!showQR) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowQR(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [showQR])
+
   const profileCompletion = calculateProfileCompletion(profile)
   const subscriptionTier = 'Standard'
   const subscriptionSince = 'November 2026'
@@ -298,19 +318,38 @@ function ProfilePage() {
 
   const shareProfile = async () => {
     const url = window.location.href
-    try {
-      if (navigator.share) {
+
+    if (typeof navigator.share === 'function') {
+      try {
         await navigator.share({
           title: `${profile.accountName} - CheckmaîtréX`,
           text: 'View my CheckmaîtréX player profile.',
           url,
         })
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url)
-        alert('Profile link copied.')
+        return
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return
       }
+    }
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+      } else {
+        const input = document.createElement('textarea')
+        input.value = url
+        input.setAttribute('readonly', '')
+        input.style.position = 'fixed'
+        input.style.opacity = '0'
+        document.body.appendChild(input)
+        input.select()
+        const copied = document.execCommand('copy')
+        document.body.removeChild(input)
+        if (!copied) throw new Error('Clipboard unavailable')
+      }
+      alert('Profile link copied.')
     } catch {
-      // Share cancelled or unavailable.
+      window.prompt('Copy your profile link:', url)
     }
   }
 
@@ -564,13 +603,30 @@ function ProfilePage() {
           </section>
         )}
 
-        <nav className="cx-profile-tabs" aria-label="Profile sections">
+        <nav className="cx-profile-tabs" aria-label="Profile sections" role="tablist">
           {tabs.map((tab) => (
             <button
               key={tab}
               type="button"
               className={activeTab === tab ? 'active' : ''}
+              id={`cx-profile-tab-${tab.toLowerCase()}`}
+              role="tab"
+              aria-selected={activeTab === tab}
+              aria-controls={`cx-profile-panel-${tab.toLowerCase()}`}
+              tabIndex={activeTab === tab ? 0 : -1}
               onClick={() => setActiveTab(tab)}
+              onKeyDown={(event) => {
+                const currentIndex = tabs.indexOf(tab)
+                let nextIndex = currentIndex
+                if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length
+                else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length
+                else if (event.key === 'Home') nextIndex = 0
+                else if (event.key === 'End') nextIndex = tabs.length - 1
+                else return
+                event.preventDefault()
+                setActiveTab(tabs[nextIndex])
+                document.getElementById(`cx-profile-tab-${tabs[nextIndex].toLowerCase()}`)?.focus()
+              }}
             >
               {tab}
             </button>
@@ -578,7 +634,7 @@ function ProfilePage() {
         </nav>
 
         {activeTab === 'Overview' && (
-          <>
+          <div role="tabpanel" id="cx-profile-panel-overview" aria-labelledby="cx-profile-tab-overview" tabIndex={0}>
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
                 <h2>Ratings</h2>
@@ -742,11 +798,11 @@ function ProfilePage() {
     <strong>{profile.personalMotto || 'Not set yet'}</strong>
   </div>
 </section>
-          </>
+          </div>
         )}
 
         {activeTab === 'Games' && (
-          <section className="cx-profile-section">
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-games" aria-labelledby="cx-profile-tab-games" tabIndex={0}>
             <div className="cx-profile-section-heading">
               <h2>Game History</h2>
               <button
@@ -762,7 +818,7 @@ function ProfilePage() {
         )}
 
         {activeTab === 'Achievements' && (
-          <section className="cx-profile-section">
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-achievements" aria-labelledby="cx-profile-tab-achievements" tabIndex={0}>
             <div className="cx-profile-section-heading">
               <h2>Achievements</h2>
               <button
@@ -783,7 +839,7 @@ function ProfilePage() {
         )}
 
         {activeTab === 'Activity' && (
-          <section className="cx-profile-section">
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-activity" aria-labelledby="cx-profile-tab-activity" tabIndex={0}>
             <h2>Recent Activity</h2>
             <div className="cx-profile-activity-empty">
               <Gamepad2 size={28} />
@@ -961,15 +1017,19 @@ export function EditProfilePage() {
 
   const [form, setForm] = useState<ProfileData>(() => {
     const profile = normalizeProfile(readProfile())
+    let savedFlair: string | null = null
+    let savedCountry: string | null = null
+    try {
+      savedFlair = localStorage.getItem('cx-profile-flair')
+      savedCountry = localStorage.getItem('cx-profile-country')
+    } catch {
+      // Continue with the saved profile when browser storage is unavailable.
+    }
 
     return {
       ...profile,
-      flair:
-        localStorage.getItem('cx-profile-flair') ??
-        profile.flair,
-      country:
-        localStorage.getItem('cx-profile-country') ??
-        profile.country,
+      flair: savedFlair ?? profile.flair,
+      country: savedCountry ?? profile.country,
     }
   })
 
@@ -1055,21 +1115,34 @@ export function EditProfilePage() {
   const photoChange = (file?: File) => {
     if (!file) return
 
-    if (!file.type.startsWith('image/')) {
-      alert('Please select a valid image.')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+      alert('Please select a JPG, PNG, WEBP, or GIF image.')
+      return
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      alert('Please choose an image smaller than 10 MB.')
       return
     }
 
     const reader = new FileReader()
-
     reader.onload = () => {
-      setCropSource(String(reader.result || ''))
+      if (typeof reader.result !== 'string' || !reader.result.startsWith('data:image/')) {
+        alert('Unable to read this photo. Please choose another image.')
+        return
+      }
+      setCropSource(reader.result)
       setCropZoom(1)
       setCropX(50)
       setCropY(50)
     }
+    reader.onerror = () => alert('Unable to read this photo. Please try another image.')
 
-    reader.readAsDataURL(file)
+    try {
+      reader.readAsDataURL(file)
+    } catch {
+      alert('Unable to open this photo. Please try another image.')
+    }
   }
 
   const confirmCrop = () => {
@@ -1239,8 +1312,12 @@ if (personalMotto.length > 60) {
   }
 
   const cancel = () => {
-    localStorage.removeItem('cx-profile-flair')
-    localStorage.removeItem('cx-profile-country')
+    try {
+      localStorage.removeItem('cx-profile-flair')
+      localStorage.removeItem('cx-profile-country')
+    } catch {
+      // Navigation should remain available when browser storage is blocked.
+    }
     navigate('/profile')
   }
 
