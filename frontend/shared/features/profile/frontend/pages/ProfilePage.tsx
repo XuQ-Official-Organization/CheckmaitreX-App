@@ -429,21 +429,6 @@ function ProfilePage() {
     </div>
   </div>
 
-  <div className="cx-profile-meta-item">
-    <Crown size={16} />
-    <div>
-      <strong>Not available yet</strong>
-      <span>Member Since</span>
-    </div>
-  </div>
-
-  <div className="cx-profile-meta-item">
-    <Gem size={16} />
-    <div>
-      <strong>{subscriptionSince}</strong>
-      <span>{`CMX ${subscriptionTier} Since`}</span>
-    </div>
-  </div>
 </div>
 </section>
 
@@ -471,28 +456,6 @@ function ProfilePage() {
     </div>
   </div>
 
-  <div className="cx-profile-stat-group">
-    <h3>Chess Statistics</h3>
-    <div className="cx-profile-stat-track">
-      {[
-        ['—', 'Total Games'],
-        ['—', 'Wins'],
-        ['—', 'Losses'],
-        ['—', 'Draws'],
-        ['—', 'Win Rate'],
-        ['—', 'Puzzles Solved'],
-        ['—', 'Trophies'],
-        ['—', 'Achievements'],
-        ['—', 'Lessons Completed'],
-        ['—', 'Tournaments Played'],
-      ].map(([value, label]) => (
-        <article className="cx-profile-stat" key={label}>
-          <strong>{value}</strong>
-          <span>{label}</span>
-        </article>
-      ))}
-    </div>
-  </div>
 </div>
 
 
@@ -602,32 +565,7 @@ function ProfilePage() {
     </div>
     <small>Sample chart preview · No live rating data</small>
   </article>
-
-  <article className="cx-profile-chart-card cx-profile-insight-card">
-    <div><ChartNoAxesCombined size={18} /><strong>Rating Distribution</strong></div>
-    <p>Your rating range and consistency will appear here when rating history is available.</p>
-    <div className="cx-profile-insight-placeholder">
-      <span>Rating range</span>
-      <strong>—</strong>
-      <span>Consistency</span>
-      <strong>—</strong>
-    </div>
-    <small>Requires rating history · No live data</small>
-  </article>
-
-  <article className="cx-profile-chart-card cx-profile-insight-card">
-    <div><Trophy size={18} /><strong>Rating Milestones</strong></div>
-    <p>Your reached rating milestones and personal bests will appear here.</p>
-    <div className="cx-profile-insight-placeholder">
-      <span>Highest rating</span>
-      <strong>—</strong>
-      <span>Milestones reached</span>
-      <strong>—</strong>
-    </div>
-    <small>Requires rating history · No live data</small>
-  </article>
-</div>
-
+            
             </section>
 
             <section className="cx-profile-section">
