@@ -272,28 +272,24 @@ export default function EditProfilePage() {
       ...readProfileDraft(),
     })
 
-    const stagedAvatar = localStorage.getItem('cx-profile-avatar')
-const selectedAvatar =
-  stagedAvatar !== null
-    ? avatarIdToImage(stagedAvatar)
-    : ''
+    try {
+      const stagedAvatar = localStorage.getItem('cx-profile-avatar')
+      const stagedFlair = localStorage.getItem('cx-profile-flair')
+      const stagedCountry = localStorage.getItem('cx-profile-country')
+      const stagedCover = localStorage.getItem('cx-profile-cover')
 
-    return {
-      ...profile,
-      flair:
-        localStorage.getItem('cx-profile-flair') ??
-        profile.flair,
-      country:
-        localStorage.getItem('cx-profile-country') ??
-        profile.country,
-profilePhoto:
-  stagedAvatar !== null
-    ? selectedAvatar
-    : profile.profilePhoto,
-coverPhoto:
-  localStorage.getItem('cx-profile-cover') !== null
-    ? localStorage.getItem('cx-profile-cover')!
-    : profile.coverPhoto,
+      return {
+        ...profile,
+        flair: stagedFlair ?? profile.flair,
+        country: stagedCountry ?? profile.country,
+        profilePhoto: stagedAvatar !== null
+          ? avatarIdToImage(stagedAvatar)
+          : profile.profilePhoto,
+        coverPhoto: stagedCover ?? profile.coverPhoto,
+      }
+    } catch {
+      // Keep the saved profile editable when browser storage is blocked.
+      return profile
     }
   })
 
@@ -450,7 +446,11 @@ const hasChanges =
 
   useEffect(() => {
     if (!hasChanges) {
-      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+      try {
+        sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+      } catch {
+        // Session storage may be disabled by the browser.
+      }
       return
     }
 
@@ -722,11 +722,15 @@ const hasChanges =
   }
 
   const cancel = () => {
-    localStorage.removeItem('cx-profile-flair')
-    localStorage.removeItem('cx-profile-country')
-    localStorage.removeItem('cx-profile-avatar')
-    localStorage.removeItem('cx-profile-cover')
-    sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+    try {
+      localStorage.removeItem('cx-profile-flair')
+      localStorage.removeItem('cx-profile-country')
+      localStorage.removeItem('cx-profile-avatar')
+      localStorage.removeItem('cx-profile-cover')
+      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+    } catch {
+      // Cancel and navigation must remain available when storage is blocked.
+    }
 
     navigate('/profile')
   }
