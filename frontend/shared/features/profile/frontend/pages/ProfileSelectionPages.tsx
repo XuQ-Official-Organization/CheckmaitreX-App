@@ -42,6 +42,32 @@ export const flairOptions: FlairOption[] = [
   { id: 'star-player', label: 'Star Player', icon: Star },
 ]
 
+function readCurrentProfileSelection(
+  field: 'flair' | 'country',
+  fallback: string
+): string {
+  const stagedKey =
+    field === 'flair' ? 'cx-profile-flair' : 'cx-profile-country'
+
+  try {
+    const staged = localStorage.getItem(stagedKey)
+    if (staged !== null) return staged
+
+    const saved = localStorage.getItem('cx-profile-preview')
+    if (!saved) return fallback
+
+    const profile = JSON.parse(saved) as Record<string, unknown>
+    const value = profile[field]
+
+    if (typeof value !== 'string' || !value) return fallback
+    return field === 'country' && value === 'Philippines'
+      ? 'PH'
+      : value
+  } catch {
+    return fallback
+  }
+}
+
 const countryCodes = [
   'AD','AE','AF','AG','AI','AL','AM','AO','AQ','AR','AS','AT','AU','AW','AX','AZ',
   'BA','BB','BD','BE','BF','BG','BH','BI','BJ','BL','BM','BN','BO','BQ','BR','BS',
@@ -114,8 +140,8 @@ function PageHeader({ title }: { title: string }) {
       <button
         type="button"
         className="cx-profile-back"
-        onClick={() => navigate(-1)}
-        aria-label="Go back"
+        onClick={() => navigate('/profile/edit')}
+        aria-label="Back to edit profile"
       >
         <ArrowLeft size={21} />
       </button>
@@ -127,8 +153,8 @@ function PageHeader({ title }: { title: string }) {
 
 export function FlairSelectionPage() {
   const navigate = useNavigate()
-  const [selected] = useState(
-    localStorage.getItem('cx-profile-flair') || ''
+  const [selected] = useState(() =>
+    readCurrentProfileSelection('flair', '')
   )
 
   const chooseFlair = (value: string) => {
@@ -185,8 +211,8 @@ export function FlairSelectionPage() {
 export function CountrySelectionPage() {
   const navigate = useNavigate()
   const [search, setSearch] = useState('')
-  const [selected] = useState(
-    localStorage.getItem('cx-profile-country') || 'PH'
+  const [selected] = useState(() =>
+    readCurrentProfileSelection('country', 'PH')
   )
 
   const displayNames = useMemo(
