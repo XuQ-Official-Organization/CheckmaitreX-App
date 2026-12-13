@@ -721,7 +721,7 @@ function ProfilePage() {
           </div>
         )}
 
-        {activeTab === 'Ratings' && (
+        {(activeTab === 'Overview' || activeTab === 'Ratings') && (
           <div role="tabpanel" id="cx-profile-panel-ratings" aria-labelledby="cx-profile-tab-ratings" tabIndex={0}>
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
@@ -759,7 +759,7 @@ function ProfilePage() {
           </div>
         )}
 
-        {activeTab === 'Activity' && (
+        {(activeTab === 'Overview' || activeTab === 'Activity') && (
           <div role="tabpanel" id="cx-profile-panel-activity" aria-labelledby="cx-profile-tab-activity" tabIndex={0}>
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
@@ -771,14 +771,14 @@ function ProfilePage() {
           </div>
         )}
 
-        {activeTab === 'Games' && (
+        {(activeTab === 'Overview' || activeTab === 'Games') && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-games" aria-labelledby="cx-profile-tab-games" tabIndex={0}>
             <div className="cx-profile-section-heading"><h2>Game History</h2></div>
             <GameRows />
           </section>
         )}
 
-        {activeTab === 'Friends' && (
+        {(activeTab === 'Overview' || activeTab === 'Friends') && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-friends" aria-labelledby="cx-profile-tab-friends" tabIndex={0}>
             <div className="cx-profile-section-heading"><h2>Friends</h2></div>
             <div className="cx-profile-friends-track">
@@ -798,14 +798,14 @@ function ProfilePage() {
           </section>
         )}
 
-        {activeTab === 'Achievements' && (
+        {(activeTab === 'Overview' || activeTab === 'Achievements') && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-achievements" aria-labelledby="cx-profile-tab-achievements" tabIndex={0}>
             <div className="cx-profile-section-heading"><h2>Achievements</h2></div>
             <AchievementCards items={achievements.filter((achievement) => achievement.achieved)} locked={false} rows={1} preview />
           </section>
         )}
 
-        {activeTab === 'Details' && (
+        {(activeTab === 'Overview' || activeTab === 'Details') && (
           <section className="cx-profile-section cx-profile-chess-journey" role="tabpanel" id="cx-profile-panel-details" aria-labelledby="cx-profile-tab-details" tabIndex={0}>
             <div className="cx-profile-section-heading">
               <div>
