@@ -604,3 +604,47 @@
   line-height: 1.5;
   text-align: center;
 }
+
+
+/* Edit Profile status and reset controls */
+.cx-profile-edit-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--cx-border);
+  border-radius: 9px;
+  color: var(--cx-muted);
+  background: var(--cx-surface);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.cx-profile-edit-status.is-dirty {
+  border-color: rgba(217, 180, 91, 0.42);
+  color: var(--cx-gold);
+}
+
+.cx-profile-edit-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cx-profile-reset-button {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.cx-profile-edit-content .cx-profile-edit-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 520px) {
+  .cx-profile-edit-content .cx-profile-edit-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
