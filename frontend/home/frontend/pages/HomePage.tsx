@@ -495,6 +495,7 @@ function RatingIcon({ name }: { name: string }) {
             <button className="cx-icon-button" aria-label="Notifications" type="button" onClick={() => navigate('/notifications')}><Bell size={19} /></button>
             <button className="cx-icon-button" aria-label="Search" type="button" onClick={() => navigate('/search')}><Search size={19} /></button>
             <button className="cx-icon-button" aria-label="Open CheckmaîtréX Official Store" type="button" onClick={() => window.open('https://checkmaitrex-official-store.pages.dev', '_blank', 'noopener,noreferrer')}><Store size={19} /></button>
+            <a className="cx-icon-button" href="https://checkmaitrex-chess-club.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open CheckmaîtréX Chess Club (opens in a new tab)" title="CheckmaîtréX Chess Club"><UsersRound size={19} aria-hidden="true" /></a>
             <a className="cx-icon-button" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open CheckmaîtréX Chess Academy (opens in a new tab)" title="CheckmaîtréX Chess Academy"><GraduationCap size={19} aria-hidden="true" /></a>
           </div>
           <div className="cx-command-dock">
