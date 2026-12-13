@@ -195,14 +195,51 @@ function avatarIdToImage(avatarId: string) {
 }
 
 const PROFILE_EDIT_DRAFT_KEY = 'cx-profile-edit-draft'
+const MAX_IMAGE_FILE_BYTES = 8 * 1024 * 1024
+const SUPPORTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
+function safeStorageGet(storage: Storage, key: string): string | null {
+  try {
+    return storage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function readTimestamp(key: string): number {
+  try {
+    const value = Number(window.localStorage.getItem(key) || 0)
+    return Number.isFinite(value) && value > 0 ? value : 0
+  } catch {
+    return 0
+  }
+}
 
 function readProfile(): ProfileData {
   try {
-    const saved = localStorage.getItem('cx-profile-preview')
+    const saved = safeStorageGet(localStorage, 'cx-profile-preview')
+    if (!saved) return defaultProfile
 
-    return saved
-      ? { ...defaultProfile, ...JSON.parse(saved) }
-      : defaultProfile
+    const parsed: unknown = JSON.parse(saved)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return defaultProfile
+    }
+
+    const candidate = parsed as Partial<ProfileData>
+    const stringKeys: (keyof ProfileData)[] = [
+      'accountName', 'username', 'firstName', 'lastName', 'country',
+      'location', 'bio', 'profilePhoto', 'profileAvatar', 'flair', 'borders', 'coverPhoto',
+      'chessIdentity', 'personalMotto', 'profileVisibility',
+    ]
+
+    const safeValues = Object.fromEntries(
+      stringKeys.map((key) => [
+        key,
+        typeof candidate[key] === 'string' ? candidate[key] : defaultProfile[key],
+      ])
+    ) as Partial<ProfileData>
+
+    return { ...defaultProfile, ...safeValues }
   } catch {
     return defaultProfile
   }
@@ -218,7 +255,18 @@ function readProfileDraft(): Partial<ProfileData> {
       return {}
     }
 
-    return parsed as Partial<ProfileData>
+    const candidate = parsed as Record<string, unknown>
+    const allowedKeys: (keyof ProfileData)[] = [
+      'accountName', 'username', 'firstName', 'lastName', 'country',
+      'location', 'bio', 'profilePhoto', 'profileAvatar', 'flair', 'borders', 'coverPhoto',
+      'chessIdentity', 'personalMotto', 'profileVisibility',
+    ]
+
+    return Object.fromEntries(
+      allowedKeys
+        .filter((key) => typeof candidate[key] === 'string')
+        .map((key) => [key, candidate[key]])
+    ) as Partial<ProfileData>
   } catch {
     return {}
   }
@@ -257,9 +305,13 @@ export default function EditProfilePage() {
         ? 'PH'
         : profile.country,
     borders: profile.borders || 'Default Gold',
-  chessIdentity: profile.chessIdentity || '',
-  personalMotto: profile.personalMotto || '',
-  profileVisibility: profile.profileVisibility || 'Public',
+    chessIdentity: profile.chessIdentity || '',
+    personalMotto: profile.personalMotto || '',
+    profileVisibility: ['Public', 'Friends Only', 'Private'].includes(
+      profile.profileVisibility
+    )
+      ? profile.profileVisibility
+      : 'Public',
   })
 
   const [original] = useState<ProfileData>(() =>
@@ -272,28 +324,24 @@ export default function EditProfilePage() {
       ...readProfileDraft(),
     })
 
-    const stagedAvatar = localStorage.getItem('cx-profile-avatar')
-const selectedAvatar =
-  stagedAvatar !== null
-    ? avatarIdToImage(stagedAvatar)
-    : ''
+    try {
+      const stagedAvatar = localStorage.getItem('cx-profile-avatar')
+      const stagedFlair = localStorage.getItem('cx-profile-flair')
+      const stagedCountry = localStorage.getItem('cx-profile-country')
+      const stagedCover = localStorage.getItem('cx-profile-cover')
 
-    return {
-      ...profile,
-      flair:
-        localStorage.getItem('cx-profile-flair') ??
-        profile.flair,
-      country:
-        localStorage.getItem('cx-profile-country') ??
-        profile.country,
-profilePhoto:
-  stagedAvatar !== null
-    ? selectedAvatar
-    : profile.profilePhoto,
-coverPhoto:
-  localStorage.getItem('cx-profile-cover') !== null
-    ? localStorage.getItem('cx-profile-cover')!
-    : profile.coverPhoto,
+      return {
+        ...profile,
+        flair: stagedFlair ?? profile.flair,
+        country: stagedCountry ?? profile.country,
+        profilePhoto: stagedAvatar !== null
+          ? avatarIdToImage(stagedAvatar)
+          : profile.profilePhoto,
+        coverPhoto: stagedCover ?? profile.coverPhoto,
+      }
+    } catch {
+      // Keep the saved profile editable when browser storage is blocked.
+      return profile
     }
   })
 
@@ -304,84 +352,59 @@ const [privacy, setPrivacy] =
     form.profileVisibility as ProfileVisibility
   )
 
-  const [cropSource, setCropSource] = useState('')
-  const [cropZoom, setCropZoom] = useState(1)
-  const [cropX, setCropX] = useState(50)
-  const [cropY, setCropY] = useState(50)
-  const [cropMode, setCropMode] = useState<'photo' | 'cover'>('photo')
-  const [cropImageSize, setCropImageSize] = useState({
-    width: 0,
-    height: 0,
-  })
 
-  const cropAspectRatio = cropMode === 'cover' ? 3 : 1
 
-  const cropBaseWidth = cropImageSize.width
-    ? Math.min(
-        cropImageSize.width,
-        cropImageSize.height * cropAspectRatio
-      )
-    : 0
-
-  const cropBaseHeight = cropBaseWidth / cropAspectRatio
-
-  const cropPreviewWidth = cropBaseWidth / cropZoom
-  const cropPreviewHeight = cropBaseHeight / cropZoom
-
-  const cropSourceX =
-    (cropImageSize.width - cropPreviewWidth) * (cropX / 100)
-
-  const cropSourceY =
-    (cropImageSize.height - cropPreviewHeight) * (cropY / 100)
   useEffect(() => {
-    if (!cropSource) return
+    if (!preview) return
 
-    const scrollY = window.scrollY
+    const previousFocus = document.activeElement as HTMLElement | null
+    const dialog = document.querySelector<HTMLElement>('.cx-profile-preview-modal')
+    if (!dialog) return
 
-    const previousBodyStyles = {
-      position: document.body.style.position,
-      top: document.body.style.top,
-      left: document.body.style.left,
-      right: document.body.style.right,
-      width: document.body.style.width,
-      overflow: document.body.style.overflow,
-      touchAction: document.body.style.touchAction,
+    const focusableSelector =
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+    const getFocusable = () =>
+      Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector))
+        .filter((element) => element.getAttribute('aria-hidden') !== 'true')
+
+    if (!dialog.hasAttribute('tabindex')) dialog.setAttribute('tabindex', '-1')
+    ;(getFocusable()[0] || dialog).focus()
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setPreview(false)
+        return
+      }
+
+      if (event.key !== 'Tab') return
+      const focusable = getFocusable()
+      if (!focusable.length) {
+        event.preventDefault()
+        dialog.focus()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
 
-    const previousHtmlOverflow =
-      document.documentElement.style.overflow
-
-    document.body.style.position = 'fixed'
-    document.body.style.top = `-${scrollY}px`
-    document.body.style.left = '0'
-    document.body.style.right = '0'
-    document.body.style.width = '100%'
-    document.body.style.overflow = 'hidden'
-
-    document.documentElement.style.overflow = 'hidden'
-
+    document.addEventListener('keydown', handleKeyDown)
     return () => {
-      document.body.style.position = previousBodyStyles.position
-      document.body.style.top = previousBodyStyles.top
-      document.body.style.left = previousBodyStyles.left
-      document.body.style.right = previousBodyStyles.right
-      document.body.style.width = previousBodyStyles.width
-      document.body.style.overflow = previousBodyStyles.overflow
-      document.body.style.touchAction = previousBodyStyles.touchAction
-
-      document.documentElement.style.overflow =
-        previousHtmlOverflow
-
-      window.scrollTo(0, scrollY)
+      document.removeEventListener('keydown', handleKeyDown)
+      previousFocus?.focus()
     }
-  }, [cropSource])
-  const usernameChangedAt = Number(
-    localStorage.getItem('cx-username-changed-at') || 0
-  )
+  }, [preview])
 
-  const countryChangedAt = Number(
-    localStorage.getItem('cx-country-changed-at') || 0
-  )
+  const usernameChangedAt = readTimestamp('cx-username-changed-at')
+  const countryChangedAt = readTimestamp('cx-country-changed-at')
 
   const cooldown = 90 * 24 * 60 * 60 * 1000
   const now = Date.now()
@@ -450,7 +473,11 @@ const hasChanges =
 
   useEffect(() => {
     if (!hasChanges) {
-      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+      try {
+        sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+      } catch {
+        // Session storage may be disabled by the browser.
+      }
       return
     }
 
@@ -467,39 +494,62 @@ const hasChanges =
     }
   }, [form, privacy, hasChanges])
 
-  const readImageForCrop = (
+  const readImageUpload = (
     file: File | undefined,
-    mode: 'photo' | 'cover'
+    field: 'profilePhoto' | 'coverPhoto'
   ) => {
     if (!file) return
-
-    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
-      alert('Please select a JPG, PNG, WEBP, or GIF image.')
+    if (!SUPPORTED_IMAGE_TYPES.includes(file.type)) {
+      alert('Please select a JPG, PNG, or WEBP image.')
+      return
+    }
+    if (file.size > MAX_IMAGE_FILE_BYTES) {
+      alert('Please choose an image smaller than 8 MB.')
       return
     }
 
     const reader = new FileReader()
-
     reader.onload = () => {
       if (typeof reader.result !== 'string' || !reader.result.startsWith('data:image/')) {
         alert('Unable to read this image. Please try another file.')
         return
       }
 
-      setCropMode(mode)
-      setCropSource(reader.result)
-      setCropZoom(1)
-      setCropX(50)
-      setCropY(50)
-    }
+      const image = new Image()
+      image.onload = () => {
+        const outputWidth = field === 'profilePhoto' ? 512 : 1200
+        const outputHeight = field === 'profilePhoto' ? 512 : 400
+        const targetRatio = outputWidth / outputHeight
+        const sourceRatio = image.naturalWidth / image.naturalHeight
+        let sourceWidth = image.naturalWidth
+        let sourceHeight = image.naturalHeight
 
-    reader.onerror = () => {
-      alert('Unable to read this image. Please try another file.')
-    }
+        if (sourceRatio > targetRatio) sourceWidth = image.naturalHeight * targetRatio
+        else sourceHeight = image.naturalWidth / targetRatio
 
-    reader.onabort = () => {
-      alert('Image loading was cancelled. Please try again.')
+        const sourceX = (image.naturalWidth - sourceWidth) / 2
+        const sourceY = (image.naturalHeight - sourceHeight) / 2
+        const canvas = document.createElement('canvas')
+        canvas.width = outputWidth
+        canvas.height = outputHeight
+        const context = canvas.getContext('2d')
+
+        if (!context) {
+          alert('Unable to prepare this image. Please try again.')
+          return
+        }
+
+        try {
+          context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, outputWidth, outputHeight)
+          update(field, canvas.toDataURL('image/jpeg', 0.9))
+        } catch {
+          alert('Unable to process this image. Please choose another file.')
+        }
+      }
+      image.onerror = () => alert('Unable to load this image. Please choose another file.')
+      image.src = reader.result
     }
+    reader.onerror = () => alert('Unable to open this image. Please try another file.')
 
     try {
       reader.readAsDataURL(file)
@@ -508,86 +558,10 @@ const hasChanges =
     }
   }
 
-  const photoChange = (file?: File) => {
-    readImageForCrop(file, 'photo')
-  }
+  const photoChange = (file?: File) => readImageUpload(file, 'profilePhoto')
+  const coverChange = (file?: File) => readImageUpload(file, 'coverPhoto')
 
-  const coverChange = (file?: File) => {
-    readImageForCrop(file, 'cover')
-  }
-
-  const confirmCrop = () => {
-    if (!cropSource) return
-
-    const image = new Image()
-
-    image.onload = () => {
-      const outputWidth = cropMode === 'cover' ? 1200 : 512
-      const outputHeight = cropMode === 'cover' ? 400 : 512
-      const aspectRatio = outputWidth / outputHeight
-
-      let cropWidth = Math.min(
-        image.naturalWidth,
-        image.naturalHeight * aspectRatio
-      )
-
-      let cropHeight = cropWidth / aspectRatio
-
-      cropWidth /= cropZoom
-      cropHeight /= cropZoom
-
-      const maxX = image.naturalWidth - cropWidth
-      const maxY = image.naturalHeight - cropHeight
-
-      const sourceX = maxX * (cropX / 100)
-      const sourceY = maxY * (cropY / 100)
-
-      const canvas = document.createElement('canvas')
-      canvas.width = outputWidth
-      canvas.height = outputHeight
-
-      const context = canvas.getContext('2d')
-
-      if (!context) {
-        alert('Unable to process this image.')
-        return
-      }
-
-      context.drawImage(
-        image,
-        sourceX,
-        sourceY,
-        cropWidth,
-        cropHeight,
-        0,
-        0,
-        outputWidth,
-        outputHeight
-      )
-
-      try {
-        const croppedImage = canvas.toDataURL('image/jpeg', 0.9)
-
-        if (cropMode === 'cover') {
-          update('coverPhoto', croppedImage)
-        } else {
-          update('profilePhoto', croppedImage)
-        }
-
-        setCropSource('')
-      } catch {
-        alert('Unable to process this image. Please choose another file.')
-      }
-    }
-
-    image.onerror = () => {
-      alert('Unable to load this image.')
-    }
-
-    image.src = cropSource
-  }
-
-   const removePhoto = () => {
+  const removePhoto = () => {
     update('profilePhoto', '')
     update('profileAvatar', '')
   }
@@ -605,6 +579,11 @@ const hasChanges =
     const bio = form.bio.slice(0, 20)
     const chessIdentity = form.chessIdentity.trim()
     const personalMotto = form.personalMotto.trim()
+
+    if (!username) {
+      alert('Please enter a username before saving.')
+      return
+    }
 
     if (username.length > 15) {
       alert('Username must not exceed 15 characters.')
@@ -655,17 +634,14 @@ const hasChanges =
       return
     }
 
-        const nextProfile = {
+    try {
+      const stagedAvatar = safeStorageGet(localStorage, 'cx-profile-avatar')
+      const nextProfile = {
       ...form,
       profileAvatar:
-        localStorage.getItem('cx-profile-avatar') !== null &&
-        form.profilePhoto ===
-          avatarIdToImage(
-            localStorage.getItem('cx-profile-avatar') || ''
-          )
-          ? localStorage.getItem('cx-profile-avatar') || ''
-          : localStorage.getItem('cx-profile-avatar') === null &&
-              form.profilePhoto === original.profilePhoto
+        stagedAvatar !== null && form.profilePhoto === avatarIdToImage(stagedAvatar)
+          ? stagedAvatar
+          : stagedAvatar === null && form.profilePhoto === original.profilePhoto
             ? original.profileAvatar || ''
             : '',
       username,
@@ -680,30 +656,51 @@ const hasChanges =
       profileVisibility: privacy,
         }
 
-    try {
-      localStorage.setItem(
+      const storageKeys = [
         'cx-profile-preview',
-        JSON.stringify(nextProfile)
+        'cx-username-changed-at',
+        'cx-country-changed-at',
+        'cx-profile-flair',
+        'cx-profile-country',
+        'cx-profile-avatar',
+        'cx-profile-cover',
+      ]
+      const previousValues = new Map(
+        storageKeys.map((key) => [key, safeStorageGet(localStorage, key)])
       )
+      const previousDraft = safeStorageGet(sessionStorage, PROFILE_EDIT_DRAFT_KEY)
 
-      if (username !== original.username) {
-        localStorage.setItem(
-          'cx-username-changed-at',
-          String(Date.now())
-        )
+      try {
+        localStorage.setItem('cx-profile-preview', JSON.stringify(nextProfile))
+        if (username !== original.username) {
+          localStorage.setItem('cx-username-changed-at', String(Date.now()))
+        }
+        if (form.country !== original.country) {
+          localStorage.setItem('cx-country-changed-at', String(Date.now()))
+        }
+        localStorage.removeItem('cx-profile-flair')
+        localStorage.removeItem('cx-profile-country')
+        localStorage.removeItem('cx-profile-avatar')
+        localStorage.removeItem('cx-profile-cover')
+        sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+      } catch (storageError) {
+        // Roll back any partial write so the visible failure never hides a partial save.
+        for (const [key, value] of previousValues) {
+          try {
+            if (value === null) localStorage.removeItem(key)
+            else localStorage.setItem(key, value)
+          } catch {
+            // Best-effort rollback when the browser has blocked storage writes.
+          }
+        }
+        try {
+          if (previousDraft === null) sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+          else sessionStorage.setItem(PROFILE_EDIT_DRAFT_KEY, previousDraft)
+        } catch {
+          // Draft restoration is best-effort only.
+        }
+        throw storageError
       }
-
-      if (form.country !== original.country) {
-        localStorage.setItem(
-          'cx-country-changed-at',
-          String(Date.now())
-        )
-      }
-      localStorage.removeItem('cx-profile-flair')
-      localStorage.removeItem('cx-profile-country')
-      localStorage.removeItem('cx-profile-avatar')
-      localStorage.removeItem('cx-profile-cover')
-      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
 
       navigate('/profile')
 
@@ -721,12 +718,23 @@ const hasChanges =
     }
   }
 
+  const resetToDefaults = () => {
+    if (!window.confirm('Reset all editable profile fields to their default values?')) return
+    setForm(normalizeProfile(defaultProfile))
+    setPrivacy('Public')
+  }
+
   const cancel = () => {
-    localStorage.removeItem('cx-profile-flair')
-    localStorage.removeItem('cx-profile-country')
-    localStorage.removeItem('cx-profile-avatar')
-    localStorage.removeItem('cx-profile-cover')
-    sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+    if (hasChanges && !window.confirm('Discard your unsaved profile changes?')) return
+    try {
+      localStorage.removeItem('cx-profile-flair')
+      localStorage.removeItem('cx-profile-country')
+      localStorage.removeItem('cx-profile-avatar')
+      localStorage.removeItem('cx-profile-cover')
+      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+    } catch {
+      // Cancel and navigation must remain available when storage is blocked.
+    }
 
     navigate('/profile')
   }
@@ -741,6 +749,10 @@ const hasChanges =
       <PageHeader title="Edit Profile" />
 
       <main className="cx-profile-edit-content">
+        <div className={`cx-profile-edit-status ${hasChanges ? 'is-dirty' : 'is-clean'}`} role="status" aria-live="polite">
+          <span className="cx-profile-edit-status-dot" />
+          {hasChanges ? 'You have unsaved changes' : 'All changes saved'}
+        </div>
         <section className="cx-edit-profile-row">
           <label>Profile Picture</label>
 
@@ -775,7 +787,7 @@ const hasChanges =
               Upload Photo
               <input
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 onChange={(event) => {
                   photoChange(event.target.files?.[0])
                   event.currentTarget.value = ''
@@ -795,9 +807,6 @@ const hasChanges =
             )}
           </div>
 
-          <span className="cx-edit-field-hint">
-            Profile pictures use a circular 1:1 crop.
-          </span>
         </section>
 
         <button
@@ -852,7 +861,7 @@ const hasChanges =
             
             <input
               type="file"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp"
               onChange={(event) => {
                 coverChange(event.target.files?.[0])
                 event.currentTarget.value = ''
@@ -969,20 +978,21 @@ const hasChanges =
         </section>
         <button
           type="button"
-          className="cx-edit-profile-row cx-edit-select-row"
+          className="cx-edit-profile-row cx-edit-select-row cx-edit-title-row"
           onClick={() => navigate('/profile/title-application')}
         >
-          <span className="cx-edit-row-label">
-            Title
+          <span className="cx-edit-row-label cx-edit-title-label">
+            <span className="cx-edit-title-icon"><Medal size={17} /></span>
+            <span>Title</span>
           </span>
 
           <span className="cx-edit-row-value">
-            <span>Title Application</span>
+            <span>Chess Title Application</span>
             <ChevronRight size={17} />
           </span>
 
           <span className="cx-edit-field-hint">
-            Apply for an official chess title
+            Add an officially awarded chess title to your player profile.
           </span>
         </button>
 
@@ -1110,6 +1120,13 @@ const hasChanges =
             <Check size={16} />
             Save Changes
           </button>
+          <button
+            type="button"
+            className="cx-profile-secondary-button cx-profile-reset-button"
+            onClick={resetToDefaults}
+          >
+            Reset to Default
+          </button>
         </div>
 
         <button
@@ -1127,134 +1144,7 @@ const hasChanges =
         )}
       </main>
 
-      {cropSource && (
-        <div className="cx-profile-modal-backdrop">
-          <section className="cx-profile-crop-modal">
-            <button
-              className="cx-profile-modal-close"
-              type="button"
-              onClick={() => setCropSource('')}
-              aria-label="Cancel photo crop"
-            >
-              <X size={19} />
-            </button>
 
-                        <h2>
-              {cropMode === 'cover'
-                ? 'Adjust Cover Photo'
-                : 'Adjust Profile Photo'}
-            </h2>
-
-            <p>
-              {cropMode === 'cover'
-                ? 'Adjust your image inside the wide 3:1 cover area.'
-                : 'Adjust your image inside the square crop area. It will appear as a circle on your profile.'}
-            </p>
-
-            <div
-              className={`cx-profile-crop-frame ${
-                cropMode === 'cover'
-                  ? 'cx-profile-crop-frame-cover'
-                  : ''
-              }`}
-            >
-              <img
-                src={cropSource}
-                alt={
-                  cropMode === 'cover'
-                    ? 'Cover crop preview'
-                    : 'Profile photo crop preview'
-                }
-                onLoad={(event) => {
-                  setCropImageSize({
-                    width: event.currentTarget.naturalWidth,
-                    height: event.currentTarget.naturalHeight,
-                  })
-                }}
-                style={{
-                  position: 'absolute',
-                  width: cropPreviewWidth
-                    ? `${(cropImageSize.width / cropPreviewWidth) * 100}%`
-                    : '100%',
-                  height: cropPreviewHeight
-                    ? `${(cropImageSize.height / cropPreviewHeight) * 100}%`
-                    : '100%',
-                  left: cropPreviewWidth
-                    ? `${-(cropSourceX / cropPreviewWidth) * 100}%`
-                    : '0',
-                  top: cropPreviewHeight
-                    ? `${-(cropSourceY / cropPreviewHeight) * 100}%`
-                    : '0',
-                  maxWidth: 'none',
-                  maxHeight: 'none',
-                  objectFit: 'fill',
-                }}
-              />
-            </div>
-
-            <label className="cx-profile-crop-control">
-              Zoom
-              <input
-                type="range"
-                min="1"
-                max="3"
-                step="0.05"
-                value={cropZoom}
-                onChange={(event) =>
-                  setCropZoom(Number(event.target.value))
-                }
-              />
-            </label>
-
-            <label className="cx-profile-crop-control">
-              Horizontal Position
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={cropX}
-                onChange={(event) =>
-                  setCropX(Number(event.target.value))
-                }
-              />
-            </label>
-
-            <label className="cx-profile-crop-control">
-              Vertical Position
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={cropY}
-                onChange={(event) =>
-                  setCropY(Number(event.target.value))
-                }
-              />
-            </label>
-
-            <div className="cx-profile-crop-actions">
-              <button
-                type="button"
-                className="cx-profile-secondary-button"
-                onClick={() => setCropSource('')}
-              >
-                Cancel
-              </button>
-
-              <button
-                type="button"
-                className="cx-profile-primary-button"
-                onClick={confirmCrop}
-              >
-                <Check size={16} />
-                {cropMode === 'cover'
-  ? 'Confirm Cover'
-  : 'Confirm Photo'}
-              </button>
-            </div>
-          </section>
-        </div>
-      )}
 
       {preview && (
         <div

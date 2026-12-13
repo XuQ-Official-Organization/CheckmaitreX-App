@@ -99,7 +99,7 @@ export default function TitleApplicationPage() {
             <Award size={26} />
           </div>
           <div>
-            <small>CHECKMAÎTRÉX CHESS CLUB</small>
+            <small>CHECKMAÎTRÉX</small>
             <h2>Official Player Titles</h2>
             <p>Apply for your official chess title.</p>
           </div>
@@ -224,12 +224,11 @@ export default function TitleApplicationPage() {
 
         <button className="cx-title-submit" onClick={saveDraft}>
           <FileText size={17} />
-          Save Application Draft
+          Save Draft
         </button>
 
         <p className="cx-title-note">
-          Frontend only. This saves a local draft and proof filename.
-          No document is uploaded and no administrator receives it yet.
+          Frontend only. This saves a local draft and proof filename. No document is uploaded and no administrator receives it yet.
         </p>
       </main>
     </div>

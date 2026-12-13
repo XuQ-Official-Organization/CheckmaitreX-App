@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
+  Activity,
+  BookOpen,
+  Users,
   CalendarDays,
   Camera,
   Check,
@@ -11,6 +14,7 @@ import {
   Gamepad2,
   Gem, 
   MapPin,
+  Settings,
   Pencil,
   QrCode,
   Share2,
@@ -72,10 +76,22 @@ function readProfile(): ProfileData {
 }
 
 
+function getCountryDisplayName(code: string): string {
+  try {
+    if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+      return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code
+    }
+  } catch {
+    // Older browsers may not implement Intl.DisplayNames.
+  }
+
+  return code
+}
+
 function calculateProfileCompletion(profile: ProfileData): number {
   const country = profile.country.trim()
   const countryName = /^[A-Z]{2}$/i.test(country)
-    ? new Intl.DisplayNames(['en'], { type: 'region' }).of(country.toUpperCase()) || country
+    ? getCountryDisplayName(country.toUpperCase())
     : country
 
   const location = profile.location.trim()
@@ -130,17 +146,12 @@ function calculateProfileCompletion(profile: ProfileData): number {
 
 function countryFlag(country: string) {
   const normalized = country.trim().toUpperCase()
-  const displayNames = new Intl.DisplayNames(
-    ['en'],
-    { type: 'region' }
-  )
-
   const code = /^[A-Z]{2}$/.test(normalized)
     ? normalized
     : Object.keys(alpha3).find(
         (key) =>
           alpha3[key] === normalized ||
-          displayNames.of(key)?.toUpperCase() === normalized
+          getCountryDisplayName(key).toUpperCase() === normalized
       ) || ''
 
   if (!/^[A-Z]{2}$/.test(code)) return ''
@@ -203,7 +214,7 @@ const achievements = [
 
 const achievementCategories = ['All', 'Games', 'Puzzles', 'Lessons', 'Streaks', 'Tournaments', 'Social']
 
-const tabs = ['Overview', 'Games', 'Achievements', 'Activity']
+const tabs = ['Overview', 'Highlights', 'Ratings', 'Activity', 'Games', 'Friends', 'Achievements', 'Journey', 'Details']
 // Frontend preview only. Backend presence integration will come later.
 type ProfilePresence = 'online' | 'queue' | 'playing' | 'offline'
 
@@ -252,6 +263,9 @@ function QRPreview({ onClose }: { onClose: () => void }) {
     <div className="cx-profile-modal-backdrop" onClick={onClose}>
       <section
         className="cx-profile-qr-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cx-profile-qr-title"
         onClick={(event) => event.stopPropagation()}
       >
         <button className="cx-profile-modal-close" onClick={onClose} type="button" aria-label="Close">
@@ -259,7 +273,7 @@ function QRPreview({ onClose }: { onClose: () => void }) {
         </button>
         <div className="cx-profile-qr-heading">
           <QrCode size={23} />
-          <h2>Player QR Code</h2>
+          <h2 id="cx-profile-qr-title">Player QR Code</h2>
         </div>
         <div className="cx-profile-qr-sample" aria-label="Decorative sample QR code">
           {cells.map((active, index) => (
@@ -277,11 +291,111 @@ function QRPreview({ onClose }: { onClose: () => void }) {
   )
 }
 
+const activitySamples = [
+  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Sample · Today', sortOrder: 5 },
+  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Sample · Today', sortOrder: 4 },
+  { id: 'achievement-1', category: 'Achievements', title: 'Earned First Victory', detail: 'Achievement unlocked', time: 'Sample · Previous day', sortOrder: 3 },
+  { id: 'lesson-1', category: 'Learning', title: 'Reviewed Opening Principles', detail: 'Lesson activity', time: 'Yesterday', sortOrder: 2 },
+  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity', time: 'Sample · Earlier', sortOrder: 1 },
+]
+
+function ActivityTimeline() {
+  const iconFor = (category: string) => {
+    if (category === 'Games') return <Gamepad2 size={16} />
+    if (category === 'Learning') return <BookOpen size={16} />
+    if (category === 'Achievements') return <Trophy size={16} />
+    return <Users size={16} />
+  }
+  const toneFor = (category: string) => {
+    if (category === 'Games' || category === 'Achievements') return '#d6ad55'
+    if (category === 'Learning') return '#78a9dc'
+    return '#75b995'
+  }
+
+  const latestFive = activitySamples
+    .slice()
+    .sort((a, b) => b.sortOrder - a.sortOrder)
+    .slice(0, 5)
+
+  return (
+    <section className="cx-profile-section" aria-label="Five most recent activities">
+      <ol className="cx-profile-activity-list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        {latestFive.map((item, index) => {
+          const tone = toneFor(item.category)
+          const isLast = index === latestFive.length - 1
+          return (
+            <li key={item.id} style={{ display: 'grid', gridTemplateColumns: '36px minmax(0, 1fr)', columnGap: 13, minHeight: 88 }}>
+              <span aria-hidden="true" style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+                {!isLast && <span style={{ position: 'absolute', top: 34, bottom: -1, width: 2, background: 'var(--cx-border)' }} />}
+                <span style={{ position: 'relative', zIndex: 1, width: 34, height: 34, flex: '0 0 34px', display: 'grid', placeItems: 'center', borderRadius: '50%', color: tone, background: 'var(--cx-surface-2)', border: '1.5px solid ' + tone, boxShadow: '0 0 0 4px var(--cx-surface)' }}>
+                  {iconFor(item.category)}
+                </span>
+              </span>
+              <span style={{ minWidth: 0, padding: '2px 0 20px', borderBottom: isLast ? 'none' : '1px solid var(--cx-border)' }}>
+                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                  <strong style={{ color: 'var(--cx-text)', fontSize: 13, fontWeight: 650, lineHeight: 1.45 }}>{item.title}</strong>
+                  <small style={{ color: 'var(--cx-muted)', fontSize: 10, whiteSpace: 'nowrap' }}>{item.time}</small>
+                </span>
+                <span style={{ display: 'block', marginTop: 5, color: 'var(--cx-muted)', fontSize: 11, lineHeight: 1.45 }}>{item.detail}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', marginTop: 8, padding: '3px 8px', borderRadius: 999, color: tone, background: tone + '18', fontSize: 9, fontWeight: 650, letterSpacing: '.02em' }}>{item.category}</span>
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}
+
 function ProfilePage() {
   const navigate = useNavigate()
   const [profile] = useState<ProfileData>(readProfile)
   const [activeTab, setActiveTab] = useState('Overview')
   const [showQR, setShowQR] = useState(false)
+  const [showProfileSettings, setShowProfileSettings] = useState(false)
+  const [settingsPosition, setSettingsPosition] = useState({ top: 60, right: 12 })
+  const profileSettingsRef = useRef<HTMLDivElement>(null)
+  const profileSettingsButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!showQR) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowQR(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [showQR])
+
+  useEffect(() => {
+    if (!showProfileSettings) return
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!profileSettingsRef.current?.contains(event.target as Node)) {
+        setShowProfileSettings(false)
+      }
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowProfileSettings(false)
+        profileSettingsButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer)
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointer)
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [showProfileSettings])
 
   const profileCompletion = calculateProfileCompletion(profile)
   const subscriptionTier = 'Standard'
@@ -298,19 +412,38 @@ function ProfilePage() {
 
   const shareProfile = async () => {
     const url = window.location.href
-    try {
-      if (navigator.share) {
+
+    if (typeof navigator.share === 'function') {
+      try {
         await navigator.share({
           title: `${profile.accountName} - CheckmaîtréX`,
           text: 'View my CheckmaîtréX player profile.',
           url,
         })
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url)
-        alert('Profile link copied.')
+        return
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return
       }
+    }
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+      } else {
+        const input = document.createElement('textarea')
+        input.value = url
+        input.setAttribute('readonly', '')
+        input.style.position = 'fixed'
+        input.style.opacity = '0'
+        document.body.appendChild(input)
+        input.select()
+        const copied = document.execCommand('copy')
+        document.body.removeChild(input)
+        if (!copied) throw new Error('Clipboard unavailable')
+      }
+      alert('Profile link copied.')
     } catch {
-      // Share cancelled or unavailable.
+      window.prompt('Copy your profile link:', url)
     }
   }
 
@@ -322,14 +455,70 @@ function ProfilePage() {
         ) : (
           <div className="cx-profile-cover-placeholder" />
         )}
-        <button
-          className="cx-profile-edit-button"
-          type="button"
-          aria-label="Edit profile"
-          onClick={() => navigate('/profile/edit')}
-        >
-          <Pencil size={18} />
-        </button>
+        <div className="cx-profile-settings" ref={profileSettingsRef}>
+          <button
+            ref={profileSettingsButtonRef}
+            className="cx-profile-edit-button"
+            type="button"
+            aria-label="Profile settings"
+            aria-haspopup="true"
+            aria-expanded={showProfileSettings}
+            aria-controls="cx-profile-settings-panel"
+            title="Profile settings"
+            onClick={() => {
+              if (showProfileSettings) {
+                setShowProfileSettings(false)
+                return
+              }
+
+              const rect = profileSettingsButtonRef.current?.getBoundingClientRect()
+              if (rect) {
+                const panelHeight = Math.min(window.innerHeight * 0.6, 260)
+                const preferredTop = rect.bottom + 8
+                const top = preferredTop + panelHeight <= window.innerHeight - 12
+                  ? preferredTop
+                  : Math.max(12, rect.top - panelHeight - 8)
+                setSettingsPosition({
+                  top,
+                  right: Math.max(12, window.innerWidth - rect.right),
+                })
+              }
+              setShowProfileSettings(true)
+            }}
+          >
+            <Settings size={18} />
+          </button>
+          {showProfileSettings && (
+            <section
+              className="cx-profile-settings-panel"
+              id="cx-profile-settings-panel"
+              aria-label="Profile settings"
+              style={{
+                top: settingsPosition.top,
+                right: settingsPosition.right,
+              }}
+            >
+              <div className="cx-profile-settings-heading">
+                <strong>Profile Settings</strong>
+                <span>Manage your profile information and appearance.</span>
+              </div>
+              <button
+                className="cx-profile-settings-edit"
+                type="button"
+                onClick={() => {
+                  setShowProfileSettings(false)
+                  navigate('/profile/edit')
+                }}
+              >
+                <span>
+                  <strong>Edit Profile</strong>
+                  <small>Update your profile information, photo and cover.</small>
+                </span>
+                <ChevronRight size={17} />
+              </button>
+            </section>
+          )}
+        </div>
       </div>
 
       <main className="cx-profile-content">
@@ -564,13 +753,30 @@ function ProfilePage() {
           </section>
         )}
 
-        <nav className="cx-profile-tabs" aria-label="Profile sections">
+        <nav className="cx-profile-tabs" aria-label="Profile sections" role="tablist">
           {tabs.map((tab) => (
             <button
               key={tab}
               type="button"
               className={activeTab === tab ? 'active' : ''}
+              id={`cx-profile-tab-${tab.toLowerCase()}`}
+              role="tab"
+              aria-selected={activeTab === tab}
+              aria-controls={`cx-profile-panel-${tab.toLowerCase()}`}
+              tabIndex={activeTab === tab ? 0 : -1}
               onClick={() => setActiveTab(tab)}
+              onKeyDown={(event) => {
+                const currentIndex = tabs.indexOf(tab)
+                let nextIndex = currentIndex
+                if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length
+                else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length
+                else if (event.key === 'Home') nextIndex = 0
+                else if (event.key === 'End') nextIndex = tabs.length - 1
+                else return
+                event.preventDefault()
+                setActiveTab(tabs[nextIndex])
+                document.getElementById(`cx-profile-tab-${tabs[nextIndex].toLowerCase()}`)?.focus()
+              }}
             >
               {tab}
             </button>
@@ -578,7 +784,56 @@ function ProfilePage() {
         </nav>
 
         {activeTab === 'Overview' && (
-          <>
+          <div role="tabpanel" id="cx-profile-panel-overview" aria-labelledby="cx-profile-tab-overview" tabIndex={0}>
+            <section className="cx-profile-section">
+              <div className="cx-profile-section-heading">
+                <div><h2>Player Overview</h2><p className="cx-profile-preview-note">A quick snapshot of the illustrative player stats shown in this frontend preview.</p></div>
+                <CircleUserRound size={19} aria-hidden="true" />
+              </div>
+              <div className="cx-profile-stat-summary">
+                <span><strong>{totalGames}</strong> Games</span>
+                <span><strong>{wins}</strong> Wins</span>
+                <span><strong>{draws}</strong> Draws</span>
+                <span><strong>{losses}</strong> Losses</span>
+              </div>
+              <div className="cx-profile-section-heading" style={{ marginTop: 22 }}>
+                <div><h2>Recent Highlights</h2><p className="cx-profile-preview-note">A short editorial snapshot of notable moments—not another activity list.</p></div>
+                <Sparkles size={19} aria-hidden="true" />
+              </div>
+              <div className="cx-profile-overview-highlights">
+                <article className="cx-profile-chart-card">
+                  <div><Trophy size={18} /><strong>Achievement Spotlight</strong></div>
+                  <p>{achievements.find((item) => item.achieved)?.name || 'Your first achievement'} — {achievements.filter((item) => item.achieved).length} achievements currently shown in this profile preview.</p>
+                  <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Achievements')}>Explore Achievements <ChevronRight size={15} /></button>
+                </article>
+                <article className="cx-profile-chart-card">
+                  <div><Gamepad2 size={18} /><strong>Recent Result</strong></div>
+                  <p>{games[0].result} against {games[0].opponent} in {games[0].mode}. Review the recent match list for more context.</p>
+                  <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Games')}>View Games <ChevronRight size={15} /></button>
+                </article>
+                <article className="cx-profile-chart-card">
+                  <div><Activity size={18} /><strong>Activity Pulse</strong></div>
+                  <p>Follow your five latest chess-related actions in the activity timeline, separately from match results and achievements.</p>
+                  <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Activity')}>View Activity <ChevronRight size={15} /></button>
+                </article>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {activeTab === 'Highlights' && (
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-highlights" aria-labelledby="cx-profile-tab-highlights" tabIndex={0}>
+            <div className="cx-profile-section-heading"><div><h2>Recent Highlights</h2><p className="cx-profile-preview-note">A curated snapshot of standout profile moments, separate from your full activity timeline.</p></div><Sparkles size={20} /></div>
+            <div className="cx-profile-overview-highlights">
+              <article className="cx-profile-chart-card"><div><Trophy size={18} /><strong>Achievement Spotlight</strong></div><p>{achievements.find((item) => item.achieved)?.name || 'Your first achievement'} — {achievements.filter((item) => item.achieved).length} achievements currently shown in this profile preview.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Achievements')}>Explore Achievements <ChevronRight size={15} /></button></article>
+              <article className="cx-profile-chart-card"><div><Gamepad2 size={18} /><strong>Recent Result</strong></div><p>{games[0].result} against {games[0].opponent} in {games[0].mode}. Review the recent match list for more context.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Games')}>View Games <ChevronRight size={15} /></button></article>
+              <article className="cx-profile-chart-card"><div><Activity size={18} /><strong>Activity Pulse</strong></div><p>See your five latest chess-related actions in chronological order, without mixing them into match history.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Activity')}>View Activity <ChevronRight size={15} /></button></article>
+            </div>
+          </section>
+        )}
+
+        {(activeTab === 'Overview' || activeTab === 'Ratings') && (
+          <div role="tabpanel" id="cx-profile-panel-ratings" aria-labelledby="cx-profile-tab-ratings" tabIndex={0}>
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
                 <h2>Ratings</h2>
@@ -591,207 +846,141 @@ function ProfilePage() {
                   </article>
                 ))}
               </div>
-
-<div className="cx-profile-insights-track">
-  <article className="cx-profile-chart-card">
-    <div><ChartNoAxesCombined size={18} /><strong>Rating Progress</strong></div>
-    <p>Rating history will appear here when game data is connected.</p>
-    <div className="cx-profile-chart-placeholder">
-      <span /><span /><span /><span /><span /><span /><span />
-    </div>
-    <small>Sample chart preview · No live rating data</small>
-  </article>
-
-  <article className="cx-profile-chart-card cx-profile-insight-card">
-    <div><ChartNoAxesCombined size={18} /><strong>Rating Distribution</strong></div>
-    <p>Your rating range and consistency will appear here when rating history is available.</p>
-    <div className="cx-profile-insight-placeholder">
-      <span>Rating range</span>
-      <strong>—</strong>
-      <span>Consistency</span>
-      <strong>—</strong>
-    </div>
-    <small>Requires rating history · No live data</small>
-  </article>
-
-  <article className="cx-profile-chart-card cx-profile-insight-card">
-    <div><Trophy size={18} /><strong>Rating Milestones</strong></div>
-    <p>Your reached rating milestones and personal bests will appear here.</p>
-    <div className="cx-profile-insight-placeholder">
-      <span>Highest rating</span>
-      <strong>—</strong>
-      <span>Milestones reached</span>
-      <strong>—</strong>
-    </div>
-    <small>Requires rating history · No live data</small>
-  </article>
-</div>
-
+              <div className="cx-profile-insights-track">
+                <article className="cx-profile-chart-card">
+                  <div><ChartNoAxesCombined size={18} /><strong>Rating Progress</strong></div>
+                  <p>Rating history will appear here when game data is connected.</p>
+                  <div className="cx-profile-chart-placeholder"><span /><span /><span /><span /><span /><span /><span /></div>
+                  <small>Sample chart preview · No live rating data</small>
+                </article>
+                <article className="cx-profile-chart-card cx-profile-insight-card">
+                  <div><ChartNoAxesCombined size={18} /><strong>Rating Distribution</strong></div>
+                  <p>Your rating range and consistency will appear here when rating history is available.</p>
+                  <div className="cx-profile-insight-placeholder"><span>Rating range</span><strong>—</strong><span>Consistency</span><strong>—</strong></div>
+                  <small>Requires rating history · No live data</small>
+                </article>
+                <article className="cx-profile-chart-card cx-profile-insight-card">
+                  <div><Trophy size={18} /><strong>Rating Milestones</strong></div>
+                  <p>Your reached rating milestones and personal bests will appear here.</p>
+                  <div className="cx-profile-insight-placeholder"><span>Highest rating</span><strong>—</strong><span>Milestones reached</span><strong>—</strong></div>
+                  <small>Requires rating history · No live data</small>
+                </article>
+              </div>
             </section>
+          </div>
+        )}
 
+        {(activeTab === 'Overview' || activeTab === 'Activity') && (
+          <div role="tabpanel" id="cx-profile-panel-activity" aria-labelledby="cx-profile-tab-activity" tabIndex={0}>
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
-                <h2>Recent Games</h2>
-                <button className="cx-profile-view-all" onClick={() => navigate('/profile/games')} type="button">View All <ChevronRight size={15} /></button>
+                <h2>Latest Activity</h2>
+                <Activity size={19} aria-hidden="true" />
               </div>
-              <div className="cx-profile-game-list">
-
-{games.slice(0, 3).map((game, index) => (
-  <article className="cx-profile-game-row" key={`${game.opponent}-${index}`}>
-    <div className={`cx-profile-game-result ${game.result.toLowerCase()}`}>
-      {game.result === 'Victory' ? '+' : game.result === 'Defeat' ? '−' : '='}
-    </div>
-
-    <div className="cx-profile-game-avatar">
-      <CircleUserRound size={21} />
-    </div>
-
-    <div className="cx-profile-game-info">
-      <strong>{game.opponent}</strong>
-      <span>{game.mode} · {game.date}</span>
-    </div>
-
-    <strong className={`cx-profile-game-rating ${game.result.toLowerCase()}`}>
-      {game.rating}
-    </strong>
-    <ChevronRight size={17} />
-  </article>
-))}
-
-              </div>
-              <div className="cx-profile-stat-summary">
-                <span><strong>{totalGames}</strong> Games</span>
-                <span><strong>{wins}</strong> Wins</span>
-                <span><strong>{losses}</strong> Losses</span>
-                <span><strong>{draws}</strong> Draws</span>
-              </div>
+              <ActivityTimeline />
             </section>
+          </div>
+        )}
 
-            <section className="cx-profile-section">
-              <div className="cx-profile-section-heading">
-                <h2>Friends</h2>
-                <button className="cx-profile-view-all" onClick={() => navigate('/profile/friends')} type="button">View All <ChevronRight size={15} /></button>
-              </div>
-              <div className="cx-profile-friends-track">
+        {activeTab === 'Overview' && (
+          <section className="cx-profile-section">
+            <div className="cx-profile-section-heading">
+              <h2>Recent Games</h2>
+              <button className="cx-profile-view-all" onClick={() => setActiveTab('Games')} type="button">View All <ChevronRight size={15} /></button>
+            </div>
+            <div className="cx-profile-game-list">
+              {games.slice(0, 3).map((game, index) => (
+                <article className="cx-profile-game-row" key={`${game.opponent}-overview-${index}`}>
+                  <div className={`cx-profile-game-result ${game.result.toLowerCase()}`}>
+                    {game.result === 'Victory' ? '+' : game.result === 'Defeat' ? '−' : '='}
+                  </div>
+                  <div className="cx-profile-game-avatar"><CircleUserRound size={21} /></div>
+                  <div className="cx-profile-game-info">
+                    <strong>{game.opponent}</strong>
+                    <span>{game.mode} · {game.date}</span>
+                  </div>
+                  <strong className={`cx-profile-game-rating ${game.result.toLowerCase()}`}>{game.rating}</strong>
+                  <ChevronRight size={17} />
+                </article>
+              ))}
+            </div>
 
-{friends.map((friend) => (
-  <article className="cx-profile-friend-card" key={friend.username}>
-    <div className="cx-profile-friend-avatar">
-      <CircleUserRound size={29} />
-    </div>
-    <strong>{friend.name}</strong>
-    <span className="cx-profile-friend-username">@{friend.username}</span>
-    <span className={`cx-profile-friend-status ${friend.status}`}>
-      <i />
-      {friend.status === 'offline'
-        ? `Active ${friend.lastActive} ago`
-        : friend.status === 'online'
-          ? 'Online'
-          : friend.status === 'queue'
-            ? 'Queue'
-            : 'Playing'}
-    </span>
-  </article>
-))}
-
-              </div>
-            </section>
-
-<section className="cx-profile-section">
-  <div className="cx-profile-section-heading">
-    <h2>Achievements</h2>
-    <button
-      className="cx-profile-view-all"
-      onClick={() => navigate('/profile/achievements')}
-      type="button"
-    >
-      View All <ChevronRight size={15} />
-    </button>
-  </div>
-
-  <AchievementCards
-    items={achievements.filter((achievement) => achievement.achieved)}
-    locked={false}
-    rows={1}
-    preview
-  />
-</section>
-
-<section className="cx-profile-section cx-profile-extra-details">
-  <div className="cx-profile-extra-details-heading">
-    <h2>Player Details</h2>
-    <button
-      type="button"
-      onClick={() => navigate('/profile/edit')}
-      aria-label="Edit Player Details"
-      title="Edit Player Details"
-    >
-      <Pencil size={16} />
-    </button>
-  </div>
-
-  <div>
-    <Crown size={17} />
-    <span>Chess Identity</span>
-    <strong>{profile.chessIdentity || 'Not set yet'}</strong>
-  </div>
-
-  <div>
-    <Sparkles size={17} />
-    <span>Personal Motto</span>
-    <strong>{profile.personalMotto || 'Not set yet'}</strong>
-  </div>
-</section>
-          </>
+          </section>
         )}
 
         {activeTab === 'Games' && (
-          <section className="cx-profile-section">
-            <div className="cx-profile-section-heading">
-              <h2>Game History</h2>
-              <button
-                className="cx-profile-view-all"
-                onClick={() => navigate('/profile/games')}
-                type="button"
-              >
-                View All <ChevronRight size={15} />
-              </button>
-            </div>
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-games" aria-labelledby="cx-profile-tab-games" tabIndex={0}>
+            <div className="cx-profile-section-heading"><h2>Game History</h2></div>
             <GameRows />
           </section>
         )}
 
-        {activeTab === 'Achievements' && (
-          <section className="cx-profile-section">
-            <div className="cx-profile-section-heading">
-              <h2>Achievements</h2>
-              <button
-                className="cx-profile-view-all"
-                onClick={() => navigate('/profile/achievements')}
-                type="button"
-              >
-                View All <ChevronRight size={15} />
-              </button>
+        {(activeTab === 'Overview' || activeTab === 'Friends') && (
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-friends" aria-labelledby="cx-profile-tab-friends" tabIndex={0}>
+            <div className="cx-profile-section-heading"><h2>Friends</h2></div>
+            <div className="cx-profile-friends-track">
+              {friends.map((friend) => (
+                <article className="cx-profile-friend-card" key={friend.username}>
+                  <div className="cx-profile-friend-avatar"><CircleUserRound size={29} /></div>
+                  <strong>{friend.name}</strong>
+                  <span className="cx-profile-friend-username">@{friend.username}</span>
+                  <span className={`cx-profile-friend-status ${friend.status}`}>
+                    <i />
+                    {friend.status === 'offline' ? `Active ${friend.lastActive} ago` : friend.status === 'online' ? 'Online' : friend.status === 'queue' ? 'Queue' : 'Playing'}
+                  </span>
+                </article>
+              ))}
             </div>
-            <AchievementCards
-  items={achievements.filter((achievement) => achievement.achieved)}
-  locked={false}
-  rows={1}
-  preview
-/>
+            <p className="cx-profile-preview-note">Friend search and friend requests will be implemented during the backend phase.</p>
           </section>
         )}
 
-        {activeTab === 'Activity' && (
-          <section className="cx-profile-section">
-            <h2>Recent Activity</h2>
-            <div className="cx-profile-activity-empty">
-              <Gamepad2 size={28} />
-              <strong>No recent activity yet</strong>
-              <span>Completed games, puzzles, and lessons will appear here.</span>
+        {(activeTab === 'Overview' || activeTab === 'Achievements') && (
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-achievements" aria-labelledby="cx-profile-tab-achievements" tabIndex={0}>
+            <div className="cx-profile-section-heading"><h2>Achievements</h2></div>
+            <AchievementCards items={achievements.filter((achievement) => achievement.achieved)} locked={false} rows={1} preview />
+          </section>
+        )}
+
+        {(activeTab === 'Overview' || activeTab === 'Journey') && (
+          <section className="cx-profile-section cx-profile-chess-journey" role="tabpanel" id="cx-profile-panel-journey" aria-labelledby="cx-profile-tab-journey" tabIndex={0}>
+            <div className="cx-profile-section-heading">
+              <div><span style={{ display: 'block', color: 'var(--cx-muted)', fontSize: 10, fontWeight: 750, letterSpacing: '.13em', textTransform: 'uppercase', marginBottom: 5 }}>PLAYER DEVELOPMENT</span><h2 style={{ margin: 0 }}>Chess Journey</h2><p className="cx-profile-preview-note">A structured view of your playing progress, personal records and next goals.</p></div>
+              <Trophy size={21} aria-hidden="true" />
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))', gap: 10, marginTop: 16 }}>
+              <article style={{ padding: '16px', borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>GAMES PLAYED</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 27 }}>{totalGames}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Across listed formats</small></article>
+              <article style={{ padding: '16px', borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>WIN RATE</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 27 }}>{totalGames ? Math.round((wins / totalGames) * 100) : 0}%</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Based on listed games</small></article>
+              <article style={{ padding: '16px', borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>ACHIEVEMENTS</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 27 }}>{achievements.filter((item) => item.achieved).length}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Earned in this preview</small></article>
+            </div>
+            <div style={{ marginTop: 16, padding: 18, borderRadius: 14, border: '1px solid var(--cx-border)', background: 'var(--cx-surface)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}><strong style={{ color: 'var(--cx-text)', fontSize: 13 }}>Your development path</strong><span style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Progress updates with verified player data</span></div>
+              <ol style={{ listStyle: 'none', padding: 0, margin: '17px 0 0', display: 'grid', gap: 14 }}>
+                <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-accent, #d6ad55)' }}><Check size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Your games record</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>A starting snapshot of wins, draws and losses is available above.</small></span></li>
+                <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-accent, #d6ad55)' }}><Trophy size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Achievement collection</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>{achievements.filter((item) => item.achieved).length} earned achievements are represented in this preview.</small></span></li>
+                <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-muted)' }}><ChartNoAxesCombined size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Rating milestones</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Personal bests and rating milestones will populate when verified rating history is connected.</small></span></li>
+              </ol>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 14 }}>
+              <article style={{ padding: 16, borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>PERSONAL BEST</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 25 }}>—</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Peak rating not recorded</small></article>
+              <article style={{ padding: 16, borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>NEXT GOAL</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 14 }}>Set a rating target</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>A measurable target appears once rating history is available.</small></article>
             </div>
           </section>
         )}
+
+        {(activeTab === 'Overview' || activeTab === 'Details') && (
+          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-details" aria-labelledby="cx-profile-tab-details" tabIndex={0}>
+            <div className="cx-profile-section-heading"><div><h2>Player Details</h2><p className="cx-profile-preview-note">The personal information and chess identity you choose to share.</p></div><BookOpen size={19} aria-hidden="true" /></div>
+            <div className="cx-profile-detail-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 14 }}>
+              <article className="cx-profile-chart-card"><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>CHESS IDENTITY</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 15 }}>{profile.chessIdentity || 'Not added yet'}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Your playing style or chess persona</small></article>
+              <article className="cx-profile-chart-card"><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>PERSONAL MOTTO</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 15 }}>{profile.personalMotto || 'Not added yet'}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>A phrase that represents your approach</small></article>
+              <article className="cx-profile-chart-card"><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>LOCATION</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 15 }}>{profile.location || profile.country || 'Not added yet'}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Your profile location</small></article>
+              <article className="cx-profile-chart-card"><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>BIOGRAPHY</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 13, lineHeight: 1.5 }}>{profile.bio && profile.bio !== 'Add your bio here.' ? profile.bio : 'No biography added yet'}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>A short introduction to your profile</small></article>
+            </div>
+            <div style={{ marginTop: 14 }}><button className="cx-profile-view-all" type="button" onClick={() => navigate('/profile/edit')}>Edit Player Details <Pencil size={14} /></button></div>
+          </section>
+        )}
+
       </main>
       {showQR && <QRPreview onClose={() => setShowQR(false)} />}
     </div>
@@ -888,12 +1077,13 @@ function AchievementsPage() {
         <small>{achievementProgress}% completed</small>
       </section>
 
-      <div className="cx-achievement-categories">
+      <div className="cx-achievement-categories" role="group" aria-label="Filter achievements by category">
         {achievementCategories.map((category) => (
           <button
             key={category}
             type="button"
             className={selectedCategory === category ? 'active' : ''}
+            aria-pressed={selectedCategory === category}
             onClick={() => setSelectedCategory(category)}
           >
             {category}
@@ -961,15 +1151,19 @@ export function EditProfilePage() {
 
   const [form, setForm] = useState<ProfileData>(() => {
     const profile = normalizeProfile(readProfile())
+    let savedFlair: string | null = null
+    let savedCountry: string | null = null
+    try {
+      savedFlair = localStorage.getItem('cx-profile-flair')
+      savedCountry = localStorage.getItem('cx-profile-country')
+    } catch {
+      // Continue with the saved profile when browser storage is unavailable.
+    }
 
     return {
       ...profile,
-      flair:
-        localStorage.getItem('cx-profile-flair') ??
-        profile.flair,
-      country:
-        localStorage.getItem('cx-profile-country') ??
-        profile.country,
+      flair: savedFlair ?? profile.flair,
+      country: savedCountry ?? profile.country,
     }
   })
 
@@ -981,13 +1175,36 @@ export function EditProfilePage() {
   const [cropX, setCropX] = useState(50)
   const [cropY, setCropY] = useState(50)
 
-  const usernameChangedAt = Number(
-    localStorage.getItem('cx-username-changed-at') || 0
-  )
+  const [usernameChangedAt, countryChangedAt] = (() => {
+    try {
+      return [
+        Number(localStorage.getItem('cx-username-changed-at') || 0),
+        Number(localStorage.getItem('cx-country-changed-at') || 0),
+      ]
+    } catch {
+      // Profile editing remains available when browser storage is blocked.
+      return [0, 0]
+    }
+  })()
 
-  const countryChangedAt = Number(
-    localStorage.getItem('cx-country-changed-at') || 0
-  )
+  useEffect(() => {
+    if (!cropSource && !preview) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      if (preview) setPreview(false)
+      else setCropSource('')
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [cropSource, preview])
 
   const cooldown = 90 * 24 * 60 * 60 * 1000
   const now = Date.now()
@@ -1013,11 +1230,7 @@ export function EditProfilePage() {
     if (code.length !== 2) return code
 
     try {
-      return (
-        new Intl.DisplayNames(['en'], {
-          type: 'region',
-        }).of(code) || code
-      )
+      return getCountryDisplayName(code)
     } catch {
       return code
     }
@@ -1055,21 +1268,34 @@ export function EditProfilePage() {
   const photoChange = (file?: File) => {
     if (!file) return
 
-    if (!file.type.startsWith('image/')) {
-      alert('Please select a valid image.')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+      alert('Please select a JPG, PNG, WEBP, or GIF image.')
+      return
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      alert('Please choose an image smaller than 10 MB.')
       return
     }
 
     const reader = new FileReader()
-
     reader.onload = () => {
-      setCropSource(String(reader.result || ''))
+      if (typeof reader.result !== 'string' || !reader.result.startsWith('data:image/')) {
+        alert('Unable to read this photo. Please choose another image.')
+        return
+      }
+      setCropSource(reader.result)
       setCropZoom(1)
       setCropX(50)
       setCropY(50)
     }
+    reader.onerror = () => alert('Unable to read this photo. Please try another image.')
 
-    reader.readAsDataURL(file)
+    try {
+      reader.readAsDataURL(file)
+    } catch {
+      alert('Unable to open this photo. Please try another image.')
+    }
   }
 
   const confirmCrop = () => {
@@ -1239,8 +1465,12 @@ if (personalMotto.length > 60) {
   }
 
   const cancel = () => {
-    localStorage.removeItem('cx-profile-flair')
-    localStorage.removeItem('cx-profile-country')
+    try {
+      localStorage.removeItem('cx-profile-flair')
+      localStorage.removeItem('cx-profile-country')
+    } catch {
+      // Navigation should remain available when browser storage is blocked.
+    }
     navigate('/profile')
   }
 
@@ -1541,7 +1771,12 @@ if (personalMotto.length > 60) {
       </main>
             {cropSource && (
         <div className="cx-profile-modal-backdrop">
-          <section className="cx-profile-crop-modal">
+          <section
+            className="cx-profile-crop-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cx-profile-crop-title"
+          >
             <button
               className="cx-profile-modal-close"
               type="button"
@@ -1551,7 +1786,7 @@ if (personalMotto.length > 60) {
               <X size={19} />
             </button>
 
-            <h2>Adjust Profile Photo</h2>
+            <h2 id="cx-profile-crop-title">Adjust Profile Photo</h2>
             <p>
               Adjust your image inside the square crop area.
               It will appear as a circle on your profile.
@@ -1642,6 +1877,9 @@ if (personalMotto.length > 60) {
         >
           <section
             className="cx-profile-preview-modal cx-profile-live-preview"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cx-profile-preview-title"
             onClick={(event) => event.stopPropagation()}
           >
             <button
@@ -1653,7 +1891,7 @@ if (personalMotto.length > 60) {
               <X size={19} />
             </button>
 
-            <span className="cx-profile-preview-label">
+            <span id="cx-profile-preview-title" className="cx-profile-preview-label">
               PROFILE PREVIEW
             </span>
 

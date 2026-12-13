@@ -158,8 +158,12 @@ export function FlairSelectionPage() {
   )
 
   const chooseFlair = (value: string) => {
-    localStorage.setItem('cx-profile-flair', value)
-    navigate('/profile/edit')
+    try {
+      localStorage.setItem('cx-profile-flair', value)
+      navigate('/profile/edit')
+    } catch {
+      window.alert('Unable to save this selection. Please check your browser storage settings and try again.')
+    }
   }
 
   return (
@@ -215,10 +219,25 @@ export function CountrySelectionPage() {
     readCurrentProfileSelection('country', 'PH')
   )
 
-  const displayNames = useMemo(
-    () => new Intl.DisplayNames(['en'], { type: 'region' }),
-    []
-  )
+  const displayNames = useMemo(() => {
+    try {
+      return new Intl.DisplayNames(['en'], { type: 'region' })
+    } catch {
+      const fallbackNames: Record<string, string> = {
+        AU: 'Australia',
+        CA: 'Canada',
+        GB: 'United Kingdom',
+        IN: 'India',
+        JP: 'Japan',
+        PH: 'Philippines',
+        SG: 'Singapore',
+        US: 'United States',
+      }
+      return {
+        of: (code: string) => fallbackNames[code] || code,
+      }
+    }
+  }, [])
 
   const countries = useMemo(() => {
     return countryCodes
@@ -238,8 +257,12 @@ export function CountrySelectionPage() {
   )
 
   const chooseCountry = (code: string) => {
-    localStorage.setItem('cx-profile-country', code)
-    navigate('/profile/edit')
+    try {
+      localStorage.setItem('cx-profile-country', code)
+      navigate('/profile/edit')
+    } catch {
+      window.alert('Unable to save this selection. Please check your browser storage settings and try again.')
+    }
   }
 
   return (
