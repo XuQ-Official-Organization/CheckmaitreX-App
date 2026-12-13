@@ -54,9 +54,12 @@ export default function TitleApplicationPage() {
     }
 
     try {
-      const saved = JSON.parse(
+      const storedApplications: unknown = JSON.parse(
         localStorage.getItem('cx-title-applications') || '[]'
       )
+      const saved = Array.isArray(storedApplications)
+        ? storedApplications
+        : []
 
       saved.unshift({
         id: Date.now(),
@@ -187,7 +190,16 @@ export default function TitleApplicationPage() {
               accept=".pdf,.jpg,.jpeg,.png"
               onChange={event => {
                 const file = event.target.files?.[0] || null
-                if (file && file.size > 10 * 1024 * 1024) {
+                const allowedTypes = [
+                  'application/pdf',
+                  'image/jpeg',
+                  'image/png',
+                ]
+
+                if (file && !allowedTypes.includes(file.type)) {
+                  setProof(null)
+                  setMessage('Please select a PDF, JPG, or PNG file.')
+                } else if (file && file.size > 10 * 1024 * 1024) {
                   setProof(null)
                   setMessage('Maximum file size is 10 MB.')
                 } else {

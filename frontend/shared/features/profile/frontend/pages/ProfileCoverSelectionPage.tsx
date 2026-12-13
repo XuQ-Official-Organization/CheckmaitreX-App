@@ -301,8 +301,8 @@ function PageHeader({ title }: { title: string }) {
       <button
         type="button"
         className="cx-profile-back"
-        onClick={() => navigate(-1)}
-        aria-label="Go back"
+        onClick={() => navigate('/profile/edit')}
+        aria-label="Back to edit profile"
       >
         <ArrowLeft size={21} />
       </button>

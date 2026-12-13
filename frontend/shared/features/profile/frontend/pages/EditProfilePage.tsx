@@ -194,6 +194,8 @@ function avatarIdToImage(avatarId: string) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`
 }
 
+const PROFILE_EDIT_DRAFT_KEY = 'cx-profile-edit-draft'
+
 function readProfile(): ProfileData {
   try {
     const saved = localStorage.getItem('cx-profile-preview')
@@ -203,6 +205,22 @@ function readProfile(): ProfileData {
       : defaultProfile
   } catch {
     return defaultProfile
+  }
+}
+
+function readProfileDraft(): Partial<ProfileData> {
+  try {
+    const saved = sessionStorage.getItem(PROFILE_EDIT_DRAFT_KEY)
+    if (!saved) return {}
+
+    const parsed: unknown = JSON.parse(saved)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return {}
+    }
+
+    return parsed as Partial<ProfileData>
+  } catch {
+    return {}
   }
 }
 
@@ -249,7 +267,10 @@ export default function EditProfilePage() {
   )
 
   const [form, setForm] = useState<ProfileData>(() => {
-    const profile = normalizeProfile(readProfile())
+    const profile = normalizeProfile({
+      ...readProfile(),
+      ...readProfileDraft(),
+    })
 
     const stagedAvatar = localStorage.getItem('cx-profile-avatar')
 const selectedAvatar =
@@ -427,47 +448,72 @@ const hasChanges =
   ) ||
   privacy !== (original.profileVisibility as ProfileVisibility)
 
+  useEffect(() => {
+    if (!hasChanges) {
+      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+      return
+    }
 
-  const photoChange = (file?: File) => {
+    try {
+      sessionStorage.setItem(
+        PROFILE_EDIT_DRAFT_KEY,
+        JSON.stringify({
+          ...form,
+          profileVisibility: privacy,
+        })
+      )
+    } catch {
+      // Keep editing available if browser session storage is full.
+    }
+  }, [form, privacy, hasChanges])
+
+  const readImageForCrop = (
+    file: File | undefined,
+    mode: 'photo' | 'cover'
+  ) => {
     if (!file) return
 
-    if (!file.type.startsWith('image/')) {
-      alert('Please select a valid image.')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+      alert('Please select a JPG, PNG, WEBP, or GIF image.')
       return
     }
 
     const reader = new FileReader()
 
     reader.onload = () => {
-      setCropMode('photo')
-      setCropSource(String(reader.result || ''))
+      if (typeof reader.result !== 'string' || !reader.result.startsWith('data:image/')) {
+        alert('Unable to read this image. Please try another file.')
+        return
+      }
+
+      setCropMode(mode)
+      setCropSource(reader.result)
       setCropZoom(1)
       setCropX(50)
       setCropY(50)
     }
 
-    reader.readAsDataURL(file)
+    reader.onerror = () => {
+      alert('Unable to read this image. Please try another file.')
+    }
+
+    reader.onabort = () => {
+      alert('Image loading was cancelled. Please try again.')
+    }
+
+    try {
+      reader.readAsDataURL(file)
+    } catch {
+      alert('Unable to open this image. Please try another file.')
+    }
+  }
+
+  const photoChange = (file?: File) => {
+    readImageForCrop(file, 'photo')
   }
 
   const coverChange = (file?: File) => {
-    if (!file) return
-
-    if (!file.type.startsWith('image/')) {
-      alert('Please select a valid image.')
-      return
-    }
-
-    const reader = new FileReader()
-
-    reader.onload = () => {
-      setCropMode('cover')
-      setCropSource(String(reader.result || ''))
-      setCropZoom(1)
-      setCropX(50)
-      setCropY(50)
-    }
-
-    reader.readAsDataURL(file)
+    readImageForCrop(file, 'cover')
   }
 
   const confirmCrop = () => {
@@ -519,15 +565,19 @@ const hasChanges =
         outputHeight
       )
 
-      const croppedImage = canvas.toDataURL('image/jpeg', 0.9)
+      try {
+        const croppedImage = canvas.toDataURL('image/jpeg', 0.9)
 
-      if (cropMode === 'cover') {
-        update('coverPhoto', croppedImage)
-      } else {
-        update('profilePhoto', croppedImage)
+        if (cropMode === 'cover') {
+          update('coverPhoto', croppedImage)
+        } else {
+          update('profilePhoto', croppedImage)
+        }
+
+        setCropSource('')
+      } catch {
+        alert('Unable to process this image. Please choose another file.')
       }
-
-      setCropSource('')
     }
 
     image.onerror = () => {
@@ -653,6 +703,7 @@ const hasChanges =
       localStorage.removeItem('cx-profile-country')
       localStorage.removeItem('cx-profile-avatar')
       localStorage.removeItem('cx-profile-cover')
+      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
 
       navigate('/profile')
 
@@ -675,6 +726,7 @@ const hasChanges =
     localStorage.removeItem('cx-profile-country')
     localStorage.removeItem('cx-profile-avatar')
     localStorage.removeItem('cx-profile-cover')
+    sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
 
     navigate('/profile')
   }
