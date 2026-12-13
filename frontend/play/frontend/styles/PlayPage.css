@@ -782,3 +782,69 @@
     padding: 13px;
   }
 }
+
+
+/* VARIANT CATALOG GROUPS AND AVAILABILITY */
+
+.cx-play-variant-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cx-play-variant-group + .cx-play-variant-group {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cx-border);
+}
+
+.cx-play-variant-group h3 {
+  margin: 0 0 3px;
+  color: var(--cx-gold-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+}
+
+.cx-play-variant-option.planned {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.cx-play-variant-option.planned:hover {
+  border-color: var(--cx-border);
+  background: var(--cx-surface-2);
+}
+
+.cx-play-variant-status {
+  flex-shrink: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--cx-border);
+  border-radius: 6px;
+  color: var(--cx-muted);
+  font-size: 8px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cx-play-variant-status.listed {
+  border-color: rgba(217, 180, 91, 0.3);
+  color: var(--cx-gold-light);
+}
+
+.cx-play-variant-status.planned {
+  color: var(--cx-muted);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+@media (max-width: 420px) {
+  .cx-play-variant-option {
+    gap: 8px;
+    padding: 8px 7px;
+  }
+
+  .cx-play-variant-status {
+    padding: 3px 5px;
+    font-size: 7px;
+  }
+}
