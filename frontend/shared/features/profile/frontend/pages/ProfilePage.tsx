@@ -14,7 +14,7 @@ import {
   Gamepad2,
   Gem, 
   MapPin,
-  Pencil,
+  Settings,
   QrCode,
   Share2,
   Sparkles,
@@ -344,6 +344,7 @@ function ProfilePage() {
   const [profile] = useState<ProfileData>(readProfile)
   const [activeTab, setActiveTab] = useState('Overview')
   const [showQR, setShowQR] = useState(false)
+  const [showProfileSettings, setShowProfileSettings] = useState(false)
 
   useEffect(() => {
     if (!showQR) return
@@ -361,6 +362,17 @@ function ProfilePage() {
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [showQR])
+
+  useEffect(() => {
+    if (!showProfileSettings) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowProfileSettings(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [showProfileSettings])
 
   const profileCompletion = calculateProfileCompletion(profile)
   const subscriptionTier = 'Standard'
@@ -420,14 +432,52 @@ function ProfilePage() {
         ) : (
           <div className="cx-profile-cover-placeholder" />
         )}
-        <button
-          className="cx-profile-edit-button"
-          type="button"
-          aria-label="Edit profile"
-          onClick={() => navigate('/profile/edit')}
+        <div
+          className="cx-profile-settings"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setShowProfileSettings(false)
+            }
+          }}
         >
-          <Pencil size={18} />
-        </button>
+          <button
+            className="cx-profile-edit-button"
+            type="button"
+            aria-label="Profile settings"
+            aria-expanded={showProfileSettings}
+            aria-controls="cx-profile-settings-panel"
+            title="Profile settings"
+            onClick={() => setShowProfileSettings((open) => !open)}
+          >
+            <Settings size={18} />
+          </button>
+          {showProfileSettings && (
+            <section
+              className="cx-profile-settings-panel"
+              id="cx-profile-settings-panel"
+              aria-label="Profile settings"
+            >
+              <div className="cx-profile-settings-heading">
+                <strong>Profile Settings</strong>
+                <span>Manage your profile information and appearance.</span>
+              </div>
+              <button
+                className="cx-profile-settings-edit"
+                type="button"
+                onClick={() => {
+                  setShowProfileSettings(false)
+                  navigate('/profile/edit')
+                }}
+              >
+                <span>
+                  <strong>Edit Profile</strong>
+                  <small>Update your profile information, photo and cover.</small>
+                </span>
+                <ChevronRight size={17} />
+              </button>
+            </section>
+          )}
+        </div>
       </div>
 
       <main className="cx-profile-content">
