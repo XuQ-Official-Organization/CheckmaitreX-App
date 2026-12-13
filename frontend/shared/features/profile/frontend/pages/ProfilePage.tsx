@@ -944,12 +944,13 @@ function AchievementsPage() {
         <small>{achievementProgress}% completed</small>
       </section>
 
-      <div className="cx-achievement-categories">
+      <div className="cx-achievement-categories" role="group" aria-label="Filter achievements by category">
         {achievementCategories.map((category) => (
           <button
             key={category}
             type="button"
             className={selectedCategory === category ? 'active' : ''}
+            aria-pressed={selectedCategory === category}
             onClick={() => setSelectedCategory(category)}
           >
             {category}
