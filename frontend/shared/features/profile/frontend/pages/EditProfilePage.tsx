@@ -346,6 +346,9 @@ export default function EditProfilePage() {
   })
 
   const [preview, setPreview] = useState(false)
+  const [cropSource, setCropSource] = useState('')
+  const [cropMode, setCropMode] = useState<'photo' | 'cover'>('photo')
+  const [cropZoom, setCropZoom] = useState(1)
 
 const [privacy, setPrivacy] =
   useState<ProfileVisibility>(
@@ -514,7 +517,9 @@ const hasChanges =
         alert('Unable to read this image. Please try another file.')
         return
       }
-      update(field, reader.result)
+      setCropMode(field === 'profilePhoto' ? 'photo' : 'cover')
+      setCropZoom(1)
+      setCropSource(reader.result)
     }
     reader.onerror = () => alert('Unable to open this image. Please try another file.')
     try {
@@ -526,6 +531,42 @@ const hasChanges =
 
   const photoChange = (file?: File) => readImageUpload(file, 'profilePhoto')
   const coverChange = (file?: File) => readImageUpload(file, 'coverPhoto')
+
+  const confirmCrop = () => {
+    if (!cropSource) return
+    const image = new Image()
+    image.onload = () => {
+      const outputWidth = cropMode === 'photo' ? 512 : 1200
+      const outputHeight = cropMode === 'photo' ? 512 : 400
+      const targetRatio = outputWidth / outputHeight
+      const sourceRatio = image.naturalWidth / image.naturalHeight
+      let baseWidth = image.naturalWidth
+      let baseHeight = image.naturalHeight
+      if (sourceRatio > targetRatio) baseWidth = image.naturalHeight * targetRatio
+      else baseHeight = image.naturalWidth / targetRatio
+      const sourceWidth = baseWidth / cropZoom
+      const sourceHeight = baseHeight / cropZoom
+      const sourceX = (image.naturalWidth - sourceWidth) / 2
+      const sourceY = (image.naturalHeight - sourceHeight) / 2
+      const canvas = document.createElement('canvas')
+      canvas.width = outputWidth
+      canvas.height = outputHeight
+      const context = canvas.getContext('2d')
+      if (!context) {
+        alert('Unable to prepare this image. Please try again.')
+        return
+      }
+      try {
+        context.drawImage(image, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, outputWidth, outputHeight)
+        update(cropMode === 'photo' ? 'profilePhoto' : 'coverPhoto', canvas.toDataURL('image/jpeg', 0.9))
+        setCropSource('')
+      } catch {
+        alert('Unable to crop this image. Please choose another file.')
+      }
+    }
+    image.onerror = () => alert('Unable to load this image. Please choose another file.')
+    image.src = cropSource
+  }
 
   const removePhoto = () => {
     update('profilePhoto', '')
@@ -1113,6 +1154,34 @@ const hasChanges =
       </main>
 
 
+
+      {cropSource && (
+        <div className="cx-profile-modal-backdrop">
+          <section className="cx-profile-crop-modal" role="dialog" aria-modal="true" aria-labelledby="cx-crop-title">
+            <button className="cx-profile-modal-close" type="button" onClick={() => setCropSource('')} aria-label="Cancel crop">
+              <X size={19} />
+            </button>
+            <h2 id="cx-crop-title">{cropMode === 'photo' ? 'Crop Profile Photo' : 'Crop Cover Photo'}</h2>
+            <p>{cropMode === 'photo' ? 'Adjust the zoom. Your profile photo stays perfectly square (1:1).' : 'Adjust the zoom inside the wide cover frame.'}</p>
+            <div className={`cx-profile-crop-frame ${cropMode === 'cover' ? 'cx-profile-crop-frame-cover' : ''}`}>
+              <img src={cropSource} alt="Image crop preview" style={{ width: '100%', height: '100%', display: 'block', objectFit: 'cover', objectPosition: 'center', transform: `scale(${cropZoom})` }} />
+            </div>
+            <label className="cx-profile-crop-zoom">
+              <span>Zoom</span>
+              <button type="button" onClick={() => setCropZoom((value) => Math.max(1, Number((value - 0.1).toFixed(2))))} disabled={cropZoom <= 1} aria-label="Zoom out">−</button>
+              <input type="range" min="1" max="3" step="0.05" value={cropZoom} onChange={(event) => setCropZoom(Number(event.target.value))} aria-label="Image zoom" />
+              <button type="button" onClick={() => setCropZoom((value) => Math.min(3, Number((value + 0.1).toFixed(2))))} disabled={cropZoom >= 3} aria-label="Zoom in">+</button>
+              <output>{cropZoom.toFixed(1)}×</output>
+            </label>
+            <div className="cx-profile-crop-actions">
+              <button type="button" className="cx-profile-secondary-button" onClick={() => setCropSource('')}>Cancel</button>
+              <button type="button" className="cx-profile-primary-button" onClick={confirmCrop}>
+                <Check size={16} /> Apply Crop
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {preview && (
         <div
