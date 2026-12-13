@@ -354,14 +354,18 @@ function createLoadingScene() {
 
   window.addEventListener('resize', resizeScene)
 
-  const resizeObserver = new ResizeObserver(resizeScene)
-  resizeObserver.observe(container)
+  // ResizeObserver is unavailable in some older Android WebViews.
+  const resizeObserver =
+    typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(resizeScene)
+      : null
+  resizeObserver?.observe(container)
 
   // Animation
 
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches
+  const reducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const clock = new THREE.Clock()
 
@@ -423,7 +427,7 @@ function createLoadingScene() {
     window.cancelAnimationFrame(animationFrame)
 
     window.removeEventListener('resize', resizeScene)
-    resizeObserver.disconnect()
+    resizeObserver?.disconnect()
 
     scene.traverse((object) => {
       if (object instanceof THREE.Mesh) {
