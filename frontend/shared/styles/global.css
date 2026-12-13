@@ -682,3 +682,74 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================================
+   11. CROSS-DEVICE RELIABILITY
+   Additive layout safeguards; existing visual styling is preserved.
+===================================================== */
+
+html {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+#root,
+.app-shell,
+.app-main {
+  min-width: 0;
+}
+
+#root,
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-main > * {
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cx-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .mobile-bottom-nav {
+    height: calc(66px + env(safe-area-inset-bottom, 0px));
+    padding-top: 5px;
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+  }
+
+  .app-main {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+  }
+}
