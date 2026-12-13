@@ -713,10 +713,17 @@
 }
 
 .cx-profile-settings-panel {
-  position: absolute;
-  top: 48px;
-  right: 0;
-  width: min(290px, calc(100vw - 32px));
+  position: fixed;
+  top: 60px;
+  right: 12px;
+  z-index: 1000;
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(60vh, 260px);
+  max-height: min(60dvh, 260px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 15px;
   border: 1px solid rgba(217, 180, 91, 0.38);
   border-radius: 14px;
