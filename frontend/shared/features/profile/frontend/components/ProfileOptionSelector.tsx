@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Check, ChevronDown, X } from 'lucide-react'
 import type { ProfileSelectorProps } from '../types/profileTypes'
 import '../styles/ProfileSelectors.css'
@@ -132,7 +133,7 @@ useEffect(() => {
         </span>
       )}
 
-      {open && (
+      {open && createPortal(
         <div
           className="cx-profile-selector-backdrop"
           onClick={() => setOpen(false)}
@@ -142,6 +143,7 @@ useEffect(() => {
             role="dialog"
             aria-modal="true"
             aria-label={`Choose ${label}`}
+            tabIndex={-1}
             onClick={(event) => event.stopPropagation()}
           >
             <header className="cx-profile-selector-header">
@@ -200,7 +202,8 @@ useEffect(() => {
               Done
             </button>
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   )
