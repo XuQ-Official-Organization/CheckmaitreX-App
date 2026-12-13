@@ -684,6 +684,11 @@ const hasChanges =
     image.src = cropSource
   }
 
+  const removePhoto = () => {
+    update('profilePhoto', '')
+    update('profileAvatar', '')
+  }
+
   const removeCover = () => {
     update('coverPhoto', '')
   }
