@@ -195,14 +195,49 @@ function avatarIdToImage(avatarId: string) {
 }
 
 const PROFILE_EDIT_DRAFT_KEY = 'cx-profile-edit-draft'
+const MAX_IMAGE_FILE_BYTES = 8 * 1024 * 1024
+const MAX_IMAGE_DIMENSION = 6000
+const MAX_IMAGE_PIXELS = 24_000_000
+const SUPPORTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
+function safeStorageGet(storage: Storage, key: string): string | null {
+  try {
+    return storage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function readTimestamp(key: string): number {
+  const value = Number(safeStorageGet(localStorage, key) || 0)
+  return Number.isFinite(value) && value > 0 ? value : 0
+}
 
 function readProfile(): ProfileData {
   try {
-    const saved = localStorage.getItem('cx-profile-preview')
+    const saved = safeStorageGet(localStorage, 'cx-profile-preview')
+    if (!saved) return defaultProfile
 
-    return saved
-      ? { ...defaultProfile, ...JSON.parse(saved) }
-      : defaultProfile
+    const parsed: unknown = JSON.parse(saved)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return defaultProfile
+    }
+
+    const candidate = parsed as Partial<ProfileData>
+    const stringKeys: (keyof ProfileData)[] = [
+      'accountName', 'username', 'firstName', 'lastName', 'country',
+      'location', 'bio', 'profilePhoto', 'flair', 'borders', 'coverPhoto',
+      'chessIdentity', 'personalMotto', 'profileVisibility',
+    ]
+
+    const safeValues = Object.fromEntries(
+      stringKeys.map((key) => [
+        key,
+        typeof candidate[key] === 'string' ? candidate[key] : defaultProfile[key],
+      ])
+    ) as Partial<ProfileData>
+
+    return { ...defaultProfile, ...safeValues }
   } catch {
     return defaultProfile
   }
@@ -371,13 +406,8 @@ const [privacy, setPrivacy] =
       window.scrollTo(0, scrollY)
     }
   }, [cropSource])
-  const usernameChangedAt = Number(
-    localStorage.getItem('cx-username-changed-at') || 0
-  )
-
-  const countryChangedAt = Number(
-    localStorage.getItem('cx-country-changed-at') || 0
-  )
+  const usernameChangedAt = readTimestamp('cx-username-changed-at')
+  const countryChangedAt = readTimestamp('cx-country-changed-at')
 
   const cooldown = 90 * 24 * 60 * 60 * 1000
   const now = Date.now()
@@ -473,8 +503,13 @@ const hasChanges =
   ) => {
     if (!file) return
 
-    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
-      alert('Please select a JPG, PNG, WEBP, or GIF image.')
+    if (!SUPPORTED_IMAGE_TYPES.includes(file.type)) {
+      alert('Please select a JPG, PNG, or WEBP image.')
+      return
+    }
+
+    if (file.size > MAX_IMAGE_FILE_BYTES) {
+      alert('Please choose an image smaller than 8 MB.')
       return
     }
 
@@ -486,11 +521,29 @@ const hasChanges =
         return
       }
 
-      setCropMode(mode)
-      setCropSource(reader.result)
-      setCropZoom(1)
-      setCropX(50)
-      setCropY(50)
+      const image = new Image()
+      image.onload = () => {
+        const { naturalWidth, naturalHeight } = image
+        if (
+          !naturalWidth ||
+          !naturalHeight ||
+          naturalWidth > MAX_IMAGE_DIMENSION ||
+          naturalHeight > MAX_IMAGE_DIMENSION ||
+          naturalWidth * naturalHeight > MAX_IMAGE_PIXELS
+        ) {
+          alert('This image is too large to process. Choose an image up to 6,000 × 6,000 pixels.')
+          return
+        }
+
+        setCropMode(mode)
+        setCropImageSize({ width: naturalWidth, height: naturalHeight })
+        setCropSource(reader.result as string)
+        setCropZoom(1)
+        setCropX(50)
+        setCropY(50)
+      }
+      image.onerror = () => alert('This image could not be decoded. Please choose another file.')
+      image.src = reader.result
     }
 
     reader.onerror = () => {
@@ -541,6 +594,11 @@ const hasChanges =
 
       const sourceX = maxX * (cropX / 100)
       const sourceY = maxY * (cropY / 100)
+
+      if (![sourceX, sourceY, cropWidth, cropHeight].every(Number.isFinite) || cropWidth <= 0 || cropHeight <= 0) {
+        alert('Unable to calculate this crop. Please adjust the image and try again.')
+        return
+      }
 
       const canvas = document.createElement('canvas')
       canvas.width = outputWidth
@@ -655,17 +713,14 @@ const hasChanges =
       return
     }
 
-        const nextProfile = {
+    try {
+      const stagedAvatar = safeStorageGet(localStorage, 'cx-profile-avatar')
+      const nextProfile = {
       ...form,
       profileAvatar:
-        localStorage.getItem('cx-profile-avatar') !== null &&
-        form.profilePhoto ===
-          avatarIdToImage(
-            localStorage.getItem('cx-profile-avatar') || ''
-          )
-          ? localStorage.getItem('cx-profile-avatar') || ''
-          : localStorage.getItem('cx-profile-avatar') === null &&
-              form.profilePhoto === original.profilePhoto
+        stagedAvatar !== null && form.profilePhoto === avatarIdToImage(stagedAvatar)
+          ? stagedAvatar
+          : stagedAvatar === null && form.profilePhoto === original.profilePhoto
             ? original.profileAvatar || ''
             : '',
       username,
@@ -680,30 +735,51 @@ const hasChanges =
       profileVisibility: privacy,
         }
 
-    try {
-      localStorage.setItem(
+      const storageKeys = [
         'cx-profile-preview',
-        JSON.stringify(nextProfile)
+        'cx-username-changed-at',
+        'cx-country-changed-at',
+        'cx-profile-flair',
+        'cx-profile-country',
+        'cx-profile-avatar',
+        'cx-profile-cover',
+      ]
+      const previousValues = new Map(
+        storageKeys.map((key) => [key, safeStorageGet(localStorage, key)])
       )
+      const previousDraft = safeStorageGet(sessionStorage, PROFILE_EDIT_DRAFT_KEY)
 
-      if (username !== original.username) {
-        localStorage.setItem(
-          'cx-username-changed-at',
-          String(Date.now())
-        )
+      try {
+        localStorage.setItem('cx-profile-preview', JSON.stringify(nextProfile))
+        if (username !== original.username) {
+          localStorage.setItem('cx-username-changed-at', String(Date.now()))
+        }
+        if (form.country !== original.country) {
+          localStorage.setItem('cx-country-changed-at', String(Date.now()))
+        }
+        localStorage.removeItem('cx-profile-flair')
+        localStorage.removeItem('cx-profile-country')
+        localStorage.removeItem('cx-profile-avatar')
+        localStorage.removeItem('cx-profile-cover')
+        sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+      } catch (storageError) {
+        // Roll back any partial write so the visible failure never hides a partial save.
+        for (const [key, value] of previousValues) {
+          try {
+            if (value === null) localStorage.removeItem(key)
+            else localStorage.setItem(key, value)
+          } catch {
+            // Best-effort rollback when the browser has blocked storage writes.
+          }
+        }
+        try {
+          if (previousDraft === null) sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+          else sessionStorage.setItem(PROFILE_EDIT_DRAFT_KEY, previousDraft)
+        } catch {
+          // Draft restoration is best-effort only.
+        }
+        throw storageError
       }
-
-      if (form.country !== original.country) {
-        localStorage.setItem(
-          'cx-country-changed-at',
-          String(Date.now())
-        )
-      }
-      localStorage.removeItem('cx-profile-flair')
-      localStorage.removeItem('cx-profile-country')
-      localStorage.removeItem('cx-profile-avatar')
-      localStorage.removeItem('cx-profile-cover')
-      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
 
       navigate('/profile')
 
@@ -779,7 +855,7 @@ const hasChanges =
               Upload Photo
               <input
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/png,image/webp"
                 onChange={(event) => {
                   photoChange(event.target.files?.[0])
                   event.currentTarget.value = ''
@@ -856,7 +932,7 @@ const hasChanges =
             
             <input
               type="file"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp"
               onChange={(event) => {
                 coverChange(event.target.files?.[0])
                 event.currentTarget.value = ''
