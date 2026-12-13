@@ -286,7 +286,6 @@ function ProfilePage() {
 
   const profileCompletion = calculateProfileCompletion(profile)
   const subscriptionTier = 'Standard'
-  const subscriptionSince = 'November 2026'
   const verifiedTitle =
     playerProfile.chessTitle?.verificationStatus === 'verified'
       ? playerProfile.chessTitle.value
