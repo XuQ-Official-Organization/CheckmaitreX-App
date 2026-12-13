@@ -194,6 +194,8 @@ function avatarIdToImage(avatarId: string) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`
 }
 
+const PROFILE_EDIT_DRAFT_KEY = 'cx-profile-edit-draft'
+
 function readProfile(): ProfileData {
   try {
     const saved = localStorage.getItem('cx-profile-preview')
@@ -203,6 +205,22 @@ function readProfile(): ProfileData {
       : defaultProfile
   } catch {
     return defaultProfile
+  }
+}
+
+function readProfileDraft(): Partial<ProfileData> {
+  try {
+    const saved = sessionStorage.getItem(PROFILE_EDIT_DRAFT_KEY)
+    if (!saved) return {}
+
+    const parsed: unknown = JSON.parse(saved)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return {}
+    }
+
+    return parsed as Partial<ProfileData>
+  } catch {
+    return {}
   }
 }
 
@@ -249,7 +267,10 @@ export default function EditProfilePage() {
   )
 
   const [form, setForm] = useState<ProfileData>(() => {
-    const profile = normalizeProfile(readProfile())
+    const profile = normalizeProfile({
+      ...readProfile(),
+      ...readProfileDraft(),
+    })
 
     const stagedAvatar = localStorage.getItem('cx-profile-avatar')
 const selectedAvatar =
@@ -427,6 +448,24 @@ const hasChanges =
   ) ||
   privacy !== (original.profileVisibility as ProfileVisibility)
 
+  useEffect(() => {
+    if (!hasChanges) {
+      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
+      return
+    }
+
+    try {
+      sessionStorage.setItem(
+        PROFILE_EDIT_DRAFT_KEY,
+        JSON.stringify({
+          ...form,
+          profileVisibility: privacy,
+        })
+      )
+    } catch {
+      // Keep editing available if browser session storage is full.
+    }
+  }, [form, privacy, hasChanges])
 
   const photoChange = (file?: File) => {
     if (!file) return
@@ -653,6 +692,7 @@ const hasChanges =
       localStorage.removeItem('cx-profile-country')
       localStorage.removeItem('cx-profile-avatar')
       localStorage.removeItem('cx-profile-cover')
+      sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
 
       navigate('/profile')
 
@@ -675,6 +715,7 @@ const hasChanges =
     localStorage.removeItem('cx-profile-country')
     localStorage.removeItem('cx-profile-avatar')
     localStorage.removeItem('cx-profile-cover')
+    sessionStorage.removeItem(PROFILE_EDIT_DRAFT_KEY)
 
     navigate('/profile')
   }
