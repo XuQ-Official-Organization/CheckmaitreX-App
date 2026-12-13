@@ -1041,13 +1041,36 @@ export function EditProfilePage() {
   const [cropX, setCropX] = useState(50)
   const [cropY, setCropY] = useState(50)
 
-  const usernameChangedAt = Number(
-    localStorage.getItem('cx-username-changed-at') || 0
-  )
+  const [usernameChangedAt, countryChangedAt] = (() => {
+    try {
+      return [
+        Number(localStorage.getItem('cx-username-changed-at') || 0),
+        Number(localStorage.getItem('cx-country-changed-at') || 0),
+      ]
+    } catch {
+      // Profile editing remains available when browser storage is blocked.
+      return [0, 0]
+    }
+  })()
 
-  const countryChangedAt = Number(
-    localStorage.getItem('cx-country-changed-at') || 0
-  )
+  useEffect(() => {
+    if (!cropSource && !preview) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      if (preview) setPreview(false)
+      else setCropSource('')
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [cropSource, preview])
 
   const cooldown = 90 * 24 * 60 * 60 * 1000
   const now = Date.now()
@@ -1618,7 +1641,12 @@ if (personalMotto.length > 60) {
       </main>
             {cropSource && (
         <div className="cx-profile-modal-backdrop">
-          <section className="cx-profile-crop-modal">
+          <section
+            className="cx-profile-crop-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cx-profile-crop-title"
+          >
             <button
               className="cx-profile-modal-close"
               type="button"
@@ -1628,7 +1656,7 @@ if (personalMotto.length > 60) {
               <X size={19} />
             </button>
 
-            <h2>Adjust Profile Photo</h2>
+            <h2 id="cx-profile-crop-title">Adjust Profile Photo</h2>
             <p>
               Adjust your image inside the square crop area.
               It will appear as a circle on your profile.
@@ -1719,6 +1747,9 @@ if (personalMotto.length > 60) {
         >
           <section
             className="cx-profile-preview-modal cx-profile-live-preview"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cx-profile-preview-title"
             onClick={(event) => event.stopPropagation()}
           >
             <button
@@ -1730,7 +1761,7 @@ if (personalMotto.length > 60) {
               <X size={19} />
             </button>
 
-            <span className="cx-profile-preview-label">
+            <span id="cx-profile-preview-title" className="cx-profile-preview-label">
               PROFILE PREVIEW
             </span>
 
