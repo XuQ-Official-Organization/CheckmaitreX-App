@@ -284,70 +284,67 @@ function QRPreview({ onClose }: { onClose: () => void }) {
 }
 
 const activitySamples = [
-  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Example entry', state: 'completed', outcome: 'win' },
-  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Example entry', state: 'completed', outcome: 'learning' },
-  { id: 'achievement-1', category: 'Achievements', title: 'First Victory', detail: 'Achievement showcase example', time: 'Example entry', state: 'unlocked', outcome: 'achievement' },
-  { id: 'lesson-1', category: 'Learning', title: 'Reviewed Opening Principles', detail: 'Lesson activity example', time: 'Example entry', state: 'completed', outcome: 'learning' },
-  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity example', time: 'Example entry', state: 'completed', outcome: 'community' },
+  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Just now', sortOrder: 5 },
+  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Earlier today', sortOrder: 4 },
+  { id: 'achievement-1', category: 'Achievements', title: 'Earned First Victory', detail: 'Achievement unlocked', time: 'Yesterday', sortOrder: 3 },
+  { id: 'lesson-1', category: 'Learning', title: 'Reviewed Opening Principles', detail: 'Lesson activity', time: 'Yesterday', sortOrder: 2 },
+  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity', time: '2 days ago', sortOrder: 1 },
 ]
 
 function ActivityTimeline() {
   const [filter, setFilter] = useState('All')
-  const [showAll, setShowAll] = useState(false)
   const filters = ['All', 'Games', 'Learning', 'Achievements', 'Community']
-  const visible = activitySamples.filter((item) => filter === 'All' || item.category === filter)
-  const displayed = showAll ? visible : visible.slice(0, 3)
+  const visible = activitySamples
+    .slice()
+    .sort((a, b) => b.sortOrder - a.sortOrder)
+    .filter((item) => filter === 'All' || item.category === filter)
+    .slice(0, 5)
   const iconFor = (category: string) => {
     if (category === 'Games') return <Gamepad2 size={16} />
     if (category === 'Learning') return <BookOpen size={16} />
     if (category === 'Achievements') return <Trophy size={16} />
     return <Users size={16} />
   }
-  const toneFor = (outcome: string) => {
-    if (outcome === 'win' || outcome === 'achievement') return '#d6ad55'
-    if (outcome === 'learning') return '#78a9dc'
-    if (outcome === 'community') return '#75b995'
-    return 'var(--cx-muted)'
+  const toneFor = (category: string) => {
+    if (category === 'Games' || category === 'Achievements') return '#d6ad55'
+    if (category === 'Learning') return '#78a9dc'
+    return '#75b995'
   }
   return (
     <section className="cx-profile-section" aria-labelledby="cx-profile-activity-title">
       <div className="cx-profile-section-heading">
         <div>
-          <h2 id="cx-profile-activity-title">Activity</h2>
-          <small style={{ color: 'var(--cx-muted)' }}>A timeline of games, learning, achievements, and community</small>
+          <h2 id="cx-profile-activity-title">Latest Activity</h2>
+          <small style={{ color: 'var(--cx-muted)' }}>The five most recent things this player has done</small>
         </div>
         <Activity size={19} color="var(--cx-gold)" />
       </div>
       <div className="cx-profile-chart-card">
-        <p style={{ marginTop: 0 }}>Explore the different types of player activity.</p>
-        <div role="group" aria-label="Filter activity" style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 12 }}>
+        <div role="group" aria-label="Filter recent activity" style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 14 }}>
           {filters.map((value) => (
             <button key={value} type="button"
               className={'cx-profile-secondary-button ' + (filter === value ? 'active' : '')}
               aria-pressed={filter === value}
-              onClick={() => { setFilter(value); setShowAll(false) }}>
+              onClick={() => setFilter(value)}>
               {value}
             </button>
           ))}
         </div>
-        {displayed.length > 0 ? (
-          <ol aria-label="Activity timeline" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            {displayed.map((item, index) => {
-              const tone = toneFor(item.outcome)
-              const isLast = index === displayed.length - 1
+        {visible.length > 0 ? (
+          <ol aria-label="Five most recent activities" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            {visible.map((item, index) => {
+              const tone = toneFor(item.category)
+              const isLast = index === visible.length - 1
               return (
                 <li key={item.id} style={{ display: 'grid', gridTemplateColumns: '28px minmax(0, 1fr)', columnGap: 12, minHeight: 78 }}>
                   <span aria-hidden="true" style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
                     {!isLast && <span style={{ position: 'absolute', top: 27, bottom: -1, width: 2, background: 'var(--cx-border)' }} />}
-                    <span style={{ position: 'relative', zIndex: 1, width: 27, height: 27, flex: '0 0 27px', display: 'grid', placeItems: 'center', borderRadius: '50%', color: tone, background: 'var(--cx-surface-2)', border: '2px solid ' + tone, boxShadow: item.state === 'unlocked' ? '0 0 0 4px color-mix(in srgb, ' + tone + ' 14%, transparent)' : 'none' }}>
+                    <span style={{ position: 'relative', zIndex: 1, width: 27, height: 27, flex: '0 0 27px', display: 'grid', placeItems: 'center', borderRadius: '50%', color: tone, background: 'var(--cx-surface-2)', border: '2px solid ' + tone }}>
                       {iconFor(item.category)}
                     </span>
                   </span>
                   <span style={{ minWidth: 0, padding: '2px 0 19px', borderBottom: isLast ? 'none' : '1px solid var(--cx-border)' }}>
-                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                      <strong style={{ color: 'var(--cx-text)', fontSize: 12, lineHeight: 1.4 }}>{item.title}</strong>
-                      <small style={{ color: tone, fontSize: 9, whiteSpace: 'nowrap', textTransform: 'uppercase', letterSpacing: '.04em' }}>{item.state === 'unlocked' ? 'Unlocked' : 'Completed'}</small>
-                    </span>
+                    <strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12, lineHeight: 1.4 }}>{item.title}</strong>
                     <span style={{ display: 'block', marginTop: 4, color: 'var(--cx-muted)', fontSize: 10 }}>{item.detail}</span>
                     <small style={{ display: 'block', marginTop: 6, color: 'var(--cx-muted)', fontSize: 9 }}>{item.time} · {item.category}</small>
                   </span>
@@ -356,10 +353,9 @@ function ActivityTimeline() {
             })}
           </ol>
         ) : (
-          <div className="cx-profile-activity-empty"><Activity size={25} /><strong>No {filter.toLowerCase()} activity in this preview</strong><span>Entries will appear here when activity data is available.</span></div>
+          <div className="cx-profile-activity-empty"><Activity size={25} /><strong>No {filter.toLowerCase()} activity in this preview</strong><span>Recent entries will appear here when account activity is available.</span></div>
         )}
-        {visible.length > 3 && <button type="button" className="cx-profile-view-all" onClick={() => setShowAll((value) => !value)} aria-expanded={showAll} style={{ marginTop: 10 }}>{showAll ? 'Show Less' : 'View All Activity'} <ChevronRight size={15} /></button>}
-        <small style={{ display: 'block', marginTop: 12, color: 'var(--cx-muted)' }}>Illustrative frontend examples only · Not real account activity</small>
+        <small style={{ display: 'block', marginTop: 12, color: 'var(--cx-muted)' }}>Frontend preview examples only · Not connected to live account activity</small>
       </div>
     </section>
   )
