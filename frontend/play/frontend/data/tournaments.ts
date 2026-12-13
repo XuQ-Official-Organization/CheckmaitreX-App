@@ -46,10 +46,10 @@ export const tournaments: Tournament[] = [
     rounds: 5,
     startAt: '2026-11-15T08:00:00+08:00',
     registrationDeadline: '2026-11-15T07:55:00+08:00',
-    organizer: 'CheckmaîtréX Chess Club',
+    organizer: 'CheckmaîtréX App',
     prize: 'CCC Points',
     description:
-      'A weekly rapid competition for CheckmaîtréX Chess Club members and eligible participants.',
+      'A weekly rapid competition for players on the CheckmaîtréX platform and eligible participants.',
     rules: [
       'Standard chess rules apply.',
       'Players must follow the tournament time control.',
@@ -72,7 +72,7 @@ export const tournaments: Tournament[] = [
     rounds: 7,
     startAt: '2026-11-16T19:00:00+08:00',
     registrationDeadline: '2026-11-16T18:45:00+08:00',
-    organizer: 'CheckmaîtréX Chess Club',
+    organizer: 'CheckmaîtréX App',
     prize: 'Trophy and CCC Points',
     description:
       'A competitive blitz tournament with multiple rounds and a final leaderboard.',
@@ -98,7 +98,7 @@ export const tournaments: Tournament[] = [
     rounds: 5,
     startAt: '2026-11-18T16:00:00+08:00',
     registrationDeadline: '2026-11-18T15:45:00+08:00',
-    organizer: 'CheckmaîtréX Chess Club',
+    organizer: 'CheckmaîtréX App',
     prize: 'Participation Recognition',
     description:
       'A welcoming tournament designed for developing players.',
@@ -124,7 +124,7 @@ export const tournaments: Tournament[] = [
     rounds: 5,
     startAt: '2026-11-20T18:00:00+08:00',
     registrationDeadline: '2026-11-20T17:45:00+08:00',
-    organizer: 'CheckmaîtréX Chess Club',
+    organizer: 'CheckmaîtréX App',
     prize: 'CCC Points',
     description:
       'Explore creative opening positions in a Chess960 competition.',
@@ -150,7 +150,7 @@ export const tournaments: Tournament[] = [
     rounds: 5,
     startAt: '2026-11-01T10:00:00+08:00',
     registrationDeadline: '2026-11-01T09:45:00+08:00',
-    organizer: 'CheckmaîtréX Chess Club',
+    organizer: 'CheckmaîtréX App',
     prize: 'Trophy and CCC Points',
     description:
       'The monthly classical tournament has concluded.',
@@ -176,7 +176,7 @@ export const tournaments: Tournament[] = [
     rounds: 9,
     startAt: '2026-11-03T20:00:00+08:00',
     registrationDeadline: '2026-11-03T19:45:00+08:00',
-    organizer: 'CheckmaîtréX Chess Club',
+    organizer: 'CheckmaîtréX App',
     prize: 'CCC Points',
     description: 'A fast-paced weekend bullet tournament.',
     rules: [
