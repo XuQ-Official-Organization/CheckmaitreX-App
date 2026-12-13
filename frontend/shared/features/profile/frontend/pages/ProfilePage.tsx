@@ -284,11 +284,11 @@ function QRPreview({ onClose }: { onClose: () => void }) {
 }
 
 const activitySamples = [
-  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Example entry' },
-  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Example entry' },
-  { id: 'achievement-1', category: 'Achievements', title: 'First Victory', detail: 'Achievement showcase example', time: 'Example entry' },
-  { id: 'lesson-1', category: 'Learning', title: 'Reviewed Opening Principles', detail: 'Lesson activity example', time: 'Example entry' },
-  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity example', time: 'Example entry' },
+  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Example entry', state: 'completed', outcome: 'win' },
+  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Example entry', state: 'completed', outcome: 'learning' },
+  { id: 'achievement-1', category: 'Achievements', title: 'First Victory', detail: 'Achievement showcase example', time: 'Example entry', state: 'unlocked', outcome: 'achievement' },
+  { id: 'lesson-1', category: 'Learning', title: 'Reviewed Opening Principles', detail: 'Lesson activity example', time: 'Example entry', state: 'completed', outcome: 'learning' },
+  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity example', time: 'Example entry', state: 'completed', outcome: 'community' },
 ]
 
 function ActivityTimeline() {
@@ -298,10 +298,16 @@ function ActivityTimeline() {
   const visible = activitySamples.filter((item) => filter === 'All' || item.category === filter)
   const displayed = showAll ? visible : visible.slice(0, 3)
   const iconFor = (category: string) => {
-    if (category === 'Games') return <Gamepad2 size={17} />
-    if (category === 'Learning') return <BookOpen size={17} />
-    if (category === 'Achievements') return <Trophy size={17} />
-    return <Users size={17} />
+    if (category === 'Games') return <Gamepad2 size={16} />
+    if (category === 'Learning') return <BookOpen size={16} />
+    if (category === 'Achievements') return <Trophy size={16} />
+    return <Users size={16} />
+  }
+  const toneFor = (outcome: string) => {
+    if (outcome === 'win' || outcome === 'achievement') return '#d6ad55'
+    if (outcome === 'learning') return '#78a9dc'
+    if (outcome === 'community') return '#75b995'
+    return 'var(--cx-muted)'
   }
   return (
     <section className="cx-profile-section" aria-labelledby="cx-profile-activity-title">
@@ -326,17 +332,28 @@ function ActivityTimeline() {
         </div>
         {displayed.length > 0 ? (
           <ol aria-label="Activity timeline" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            {displayed.map((item) => (
-              <li key={item.id} style={{ display: 'flex', alignItems: 'flex-start', gap: 11, padding: '13px 0', borderTop: '1px solid var(--cx-border)' }}>
-                <span style={{ width: 34, height: 34, flex: '0 0 34px', display: 'grid', placeItems: 'center', borderRadius: 10, color: 'var(--cx-gold)', background: 'var(--cx-surface-2)' }}>{iconFor(item.category)}</span>
-                <span style={{ flex: 1, minWidth: 0 }}>
-                  <strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>{item.title}</strong>
-                  <span style={{ display: 'block', marginTop: 4, color: 'var(--cx-muted)', fontSize: 10 }}>{item.detail}</span>
-                  <small style={{ display: 'block', marginTop: 5, color: 'var(--cx-muted)', fontSize: 9 }}>{item.time}</small>
-                </span>
-                <span style={{ color: 'var(--cx-muted)', fontSize: 9, flex: '0 0 auto' }}>{item.category}</span>
-              </li>
-            ))}
+            {displayed.map((item, index) => {
+              const tone = toneFor(item.outcome)
+              const isLast = index === displayed.length - 1
+              return (
+                <li key={item.id} style={{ display: 'grid', gridTemplateColumns: '28px minmax(0, 1fr)', columnGap: 12, minHeight: 78 }}>
+                  <span aria-hidden="true" style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
+                    {!isLast && <span style={{ position: 'absolute', top: 27, bottom: -1, width: 2, background: 'var(--cx-border)' }} />}
+                    <span style={{ position: 'relative', zIndex: 1, width: 27, height: 27, flex: '0 0 27px', display: 'grid', placeItems: 'center', borderRadius: '50%', color: tone, background: 'var(--cx-surface-2)', border: '2px solid ' + tone, boxShadow: item.state === 'unlocked' ? '0 0 0 4px color-mix(in srgb, ' + tone + ' 14%, transparent)' : 'none' }}>
+                      {iconFor(item.category)}
+                    </span>
+                  </span>
+                  <span style={{ minWidth: 0, padding: '2px 0 19px', borderBottom: isLast ? 'none' : '1px solid var(--cx-border)' }}>
+                    <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                      <strong style={{ color: 'var(--cx-text)', fontSize: 12, lineHeight: 1.4 }}>{item.title}</strong>
+                      <small style={{ color: tone, fontSize: 9, whiteSpace: 'nowrap', textTransform: 'uppercase', letterSpacing: '.04em' }}>{item.state === 'unlocked' ? 'Unlocked' : 'Completed'}</small>
+                    </span>
+                    <span style={{ display: 'block', marginTop: 4, color: 'var(--cx-muted)', fontSize: 10 }}>{item.detail}</span>
+                    <small style={{ display: 'block', marginTop: 6, color: 'var(--cx-muted)', fontSize: 9 }}>{item.time} · {item.category}</small>
+                  </span>
+                </li>
+              )
+            })}
           </ol>
         ) : (
           <div className="cx-profile-activity-empty"><Activity size={25} /><strong>No {filter.toLowerCase()} activity in this preview</strong><span>Entries will appear here when activity data is available.</span></div>
