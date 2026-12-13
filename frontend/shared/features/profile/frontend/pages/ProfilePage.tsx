@@ -78,7 +78,7 @@ function readProfile(): ProfileData {
 
 function getCountryDisplayName(code: string): string {
   try {
-    if (typeof Intl.DisplayNames === 'function') {
+    if (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
       return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code
     }
   } catch {
