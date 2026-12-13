@@ -196,8 +196,6 @@ function avatarIdToImage(avatarId: string) {
 
 const PROFILE_EDIT_DRAFT_KEY = 'cx-profile-edit-draft'
 const MAX_IMAGE_FILE_BYTES = 8 * 1024 * 1024
-const MAX_IMAGE_DIMENSION = 6000
-const MAX_IMAGE_PIXELS = 24_000_000
 const SUPPORTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 function safeStorageGet(storage: Storage, key: string): string | null {
@@ -354,60 +352,13 @@ const [privacy, setPrivacy] =
     form.profileVisibility as ProfileVisibility
   )
 
-  const [cropSource, setCropSource] = useState('')
-  const [cropMode, setCropMode] = useState<'photo' | 'cover'>('photo')
-  useEffect(() => {
-    if (!cropSource) return
 
-    const scrollY = window.scrollY
-
-    const previousBodyStyles = {
-      position: document.body.style.position,
-      top: document.body.style.top,
-      left: document.body.style.left,
-      right: document.body.style.right,
-      width: document.body.style.width,
-      overflow: document.body.style.overflow,
-      touchAction: document.body.style.touchAction,
-    }
-
-    const previousHtmlOverflow =
-      document.documentElement.style.overflow
-
-    document.body.style.position = 'fixed'
-    document.body.style.top = `-${scrollY}px`
-    document.body.style.left = '0'
-    document.body.style.right = '0'
-    document.body.style.width = '100%'
-    document.body.style.overflow = 'hidden'
-
-    document.documentElement.style.overflow = 'hidden'
-
-    return () => {
-      document.body.style.position = previousBodyStyles.position
-      document.body.style.top = previousBodyStyles.top
-      document.body.style.left = previousBodyStyles.left
-      document.body.style.right = previousBodyStyles.right
-      document.body.style.width = previousBodyStyles.width
-      document.body.style.overflow = previousBodyStyles.overflow
-      document.body.style.touchAction = previousBodyStyles.touchAction
-
-      document.documentElement.style.overflow =
-        previousHtmlOverflow
-
-      window.scrollTo(0, scrollY)
-    }
-  }, [cropSource])
 
   useEffect(() => {
-    if (!cropSource && !preview) return
+    if (!preview) return
 
     const previousFocus = document.activeElement as HTMLElement | null
-    const dialog = document.querySelector<HTMLElement>(
-      cropSource
-        ? '.cx-profile-crop-modal'
-        : '.cx-profile-preview-modal'
-    )
+    const dialog = document.querySelector<HTMLElement>('.cx-profile-preview-modal')
     if (!dialog) return
 
     const focusableSelector =
@@ -422,8 +373,7 @@ const [privacy, setPrivacy] =
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
-        if (cropSource) setCropSource('')
-        else setPreview(false)
+        setPreview(false)
         return
       }
 
@@ -451,7 +401,7 @@ const [privacy, setPrivacy] =
       document.removeEventListener('keydown', handleKeyDown)
       previousFocus?.focus()
     }
-  }, [cropSource, preview])
+  }, [preview])
 
   const usernameChangedAt = readTimestamp('cx-username-changed-at')
   const countryChangedAt = readTimestamp('cx-country-changed-at')
@@ -544,59 +494,29 @@ const hasChanges =
     }
   }, [form, privacy, hasChanges])
 
-  const readImageForCrop = (
+  const readImageUpload = (
     file: File | undefined,
-    mode: 'photo' | 'cover'
+    field: 'profilePhoto' | 'coverPhoto'
   ) => {
     if (!file) return
-
     if (!SUPPORTED_IMAGE_TYPES.includes(file.type)) {
       alert('Please select a JPG, PNG, or WEBP image.')
       return
     }
-
     if (file.size > MAX_IMAGE_FILE_BYTES) {
       alert('Please choose an image smaller than 8 MB.')
       return
     }
 
     const reader = new FileReader()
-
     reader.onload = () => {
       if (typeof reader.result !== 'string' || !reader.result.startsWith('data:image/')) {
         alert('Unable to read this image. Please try another file.')
         return
       }
-
-      const image = new Image()
-      image.onload = () => {
-        const { naturalWidth, naturalHeight } = image
-        if (
-          !naturalWidth ||
-          !naturalHeight ||
-          naturalWidth > MAX_IMAGE_DIMENSION ||
-          naturalHeight > MAX_IMAGE_DIMENSION ||
-          naturalWidth * naturalHeight > MAX_IMAGE_PIXELS
-        ) {
-          alert('This image is too large to process. Choose an image up to 6,000 × 6,000 pixels.')
-          return
-        }
-
-        setCropMode(mode)
-        setCropSource(reader.result as string)
-      }
-      image.onerror = () => alert('This image could not be decoded. Please choose another file.')
-      image.src = reader.result
+      update(field, reader.result)
     }
-
-    reader.onerror = () => {
-      alert('Unable to read this image. Please try another file.')
-    }
-
-    reader.onabort = () => {
-      alert('Image loading was cancelled. Please try again.')
-    }
-
+    reader.onerror = () => alert('Unable to open this image. Please try another file.')
     try {
       reader.readAsDataURL(file)
     } catch {
@@ -604,85 +524,8 @@ const hasChanges =
     }
   }
 
-  const photoChange = (file?: File) => {
-    readImageForCrop(file, 'photo')
-  }
-
-  const coverChange = (file?: File) => {
-    readImageForCrop(file, 'cover')
-  }
-
-  const confirmCrop = () => {
-    if (!cropSource) return
-
-    const image = new Image()
-
-    image.onload = () => {
-      const outputWidth = cropMode === 'cover' ? 1200 : 512
-      const outputHeight = cropMode === 'cover' ? 400 : 512
-      const targetRatio = outputWidth / outputHeight
-      const sourceRatio = image.naturalWidth / image.naturalHeight
-
-      let sourceX = 0
-      let sourceY = 0
-      let sourceWidth = image.naturalWidth
-      let sourceHeight = image.naturalHeight
-
-      // Simple automatic center crop: no sliders or manual alignment needed.
-      if (sourceRatio > targetRatio) {
-        sourceWidth = image.naturalHeight * targetRatio
-        sourceX = (image.naturalWidth - sourceWidth) / 2
-      } else {
-        sourceHeight = image.naturalWidth / targetRatio
-        sourceY = (image.naturalHeight - sourceHeight) / 2
-      }
-
-      if (
-        ![sourceX, sourceY, sourceWidth, sourceHeight].every(Number.isFinite) ||
-        sourceWidth <= 0 ||
-        sourceHeight <= 0
-      ) {
-        alert('Unable to prepare this image. Please choose another file.')
-        return
-      }
-
-      const canvas = document.createElement('canvas')
-      canvas.width = outputWidth
-      canvas.height = outputHeight
-
-      const context = canvas.getContext('2d')
-      if (!context) {
-        alert('Unable to process this image.')
-        return
-      }
-
-      try {
-        context.drawImage(
-          image,
-          sourceX,
-          sourceY,
-          sourceWidth,
-          sourceHeight,
-          0,
-          0,
-          outputWidth,
-          outputHeight
-        )
-
-        const croppedImage = canvas.toDataURL('image/jpeg', 0.9)
-        update(cropMode === 'cover' ? 'coverPhoto' : 'profilePhoto', croppedImage)
-        setCropSource('')
-      } catch {
-        alert('Unable to process this image. Please choose another file.')
-      }
-    }
-
-    image.onerror = () => {
-      alert('Unable to load this image.')
-    }
-
-    image.src = cropSource
-  }
+  const photoChange = (file?: File) => readImageUpload(file, 'profilePhoto')
+  const coverChange = (file?: File) => readImageUpload(file, 'coverPhoto')
 
   const removePhoto = () => {
     update('profilePhoto', '')
@@ -841,7 +684,14 @@ const hasChanges =
     }
   }
 
+  const resetToDefaults = () => {
+    if (!window.confirm('Reset all editable profile fields to their default values?')) return
+    setForm(normalizeProfile(defaultProfile))
+    setPrivacy('Public')
+  }
+
   const cancel = () => {
+    if (hasChanges && !window.confirm('Discard your unsaved profile changes?')) return
     try {
       localStorage.removeItem('cx-profile-flair')
       localStorage.removeItem('cx-profile-country')
@@ -865,6 +715,10 @@ const hasChanges =
       <PageHeader title="Edit Profile" />
 
       <main className="cx-profile-edit-content">
+        <div className={`cx-profile-edit-status ${hasChanges ? 'is-dirty' : 'is-clean'}`} role="status" aria-live="polite">
+          <span className="cx-profile-edit-status-dot" />
+          {hasChanges ? 'You have unsaved changes' : 'All changes saved'}
+        </div>
         <section className="cx-edit-profile-row">
           <label>Profile Picture</label>
 
@@ -920,7 +774,7 @@ const hasChanges =
           </div>
 
           <span className="cx-edit-field-hint">
-            Profile pictures use a circular 1:1 crop.
+            Choose an image from your device. It will automatically fit the circular profile frame.
           </span>
         </section>
 
@@ -1234,6 +1088,13 @@ const hasChanges =
             <Check size={16} />
             Save Changes
           </button>
+          <button
+            type="button"
+            className="cx-profile-secondary-button cx-profile-reset-button"
+            onClick={resetToDefaults}
+          >
+            Reset to Default
+          </button>
         </div>
 
         <button
@@ -1251,81 +1112,7 @@ const hasChanges =
         )}
       </main>
 
-      {cropSource && (
-        <div className="cx-profile-modal-backdrop">
-          <section className="cx-profile-crop-modal">
-            <button
-              className="cx-profile-modal-close"
-              type="button"
-              onClick={() => setCropSource('')}
-              aria-label="Cancel photo crop"
-            >
-              <X size={19} />
-            </button>
 
-                        <h2>
-              {cropMode === 'cover'
-                ? 'Adjust Cover Photo'
-                : 'Adjust Profile Photo'}
-            </h2>
-
-            <p>
-              {cropMode === 'cover'
-                ? 'Adjust your image inside the wide 3:1 cover area.'
-                : 'Adjust your image inside the square crop area. It will appear as a circle on your profile.'}
-            </p>
-
-            <div
-              className={`cx-profile-crop-frame ${
-                cropMode === 'cover'
-                  ? 'cx-profile-crop-frame-cover'
-                  : ''
-              }`}
-            >
-              <img
-                src={cropSource}
-                alt={
-                  cropMode === 'cover'
-                    ? 'Cover crop preview'
-                    : 'Profile photo crop preview'
-                }
-                style={{
-                  display: 'block',
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: 'center',
-                }}
-              />
-            </div>
-
-            <p className="cx-profile-crop-auto-hint">
-              Your image is automatically centered and fitted to the {cropMode === 'cover' ? 'wide cover' : 'circular profile'} frame.
-            </p>
-
-            <div className="cx-profile-crop-actions">
-              <button
-                type="button"
-                className="cx-profile-secondary-button"
-                onClick={() => setCropSource('')}
-              >
-                Cancel
-              </button>
-
-              <button
-                type="button"
-                className="cx-profile-primary-button"
-                onClick={confirmCrop}
-              >
-                <Check size={16} />
-                {cropMode === 'cover'
-  ? 'Confirm Cover'
-  : 'Confirm Photo'}
-              </button>
-            </div>
-          </section>
-        </div>
-      )}
 
       {preview && (
         <div
