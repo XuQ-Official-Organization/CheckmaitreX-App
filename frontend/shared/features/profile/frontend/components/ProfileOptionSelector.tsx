@@ -114,6 +114,13 @@ useEffect(() => {
         aria-haspopup="dialog"
         aria-expanded={open}
       >
+        {label === 'Profile Border' && (
+          <span
+            className="cx-profile-border-swatch"
+            data-border={selectedOption?.value ?? value}
+            aria-hidden="true"
+          />
+        )}
         <span className="cx-profile-selector-trigger-text">
           <strong>
             {selectedOption?.label ?? value}
@@ -178,7 +185,14 @@ useEffect(() => {
                       chooseOption(option.value)
                     }
                   >
-                    <span>
+                    {label === 'Profile Border' && (
+                      <span
+                        className="cx-profile-border-swatch"
+                        data-border={option.value}
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="cx-profile-selector-option-copy">
                       <strong>{option.label}</strong>
 
                       {option.description && (
