@@ -467,46 +467,53 @@ const hasChanges =
     }
   }, [form, privacy, hasChanges])
 
-  const photoChange = (file?: File) => {
+  const readImageForCrop = (
+    file: File | undefined,
+    mode: 'photo' | 'cover'
+  ) => {
     if (!file) return
 
-    if (!file.type.startsWith('image/')) {
-      alert('Please select a valid image.')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+      alert('Please select a JPG, PNG, WEBP, or GIF image.')
       return
     }
 
     const reader = new FileReader()
 
     reader.onload = () => {
-      setCropMode('photo')
-      setCropSource(String(reader.result || ''))
+      if (typeof reader.result !== 'string' || !reader.result.startsWith('data:image/')) {
+        alert('Unable to read this image. Please try another file.')
+        return
+      }
+
+      setCropMode(mode)
+      setCropSource(reader.result)
       setCropZoom(1)
       setCropX(50)
       setCropY(50)
     }
 
-    reader.readAsDataURL(file)
+    reader.onerror = () => {
+      alert('Unable to read this image. Please try another file.')
+    }
+
+    reader.onabort = () => {
+      alert('Image loading was cancelled. Please try again.')
+    }
+
+    try {
+      reader.readAsDataURL(file)
+    } catch {
+      alert('Unable to open this image. Please try another file.')
+    }
+  }
+
+  const photoChange = (file?: File) => {
+    readImageForCrop(file, 'photo')
   }
 
   const coverChange = (file?: File) => {
-    if (!file) return
-
-    if (!file.type.startsWith('image/')) {
-      alert('Please select a valid image.')
-      return
-    }
-
-    const reader = new FileReader()
-
-    reader.onload = () => {
-      setCropMode('cover')
-      setCropSource(String(reader.result || ''))
-      setCropZoom(1)
-      setCropX(50)
-      setCropY(50)
-    }
-
-    reader.readAsDataURL(file)
+    readImageForCrop(file, 'cover')
   }
 
   const confirmCrop = () => {
@@ -558,15 +565,19 @@ const hasChanges =
         outputHeight
       )
 
-      const croppedImage = canvas.toDataURL('image/jpeg', 0.9)
+      try {
+        const croppedImage = canvas.toDataURL('image/jpeg', 0.9)
 
-      if (cropMode === 'cover') {
-        update('coverPhoto', croppedImage)
-      } else {
-        update('profilePhoto', croppedImage)
+        if (cropMode === 'cover') {
+          update('coverPhoto', croppedImage)
+        } else {
+          update('profilePhoto', croppedImage)
+        }
+
+        setCropSource('')
+      } catch {
+        alert('Unable to process this image. Please choose another file.')
       }
-
-      setCropSource('')
     }
 
     image.onerror = () => {
