@@ -24,6 +24,7 @@ import {
   WifiOff,
 } from 'lucide-react'
 import { playerProfile } from '../../../../data/playerProfile'
+import ProfileShowcase from '../components/ProfileShowcase'
 import { alpha3 } from './ProfileSelectionPages'
 import StreakBadge from '../../../streak/frontend/components/StreakBadge'
 import '../styles/index.css'
@@ -666,6 +667,8 @@ function ProfilePage() {
                 <span><strong>{draws}</strong> Draws</span>
               </div>
             </section>
+
+            <ProfileShowcase />
 
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
