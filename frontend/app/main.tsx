@@ -1,14 +1,13 @@
 
 import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import * as THREE from 'three'
 
 import App from './App'
 import checkmaitrexLogo from '../shared/assets/logos/CheckmaitreX-App-Logo.png'
 
 import '../shared/styles/global.css'
 
-function createLoadingScene() {
+async function createLoadingScene(): Promise<() => void> {
   const container = document.getElementById('loader-scene')
   const logo = document.getElementById('loader-logo') as HTMLImageElement | null
 
@@ -20,10 +19,23 @@ function createLoadingScene() {
     return () => {}
   }
 
-  let renderer: THREE.WebGLRenderer
+  // Load the decorative 3D scene separately so the app shell can render
+  // without downloading Three.js on the critical startup path.
+  let three: typeof import('three')
+  try {
+    three = await import('three')
+  } catch {
+    return () => {}
+  }
+
+  if (!container.isConnected) {
+    return () => {}
+  }
+
+  let renderer: import('three').WebGLRenderer
 
   try {
-    renderer = new THREE.WebGLRenderer({
+    renderer = new three.WebGLRenderer({
       alpha: true,
       antialias: false,
       powerPreference: 'low-power',
@@ -32,9 +44,9 @@ function createLoadingScene() {
     return () => {}
   }
 
-  const scene = new THREE.Scene()
+  const scene = new three.Scene()
 
-  const camera = new THREE.PerspectiveCamera(
+  const camera = new three.PerspectiveCamera(
     38,
     1,
     0.1,
@@ -55,15 +67,15 @@ function createLoadingScene() {
 
   renderer.setClearColor(0x000000, 0)
 
-  renderer.outputColorSpace = THREE.SRGBColorSpace
-  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.outputColorSpace = three.SRGBColorSpace
+  renderer.toneMapping = three.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.15
 
   container.appendChild(renderer.domElement)
 
   // Materials
 
-  const goldMaterial = new THREE.MeshPhysicalMaterial({
+  const goldMaterial = new three.MeshPhysicalMaterial({
     color: 0xd9b45b,
     metalness: 0.88,
     roughness: 0.2,
@@ -71,13 +83,13 @@ function createLoadingScene() {
     clearcoatRoughness: 0.2,
   })
 
-  const brightGoldMaterial = new THREE.MeshStandardMaterial({
+  const brightGoldMaterial = new three.MeshStandardMaterial({
     color: 0xf0d48a,
     metalness: 0.9,
     roughness: 0.18,
   })
 
-  const darkGoldMaterial = new THREE.MeshStandardMaterial({
+  const darkGoldMaterial = new three.MeshStandardMaterial({
     color: 0x8d682b,
     metalness: 0.9,
     roughness: 0.3,
@@ -85,32 +97,32 @@ function createLoadingScene() {
 
   // Main chess king
 
-  const chessPiece = new THREE.Group()
+  const chessPiece = new three.Group()
 
   const kingProfile = [
-    new THREE.Vector2(0.00, -0.75),
-    new THREE.Vector2(0.34, -0.75),
-    new THREE.Vector2(0.43, -0.60),
-    new THREE.Vector2(0.36, -0.48),
-    new THREE.Vector2(0.22, -0.34),
-    new THREE.Vector2(0.17, -0.12),
-    new THREE.Vector2(0.26, 0.12),
-    new THREE.Vector2(0.22, 0.30),
-    new THREE.Vector2(0.14, 0.43),
-    new THREE.Vector2(0.14, 0.55),
-    new THREE.Vector2(0.25, 0.55),
-    new THREE.Vector2(0.25, 0.65),
-    new THREE.Vector2(0.13, 0.65),
-    new THREE.Vector2(0.13, 0.78),
-    new THREE.Vector2(0.00, 0.78),
+    new three.Vector2(0.00, -0.75),
+    new three.Vector2(0.34, -0.75),
+    new three.Vector2(0.43, -0.60),
+    new three.Vector2(0.36, -0.48),
+    new three.Vector2(0.22, -0.34),
+    new three.Vector2(0.17, -0.12),
+    new three.Vector2(0.26, 0.12),
+    new three.Vector2(0.22, 0.30),
+    new three.Vector2(0.14, 0.43),
+    new three.Vector2(0.14, 0.55),
+    new three.Vector2(0.25, 0.55),
+    new three.Vector2(0.25, 0.65),
+    new three.Vector2(0.13, 0.65),
+    new three.Vector2(0.13, 0.78),
+    new three.Vector2(0.00, 0.78),
   ]
 
-  const kingGeometry = new THREE.LatheGeometry(
+  const kingGeometry = new three.LatheGeometry(
     kingProfile,
     48,
   )
 
-  const king = new THREE.Mesh(
+  const king = new three.Mesh(
     kingGeometry,
     goldMaterial,
   )
@@ -119,15 +131,15 @@ function createLoadingScene() {
 
   // King cross
 
-  const verticalCross = new THREE.Mesh(
-    new THREE.BoxGeometry(0.075, 0.29, 0.075),
+  const verticalCross = new three.Mesh(
+    new three.BoxGeometry(0.075, 0.29, 0.075),
     brightGoldMaterial,
   )
 
   verticalCross.position.y = 0.91
 
-  const horizontalCross = new THREE.Mesh(
-    new THREE.BoxGeometry(0.25, 0.075, 0.075),
+  const horizontalCross = new three.Mesh(
+    new three.BoxGeometry(0.25, 0.075, 0.075),
     brightGoldMaterial,
   )
 
@@ -138,8 +150,8 @@ function createLoadingScene() {
 
   // Decorative crown detail
 
-  const crownRing = new THREE.Mesh(
-    new THREE.TorusGeometry(0.145, 0.018, 8, 40),
+  const crownRing = new three.Mesh(
+    new three.TorusGeometry(0.145, 0.018, 8, 40),
     brightGoldMaterial,
   )
 
@@ -150,8 +162,8 @@ function createLoadingScene() {
 
   // King pedestal
 
-  const pedestalBase = new THREE.Mesh(
-    new THREE.CylinderGeometry(
+  const pedestalBase = new three.Mesh(
+    new three.CylinderGeometry(
       0.43,
       0.48,
       0.12,
@@ -162,8 +174,8 @@ function createLoadingScene() {
 
   pedestalBase.position.y = -0.79
 
-  const pedestalTop = new THREE.Mesh(
-    new THREE.CylinderGeometry(
+  const pedestalTop = new three.Mesh(
+    new three.CylinderGeometry(
       0.32,
       0.39,
       0.10,
@@ -179,10 +191,10 @@ function createLoadingScene() {
 
   // Orbital rings
 
-  const orbitalSystem = new THREE.Group()
+  const orbitalSystem = new three.Group()
 
-  const outerRing = new THREE.Mesh(
-    new THREE.TorusGeometry(
+  const outerRing = new three.Mesh(
+    new three.TorusGeometry(
       1.38,
       0.012,
       8,
@@ -194,8 +206,8 @@ function createLoadingScene() {
   outerRing.rotation.x = Math.PI / 2.5
   outerRing.rotation.y = Math.PI / 5
 
-  const middleRing = new THREE.Mesh(
-    new THREE.TorusGeometry(
+  const middleRing = new three.Mesh(
+    new three.TorusGeometry(
       1.17,
       0.009,
       8,
@@ -207,8 +219,8 @@ function createLoadingScene() {
   middleRing.rotation.x = Math.PI / 2
   middleRing.rotation.y = -Math.PI / 3
 
-  const innerRing = new THREE.Mesh(
-    new THREE.TorusGeometry(
+  const innerRing = new three.Mesh(
+    new three.TorusGeometry(
       0.98,
       0.007,
       8,
@@ -226,18 +238,18 @@ function createLoadingScene() {
 
   // Small orbital accents
 
-  const accentGeometry = new THREE.SphereGeometry(
+  const accentGeometry = new three.SphereGeometry(
     0.035,
     12,
     12,
   )
 
-  const accentOne = new THREE.Mesh(
+  const accentOne = new three.Mesh(
     accentGeometry,
     brightGoldMaterial,
   )
 
-  const accentTwo = new THREE.Mesh(
+  const accentTwo = new three.Mesh(
     accentGeometry,
     brightGoldMaterial,
   )
@@ -276,17 +288,17 @@ function createLoadingScene() {
       0.15 + Math.random() * 0.35
   }
 
-  const particleGeometry = new THREE.BufferGeometry()
+  const particleGeometry = new three.BufferGeometry()
 
   particleGeometry.setAttribute(
     'position',
-    new THREE.BufferAttribute(
+    new three.BufferAttribute(
       particlePositions,
       3,
     ),
   )
 
-  const particleMaterial = new THREE.PointsMaterial({
+  const particleMaterial = new three.PointsMaterial({
     color: 0xd9b45b,
     size: 0.025,
     transparent: true,
@@ -295,7 +307,7 @@ function createLoadingScene() {
     depthWrite: false,
   })
 
-  const particles = new THREE.Points(
+  const particles = new three.Points(
     particleGeometry,
     particleMaterial,
   )
@@ -304,12 +316,12 @@ function createLoadingScene() {
 
   // Lighting
 
-  const ambientLight = new THREE.AmbientLight(
+  const ambientLight = new three.AmbientLight(
     0xffffff,
     1.15,
   )
 
-  const mainGoldLight = new THREE.PointLight(
+  const mainGoldLight = new three.PointLight(
     0xf0d48a,
     3.2,
     12,
@@ -317,7 +329,7 @@ function createLoadingScene() {
 
   mainGoldLight.position.set(2.5, 2.5, 3)
 
-  const secondaryGoldLight = new THREE.PointLight(
+  const secondaryGoldLight = new three.PointLight(
     0x9b702d,
     2,
     10,
@@ -325,7 +337,7 @@ function createLoadingScene() {
 
   secondaryGoldLight.position.set(-2.5, -1.5, 2)
 
-  const rimLight = new THREE.PointLight(
+  const rimLight = new three.PointLight(
     0x8f1823,
     1.4,
     8,
@@ -367,7 +379,7 @@ function createLoadingScene() {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  const clock = new THREE.Clock()
+  const clock = new three.Clock()
 
   let animationFrame = 0
   let active = true
@@ -393,7 +405,7 @@ function createLoadingScene() {
     particles.rotation.y += delta * 0.025
 
     const positions = particleGeometry.attributes
-      .position as THREE.BufferAttribute
+      .position as three.BufferAttribute
 
     for (let i = 0; i < particleCount; i++) {
       const index = i * 3 + 1
@@ -430,7 +442,7 @@ function createLoadingScene() {
     resizeObserver?.disconnect()
 
     scene.traverse((object) => {
-      if (object instanceof THREE.Mesh) {
+      if (object instanceof three.Mesh) {
         object.geometry.dispose()
 
         const materials = Array.isArray(object.material)
@@ -451,37 +463,9 @@ function createLoadingScene() {
   }
 }
 
-// Artificial loading duration
-
-function getLoadingDurationSeconds() {
-  const storageKey = 'checkmaitrex-loading-attempt'
-
-  try {
-    const previousAttempt = Number(
-      window.localStorage.getItem(storageKey) || '0',
-    )
-
-    const attempt = Number.isFinite(previousAttempt)
-      ? Math.max(0, Math.floor(previousAttempt)) + 1
-      : 1
-
-    window.localStorage.setItem(
-      storageKey,
-      String(attempt),
-    )
-
-    if (attempt <= 10) {
-      return attempt
-    }
-
-    return Math.floor(Math.random() * 10) + 1
-  } catch {
-    return 1
-  }
-}
-
+// Keep the branded intro brief and consistent on every device.
 const stopLoadingScene = createLoadingScene()
-const loadingDuration = getLoadingDurationSeconds()
+const loadingDuration = 0.65
 
 // Startup application
 
@@ -494,7 +478,7 @@ function StartupApp() {
 
       const cleanupTimer = window.setTimeout(() => {
         loader?.remove()
-        stopLoadingScene()
+        void stopLoadingScene.then((cleanup) => cleanup())
       }, 650)
 
       return () => {
