@@ -284,11 +284,11 @@ function QRPreview({ onClose }: { onClose: () => void }) {
 }
 
 const activitySamples = [
-  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Just now', sortOrder: 5 },
-  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Earlier today', sortOrder: 4 },
-  { id: 'achievement-1', category: 'Achievements', title: 'Earned First Victory', detail: 'Achievement unlocked', time: 'Yesterday', sortOrder: 3 },
+  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Sample · Today', sortOrder: 5 },
+  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Sample · Today', sortOrder: 4 },
+  { id: 'achievement-1', category: 'Achievements', title: 'Earned First Victory', detail: 'Achievement unlocked', time: 'Sample · Previous day', sortOrder: 3 },
   { id: 'lesson-1', category: 'Learning', title: 'Reviewed Opening Principles', detail: 'Lesson activity', time: 'Yesterday', sortOrder: 2 },
-  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity', time: '2 days ago', sortOrder: 1 },
+  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity', time: 'Sample · Earlier', sortOrder: 1 },
 ]
 
 function ActivityTimeline() {
@@ -696,7 +696,7 @@ function ProfilePage() {
           <div role="tabpanel" id="cx-profile-panel-overview" aria-labelledby="cx-profile-tab-overview" tabIndex={0}>
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
-                <div><h2>Player Overview</h2><p className="cx-profile-preview-note">Your at-a-glance playing record and profile snapshot.</p></div>
+                <div><h2>Player Overview</h2><p className="cx-profile-preview-note">A quick snapshot of the illustrative player stats shown in this frontend preview.</p></div>
                 <CircleUserRound size={19} aria-hidden="true" />
               </div>
               <div className="cx-profile-stat-summary">
@@ -721,7 +721,7 @@ function ProfilePage() {
                   <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Games')}>View Games <ChevronRight size={15} /></button>
                 </article>
                 <article className="cx-profile-chart-card">
-                  <div><Activity size={18} /><strong>Latest Milestone</strong></div>
+                  <div><Activity size={18} /><strong>Activity Pulse</strong></div>
                   <p>Follow your five latest chess-related actions in the activity timeline, separately from match results and achievements.</p>
                   <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Activity')}>View Activity <ChevronRight size={15} /></button>
                 </article>
@@ -813,12 +813,7 @@ function ProfilePage() {
                 </article>
               ))}
             </div>
-            <div className="cx-profile-stat-summary">
-              <span><strong>{totalGames}</strong> Games</span>
-              <span><strong>{wins}</strong> Wins</span>
-              <span><strong>{losses}</strong> Losses</span>
-              <span><strong>{draws}</strong> Draws</span>
-            </div>
+
           </section>
         )}
 
