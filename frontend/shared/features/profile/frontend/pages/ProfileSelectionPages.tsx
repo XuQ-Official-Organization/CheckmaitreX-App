@@ -219,10 +219,25 @@ export function CountrySelectionPage() {
     readCurrentProfileSelection('country', 'PH')
   )
 
-  const displayNames = useMemo(
-    () => new Intl.DisplayNames(['en'], { type: 'region' }),
-    []
-  )
+  const displayNames = useMemo(() => {
+    try {
+      return new Intl.DisplayNames(['en'], { type: 'region' })
+    } catch {
+      const fallbackNames: Record<string, string> = {
+        AU: 'Australia',
+        CA: 'Canada',
+        GB: 'United Kingdom',
+        IN: 'India',
+        JP: 'Japan',
+        PH: 'Philippines',
+        SG: 'Singapore',
+        US: 'United States',
+      }
+      return {
+        of: (code: string) => fallbackNames[code] || code,
+      }
+    }
+  }, [])
 
   const countries = useMemo(() => {
     return countryCodes
