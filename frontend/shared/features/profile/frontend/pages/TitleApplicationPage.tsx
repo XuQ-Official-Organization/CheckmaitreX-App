@@ -89,7 +89,7 @@ export default function TitleApplicationPage() {
         <button onClick={() => navigate('/profile/edit')}>
           <ArrowLeft size={20} />
         </button>
-        <h1>Title Application</h1>
+        <h1>Chess Title Application</h1>
         <span />
       </header>
 
@@ -99,9 +99,9 @@ export default function TitleApplicationPage() {
             <Award size={26} />
           </div>
           <div>
-            <small>CHECKMAÎTRÉX CHESS CLUB</small>
-            <h2>Official Player Titles</h2>
-            <p>Apply for your official chess title.</p>
+            <small>PLAYER CREDENTIALS</small>
+            <h2>Recognized Chess Titles</h2>
+            <p>Submit a record of a title awarded by a recognized chess authority.</p>
           </div>
         </section>
 
@@ -217,19 +217,18 @@ export default function TitleApplicationPage() {
           <h3>{selected?.[0] || '—'}</h3>
           <strong>{selected?.[1] || 'No title selected'}</strong>
           <p>{category}</p>
-          <p>Only approved titles will appear on your public profile.</p>
+          <p>A title should only be displayed publicly after it has been independently verified.</p>
         </section>
 
         {message && <p className="cx-title-message">{message}</p>}
 
         <button className="cx-title-submit" onClick={saveDraft}>
           <FileText size={17} />
-          Save Application Draft
+          Save Draft
         </button>
 
         <p className="cx-title-note">
-          Frontend only. This saves a local draft and proof filename.
-          No document is uploaded and no administrator receives it yet.
+          Your draft is saved on this device only. The proof file is not uploaded or submitted for review.
         </p>
       </main>
     </div>
