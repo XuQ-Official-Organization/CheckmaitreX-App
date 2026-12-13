@@ -307,9 +307,13 @@ export default function EditProfilePage() {
         ? 'PH'
         : profile.country,
     borders: profile.borders || 'Default Gold',
-  chessIdentity: profile.chessIdentity || '',
-  personalMotto: profile.personalMotto || '',
-  profileVisibility: profile.profileVisibility || 'Public',
+    chessIdentity: profile.chessIdentity || '',
+    personalMotto: profile.personalMotto || '',
+    profileVisibility: ['Public', 'Friends Only', 'Private'].includes(
+      profile.profileVisibility
+    )
+      ? profile.profileVisibility
+      : 'Public',
   })
 
   const [original] = useState<ProfileData>(() =>
@@ -681,19 +685,19 @@ const hasChanges =
         return
       }
 
-      context.drawImage(
-        image,
-        sourceX,
-        sourceY,
-        cropWidth,
-        cropHeight,
-        0,
-        0,
-        outputWidth,
-        outputHeight
-      )
-
       try {
+        context.drawImage(
+          image,
+          sourceX,
+          sourceY,
+          cropWidth,
+          cropHeight,
+          0,
+          0,
+          outputWidth,
+          outputHeight
+        )
+
         const croppedImage = canvas.toDataURL('image/jpeg', 0.9)
 
         if (cropMode === 'cover') {
