@@ -158,8 +158,12 @@ export function FlairSelectionPage() {
   )
 
   const chooseFlair = (value: string) => {
-    localStorage.setItem('cx-profile-flair', value)
-    navigate('/profile/edit')
+    try {
+      localStorage.setItem('cx-profile-flair', value)
+      navigate('/profile/edit')
+    } catch {
+      window.alert('Unable to save this selection. Please check your browser storage settings and try again.')
+    }
   }
 
   return (
@@ -238,8 +242,12 @@ export function CountrySelectionPage() {
   )
 
   const chooseCountry = (code: string) => {
-    localStorage.setItem('cx-profile-country', code)
-    navigate('/profile/edit')
+    try {
+      localStorage.setItem('cx-profile-country', code)
+      navigate('/profile/edit')
+    } catch {
+      window.alert('Unable to save this selection. Please check your browser storage settings and try again.')
+    }
   }
 
   return (
