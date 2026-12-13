@@ -253,7 +253,18 @@ function readProfileDraft(): Partial<ProfileData> {
       return {}
     }
 
-    return parsed as Partial<ProfileData>
+    const candidate = parsed as Record<string, unknown>
+    const allowedKeys: (keyof ProfileData)[] = [
+      'accountName', 'username', 'firstName', 'lastName', 'country',
+      'location', 'bio', 'profilePhoto', 'flair', 'borders', 'coverPhoto',
+      'chessIdentity', 'personalMotto', 'profileVisibility',
+    ]
+
+    return Object.fromEntries(
+      allowedKeys
+        .filter((key) => typeof candidate[key] === 'string')
+        .map((key) => [key, candidate[key]])
+    ) as Partial<ProfileData>
   } catch {
     return {}
   }
@@ -406,6 +417,61 @@ const [privacy, setPrivacy] =
       window.scrollTo(0, scrollY)
     }
   }, [cropSource])
+
+  useEffect(() => {
+    if (!cropSource && !preview) return
+
+    const previousFocus = document.activeElement as HTMLElement | null
+    const dialog = document.querySelector<HTMLElement>(
+      cropSource
+        ? '.cx-profile-crop-modal'
+        : '.cx-profile-preview-modal'
+    )
+    if (!dialog) return
+
+    const focusableSelector =
+      'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+    const getFocusable = () =>
+      Array.from(dialog.querySelectorAll<HTMLElement>(focusableSelector))
+        .filter((element) => element.getAttribute('aria-hidden') !== 'true')
+
+    if (!dialog.hasAttribute('tabindex')) dialog.setAttribute('tabindex', '-1')
+    ;(getFocusable()[0] || dialog).focus()
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        if (cropSource) setCropSource('')
+        else setPreview(false)
+        return
+      }
+
+      if (event.key !== 'Tab') return
+      const focusable = getFocusable()
+      if (!focusable.length) {
+        event.preventDefault()
+        dialog.focus()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      previousFocus?.focus()
+    }
+  }, [cropSource, preview])
+
   const usernameChangedAt = readTimestamp('cx-username-changed-at')
   const countryChangedAt = readTimestamp('cx-country-changed-at')
 
