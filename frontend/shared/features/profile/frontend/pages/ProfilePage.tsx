@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
+  Activity,
+  BookOpen,
+  Users,
   CalendarDays,
   Camera,
   Check,
@@ -277,6 +280,71 @@ function QRPreview({ onClose }: { onClose: () => void }) {
         </button>
       </section>
     </div>
+  )
+}
+
+const activitySamples = [
+  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Example entry' },
+  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Example entry' },
+  { id: 'achievement-1', category: 'Achievements', title: 'First Victory', detail: 'Achievement showcase example', time: 'Example entry' },
+  { id: 'lesson-1', category: 'Learning', title: 'Reviewed Opening Principles', detail: 'Lesson activity example', time: 'Example entry' },
+  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity example', time: 'Example entry' },
+]
+
+function ActivityTimeline() {
+  const [filter, setFilter] = useState('All')
+  const [showAll, setShowAll] = useState(false)
+  const filters = ['All', 'Games', 'Learning', 'Achievements', 'Community']
+  const visible = activitySamples.filter((item) => filter === 'All' || item.category === filter)
+  const displayed = showAll ? visible : visible.slice(0, 3)
+  const iconFor = (category: string) => {
+    if (category === 'Games') return <Gamepad2 size={17} />
+    if (category === 'Learning') return <BookOpen size={17} />
+    if (category === 'Achievements') return <Trophy size={17} />
+    return <Users size={17} />
+  }
+  return (
+    <section className="cx-profile-section" aria-labelledby="cx-profile-activity-title">
+      <div className="cx-profile-section-heading">
+        <div>
+          <h2 id="cx-profile-activity-title">Activity</h2>
+          <small style={{ color: 'var(--cx-muted)' }}>A timeline of games, learning, achievements, and community</small>
+        </div>
+        <Activity size={19} color="var(--cx-gold)" />
+      </div>
+      <div className="cx-profile-chart-card">
+        <p style={{ marginTop: 0 }}>Explore the different types of player activity.</p>
+        <div role="group" aria-label="Filter activity" style={{ display: 'flex', flexWrap: 'wrap', gap: 7, marginBottom: 12 }}>
+          {filters.map((value) => (
+            <button key={value} type="button"
+              className={'cx-profile-secondary-button ' + (filter === value ? 'active' : '')}
+              aria-pressed={filter === value}
+              onClick={() => { setFilter(value); setShowAll(false) }}>
+              {value}
+            </button>
+          ))}
+        </div>
+        {displayed.length > 0 ? (
+          <ol aria-label="Activity timeline" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            {displayed.map((item) => (
+              <li key={item.id} style={{ display: 'flex', alignItems: 'flex-start', gap: 11, padding: '13px 0', borderTop: '1px solid var(--cx-border)' }}>
+                <span style={{ width: 34, height: 34, flex: '0 0 34px', display: 'grid', placeItems: 'center', borderRadius: 10, color: 'var(--cx-gold)', background: 'var(--cx-surface-2)' }}>{iconFor(item.category)}</span>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>{item.title}</strong>
+                  <span style={{ display: 'block', marginTop: 4, color: 'var(--cx-muted)', fontSize: 10 }}>{item.detail}</span>
+                  <small style={{ display: 'block', marginTop: 5, color: 'var(--cx-muted)', fontSize: 9 }}>{item.time}</small>
+                </span>
+                <span style={{ color: 'var(--cx-muted)', fontSize: 9, flex: '0 0 auto' }}>{item.category}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div className="cx-profile-activity-empty"><Activity size={25} /><strong>No {filter.toLowerCase()} activity in this preview</strong><span>Entries will appear here when activity data is available.</span></div>
+        )}
+        {visible.length > 3 && <button type="button" className="cx-profile-view-all" onClick={() => setShowAll((value) => !value)} aria-expanded={showAll} style={{ marginTop: 10 }}>{showAll ? 'Show Less' : 'View All Activity'} <ChevronRight size={15} /></button>}
+        <small style={{ display: 'block', marginTop: 12, color: 'var(--cx-muted)' }}>Illustrative frontend examples only · Not real account activity</small>
+      </div>
+    </section>
   )
 }
 
@@ -685,6 +753,8 @@ function ProfilePage() {
 
             </section>
 
+            <ActivityTimeline />
+
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
                 <h2>Recent Games</h2>
@@ -839,14 +909,9 @@ function ProfilePage() {
         )}
 
         {activeTab === 'Activity' && (
-          <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-activity" aria-labelledby="cx-profile-tab-activity" tabIndex={0}>
-            <h2>Recent Activity</h2>
-            <div className="cx-profile-activity-empty">
-              <Gamepad2 size={28} />
-              <strong>No recent activity yet</strong>
-              <span>Completed games, puzzles, and lessons will appear here.</span>
-            </div>
-          </section>
+          <div role="tabpanel" id="cx-profile-panel-activity" aria-labelledby="cx-profile-tab-activity" tabIndex={0}>
+            <ActivityTimeline />
+          </div>
         )}
       </main>
       {showQR && <QRPreview onClose={() => setShowQR(false)} />}
