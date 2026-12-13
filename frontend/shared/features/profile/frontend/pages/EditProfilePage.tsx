@@ -355,34 +355,7 @@ const [privacy, setPrivacy] =
   )
 
   const [cropSource, setCropSource] = useState('')
-  const [cropZoom, setCropZoom] = useState(1)
-  const [cropX, setCropX] = useState(50)
-  const [cropY, setCropY] = useState(50)
   const [cropMode, setCropMode] = useState<'photo' | 'cover'>('photo')
-  const [cropImageSize, setCropImageSize] = useState({
-    width: 0,
-    height: 0,
-  })
-
-  const cropAspectRatio = cropMode === 'cover' ? 3 : 1
-
-  const cropBaseWidth = cropImageSize.width
-    ? Math.min(
-        cropImageSize.width,
-        cropImageSize.height * cropAspectRatio
-      )
-    : 0
-
-  const cropBaseHeight = cropBaseWidth / cropAspectRatio
-
-  const cropPreviewWidth = cropBaseWidth / cropZoom
-  const cropPreviewHeight = cropBaseHeight / cropZoom
-
-  const cropSourceX =
-    (cropImageSize.width - cropPreviewWidth) * (cropX / 100)
-
-  const cropSourceY =
-    (cropImageSize.height - cropPreviewHeight) * (cropY / 100)
   useEffect(() => {
     if (!cropSource) return
 
@@ -610,11 +583,7 @@ const hasChanges =
         }
 
         setCropMode(mode)
-        setCropImageSize({ width: naturalWidth, height: naturalHeight })
         setCropSource(reader.result as string)
-        setCropZoom(1)
-        setCropX(50)
-        setCropY(50)
       }
       image.onerror = () => alert('This image could not be decoded. Please choose another file.')
       image.src = reader.result
@@ -651,26 +620,29 @@ const hasChanges =
     image.onload = () => {
       const outputWidth = cropMode === 'cover' ? 1200 : 512
       const outputHeight = cropMode === 'cover' ? 400 : 512
-      const aspectRatio = outputWidth / outputHeight
+      const targetRatio = outputWidth / outputHeight
+      const sourceRatio = image.naturalWidth / image.naturalHeight
 
-      let cropWidth = Math.min(
-        image.naturalWidth,
-        image.naturalHeight * aspectRatio
-      )
+      let sourceX = 0
+      let sourceY = 0
+      let sourceWidth = image.naturalWidth
+      let sourceHeight = image.naturalHeight
 
-      let cropHeight = cropWidth / aspectRatio
+      // Simple automatic center crop: no sliders or manual alignment needed.
+      if (sourceRatio > targetRatio) {
+        sourceWidth = image.naturalHeight * targetRatio
+        sourceX = (image.naturalWidth - sourceWidth) / 2
+      } else {
+        sourceHeight = image.naturalWidth / targetRatio
+        sourceY = (image.naturalHeight - sourceHeight) / 2
+      }
 
-      cropWidth /= cropZoom
-      cropHeight /= cropZoom
-
-      const maxX = image.naturalWidth - cropWidth
-      const maxY = image.naturalHeight - cropHeight
-
-      const sourceX = maxX * (cropX / 100)
-      const sourceY = maxY * (cropY / 100)
-
-      if (![sourceX, sourceY, cropWidth, cropHeight].every(Number.isFinite) || cropWidth <= 0 || cropHeight <= 0) {
-        alert('Unable to calculate this crop. Please adjust the image and try again.')
+      if (
+        ![sourceX, sourceY, sourceWidth, sourceHeight].every(Number.isFinite) ||
+        sourceWidth <= 0 ||
+        sourceHeight <= 0
+      ) {
+        alert('Unable to prepare this image. Please choose another file.')
         return
       }
 
@@ -679,7 +651,6 @@ const hasChanges =
       canvas.height = outputHeight
 
       const context = canvas.getContext('2d')
-
       if (!context) {
         alert('Unable to process this image.')
         return
@@ -690,8 +661,8 @@ const hasChanges =
           image,
           sourceX,
           sourceY,
-          cropWidth,
-          cropHeight,
+          sourceWidth,
+          sourceHeight,
           0,
           0,
           outputWidth,
@@ -699,13 +670,7 @@ const hasChanges =
         )
 
         const croppedImage = canvas.toDataURL('image/jpeg', 0.9)
-
-        if (cropMode === 'cover') {
-          update('coverPhoto', croppedImage)
-        } else {
-          update('profilePhoto', croppedImage)
-        }
-
+        update(cropMode === 'cover' ? 'coverPhoto' : 'profilePhoto', croppedImage)
         setCropSource('')
       } catch {
         alert('Unable to process this image. Please choose another file.')
@@ -717,11 +682,6 @@ const hasChanges =
     }
 
     image.src = cropSource
-  }
-
-   const removePhoto = () => {
-    update('profilePhoto', '')
-    update('profileAvatar', '')
   }
 
   const removeCover = () => {
@@ -1324,72 +1284,19 @@ const hasChanges =
                     ? 'Cover crop preview'
                     : 'Profile photo crop preview'
                 }
-                onLoad={(event) => {
-                  setCropImageSize({
-                    width: event.currentTarget.naturalWidth,
-                    height: event.currentTarget.naturalHeight,
-                  })
-                }}
                 style={{
-                  position: 'absolute',
-                  width: cropPreviewWidth
-                    ? `${(cropImageSize.width / cropPreviewWidth) * 100}%`
-                    : '100%',
-                  height: cropPreviewHeight
-                    ? `${(cropImageSize.height / cropPreviewHeight) * 100}%`
-                    : '100%',
-                  left: cropPreviewWidth
-                    ? `${-(cropSourceX / cropPreviewWidth) * 100}%`
-                    : '0',
-                  top: cropPreviewHeight
-                    ? `${-(cropSourceY / cropPreviewHeight) * 100}%`
-                    : '0',
-                  maxWidth: 'none',
-                  maxHeight: 'none',
-                  objectFit: 'fill',
+                  display: 'block',
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'center',
                 }}
               />
             </div>
 
-            <label className="cx-profile-crop-control">
-              Zoom
-              <input
-                type="range"
-                min="1"
-                max="3"
-                step="0.05"
-                value={cropZoom}
-                onChange={(event) =>
-                  setCropZoom(Number(event.target.value))
-                }
-              />
-            </label>
-
-            <label className="cx-profile-crop-control">
-              Horizontal Position
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={cropX}
-                onChange={(event) =>
-                  setCropX(Number(event.target.value))
-                }
-              />
-            </label>
-
-            <label className="cx-profile-crop-control">
-              Vertical Position
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={cropY}
-                onChange={(event) =>
-                  setCropY(Number(event.target.value))
-                }
-              />
-            </label>
+            <p className="cx-profile-crop-auto-hint">
+              Your image is automatically centered and fitted to the {cropMode === 'cover' ? 'wide cover' : 'circular profile'} frame.
+            </p>
 
             <div className="cx-profile-crop-actions">
               <button
