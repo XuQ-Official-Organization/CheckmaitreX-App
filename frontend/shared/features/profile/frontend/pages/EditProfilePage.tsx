@@ -209,8 +209,12 @@ function safeStorageGet(storage: Storage, key: string): string | null {
 }
 
 function readTimestamp(key: string): number {
-  const value = Number(safeStorageGet(localStorage, key) || 0)
-  return Number.isFinite(value) && value > 0 ? value : 0
+  try {
+    const value = Number(window.localStorage.getItem(key) || 0)
+    return Number.isFinite(value) && value > 0 ? value : 0
+  } catch {
+    return 0
+  }
 }
 
 function readProfile(): ProfileData {
@@ -226,7 +230,7 @@ function readProfile(): ProfileData {
     const candidate = parsed as Partial<ProfileData>
     const stringKeys: (keyof ProfileData)[] = [
       'accountName', 'username', 'firstName', 'lastName', 'country',
-      'location', 'bio', 'profilePhoto', 'flair', 'borders', 'coverPhoto',
+      'location', 'bio', 'profilePhoto', 'profileAvatar', 'flair', 'borders', 'coverPhoto',
       'chessIdentity', 'personalMotto', 'profileVisibility',
     ]
 
@@ -256,7 +260,7 @@ function readProfileDraft(): Partial<ProfileData> {
     const candidate = parsed as Record<string, unknown>
     const allowedKeys: (keyof ProfileData)[] = [
       'accountName', 'username', 'firstName', 'lastName', 'country',
-      'location', 'bio', 'profilePhoto', 'flair', 'borders', 'coverPhoto',
+      'location', 'bio', 'profilePhoto', 'profileAvatar', 'flair', 'borders', 'coverPhoto',
       'chessIdentity', 'personalMotto', 'profileVisibility',
     ]
 
@@ -729,6 +733,11 @@ const hasChanges =
     const bio = form.bio.slice(0, 20)
     const chessIdentity = form.chessIdentity.trim()
     const personalMotto = form.personalMotto.trim()
+
+    if (!username) {
+      alert('Please enter a username before saving.')
+      return
+    }
 
     if (username.length > 15) {
       alert('Username must not exceed 15 characters.')
