@@ -3,9 +3,9 @@ import type { WatchItem } from '../types/watch'
 export const videos: WatchItem[] = [
   {
     id: 1,
-    title: 'Inside the CheckmaîtréX App',
+    title: 'Inside the CheckmaîtréX Chess Club',
     description:
-      'Explore the chess platform and the features behind every move.',
+      'Discover the club, its community, and the passion behind every move.',
     category: 'Premieres',
     duration: '08:42',
     views: '2.4K',
