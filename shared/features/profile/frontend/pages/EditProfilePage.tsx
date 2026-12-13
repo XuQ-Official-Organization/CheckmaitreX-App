@@ -991,20 +991,21 @@ const hasChanges =
         </section>
         <button
           type="button"
-          className="cx-edit-profile-row cx-edit-select-row"
+          className="cx-edit-profile-row cx-edit-select-row cx-edit-title-row"
           onClick={() => navigate('/profile/title-application')}
         >
-          <span className="cx-edit-row-label">
-            Title
+          <span className="cx-edit-row-label cx-edit-title-label">
+            <span className="cx-edit-title-icon"><Medal size={17} /></span>
+            <span>Title</span>
           </span>
 
           <span className="cx-edit-row-value">
-            <span>Title Application</span>
+            <span>Chess Title Application</span>
             <ChevronRight size={17} />
           </span>
 
           <span className="cx-edit-field-hint">
-            Apply for an official chess title
+            Add an officially awarded chess title to your player profile.
           </span>
         </button>
 
