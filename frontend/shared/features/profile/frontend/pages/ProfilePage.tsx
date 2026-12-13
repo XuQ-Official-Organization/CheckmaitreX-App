@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
+  Activity,
   BookOpen,
   Users,
   CalendarDays,
@@ -743,7 +744,13 @@ function ProfilePage() {
 
             </section>
 
-            <ActivityTimeline />
+            <section className="cx-profile-section">
+              <div className="cx-profile-section-heading">
+                <h2>Latest Activity</h2>
+                <Activity size={19} aria-hidden="true" />
+              </div>
+              <ActivityTimeline />
+            </section>
 
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
