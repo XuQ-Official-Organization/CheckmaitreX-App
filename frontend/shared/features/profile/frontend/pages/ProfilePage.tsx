@@ -565,6 +565,7 @@ function ProfilePage() {
     </div>
     <small>Sample chart preview · No live rating data</small>
   </article>
+</div>
             
             </section>
 
