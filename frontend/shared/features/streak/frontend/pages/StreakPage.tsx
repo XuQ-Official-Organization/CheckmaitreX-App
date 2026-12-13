@@ -53,7 +53,7 @@ function StreakPage() {
 
   const handleShare = async () => {
     const shareText =
-      `I currently have ${currentStreak} XStreaks on CheckmaîtréX App!`
+      `I currently have ${currentStreak} XStreaks on CheckmaîtréX Chess Club!`
 
     try {
       if (navigator.share) {
