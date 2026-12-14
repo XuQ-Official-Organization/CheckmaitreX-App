@@ -2988,6 +2988,306 @@
       "text": "The Dutch Defence begins with 1.d4 f5, offering an unbalanced, fighting game.",
       "sourceTitle": "Dutch Defence — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_Defence"
+    },
+    {
+      "id": "fact-499",
+      "text": "The Benko Gambit offers pawns for long-term pressure on the queenside.",
+      "sourceTitle": "Benko Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Benko_Gambit"
+    },
+    {
+      "id": "fact-500",
+      "text": "The Budapest Gambit begins with 1.d4 Nf6 2.c4 e5, offering early counterplay.",
+      "sourceTitle": "Budapest Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+    },
+    {
+      "id": "fact-501",
+      "text": "The King’s Indian Attack is a flexible system for White against many defences.",
+      "sourceTitle": "King’s Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-502",
+      "text": "The Torre Attack begins with 1.d4 Nf6 2.Nf3 e6 3.Bg5.",
+      "sourceTitle": "Torre Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Torre_Attack"
+    },
+    {
+      "id": "fact-503",
+      "text": "The Colle System is a solid queen’s pawn opening with a typical pawn structure.",
+      "sourceTitle": "Colle System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Colle_System"
+    },
+    {
+      "id": "fact-504",
+      "text": "The Stonewall Attack is a system opening with a characteristic pawn formation.",
+      "sourceTitle": "Stonewall Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stonewall_Attack"
+    },
+    {
+      "id": "fact-505",
+      "text": "The Trompowsky Attack begins with 1.d4 Nf6 2.Bg5, an offbeat queen’s pawn try.",
+      "sourceTitle": "Trompowsky Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+    },
+    {
+      "id": "fact-506",
+      "text": "The London System can be reached by move order from many different defences.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-507",
+      "text": "The Barcza System begins with 1.Nf3 d5 2.g3, a flexible hypermodern approach.",
+      "sourceTitle": "Barcza System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Barcza_System"
+    },
+    {
+      "id": "fact-508",
+      "text": "The King’s Fianchetto Opening begins with 1.g3, preparing to fianchetto the king’s bishop.",
+      "sourceTitle": "King’s Fianchetto Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Fianchetto_Opening"
+    },
+    {
+      "id": "fact-509",
+      "text": "The Reti Opening can transpose into many other openings depending on Black’s reply.",
+      "sourceTitle": "Réti Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/R%C3%A9ti_Opening"
+    },
+    {
+      "id": "fact-510",
+      "text": "The Sokolsky Opening begins with 1.b4, an unconventional flank opening.",
+      "sourceTitle": "Sokolsky Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sokolsky_Opening"
+    },
+    {
+      "id": "fact-511",
+      "text": "The Grob’s Attack begins with 1.g4, one of the most aggressive first moves for White.",
+      "sourceTitle": "Grob’s Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Grob%27s_Attack"
+    },
+    {
+      "id": "fact-512",
+      "text": "The Bird’s Opening begins with 1.f4, offering attacking chances on the kingside.",
+      "sourceTitle": "Bird’s Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird%27s_Opening"
+    },
+    {
+      "id": "fact-513",
+      "text": "The Dutch Defence’s Stonewall variation creates a solid pawn formation.",
+      "sourceTitle": "Dutch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_Defence"
+    },
+    {
+      "id": "fact-514",
+      "text": "The Benoni Defence begins with 1.d4 Nf6 2.c4 c5, offering counterplay.",
+      "sourceTitle": "Benoni Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Benoni_Defence"
+    },
+    {
+      "id": "fact-515",
+      "text": "The Modern Benoni is a sharp, unbalanced response to 1.d4.",
+      "sourceTitle": "Modern Benoni — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Benoni"
+    },
+    {
+      "id": "fact-516",
+      "text": "The Czech Benoni begins with 1.d4 Nf6 2.c4 c5 3.d5 e5.",
+      "sourceTitle": "Czech Benoni — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Czech_Benoni"
+    },
+    {
+      "id": "fact-517",
+      "text": "The Old Indian Defence begins with 1.d4 Nf6 2.c4 d6, a solid reply.",
+      "sourceTitle": "Old Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Old_Indian_Defence"
+    },
+    {
+      "id": "fact-518",
+      "text": "The Pirc Defence allows White to build a centre and then attacks it.",
+      "sourceTitle": "Pirc Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pirc_Defence"
+    },
+    {
+      "id": "fact-519",
+      "text": "The Modern Defence allows White to occupy the centre and then undermines it.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-520",
+      "text": "The Scandinavian Defence immediately challenges the centre with 1.e4 d5.",
+      "sourceTitle": "Scandinavian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scandinavian_Defence"
+    },
+    {
+      "id": "fact-521",
+      "text": "The Alekhine Defence invites White to advance pawns with 1.e4 Nf6.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-522",
+      "text": "The Nimzowitsch Defence begins with 1.e4 Nc6, an unusual reply.",
+      "sourceTitle": "Nimzowitsch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzowitsch_Defence"
+    },
+    {
+      "id": "fact-523",
+      "text": "The Owen’s Defence begins with 1.e4 b6, a hypermodern flank defence.",
+      "sourceTitle": "Owen’s Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-524",
+      "text": "The Elephant Gambit begins with 1.e4 e5 2.Nf3 d5, an aggressive counter-gambit.",
+      "sourceTitle": "Elephant Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Elephant_Gambit"
+    },
+    {
+      "id": "fact-525",
+      "text": "The Latvian Gambit begins with 1.e4 e5 2.Nf3 f5, a sharp counter-gambit.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-526",
+      "text": "The King’s Gambit Accepted leads to sharp, tactical positions.",
+      "sourceTitle": "King’s Gambit Accepted — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit_Accepted"
+    },
+    {
+      "id": "fact-527",
+      "text": "The King’s Gambit Declined avoids the sharp lines of the accepted gambit.",
+      "sourceTitle": "King’s Gambit Declined — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit_Declined"
+    },
+    {
+      "id": "fact-528",
+      "text": "The Evans Gambit offers the b2-pawn to accelerate White's development and open lines toward the black king.",
+      "sourceTitle": "Evans Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Evans_Gambit"
+    },
+    {
+      "id": "fact-529",
+      "text": "The Danish Gambit offers pawns for rapid development and attack.",
+      "sourceTitle": "Danish Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Danish_Gambit"
+    },
+    {
+      "id": "fact-530",
+      "text": "The Scotch Gambit begins with 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4.",
+      "sourceTitle": "Scotch Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scotch_Game"
+    },
+    {
+      "id": "fact-531",
+      "text": "The Vienna Gambit begins with 1.e4 e5 2.Nc3 Nf6 3.f4.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-532",
+      "text": "The Stanley Gambit is an offbeat try in the Vienna Game.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-533",
+      "text": "The Center Game begins with 1.e4 e5 2.d4, immediately opening the centre.",
+      "sourceTitle": "Center Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Center_Game"
+    },
+    {
+      "id": "fact-534",
+      "text": "The Danish Gambit Accepted leads to wild, tactical play.",
+      "sourceTitle": "Danish Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Danish_Gambit"
+    },
+    {
+      "id": "fact-535",
+      "text": "The Göring Gambit begins with 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.c3.",
+      "sourceTitle": "Göring Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/G%C3%B6ring_Gambit"
+    },
+    {
+      "id": "fact-536",
+      "text": "The Halloween Gambit begins with 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Nxe5.",
+      "sourceTitle": "Halloween Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Halloween_Gambit"
+    },
+    {
+      "id": "fact-537",
+      "text": "The Kieseritzky Gambit is a King’s Gambit variation with 3...h6.",
+      "sourceTitle": "Kieseritzky Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Kieseritzky_Gambit"
+    },
+    {
+      "id": "fact-538",
+      "text": "The Allgaier Gambit is an aggressive King’s Gambit try.",
+      "sourceTitle": "Allgaier Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Allgaier_Gambit"
+    },
+    {
+      "id": "fact-539",
+      "text": "The Muzio Gambit is a piece sacrifice in the King’s Gambit.",
+      "sourceTitle": "Muzio Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Muzio_Gambit"
+    },
+    {
+      "id": "fact-540",
+      "text": "The Ghulam Kassab Gambit is a rare King’s Gambit variation.",
+      "sourceTitle": "Ghulam Kassab Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ghulam_Kassab_Gambit"
+    },
+    {
+      "id": "fact-541",
+      "text": "The Polerio Gambit is an early King’s Gambit variation from the 16th century.",
+      "sourceTitle": "Poldero Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Poldero_Gambit"
+    },
+    {
+      "id": "fact-542",
+      "text": "The Salvio Gambit is an aggressive King’s Gambit line.",
+      "sourceTitle": "Salvio Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Salvio_Gambit"
+    },
+    {
+      "id": "fact-543",
+      "text": "The Cochrane Gambit is a piece sacrifice in the Petroff Defence.",
+      "sourceTitle": "Cochrane Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Cochrane_Gambit"
+    },
+    {
+      "id": "fact-544",
+      "text": "The Ulvestad Variation is a sharp line in the Two Knights Defence.",
+      "sourceTitle": "Two Knights Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Two_Knights_Defence"
+    },
+    {
+      "id": "fact-545",
+      "text": "The Fried Liver Attack is a sharp attack in the Two Knights Defence.",
+      "sourceTitle": "Fried Liver Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fried_Liver_Attack"
+    },
+    {
+      "id": "fact-546",
+      "text": "The Lolli Attack is an aggressive line in the Two Knights Defence.",
+      "sourceTitle": "Lolli Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lolli_Attack"
+    },
+    {
+      "id": "fact-547",
+      "text": "The Max Lange Attack is a dynamic attacking line in the Scotch Game.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-548",
+      "text": "The Steinitz Variation is a solid line in the Ruy Lopez.",
+      "sourceTitle": "Ruy Lopez — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ruy_Lopez"
     }
   ]
 }

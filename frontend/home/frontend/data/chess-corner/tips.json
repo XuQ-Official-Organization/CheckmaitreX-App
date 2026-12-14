@@ -4128,6 +4128,314 @@
     {
       "id": "tip-1032",
       "text": "Chess improvement comes from consistent study and disciplined practice."
+    },
+    {
+      "id": "tip-1033",
+      "text": "Before capturing any piece, confirm that the recapture does not leave your king exposed."
+    },
+    {
+      "id": "tip-1034",
+      "text": "In the endgame, trade rooks when your king is more active than your opponent's."
+    },
+    {
+      "id": "tip-1035",
+      "text": "A bishop confined to a closed diagonal improves once a pawn break opens the centre."
+    },
+    {
+      "id": "tip-1036",
+      "text": "When your opponent castles kingside, weigh the h-file attack before moving the g-pawn."
+    },
+    {
+      "id": "tip-1037",
+      "text": "Keep your queen's escape squares clear so she can return to defend the king."
+    },
+    {
+      "id": "tip-1038",
+      "text": "Review the final position of every loss and name the first decisive mistake."
+    },
+    {
+      "id": "tip-1039",
+      "text": "Use pawn moves to gain space only when they do not create permanent weaknesses."
+    },
+    {
+      "id": "tip-1040",
+      "text": "A knight retreat can be as strong as an attack when it re-routes to a better square."
+    },
+    {
+      "id": "tip-1041",
+      "text": "Double-check discovered attacks after every opponent pawn move."
+    },
+    {
+      "id": "tip-1042",
+      "text": "In rook and pawn endgames, cut off the enemy king from your passed pawn."
+    },
+    {
+      "id": "tip-1043",
+      "text": "Look for the zwischenzug, the in-between move that changes the tactics."
+    },
+    {
+      "id": "tip-1044",
+      "text": "Study one classical game per week and write down its main plan in one sentence."
+    },
+    {
+      "id": "tip-1045",
+      "text": "Avoid automatic recaptures; first ask what the exchange opens for both kings."
+    },
+    {
+      "id": "tip-1046",
+      "text": "A good outpost square for a knight is often one your pawns no longer control."
+    },
+    {
+      "id": "tip-1047",
+      "text": "When attacking, bring a second piece to the kingside before sacrificing material."
+    },
+    {
+      "id": "tip-1048",
+      "text": "Keep at least one rook behind your most advanced passed pawn."
+    },
+    {
+      "id": "tip-1049",
+      "text": "In fortress positions, trade pieces only when they reduce the attacker's scope."
+    },
+    {
+      "id": "tip-1050",
+      "text": "Memorise the opposition before practising more complex king and pawn endings."
+    },
+    {
+      "id": "tip-1051",
+      "text": "Do not leave your pieces en prise — always check if a move leaves a piece hanging."
+    },
+    {
+      "id": "tip-1052",
+      "text": "Watch colour complexes: your bishop and pawns should not fight for the same squares."
+    },
+    {
+      "id": "tip-1053",
+      "text": "After castling, advance the pawn shield only with a concrete reason."
+    },
+    {
+      "id": "tip-1054",
+      "text": "Check whether an exchange sacrifice is justified by activity and weakened squares."
+    },
+    {
+      "id": "tip-1055",
+      "text": "Play over your own games a day later, when emotions have cooled."
+    },
+    {
+      "id": "tip-1056",
+      "text": "In the middlegame, identify the weakest pawn and plan against it."
+    },
+    {
+      "id": "tip-1057",
+      "text": "Spend a tempo gained by a pawn move improving a piece, not wasting it."
+    },
+    {
+      "id": "tip-1058",
+      "text": "Watch for overloading: one defender cannot guard two distant threats."
+    },
+    {
+      "id": "tip-1059",
+      "text": "When up material, keep the initiative and avoid giving perpetual-check chances."
+    },
+    {
+      "id": "tip-1060",
+      "text": "Use the bishop pair to restrain the enemy knight in simplified positions."
+    },
+    {
+      "id": "tip-1061",
+      "text": "Prepare answers to your opponent's most frequent first move."
+    },
+    {
+      "id": "tip-1062",
+      "text": "If your pawns are doubled, make sure an open file compensates for the weakness."
+    },
+    {
+      "id": "tip-1063",
+      "text": "Before the endgame, place your rooks on the seventh rank behind the pawns."
+    },
+    {
+      "id": "tip-1064",
+      "text": "Keep your king on a safe square during pawn storms on the queenside."
+    },
+    {
+      "id": "tip-1065",
+      "text": "A backward pawn needs care; defend it or exchange it before it becomes a target."
+    },
+    {
+      "id": "tip-1066",
+      "text": "Tactical vision improves when you solve mate-in-two puzzles every day."
+    },
+    {
+      "id": "tip-1067",
+      "text": "Offer exchanges when your pieces are worse placed than your opponent's."
+    },
+    {
+      "id": "tip-1068",
+      "text": "In closed centres, reposition knights toward the side where play will occur."
+    },
+    {
+      "id": "tip-1069",
+      "text": "Never ignore a hanging piece just because your own attack looks promising."
+    },
+    {
+      "id": "tip-1070",
+      "text": "Convert an advantage steadily: improve your worst piece on every move."
+    },
+    {
+      "id": "tip-1071",
+      "text": "Study the Lucena position until the bridge-building technique becomes automatic."
+    },
+    {
+      "id": "tip-1072",
+      "text": "When your king stands in the centre, open files only with great care."
+    },
+    {
+      "id": "tip-1073",
+      "text": "Use prophylaxis against the threat you fear most, not every imaginary threat."
+    },
+    {
+      "id": "tip-1074",
+      "text": "A passed pawn on the sixth rank often needs rook support rather than pawn pushes."
+    },
+    {
+      "id": "tip-1075",
+      "text": "Test sharp lines against engines only after analysing them yourself first."
+    },
+    {
+      "id": "tip-1076",
+      "text": "Keep a log of opening results by colour to spot repertoire gaps."
+    },
+    {
+      "id": "tip-1077",
+      "text": "In queenless middlegames, pawn structure matters more than activity alone."
+    },
+    {
+      "id": "tip-1078",
+      "text": "Look for smothered patterns whenever a king is boxed in by friendly pieces."
+    },
+    {
+      "id": "tip-1079",
+      "text": "Exchange the bishop that has no prospects in a blocked position."
+    },
+    {
+      "id": "tip-1080",
+      "text": "Before pushing flank pawns, secure the centre against counterplay."
+    },
+    {
+      "id": "tip-1081",
+      "text": "Review one endgame study per week to train precise technique."
+    },
+    {
+      "id": "tip-1082",
+      "text": "When defending, aim for pawn exchanges that free your cramped pieces."
+    },
+    {
+      "id": "tip-1083",
+      "text": "Never move a piece just because you can; ensure it serves a plan."
+    },
+    {
+      "id": "tip-1084",
+      "text": "Always castle kingside before moving the rooks to the centre."
+    },
+    {
+      "id": "tip-1085",
+      "text": "Use the opposition to force your opponent to move their king."
+    },
+    {
+      "id": "tip-1086",
+      "text": "In endgames, the king should be active, not hidden."
+    },
+    {
+      "id": "tip-1087",
+      "text": "Avoid pushing pawns that weaken your king's safety."
+    },
+    {
+      "id": "tip-1088",
+      "text": "When up material, simplify into a winning endgame."
+    },
+    {
+      "id": "tip-1089",
+      "text": "Do not trade a good bishop for a bad knight without compensation."
+    },
+    {
+      "id": "tip-1090",
+      "text": "The long diagonal is a powerful line when open."
+    },
+    {
+      "id": "tip-1091",
+      "text": "A well-timed pawn break can change the whole game."
+    },
+    {
+      "id": "tip-1092",
+      "text": "In semi-open files, place your rook behind the pawn."
+    },
+    {
+      "id": "tip-1093",
+      "text": "Avoid moving the queen out before developing minor pieces."
+    },
+    {
+      "id": "tip-1094",
+      "text": "Watch for discovered attacks when moving a piece."
+    },
+    {
+      "id": "tip-1095",
+      "text": "When you have the exchange, think twice before simplifying."
+    },
+    {
+      "id": "tip-1096",
+      "text": "The a2-g8 diagonal is the longest on the board."
+    },
+    {
+      "id": "tip-1097",
+      "text": "In endgames, knights are better than bishops when pawns are few."
+    },
+    {
+      "id": "tip-1098",
+      "text": "Always check the move order before committing to an attack."
+    },
+    {
+      "id": "tip-1099",
+      "text": "Avoid doubling your pawns unless you have a clear plan."
+    },
+    {
+      "id": "tip-1100",
+      "text": "A knight on the rim truly is dim — exploit it."
+    },
+    {
+      "id": "tip-1101",
+      "text": "The centre should be contested, not ceded without a fight."
+    },
+    {
+      "id": "tip-1102",
+      "text": "Do not make aimless developing moves in the opening."
+    },
+    {
+      "id": "tip-1103",
+      "text": "Castle as soon as king safety is reasonably secured."
+    },
+    {
+      "id": "tip-1104",
+      "text": "Tempo gained is often more valuable than material lost."
+    },
+    {
+      "id": "tip-1105",
+      "text": "Never underestimate a 'small' advantage; they compound."
+    },
+    {
+      "id": "tip-1106",
+      "text": "If you're unsure, simplify — trades often help the winning side."
+    },
+    {
+      "id": "tip-1107",
+      "text": "Always bring your king to the centre in endgames."
+    },
+    {
+      "id": "tip-1108",
+      "text": "Do not leave hanging pieces en route to a kingside attack."
+    },
+    {
+      "id": "tip-1109",
+      "text": "A passed pawn's danger increases as the board empties."
     }
   ]
 }
