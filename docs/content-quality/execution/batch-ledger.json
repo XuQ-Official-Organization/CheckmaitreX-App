@@ -240,6 +240,24 @@
         { "ids": "history-011,012,013,015,016,017,019,020", "reason": "Cross-category duplicates of already-published facts 137,138,217,218,139,140,141,142 respectively - held pending merge-or-retire decisions." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 15,
+      "date": "2026-12-15",
+      "method": "FIDE Handbook E012023 (laws2023.txt): Arts 11.3.2/9.1.1/10.1/8.4/8.5.1/AppA.2/3.8.2.2.4/3.9.1 exact for facts 261-266,275,276; Winter Bird page Steinitz ICM Sep1886 p275 exact for Competition 49; FIDE History timeline 1969 July20 locus history-021; SME tips 286-311 screened against all published tips.",
+      "promoted": {
+        "chess-competition-sportsmanship": [49],
+        "chess-facts": ["fact-261", "fact-262", "fact-263", "fact-264", "fact-265", "fact-266", "fact-275", "fact-276"],
+        "chess-tips": ["tip-289", "tip-292", "tip-293", "tip-295", "tip-297", "tip-298", "tip-303", "tip-304", "tip-306", "tip-307", "tip-308", "tip-309", "tip-310"],
+        "today-in-chess-history": ["history-021"]
+      },
+      "heldBack": [
+        { "ids": "fact-267-274,277-285", "reason": "Duplicates of already-published Laws facts: pawn capture 017/039, en passant 005, promotion 021/007/022, castling definition 043, rook-moved 070, king-moved 019, castling-while-check 020, illegal-move 012/024, stalemate 006, dead position 047, draw-agreement 256(promoted Batch14), threefold/fifty/fivefold/75-move 026/027/048/049, checkmate 057." },
+        { "ids": "tip-286-288,290,291,294,296,299-302,305,311", "reason": "Near-duplicates of promoted tips: 286~182 sacrifice attackers, 287~196/237 intermediate moves, 288~004/028/223 counterplay/king improvement, 290~063 IQP blockade, 291~214 IQP activity, 294~102 locked-centre breaks, 296~122/280 pawn breaks, 299~160 bishop-pair restriction, 300~094 bishop-pair diagonals, 301~173 knight-for-bishop, 302~095/025 outposts, 305~139 rook lift, 311~059/117 rook endings." },
+        { "ids": "history-legacy 33-40; learning 49-56; competition 50-56", "reason": "Wikiquote Tier 3 only / generic paraphrase-suspects - primary loci pending." },
+        { "ids": "history-022-029", "reason": "Cross-category duplicates of published facts 143(rating list),220(Haifa/Tripoli),144(Dubai 108),223(1993 split),145(IOC 1999),180(Kramnik-Topalov),146(rapid/blitz ratings),240(Batumi 2018) - held." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

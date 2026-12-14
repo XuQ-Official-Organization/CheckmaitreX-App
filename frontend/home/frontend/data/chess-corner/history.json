@@ -344,11 +344,16 @@
       "detail": "FIDE decided to celebrate July 20, the date of its founding, as International Chess Day.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Chess Museum FIDE History timeline: 1969 decision made to celebrate July 20 (day FIDE was founded) as International Chess Day (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 15: confirmed against FIDE History timeline fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-022",
