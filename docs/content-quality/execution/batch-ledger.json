@@ -129,6 +129,20 @@
         { "ids": "psychology 6-10", "reason": "Exact duplicate legacy copies of promoted psychology 1-5." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 9,
+      "date": "2026-12-15",
+      "method": "FIDE Museum /fide-history timeline (facts 141-146); Museum 50-facts list (147-150,152,153); champion bios capablanca/alekhin/botvinnik/smyslov/petrosian fetched (154,156-160); SME tips 166-185 (20).",
+      "promoted": {
+        "chess-facts": ["fact-141", "fact-142", "fact-143", "fact-144", "fact-145", "fact-146", "fact-147", "fact-148", "fact-149", "fact-150", "fact-152", "fact-153", "fact-154", "fact-156", "fact-157", "fact-158", "fact-159", "fact-160"],
+        "chess-tips": ["tip-166", "tip-167", "tip-168", "tip-169", "tip-170", "tip-171", "tip-172", "tip-173", "tip-174", "tip-175", "tip-176", "tip-177", "tip-178", "tip-179", "tip-180", "tip-181", "tip-182", "tip-183", "tip-184", "tip-185"]
+      },
+      "heldBack": [
+        { "id": "fact-151", "reason": "Museum blindfold paragraph confirms Gareyev 48 games winning 35 in 2016, but fetched text does not state 'simultaneous' descriptor in record - locus pending." },
+        { "id": "fact-155", "reason": "Alekhine bio confirms 1937 regain vs Euwe; exact score 15.5-9.5 not found in fetched FIDE Museum texts - score locus pending." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

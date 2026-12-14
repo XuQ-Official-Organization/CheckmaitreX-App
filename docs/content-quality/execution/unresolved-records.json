@@ -1,10 +1,10 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3932,
+  "totalNeedsResearch": 3894,
   "queues": {
     "legacy-quotes": 1136,
-    "legacy-facts": 494,
-    "legacy-tips": 967,
+    "legacy-facts": 476,
+    "legacy-tips": 947,
     "history-all": 1335
   },
   "flagged": [
@@ -12,12 +12,14 @@
     { "id": "history-003", "issue": "Morphy birth Tier 1/2 confirmation pending." },
     { "id": "history-205", "issue": "Deep Blue May 11, 1997 exact day unconfirmed." },
     { "id": "fact-085", "issue": "Mazatlan 1988 rapid championship locus pending." },
+    { "id": "fact-151", "issue": "Gareyev simultaneous-blindfold descriptor not stated in fetched museum blindfold paragraph (48 games/35 wins 2016 confirmed) - locus pending." },
+    { "id": "fact-155", "issue": "Alekhine-Euwe 1937 score 15.5-9.5 not in fetched FIDE texts (1937 regain confirmed) - score locus pending." },
     { "id": "theory 18,34-42; philosophy 10", "issue": "Spliced/unlocated paraphrase-suspect quotations held quarantined." },
-    { "id": "duplicate records (ledgers Batches 3-8)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "duplicate records (ledgers Batches 3-9)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 141 onward (museum bios/timeline continue).",
-    "Tips 166 onward SME tranche.",
+    "Facts 161 onward (museum bios continue; resolve fact-151/fact-155 loci).",
+    "Tips 186 onward SME tranche.",
     "Learning/Competition/History-Legacy quote first tranches.",
     "Dated history Tier 1/2 confirmations."
   ]
