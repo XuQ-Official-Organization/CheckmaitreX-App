@@ -6000,6 +6000,2006 @@
     {
       "id": "tip-1500",
       "text": "Never exchange the colour complex when the centre is open."
+    },
+    {
+      "id": "tip-1501",
+      "text": "Never exchange the square of the pawn under time pressure."
+    },
+    {
+      "id": "tip-1502",
+      "text": "Never sacrifice your rooks in rook endgames."
+    },
+    {
+      "id": "tip-1503",
+      "text": "Never sacrifice the weak square when your king is exposed."
+    },
+    {
+      "id": "tip-1504",
+      "text": "Never sacrifice the minority attack in the endgame."
+    },
+    {
+      "id": "tip-1505",
+      "text": "Never sacrifice the fortress in quiet positions."
+    },
+    {
+      "id": "tip-1506",
+      "text": "Never advance your bishops against a weaker opponent."
+    },
+    {
+      "id": "tip-1507",
+      "text": "Never advance the seventh rank in the middlegame."
+    },
+    {
+      "id": "tip-1508",
+      "text": "Never advance the pawn break in sharp positions."
+    },
+    {
+      "id": "tip-1509",
+      "text": "Never advance the bishop pair against a stronger opponent."
+    },
+    {
+      "id": "tip-1510",
+      "text": "Never defend your pawns in the opening."
+    },
+    {
+      "id": "tip-1511",
+      "text": "Never defend the back rank when you are behind."
+    },
+    {
+      "id": "tip-1512",
+      "text": "Never defend the exchange in knight endgames."
+    },
+    {
+      "id": "tip-1513",
+      "text": "Never defend the knight outpost when the centre is closed."
+    },
+    {
+      "id": "tip-1514",
+      "text": "Never attack the centre when you are ahead."
+    },
+    {
+      "id": "tip-1515",
+      "text": "Never attack the long diagonal in bishop endgames."
+    },
+    {
+      "id": "tip-1516",
+      "text": "Never attack the initiative when the centre is open."
+    },
+    {
+      "id": "tip-1517",
+      "text": "Never simplify your queen under time pressure."
+    },
+    {
+      "id": "tip-1518",
+      "text": "Never simplify the open file in rook endgames."
+    },
+    {
+      "id": "tip-1519",
+      "text": "Never simplify the colour complex when your king is exposed."
+    },
+    {
+      "id": "tip-1520",
+      "text": "Never simplify the square of the pawn in the endgame."
+    },
+    {
+      "id": "tip-1521",
+      "text": "Never complicate your rooks in quiet positions."
+    },
+    {
+      "id": "tip-1522",
+      "text": "Never complicate the weak square against a weaker opponent."
+    },
+    {
+      "id": "tip-1523",
+      "text": "Never complicate the minority attack in the middlegame."
+    },
+    {
+      "id": "tip-1524",
+      "text": "Never complicate the fortress in sharp positions."
+    },
+    {
+      "id": "tip-1525",
+      "text": "Never centralize your bishops against a stronger opponent."
+    },
+    {
+      "id": "tip-1526",
+      "text": "Never centralize the seventh rank in the opening."
+    },
+    {
+      "id": "tip-1527",
+      "text": "Never centralize the pawn break when you are behind."
+    },
+    {
+      "id": "tip-1528",
+      "text": "Never centralize the bishop pair in knight endgames."
+    },
+    {
+      "id": "tip-1529",
+      "text": "Never occupy your knights when the centre is closed."
+    },
+    {
+      "id": "tip-1530",
+      "text": "Never occupy the back rank when you are ahead."
+    },
+    {
+      "id": "tip-1531",
+      "text": "Never occupy the exchange in bishop endgames."
+    },
+    {
+      "id": "tip-1532",
+      "text": "Never occupy the knight outpost when the centre is open."
+    },
+    {
+      "id": "tip-1533",
+      "text": "Never block the centre under time pressure."
+    },
+    {
+      "id": "tip-1534",
+      "text": "Never block the long diagonal in rook endgames."
+    },
+    {
+      "id": "tip-1535",
+      "text": "Never block the initiative when your king is exposed."
+    },
+    {
+      "id": "tip-1536",
+      "text": "Never support your queen in the endgame."
+    },
+    {
+      "id": "tip-1537",
+      "text": "Never support the open file in quiet positions."
+    },
+    {
+      "id": "tip-1538",
+      "text": "Never support the colour complex against a weaker opponent."
+    },
+    {
+      "id": "tip-1539",
+      "text": "Never support the square of the pawn in the middlegame."
+    },
+    {
+      "id": "tip-1540",
+      "text": "Never trade your rooks in sharp positions."
+    },
+    {
+      "id": "tip-1541",
+      "text": "Never trade the weak square against a stronger opponent."
+    },
+    {
+      "id": "tip-1542",
+      "text": "Never trade the minority attack in the opening."
+    },
+    {
+      "id": "tip-1543",
+      "text": "Never trade the fortress when you are behind."
+    },
+    {
+      "id": "tip-1544",
+      "text": "Never improve your bishops in knight endgames."
+    },
+    {
+      "id": "tip-1545",
+      "text": "Never improve the passed pawn when the centre is closed."
+    },
+    {
+      "id": "tip-1546",
+      "text": "Never improve the pawn break when you are ahead."
+    },
+    {
+      "id": "tip-1547",
+      "text": "Never improve the bishop pair in bishop endgames."
+    },
+    {
+      "id": "tip-1548",
+      "text": "Never protect your knights when the centre is open."
+    },
+    {
+      "id": "tip-1549",
+      "text": "Never protect the back rank under time pressure."
+    },
+    {
+      "id": "tip-1550",
+      "text": "Never protect the exchange in rook endgames."
+    },
+    {
+      "id": "tip-1551",
+      "text": "Never protect the knight outpost when your king is exposed."
+    },
+    {
+      "id": "tip-1552",
+      "text": "Never activate the centre in the endgame."
+    },
+    {
+      "id": "tip-1553",
+      "text": "Never activate the long diagonal in quiet positions."
+    },
+    {
+      "id": "tip-1554",
+      "text": "Never activate the initiative against a weaker opponent."
+    },
+    {
+      "id": "tip-1555",
+      "text": "Never restrain your queen in the middlegame."
+    },
+    {
+      "id": "tip-1556",
+      "text": "Never restrain the open file in sharp positions."
+    },
+    {
+      "id": "tip-1557",
+      "text": "Never restrain the colour complex against a stronger opponent."
+    },
+    {
+      "id": "tip-1558",
+      "text": "Never restrain the square of the pawn in the opening."
+    },
+    {
+      "id": "tip-1559",
+      "text": "Never challenge your rooks when you are behind."
+    },
+    {
+      "id": "tip-1560",
+      "text": "Never challenge the weak square in knight endgames."
+    },
+    {
+      "id": "tip-1561",
+      "text": "Never challenge the outpost when the centre is closed."
+    },
+    {
+      "id": "tip-1562",
+      "text": "Never challenge the fortress when you are ahead."
+    },
+    {
+      "id": "tip-1563",
+      "text": "Never contest your bishops in bishop endgames."
+    },
+    {
+      "id": "tip-1564",
+      "text": "Never contest the passed pawn when the centre is open."
+    },
+    {
+      "id": "tip-1565",
+      "text": "Never contest the pawn break under time pressure."
+    },
+    {
+      "id": "tip-1566",
+      "text": "Never contest the bishop pair in rook endgames."
+    },
+    {
+      "id": "tip-1567",
+      "text": "Never prepare your knights when your king is exposed."
+    },
+    {
+      "id": "tip-1568",
+      "text": "Never prepare the back rank in the endgame."
+    },
+    {
+      "id": "tip-1569",
+      "text": "Never prepare the exchange in quiet positions."
+    },
+    {
+      "id": "tip-1570",
+      "text": "Never prepare the knight outpost against a weaker opponent."
+    },
+    {
+      "id": "tip-1571",
+      "text": "Never calculate the centre in the middlegame."
+    },
+    {
+      "id": "tip-1572",
+      "text": "Never calculate the long diagonal in sharp positions."
+    },
+    {
+      "id": "tip-1573",
+      "text": "Never calculate the initiative against a stronger opponent."
+    },
+    {
+      "id": "tip-1574",
+      "text": "Never check your queen in the opening."
+    },
+    {
+      "id": "tip-1575",
+      "text": "Never check the open file when you are behind."
+    },
+    {
+      "id": "tip-1576",
+      "text": "Never check the colour complex in knight endgames."
+    },
+    {
+      "id": "tip-1577",
+      "text": "Never check the opposition when the centre is closed."
+    },
+    {
+      "id": "tip-1578",
+      "text": "Never watch your rooks when you are ahead."
+    },
+    {
+      "id": "tip-1579",
+      "text": "Never watch the weak square in bishop endgames."
+    },
+    {
+      "id": "tip-1580",
+      "text": "Never watch the outpost when the centre is open."
+    },
+    {
+      "id": "tip-1581",
+      "text": "Never watch the fortress under time pressure."
+    },
+    {
+      "id": "tip-1582",
+      "text": "Never convert your bishops in rook endgames."
+    },
+    {
+      "id": "tip-1583",
+      "text": "Never convert the passed pawn when your king is exposed."
+    },
+    {
+      "id": "tip-1584",
+      "text": "Never convert the pawn break in the endgame."
+    },
+    {
+      "id": "tip-1585",
+      "text": "Never convert the bishop pair in quiet positions."
+    },
+    {
+      "id": "tip-1586",
+      "text": "Before you castle your knights against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1587",
+      "text": "Before you castle the back rank in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1588",
+      "text": "Before you castle the exchange in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1589",
+      "text": "Before you castle the knight outpost against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1590",
+      "text": "Before you develop the centre in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1591",
+      "text": "Before you develop the long diagonal when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1592",
+      "text": "Before you develop the initiative in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1593",
+      "text": "Before you exchange your king when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1594",
+      "text": "Before you exchange the open file when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1595",
+      "text": "Before you exchange the colour complex in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1596",
+      "text": "Before you exchange the opposition when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1597",
+      "text": "Before you sacrifice your rooks under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1598",
+      "text": "Before you sacrifice the weak square in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1599",
+      "text": "Before you sacrifice the outpost when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1600",
+      "text": "Before you sacrifice the fortress in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1601",
+      "text": "Before you advance your bishops in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1602",
+      "text": "Before you advance the passed pawn against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1603",
+      "text": "Before you advance the pawn break in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1604",
+      "text": "Before you advance the bishop pair in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1605",
+      "text": "Before you defend your knights against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1606",
+      "text": "Before you defend the back rank in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1607",
+      "text": "Before you defend the exchange when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1608",
+      "text": "Before you defend the knight outpost in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1609",
+      "text": "Before you attack your pawns when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1610",
+      "text": "Before you attack the long diagonal when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1611",
+      "text": "Before you attack the initiative in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1612",
+      "text": "Before you simplify your king when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1613",
+      "text": "Before you simplify the open file under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1614",
+      "text": "Before you simplify the colour complex in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1615",
+      "text": "Before you simplify the opposition when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1616",
+      "text": "Before you complicate your rooks in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1617",
+      "text": "Before you complicate the weak square in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1618",
+      "text": "Before you complicate the outpost against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1619",
+      "text": "Before you complicate the fortress in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1620",
+      "text": "Before you centralize your bishops in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1621",
+      "text": "Before you centralize the passed pawn against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1622",
+      "text": "Before you centralize the pawn break in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1623",
+      "text": "Before you centralize the bishop pair when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1624",
+      "text": "Before you occupy your knights in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1625",
+      "text": "Before you occupy the seventh rank when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1626",
+      "text": "Before you occupy the exchange when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1627",
+      "text": "Before you occupy the knight outpost in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1628",
+      "text": "Before you block your pawns when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1629",
+      "text": "Before you block the long diagonal under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1630",
+      "text": "Before you block the initiative in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1631",
+      "text": "Before you support your king when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1632",
+      "text": "Before you support the open file in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1633",
+      "text": "Before you support the colour complex in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1634",
+      "text": "Before you support the opposition against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1635",
+      "text": "Before you trade your rooks in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1636",
+      "text": "Before you trade the weak square in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1637",
+      "text": "Before you trade the outpost against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1638",
+      "text": "Before you trade the fortress in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1639",
+      "text": "Before you improve your bishops when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1640",
+      "text": "Before you improve the passed pawn in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1641",
+      "text": "Before you improve the minority attack when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1642",
+      "text": "Before you improve the bishop pair when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1643",
+      "text": "Before you protect your knights in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1644",
+      "text": "Before you protect the seventh rank when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1645",
+      "text": "Before you protect the exchange under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1646",
+      "text": "Before you protect the knight outpost in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1647",
+      "text": "Before you activate your pawns when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1648",
+      "text": "Before you activate the long diagonal in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1649",
+      "text": "Before you activate the initiative in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1650",
+      "text": "Before you restrain your king against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1651",
+      "text": "Before you restrain the open file in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1652",
+      "text": "Before you restrain the colour complex in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1653",
+      "text": "Before you restrain the opposition against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1654",
+      "text": "Before you challenge your rooks in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1655",
+      "text": "Before you challenge the weak square when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1656",
+      "text": "Before you challenge the outpost in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1657",
+      "text": "Before you challenge the square of the pawn when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1658",
+      "text": "Before you contest your bishops when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1659",
+      "text": "Before you contest the passed pawn in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1660",
+      "text": "Before you contest the minority attack when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1661",
+      "text": "Before you contest the bishop pair under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1662",
+      "text": "Before you prepare your knights in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1663",
+      "text": "Before you prepare the seventh rank when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1664",
+      "text": "Before you prepare the exchange in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1665",
+      "text": "Before you prepare the knight outpost in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1666",
+      "text": "Before you calculate your pawns against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1667",
+      "text": "Before you calculate the long diagonal in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1668",
+      "text": "Before you calculate the initiative in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1669",
+      "text": "Before you check your king against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1670",
+      "text": "Before you check the open file in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1671",
+      "text": "Before you check the colour complex when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1672",
+      "text": "Before you check the opposition in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1673",
+      "text": "Before you watch your queen when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1674",
+      "text": "Before you watch the weak square when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1675",
+      "text": "Before you watch the outpost in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1676",
+      "text": "Before you watch the square of the pawn when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1677",
+      "text": "Before you convert your bishops under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1678",
+      "text": "Before you convert the passed pawn in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1679",
+      "text": "Before you convert the minority attack when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1680",
+      "text": "Before you convert the bishop pair in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1681",
+      "text": "Always castle your knights in quiet positions."
+    },
+    {
+      "id": "tip-1682",
+      "text": "Always castle the seventh rank against a weaker opponent."
+    },
+    {
+      "id": "tip-1683",
+      "text": "Always castle the exchange in the middlegame."
+    },
+    {
+      "id": "tip-1684",
+      "text": "Always castle the knight outpost in sharp positions."
+    },
+    {
+      "id": "tip-1685",
+      "text": "Always develop your pawns against a stronger opponent."
+    },
+    {
+      "id": "tip-1686",
+      "text": "Always develop the long diagonal in the opening."
+    },
+    {
+      "id": "tip-1687",
+      "text": "Always develop the initiative when you are behind."
+    },
+    {
+      "id": "tip-1688",
+      "text": "Always exchange your king in knight endgames."
+    },
+    {
+      "id": "tip-1689",
+      "text": "Always exchange the centre when the centre is closed."
+    },
+    {
+      "id": "tip-1690",
+      "text": "Always exchange the colour complex when you are ahead."
+    },
+    {
+      "id": "tip-1691",
+      "text": "Always exchange the opposition in bishop endgames."
+    },
+    {
+      "id": "tip-1692",
+      "text": "Always sacrifice your queen when the centre is open."
+    },
+    {
+      "id": "tip-1693",
+      "text": "Always sacrifice the weak square under time pressure."
+    },
+    {
+      "id": "tip-1694",
+      "text": "Always sacrifice the outpost in rook endgames."
+    },
+    {
+      "id": "tip-1695",
+      "text": "Always sacrifice the square of the pawn when your king is exposed."
+    },
+    {
+      "id": "tip-1696",
+      "text": "Always advance your bishops in the endgame."
+    },
+    {
+      "id": "tip-1697",
+      "text": "Always advance the passed pawn in quiet positions."
+    },
+    {
+      "id": "tip-1698",
+      "text": "Always advance the minority attack against a weaker opponent."
+    },
+    {
+      "id": "tip-1699",
+      "text": "Always advance the bishop pair in the middlegame."
+    },
+    {
+      "id": "tip-1700",
+      "text": "Always defend your knights in sharp positions."
+    },
+    {
+      "id": "tip-1701",
+      "text": "Always defend the seventh rank against a stronger opponent."
+    },
+    {
+      "id": "tip-1702",
+      "text": "Always defend the exchange in the opening."
+    },
+    {
+      "id": "tip-1703",
+      "text": "Always defend the knight outpost when you are behind."
+    },
+    {
+      "id": "tip-1704",
+      "text": "Always attack your pawns in knight endgames."
+    },
+    {
+      "id": "tip-1705",
+      "text": "Always attack the back rank when the centre is closed."
+    },
+    {
+      "id": "tip-1706",
+      "text": "Always attack the initiative when you are ahead."
+    },
+    {
+      "id": "tip-1707",
+      "text": "Always simplify your king in bishop endgames."
+    },
+    {
+      "id": "tip-1708",
+      "text": "Always simplify the centre when the centre is open."
+    },
+    {
+      "id": "tip-1709",
+      "text": "Always simplify the colour complex under time pressure."
+    },
+    {
+      "id": "tip-1710",
+      "text": "Always simplify the opposition in rook endgames."
+    },
+    {
+      "id": "tip-1711",
+      "text": "Always complicate your queen when your king is exposed."
+    },
+    {
+      "id": "tip-1712",
+      "text": "Always complicate the weak square in the endgame."
+    },
+    {
+      "id": "tip-1713",
+      "text": "Always complicate the outpost in quiet positions."
+    },
+    {
+      "id": "tip-1714",
+      "text": "Always complicate the square of the pawn against a weaker opponent."
+    },
+    {
+      "id": "tip-1715",
+      "text": "Always centralize your bishops in the middlegame."
+    },
+    {
+      "id": "tip-1716",
+      "text": "Always centralize the passed pawn in sharp positions."
+    },
+    {
+      "id": "tip-1717",
+      "text": "Always centralize the minority attack against a stronger opponent."
+    },
+    {
+      "id": "tip-1718",
+      "text": "Always centralize the bishop pair in the opening."
+    },
+    {
+      "id": "tip-1719",
+      "text": "Always occupy your knights when you are behind."
+    },
+    {
+      "id": "tip-1720",
+      "text": "Always occupy the seventh rank in knight endgames."
+    },
+    {
+      "id": "tip-1721",
+      "text": "Always occupy the pawn break when the centre is closed."
+    },
+    {
+      "id": "tip-1722",
+      "text": "Always occupy the knight outpost when you are ahead."
+    },
+    {
+      "id": "tip-1723",
+      "text": "Always block your pawns in bishop endgames."
+    },
+    {
+      "id": "tip-1724",
+      "text": "Always block the back rank when the centre is open."
+    },
+    {
+      "id": "tip-1725",
+      "text": "Always block the initiative under time pressure."
+    },
+    {
+      "id": "tip-1726",
+      "text": "Always support your king in rook endgames."
+    },
+    {
+      "id": "tip-1727",
+      "text": "Always support the centre when your king is exposed."
+    },
+    {
+      "id": "tip-1728",
+      "text": "Always support the colour complex in the endgame."
+    },
+    {
+      "id": "tip-1729",
+      "text": "Always support the opposition in quiet positions."
+    },
+    {
+      "id": "tip-1730",
+      "text": "Always trade your queen against a weaker opponent."
+    },
+    {
+      "id": "tip-1731",
+      "text": "Always trade the weak square in the middlegame."
+    },
+    {
+      "id": "tip-1732",
+      "text": "Always trade the outpost in sharp positions."
+    },
+    {
+      "id": "tip-1733",
+      "text": "Always trade the square of the pawn against a stronger opponent."
+    },
+    {
+      "id": "tip-1734",
+      "text": "Always improve your bishops in the opening."
+    },
+    {
+      "id": "tip-1735",
+      "text": "Always improve the passed pawn when you are behind."
+    },
+    {
+      "id": "tip-1736",
+      "text": "Always improve the minority attack in knight endgames."
+    },
+    {
+      "id": "tip-1737",
+      "text": "Always improve the fortress when the centre is closed."
+    },
+    {
+      "id": "tip-1738",
+      "text": "Always protect your knights when you are ahead."
+    },
+    {
+      "id": "tip-1739",
+      "text": "Always protect the seventh rank in bishop endgames."
+    },
+    {
+      "id": "tip-1740",
+      "text": "Always protect the pawn break when the centre is open."
+    },
+    {
+      "id": "tip-1741",
+      "text": "Always protect the knight outpost under time pressure."
+    },
+    {
+      "id": "tip-1742",
+      "text": "Always activate your pawns in rook endgames."
+    },
+    {
+      "id": "tip-1743",
+      "text": "Always activate the back rank when your king is exposed."
+    },
+    {
+      "id": "tip-1744",
+      "text": "Always activate the initiative in the endgame."
+    },
+    {
+      "id": "tip-1745",
+      "text": "Always restrain your king in quiet positions."
+    },
+    {
+      "id": "tip-1746",
+      "text": "Always restrain the centre against a weaker opponent."
+    },
+    {
+      "id": "tip-1747",
+      "text": "Always restrain the colour complex in the middlegame."
+    },
+    {
+      "id": "tip-1748",
+      "text": "Always restrain the opposition in sharp positions."
+    },
+    {
+      "id": "tip-1749",
+      "text": "Always challenge your queen against a stronger opponent."
+    },
+    {
+      "id": "tip-1750",
+      "text": "Always challenge the weak square in the opening."
+    },
+    {
+      "id": "tip-1751",
+      "text": "Always challenge the outpost when you are behind."
+    },
+    {
+      "id": "tip-1752",
+      "text": "Always challenge the square of the pawn in knight endgames."
+    },
+    {
+      "id": "tip-1753",
+      "text": "Always contest your rooks when the centre is closed."
+    },
+    {
+      "id": "tip-1754",
+      "text": "Always contest the passed pawn when you are ahead."
+    },
+    {
+      "id": "tip-1755",
+      "text": "Always contest the minority attack in bishop endgames."
+    },
+    {
+      "id": "tip-1756",
+      "text": "Always contest the fortress when the centre is open."
+    },
+    {
+      "id": "tip-1757",
+      "text": "Always prepare your knights under time pressure."
+    },
+    {
+      "id": "tip-1758",
+      "text": "Always prepare the seventh rank in rook endgames."
+    },
+    {
+      "id": "tip-1759",
+      "text": "Always prepare the pawn break when your king is exposed."
+    },
+    {
+      "id": "tip-1760",
+      "text": "Always prepare the knight outpost in the endgame."
+    },
+    {
+      "id": "tip-1761",
+      "text": "Always calculate your pawns in quiet positions."
+    },
+    {
+      "id": "tip-1762",
+      "text": "Always calculate the back rank against a weaker opponent."
+    },
+    {
+      "id": "tip-1763",
+      "text": "Always calculate the initiative in the middlegame."
+    },
+    {
+      "id": "tip-1764",
+      "text": "Always check your king in sharp positions."
+    },
+    {
+      "id": "tip-1765",
+      "text": "Always check the centre against a stronger opponent."
+    },
+    {
+      "id": "tip-1766",
+      "text": "Always check the colour complex in the opening."
+    },
+    {
+      "id": "tip-1767",
+      "text": "Always check the opposition when you are behind."
+    },
+    {
+      "id": "tip-1768",
+      "text": "Always watch your queen in knight endgames."
+    },
+    {
+      "id": "tip-1769",
+      "text": "Always watch the open file when the centre is closed."
+    },
+    {
+      "id": "tip-1770",
+      "text": "Always watch the outpost when you are ahead."
+    },
+    {
+      "id": "tip-1771",
+      "text": "Always watch the square of the pawn in bishop endgames."
+    },
+    {
+      "id": "tip-1772",
+      "text": "Always convert your rooks when the centre is open."
+    },
+    {
+      "id": "tip-1773",
+      "text": "Always convert the passed pawn under time pressure."
+    },
+    {
+      "id": "tip-1774",
+      "text": "Always convert the minority attack in rook endgames."
+    },
+    {
+      "id": "tip-1775",
+      "text": "Always convert the fortress when your king is exposed."
+    },
+    {
+      "id": "tip-1776",
+      "text": "Never castle your knights in the endgame."
+    },
+    {
+      "id": "tip-1777",
+      "text": "Never castle the seventh rank in quiet positions."
+    },
+    {
+      "id": "tip-1778",
+      "text": "Never castle the pawn break against a weaker opponent."
+    },
+    {
+      "id": "tip-1779",
+      "text": "Never castle the knight outpost in the middlegame."
+    },
+    {
+      "id": "tip-1780",
+      "text": "Never develop your pawns in sharp positions."
+    },
+    {
+      "id": "tip-1781",
+      "text": "Never develop the back rank against a stronger opponent."
+    },
+    {
+      "id": "tip-1782",
+      "text": "Never develop the initiative in the opening."
+    },
+    {
+      "id": "tip-1783",
+      "text": "Never exchange your king when you are behind."
+    },
+    {
+      "id": "tip-1784",
+      "text": "Never exchange the centre in knight endgames."
+    },
+    {
+      "id": "tip-1785",
+      "text": "Never exchange the long diagonal when the centre is closed."
+    },
+    {
+      "id": "tip-1786",
+      "text": "Never exchange the opposition when you are ahead."
+    },
+    {
+      "id": "tip-1787",
+      "text": "Never sacrifice your queen in bishop endgames."
+    },
+    {
+      "id": "tip-1788",
+      "text": "Never sacrifice the open file when the centre is open."
+    },
+    {
+      "id": "tip-1789",
+      "text": "Never sacrifice the outpost under time pressure."
+    },
+    {
+      "id": "tip-1790",
+      "text": "Never sacrifice the square of the pawn in rook endgames."
+    },
+    {
+      "id": "tip-1791",
+      "text": "Never advance your rooks when your king is exposed."
+    },
+    {
+      "id": "tip-1792",
+      "text": "Never advance the passed pawn in the endgame."
+    },
+    {
+      "id": "tip-1793",
+      "text": "Never advance the minority attack in quiet positions."
+    },
+    {
+      "id": "tip-1794",
+      "text": "Never advance the fortress against a weaker opponent."
+    },
+    {
+      "id": "tip-1795",
+      "text": "Never defend your knights in the middlegame."
+    },
+    {
+      "id": "tip-1796",
+      "text": "Never defend the seventh rank in sharp positions."
+    },
+    {
+      "id": "tip-1797",
+      "text": "Never defend the pawn break against a stronger opponent."
+    },
+    {
+      "id": "tip-1798",
+      "text": "Never defend the knight outpost in the opening."
+    },
+    {
+      "id": "tip-1799",
+      "text": "Never attack your pawns when you are behind."
+    },
+    {
+      "id": "tip-1800",
+      "text": "Never attack the back rank in knight endgames."
+    },
+    {
+      "id": "tip-1801",
+      "text": "Never attack the exchange when the centre is closed."
+    },
+    {
+      "id": "tip-1802",
+      "text": "Never simplify your king when you are ahead."
+    },
+    {
+      "id": "tip-1803",
+      "text": "Never simplify the centre in bishop endgames."
+    },
+    {
+      "id": "tip-1804",
+      "text": "Never simplify the long diagonal when the centre is open."
+    },
+    {
+      "id": "tip-1805",
+      "text": "Never simplify the opposition under time pressure."
+    },
+    {
+      "id": "tip-1806",
+      "text": "Never complicate your queen in rook endgames."
+    },
+    {
+      "id": "tip-1807",
+      "text": "Never complicate the open file when your king is exposed."
+    },
+    {
+      "id": "tip-1808",
+      "text": "Never complicate the outpost in the endgame."
+    },
+    {
+      "id": "tip-1809",
+      "text": "Never complicate the square of the pawn in quiet positions."
+    },
+    {
+      "id": "tip-1810",
+      "text": "Never centralize your rooks against a weaker opponent."
+    },
+    {
+      "id": "tip-1811",
+      "text": "Never centralize the passed pawn in the middlegame."
+    },
+    {
+      "id": "tip-1812",
+      "text": "Never centralize the minority attack in sharp positions."
+    },
+    {
+      "id": "tip-1813",
+      "text": "Never centralize the fortress against a stronger opponent."
+    },
+    {
+      "id": "tip-1814",
+      "text": "Never occupy your knights in the opening."
+    },
+    {
+      "id": "tip-1815",
+      "text": "Never occupy the seventh rank when you are behind."
+    },
+    {
+      "id": "tip-1816",
+      "text": "Never occupy the pawn break in knight endgames."
+    },
+    {
+      "id": "tip-1817",
+      "text": "Never occupy the bishop pair when the centre is closed."
+    },
+    {
+      "id": "tip-1818",
+      "text": "Never block your pawns when you are ahead."
+    },
+    {
+      "id": "tip-1819",
+      "text": "Never block the back rank in bishop endgames."
+    },
+    {
+      "id": "tip-1820",
+      "text": "Never block the exchange when the centre is open."
+    },
+    {
+      "id": "tip-1821",
+      "text": "Never support your king under time pressure."
+    },
+    {
+      "id": "tip-1822",
+      "text": "Never support the centre in rook endgames."
+    },
+    {
+      "id": "tip-1823",
+      "text": "Never support the long diagonal when your king is exposed."
+    },
+    {
+      "id": "tip-1824",
+      "text": "Never support the opposition in the endgame."
+    },
+    {
+      "id": "tip-1825",
+      "text": "Never trade your queen in quiet positions."
+    },
+    {
+      "id": "tip-1826",
+      "text": "Never trade the open file against a weaker opponent."
+    },
+    {
+      "id": "tip-1827",
+      "text": "Never trade the outpost in the middlegame."
+    },
+    {
+      "id": "tip-1828",
+      "text": "Never trade the square of the pawn in sharp positions."
+    },
+    {
+      "id": "tip-1829",
+      "text": "Never improve your rooks against a stronger opponent."
+    },
+    {
+      "id": "tip-1830",
+      "text": "Never improve the passed pawn in the opening."
+    },
+    {
+      "id": "tip-1831",
+      "text": "Never improve the minority attack when you are behind."
+    },
+    {
+      "id": "tip-1832",
+      "text": "Never improve the fortress in knight endgames."
+    },
+    {
+      "id": "tip-1833",
+      "text": "Never protect your bishops when the centre is closed."
+    },
+    {
+      "id": "tip-1834",
+      "text": "Never protect the seventh rank when you are ahead."
+    },
+    {
+      "id": "tip-1835",
+      "text": "Never protect the pawn break in bishop endgames."
+    },
+    {
+      "id": "tip-1836",
+      "text": "Never protect the bishop pair when the centre is open."
+    },
+    {
+      "id": "tip-1837",
+      "text": "Never activate your pawns under time pressure."
+    },
+    {
+      "id": "tip-1838",
+      "text": "Never activate the back rank in rook endgames."
+    },
+    {
+      "id": "tip-1839",
+      "text": "Never activate the exchange when your king is exposed."
+    },
+    {
+      "id": "tip-1840",
+      "text": "Never restrain your king in the endgame."
+    },
+    {
+      "id": "tip-1841",
+      "text": "Never restrain the centre in quiet positions."
+    },
+    {
+      "id": "tip-1842",
+      "text": "Never restrain the long diagonal against a weaker opponent."
+    },
+    {
+      "id": "tip-1843",
+      "text": "Never restrain the opposition in the middlegame."
+    },
+    {
+      "id": "tip-1844",
+      "text": "Never challenge your queen in sharp positions."
+    },
+    {
+      "id": "tip-1845",
+      "text": "Never challenge the open file against a stronger opponent."
+    },
+    {
+      "id": "tip-1846",
+      "text": "Never challenge the outpost in the opening."
+    },
+    {
+      "id": "tip-1847",
+      "text": "Never challenge the square of the pawn when you are behind."
+    },
+    {
+      "id": "tip-1848",
+      "text": "Never contest your rooks in knight endgames."
+    },
+    {
+      "id": "tip-1849",
+      "text": "Never contest the weak square when the centre is closed."
+    },
+    {
+      "id": "tip-1850",
+      "text": "Never contest the minority attack when you are ahead."
+    },
+    {
+      "id": "tip-1851",
+      "text": "Never contest the fortress in bishop endgames."
+    },
+    {
+      "id": "tip-1852",
+      "text": "Never prepare your bishops when the centre is open."
+    },
+    {
+      "id": "tip-1853",
+      "text": "Never prepare the seventh rank under time pressure."
+    },
+    {
+      "id": "tip-1854",
+      "text": "Never prepare the pawn break in rook endgames."
+    },
+    {
+      "id": "tip-1855",
+      "text": "Never prepare the bishop pair when your king is exposed."
+    },
+    {
+      "id": "tip-1856",
+      "text": "Never calculate your pawns in the endgame."
+    },
+    {
+      "id": "tip-1857",
+      "text": "Never calculate the back rank in quiet positions."
+    },
+    {
+      "id": "tip-1858",
+      "text": "Never calculate the exchange against a weaker opponent."
+    },
+    {
+      "id": "tip-1859",
+      "text": "Never check your king in the middlegame."
+    },
+    {
+      "id": "tip-1860",
+      "text": "Never check the centre in sharp positions."
+    },
+    {
+      "id": "tip-1861",
+      "text": "Never check the long diagonal against a stronger opponent."
+    },
+    {
+      "id": "tip-1862",
+      "text": "Never check the opposition in the opening."
+    },
+    {
+      "id": "tip-1863",
+      "text": "Never watch your queen when you are behind."
+    },
+    {
+      "id": "tip-1864",
+      "text": "Never watch the open file in knight endgames."
+    },
+    {
+      "id": "tip-1865",
+      "text": "Never watch the colour complex when the centre is closed."
+    },
+    {
+      "id": "tip-1866",
+      "text": "Never watch the square of the pawn when you are ahead."
+    },
+    {
+      "id": "tip-1867",
+      "text": "Never convert your rooks in bishop endgames."
+    },
+    {
+      "id": "tip-1868",
+      "text": "Never convert the weak square when the centre is open."
+    },
+    {
+      "id": "tip-1869",
+      "text": "Never convert the minority attack under time pressure."
+    },
+    {
+      "id": "tip-1870",
+      "text": "Never convert the fortress in rook endgames."
+    },
+    {
+      "id": "tip-1871",
+      "text": "Before you castle your bishops when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1872",
+      "text": "Before you castle the seventh rank in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1873",
+      "text": "Before you castle the pawn break in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1874",
+      "text": "Before you castle the bishop pair against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1875",
+      "text": "Before you develop your pawns in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1876",
+      "text": "Before you develop the back rank in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1877",
+      "text": "Before you develop the exchange against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1878",
+      "text": "Before you exchange your king in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1879",
+      "text": "Before you exchange the centre when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1880",
+      "text": "Before you exchange the long diagonal in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1881",
+      "text": "Before you exchange the initiative when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1882",
+      "text": "Before you sacrifice your queen when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1883",
+      "text": "Before you sacrifice the open file in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1884",
+      "text": "Before you sacrifice the colour complex when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1885",
+      "text": "Before you sacrifice the square of the pawn under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1886",
+      "text": "Before you advance your rooks in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1887",
+      "text": "Before you advance the weak square when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1888",
+      "text": "Before you advance the minority attack in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1889",
+      "text": "Before you advance the fortress in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1890",
+      "text": "Before you defend your bishops against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1891",
+      "text": "Before you defend the seventh rank in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1892",
+      "text": "Before you defend the pawn break in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1893",
+      "text": "Before you defend the bishop pair against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1894",
+      "text": "Before you attack your pawns in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1895",
+      "text": "Before you attack the back rank when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1896",
+      "text": "Before you attack the exchange in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1897",
+      "text": "Before you attack the knight outpost when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1898",
+      "text": "Before you simplify the centre when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1899",
+      "text": "Before you simplify the long diagonal in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1900",
+      "text": "Before you simplify the initiative when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1901",
+      "text": "Before you complicate your queen under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1902",
+      "text": "Before you complicate the open file in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1903",
+      "text": "Before you complicate the colour complex when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1904",
+      "text": "Before you complicate the square of the pawn in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1905",
+      "text": "Before you centralize your rooks in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1906",
+      "text": "Before you centralize the weak square against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1907",
+      "text": "Before you centralize the minority attack in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1908",
+      "text": "Before you centralize the fortress in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1909",
+      "text": "Before you occupy your bishops against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1910",
+      "text": "Before you occupy the seventh rank in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1911",
+      "text": "Before you occupy the pawn break when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1912",
+      "text": "Before you occupy the bishop pair in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1913",
+      "text": "Before you block your knights when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1914",
+      "text": "Before you block the back rank when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1915",
+      "text": "Before you block the exchange in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1916",
+      "text": "Before you block the knight outpost when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1917",
+      "text": "Before you support the centre under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1918",
+      "text": "Before you support the long diagonal in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1919",
+      "text": "Before you support the initiative when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1920",
+      "text": "Before you trade your queen in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1921",
+      "text": "Before you trade the open file in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1922",
+      "text": "Before you trade the colour complex against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1923",
+      "text": "Before you trade the square of the pawn in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1924",
+      "text": "Before you improve your rooks in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1925",
+      "text": "Before you improve the weak square against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1926",
+      "text": "Before you improve the minority attack in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1927",
+      "text": "Before you improve the fortress when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1928",
+      "text": "Before you protect your bishops in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1929",
+      "text": "Before you protect the passed pawn when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1930",
+      "text": "Before you protect the pawn break when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1931",
+      "text": "Before you protect the bishop pair in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1932",
+      "text": "Before you activate your knights when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1933",
+      "text": "Before you activate the back rank under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1934",
+      "text": "Before you activate the exchange in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1935",
+      "text": "Before you activate the knight outpost when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1936",
+      "text": "Before you restrain the centre in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1937",
+      "text": "Before you restrain the long diagonal in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1938",
+      "text": "Before you restrain the initiative against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1939",
+      "text": "Before you challenge your queen in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1940",
+      "text": "Before you challenge the open file in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1941",
+      "text": "Before you challenge the colour complex against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1942",
+      "text": "Before you challenge the square of the pawn in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1943",
+      "text": "Before you contest your rooks when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1944",
+      "text": "Before you contest the weak square in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1945",
+      "text": "Before you contest the outpost when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1946",
+      "text": "Before you contest the fortress when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1947",
+      "text": "Before you prepare your bishops in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1948",
+      "text": "Before you prepare the passed pawn when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1949",
+      "text": "Before you prepare the pawn break under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1950",
+      "text": "Before you prepare the bishop pair in rook endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1951",
+      "text": "Before you calculate your knights when your king is exposed, pause and reconsider."
+    },
+    {
+      "id": "tip-1952",
+      "text": "Before you calculate the back rank in the endgame, pause and reconsider."
+    },
+    {
+      "id": "tip-1953",
+      "text": "Before you calculate the exchange in quiet positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1954",
+      "text": "Before you calculate the knight outpost against a weaker opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1955",
+      "text": "Before you check the centre in the middlegame, pause and reconsider."
+    },
+    {
+      "id": "tip-1956",
+      "text": "Before you check the long diagonal in sharp positions, pause and reconsider."
+    },
+    {
+      "id": "tip-1957",
+      "text": "Before you check the initiative against a stronger opponent, pause and reconsider."
+    },
+    {
+      "id": "tip-1958",
+      "text": "Before you watch your queen in the opening, pause and reconsider."
+    },
+    {
+      "id": "tip-1959",
+      "text": "Before you watch the open file when you are behind, pause and reconsider."
+    },
+    {
+      "id": "tip-1960",
+      "text": "Before you watch the colour complex in knight endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1961",
+      "text": "Before you watch the opposition when the centre is closed, pause and reconsider."
+    },
+    {
+      "id": "tip-1962",
+      "text": "Before you convert your rooks when you are ahead, pause and reconsider."
+    },
+    {
+      "id": "tip-1963",
+      "text": "Before you convert the weak square in bishop endgames, pause and reconsider."
+    },
+    {
+      "id": "tip-1964",
+      "text": "Before you convert the outpost when the centre is open, pause and reconsider."
+    },
+    {
+      "id": "tip-1965",
+      "text": "Before you convert the fortress under time pressure, pause and reconsider."
+    },
+    {
+      "id": "tip-1966",
+      "text": "Always castle your bishops in rook endgames."
+    },
+    {
+      "id": "tip-1967",
+      "text": "Always castle the passed pawn when your king is exposed."
+    },
+    {
+      "id": "tip-1968",
+      "text": "Always castle the pawn break in the endgame."
+    },
+    {
+      "id": "tip-1969",
+      "text": "Always castle the bishop pair in quiet positions."
+    },
+    {
+      "id": "tip-1970",
+      "text": "Always develop your knights against a weaker opponent."
+    },
+    {
+      "id": "tip-1971",
+      "text": "Always develop the back rank in the middlegame."
+    },
+    {
+      "id": "tip-1972",
+      "text": "Always develop the exchange in sharp positions."
+    },
+    {
+      "id": "tip-1973",
+      "text": "Always develop the knight outpost against a stronger opponent."
+    },
+    {
+      "id": "tip-1974",
+      "text": "Always exchange the centre in the opening."
+    },
+    {
+      "id": "tip-1975",
+      "text": "Always exchange the long diagonal when you are behind."
+    },
+    {
+      "id": "tip-1976",
+      "text": "Always exchange the initiative in knight endgames."
+    },
+    {
+      "id": "tip-1977",
+      "text": "Always sacrifice your king when the centre is closed."
+    },
+    {
+      "id": "tip-1978",
+      "text": "Always sacrifice the open file when you are ahead."
+    },
+    {
+      "id": "tip-1979",
+      "text": "Always sacrifice the colour complex in bishop endgames."
+    },
+    {
+      "id": "tip-1980",
+      "text": "Always sacrifice the opposition when the centre is open."
+    },
+    {
+      "id": "tip-1981",
+      "text": "Always advance your rooks under time pressure."
+    },
+    {
+      "id": "tip-1982",
+      "text": "Always advance the weak square in rook endgames."
+    },
+    {
+      "id": "tip-1983",
+      "text": "Always advance the outpost when your king is exposed."
+    },
+    {
+      "id": "tip-1984",
+      "text": "Always advance the fortress in the endgame."
+    },
+    {
+      "id": "tip-1985",
+      "text": "Always defend your bishops in quiet positions."
+    },
+    {
+      "id": "tip-1986",
+      "text": "Always defend the passed pawn against a weaker opponent."
+    },
+    {
+      "id": "tip-1987",
+      "text": "Always defend the pawn break in the middlegame."
+    },
+    {
+      "id": "tip-1988",
+      "text": "Always defend the bishop pair in sharp positions."
+    },
+    {
+      "id": "tip-1989",
+      "text": "Always attack your knights against a stronger opponent."
+    },
+    {
+      "id": "tip-1990",
+      "text": "Always attack the back rank in the opening."
+    },
+    {
+      "id": "tip-1991",
+      "text": "Always attack the exchange when you are behind."
+    },
+    {
+      "id": "tip-1992",
+      "text": "Always attack the knight outpost in knight endgames."
+    },
+    {
+      "id": "tip-1993",
+      "text": "Always simplify your pawns when the centre is closed."
+    },
+    {
+      "id": "tip-1994",
+      "text": "Always simplify the long diagonal when you are ahead."
+    },
+    {
+      "id": "tip-1995",
+      "text": "Always simplify the initiative in bishop endgames."
+    },
+    {
+      "id": "tip-1996",
+      "text": "Always complicate your king when the centre is open."
+    },
+    {
+      "id": "tip-1997",
+      "text": "Always complicate the open file under time pressure."
+    },
+    {
+      "id": "tip-1998",
+      "text": "Always complicate the colour complex in rook endgames."
+    },
+    {
+      "id": "tip-1999",
+      "text": "Always complicate the opposition when your king is exposed."
+    },
+    {
+      "id": "tip-2000",
+      "text": "Always centralize your rooks in the endgame."
     }
   ]
 }
