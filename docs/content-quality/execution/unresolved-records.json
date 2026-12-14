@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3609,
+  "totalNeedsResearch": 3588,
   "queues": {
     "legacy-quotes": 1106,
-    "legacy-facts": 359,
-    "legacy-tips": 821,
-    "history-all": 1323
+    "legacy-facts": 353,
+    "legacy-tips": 814,
+    "history-all": 1315
   },
   "flagged": [
     { "id": "history-198", "issue": "Steinitz birth 05-17 vs Britannica May 14, 1836 conflict." },
@@ -25,7 +25,7 @@
     { "id": "fact-209,210,211,212; tip-235", "issue": "Subset duplicates of published facts 188/152/150, held fact-151, and near-duplicate of tip-196 - held." },
     { "id": "history-legacy 9; learning/competition 25-36", "issue": "Tartakower quote image-only on Winter page; L/C 25-36 Wikiquote Tier 3/generic - primary loci pending." },
     { "id": "fact-221,222,224,238,239; tip-250,256", "issue": "Subset/near duplicates of published facts 144/145/180/228/227 and tips 242/226 - held." },
-    { "id": "fact-232,236; learning/competition 37-48", "issue": "First-major-Philippines and online-rapid loci unfetched; L/C 37-48 Wikiquote Tier 3/generic - pending." },
+    { "id": "fact-232; fact-236", "issue": "232 first-major-Philippines locus pending. 236 online-rapid locus RESOLVED Batch 19 (Records page) but duplicates promoted fact-343 - held duplicate." },
     { "id": "theory 18,34-42; philosophy 10", "issue": "Spliced/unlocated paraphrase-suspect quotations held quarantined." },
     { "id": "fact-241-253,255,257,259", "issue": "Laws-family duplicates/subsets of published facts - held pending merge-or-retire decisions (Batch 14)." },
     { "id": "tip-269,271,273,275,277,278,284", "issue": "Near-duplicates of promoted tips 169/172/152/081+105/109/110/251 respectively - held (Batch 14 re-screen)." },
@@ -44,12 +44,14 @@
     { "id": "fact-327,328", "issue": "327 founding duplicate of published history-005; 328 fifteen-delegates count not located in re-fetched FIDE centenary article - held (Batch 18)." },
     { "id": "tip-345,346,347,352,353", "issue": "Near-duplicates of promoted tips 312/117,117,064,172,296 - held (Batch 18 screen)." },
     { "id": "history-047,050,051,052,053,054", "issue": "Duplicates of published facts 231,234/235,237,138; 051 online-rapid locus pending (=fact-236); 054 predominant-1950s clause absent from Menchik bio - held." },
-    { "id": "duplicate records (ledgers Batches 3-18)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "fact-330,331,332,333,335,336,337,338,341,345", "issue": "Duplicates of published facts 137,138,140,145 / history-014, or loci pending (330 players-count, 331 Budapest-1926, 337 name-1952, 338 biennial, 345 French name) - held (Batch 19)." },
+    { "id": "tip-361,363,365,369,370,371,372,374", "issue": "Near-duplicates of promoted tips 164,350,234,070/249,297,122,160,314 - held (Batch 19 screen)." },
+    { "id": "duplicate records (ledgers Batches 3-19)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 330 onward Appendices family (check duplicates before promoting; resolve held loci 151/155/173/176/206/232/236/328).",
-    "Tips 360 onward SME tranche (held near-duplicates listed in flagged).",
+    "Facts 345 onward museum/identity tranche (check duplicates before promoting; resolve held loci 151/155/173/176/206/232/328/330/331/338/345).",
+    "Tips 375 onward SME tranche (held near-duplicates listed in flagged).",
     "Learning 50 onward / Competition 50 onward primary loci / History-Legacy 33-40 Wikiquote held.",
-    "Dated history 055 onward Tier 1/2 confirmations."
+    "Dated history 063 onward Tier 1/2 confirmations."
   ]
 }

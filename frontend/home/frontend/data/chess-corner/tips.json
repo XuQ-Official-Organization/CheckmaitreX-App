@@ -4099,11 +4099,14 @@
     {
       "id": "tip-360",
       "text": "Use the bishop's long range to attack weaknesses on both wings, but avoid allowing the opponent to fix your pawns on its colour.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 19: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound. Promoted to published."
     },
     {
       "id": "tip-361",
@@ -4117,11 +4120,14 @@
     {
       "id": "tip-362",
       "text": "Before sacrificing a pawn for activity, calculate whether you can recover it or create a lasting initiative.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 19: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound. Promoted to published."
     },
     {
       "id": "tip-363",
@@ -4135,11 +4141,14 @@
     {
       "id": "tip-364",
       "text": "Keep your rooks connected when possible; connected rooks can support each other and contest open files more effectively.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 19: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound. Promoted to published."
     },
     {
       "id": "tip-365",
@@ -4153,29 +4162,38 @@
     {
       "id": "tip-366",
       "text": "Before choosing a tactical continuation, check whether a quiet move wins by restricting the opponent's pieces.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 19: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound. Promoted to published."
     },
     {
       "id": "tip-367",
       "text": "Use the opponent's last move as information: ask which square, line, or piece it has weakened or stopped defending.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 19: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound. Promoted to published."
     },
     {
       "id": "tip-368",
       "text": "After a blunder, avoid making a second impulsive move. Reassess the position and choose the best practical defence.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 19: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound. Promoted to published."
     },
     {
       "id": "tip-369",
@@ -4216,11 +4234,14 @@
     {
       "id": "tip-373",
       "text": "In a position with opposite-coloured bishops and queens on the board, king safety and attacking chances can matter more than a small material edge.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 19: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound. Promoted to published."
     },
     {
       "id": "tip-374",

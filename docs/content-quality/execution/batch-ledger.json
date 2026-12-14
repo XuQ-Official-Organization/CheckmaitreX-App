@@ -314,6 +314,27 @@
         { "id": "history-054", "reason": "Menchik bio notable-game caption supports 1937 championship match, but detail clause 'before match format became predominant in 1950s' not located in fetched bio - held." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 19,
+      "date": "2026-12-15",
+      "method": "New Tier 1 fetches: Museum Records of Olympiads (cup offered 1927, online rapid 2020/21), Hamilton-Russell Cup exhibit (kept until next event), About FIDE (Lausanne HQ), Remarkable Performances (Thomas/Norman-Hansen 12/15), Posters collection (Rudenko 1949-50), Womens Facts exhibit (knockout 2000/alternating 2011/match-only 2020), bios Tal/Chiburdanidze/Bykova/Gaprindashvili; timeline Buenos Aires 27 countries; SME tips 360-374 screened.",
+      "promoted": {
+        "chess-facts": ["fact-334", "fact-339", "fact-340", "fact-342", "fact-343", "fact-344"],
+        "chess-tips": ["tip-360", "tip-362", "tip-364", "tip-366", "tip-367", "tip-368", "tip-373"],
+        "today-in-chess-history": ["history-055", "history-056", "history-057", "history-058", "history-059", "history-060", "history-061", "history-062"]
+      },
+      "heldBack": [
+        { "ids": "fact-330,331,338,345", "reason": "Loci pending: 330 54-players/18-countries Identity Manual not fetched, 331 Budapest 1926 not in timeline, 338 biennial-Olympiads museum exhibit not fetched, 345 French-name/acronym not in About page." },
+        { "ids": "fact-332,337", "reason": "Duplicates of published fact-137 (first official London 1927); 337 name-introduced-1952 clause also locus pending." },
+        { "id": "fact-333", "reason": "Duplicate of published fact-138 (first Womens championship London 1927 Menchik)." },
+        { "id": "fact-335", "reason": "Duplicate of promoted history-014 (1939 last pre-war, activities suspended WWII)." },
+        { "id": "fact-336", "reason": "Duplicate of published fact-140 (GM title established 1950, 27 players)." },
+        { "id": "fact-341", "reason": "Duplicate of published fact-145 (IOC recognized FIDE 1999) wording variant." },
+        { "id": "fact-236", "reason": "Online-Olympiad rapid-controls locus RESOLVED in Records page this batch, but text duplicates fact-343 promoted here - held as duplicate id." },
+        { "ids": "tip-361,363,365,369,370,371,372,374", "reason": "Near-duplicates of promoted tips 164 (extra pawn second weakness), 350 (defence exchanges), 234 (passive rook behind pawns), 070/249 (candidates before engine), 297 (resilient reply), 122 (pawn-break calculation), 160 (bishop pair), 314 (fortress defence)." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
