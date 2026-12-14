@@ -2976,11 +2976,16 @@
       "detail": "Sixteen nations competed in the first official Chess Olympiad, held alongside the first Women's World Championship.",
       "sourceTitle": "1st Chess Olympiad — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/1st_Chess_Olympiad",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "OlimpBase 1st Chess Olympiad London 1927: Dates 18th-30th July 1927, Westminster Central Hall (fetched 2026-12-15)",
+      "sourceTier": 2,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 4: opening date confirmed against OlimpBase fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-210",

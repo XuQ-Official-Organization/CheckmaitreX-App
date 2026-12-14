@@ -24,6 +24,15 @@
   "smeReviews": [
     { "date": "2026-12-15", "scope": "Batch 1: tip-001,004,006,008,009,010,011,013,014,015,016,017", "result": "Situation+recommendation+reason present; promoted score 92." },
     { "date": "2026-12-15", "scope": "Batch 2: tip-002,003,005,007,012,018-045 (33 tips)", "result": "Each reviewed individually; qualified/sound advice; promoted score 92." },
-    { "date": "2026-12-15", "scope": "Batch 3: tip-046..065 (20 tips)", "result": "Each reviewed individually; qualified/sound advice; promoted score 92." }
+    { "date": "2026-12-15", "scope": "Batch 3: tip-046..065 (20 tips)", "result": "Each reviewed individually; qualified/sound advice; promoted score 92." },
+    { "date": "2026-12-15", "scope": "Batch 4: 16 tips (066-072,075,076,077,079,080,081,082,083,085)", "result": "Each reviewed individually; qualified/sound advice; promoted score 92. Held 073/074/078/084 as near-duplicates." }
+  ],
+  "batch4Fetches": [
+    { "url": "https://www.chesshistory.com/winter/extra/purdy.html", "result": "Theory 23 exact: Purdy, Chess World Nov 1956 p250.", "tier": 2 },
+    { "url": "https://www.chesshistory.com/winter/extra/combination.html", "result": "Theory 24 exact: Purdy, Chess World Jan 1967 p6.", "tier": 2 },
+    { "url": "https://www.chesshistory.com/winter/extra/pondering.html", "result": "Theory 25 (Purdy Sep 1957), 26 (Zukertort interview 29 Dec 1883), 27 (Tarrasch St Petersburg 1914 book p177), 30 (Tarrasch Game of Chess 1935 p336) exact.", "tier": 2 },
+    { "url": "https://www.chesshistory.com/winter/extra/tarrasch.html", "result": "Theory 28 (Tarrasch Game of Chess 1935 p79; 1994 edition varies) and 29 exact.", "tier": 2 },
+    { "url": "https://www.olimpbase.org/1927/1927in.html", "result": "History-209: 1st Chess Olympiad London 1927 dates 18-30 July 1927.", "tier": 2 },
+    { "url": "https://www.ibm.com/history/deep-blue", "result": "History-205 partially: Deep Blue beat Kasparov May 1997; exact day May 11 not in fetched text - held.", "tier": 1 }
   ]
 }

@@ -43,6 +43,25 @@
         { "id": "history-198", "reason": "Record monthDay 05-17 conflicts with Britannica birth date May 14, 1836; unresolved." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 4,
+      "date": "2026-12-15",
+      "method": "Chesshistory.com Winter pages fetched (theory 23-30 exact + primary citations); FIDE Laws (facts 043,047-054,057-060); SME tips (16); OlimpBase (history-209).",
+      "promoted": {
+        "chess-theory-principles": [23, 24, 25, 26, 27, 28, 29, 30],
+        "chess-facts": ["fact-043", "fact-047", "fact-048", "fact-049", "fact-050", "fact-051", "fact-052", "fact-053", "fact-054", "fact-057", "fact-058", "fact-059", "fact-060"],
+        "chess-tips": ["tip-066", "tip-067", "tip-068", "tip-069", "tip-070", "tip-071", "tip-072", "tip-075", "tip-076", "tip-077", "tip-079", "tip-080", "tip-081", "tip-082", "tip-083", "tip-085"],
+        "today-in-chess-history": ["history-209"]
+      },
+      "heldBack": [
+        { "ids": "fact-041,042,044,045,046,056", "reason": "Near-duplicates of already-published facts (castling/promotion/check/stalemate). Editorial merge-or-retire pending." },
+        { "id": "fact-055", "reason": "Chess960 castling claim: FIDE Laws locus not yet fetched/confirmed." },
+        { "ids": "tip-073,074,078,084", "reason": "Near-duplicates of published tips (material-ahead/behind, improve worst piece, rook behind passed pawn)." },
+        { "id": "history-205", "reason": "IBM official page confirms May 1997 Deep Blue win but not exact May 11 day in fetched text." },
+        { "ids": "history-206,207,210-215", "reason": "Tier-3-only (Wikipedia/ChessBase) sources in records; Tier 1/2 confirmation pending." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

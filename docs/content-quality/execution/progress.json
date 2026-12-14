@@ -1,17 +1,17 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-3",
-  "completedBatches": [1, 2, 3],
-  "publishedTotal": 137,
+  "checkpoint": "phase4b-batch-4",
+  "completedBatches": [1, 2, 3, 4],
+  "publishedTotal": 175,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 4: facts 041 onward (FIDE Laws tranche); tips 066 onward SME tranche; theory quotes 23 onward (chesshistory.com Winter quotation pages - fetch and exact-check); dated history 205 onward vs Tier 1/2 sources (Britannica/FIDE/official). Continue holding back near-duplicates and spliced quotations.",
+  "nextAction": "Batch 5: facts 061 onward (FIDE Laws tranche); tips 086 onward SME tranche; theory quote 31 onward (Wikisource Part I/5 fetch, then chesshistory pages per quote); dated history vs Tier 1/2 (OlimpBase/FIDE/Britannica patterns that worked). Keep holding near-duplicates and Tier-3-only records.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification; do not fabricate shortcuts.",
-    "history-198 (Steinitz born): record monthDay 05-17 conflicts with Britannica May 14, 1836 - needs source reconciliation before any correction/promotion.",
-    "history-003 (Morphy born): American National Biography source returned HTTP 403 - retry via alternate Tier 1/2 source.",
-    "Theory quote id 18: spliced non-contiguous quotation (Chess Fundamentals II.13) - held in needs_research.",
+    "history-198 (Steinitz born): record monthDay 05-17 conflicts with Britannica May 14, 1836 - needs source reconciliation.",
+    "history-003 (Morphy born) and other dated records: Tier 1/2 confirmation not yet obtained (ANB 403; Britannica slug 404).",
+    "Theory quote id 18: spliced non-contiguous quotation - held in needs_research.",
     "Branch protection disabled on GitHub (owner settings action).",
     "PR #22 disposition pending owner (recommend close as superseded)."
   ]
