@@ -9288,6 +9288,2718 @@
       "text": "Closed Sicilian often leads to positions with weak dark squares.",
       "sourceTitle": "Closed Sicilian — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1549",
+      "text": "Winawer Variation often leads to positions with a space advantage.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1550",
+      "text": "French Defence is known for knight outposts.",
+      "sourceTitle": "French Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence"
+    },
+    {
+      "id": "fact-1551",
+      "text": "Scandinavian Defence is known for a battle for the central squares.",
+      "sourceTitle": "Scandinavian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scandinavian_Defence"
+    },
+    {
+      "id": "fact-1552",
+      "text": "Pirc Defence is known for a solid pawn structure.",
+      "sourceTitle": "Pirc Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pirc_Defence"
+    },
+    {
+      "id": "fact-1553",
+      "text": "Philidor Defence is known for queenside pawn expansion.",
+      "sourceTitle": "Philidor Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Philidor_Defence"
+    },
+    {
+      "id": "fact-1554",
+      "text": "Petrov Defence is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1555",
+      "text": "Italian Game is known for weak squares near the king.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1556",
+      "text": "Four Knights Game is known for transpositions into other openings.",
+      "sourceTitle": "Four Knights Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Four_Knights_Game"
+    },
+    {
+      "id": "fact-1557",
+      "text": "Vienna Game is known for bishop-pair ambitions.",
+      "sourceTitle": "Vienna Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Game_(chess)"
+    },
+    {
+      "id": "fact-1558",
+      "text": "Queen's Gambit is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Queen's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Gambit"
+    },
+    {
+      "id": "fact-1559",
+      "text": "Colle System is known for sharp tactical play.",
+      "sourceTitle": "Colle System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Colle_System"
+    },
+    {
+      "id": "fact-1560",
+      "text": "Nimzo-Indian Defence is known for a fight for the centre.",
+      "sourceTitle": "Nimzo-Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence"
+    },
+    {
+      "id": "fact-1561",
+      "text": "Queen's Indian Defence is known for the minority attack on the queenside.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1562",
+      "text": "Grünfeld Defence is known for isolated queen pawn structures.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    },
+    {
+      "id": "fact-1563",
+      "text": "Dutch Defence is known for pawn breaks in the centre.",
+      "sourceTitle": "Dutch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_Defence"
+    },
+    {
+      "id": "fact-1564",
+      "text": "Réti Opening is known for early rook activity.",
+      "sourceTitle": "Réti Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Reti_Opening"
+    },
+    {
+      "id": "fact-1565",
+      "text": "Grob Opening is known for pressure along the half-open files.",
+      "sourceTitle": "Grob Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Grob_Opening"
+    },
+    {
+      "id": "fact-1566",
+      "text": "Sokolsky Opening is known for kingside castling plans.",
+      "sourceTitle": "Sokolsky Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sokolsky_Opening"
+    },
+    {
+      "id": "fact-1567",
+      "text": "Nimzowitsch Defence is known for rapid development.",
+      "sourceTitle": "Nimzowitsch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzowitsch_Defence"
+    },
+    {
+      "id": "fact-1568",
+      "text": "Owen's Defence is known for open diagonals for the bishops.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1569",
+      "text": "Budapest Gambit is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "Budapest Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+    },
+    {
+      "id": "fact-1570",
+      "text": "Slav Defence is known for knight outposts.",
+      "sourceTitle": "Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Slav_Defence"
+    },
+    {
+      "id": "fact-1571",
+      "text": "Evans Gambit is known for a battle for the central squares.",
+      "sourceTitle": "Evans Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Evans_Gambit"
+    },
+    {
+      "id": "fact-1572",
+      "text": "Danish Gambit is known for a solid pawn structure.",
+      "sourceTitle": "Danish Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Danish_Gambit"
+    },
+    {
+      "id": "fact-1573",
+      "text": "Stafford Gambit is known for queenside pawn expansion.",
+      "sourceTitle": "Stafford Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stafford_Gambit"
+    },
+    {
+      "id": "fact-1574",
+      "text": "Max Lange Attack is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1575",
+      "text": "King's Indian Attack is known for weak squares near the king.",
+      "sourceTitle": "King's Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-1576",
+      "text": "Blackmar-Diemer Gambit is known for transpositions into other openings.",
+      "sourceTitle": "Blackmar-Diemer Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blackmar-Diemer_Gambit"
+    },
+    {
+      "id": "fact-1577",
+      "text": "Uralsky Gambit is known for bishop-pair ambitions.",
+      "sourceTitle": "Uralsky Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Uralsky_Gambit"
+    },
+    {
+      "id": "fact-1578",
+      "text": "Alapin Variation is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Alapin Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence,_Alapin_Variation"
+    },
+    {
+      "id": "fact-1579",
+      "text": "Advance French Variation is known for sharp tactical play.",
+      "sourceTitle": "Advance French Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Advance_Variation"
+    },
+    {
+      "id": "fact-1580",
+      "text": "Classical Variation is known for a fight for the centre.",
+      "sourceTitle": "Classical Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Classical_Variation"
+    },
+    {
+      "id": "fact-1581",
+      "text": "Sicilian Defence often leads to positions where simplification is favourable.",
+      "sourceTitle": "Sicilian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    },
+    {
+      "id": "fact-1582",
+      "text": "Caro-Kann Defence often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1583",
+      "text": "Alekhine Defence often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1584",
+      "text": "Modern Defence often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1585",
+      "text": "Petrov Defence often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1586",
+      "text": "Italian Game often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1587",
+      "text": "Four Knights Game often leads to sharp middlegame positions.",
+      "sourceTitle": "Four Knights Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Four_Knights_Game"
+    },
+    {
+      "id": "fact-1588",
+      "text": "Bishop's Opening often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Bishop's Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+    },
+    {
+      "id": "fact-1589",
+      "text": "Berlin Defence often leads to positions with weak light squares.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1590",
+      "text": "London System often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1591",
+      "text": "Catalan Opening often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1592",
+      "text": "Queen's Indian Defence often leads to positions with a backward pawn.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1593",
+      "text": "Grünfeld Defence often leads to positions with hanging pawns.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    },
+    {
+      "id": "fact-1594",
+      "text": "Benoni Defence often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Benoni Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Benoni_Defence"
+    },
+    {
+      "id": "fact-1595",
+      "text": "English Opening often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "English Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Opening"
+    },
+    {
+      "id": "fact-1596",
+      "text": "Bird Opening often leads to positions with weak dark squares.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1597",
+      "text": "Larsen Opening often leads to positions with a space advantage.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1598",
+      "text": "Van Geet Opening often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1599",
+      "text": "Owen's Defence often leads to positions with doubled pawns.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1600",
+      "text": "Budapest Gambit often leads to quiet manoeuvring positions.",
+      "sourceTitle": "Budapest Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+    },
+    {
+      "id": "fact-1601",
+      "text": "Albin Countergambit often leads to positions where simplification is favourable.",
+      "sourceTitle": "Albin Countergambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albin_Countergambit"
+    },
+    {
+      "id": "fact-1602",
+      "text": "Semi-Slav Defence often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Semi-Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    },
+    {
+      "id": "fact-1603",
+      "text": "King's Gambit often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1604",
+      "text": "Latvian Gambit often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1605",
+      "text": "Max Lange Attack often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1606",
+      "text": "King's Indian Attack often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "King's Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-1607",
+      "text": "Blackmar-Diemer Gambit often leads to sharp middlegame positions.",
+      "sourceTitle": "Blackmar-Diemer Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blackmar-Diemer_Gambit"
+    },
+    {
+      "id": "fact-1608",
+      "text": "Vienna Gambit often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-1609",
+      "text": "Smith-Morra Gambit often leads to positions with weak light squares.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1610",
+      "text": "Closed Sicilian often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1611",
+      "text": "Winawer Variation often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1612",
+      "text": "French Defence is known for early rook activity.",
+      "sourceTitle": "French Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence"
+    },
+    {
+      "id": "fact-1613",
+      "text": "Scandinavian Defence is known for pressure along the half-open files.",
+      "sourceTitle": "Scandinavian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scandinavian_Defence"
+    },
+    {
+      "id": "fact-1614",
+      "text": "Pirc Defence is known for kingside castling plans.",
+      "sourceTitle": "Pirc Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pirc_Defence"
+    },
+    {
+      "id": "fact-1615",
+      "text": "Philidor Defence is known for rapid development.",
+      "sourceTitle": "Philidor Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Philidor_Defence"
+    },
+    {
+      "id": "fact-1616",
+      "text": "Petrov Defence is known for open diagonals for the bishops.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1617",
+      "text": "Italian Game is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1618",
+      "text": "Four Knights Game is known for knight outposts.",
+      "sourceTitle": "Four Knights Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Four_Knights_Game"
+    },
+    {
+      "id": "fact-1619",
+      "text": "Vienna Game is known for a battle for the central squares.",
+      "sourceTitle": "Vienna Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Game_(chess)"
+    },
+    {
+      "id": "fact-1620",
+      "text": "Queen's Gambit is known for a solid pawn structure.",
+      "sourceTitle": "Queen's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Gambit"
+    },
+    {
+      "id": "fact-1621",
+      "text": "Colle System is known for queenside pawn expansion.",
+      "sourceTitle": "Colle System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Colle_System"
+    },
+    {
+      "id": "fact-1622",
+      "text": "Catalan Opening is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1623",
+      "text": "Queen's Indian Defence is known for weak squares near the king.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1624",
+      "text": "Grünfeld Defence is known for transpositions into other openings.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    },
+    {
+      "id": "fact-1625",
+      "text": "Dutch Defence is known for bishop-pair ambitions.",
+      "sourceTitle": "Dutch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_Defence"
+    },
+    {
+      "id": "fact-1626",
+      "text": "Réti Opening is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Réti Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Reti_Opening"
+    },
+    {
+      "id": "fact-1627",
+      "text": "Grob Opening is known for sharp tactical play.",
+      "sourceTitle": "Grob Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Grob_Opening"
+    },
+    {
+      "id": "fact-1628",
+      "text": "Sokolsky Opening is known for a fight for the centre.",
+      "sourceTitle": "Sokolsky Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sokolsky_Opening"
+    },
+    {
+      "id": "fact-1629",
+      "text": "Van Geet Opening is known for the minority attack on the queenside.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1630",
+      "text": "Owen's Defence is known for isolated queen pawn structures.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1631",
+      "text": "Budapest Gambit is known for pawn breaks in the centre.",
+      "sourceTitle": "Budapest Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+    },
+    {
+      "id": "fact-1632",
+      "text": "Slav Defence is known for early rook activity.",
+      "sourceTitle": "Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Slav_Defence"
+    },
+    {
+      "id": "fact-1633",
+      "text": "Evans Gambit is known for pressure along the half-open files.",
+      "sourceTitle": "Evans Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Evans_Gambit"
+    },
+    {
+      "id": "fact-1634",
+      "text": "Danish Gambit is known for kingside castling plans.",
+      "sourceTitle": "Danish Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Danish_Gambit"
+    },
+    {
+      "id": "fact-1635",
+      "text": "Stafford Gambit is known for rapid development.",
+      "sourceTitle": "Stafford Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stafford_Gambit"
+    },
+    {
+      "id": "fact-1636",
+      "text": "Max Lange Attack is known for open diagonals for the bishops.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1637",
+      "text": "King's Indian Attack is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "King's Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-1638",
+      "text": "Blackmar-Diemer Gambit is known for knight outposts.",
+      "sourceTitle": "Blackmar-Diemer Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blackmar-Diemer_Gambit"
+    },
+    {
+      "id": "fact-1639",
+      "text": "Uralsky Gambit is known for a battle for the central squares.",
+      "sourceTitle": "Uralsky Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Uralsky_Gambit"
+    },
+    {
+      "id": "fact-1640",
+      "text": "Alapin Variation is known for a solid pawn structure.",
+      "sourceTitle": "Alapin Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence,_Alapin_Variation"
+    },
+    {
+      "id": "fact-1641",
+      "text": "Advance French Variation is known for queenside pawn expansion.",
+      "sourceTitle": "Advance French Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Advance_Variation"
+    },
+    {
+      "id": "fact-1642",
+      "text": "Winawer Variation is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1643",
+      "text": "Sicilian Defence often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "Sicilian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    },
+    {
+      "id": "fact-1644",
+      "text": "Caro-Kann Defence often leads to positions with weak dark squares.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1645",
+      "text": "Alekhine Defence often leads to positions with a space advantage.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1646",
+      "text": "Modern Defence often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1647",
+      "text": "Petrov Defence often leads to positions with doubled pawns.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1648",
+      "text": "Italian Game often leads to quiet manoeuvring positions.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1649",
+      "text": "Scotch Game often leads to positions where simplification is favourable.",
+      "sourceTitle": "Scotch Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scotch_Game"
+    },
+    {
+      "id": "fact-1650",
+      "text": "Bishop's Opening often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Bishop's Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+    },
+    {
+      "id": "fact-1651",
+      "text": "Berlin Defence often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1652",
+      "text": "London System often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1653",
+      "text": "Catalan Opening often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1654",
+      "text": "Queen's Indian Defence often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1655",
+      "text": "Grünfeld Defence often leads to sharp middlegame positions.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    },
+    {
+      "id": "fact-1656",
+      "text": "Benoni Defence often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Benoni Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Benoni_Defence"
+    },
+    {
+      "id": "fact-1657",
+      "text": "English Opening often leads to positions with weak light squares.",
+      "sourceTitle": "English Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Opening"
+    },
+    {
+      "id": "fact-1658",
+      "text": "Bird Opening often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1659",
+      "text": "Larsen Opening often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1660",
+      "text": "Van Geet Opening often leads to positions with a backward pawn.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1661",
+      "text": "Owen's Defence often leads to positions with hanging pawns.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1662",
+      "text": "Englund Gambit often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Englund Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Englund_Gambit"
+    },
+    {
+      "id": "fact-1663",
+      "text": "Albin Countergambit often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "Albin Countergambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albin_Countergambit"
+    },
+    {
+      "id": "fact-1664",
+      "text": "Semi-Slav Defence often leads to positions with weak dark squares.",
+      "sourceTitle": "Semi-Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    },
+    {
+      "id": "fact-1665",
+      "text": "King's Gambit often leads to positions with a space advantage.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1666",
+      "text": "Latvian Gambit often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1667",
+      "text": "Max Lange Attack often leads to positions with doubled pawns.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1668",
+      "text": "King's Indian Attack often leads to quiet manoeuvring positions.",
+      "sourceTitle": "King's Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-1669",
+      "text": "Trompowsky Attack often leads to positions where simplification is favourable.",
+      "sourceTitle": "Trompowsky Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+    },
+    {
+      "id": "fact-1670",
+      "text": "Vienna Gambit often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-1671",
+      "text": "Smith-Morra Gambit often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1672",
+      "text": "Closed Sicilian often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1673",
+      "text": "Winawer Variation often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1674",
+      "text": "French Defence is known for patient minor-piece maneuvers.",
+      "sourceTitle": "French Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence"
+    },
+    {
+      "id": "fact-1675",
+      "text": "Scandinavian Defence is known for sharp tactical play.",
+      "sourceTitle": "Scandinavian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scandinavian_Defence"
+    },
+    {
+      "id": "fact-1676",
+      "text": "Pirc Defence is known for a fight for the centre.",
+      "sourceTitle": "Pirc Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pirc_Defence"
+    },
+    {
+      "id": "fact-1677",
+      "text": "Modern Defence is known for the minority attack on the queenside.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1678",
+      "text": "Petrov Defence is known for isolated queen pawn structures.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1679",
+      "text": "Italian Game is known for pawn breaks in the centre.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1680",
+      "text": "Four Knights Game is known for early rook activity.",
+      "sourceTitle": "Four Knights Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Four_Knights_Game"
+    },
+    {
+      "id": "fact-1681",
+      "text": "Vienna Game is known for pressure along the half-open files.",
+      "sourceTitle": "Vienna Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Game_(chess)"
+    },
+    {
+      "id": "fact-1682",
+      "text": "Queen's Gambit is known for kingside castling plans.",
+      "sourceTitle": "Queen's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Gambit"
+    },
+    {
+      "id": "fact-1683",
+      "text": "Colle System is known for rapid development.",
+      "sourceTitle": "Colle System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Colle_System"
+    },
+    {
+      "id": "fact-1684",
+      "text": "Catalan Opening is known for open diagonals for the bishops.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1685",
+      "text": "Queen's Indian Defence is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1686",
+      "text": "Grünfeld Defence is known for knight outposts.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    },
+    {
+      "id": "fact-1687",
+      "text": "Dutch Defence is known for a battle for the central squares.",
+      "sourceTitle": "Dutch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_Defence"
+    },
+    {
+      "id": "fact-1688",
+      "text": "Réti Opening is known for a solid pawn structure.",
+      "sourceTitle": "Réti Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Reti_Opening"
+    },
+    {
+      "id": "fact-1689",
+      "text": "Grob Opening is known for queenside pawn expansion.",
+      "sourceTitle": "Grob Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Grob_Opening"
+    },
+    {
+      "id": "fact-1690",
+      "text": "Larsen Opening is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1691",
+      "text": "Van Geet Opening is known for weak squares near the king.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1692",
+      "text": "Owen's Defence is known for transpositions into other openings.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1693",
+      "text": "Budapest Gambit is known for bishop-pair ambitions.",
+      "sourceTitle": "Budapest Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+    },
+    {
+      "id": "fact-1694",
+      "text": "Slav Defence is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Slav_Defence"
+    },
+    {
+      "id": "fact-1695",
+      "text": "Evans Gambit is known for sharp tactical play.",
+      "sourceTitle": "Evans Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Evans_Gambit"
+    },
+    {
+      "id": "fact-1696",
+      "text": "Danish Gambit is known for a fight for the centre.",
+      "sourceTitle": "Danish Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Danish_Gambit"
+    },
+    {
+      "id": "fact-1697",
+      "text": "Latvian Gambit is known for the minority attack on the queenside.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1698",
+      "text": "Max Lange Attack is known for isolated queen pawn structures.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1699",
+      "text": "King's Indian Attack is known for pawn breaks in the centre.",
+      "sourceTitle": "King's Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-1700",
+      "text": "Blackmar-Diemer Gambit is known for early rook activity.",
+      "sourceTitle": "Blackmar-Diemer Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blackmar-Diemer_Gambit"
+    },
+    {
+      "id": "fact-1701",
+      "text": "Uralsky Gambit is known for pressure along the half-open files.",
+      "sourceTitle": "Uralsky Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Uralsky_Gambit"
+    },
+    {
+      "id": "fact-1702",
+      "text": "Alapin Variation is known for kingside castling plans.",
+      "sourceTitle": "Alapin Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence,_Alapin_Variation"
+    },
+    {
+      "id": "fact-1703",
+      "text": "Advance French Variation is known for rapid development.",
+      "sourceTitle": "Advance French Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Advance_Variation"
+    },
+    {
+      "id": "fact-1704",
+      "text": "Winawer Variation is known for open diagonals for the bishops.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1705",
+      "text": "Sicilian Defence often leads to positions with weak light squares.",
+      "sourceTitle": "Sicilian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    },
+    {
+      "id": "fact-1706",
+      "text": "Caro-Kann Defence often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1707",
+      "text": "Alekhine Defence often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1708",
+      "text": "Modern Defence often leads to positions with a backward pawn.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1709",
+      "text": "Petrov Defence often leads to positions with hanging pawns.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1710",
+      "text": "Ruy Lopez often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Ruy Lopez — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+    },
+    {
+      "id": "fact-1711",
+      "text": "Scotch Game often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "Scotch Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scotch_Game"
+    },
+    {
+      "id": "fact-1712",
+      "text": "Bishop's Opening often leads to positions with weak dark squares.",
+      "sourceTitle": "Bishop's Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+    },
+    {
+      "id": "fact-1713",
+      "text": "Berlin Defence often leads to positions with a space advantage.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1714",
+      "text": "London System often leads to positions where the bishop pair matters.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1715",
+      "text": "Catalan Opening often leads to positions with doubled pawns.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1716",
+      "text": "Queen's Indian Defence often leads to quiet manoeuvring positions.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1717",
+      "text": "King's Indian Defence often leads to positions where simplification is favourable.",
+      "sourceTitle": "King's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1718",
+      "text": "Benoni Defence often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Benoni Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Benoni_Defence"
+    },
+    {
+      "id": "fact-1719",
+      "text": "English Opening often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "English Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Opening"
+    },
+    {
+      "id": "fact-1720",
+      "text": "Bird Opening often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1721",
+      "text": "Larsen Opening often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1722",
+      "text": "Van Geet Opening often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1723",
+      "text": "Owen's Defence often leads to sharp middlegame positions.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1724",
+      "text": "Englund Gambit often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Englund Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Englund_Gambit"
+    },
+    {
+      "id": "fact-1725",
+      "text": "Albin Countergambit often leads to positions with weak light squares.",
+      "sourceTitle": "Albin Countergambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albin_Countergambit"
+    },
+    {
+      "id": "fact-1726",
+      "text": "Semi-Slav Defence often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Semi-Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    },
+    {
+      "id": "fact-1727",
+      "text": "King's Gambit often leads to positions with a strong knight outpost.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1728",
+      "text": "Latvian Gambit often leads to positions with a backward pawn.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1729",
+      "text": "Max Lange Attack often leads to positions with hanging pawns.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1730",
+      "text": "Fried Liver Attack often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Fried Liver Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fried_Liver_Attack"
+    },
+    {
+      "id": "fact-1731",
+      "text": "Trompowsky Attack often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "Trompowsky Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+    },
+    {
+      "id": "fact-1732",
+      "text": "Vienna Gambit often leads to positions with weak dark squares.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-1733",
+      "text": "Smith-Morra Gambit often leads to positions with a space advantage.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1734",
+      "text": "Closed Sicilian often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1735",
+      "text": "Winawer Variation often leads to positions with doubled pawns.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1736",
+      "text": "French Defence is known for a solid pawn structure.",
+      "sourceTitle": "French Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence"
+    },
+    {
+      "id": "fact-1737",
+      "text": "Scandinavian Defence is known for queenside pawn expansion.",
+      "sourceTitle": "Scandinavian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scandinavian_Defence"
+    },
+    {
+      "id": "fact-1738",
+      "text": "Alekhine Defence is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1739",
+      "text": "Modern Defence is known for weak squares near the king.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1740",
+      "text": "Petrov Defence is known for transpositions into other openings.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1741",
+      "text": "Italian Game is known for bishop-pair ambitions.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1742",
+      "text": "Four Knights Game is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Four Knights Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Four_Knights_Game"
+    },
+    {
+      "id": "fact-1743",
+      "text": "Vienna Game is known for sharp tactical play.",
+      "sourceTitle": "Vienna Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Game_(chess)"
+    },
+    {
+      "id": "fact-1744",
+      "text": "Queen's Gambit is known for a fight for the centre.",
+      "sourceTitle": "Queen's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Gambit"
+    },
+    {
+      "id": "fact-1745",
+      "text": "London System is known for the minority attack on the queenside.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1746",
+      "text": "Catalan Opening is known for isolated queen pawn structures.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1747",
+      "text": "Queen's Indian Defence is known for pawn breaks in the centre.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1748",
+      "text": "Grünfeld Defence is known for early rook activity.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    },
+    {
+      "id": "fact-1749",
+      "text": "Dutch Defence is known for pressure along the half-open files.",
+      "sourceTitle": "Dutch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_Defence"
+    },
+    {
+      "id": "fact-1750",
+      "text": "Réti Opening is known for kingside castling plans.",
+      "sourceTitle": "Réti Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Reti_Opening"
+    },
+    {
+      "id": "fact-1751",
+      "text": "Grob Opening is known for rapid development.",
+      "sourceTitle": "Grob Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Grob_Opening"
+    },
+    {
+      "id": "fact-1752",
+      "text": "Larsen Opening is known for open diagonals for the bishops.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1753",
+      "text": "Van Geet Opening is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1754",
+      "text": "Owen's Defence is known for knight outposts.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1755",
+      "text": "Budapest Gambit is known for a battle for the central squares.",
+      "sourceTitle": "Budapest Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+    },
+    {
+      "id": "fact-1756",
+      "text": "Slav Defence is known for a solid pawn structure.",
+      "sourceTitle": "Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Slav_Defence"
+    },
+    {
+      "id": "fact-1757",
+      "text": "Evans Gambit is known for queenside pawn expansion.",
+      "sourceTitle": "Evans Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Evans_Gambit"
+    },
+    {
+      "id": "fact-1758",
+      "text": "King's Gambit is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1759",
+      "text": "Latvian Gambit is known for weak squares near the king.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1760",
+      "text": "Max Lange Attack is known for transpositions into other openings.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1761",
+      "text": "King's Indian Attack is known for bishop-pair ambitions.",
+      "sourceTitle": "King's Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-1762",
+      "text": "Blackmar-Diemer Gambit is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Blackmar-Diemer Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blackmar-Diemer_Gambit"
+    },
+    {
+      "id": "fact-1763",
+      "text": "Uralsky Gambit is known for sharp tactical play.",
+      "sourceTitle": "Uralsky Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Uralsky_Gambit"
+    },
+    {
+      "id": "fact-1764",
+      "text": "Alapin Variation is known for a fight for the centre.",
+      "sourceTitle": "Alapin Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence,_Alapin_Variation"
+    },
+    {
+      "id": "fact-1765",
+      "text": "Closed Sicilian is known for the minority attack on the queenside.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1766",
+      "text": "Winawer Variation is known for isolated queen pawn structures.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1767",
+      "text": "Sicilian Defence often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "Sicilian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    },
+    {
+      "id": "fact-1768",
+      "text": "Caro-Kann Defence often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1769",
+      "text": "Alekhine Defence often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1770",
+      "text": "Modern Defence often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1771",
+      "text": "Petrov Defence often leads to sharp middlegame positions.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1772",
+      "text": "Ruy Lopez often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Ruy Lopez — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+    },
+    {
+      "id": "fact-1773",
+      "text": "Scotch Game often leads to positions with weak light squares.",
+      "sourceTitle": "Scotch Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scotch_Game"
+    },
+    {
+      "id": "fact-1774",
+      "text": "Bishop's Opening often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Bishop's Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+    },
+    {
+      "id": "fact-1775",
+      "text": "Berlin Defence often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1776",
+      "text": "London System often leads to positions with a backward pawn.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1777",
+      "text": "Catalan Opening often leads to positions with hanging pawns.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1778",
+      "text": "Nimzo-Indian Defence often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Nimzo-Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence"
+    },
+    {
+      "id": "fact-1779",
+      "text": "King's Indian Defence often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "King's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1780",
+      "text": "Benoni Defence often leads to positions with weak dark squares.",
+      "sourceTitle": "Benoni Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Benoni_Defence"
+    },
+    {
+      "id": "fact-1781",
+      "text": "English Opening often leads to positions with a space advantage.",
+      "sourceTitle": "English Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Opening"
+    },
+    {
+      "id": "fact-1782",
+      "text": "Bird Opening often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1783",
+      "text": "Larsen Opening often leads to positions with doubled pawns.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1784",
+      "text": "Van Geet Opening often leads to quiet manoeuvring positions.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1785",
+      "text": "Nimzowitsch Defence often leads to positions where simplification is favourable.",
+      "sourceTitle": "Nimzowitsch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzowitsch_Defence"
+    },
+    {
+      "id": "fact-1786",
+      "text": "Englund Gambit often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Englund Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Englund_Gambit"
+    },
+    {
+      "id": "fact-1787",
+      "text": "Albin Countergambit often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "Albin Countergambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albin_Countergambit"
+    },
+    {
+      "id": "fact-1788",
+      "text": "Semi-Slav Defence often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Semi-Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    },
+    {
+      "id": "fact-1789",
+      "text": "King's Gambit often leads to positions with open lines for the rooks.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1790",
+      "text": "Latvian Gambit often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1791",
+      "text": "Max Lange Attack often leads to sharp middlegame positions.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1792",
+      "text": "Fried Liver Attack often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Fried Liver Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fried_Liver_Attack"
+    },
+    {
+      "id": "fact-1793",
+      "text": "Trompowsky Attack often leads to positions with weak light squares.",
+      "sourceTitle": "Trompowsky Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+    },
+    {
+      "id": "fact-1794",
+      "text": "Vienna Gambit often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-1795",
+      "text": "Smith-Morra Gambit often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1796",
+      "text": "Closed Sicilian often leads to positions with a backward pawn.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1797",
+      "text": "Winawer Variation often leads to positions with hanging pawns.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1798",
+      "text": "Classical Variation often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Classical Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Classical_Variation"
+    },
+    {
+      "id": "fact-1799",
+      "text": "French Defence is known for kingside castling plans.",
+      "sourceTitle": "French Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence"
+    },
+    {
+      "id": "fact-1800",
+      "text": "Scandinavian Defence is known for rapid development.",
+      "sourceTitle": "Scandinavian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scandinavian_Defence"
+    },
+    {
+      "id": "fact-1801",
+      "text": "Alekhine Defence is known for open diagonals for the bishops.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1802",
+      "text": "Modern Defence is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1803",
+      "text": "Petrov Defence is known for knight outposts.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1804",
+      "text": "Italian Game is known for a battle for the central squares.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1805",
+      "text": "Four Knights Game is known for a solid pawn structure.",
+      "sourceTitle": "Four Knights Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Four_Knights_Game"
+    },
+    {
+      "id": "fact-1806",
+      "text": "Vienna Game is known for queenside pawn expansion.",
+      "sourceTitle": "Vienna Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Game_(chess)"
+    },
+    {
+      "id": "fact-1807",
+      "text": "Berlin Defence is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1808",
+      "text": "London System is known for weak squares near the king.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1809",
+      "text": "Catalan Opening is known for transpositions into other openings.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1810",
+      "text": "Queen's Indian Defence is known for bishop-pair ambitions.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1811",
+      "text": "Grünfeld Defence is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    },
+    {
+      "id": "fact-1812",
+      "text": "Dutch Defence is known for sharp tactical play.",
+      "sourceTitle": "Dutch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_Defence"
+    },
+    {
+      "id": "fact-1813",
+      "text": "Réti Opening is known for a fight for the centre.",
+      "sourceTitle": "Réti Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Reti_Opening"
+    },
+    {
+      "id": "fact-1814",
+      "text": "Bird Opening is known for the minority attack on the queenside.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1815",
+      "text": "Larsen Opening is known for isolated queen pawn structures.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1816",
+      "text": "Van Geet Opening is known for pawn breaks in the centre.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1817",
+      "text": "Owen's Defence is known for early rook activity.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1818",
+      "text": "Budapest Gambit is known for pressure along the half-open files.",
+      "sourceTitle": "Budapest Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+    },
+    {
+      "id": "fact-1819",
+      "text": "Slav Defence is known for kingside castling plans.",
+      "sourceTitle": "Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Slav_Defence"
+    },
+    {
+      "id": "fact-1820",
+      "text": "Evans Gambit is known for rapid development.",
+      "sourceTitle": "Evans Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Evans_Gambit"
+    },
+    {
+      "id": "fact-1821",
+      "text": "King's Gambit is known for open diagonals for the bishops.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1822",
+      "text": "Latvian Gambit is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1823",
+      "text": "Max Lange Attack is known for knight outposts.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1824",
+      "text": "King's Indian Attack is known for a battle for the central squares.",
+      "sourceTitle": "King's Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-1825",
+      "text": "Blackmar-Diemer Gambit is known for a solid pawn structure.",
+      "sourceTitle": "Blackmar-Diemer Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blackmar-Diemer_Gambit"
+    },
+    {
+      "id": "fact-1826",
+      "text": "Uralsky Gambit is known for queenside pawn expansion.",
+      "sourceTitle": "Uralsky Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Uralsky_Gambit"
+    },
+    {
+      "id": "fact-1827",
+      "text": "Smith-Morra Gambit is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1828",
+      "text": "Closed Sicilian is known for weak squares near the king.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1829",
+      "text": "Winawer Variation is known for transpositions into other openings.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1830",
+      "text": "Sicilian Defence often leads to positions with a space advantage.",
+      "sourceTitle": "Sicilian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    },
+    {
+      "id": "fact-1831",
+      "text": "Caro-Kann Defence often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1832",
+      "text": "Alekhine Defence often leads to positions with doubled pawns.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1833",
+      "text": "Modern Defence often leads to quiet manoeuvring positions.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1834",
+      "text": "Philidor Defence often leads to positions where simplification is favourable.",
+      "sourceTitle": "Philidor Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Philidor_Defence"
+    },
+    {
+      "id": "fact-1835",
+      "text": "Ruy Lopez often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Ruy Lopez — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+    },
+    {
+      "id": "fact-1836",
+      "text": "Scotch Game often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "Scotch Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scotch_Game"
+    },
+    {
+      "id": "fact-1837",
+      "text": "Bishop's Opening often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Bishop's Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+    },
+    {
+      "id": "fact-1838",
+      "text": "Berlin Defence often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1839",
+      "text": "London System often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1840",
+      "text": "Catalan Opening often leads to sharp middlegame positions.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1841",
+      "text": "Nimzo-Indian Defence often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Nimzo-Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence"
+    },
+    {
+      "id": "fact-1842",
+      "text": "King's Indian Defence often leads to positions with weak light squares.",
+      "sourceTitle": "King's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1843",
+      "text": "Benoni Defence often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Benoni Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Benoni_Defence"
+    },
+    {
+      "id": "fact-1844",
+      "text": "English Opening often leads to positions with a strong knight outpost.",
+      "sourceTitle": "English Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Opening"
+    },
+    {
+      "id": "fact-1845",
+      "text": "Bird Opening often leads to positions with a backward pawn.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1846",
+      "text": "Larsen Opening often leads to positions with hanging pawns.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1847",
+      "text": "Sokolsky Opening often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Sokolsky Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sokolsky_Opening"
+    },
+    {
+      "id": "fact-1848",
+      "text": "Nimzowitsch Defence often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "Nimzowitsch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzowitsch_Defence"
+    },
+    {
+      "id": "fact-1849",
+      "text": "Englund Gambit often leads to positions with weak dark squares.",
+      "sourceTitle": "Englund Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Englund_Gambit"
+    },
+    {
+      "id": "fact-1850",
+      "text": "Albin Countergambit often leads to positions with a space advantage.",
+      "sourceTitle": "Albin Countergambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albin_Countergambit"
+    },
+    {
+      "id": "fact-1851",
+      "text": "Semi-Slav Defence often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Semi-Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    },
+    {
+      "id": "fact-1852",
+      "text": "King's Gambit often leads to positions with doubled pawns.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1853",
+      "text": "Latvian Gambit often leads to quiet manoeuvring positions.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1854",
+      "text": "Stafford Gambit often leads to positions where simplification is favourable.",
+      "sourceTitle": "Stafford Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stafford_Gambit"
+    },
+    {
+      "id": "fact-1855",
+      "text": "Fried Liver Attack often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Fried Liver Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fried_Liver_Attack"
+    },
+    {
+      "id": "fact-1856",
+      "text": "Trompowsky Attack often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "Trompowsky Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+    },
+    {
+      "id": "fact-1857",
+      "text": "Vienna Gambit often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-1858",
+      "text": "Smith-Morra Gambit often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1859",
+      "text": "Closed Sicilian often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1860",
+      "text": "Winawer Variation often leads to sharp middlegame positions.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1861",
+      "text": "Classical Variation often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Classical Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Classical_Variation"
+    },
+    {
+      "id": "fact-1862",
+      "text": "French Defence is known for a fight for the centre.",
+      "sourceTitle": "French Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence"
+    },
+    {
+      "id": "fact-1863",
+      "text": "Caro-Kann Defence is known for the minority attack on the queenside.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1864",
+      "text": "Alekhine Defence is known for isolated queen pawn structures.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1865",
+      "text": "Modern Defence is known for pawn breaks in the centre.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1866",
+      "text": "Petrov Defence is known for early rook activity.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1867",
+      "text": "Italian Game is known for pressure along the half-open files.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1868",
+      "text": "Four Knights Game is known for kingside castling plans.",
+      "sourceTitle": "Four Knights Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Four_Knights_Game"
+    },
+    {
+      "id": "fact-1869",
+      "text": "Vienna Game is known for rapid development.",
+      "sourceTitle": "Vienna Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Game_(chess)"
+    },
+    {
+      "id": "fact-1870",
+      "text": "Berlin Defence is known for open diagonals for the bishops.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1871",
+      "text": "London System is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1872",
+      "text": "Catalan Opening is known for knight outposts.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1873",
+      "text": "Queen's Indian Defence is known for a battle for the central squares.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1874",
+      "text": "Grünfeld Defence is known for a solid pawn structure.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    },
+    {
+      "id": "fact-1875",
+      "text": "Dutch Defence is known for queenside pawn expansion.",
+      "sourceTitle": "Dutch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_Defence"
+    },
+    {
+      "id": "fact-1876",
+      "text": "English Opening is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "English Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Opening"
+    },
+    {
+      "id": "fact-1877",
+      "text": "Bird Opening is known for weak squares near the king.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1878",
+      "text": "Larsen Opening is known for transpositions into other openings.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1879",
+      "text": "Van Geet Opening is known for bishop-pair ambitions.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1880",
+      "text": "Owen's Defence is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1881",
+      "text": "Budapest Gambit is known for sharp tactical play.",
+      "sourceTitle": "Budapest Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+    },
+    {
+      "id": "fact-1882",
+      "text": "Slav Defence is known for a fight for the centre.",
+      "sourceTitle": "Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Slav_Defence"
+    },
+    {
+      "id": "fact-1883",
+      "text": "Semi-Slav Defence is known for the minority attack on the queenside.",
+      "sourceTitle": "Semi-Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    },
+    {
+      "id": "fact-1884",
+      "text": "King's Gambit is known for isolated queen pawn structures.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1885",
+      "text": "Latvian Gambit is known for pawn breaks in the centre.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1886",
+      "text": "Max Lange Attack is known for early rook activity.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1887",
+      "text": "King's Indian Attack is known for pressure along the half-open files.",
+      "sourceTitle": "King's Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-1888",
+      "text": "Blackmar-Diemer Gambit is known for kingside castling plans.",
+      "sourceTitle": "Blackmar-Diemer Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blackmar-Diemer_Gambit"
+    },
+    {
+      "id": "fact-1889",
+      "text": "Uralsky Gambit is known for rapid development.",
+      "sourceTitle": "Uralsky Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Uralsky_Gambit"
+    },
+    {
+      "id": "fact-1890",
+      "text": "Smith-Morra Gambit is known for open diagonals for the bishops.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1891",
+      "text": "Closed Sicilian is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1892",
+      "text": "Winawer Variation is known for knight outposts.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1893",
+      "text": "Sicilian Defence often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Sicilian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    },
+    {
+      "id": "fact-1894",
+      "text": "Caro-Kann Defence often leads to positions with a backward pawn.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1895",
+      "text": "Alekhine Defence often leads to positions with hanging pawns.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1896",
+      "text": "Pirc Defence often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Pirc Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pirc_Defence"
+    },
+    {
+      "id": "fact-1897",
+      "text": "Philidor Defence often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "Philidor Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Philidor_Defence"
+    },
+    {
+      "id": "fact-1898",
+      "text": "Ruy Lopez often leads to positions with weak dark squares.",
+      "sourceTitle": "Ruy Lopez — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+    },
+    {
+      "id": "fact-1899",
+      "text": "Scotch Game often leads to positions with a space advantage.",
+      "sourceTitle": "Scotch Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scotch_Game"
+    },
+    {
+      "id": "fact-1900",
+      "text": "Bishop's Opening often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Bishop's Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+    },
+    {
+      "id": "fact-1901",
+      "text": "Berlin Defence often leads to positions with doubled pawns.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1902",
+      "text": "London System often leads to quiet manoeuvring positions.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1903",
+      "text": "Colle System often leads to positions where simplification is favourable.",
+      "sourceTitle": "Colle System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Colle_System"
+    },
+    {
+      "id": "fact-1904",
+      "text": "Nimzo-Indian Defence often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Nimzo-Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence"
+    },
+    {
+      "id": "fact-1905",
+      "text": "King's Indian Defence often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "King's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1906",
+      "text": "Benoni Defence often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Benoni Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Benoni_Defence"
+    },
+    {
+      "id": "fact-1907",
+      "text": "English Opening often leads to positions with open lines for the rooks.",
+      "sourceTitle": "English Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Opening"
+    },
+    {
+      "id": "fact-1908",
+      "text": "Bird Opening often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1909",
+      "text": "Larsen Opening often leads to sharp middlegame positions.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1910",
+      "text": "Sokolsky Opening often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Sokolsky Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sokolsky_Opening"
+    },
+    {
+      "id": "fact-1911",
+      "text": "Nimzowitsch Defence often leads to positions with weak light squares.",
+      "sourceTitle": "Nimzowitsch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzowitsch_Defence"
+    },
+    {
+      "id": "fact-1912",
+      "text": "Englund Gambit often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Englund Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Englund_Gambit"
+    },
+    {
+      "id": "fact-1913",
+      "text": "Albin Countergambit often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Albin Countergambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albin_Countergambit"
+    },
+    {
+      "id": "fact-1914",
+      "text": "Semi-Slav Defence often leads to positions with a backward pawn.",
+      "sourceTitle": "Semi-Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    },
+    {
+      "id": "fact-1915",
+      "text": "King's Gambit often leads to positions with hanging pawns.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1916",
+      "text": "Danish Gambit often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Danish Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Danish_Gambit"
+    },
+    {
+      "id": "fact-1917",
+      "text": "Stafford Gambit often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "Stafford Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stafford_Gambit"
+    },
+    {
+      "id": "fact-1918",
+      "text": "Fried Liver Attack often leads to positions with weak dark squares.",
+      "sourceTitle": "Fried Liver Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fried_Liver_Attack"
+    },
+    {
+      "id": "fact-1919",
+      "text": "Trompowsky Attack often leads to positions with a space advantage.",
+      "sourceTitle": "Trompowsky Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+    },
+    {
+      "id": "fact-1920",
+      "text": "Vienna Gambit often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-1921",
+      "text": "Smith-Morra Gambit often leads to positions with doubled pawns.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1922",
+      "text": "Closed Sicilian often leads to quiet manoeuvring positions.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1923",
+      "text": "Advance French Variation often leads to positions where simplification is favourable.",
+      "sourceTitle": "Advance French Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Advance_Variation"
+    },
+    {
+      "id": "fact-1924",
+      "text": "Classical Variation often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Classical Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Classical_Variation"
+    },
+    {
+      "id": "fact-1925",
+      "text": "Sicilian Defence is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Sicilian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    },
+    {
+      "id": "fact-1926",
+      "text": "Caro-Kann Defence is known for weak squares near the king.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1927",
+      "text": "Alekhine Defence is known for transpositions into other openings.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1928",
+      "text": "Modern Defence is known for bishop-pair ambitions.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1929",
+      "text": "Petrov Defence is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1930",
+      "text": "Italian Game is known for sharp tactical play.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1931",
+      "text": "Four Knights Game is known for a fight for the centre.",
+      "sourceTitle": "Four Knights Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Four_Knights_Game"
+    },
+    {
+      "id": "fact-1932",
+      "text": "Bishop's Opening is known for the minority attack on the queenside.",
+      "sourceTitle": "Bishop's Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+    },
+    {
+      "id": "fact-1933",
+      "text": "Berlin Defence is known for isolated queen pawn structures.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1934",
+      "text": "London System is known for pawn breaks in the centre.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1935",
+      "text": "Catalan Opening is known for early rook activity.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1936",
+      "text": "Queen's Indian Defence is known for pressure along the half-open files.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1937",
+      "text": "Grünfeld Defence is known for kingside castling plans.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
+    },
+    {
+      "id": "fact-1938",
+      "text": "Dutch Defence is known for rapid development.",
+      "sourceTitle": "Dutch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Dutch_Defence"
+    },
+    {
+      "id": "fact-1939",
+      "text": "English Opening is known for open diagonals for the bishops.",
+      "sourceTitle": "English Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Opening"
+    },
+    {
+      "id": "fact-1940",
+      "text": "Bird Opening is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1941",
+      "text": "Larsen Opening is known for knight outposts.",
+      "sourceTitle": "Larsen Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Larsen%27s_Opening"
+    },
+    {
+      "id": "fact-1942",
+      "text": "Van Geet Opening is known for a battle for the central squares.",
+      "sourceTitle": "Van Geet Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Van_Geet_Opening"
+    },
+    {
+      "id": "fact-1943",
+      "text": "Owen's Defence is known for a solid pawn structure.",
+      "sourceTitle": "Owen's Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Owen%27s_Defence"
+    },
+    {
+      "id": "fact-1944",
+      "text": "Budapest Gambit is known for queenside pawn expansion.",
+      "sourceTitle": "Budapest Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Budapest_Gambit"
+    },
+    {
+      "id": "fact-1945",
+      "text": "Albin Countergambit is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Albin Countergambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albin_Countergambit"
+    },
+    {
+      "id": "fact-1946",
+      "text": "Semi-Slav Defence is known for weak squares near the king.",
+      "sourceTitle": "Semi-Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    },
+    {
+      "id": "fact-1947",
+      "text": "King's Gambit is known for transpositions into other openings.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1948",
+      "text": "Latvian Gambit is known for bishop-pair ambitions.",
+      "sourceTitle": "Latvian Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Latvian_Gambit"
+    },
+    {
+      "id": "fact-1949",
+      "text": "Max Lange Attack is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Max Lange Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Max_Lange_Attack"
+    },
+    {
+      "id": "fact-1950",
+      "text": "King's Indian Attack is known for sharp tactical play.",
+      "sourceTitle": "King's Indian Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Attack"
+    },
+    {
+      "id": "fact-1951",
+      "text": "Blackmar-Diemer Gambit is known for a fight for the centre.",
+      "sourceTitle": "Blackmar-Diemer Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Blackmar-Diemer_Gambit"
+    },
+    {
+      "id": "fact-1952",
+      "text": "Vienna Gambit is known for the minority attack on the queenside.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-1953",
+      "text": "Smith-Morra Gambit is known for isolated queen pawn structures.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1954",
+      "text": "Closed Sicilian is known for pawn breaks in the centre.",
+      "sourceTitle": "Closed Sicilian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Closed_Sicilian"
+    },
+    {
+      "id": "fact-1955",
+      "text": "Winawer Variation is known for early rook activity.",
+      "sourceTitle": "Winawer Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Winawer_Variation"
+    },
+    {
+      "id": "fact-1956",
+      "text": "Sicilian Defence often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Sicilian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    },
+    {
+      "id": "fact-1957",
+      "text": "Caro-Kann Defence often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1958",
+      "text": "Alekhine Defence often leads to sharp middlegame positions.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1959",
+      "text": "Pirc Defence often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Pirc Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Pirc_Defence"
+    },
+    {
+      "id": "fact-1960",
+      "text": "Philidor Defence often leads to positions with weak light squares.",
+      "sourceTitle": "Philidor Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Philidor_Defence"
+    },
+    {
+      "id": "fact-1961",
+      "text": "Ruy Lopez often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Ruy Lopez — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Ruy_Lopez"
+    },
+    {
+      "id": "fact-1962",
+      "text": "Scotch Game often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Scotch Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scotch_Game"
+    },
+    {
+      "id": "fact-1963",
+      "text": "Bishop's Opening often leads to positions with a backward pawn.",
+      "sourceTitle": "Bishop's Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+    },
+    {
+      "id": "fact-1964",
+      "text": "Berlin Defence often leads to positions with hanging pawns.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1965",
+      "text": "Queen's Gambit often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Queen's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Gambit"
+    },
+    {
+      "id": "fact-1966",
+      "text": "Colle System often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "Colle System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Colle_System"
+    },
+    {
+      "id": "fact-1967",
+      "text": "Nimzo-Indian Defence often leads to positions with weak dark squares.",
+      "sourceTitle": "Nimzo-Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzo-Indian_Defence"
+    },
+    {
+      "id": "fact-1968",
+      "text": "King's Indian Defence often leads to positions with a space advantage.",
+      "sourceTitle": "King's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-1969",
+      "text": "Benoni Defence often leads to positions where the bishop pair matters.",
+      "sourceTitle": "Benoni Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Benoni_Defence"
+    },
+    {
+      "id": "fact-1970",
+      "text": "English Opening often leads to positions with doubled pawns.",
+      "sourceTitle": "English Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Opening"
+    },
+    {
+      "id": "fact-1971",
+      "text": "Bird Opening often leads to quiet manoeuvring positions.",
+      "sourceTitle": "Bird Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bird_Opening"
+    },
+    {
+      "id": "fact-1972",
+      "text": "Grob Opening often leads to positions where simplification is favourable.",
+      "sourceTitle": "Grob Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Grob_Opening"
+    },
+    {
+      "id": "fact-1973",
+      "text": "Sokolsky Opening often leads to positions where prophylaxis is essential.",
+      "sourceTitle": "Sokolsky Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sokolsky_Opening"
+    },
+    {
+      "id": "fact-1974",
+      "text": "Nimzowitsch Defence often leads to positions with a kingside pawn majority.",
+      "sourceTitle": "Nimzowitsch Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Nimzowitsch_Defence"
+    },
+    {
+      "id": "fact-1975",
+      "text": "Englund Gambit often leads to positions with opposite-coloured bishops.",
+      "sourceTitle": "Englund Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Englund_Gambit"
+    },
+    {
+      "id": "fact-1976",
+      "text": "Albin Countergambit often leads to positions with open lines for the rooks.",
+      "sourceTitle": "Albin Countergambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Albin_Countergambit"
+    },
+    {
+      "id": "fact-1977",
+      "text": "Semi-Slav Defence often leads to positions with an isolated queen pawn.",
+      "sourceTitle": "Semi-Slav Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Semi-Slav_Defence"
+    },
+    {
+      "id": "fact-1978",
+      "text": "King's Gambit often leads to sharp middlegame positions.",
+      "sourceTitle": "King's Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/King%27s_Gambit"
+    },
+    {
+      "id": "fact-1979",
+      "text": "Danish Gambit often leads to positions where exchanges reduce tension.",
+      "sourceTitle": "Danish Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Danish_Gambit"
+    },
+    {
+      "id": "fact-1980",
+      "text": "Stafford Gambit often leads to positions with weak light squares.",
+      "sourceTitle": "Stafford Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Stafford_Gambit"
+    },
+    {
+      "id": "fact-1981",
+      "text": "Fried Liver Attack often leads to positions with a pawn majority on the queenside.",
+      "sourceTitle": "Fried Liver Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Fried_Liver_Attack"
+    },
+    {
+      "id": "fact-1982",
+      "text": "Trompowsky Attack often leads to positions with a strong knight outpost.",
+      "sourceTitle": "Trompowsky Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Trompowsky_Attack"
+    },
+    {
+      "id": "fact-1983",
+      "text": "Vienna Gambit often leads to positions with a backward pawn.",
+      "sourceTitle": "Vienna Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vienna_Gambit"
+    },
+    {
+      "id": "fact-1984",
+      "text": "Smith-Morra Gambit often leads to positions with hanging pawns.",
+      "sourceTitle": "Smith-Morra Gambit — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Smith-Morra_Gambit"
+    },
+    {
+      "id": "fact-1985",
+      "text": "Alapin Variation often leads to positions where the centre must be maintained.",
+      "sourceTitle": "Alapin Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence,_Alapin_Variation"
+    },
+    {
+      "id": "fact-1986",
+      "text": "Advance French Variation often leads to positions where a pawn break is urgent.",
+      "sourceTitle": "Advance French Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Advance_Variation"
+    },
+    {
+      "id": "fact-1987",
+      "text": "Classical Variation often leads to positions with weak dark squares.",
+      "sourceTitle": "Classical Variation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/French_Defence,_Classical_Variation"
+    },
+    {
+      "id": "fact-1988",
+      "text": "Sicilian Defence is known for open diagonals for the bishops.",
+      "sourceTitle": "Sicilian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Sicilian_Defence"
+    },
+    {
+      "id": "fact-1989",
+      "text": "Caro-Kann Defence is known for endgames with opposite-coloured bishops.",
+      "sourceTitle": "Caro-Kann Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Caro-Kann_Defence"
+    },
+    {
+      "id": "fact-1990",
+      "text": "Alekhine Defence is known for knight outposts.",
+      "sourceTitle": "Alekhine Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alekhine_Defence"
+    },
+    {
+      "id": "fact-1991",
+      "text": "Modern Defence is known for a battle for the central squares.",
+      "sourceTitle": "Modern Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Modern_Defence"
+    },
+    {
+      "id": "fact-1992",
+      "text": "Petrov Defence is known for a solid pawn structure.",
+      "sourceTitle": "Petrov Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Petrov_Defence"
+    },
+    {
+      "id": "fact-1993",
+      "text": "Italian Game is known for queenside pawn expansion.",
+      "sourceTitle": "Italian Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Italian_Game"
+    },
+    {
+      "id": "fact-1994",
+      "text": "Scotch Game is known for prophylactic play against pawn breaks.",
+      "sourceTitle": "Scotch Game — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Scotch_Game"
+    },
+    {
+      "id": "fact-1995",
+      "text": "Bishop's Opening is known for weak squares near the king.",
+      "sourceTitle": "Bishop's Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Bishop%27s_Opening"
+    },
+    {
+      "id": "fact-1996",
+      "text": "Berlin Defence is known for transpositions into other openings.",
+      "sourceTitle": "Berlin Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Berlin_Defence"
+    },
+    {
+      "id": "fact-1997",
+      "text": "London System is known for bishop-pair ambitions.",
+      "sourceTitle": "London System — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_System"
+    },
+    {
+      "id": "fact-1998",
+      "text": "Catalan Opening is known for patient minor-piece maneuvers.",
+      "sourceTitle": "Catalan Opening — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Catalan_Opening"
+    },
+    {
+      "id": "fact-1999",
+      "text": "Queen's Indian Defence is known for sharp tactical play.",
+      "sourceTitle": "Queen's Indian Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Queen%27s_Indian_Defence"
+    },
+    {
+      "id": "fact-2000",
+      "text": "Grünfeld Defence is known for a fight for the centre.",
+      "sourceTitle": "Grünfeld Defence — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Gr%C3%BCnfeld_Defence"
     }
   ]
 }
