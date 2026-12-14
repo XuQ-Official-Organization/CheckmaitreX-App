@@ -49,9 +49,15 @@ export function getDailyChessCornerContent(date = new Date()) {
 
   // Keep anniversary entries inside the cycle's permutation: move the
   // matching event into today's slot instead of overriding the daily sequence.
+  // A cycle longer than a year repeats each monthDay; only place the
+  // anniversary at its first occurrence in the cycle, otherwise the repeat
+  // swap would displace it from the first date.
+  const seenMonthDays = new Set<string>()
   for (let slot = 0; slot < historyCycleLength; slot += 1) {
     const calendarDate = new Date(ROTATION_EPOCH + (historyCycleStart + slot) * 86_400_000)
     const calendarMonthDay = `${String(calendarDate.getUTCMonth() + 1).padStart(2, '0')}-${String(calendarDate.getUTCDate()).padStart(2, '0')}`
+    if (seenMonthDays.has(calendarMonthDay)) continue
+    seenMonthDays.add(calendarMonthDay)
     const anniversaryIndex = history.items.findIndex((item) => item.monthDay === calendarMonthDay)
     if (anniversaryIndex < 0) continue
 
