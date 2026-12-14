@@ -1,14 +1,14 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-21",
-  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
-  "publishedTotal": 711,
+  "checkpoint": "phase4b-batch-22",
+  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+  "publishedTotal": 732,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 22: facts 377 onward Laws tranche (screen duplicates - 374/375 held as duplicates of published 298/299; held fact-151/155/173/176/206/232/330/331/338 loci pending); tips 407 onward SME tranche (391-406 tranche promoted 11, near-duplicates held - see unresolved ledger); Learning 50 onward / Competition 50 onward primary loci; History-Legacy 33 onward primary loci; dated history 079 onward Tier 1/2 plus held loci history-063 age-22, history-067/068 rapid-tiebreak formats, history-074 age-17 (Britannica fetch 403; 039/042/044/054 loci pending). Resume from checkpoint only; no fabricated shortcuts.",
+  "nextAction": "Batch 23: facts 393 onward museum tranche (held fact-151 Gareyev simultaneous descriptor candidate locus now in fetched museum homepage fact 27 - verify exact record text; held loci 155/173/176/206/232/330/331/338 pending); tips 423 onward SME tranche (407-422 tranche promoted 7, near-duplicates held - see unresolved ledger); Learning 50 onward / Competition 50 onward primary loci; History-Legacy 33 onward primary loci; dated history 087 onward Tier 1/2 plus held loci history-067/068 rapid-tiebreak formats and history-074 age-17 (history-063 RESOLVED Batch 22 via museum homepage fact 13; 039/042/044/054 loci pending). Resume from checkpoint only; no fabricated shortcuts.",
   "blockers": [
-    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,534 remain; new authoring needed beyond queue clearance).",
+    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,513 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
     "Theory 18 spliced; theory 34-42 unlocated paraphrase-suspects; duplicate records held pending editorial merge-or-retire.",
     "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."

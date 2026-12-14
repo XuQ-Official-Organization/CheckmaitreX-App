@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3534,
+  "totalNeedsResearch": 3513,
   "queues": {
     "legacy-quotes": 1106,
-    "legacy-facts": 322,
-    "legacy-tips": 801,
-    "history-all": 1305
+    "legacy-facts": 316,
+    "legacy-tips": 794,
+    "history-all": 1297
   },
   "flagged": [
     { "id": "history-198", "issue": "Steinitz birth 05-17 vs Britannica May 14, 1836 conflict." },
@@ -46,17 +46,20 @@
     { "id": "history-047,050,051,052,053,054", "issue": "Duplicates of published facts 231,234/235,237,138; 051 online-rapid locus pending (=fact-236); 054 predominant-1950s clause absent from Menchik bio - held." },
     { "id": "fact-330,331,332,333,335,336,337,338,341", "issue": "Duplicates of published facts 137,138,140,145 / history-014, or loci pending (330 players-count, 331 Budapest-1926, 337 name-1952, 338 biennial) - held (Batch 19). Fact-345 French-name locus RESOLVED Batch 20 in FIDE birthplace article and promoted." },
     { "id": "tip-361,363,365,369,370,371,372,374", "issue": "Near-duplicates of promoted tips 164,350,234,070/249,297,122,160,314 - held (Batch 19 screen)." },
-    { "id": "history-063,067,068", "issue": "063 explicit age-22 locus absent from fetched Tier 1 texts (youngest wording only); 067/068 rapid-tiebreak format (and 068 classical-drawn) clauses absent from Carlsen bio locus; Britannica fetch 403 - held pending Tier 1/2 loci (Batch 20)." },
+    { "id": "history-063", "issue": "RESOLVED Batch 22: museum homepage fact 13 gives 1985 youngest at 22 years 210 days, surpassed 2024 by Gukesh - promoted. History-067/068 rapid-tiebreak format (and 068 classical-drawn) clauses still absent from fetched Tier 1 loci; Britannica fetch 403 - held pending loci (Batch 20)." },
     { "id": "tip-375,377,378,380,381,382,383,384,385,386,387,388,389,390", "issue": "Near-duplicates of promoted tips 142/220,059,214,075/027,151,058/226,255/033,282,039,134,274/198,005/023,087/297,050/171/032 - held (Batch 20 screen). Only tip-376/379 from tranche promoted." },
     { "id": "fact-374,375", "issue": "Duplicates of published facts 298 (Art 7.2.2 board transfer) and 299 (Art 7.3 reversed colours) - held pending merge-or-retire (Batch 21)." },
     { "id": "history-073,074,077", "issue": "073 duplicate of published fact-118 (Bykova regain 1958); 074 explicit age-17 locus absent from fetched Maia bio; 077 duplicate of published facts 116/126 (Xie 1991 first Chinese champion) - held (Batch 21)." },
     { "id": "tip-395,400,402,403,404", "issue": "Near-duplicates of promoted tips 217/218,198/274,127/037,075,059/117 - held (Batch 21 screen)." },
-    { "id": "duplicate records (ledgers Batches 3-21)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "fact-378,380,381,382,383,385,386,388,390,391", "issue": "Duplicates of published history-014/334, history-018, history-021, history-036, fact-226+history-049, history-070, fact-142, facts 348/349, fact-150, fact-152 - held pending merge-or-retire (Batch 22). Facts 377/379/384/387 promoted as distinct count/winner facets vs 218/227/220." },
+    { "id": "history-082", "issue": "Duplicate of published fact-117 (Bykova first Candidates Moscow 1952) - held cross-category (Batch 22)." },
+    { "id": "tip-409,411,415,416,418,419,420,421,422", "issue": "Near-duplicates of promoted tips 122,304,188/069,221,030,033/255,053,051,214 - held (Batch 22 screen)." },
+    { "id": "duplicate records (ledgers Batches 3-22)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 377 onward Laws tranche (check duplicates before promoting; held loci 151/155/173/176/206/232/330/331/338 still pending).",
-    "Tips 407 onward SME tranche (held near-duplicates listed in flagged).",
+    "Facts 393 onward museum tranche (verify held fact-151 text against museum homepage fact 27 Gareyev locus; other held loci 155/173/176/206/232/330/331/338 pending).",
+    "Tips 423 onward SME tranche (held near-duplicates listed in flagged).",
     "Learning 50 onward / Competition 50 onward primary loci / History-Legacy 33-40 Wikiquote held.",
-    "Dated history 079 onward Tier 1/2 confirmations; held loci history-063 age-22, history-067/068 rapid-tiebreak formats, history-074 age-17."
+    "Dated history 087 onward Tier 1/2 confirmations; held loci history-067/068 rapid-tiebreak formats, history-074 age-17."
   ]
 }

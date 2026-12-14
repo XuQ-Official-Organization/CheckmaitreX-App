@@ -370,6 +370,31 @@
         { "ids": "tip-395,400,402,403,404", "reason": "Near-duplicates of promoted tips: 395~217/218 opposite-castling race, 400~198/274 queen-exchange king/endgame check, 402~127/037 candidate-move list, 403~075 kingside pawn storm centre check, 404~059/117 rook-ending activation before pawn advance." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 22,
+      "date": "2026-12-15",
+      "method": "New fetch: Museum homepage 50-facts list (facts 389 Wilson clock, 392 Enigma; fact 13 resolves held history-063 age-22 locus); Museum FIDE History timeline loci for facts 377/379/384/387 screened as distinct count/winner facets vs published 218/227/220; Museum bios Xie/Hou/Ju/Bykova/Gaprindashvili (history-079/080/081/083/084/085/086); SME tips 407-422 screened (7 distinct). Tranche was duplicate-heavy, hence 21 promotions.",
+      "promoted": {
+        "chess-facts": ["fact-377", "fact-379", "fact-384", "fact-387", "fact-389", "fact-392"],
+        "chess-tips": ["tip-407", "tip-408", "tip-410", "tip-412", "tip-413", "tip-414", "tip-417"],
+        "today-in-chess-history": ["history-063", "history-079", "history-080", "history-081", "history-083", "history-084", "history-085", "history-086"]
+      },
+      "heldBack": [
+        { "id": "fact-378", "reason": "Germany-won/last-pre-war/suspended bundle duplicates published history-014 (last pre-war gathering, WWII disrupted) and fact-334 (1939 Buenos Aires 27 countries) core - held duplicate family." },
+        { "id": "fact-380", "reason": "First qualification cycle culminating Botvinnik-Bronstein duplicates published history-018 core (dates/retained facets bundled in same record) - held duplicate family." },
+        { "id": "fact-381", "reason": "July 20 International Chess Day decision duplicates published history-021 - held cross-category." },
+        { "id": "fact-382", "reason": "First recognized blitz championship Rishon LeZion Grischuk duplicates published history-036 - held cross-category." },
+        { "id": "fact-383", "reason": "Fischer Random recognized 2019 + Wesley So first champion duplicates published fact-226 and history-049 - held." },
+        { "id": "fact-385", "reason": "Tal Saint John 1988 age 51 duplicates published history-070 - held cross-category." },
+        { "id": "fact-386", "reason": "Tel Aviv 1964 reached 50 teams duplicates published fact-142 - held duplicate." },
+        { "id": "fact-388", "reason": "First-list top-three scores duplicate published facts 348/349 core (Korchnoi 2670 facet bundled in same record) - held duplicate family." },
+        { "id": "fact-390", "reason": "Deep Thought beat Larsen 1988 duplicates published fact-150 - held duplicate." },
+        { "id": "fact-391", "reason": "Space chess 9 June 1970 Soyuz-9 draw duplicates published fact-152 - held duplicate." },
+        { "id": "history-082", "reason": "Bykova first Womens Candidates Moscow duplicates published fact-117 - held cross-category." },
+        { "ids": "tip-409,411,415,416,418,419,420,421,422", "reason": "Near-duplicates of promoted tips: 409~122 pawn-break exchanges/files, 411~304 development-lead opening, 415~188/069 time-scramble speculative avoidance, 416~221 minor-pair exchange structure, 418~030 king-route before pawn push, 419~033/255 rook behind passed pawn, 420~053 minority-attack weaknesses, 421~051 space unnecessary exchanges, 422~214 IQP space/activity." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
