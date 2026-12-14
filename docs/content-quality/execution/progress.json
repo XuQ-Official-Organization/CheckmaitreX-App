@@ -1,18 +1,16 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-6",
-  "completedBatches": [1, 2, 3, 4, 5, 6],
-  "publishedTotal": 230,
+  "checkpoint": "phase4b-batch-7",
+  "completedBatches": [1, 2, 3, 4, 5, 6, 7],
+  "publishedTotal": 272,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 7: facts 101 onward (continue FIDE Museum 50-facts list + Laws tranches); tips 126 onward SME tranche; next quote categories legacy primaries (strategy/psychology/learning/competition/history-legacy quotes with Wikisource/chesshistory/FIDE URLs - fetch and exact-check, promote one of each duplicate pair only); theory 38-44 locus hunt via Wikisource REST chapter search or keep held; dated history Tier 1/2 (Britannica/FIDE Museum/OlimpBase).",
+  "nextAction": "Batch 8: facts 121 onward (FIDE Museum champion bios continue: men champions pages + women champions pages at museum.fide.com/champions/<slug>); tips 146 onward SME tranche; psychology/learning/competition/history-legacy quote categories first tranches (Wikisource REST + chesshistory exact-check, one of each duplicate pair); dated history Tier 1/2. Resume from this checkpoint; do not fabricate.",
   "blockers": [
-    "20,000 individually verified records require multi-session editorial verification; legacy queues total 4,015 and new authoring will be needed beyond them; do not fabricate shortcuts.",
-    "history-198 (Steinitz born): record 05-17 vs Britannica May 14, 1836 conflict unresolved.",
-    "history-003 (Morphy born): Tier 1/2 confirmation pending (ANB 403, Britannica 404).",
-    "Theory 18 spliced; theory 34-42 unlocated paraphrase-suspects; philosophy 10 unconfirmed Pratt variant; philosophy 6/8/9 duplicates of promoted 1/3/4.",
-    "fact-085 (Mazatlan 1988 rapid): claim absent from fetched FIDE Museum homepage list - locus pending.",
-    "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."
+    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,973 remain; new authoring needed beyond queue clearance); do not fabricate shortcuts.",
+    "history-198 Steinitz birth conflict (05-17 vs Britannica May 14 1836); history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
+    "Theory 18 spliced, 34-42 unlocated paraphrase-suspects; philosophy 10 unconfirmed variant; cross-category duplicate quotes held (strategy 2,4,7).",
+    "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner (recommend close as superseded)."
   ]
 }

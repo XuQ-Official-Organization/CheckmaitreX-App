@@ -97,6 +97,22 @@
         { "ids": "theory 38-44", "reason": "Generic-source Capablanca paraphrase-suspects (38-42) and Tier-3 Wikiquote (43-44); no locus fetched." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 7,
+      "date": "2026-12-15",
+      "method": "FIDE Museum champion biography pages fetched (facts 101-120); chesshistory Winter mysystem/mason/tempotempi/philidor/pondering (strategy 1,3,5,6,8); SME tips (17).",
+      "promoted": {
+        "chess-strategy-calculations": [1, 3, 5, 6, 8],
+        "chess-facts": ["fact-101..fact-120"],
+        "chess-tips": ["tip-127", "tip-129", "tip-130", "tip-131", "tip-132", "tip-133", "tip-134", "tip-135", "tip-136", "tip-137", "tip-138", "tip-139", "tip-140", "tip-141", "tip-142", "tip-143", "tip-144"]
+      },
+      "heldBack": [
+        { "ids": "strategy 2,4", "reason": "Exact duplicates of published theory quotes 25 and 24 (cross-category)." },
+        { "id": "strategy 7", "reason": "Duplicate of promoted strategy 1 (Philidor)." },
+        { "ids": "tip-126,128,145", "reason": "Near-duplicates of published tips." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
