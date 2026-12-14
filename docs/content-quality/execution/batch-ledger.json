@@ -395,6 +395,27 @@
         { "ids": "tip-409,411,415,416,418,419,420,421,422", "reason": "Near-duplicates of promoted tips: 409~122 pawn-break exchanges/files, 411~304 development-lead opening, 415~188/069 time-scramble speculative avoidance, 416~221 minor-pair exchange structure, 418~030 king-route before pawn push, 419~033/255 rook behind passed pawn, 420~053 minority-attack weaknesses, 421~051 space unnecessary exchanges, 422~214 IQP space/activity." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 23,
+      "date": "2026-12-15",
+      "method": "New Tier 1 fetches: FIDE Missing President article (fact-393), FIDE Averbakh obituary (fact-394); Museum bios (history-087/088/089/090/092/093/095/101/102, Xie knockout year via Womens facts exhibit); SME tips 423-446 screened in two tranches (12 distinct). Wikipedia-sourced generic facts 399-416 mostly duplicates of early published facts or lacking Tier 1/2 loci - held; tranche extended to facts 409-416/tips 439-446/history 095-102 rather than promoting duplicates, hence 23 promotions.",
+      "promoted": {
+        "chess-facts": ["fact-393", "fact-394"],
+        "chess-tips": ["tip-424", "tip-428", "tip-432", "tip-435", "tip-439", "tip-440", "tip-441", "tip-442", "tip-443", "tip-444", "tip-445", "tip-446"],
+        "today-in-chess-history": ["history-087", "history-088", "history-089", "history-090", "history-092", "history-093", "history-095", "history-101", "history-102"]
+      },
+      "heldBack": [
+        { "id": "fact-151", "reason": "Museum homepage fact 27 confirms Gareyev 48 games won 35 in 2016 under blindfold-chess text, but simultaneous descriptor in record text still not stated - held pending descriptor locus (re-verified Batch 23)." },
+        { "ids": "fact-395,396,397,398", "reason": "OlimpBase records loci not located: saved olrecords.txt lacks Seirawan/Fedorov/Portisch-Torre/Korchnoi-span entries; guessed record URLs returned OlimpBase 404 - held pending OlimpBase loci." },
+        { "ids": "fact-399,400,403,404,406,407,408,409,411,412,413", "reason": "Duplicates of published facts/history: 399~139 Botvinnik 1948, 400~082 longest game 269, 403~history-009 Lasker 27 years, 404~164 Fischer-Spassky 12.5-8.5, 406~004 castling two pieces, 407~005 en passant immediacy, 408~founding Paris 1924 facts/history-005 family, 409~137 first Olympiad Hungary, 411~347 Elo adoption 1970, 412~104 Carlsen peak 2882, 413~138 Menchik 1927." },
+        { "ids": "fact-401,402,405,410,414,415,416", "reason": "Tier 1/2 loci absent (Wikipedia Tier 3 only or unfetched): 401 zugzwang etymology/definition, 402 London 1851 Anderssen, 405 explicit knight-jump wording (Laws Art 3.6 defines move without jump wording), 410 GM title for life, 414 Staunton column dates, 415 longest WC-match game 124 moves, 416 Deep Blue first/reigning/classical clauses (IBM refetch interrupted, 0 bytes)." },
+        { "id": "history-091", "reason": "Gukesh GM at 12y7m17d second-youngest duplicates published facts 111/123 - held cross-category." },
+        { "id": "history-094", "reason": "Maia won 1977 Candidates final vs Kushnir duplicates published fact-129 core - held cross-category." },
+        { "ids": "history-096,097,098,099,100", "reason": "Duplicates/locus: 096~history-071 Zhu 2001, 097~fact-130 Hou debut 2006 age 12, 098~fact-112 Hou GM 2008, 099~fact-131 Ding World Cup qualification 2017, 100~history-074 Maia youngest/age-17 locus pending - held." },
+        { "ids": "tip-423,425,426,427,429,430,431,433,434,436,437,438", "reason": "Near-duplicates of promoted tips: 423~215/062 IQP blockade, 425~160 bishop-pair restriction, 426~105/081 queen-endgame perpetual, 427~120/213 backward pawn, 429~200 seventh-rank rook, 430~410 opposite-bishop both wings, 431~122 pawn-break lines, 433~362/132 pawn-sacrifice compensation, 434~217/218 opposite-castling race, 436~095/396 knight outpost support, 437~059 rook ending activation, 438~139 rook lift route." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

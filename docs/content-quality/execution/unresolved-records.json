@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3513,
+  "totalNeedsResearch": 3490,
   "queues": {
     "legacy-quotes": 1106,
-    "legacy-facts": 316,
-    "legacy-tips": 794,
-    "history-all": 1297
+    "legacy-facts": 314,
+    "legacy-tips": 782,
+    "history-all": 1288
   },
   "flagged": [
     { "id": "history-198", "issue": "Steinitz birth 05-17 vs Britannica May 14, 1836 conflict." },
@@ -54,12 +54,17 @@
     { "id": "fact-378,380,381,382,383,385,386,388,390,391", "issue": "Duplicates of published history-014/334, history-018, history-021, history-036, fact-226+history-049, history-070, fact-142, facts 348/349, fact-150, fact-152 - held pending merge-or-retire (Batch 22). Facts 377/379/384/387 promoted as distinct count/winner facets vs 218/227/220." },
     { "id": "history-082", "issue": "Duplicate of published fact-117 (Bykova first Candidates Moscow 1952) - held cross-category (Batch 22)." },
     { "id": "tip-409,411,415,416,418,419,420,421,422", "issue": "Near-duplicates of promoted tips 122,304,188/069,221,030,033/255,053,051,214 - held (Batch 22 screen)." },
-    { "id": "duplicate records (ledgers Batches 3-22)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "fact-151", "issue": "Gareyev simultaneous-blindfold descriptor still not stated in museum homepage fact 27 text (48 games/35 wins 2016 confirmed) - held pending descriptor locus (re-verified Batch 23)." },
+    { "id": "fact-395,396,397,398,401,402,405,410,414,415,416", "issue": "Tier 1/2 loci pending: OlimpBase records entries (395-398), zugzwang definition (401), London 1851 (402), explicit knight-jump wording (405), GM title-for-life (410), Staunton column (414), longest WC-match game (415), Deep Blue first/reigning/classical clauses - IBM refetch interrupted (416) - held (Batch 23)." },
+    { "id": "fact-399,400,403,404,406,407,408,409,411,412,413", "issue": "Duplicates of published facts/history 139,082,history-009,164,004,005,founding-005 family,137,347,104,138 - held pending merge-or-retire (Batch 23)." },
+    { "id": "history-091,094,096,097,098,099,100", "issue": "Duplicates of published facts 111/123,129,history-071,130,112,131 or locus pending (100 age-17 = history-074) - held (Batch 23)." },
+    { "id": "tip-423,425,426,427,429,430,431,433,434,436,437,438", "issue": "Near-duplicates of promoted tips 215/062,160,105/081,120/213,200,410,122,362/132,217/218,095/396,059,139 - held (Batch 23 screen)." },
+    { "id": "duplicate records (ledgers Batches 3-23)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 393 onward museum tranche (verify held fact-151 text against museum homepage fact 27 Gareyev locus; other held loci 155/173/176/206/232/330/331/338 pending).",
-    "Tips 423 onward SME tranche (held near-duplicates listed in flagged).",
+    "Facts 417 onward (resolve held OlimpBase/Tier 1/2 loci 395-398/401/402/405/410/414/415/416 and fact-151 descriptor when sources fetched; loci 155/173/176/206/232/330/331/338 pending).",
+    "Tips 447 onward SME tranche (held near-duplicates listed in flagged).",
     "Learning 50 onward / Competition 50 onward primary loci / History-Legacy 33-40 Wikiquote held.",
-    "Dated history 087 onward Tier 1/2 confirmations; held loci history-067/068 rapid-tiebreak formats, history-074 age-17."
+    "Dated history 103 onward Tier 1/2 confirmations; held loci history-067/068 rapid-tiebreak formats, history-074/100 age-17."
   ]
 }
