@@ -1,25 +1,24 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 4070,
+  "totalNeedsResearch": 4048,
   "queues": {
-    "legacy-quotes": 1152,
-    "legacy-facts": 555,
-    "legacy-tips": 1028,
+    "legacy-quotes": 1151,
+    "legacy-facts": 546,
+    "legacy-tips": 1016,
     "history-all": 1335
   },
   "flagged": [
-    { "id": "history-198", "issue": "Steinitz birth monthDay 05-17 in record vs Britannica May 14, 1836. Reconcile authoritative date before correction/promotion." },
-    { "id": "history-003", "issue": "Morphy birth: ANB source HTTP 403; Britannica slug 404. Verify June 22, 1837 via alternate Tier 1/2 source." },
-    { "id": "chessTheoryPrinciples id 18", "issue": "Spliced Capablanca quotation (Chess Fundamentals II.13 sentences from different paragraphs). Keep quarantined; do not publish as exact quote." },
-    { "id": "fact-023 / fact-040 / fact-041 / fact-042 / fact-044 / fact-045 / fact-046 / fact-056", "issue": "Near-duplicates of published facts. Editorial merge-or-retire decision needed; kept quarantined." },
-    { "id": "tip-073 / tip-074 / tip-078 / tip-084", "issue": "Near-duplicates of published tips. Editorial merge-or-retire decision needed; kept quarantined." },
-    { "id": "history-205", "issue": "Deep Blue win May 11, 1997: IBM page confirms month/year only. Find Tier 1/2 exact-day source." }
+    { "id": "history-198", "issue": "Steinitz birth monthDay 05-17 in record vs Britannica May 14, 1836. Reconcile before correction/promotion." },
+    { "id": "history-003", "issue": "Morphy birth: ANB HTTP 403; Britannica slug 404. Verify via alternate Tier 1/2 source." },
+    { "id": "chessTheoryPrinciples id 18", "issue": "Spliced Capablanca quotation (II.13, sentences from different paragraphs). Keep quarantined." },
+    { "id": "chessTheoryPrinciples ids 34-37", "issue": "Phrases absent from cited Part I/6 Wikisource text (REST fetched). Likely paraphrases; do not publish as Capablanca quotations without locus." },
+    { "id": "near-duplicate facts/tips (ledgers Batches 3-5)", "issue": "Mathematically valid but duplicative claims held quarantined pending editorial merge-or-retire decisions." },
+    { "id": "history-205", "issue": "Deep Blue May 11, 1997 exact day unconfirmed (IBM page: May 1997 only)." }
   ],
   "nextBatches": [
-    "Facts 061 onward (FIDE Laws tranche; then opening/history facts vs Tier 1/2).",
-    "Tips 086 onward SME tranche.",
-    "Theory quote 31 onward (Wikisource Part I/5; then per-quote chesshistory pages).",
-    "Philosophy/competition/strategy legacy quotes with Wikisource/FIDE primary URLs: fetch + exact check per record.",
-    "Dated history anniversaries vs Britannica/FIDE/OlimpBase/official sources; undated legacy history per-event."
+    "Facts 081 onward: inspect sourceTitles (post-Laws tranches need per-claim Tier 1/2 fetch).",
+    "Tips 106 onward SME tranche.",
+    "Theory 32 (Fischer 1961 American Chess Quarterly primary), 33 (proverb lexicography), other categories' Wikisource/FIDE/chesshistory primaries.",
+    "Dated history Tier 1/2 confirmations (Britannica/FIDE/OlimpBase patterns)."
   ]
 }

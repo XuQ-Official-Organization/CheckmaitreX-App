@@ -62,6 +62,22 @@
         { "ids": "history-206,207,210-215", "reason": "Tier-3-only (Wikipedia/ChessBase) sources in records; Tier 1/2 confirmation pending." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 5,
+      "date": "2026-12-15",
+      "method": "Wikisource REST Part I/5 fetch (theory 31); Part I/6 REST check (34-37 absent - held); FIDE Laws facts tranche; SME tips tranche.",
+      "promoted": {
+        "chess-theory-principles": [31],
+        "chess-facts": ["fact-061", "fact-062", "fact-063", "fact-064", "fact-070", "fact-072", "fact-076", "fact-077", "fact-078"],
+        "chess-tips": ["tip-086", "tip-087", "tip-088", "tip-092", "tip-093", "tip-094", "tip-095", "tip-100", "tip-101", "tip-102", "tip-103", "tip-105"]
+      },
+      "heldBack": [
+        { "ids": "fact-065,066,067,068,069,071,073,074,075,079,080", "reason": "Near-duplicates within FIDE Laws fact family (draw agreement/stalemate/promotion/repetition/castling/fivefold/75-move/dead position/flag/position definition)." },
+        { "ids": "tip-089,090,091,096,097,098,099,104", "reason": "Near-duplicates of published tips (space advantage exchanges, defending worse, rook activation, pawn storm, material ahead/behind, blunder-check, pawn-exchange reassessment)." },
+        { "ids": "theory 32,33,34,35,36,37", "reason": "32 Tier-3 Wikiquote only; 33 proverb needs lexicographic source; 34-37 phrases absent from cited Chess Fundamentals Part I/6 REST text - unlocated/likely paraphrase." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

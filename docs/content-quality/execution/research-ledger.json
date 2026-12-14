@@ -25,7 +25,10 @@
     { "date": "2026-12-15", "scope": "Batch 1: tip-001,004,006,008,009,010,011,013,014,015,016,017", "result": "Situation+recommendation+reason present; promoted score 92." },
     { "date": "2026-12-15", "scope": "Batch 2: tip-002,003,005,007,012,018-045 (33 tips)", "result": "Each reviewed individually; qualified/sound advice; promoted score 92." },
     { "date": "2026-12-15", "scope": "Batch 3: tip-046..065 (20 tips)", "result": "Each reviewed individually; qualified/sound advice; promoted score 92." },
-    { "date": "2026-12-15", "scope": "Batch 4: 16 tips (066-072,075,076,077,079,080,081,082,083,085)", "result": "Each reviewed individually; qualified/sound advice; promoted score 92. Held 073/074/078/084 as near-duplicates." }
+    { "date": "2026-12-15", "scope": "Batch 4: 16 tips (066-072,075,076,077,079,080,081,082,083,085)", "result": "Each reviewed individually; qualified/sound advice; promoted score 92. Held 073/074/078/084 as near-duplicates." },
+    { "date": "2026-12-15", "scope": "Batch 5: 12 tips (086,087,088,092,093,094,095,100,101,102,103,105)", "result": "Each reviewed individually; promoted score 92. Held 089/090/091/096/097/098/099/104 as near-duplicates." },
+    { "date": "2026-12-15", "url": "https://en.wikisource.org/api/rest_v1/page/html/Chess_Fundamentals%2FPart_I%2F5", "result": "Theory 31 exact: Relative Value of the Pieces passage fetched via Wikisource REST.", "tier": 1 },
+    { "date": "2026-12-15", "url": "https://en.wikisource.org/api/rest_v1/page/html/Chess_Fundamentals%2FPart_I%2F6", "result": "Theory 34 phrase and 35-37 isolated/backward paraphrases ABSENT from Part I/6 text; held unlocated. NOTE: Wikisource REST endpoint works via curl; action=raw and API extracts endpoints returned blocked/empty responses.", "tier": 1 }
   ],
   "batch4Fetches": [
     { "url": "https://www.chesshistory.com/winter/extra/purdy.html", "result": "Theory 23 exact: Purdy, Chess World Nov 1956 p250.", "tier": 2 },

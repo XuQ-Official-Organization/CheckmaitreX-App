@@ -1,17 +1,17 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-4",
-  "completedBatches": [1, 2, 3, 4],
-  "publishedTotal": 175,
+  "checkpoint": "phase4b-batch-5",
+  "completedBatches": [1, 2, 3, 4, 5],
+  "publishedTotal": 197,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 5: facts 061 onward (FIDE Laws tranche); tips 086 onward SME tranche; theory quote 31 onward (Wikisource Part I/5 fetch, then chesshistory pages per quote); dated history vs Tier 1/2 (OlimpBase/FIDE/Britannica patterns that worked). Keep holding near-duplicates and Tier-3-only records.",
+  "nextAction": "Batch 6: facts 081 onward (next tranche - new source types beyond FIDE Laws expected; verify per-claim Tier 1/2); tips 106 onward SME tranche; theory 32+ (Fischer King's Gambit needs primary 1961 article, not Wikiquote; proverb 33 needs lexicographic source; 34-37 unlocated in Part I/6 REST text - likely paraphrases, keep held); other quote categories legacy primaries (Wikisource/FIDE/chesshistory); dated history Tier 1/2 patterns.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification; do not fabricate shortcuts.",
     "history-198 (Steinitz born): record monthDay 05-17 conflicts with Britannica May 14, 1836 - needs source reconciliation.",
-    "history-003 (Morphy born) and other dated records: Tier 1/2 confirmation not yet obtained (ANB 403; Britannica slug 404).",
-    "Theory quote id 18: spliced non-contiguous quotation - held in needs_research.",
+    "history-003 (Morphy born): ANB 403, Britannica slug 404 - Tier 1/2 date confirmation pending.",
+    "Theory quotes 18 (spliced), 34-37 (unlocated in cited chapter REST text): held in needs_research.",
     "Branch protection disabled on GitHub (owner settings action).",
     "PR #22 disposition pending owner (recommend close as superseded)."
   ]
