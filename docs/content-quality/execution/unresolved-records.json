@@ -1,10 +1,10 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3769,
+  "totalNeedsResearch": 3730,
   "queues": {
-    "legacy-quotes": 1120,
-    "legacy-facts": 424,
-    "legacy-tips": 890,
+    "legacy-quotes": 1112,
+    "legacy-facts": 411,
+    "legacy-tips": 872,
     "history-all": 1335
   },
   "flagged": [
@@ -24,13 +24,15 @@
     { "id": "fact-206", "issue": "Spassky 69/94 total-Olympiad scope tied to Soviet stint in bio - ambiguous, held (cf fact-176)." },
     { "id": "fact-209,210,211,212; tip-235", "issue": "Subset duplicates of published facts 188/152/150, held fact-151, and near-duplicate of tip-196 - held." },
     { "id": "history-legacy 9; learning/competition 25-36", "issue": "Tartakower quote image-only on Winter page; L/C 25-36 Wikiquote Tier 3/generic - primary loci pending." },
+    { "id": "fact-221,222,224,238,239; tip-250,256", "issue": "Subset/near duplicates of published facts 144/145/180/228/227 and tips 242/226 - held." },
+    { "id": "fact-232,236; learning/competition 37-48", "issue": "First-major-Philippines and online-rapid loci unfetched; L/C 37-48 Wikiquote Tier 3/generic - pending." },
     { "id": "theory 18,34-42; philosophy 10", "issue": "Spliced/unlocated paraphrase-suspect quotations held quarantined." },
-    { "id": "duplicate records (ledgers Batches 3-12)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "duplicate records (ledgers Batches 3-13)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 221 onward (museum 50-facts/timeline continue; resolve fact-151/155/173/176/206 loci).",
-    "Tips 246 onward SME tranche (tip-203 wording, tip-216/235 near-duplicates held).",
-    "Learning 37 onward / Competition 37 onward primary loci / History-Legacy 17 onward.",
+    "Facts 241 onward (many timeline duplicates already published; resolve held loci 151/155/173/176/206/232/236).",
+    "Tips 266 onward SME tranche (tip-203/216/235/250/256 held).",
+    "Learning 49 onward / Competition 49 onward primary loci / History-Legacy 25 onward.",
     "Dated history Tier 1/2 confirmations."
   ]
 }

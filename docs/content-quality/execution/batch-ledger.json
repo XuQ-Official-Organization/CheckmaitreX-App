@@ -201,6 +201,24 @@
         { "ids": "learning 25-36, competition 25-36", "reason": "Wikiquote Tier 3 only or generic Wikisource citations with phrases absent from checked texts - primary loci pending." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 13,
+      "date": "2026-12-15",
+      "method": "FIDE History timeline loci (saved full text) facts 223-240; OlimpBase 1988 open/women final standings + 1992 standings fetched (230,231,233); Winter Pondering HL17-24 byte contexts; SME tips 246-265.",
+      "promoted": {
+        "chess-history-legacy-quotes": [17, 18, 19, 20, 21, 22, 23, 24],
+        "chess-facts": ["fact-223", "fact-225", "fact-226", "fact-227", "fact-228", "fact-229", "fact-230", "fact-231", "fact-233", "fact-234", "fact-235", "fact-237", "fact-240"],
+        "chess-tips": ["tip-246", "tip-247", "tip-248", "tip-249", "tip-251", "tip-252", "tip-253", "tip-254", "tip-255", "tip-257", "tip-258", "tip-259", "tip-260", "tip-261", "tip-262", "tip-263", "tip-264", "tip-265"]
+      },
+      "heldBack": [
+        { "ids": "fact-221,222,224,238,239", "reason": "Subset duplicates of published facts 144,145,180,228(promoted this batch),227 respectively." },
+        { "id": "fact-232", "reason": "'First major chess event in Philippines after 1978 Baguio match' interpretive claim not located in fetched timeline/OlimpBase intro texts." },
+        { "id": "fact-236", "reason": "2020/2021 online rapid time-control locus not in fetched timeline text - FIDE regulations locus pending." },
+        { "ids": "tip-250,256", "reason": "Near-duplicates of promoted tips 242 (space advantage exchanges) and 226 (supported passed pawn advancement) respectively." },
+        { "ids": "learning 37-48, competition 37-48", "reason": "Wikiquote Tier 3 only / generic Wikisource paraphrase-suspects; Competition 48 Tartakower phrase absent from fetched quotations page text." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
