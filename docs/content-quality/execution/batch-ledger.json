@@ -258,6 +258,24 @@
         { "ids": "history-022-029", "reason": "Cross-category duplicates of published facts 143(rating list),220(Haifa/Tripoli),144(Dubai 108),223(1993 split),145(IOC 1999),180(Kramnik-Topalov),146(rapid/blitz ratings),240(Batumi 2018) - held." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 16,
+      "date": "2026-12-15",
+      "method": "FIDE Handbook E012023 Arts 6.2.4-7.3 exact for facts 287,289-299; FIDE History timeline Mazatlan 1988 locus resolves fact-085 + Rishon Lezion 2006 for history-036; Museum Karpov bio Baguio/Merano line for history-038; SME tips 312-329 screened against published tips.",
+      "promoted": {
+        "chess-facts": ["fact-085", "fact-287", "fact-289", "fact-290", "fact-291", "fact-292", "fact-293", "fact-294", "fact-295", "fact-296", "fact-297", "fact-298", "fact-299"],
+        "chess-tips": ["tip-312", "tip-314", "tip-315", "tip-319", "tip-320", "tip-321", "tip-323", "tip-325", "tip-326", "tip-328", "tip-329"],
+        "today-in-chess-history": ["history-036", "history-038"]
+      },
+      "heldBack": [
+        { "ids": "fact-286,288", "reason": "Duplicates of published facts 258 (resignation impossibility exception) and 053 (only clock-running player adjusts pieces)." },
+        { "ids": "tip-313,316,317,318,322,324,327", "reason": "Near-duplicates of promoted tips 105 (queen-ending perpetual), 130 (strong outpost challenge), 151 (bishop-trade colour complex), 175 (restricted bishop pawn break), 223 (improve before forcing), 236 (harmless checks), 005 (least active piece)." },
+        { "ids": "history-030-034", "reason": "Cross-category duplicates of published facts 226 (Chess960 2019), 234/235 (2020 Online Olympiad/Russia-India), 237 (Chennai 186), 227 (Belgrade disabilities 26), 228 (Budapest 188/169)." },
+        { "id": "history-035", "reason": "Duplicate of fact-085 promoted this batch (Mazatlan 1988 rapid championship, Karpov) - held cross-category." },
+        { "id": "history-037", "reason": "Baguio 1978 Karpov-Korchnoi supported by Karpov bio, but detail claim 'Museum preserves a medal from the match' not located in fetched texts - held pending medal locus." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

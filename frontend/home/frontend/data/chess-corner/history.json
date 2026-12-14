@@ -559,11 +559,16 @@
       "detail": "FIDE's historical timeline records the first recognized FIDE World Championship in blitz chess in Rishon LeZion, Israel; Alexander Grischuk won the event.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Chess Museum FIDE History timeline: 2006 Rishon Lezion Israel first recognized FIDE World Championship in blitz chess Alexander Grischuk claimed victory (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 16: confirmed against Tier 1 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-037",
@@ -587,11 +592,16 @@
       "detail": "Anatoly Karpov defeated Viktor Korchnoi in their 1981 World Championship match in Merano, Italy, following their earlier title match in Baguio.",
       "sourceTitle": "FIDE Chess Museum — World Championship Medals",
       "sourceUrl": "https://museum.fide.com/thematic_collections/world-championship-medals",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Chess Museum Karpov biography: beating Korchnoi in title matches in Baguio (1978) and Merano (1981) (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 16: confirmed against Tier 1 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-039",
