@@ -1,14 +1,14 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-19",
-  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
-  "publishedTotal": 657,
+  "checkpoint": "phase4b-batch-20",
+  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+  "publishedTotal": 681,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 20: facts 345 onward museum/identity tranche (check duplicates; held fact-151/155/173/176/206/232 loci pending, fact-236 now duplicate of promoted 343, fact-330/331/338/345 loci pending); tips 375 onward SME tranche (many near-duplicates held - see unresolved ledger); Learning 50 onward / Competition 50 onward primary loci (37-48 Wikiquote/generic held); History-Legacy 33 onward all Wikiquote Tier 3 held pending primary loci; dated history 063 onward Tier 1/2 (039 48-games, 042 Astana, 044 Euwe score, 054 predominant-1950s loci pending). Resume from checkpoint only; no fabricated shortcuts.",
+  "nextAction": "Batch 21: facts 361 onward (fact-361 Art 4.4.2 rook-before-king locus already in fetched laws2023.txt - verify text/duplicates; held fact-151/155/173/176/206/232/330/331/338 loci pending; fact-328/345 RESOLVED and promoted Batch 20); tips 391 onward SME tranche (375-390 tranche left only 376/379 promoted, rest near-duplicates held - see unresolved ledger); Learning 50 onward / Competition 50 onward primary loci; History-Legacy 33 onward primary loci; dated history 071 onward Tier 1/2 plus held history-063 age-22 locus and history-067/068 rapid-tiebreak Tier 1 loci (Britannica fetch 403; 039/042/044/054 loci pending). Resume from checkpoint only; no fabricated shortcuts.",
   "blockers": [
-    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,588 remain; new authoring needed beyond queue clearance).",
+    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,564 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
     "Theory 18 spliced; theory 34-42 unlocated paraphrase-suspects; duplicate records held pending editorial merge-or-retire.",
     "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."

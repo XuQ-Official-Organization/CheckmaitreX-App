@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3588,
+  "totalNeedsResearch": 3564,
   "queues": {
     "legacy-quotes": 1106,
-    "legacy-facts": 353,
-    "legacy-tips": 814,
-    "history-all": 1315
+    "legacy-facts": 336,
+    "legacy-tips": 812,
+    "history-all": 1310
   },
   "flagged": [
     { "id": "history-198", "issue": "Steinitz birth 05-17 vs Britannica May 14, 1836 conflict." },
@@ -41,17 +41,19 @@
     { "id": "fact-312", "issue": "Fifty-move claim procedure variant of published fifty-move family (fact-027) - held duplicate family (Batch 17)." },
     { "id": "tip-333,334,335,336,337,339,340,341,342,343,344", "issue": "Near-duplicates of promoted tips 315,174,175,151,095,160,075,217,200/234,138/201,163/113 - held (Batch 17 screen)." },
     { "id": "history-039,040,042,044", "issue": "039 48-games count absent from fetched Kasparov bio; 040 duplicate of fact-186; 042 Astana locus absent from Ding bio; 044 Euwe 15.5-14.5 score absent from Euwe bio - held pending loci." },
-    { "id": "fact-327,328", "issue": "327 founding duplicate of published history-005; 328 fifteen-delegates count not located in re-fetched FIDE centenary article - held (Batch 18)." },
+    { "id": "fact-327", "issue": "Founding duplicate of published history-005 - held (Batch 18). Fact-328 fifteen-delegates locus RESOLVED Batch 20 in FIDE birthplace article and promoted." },
     { "id": "tip-345,346,347,352,353", "issue": "Near-duplicates of promoted tips 312/117,117,064,172,296 - held (Batch 18 screen)." },
     { "id": "history-047,050,051,052,053,054", "issue": "Duplicates of published facts 231,234/235,237,138; 051 online-rapid locus pending (=fact-236); 054 predominant-1950s clause absent from Menchik bio - held." },
-    { "id": "fact-330,331,332,333,335,336,337,338,341,345", "issue": "Duplicates of published facts 137,138,140,145 / history-014, or loci pending (330 players-count, 331 Budapest-1926, 337 name-1952, 338 biennial, 345 French name) - held (Batch 19)." },
+    { "id": "fact-330,331,332,333,335,336,337,338,341", "issue": "Duplicates of published facts 137,138,140,145 / history-014, or loci pending (330 players-count, 331 Budapest-1926, 337 name-1952, 338 biennial) - held (Batch 19). Fact-345 French-name locus RESOLVED Batch 20 in FIDE birthplace article and promoted." },
     { "id": "tip-361,363,365,369,370,371,372,374", "issue": "Near-duplicates of promoted tips 164,350,234,070/249,297,122,160,314 - held (Batch 19 screen)." },
-    { "id": "duplicate records (ledgers Batches 3-19)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "history-063,067,068", "issue": "063 explicit age-22 locus absent from fetched Tier 1 texts (youngest wording only); 067/068 rapid-tiebreak format (and 068 classical-drawn) clauses absent from Carlsen bio locus; Britannica fetch 403 - held pending Tier 1/2 loci (Batch 20)." },
+    { "id": "tip-375,377,378,380,381,382,383,384,385,386,387,388,389,390", "issue": "Near-duplicates of promoted tips 142/220,059,214,075/027,151,058/226,255/033,282,039,134,274/198,005/023,087/297,050/171/032 - held (Batch 20 screen). Only tip-376/379 from tranche promoted." },
+    { "id": "duplicate records (ledgers Batches 3-20)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 345 onward museum/identity tranche (check duplicates before promoting; resolve held loci 151/155/173/176/206/232/328/330/331/338/345).",
-    "Tips 375 onward SME tranche (held near-duplicates listed in flagged).",
+    "Facts 361 onward Laws tranche (fact-361 Art 4.4.2 locus already in saved laws2023.txt; check duplicates; held loci 151/155/173/176/206/232/330/331/338 still pending).",
+    "Tips 391 onward SME tranche (held near-duplicates listed in flagged).",
     "Learning 50 onward / Competition 50 onward primary loci / History-Legacy 33-40 Wikiquote held.",
-    "Dated history 063 onward Tier 1/2 confirmations."
+    "Dated history 071 onward Tier 1/2 confirmations; held loci history-063 age-22 and history-067/068 rapid-tiebreak formats."
   ]
 }

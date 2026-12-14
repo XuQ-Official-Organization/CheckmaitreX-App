@@ -335,6 +335,22 @@
         { "ids": "tip-361,363,365,369,370,371,372,374", "reason": "Near-duplicates of promoted tips 164 (extra pawn second weakness), 350 (defence exchanges), 234 (passive rook behind pawns), 070/249 (candidates before engine), 297 (resilient reply), 122 (pawn-break calculation), 160 (bishop pair), 314 (fortress defence)." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 20,
+      "date": "2026-12-15",
+      "method": "New Tier 1 fetches: FIDE birthplace article (fact-345 French name/FIE->FIDE, fact-346 Paris during 1924 Olympics, held fact-328 fifteen-delegates locus resolved), FIDE Anniversary of Arpad Elo article (facts 347-356 adoption/first list/scores/frequency/USCF/200pts/monthly/2024 update), FIDE Laws 2023 Arts 4.2.2/4.3.3/4.4.1 (357-360); Museum bios Hou/Carlsen/Ding/Tal (history-064/065/066/069/070); SME tips 375-390 screened against all published tips (only 376/379 distinct).",
+      "promoted": {
+        "chess-facts": ["fact-328", "fact-345", "fact-346", "fact-347", "fact-348", "fact-349", "fact-350", "fact-351", "fact-352", "fact-353", "fact-354", "fact-355", "fact-356", "fact-357", "fact-358", "fact-359", "fact-360"],
+        "chess-tips": ["tip-376", "tip-379"],
+        "today-in-chess-history": ["history-064", "history-065", "history-066", "history-069", "history-070"]
+      },
+      "heldBack": [
+        { "id": "history-063", "reason": "Kasparov bio supports youngest World Champion after following-year match (born 1963, 1984 match context) and Gukesh bio supports youngest-at-18 in 2024, but explicit age-22 locus absent from fetched Tier 1 texts; Britannica fetch returned 403 - held pending age-22 locus." },
+        { "ids": "history-067,068", "reason": "Carlsen bio confirms tiebreaks over Karjakin (New York 2016) and Caruana (London 2018), but records specify rapid tiebreak (067) and classical-drawn plus rapid tiebreak (068); format/draw clauses absent from fetched Tier 1 texts; Britannica fetch 403 - held pending format loci." },
+        { "ids": "tip-375,377,378,380,381,382,383,384,385,386,387,388,389,390", "reason": "Near-duplicates of promoted tips: 375~142/220 prophylaxis, 377~059 rook ending activation, 378~214 IQP activity, 380~075/027 pawn-storm king safety, 381~151 minor-piece exchange structure, 382~058/226 passed-pawn blockade check, 383~255/033 rook behind passed pawn, 384~282 weak-square occupation, 385~039 automatic recapture, 386~134 forcing exchanges under attack, 387~274/198 queen exchange king activity, 388~005/023 worst-piece improvement, 389~087/297 strongest/resilient reply per candidate, 390~050/171/032 majority passed-pawn support." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
