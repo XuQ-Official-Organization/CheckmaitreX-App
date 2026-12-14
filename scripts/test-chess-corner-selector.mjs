@@ -15,6 +15,10 @@ const dateSource = readFileSync(root + '/frontend/home/frontend/lib/dailyDate.ts
 const dateCompiled = ts.transpileModule(dateSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
 const dateModule = { exports: {} }
 new Function('exports', 'require', 'module', dateCompiled)(dateModule.exports, createRequire(import.meta.url), dateModule)
+const pubSource = readFileSync(root + '/frontend/home/frontend/lib/contentPublication.ts', 'utf8')
+const pubCompiled = ts.transpileModule(pubSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
+const pubModule = { exports: {} }
+new Function('exports', 'require', 'module', pubCompiled)(pubModule.exports, createRequire(import.meta.url), pubModule)
 assert.equal(dateModule.exports.getLocalDateKey(new Date('2026-07-19T16:30:00.000Z')), '2026-07-20', 'Daily date must follow Asia/Manila local midnight')
 assert.equal(dateModule.exports.getLocalDayNumber(new Date(2026, 0, 1)), 0, 'Daily rotation must start on the local calendar epoch')
 process.env.TZ = 'America/New_York'
@@ -36,13 +40,16 @@ let source = readFileSync(root + '/frontend/home/frontend/lib/chessCornerContent
 const dateImport = /^import \{ getLocalDateKey, getLocalDayNumber \} from ['"].*dailyDate['"]\s*$/m
 assert.match(source, dateImport, 'Shared daily date import changed; update the test adapter.')
 source = source.replace(dateImport, 'const { getLocalDateKey, getLocalDayNumber } = __dailyDate')
+const pubImport = /^import \{[^}]*\} from ['"]\.\/contentPublication['"]\s*$/m
+assert.match(source, pubImport, 'Publication gate import changed; update the test adapter.')
+source = source.replace(pubImport, 'const { publishableSubset } = __contentPublication')
 for (const [pattern, replacement] of replacements) {
   assert.match(source, pattern, 'Selector data import changed; update the test adapter.')
   source = source.replace(pattern, replacement)
 }
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
 const loaded = { exports: {} }
-new Function('exports', 'require', 'module', '__dailyDate', compiled)(loaded.exports, createRequire(import.meta.url), loaded, dateModule.exports)
+new Function('exports', 'require', 'module', '__dailyDate', '__contentPublication', compiled)(loaded.exports, createRequire(import.meta.url), loaded, dateModule.exports, pubModule.exports)
 const { getDailyChessCornerContent } = loaded.exports
 assert.equal(typeof getDailyChessCornerContent, 'function')
 const libraries = [

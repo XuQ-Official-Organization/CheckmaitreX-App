@@ -5,41 +5,42 @@ import { chessLearningMasteryQuotes } from './chessLearningMastery'
 import { chessCompetitionSportsmanshipQuotes } from './chessCompetitionSportsmanship'
 import { chessTheoryPrinciplesQuotes } from './chessTheoryPrinciples'
 import { chessHistoryLegacyQuotes } from './chessHistoryLegacy'
+import { publishableSubset } from '../../lib/contentPublication'
 
 export const dailyQuoteCategories = [
   {
     id: 'chess-philosophy',
     name: 'Chess Philosophy',
-    quotes: chessPhilosophyQuotes,
+    quotes: publishableSubset(chessPhilosophyQuotes),
   },
   {
     id: 'chess-strategy-calculations',
     name: 'Chess Strategy & Calculations',
-    quotes: chessStrategyCalculationsQuotes,
+    quotes: publishableSubset(chessStrategyCalculationsQuotes),
   },
   {
     id: 'chess-psychology-mindset',
     name: 'Chess Psychology & Mindset',
-    quotes: chessPsychologyMindsetQuotes,
+    quotes: publishableSubset(chessPsychologyMindsetQuotes),
   },
   {
     id: 'chess-learning-mastery',
     name: 'Chess Learning & Mastery',
-    quotes: chessLearningMasteryQuotes,
+    quotes: publishableSubset(chessLearningMasteryQuotes),
   },
   {
     id: 'chess-competition-sportsmanship',
     name: 'Chess Competition & Sportsmanship',
-    quotes: chessCompetitionSportsmanshipQuotes,
+    quotes: publishableSubset(chessCompetitionSportsmanshipQuotes),
   },
   {
     id: 'chess-theory-principles',
     name: 'Chess Theory & Principles',
-    quotes: chessTheoryPrinciplesQuotes,
+    quotes: publishableSubset(chessTheoryPrinciplesQuotes),
   },
   {
     id: 'chess-history-legacy',
     name: 'Chess History & Legacy',
-    quotes: chessHistoryLegacyQuotes,
+    quotes: publishableSubset(chessHistoryLegacyQuotes),
   },
 ] as const

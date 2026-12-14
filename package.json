@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate:chess-corner && npm run audit:daily-quotes && npm run test:chess-corner && tsc -b && vite build",
+    "build": "npm run validate:chess-corner && npm run audit:daily-quotes && npm run audit:content-quality && npm run test:chess-corner && npm run test:content-publication && tsc -b && vite build",
     "preview": "vite preview",
     "validate:chess-corner": "node scripts/validate-chess-corner.mjs",
     "test:chess-corner": "node scripts/test-chess-corner-selector.mjs",
-    "audit:daily-quotes": "node scripts/audit-daily-quotes.mjs"
+    "test:content-publication": "node scripts/test-content-publication.mjs",
+    "audit:daily-quotes": "node scripts/audit-daily-quotes.mjs",
+    "audit:content-quality": "node scripts/audit-content-quality.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

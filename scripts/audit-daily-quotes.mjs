@@ -62,9 +62,14 @@ for (const [category, path, exportName] of files) {
     const sourceUrl = propertyValue(entry, 'sourceUrl')
     const status = propertyValue(entry, 'verificationStatus')
 
+    const VALID_STATUSES = ['verified', 'needs_research', 'disputed', 'rejected']
+    const publicationStatus = propertyValue(entry, 'publicationStatus')
+    const VALID_PUBLICATION = [undefined, 'draft', 'under_review', 'approved', 'published', 'quarantined', 'archived']
+    const editorialScore = propertyValue(entry, 'editorialScore')
     if (!Number.isInteger(id) || !quote?.trim() || !author?.trim() ||
         entryCategory !== category || !source?.trim() || !sourceUrl?.trim() ||
-        status !== 'verified') {
+        !VALID_STATUSES.includes(status) || !VALID_PUBLICATION.includes(publicationStatus) ||
+        (status === 'verified' && editorialScore !== undefined && editorialScore < 90)) {
       console.error(`✗ ${category}[${index}]: missing/invalid required field or category mismatch`)
       failed = true
     }

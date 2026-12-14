@@ -14,6 +14,18 @@ const files = [
     isHttpsUrl(item.sourceUrl)],
 ]
 
+const VALID_VERIFICATION = new Set(['verified', 'needs_research', 'disputed', 'rejected'])
+const VALID_PUBLICATION = new Set(['draft', 'under_review', 'approved', 'published', 'quarantined', 'archived'])
+
+function provenanceValid(item) {
+  if (item.verificationStatus !== undefined && !VALID_VERIFICATION.has(item.verificationStatus)) return false
+  if (item.publicationStatus !== undefined && !VALID_PUBLICATION.has(item.publicationStatus)) return false
+  if (item.sourceTier !== undefined && ![1, 2, 3].includes(item.sourceTier)) return false
+  if (item.verificationStatus === 'verified' && item.editorialScore !== undefined && item.editorialScore < 90) return false
+  if (item.verificationStatus === 'verified' && (item.publicationStatus === 'quarantined' || item.publicationStatus === 'archived')) return false
+  return true
+}
+
 function nonEmpty(value) {
   return typeof value === 'string' && value.trim().length > 0
 }
@@ -49,7 +61,7 @@ for (const [name, path, validate] of files) {
   const ids = new Set()
   const normalizedTexts = new Set()
   for (const [index, item] of data.items.entries()) {
-    if (!item || typeof item !== 'object' || !nonEmpty(item.id) || ids.has(item.id) || !validate(item)) {
+    if (!item || typeof item !== 'object' || !nonEmpty(item.id) || ids.has(item.id) || !validate(item) || !provenanceValid(item)) {
       console.error(`✗ ${name}[${index}]: invalid fields, source URL, or duplicate/missing id`)
       failed = true
       fileFailed = true
