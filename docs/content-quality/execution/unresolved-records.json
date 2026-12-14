@@ -1,10 +1,10 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3894,
+  "totalNeedsResearch": 3854,
   "queues": {
-    "legacy-quotes": 1136,
-    "legacy-facts": 476,
-    "legacy-tips": 947,
+    "legacy-quotes": 1132,
+    "legacy-facts": 459,
+    "legacy-tips": 928,
     "history-all": 1335
   },
   "flagged": [
@@ -13,14 +13,18 @@
     { "id": "history-205", "issue": "Deep Blue May 11, 1997 exact day unconfirmed." },
     { "id": "fact-085", "issue": "Mazatlan 1988 rapid championship locus pending." },
     { "id": "fact-151", "issue": "Gareyev simultaneous-blindfold descriptor not stated in fetched museum blindfold paragraph (48 games/35 wins 2016 confirmed) - locus pending." },
-    { "id": "fact-155", "issue": "Alekhine-Euwe 1937 score 15.5-9.5 not in fetched FIDE texts (1937 regain confirmed) - score locus pending." },
+    { "id": "fact-155", "issue": "Alekhine-Euwe 1937 score 15.5-9.5 not in fetched FIDE texts (1937 regain confirmed, incl. Euwe bio check Batch 10) - score locus pending." },
+    { "id": "fact-173", "issue": "Karpov Leningrad 1973 Interzonal 'won' locus absent from fetched bio (qualification confirmed) - pending." },
+    { "id": "fact-176", "issue": "Spassky thirteen-medal scope ambiguous in bio (Soviet appearances vs France) - pending clarification." },
+    { "id": "tip-203", "issue": "Weak colour-complex bishop-exchange advice wording ambiguous - editorial clarification pending." },
+    { "id": "learning 1,2,3,5,6 + competition 1,3,7,9", "issue": "Phrases absent from fetched cited Winter pages; primary book/magazine loci pending." },
     { "id": "theory 18,34-42; philosophy 10", "issue": "Spliced/unlocated paraphrase-suspect quotations held quarantined." },
-    { "id": "duplicate records (ledgers Batches 3-9)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "duplicate records (ledgers Batches 3-10)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 161 onward (museum bios continue; resolve fact-151/fact-155 loci).",
-    "Tips 186 onward SME tranche.",
-    "Learning/Competition/History-Legacy quote first tranches.",
+    "Facts 181 onward (museum bios continue; resolve fact-151/155/173/176 loci).",
+    "Tips 206 onward SME tranche (tip-203 wording held).",
+    "Learning/Competition/History-Legacy quote further tranches via primary loci.",
     "Dated history Tier 1/2 confirmations."
   ]
 }

@@ -1,14 +1,14 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-9",
-  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9],
-  "publishedTotal": 351,
+  "checkpoint": "phase4b-batch-10",
+  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "publishedTotal": 391,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 10: facts 161 onward (museum champion bios continue; resolve held fact-151 simultaneous-blindfold locus and fact-155 1937 score locus); tips 186 onward SME tranche; Learning & Mastery + Competition & Sportsmanship first quote tranches (Wikisource REST/chesshistory exact-check, one of each duplicate pair); dated history Tier 1/2. Resume from checkpoint only; no fabricated shortcuts.",
+  "nextAction": "Batch 11: facts 181 onward (resolve held fact-151/155 loci, fact-173 explicit won locus, fact-176 medal scope); tips 206 onward SME tranche (tip-203 wording held); Learning/Competition further tranches via primary book loci (many cited Winter pages do not contain phrases in fetched text); History-Legacy quotes; dated history Tier 1/2. Resume from checkpoint only; no fabricated shortcuts.",
   "blockers": [
-    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,894 remain; new authoring needed beyond queue clearance).",
+    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,854 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed; fact-085 Mazatlan locus pending.",
     "Theory 18 spliced; theory 34-42 unlocated paraphrase-suspects; duplicate records held pending editorial merge-or-retire.",
     "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."

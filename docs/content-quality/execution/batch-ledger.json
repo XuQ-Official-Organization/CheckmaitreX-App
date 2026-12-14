@@ -143,6 +143,26 @@
         { "id": "fact-155", "reason": "Alekhine bio confirms 1937 regain vs Euwe; exact score 15.5-9.5 not found in fetched FIDE Museum texts - score locus pending." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 10,
+      "date": "2026-12-15",
+      "method": "FIDE Museum bios fetched (spassky, fischer, karpov, kasparov, kramnik; euwe checked for held fact-155); Winter chesshistory keres1/abrahams/capablanca1/mason/maroczy/pondering/steinitz1/advice/winter145 + lasker1 (saved); Wikisource Franklin djvu/189 REST; SME tips 186-205.",
+      "promoted": {
+        "chess-learning-mastery": [4],
+        "chess-competition-sportsmanship": [6, 8, 11],
+        "chess-facts": ["fact-161", "fact-162", "fact-163", "fact-164", "fact-165", "fact-166", "fact-167", "fact-168", "fact-169", "fact-171", "fact-172", "fact-174", "fact-175", "fact-177", "fact-178", "fact-179", "fact-180"],
+        "chess-tips": ["tip-186", "tip-187", "tip-188", "tip-189", "tip-190", "tip-191", "tip-192", "tip-193", "tip-194", "tip-195", "tip-196", "tip-197", "tip-198", "tip-199", "tip-200", "tip-201", "tip-202", "tip-204", "tip-205"]
+      },
+      "heldBack": [
+        { "id": "fact-170", "reason": "Duplicate of published fact-160 (Petrosian won 1962 Curacao Candidates)." },
+        { "id": "fact-173", "reason": "Karpov bio confirms Leningrad 1973 Interzonal qualification; explicit 'won' locus not in fetched bio text." },
+        { "id": "fact-176", "reason": "Spassky bio ties thirteen medals to Soviet Olympiad appearances (seven), France three Olympiads stated separately - record medal scope ambiguous." },
+        { "id": "tip-203", "reason": "Weak colour-complex bishop-exchange wording ambiguous/potentially misleading - held for editorial clarification." },
+        { "ids": "learning 1,2,3,5,6 and duplicates 7-12 (exc. 10 dup of 4)", "reason": "Phrases absent from fetched cited Winter pages (pondering/keres1/abrahams/mason/maroczy); primary book loci not yet fetched." },
+        { "ids": "competition 1,3,7,9 Penn/Boden; 4,10 Alekhine PDF unfetched; 2,5,12 duplicates", "reason": "Penn/Boden phrases absent from fetched advice/winter145 texts; Alekhine PDF text not extracted; 2/5/12 are excerpt/duplicate copies of promoted 8/11/6." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
