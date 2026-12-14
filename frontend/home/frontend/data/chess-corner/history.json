@@ -1785,7 +1785,7 @@
     },
     {
       "id": "history-199",
-      "monthDay": "12-24",
+      "monthDay": null,
       "year": 1868,
       "title": "Emanuel Lasker was born",
       "detail": "The German mathematician held the world championship from 1894 to 1921, the longest reign in chess history.",
@@ -1794,7 +1794,7 @@
     },
     {
       "id": "history-200",
-      "monthDay": "11-19",
+      "monthDay": null,
       "year": 1888,
       "title": "José Raúl Capablanca was born",
       "detail": "The Cuban prodigy became a world champion in 1921 and lost only 34 games in a 60-year career.",
@@ -1866,7 +1866,7 @@
     },
     {
       "id": "history-208",
-      "monthDay": "07-20",
+      "monthDay": null,
       "year": 1924,
       "title": "FIDE was founded",
       "detail": "The Fédération Internationale des Échecs was established in Paris; 20 July is now celebrated as International Chess Day.",
@@ -2037,7 +2037,7 @@
     },
     {
       "id": "history-227",
-      "monthDay": "11-09",
+      "monthDay": null,
       "year": 1936,
       "title": "Mikhail Tal was born",
       "detail": "The Latvian grandmaster, the 'Magician from Riga', was born in Riga and became world champion in 1960.",
