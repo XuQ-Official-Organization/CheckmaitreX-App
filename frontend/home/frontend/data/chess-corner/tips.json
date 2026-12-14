@@ -3928,6 +3928,206 @@
     {
       "id": "tip-982",
       "text": "Do not rush pawn breaks when your pieces are not ready; prepare them with moves that also threaten something."
+    },
+    {
+      "id": "tip-983",
+      "text": "Always check for your opponent’s threats before making your own move."
+    },
+    {
+      "id": "tip-984",
+      "text": "Develop your knights and bishops before moving the queen out early."
+    },
+    {
+      "id": "tip-985",
+      "text": "Castle early to keep your king safe and connect your rooks."
+    },
+    {
+      "id": "tip-986",
+      "text": "Control the centre squares with your pawns and pieces in the opening."
+    },
+    {
+      "id": "tip-987",
+      "text": "Do not move the same piece multiple times in the opening unless necessary."
+    },
+    {
+      "id": "tip-988",
+      "text": "Avoid weakening your pawn structure without a clear compensation."
+    },
+    {
+      "id": "tip-989",
+      "text": "Look for checks, captures, and threats on every move — both yours and your opponent’s."
+    },
+    {
+      "id": "tip-990",
+      "text": "Keep your rooks on open or semi-open files where they are most active."
+    },
+    {
+      "id": "tip-991",
+      "text": "Place your rooks behind passed pawns to support their advance."
+    },
+    {
+      "id": "tip-992",
+      "text": "In the endgame, bring your king into the action as a fighting piece."
+    },
+    {
+      "id": "tip-993",
+      "text": "Opposition is a key concept in king and pawn endgames."
+    },
+    {
+      "id": "tip-994",
+      "text": "Do not trade into a worse endgame just to simplify."
+    },
+    {
+      "id": "tip-995",
+      "text": "When ahead in material, simplifying into the endgame often helps convert the advantage."
+    },
+    {
+      "id": "tip-996",
+      "text": "A knight is often better than a bishop in closed, blocked positions."
+    },
+    {
+      "id": "tip-997",
+      "text": "The bishop pair is strongest in open positions with long diagonals."
+    },
+    {
+      "id": "tip-998",
+      "text": "Doubled pawns are usually a weakness unless they give you a clear initiative."
+    },
+    {
+      "id": "tip-999",
+      "text": "An isolated queen’s pawn gives you active play but a long-term structural weakness."
+    },
+    {
+      "id": "tip-1000",
+      "text": "A passed pawn becomes more dangerous as the board empties of pieces."
+    },
+    {
+      "id": "tip-1001",
+      "text": "Do not leave your pieces en passant — always check if a move leaves a piece hanging."
+    },
+    {
+      "id": "tip-1002",
+      "text": "Calculate forcing moves first: checks, captures, and threats."
+    },
+    {
+      "id": "tip-1003",
+      "text": "Time trouble leads to blunders — keep an eye on the clock."
+    },
+    {
+      "id": "tip-1004",
+      "text": "Analyse your losses more carefully than your wins."
+    },
+    {
+      "id": "tip-1005",
+      "text": "Play slow classical games to develop deep thinking habits."
+    },
+    {
+      "id": "tip-1006",
+      "text": "Study master games to learn plans and typical middlegame structures."
+    },
+    {
+      "id": "tip-1007",
+      "text": "Keep a notebook of your mistakes and review it before each tournament."
+    },
+    {
+      "id": "tip-1008",
+      "text": "Learn the basic checkmates: king and queen, king and rook, and two bishops."
+    },
+    {
+      "id": "tip-1009",
+      "text": "Study common endgame positions such as the Lucena and Philidor positions."
+    },
+    {
+      "id": "tip-1010",
+      "text": "Do not neglect your king’s safety, even in the middlegame."
+    },
+    {
+      "id": "tip-1011",
+      "text": "A space advantage should be pressed before your opponent can free their position."
+    },
+    {
+      "id": "tip-1012",
+      "text": "Weak squares are holes that cannot be defended by pawns — exploit them."
+    },
+    {
+      "id": "tip-1013",
+      "text": "A knight outpost on the fifth or sixth rank can be a permanent advantage."
+    },
+    {
+      "id": "tip-1014",
+      "text": "When you have a space advantage, avoid unnecessary exchanges."
+    },
+    {
+      "id": "tip-1015",
+      "text": "When you have less space, look to exchange pieces to breathe."
+    },
+    {
+      "id": "tip-1016",
+      "text": "The minority attack on the queenside can create a passed pawn."
+    },
+    {
+      "id": "tip-1017",
+      "text": "Over-protect important squares rather than leaving them loosely defended."
+    },
+    {
+      "id": "tip-1018",
+      "text": "Prophylaxis means asking what your opponent wants to do before you act."
+    },
+    {
+      "id": "tip-1019",
+      "text": "In rook endgames, activity usually matters more than pawn count."
+    },
+    {
+      "id": "tip-1020",
+      "text": "Opposite-coloured bishop endgames are often drawn even when down a pawn."
+    },
+    {
+      "id": "tip-1021",
+      "text": "Do not rush — even in winning positions, verify every candidate move."
+    },
+    {
+      "id": "tip-1022",
+      "text": "Respect your opponent’s rating but play the position on the board."
+    },
+    {
+      "id": "tip-1023",
+      "text": "Keep your emotions steady whether you are winning or losing."
+    },
+    {
+      "id": "tip-1024",
+      "text": "Shake hands before and after the game, win or lose."
+    },
+    {
+      "id": "tip-1025",
+      "text": "Write down your moves clearly and legibly throughout the game."
+    },
+    {
+      "id": "tip-1026",
+      "text": "Use your opponent’s time to think, not just your own."
+    },
+    {
+      "id": "tip-1027",
+      "text": "Never resign a position that still offers counterplay."
+    },
+    {
+      "id": "tip-1028",
+      "text": "Study your own games to find patterns in your mistakes."
+    },
+    {
+      "id": "tip-1029",
+      "text": "Learn one opening system deeply rather than many openings shallowly."
+    },
+    {
+      "id": "tip-1030",
+      "text": "Tactical puzzles sharpen calculation when solved daily."
+    },
+    {
+      "id": "tip-1031",
+      "text": "Play with confidence, but verify every calculation before moving."
+    },
+    {
+      "id": "tip-1032",
+      "text": "Chess improvement comes from consistent study and disciplined practice."
     }
   ]
 }
