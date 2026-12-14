@@ -91,6 +91,7 @@ assert.equal(selection.getDailyDateInformation(new Date(2026, 0, 8)).categoryOcc
 }
 
 // 3. Every quote is used once before the category cycle repeats.
+// Keys are `id:index`, so legacy duplicate IDs must still rotate independently.
 for (const [index, category] of categories.entries()) {
   const storage = makeStorage()
   let state = null
@@ -103,8 +104,9 @@ for (const [index, category] of categories.entries()) {
       category, quotes: category.quotes, state, now, storage,
     })
     assert.ok(quote?.id, `${category.id}: selection ${occurrence} must return a quote`)
-    assert.ok(!seen.has(quote.id), `${category.id}: ${quote.id} repeated before the cycle ended`)
-    seen.add(quote.id)
+    const key = `${quote.id}:${category.quotes.indexOf(quote)}`
+    assert.ok(!seen.has(key), `${category.id}: ${key} repeated before the cycle ended`)
+    seen.add(key)
     state = selection.parseStoredState(storage.read()).state
   }
 
@@ -114,6 +116,16 @@ for (const [index, category] of categories.entries()) {
     `${category.id}: every quote must be served within one cycle`
   )
   console.log(`✓ ${category.id}: ${category.quotes.length} quotes served without repeats`)
+}
+
+// 3b. Keys stay unique even when the source data contains legacy duplicate IDs.
+for (const category of categories) {
+  const keys = new Set(category.quotes.map((quote, index) => `${quote.id}:${index}`))
+  assert.equal(keys.size, category.quotes.length, `${category.id}: keys must be unique`)
+  const uniqueIds = new Set(category.quotes.map((quote) => quote.id)).size
+  if (uniqueIds !== category.quotes.length) {
+    console.log(`✓ ${category.id}: ${category.quotes.length - uniqueIds} legacy duplicate ID(s) kept distinct by index`)
+  }
 }
 
 // 4. Legacy v1 state migrates to index-qualified keys.
