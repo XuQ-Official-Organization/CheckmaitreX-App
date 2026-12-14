@@ -851,6 +851,54 @@
   margin-top: 40px;
 }
 
+.cx-home .cx-daily-quote-card-loading {
+  min-height: 224px;
+}
+
+.cx-daily-quote-skeleton {
+  height: 14px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: cx-daily-quote-shimmer 1.4s ease-in-out infinite;
+}
+
+.cx-daily-quote-skeleton-overline {
+  width: 38%;
+  height: 10px;
+}
+
+.cx-daily-quote-skeleton-title {
+  width: 88%;
+  height: 26px;
+  margin: 22px 0 24px;
+}
+
+.cx-daily-quote-skeleton-short {
+  width: 62%;
+}
+
+@keyframes cx-daily-quote-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-daily-quote-skeleton {
+    animation: none;
+  }
+}
+
 .cx-home .cx-daily-quote-card {
   position: relative;
   overflow: hidden;
