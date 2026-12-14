@@ -1,16 +1,23 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 4211,
+  "totalNeedsResearch": 4108,
   "queues": {
-    "legacy-quotes": 1163,
-    "legacy-facts": 606,
-    "legacy-tips": 1097,
-    "history-all": 1346
+    "legacy-quotes": 1160,
+    "legacy-facts": 568,
+    "legacy-tips": 1044,
+    "history-all": 1336
   },
+  "flagged": [
+    { "id": "history-198", "issue": "Steinitz birth monthDay 05-17 in record vs Britannica May 14, 1836. Reconcile authoritative date before correction/promotion." },
+    { "id": "history-003", "issue": "Morphy birth: ANB source HTTP 403. Verify June 22, 1837 via alternate Tier 1/2 source." },
+    { "id": "chessTheoryPrinciples id 18", "issue": "Spliced Capablanca quotation (Chess Fundamentals II.13 sentences from different paragraphs). Rewrite-with-evidence or keep quarantined; do not publish as exact quote." },
+    { "id": "fact-023 / fact-040", "issue": "Near-duplicates of published fact-010 / fact-005. Editorial merge-or-retire decision needed; kept quarantined." }
+  ],
   "nextBatches": [
-    "Theory quotes sourced to Chess Fundamentals Part I/7 (Wikisource fetch + exact check).",
-    "Philosophy/competition legacy quotes with chesshistory.com and Wikisource primary URLs (fetch + exact check per record).",
-    "Next SME tip tranche (tip-018 onward handwritten range; reject absolutes lacking qualification).",
-    "Dated history anniversaries (34 remaining) against FIDE/official/federation sources; undated legacy history per-event."
+    "Facts 041 onward (FIDE Laws tranche continues; then opening/history facts vs Tier 1/2).",
+    "Tips 066 onward SME tranche.",
+    "Theory quotes 23 onward sourced to chesshistory.com (Winter) pages: fetch each page, exact-check per quote, Tier 2.",
+    "Philosophy/competition/strategy legacy quotes with Wikisource/FIDE primary URLs: fetch + exact check per record.",
+    "Dated history anniversaries vs Britannica/FIDE/official sources; undated legacy history per-event."
   ]
 }

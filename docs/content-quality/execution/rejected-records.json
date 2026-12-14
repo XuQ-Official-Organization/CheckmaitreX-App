@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-15",
   "note": "Per-record reasons are preserved in each record reviewNote field. Counts reconcile with category-inventory.json.",
-  "totalRejected": 8844,
+  "totalRejected": 8833,
   "byCategory": {
     "quotes-template-pattern-exact": 7000,
     "facts-template-exact": 942,

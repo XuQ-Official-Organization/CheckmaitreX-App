@@ -12,6 +12,37 @@
       },
       "rejectedNew": 0,
       "note": "All other records retain Phase 4 statuses (rejected template populations; needs_research legacy queues)."
+    },
+    {
+      "batch": 2,
+      "date": "2026-12-15",
+      "method": "Wikisource Chess Fundamentals Part I.7 fetch (theory 9-13); FIDE Laws of Chess 2023 fetch (facts 001-020, article locators); SME tip review (33); Britannica/WorldCat/official Play Magnus fetches (history births).",
+      "promoted": {
+        "chess-theory-principles": [9, 10, 11, 12, 13],
+        "chess-facts": ["fact-001..fact-020"],
+        "chess-tips": ["tip-002", "tip-003", "tip-005", "tip-007", "tip-012", "tip-018..tip-025", "tip-026..tip-045"],
+        "today-in-chess-history": ["history-001", "history-002", "history-004", "history-006", "history-007", "history-008", "history-009"]
+      },
+      "heldBack": [{ "id": "history-003", "reason": "American National Biography source HTTP 403; date not independently confirmed." }],
+      "rejectedNew": 0
+    },
+    {
+      "batch": 3,
+      "date": "2026-12-15",
+      "method": "Wikisource Chess Fundamentals I.9/I.11/I.13/I.20/I.21/I.22 fetches (theory 14,15,16,17,19,20,21,22); FIDE Laws fetches (facts 021,022,024-039); SME tip review tip-046..065; Britannica fetches (history deaths 202-204).",
+      "promoted": {
+        "chess-theory-principles": [14, 15, 16, 17, 19, 20, 21, 22],
+        "chess-facts": ["fact-021", "fact-022", "fact-024..fact-039"],
+        "chess-tips": ["tip-046..tip-065"],
+        "today-in-chess-history": ["history-202", "history-203", "history-204"]
+      },
+      "heldBack": [
+        { "id": "theory quote 18", "reason": "Spliced quotation: second sentence from a later paragraph of II.13; not contiguous exact wording." },
+        { "id": "fact-023", "reason": "Near-duplicate claim of published fact-010 (queen movement)." },
+        { "id": "fact-040", "reason": "Near-duplicate of published fact-005 (en passant timing)." },
+        { "id": "history-198", "reason": "Record monthDay 05-17 conflicts with Britannica birth date May 14, 1836; unresolved." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
