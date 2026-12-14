@@ -1773,6 +1773,456 @@
       "detail": "The famous game was played on 21 June 1851 as a casual skittles game after their official first-round match at the London tournament; it was not part of the tournament itself.",
       "sourceTitle": "50 Games You Should Know: Anderssen vs. Kieseritzky — ChessBase",
       "sourceUrl": "https://en.chessbase.com/post/50-games-anderssen-kieseritzky-the-immortal-game/"
+    },
+    {
+      "id": "history-198",
+      "monthDay": "05-17",
+      "year": 1836,
+      "title": "Wilhelm Steinitz was born",
+      "detail": "The Prague-born Austrian became the first official World Chess Champion in 1886 and founded the science of positional play.",
+      "sourceTitle": "Wilhelm Steinitz — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wilhelm_Steinitz"
+    },
+    {
+      "id": "history-199",
+      "monthDay": null,
+      "year": 1868,
+      "title": "Emanuel Lasker was born",
+      "detail": "The German mathematician held the world championship from 1894 to 1921, the longest reign in chess history.",
+      "sourceTitle": "Emanuel Lasker — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Emanuel_Lasker"
+    },
+    {
+      "id": "history-200",
+      "monthDay": null,
+      "year": 1888,
+      "title": "José Raúl Capablanca was born",
+      "detail": "The Cuban prodigy became a world champion in 1921 and lost only 34 games in a 60-year career.",
+      "sourceTitle": "José Raúl Capablanca — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Capablanca"
+    },
+    {
+      "id": "history-201",
+      "monthDay": "07-10",
+      "year": 1884,
+      "title": "Paul Morphy died",
+      "detail": "The American genius who dominated world chess in 1857–1859 died in New Orleans at age 47.",
+      "sourceTitle": "Paul Morphy — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Paul_Morphy"
+    },
+    {
+      "id": "history-202",
+      "monthDay": "08-12",
+      "year": 1900,
+      "title": "Wilhelm Steinitz died",
+      "detail": "The first official world champion died in poverty in New York at age 64.",
+      "sourceTitle": "Wilhelm Steinitz — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Wilhelm_Steinitz"
+    },
+    {
+      "id": "history-203",
+      "monthDay": "01-11",
+      "year": 1941,
+      "title": "Emanuel Lasker died",
+      "detail": "The longest-reigning world champion, a mathematician and philosopher, died in New York at age 72.",
+      "sourceTitle": "Emanuel Lasker — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Emanuel_Lasker"
+    },
+    {
+      "id": "history-204",
+      "monthDay": "03-08",
+      "year": 1942,
+      "title": "José Raúl Capablanca died",
+      "detail": "The Cuban grandmaster and former world champion collapsed during a chess game at the Manhattan Chess Club and died later that day.",
+      "sourceTitle": "José Raúl Capablanca — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Capablanca"
+    },
+    {
+      "id": "history-205",
+      "monthDay": "05-11",
+      "year": 1997,
+      "title": "Deep Blue defeated Garry Kasparov",
+      "detail": "In Game 6 in New York, world champion Garry Kasparov resigned after 19 moves, making Deep Blue the first computer to win a match against a reigning world champion.",
+      "sourceTitle": "Deep Blue versus Garry Kasparov — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+    },
+    {
+      "id": "history-206",
+      "monthDay": "09-01",
+      "year": 1972,
+      "title": "Bobby Fischer became World Champion",
+      "detail": "Fischer won the 21st game of the Reykjavik match against Boris Spassky to clinch the title he had pursued since his youth.",
+      "sourceTitle": "World Chess Championship 1972 — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1972"
+    },
+    {
+      "id": "history-207",
+      "monthDay": "03-29",
+      "year": 1886,
+      "title": "Steinitz defeated Zukertort for the first World Championship",
+      "detail": "Wilhelm Steinitz won the final game of the first official World Championship match in New Orleans to take the title.",
+      "sourceTitle": "World Chess Championship 1886 — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1886"
+    },
+    {
+      "id": "history-208",
+      "monthDay": null,
+      "year": 1924,
+      "title": "FIDE was founded",
+      "detail": "The Fédération Internationale des Échecs was established in Paris; 20 July is now celebrated as International Chess Day.",
+      "sourceTitle": "FIDE — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/FIDE"
+    },
+    {
+      "id": "history-209",
+      "monthDay": "07-18",
+      "year": 1927,
+      "title": "The first Chess Olympiad opened in London",
+      "detail": "Sixteen nations competed in the first official Chess Olympiad, held alongside the first Women's World Championship.",
+      "sourceTitle": "1st Chess Olympiad — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/1st_Chess_Olympiad"
+    },
+    {
+      "id": "history-210",
+      "monthDay": "05-03",
+      "year": 1870,
+      "title": "Géza Maróczy was born",
+      "detail": "The Hungarian grandmaster was a leading player of the early 20th century and a noted theorist of the Maróczy Bind.",
+      "sourceTitle": "Géza Maróczy — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/G%C3%A9za_Mar%C3%B3czy"
+    },
+    {
+      "id": "history-211",
+      "monthDay": "08-10",
+      "year": 1877,
+      "title": "Frank Marshall was born",
+      "detail": "The American grandmaster held the US Championship for 27 years and originated the Marshall Attack.",
+      "sourceTitle": "Frank Marshall (chess player) — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Frank_Marshall_(chess_player)"
+    },
+    {
+      "id": "history-212",
+      "monthDay": "02-22",
+      "year": 1887,
+      "title": "Savielly Tartakower was born",
+      "detail": "The Polish-French grandmaster and elegant writer shaped chess literature with his aphorisms and annotations.",
+      "sourceTitle": "Savielly Tartakower — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Savielly_Tartakower"
+    },
+    {
+      "id": "history-213",
+      "monthDay": "02-05",
+      "year": 1956,
+      "title": "Savielly Tartakower died",
+      "detail": "Tartakower died in Paris at age 68, leaving a legacy as a grandmaster and one of chess's finest correspondents.",
+      "sourceTitle": "Savielly Tartakower — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Savielly_Tartakower"
+    },
+    {
+      "id": "history-214",
+      "monthDay": "11-09",
+      "year": 1944,
+      "title": "Frank Marshall died",
+      "detail": "The former US champion died at age 67 in Jersey City, New Jersey.",
+      "sourceTitle": "Frank Marshall (chess player) — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Frank_Marshall_(chess_player)"
+    },
+    {
+      "id": "history-215",
+      "monthDay": "05-29",
+      "year": 1951,
+      "title": "Géza Maróczy died",
+      "detail": "The Hungarian grandmaster died in Budapest at age 81.",
+      "sourceTitle": "Géza Maróczy — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/G%C3%A9za_Mar%C3%B3czy"
+    },
+    {
+      "id": "history-216",
+      "monthDay": null,
+      "year": 1948,
+      "title": "Botvinnik won the first FIDE World Championship",
+      "detail": "Mikhail Botvinnik won the 1948 match-tournament in The Hague and Moscow after the death of Alexander Alekhine left the title vacant.",
+      "sourceTitle": "World Chess Championship 1948 — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1948"
+    },
+    {
+      "id": "history-217",
+      "monthDay": "12-18",
+      "year": 1946,
+      "title": "Alexander Alekhine died",
+      "detail": "The reigning world champion died in Estoril, Portugal, at age 53, leaving the world title vacant.",
+      "sourceTitle": "Alexander Alekhine — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alexander_Alekhine"
+    },
+    {
+      "id": "history-218",
+      "monthDay": "10-31",
+      "year": 1892,
+      "title": "Alexander Alekhine was born",
+      "detail": "The Russian-French grandmaster, undefeated world champion, was born in Moscow in 1892.",
+      "sourceTitle": "Alexander Alekhine — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Alexander_Alekhine"
+    },
+    {
+      "id": "history-219",
+      "monthDay": null,
+      "year": 2000,
+      "title": "Vladimir Kramnik defeated Garry Kasparov",
+      "detail": "Kramnik beat Kasparov in the London World Championship match, ending Kasparov's 15-year reign as classical world champion.",
+      "sourceTitle": "World Chess Championship 2000 — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_2000"
+    },
+    {
+      "id": "history-220",
+      "monthDay": null,
+      "year": 2007,
+      "title": "Viswanathan Anand won the World Championship",
+      "detail": "Anand won the world championship tournament in Mexico City, becoming the first Indian world champion.",
+      "sourceTitle": "World Chess Championship 2007 — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_2007"
+    },
+    {
+      "id": "history-221",
+      "monthDay": "09-27",
+      "year": 1944,
+      "title": "Vera Menchik died",
+      "detail": "The first Women's World Champion, who had held the title unbeaten for 17 years, was killed in an air raid on London at age 38.",
+      "sourceTitle": "Vera Menchik — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vera_Menchik"
+    },
+    {
+      "id": "history-222",
+      "monthDay": "02-16",
+      "year": 1906,
+      "title": "Vera Menchik was born",
+      "detail": "The British chess player became the first Women's World Champion in 1927 and remained unbeaten for the title for 17 years.",
+      "sourceTitle": "Vera Menchik — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vera_Menchik"
+    },
+    {
+      "id": "history-223",
+      "monthDay": null,
+      "year": 1859,
+      "title": "Paul Morphy retired from chess",
+      "detail": "After his triumphant 1858 tour of Britain and France, Morphy retired from competitive chess at age 22 and returned to his legal career in New Orleans.",
+      "sourceTitle": "Paul Morphy — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Paul_Morphy"
+    },
+    {
+      "id": "history-224",
+      "monthDay": null,
+      "year": 1936,
+      "title": "The Marshall Attack was first played",
+      "detail": "Frank Marshall introduced his pawn-sacrificing system against the Ruy Lopez during his game with Capablanca at the New York tournament.",
+      "sourceTitle": "Marshall Attack — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Marshall_Attack"
+    },
+    {
+      "id": "history-225",
+      "monthDay": null,
+      "year": 1960,
+      "title": "Mikhail Tal became World Champion",
+      "detail": "Tal, aged 23, defeated Mikhail Botvinnik 12.5–8.5 in Moscow to become the eighth world chess champion.",
+      "sourceTitle": "Mikhail Tal — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mikhail_Tal"
+    },
+    {
+      "id": "history-226",
+      "monthDay": null,
+      "year": 1958,
+      "title": "Tal won the Interzonal",
+      "detail": "Mikhail Tal won the Portorož Interzonal in Yugoslavia, beginning his rise to the world championship.",
+      "sourceTitle": "Mikhail Tal — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mikhail_Tal"
+    },
+    {
+      "id": "history-227",
+      "monthDay": null,
+      "year": 1936,
+      "title": "Mikhail Tal was born",
+      "detail": "The Latvian grandmaster, the 'Magician from Riga', was born in Riga and became world champion in 1960.",
+      "sourceTitle": "Mikhail Tal — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mikhail_Tal"
+    },
+    {
+      "id": "history-228",
+      "monthDay": "06-28",
+      "year": 1992,
+      "title": "Mikhail Tal died",
+      "detail": "The eighth world champion died in Moscow at age 55, remembered for his sacrificial attacking style.",
+      "sourceTitle": "Mikhail Tal — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mikhail_Tal"
+    },
+    {
+      "id": "history-229",
+      "monthDay": "03-24",
+      "year": 1921,
+      "title": "Vasily Smyslov was born",
+      "detail": "The Soviet grandmaster, seventh world champion, was born in Moscow in 1921 and was renowned for his harmonious style.",
+      "sourceTitle": "Vasily Smyslov — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Vasily_Smyslov"
+    },
+    {
+      "id": "history-230",
+      "monthDay": "05-05",
+      "year": 1995,
+      "title": "Mikhail Botvinnik died",
+      "detail": "The sixth world champion died in Moscow at age 83, a patriarch of the Soviet chess school.",
+      "sourceTitle": "Mikhail Botvinnik — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Mikhail_Botvinnik"
+    },
+    {
+      "id": "history-231",
+      "monthDay": null,
+      "year": 1851,
+      "title": "The London International Tournament was completed",
+      "detail": "Adolf Anderssen won the first great international tournament, held alongside the Great Exhibition; Howard Staunton finished fourth.",
+      "sourceTitle": "London 1851 chess tournament — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_1851_chess_tournament"
+    },
+    {
+      "id": "history-232",
+      "monthDay": null,
+      "year": 1857,
+      "title": "Paul Morphy won the First American Chess Congress",
+      "detail": "Morphy won the tournament in New York and began his European tour of 1858, where he defeated the leading players of the day.",
+      "sourceTitle": "First American Chess Congress — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/First_American_Chess_Congress"
+    },
+    {
+      "id": "history-233",
+      "monthDay": null,
+      "year": 1858,
+      "title": "Morphy's Paris Opera game",
+      "detail": "During his Paris visit Morphy played the famous Opera game, sacrificing his queen and checkmating in a brilliant combination.",
+      "sourceTitle": "Paul Morphy — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Paul_Morphy"
+    },
+    {
+      "id": "history-234",
+      "monthDay": null,
+      "year": 1883,
+      "title": "Zukertort won the London International",
+      "detail": "Johannes Zukertort won the strongest tournament of its era, ahead of Steinitz, setting up their 1886 world championship match.",
+      "sourceTitle": "London 1883 chess tournament — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/London_1883_chess_tournament"
+    },
+    {
+      "id": "history-235",
+      "monthDay": null,
+      "year": 1904,
+      "title": "The British Chess Federation was founded",
+      "detail": "The BCF was founded in 1904 to govern organised chess in Britain; it was renamed the English Chess Federation in 2012.",
+      "sourceTitle": "English Chess Federation — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/English_Chess_Federation"
+    },
+    {
+      "id": "history-236",
+      "monthDay": null,
+      "year": 1895,
+      "title": "The Hastings Christmas Congress began",
+      "detail": "The first Hastings International Chess Congress drew the world's strongest players, including world champion Lasker, who finished third.",
+      "sourceTitle": "Hastings International Chess Congress — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Hastings_International_Chess_Congress"
+    },
+    {
+      "id": "history-237",
+      "monthDay": null,
+      "year": 1921,
+      "title": "Capablanca became World Champion",
+      "detail": "José Raúl Capablanca defeated Emanuel Lasker 9–5 in Havana, ending Lasker's 27-year reign.",
+      "sourceTitle": "World Chess Championship 1921 — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1921"
+    },
+    {
+      "id": "history-238",
+      "monthDay": null,
+      "year": 1927,
+      "title": "The first Women's World Championship was held",
+      "detail": "Vera Menchik won the inaugural Women's World Championship in London with a score of 10.5/11.",
+      "sourceTitle": "Women's World Chess Championship — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Women%27s_World_Chess_Championship"
+    },
+    {
+      "id": "history-239",
+      "monthDay": null,
+      "year": 1975,
+      "title": "Anatoly Karpov became World Champion",
+      "detail": "FIDE awarded the world championship to Anatoly Karpov in 1975 after Bobby Fischer declined the revised match conditions.",
+      "sourceTitle": "Anatoly Karpov — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Anatoly_Karpov"
+    },
+    {
+      "id": "history-240",
+      "monthDay": null,
+      "year": 1924,
+      "title": "New York hosted a great international tournament",
+      "detail": "The 1924 New York tournament saw Lasker win ahead of Capablanca and Alekhine in one of the strongest fields of the era.",
+      "sourceTitle": "New York 1924 chess tournament — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/New_York_1924_chess_tournament"
+    },
+    {
+      "id": "history-241",
+      "monthDay": null,
+      "year": 1978,
+      "title": "The 1978 Karpov–Korchnoi match set a record length",
+      "detail": "The world championship match in Baguio lasted 32 games, the longest title match in history, before Karpov won 6–5 with 21 draws.",
+      "sourceTitle": "World Chess Championship 1978 — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1978"
+    },
+    {
+      "id": "history-242",
+      "monthDay": null,
+      "year": 1963,
+      "title": "Petrosian became world champion",
+      "detail": "Tigran Petrosian defeated Mikhail Botvinnik in Moscow, beginning his reign as the ninth world champion.",
+      "sourceTitle": "Tigran Petrosian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tigran_Petrosian"
+    },
+    {
+      "id": "history-243",
+      "monthDay": "06-17",
+      "year": 1929,
+      "title": "Tigran Petrosian was born",
+      "detail": "The Armenian grandmaster, master of prophylactic defence, was born in Tiflis (Tbilisi).",
+      "sourceTitle": "Tigran Petrosian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tigran_Petrosian"
+    },
+    {
+      "id": "history-244",
+      "monthDay": "08-13",
+      "year": 1984,
+      "title": "Tigran Petrosian died",
+      "detail": "The ninth world champion died of stomach cancer in Moscow at age 54.",
+      "sourceTitle": "Tigran Petrosian — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Tigran_Petrosian"
+    },
+    {
+      "id": "history-245",
+      "monthDay": null,
+      "year": 1969,
+      "title": "Spassky became world champion",
+      "detail": "Boris Spassky defeated Tigran Petrosian in Moscow to become the tenth world champion.",
+      "sourceTitle": "Boris Spassky — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Boris_Spassky"
+    },
+    {
+      "id": "history-246",
+      "monthDay": "01-30",
+      "year": 1937,
+      "title": "Boris Spassky was born",
+      "detail": "Spassky, the tenth world champion, was born in Leningrad and later emigrated to France.",
+      "sourceTitle": "Boris Spassky — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Boris_Spassky"
+    },
+    {
+      "id": "history-247",
+      "monthDay": null,
+      "year": 1970,
+      "title": "The Match of the Century was held",
+      "detail": "The USSR team defeated the Rest of the World 20.5–19.5 in Belgrade, the most celebrated team match in chess history.",
+      "sourceTitle": "Match of the Century (chess) — Wikipedia",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Match_of_the_Century_(chess)"
     }
   ]
 }

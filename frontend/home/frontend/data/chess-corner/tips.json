@@ -3728,6 +3728,206 @@
     {
       "id": "tip-932",
       "text": "When studying a master game, track one piece from its starting square to its final role and identify which pawn moves made that route possible."
+    },
+    {
+      "id": "tip-933",
+      "text": "Before exchanging pieces, ask what changes structurally: an exchange is not neutral when it leaves a weak pawn or an open king behind."
+    },
+    {
+      "id": "tip-934",
+      "text": "In rook endings with all pawns on one side, the attacking side draws more often than the defending side wins; study the Lucena and Philidor positions by hand."
+    },
+    {
+      "id": "tip-935",
+      "text": "When you see a good move, look for a better one: the first tactical idea is usually known to your opponent as well."
+    },
+    {
+      "id": "tip-936",
+      "text": "Place your pawns preferably on the opposite colour to your bishop, so both remain effective over the long term."
+    },
+    {
+      "id": "tip-937",
+      "text": "If your plan takes three moves to execute, evaluate the opponent's two-move threats before starting it."
+    },
+    {
+      "id": "tip-938",
+      "text": "A knight on the rim is dim, but a knight on the fifth rank supporting a passed pawn can be decisive."
+    },
+    {
+      "id": "tip-939",
+      "text": "Do not open the position when your development lags; castle first or complete development before starting pawn breaks."
+    },
+    {
+      "id": "tip-940",
+      "text": "The side with more space should avoid unnecessary exchanges; the side with less space should welcome them."
+    },
+    {
+      "id": "tip-941",
+      "text": "Every tempo matters in open positions; check whether your move creates a threat that must be answered."
+    },
+    {
+      "id": "tip-942",
+      "text": "Anchor your pieces on squares that enemy pawns cannot attack with tempo, so they stay active."
+    },
+    {
+      "id": "tip-943",
+      "text": "In queenless middlegames, the safer king and better minor piece matter more than a small material edge alone."
+    },
+    {
+      "id": "tip-944",
+      "text": "When ahead in material, simplify but keep enough pieces to create threats; activity matters as much as count."
+    },
+    {
+      "id": "tip-945",
+      "text": "Bishop pairs gain value as the position opens; open long diagonals before committing to a plan."
+    },
+    {
+      "id": "tip-946",
+      "text": "Doubled pawns are not always a weakness; they can control key squares and open a file for a rook."
+    },
+    {
+      "id": "tip-947",
+      "text": "Prepare pawn breaks before they are forced: a prepared break is more dangerous than a reactive one."
+    },
+    {
+      "id": "tip-948",
+      "text": "An outside passed pawn gains value because it distracts the enemy king; keep this in mind when creating passers."
+    },
+    {
+      "id": "tip-949",
+      "text": "When under pressure, make moves that do not weaken your structure while waiting for a mistake to exploit."
+    },
+    {
+      "id": "tip-950",
+      "text": "Analyse losses by category: opening preparation, calculation slip, time pressure, or evaluation error. Fix one category at a time."
+    },
+    {
+      "id": "tip-951",
+      "text": "If a plan needs four accurate moves in a row, look for a two-move alternative that reaches a similar goal."
+    },
+    {
+      "id": "tip-952",
+      "text": "Endgame mastery sharpens middlegame play: knowing the target positions tells you which pieces to keep."
+    },
+    {
+      "id": "tip-953",
+      "text": "In time trouble, scan checks and captures first; forcing moves limit your opponent's options and buy time."
+    },
+    {
+      "id": "tip-954",
+      "text": "A backward pawn is truly weak only when it cannot be defended at a distance; otherwise focus your play elsewhere."
+    },
+    {
+      "id": "tip-955",
+      "text": "Keep your pawn structure flexible in the opening; early commitments restrict your middlegame plans."
+    },
+    {
+      "id": "tip-956",
+      "text": "Opposite-coloured bishops favour the attacker in the middlegame and the defender in the endgame; plan accordingly."
+    },
+    {
+      "id": "tip-957",
+      "text": "When both kings are exposed, count tempi: the side that gains two extra moves usually decides the game."
+    },
+    {
+      "id": "tip-958",
+      "text": "Build a short candidate-move list before calculating deeply; exhaustive search without candidates wastes time."
+    },
+    {
+      "id": "tip-959",
+      "text": "In the opening prefer moves that solve several problems at once: development, central control, and king safety together."
+    },
+    {
+      "id": "tip-960",
+      "text": "A rook on the seventh rank is worth roughly half a pawn in the middlegame and can be decisive in the endgame."
+    },
+    {
+      "id": "tip-961",
+      "text": "Check for stalemate resources when the enemy king has no moves left and few pawns remain before calculating a win."
+    },
+    {
+      "id": "tip-962",
+      "text": "When the enemy king is uncastled, consider a pawn sacrifice to open the centre before the king escapes there."
+    },
+    {
+      "id": "tip-963",
+      "text": "Pin the defender before capturing the target; a pinned piece cannot recapture with tempo."
+    },
+    {
+      "id": "tip-964",
+      "text": "Look for an intermediate move (zwischenzug) when your opponent expects an immediate recapture."
+    },
+    {
+      "id": "tip-965",
+      "text": "In closed positions the side that manoeuvres first gains the advantage; plan piece re-routes two moves ahead."
+    },
+    {
+      "id": "tip-966",
+      "text": "A passed pawn on the sixth rank with a rook behind it is often stronger than a minor piece; evaluate carefully."
+    },
+    {
+      "id": "tip-967",
+      "text": "Even in quiet positions, check whether any pawn move exposes a diagonal or a file toward your king."
+    },
+    {
+      "id": "tip-968",
+      "text": "When the board opens, every move should improve your position while also restricting your opponent's options."
+    },
+    {
+      "id": "tip-969",
+      "text": "Study pawn-structure types such as the Carlsbad and the isolated queen's pawn separately; each has specific plans."
+    },
+    {
+      "id": "tip-970",
+      "text": "Avoid moving the same piece twice in the opening without a clear reason; time is the primary resource early."
+    },
+    {
+      "id": "tip-971",
+      "text": "The initiative can be worth more than a pawn in sharp positions because it restricts counterplay."
+    },
+    {
+      "id": "tip-972",
+      "text": "If no plan comes to mind, improve your worst-placed piece: the most universal advice in quiet positions."
+    },
+    {
+      "id": "tip-973",
+      "text": "When defending, create counterplay even at material cost; passive defence loses against a coordinated attack."
+    },
+    {
+      "id": "tip-974",
+      "text": "Bishops thrive in open positions; knights prefer closed structures with fixed support points."
+    },
+    {
+      "id": "tip-975",
+      "text": "Evaluate more than material: consider piece activity, king safety, pawn structure, and control of key squares."
+    },
+    {
+      "id": "tip-976",
+      "text": "Before trading queens, assess the resulting endgame; a small structural edge may become decisive without queens."
+    },
+    {
+      "id": "tip-977",
+      "text": "Tactics usually require alignment: look for pins, skewers, and discovered attacks when enemy pieces share a line."
+    },
+    {
+      "id": "tip-978",
+      "text": "A knight supported by a pawn on the fifth rank can rival a rook in many closed middlegame structures."
+    },
+    {
+      "id": "tip-979",
+      "text": "Open a file only when your rook can occupy it first; otherwise the opening may benefit your opponent more."
+    },
+    {
+      "id": "tip-980",
+      "text": "In rook endgames place your rook behind the passed pawn rather than in front; the difference decides many games."
+    },
+    {
+      "id": "tip-981",
+      "text": "When pawns stand on both wings, the bishop often outweighs the knight in the endgame; keep it if that is your edge."
+    },
+    {
+      "id": "tip-982",
+      "text": "Do not rush pawn breaks when your pieces are not ready; prepare them with moves that also threaten something."
     }
   ]
 }
