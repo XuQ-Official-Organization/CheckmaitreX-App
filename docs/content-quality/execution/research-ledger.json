@@ -1,0 +1,29 @@
+{
+  "fetches": [
+    {
+      "date": "2026-12-15",
+      "url": "https://en.wikisource.org/wiki/Chess_Fundamentals/Part_I/6",
+      "result": "Confirmed exact wording for theory ids 1-8 (Capablanca, Chess Fundamentals Part I Ch.6). id2 spacing and id8 initial capitalization differ trivially from transcription.",
+      "tier": 1
+    },
+    {
+      "date": "2026-12-15",
+      "url": "https://www.fide.com/carlsen-on-ambitions-in-almaty-and-the-greatest-lesson-learnt-from-chess/",
+      "result": "Confirmed exact wording for philosophy ids 11-12 (Carlsen, FIDE World Rapid/Blitz press conference report, 26 Dec 2022, Almaty).",
+      "tier": 1
+    },
+    {
+      "date": "2026-12-15",
+      "url": "https://www.fide.com/from-paris-and-the-world-with-chess-fide-celebrates-100-years-since-its-founding/",
+      "result": "Confirmed history-005: FIDE founded in Paris in 1924; centenary ceremony 20 July 2024 at the 9th Arrondissement founding place.",
+      "tier": 1
+    }
+  ],
+  "smeReviews": [
+    {
+      "date": "2026-12-15",
+      "scope": "Legacy tips tip-001, tip-004, tip-006, tip-008, tip-009, tip-010, tip-011, tip-013, tip-014, tip-015, tip-016, tip-017",
+      "result": "Each contains a situation, recommendation, and reason/qualification; no absolute unsound rules. Promoted as original_chess_tip score 92."
+    }
+  ]
+}

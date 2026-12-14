@@ -65,11 +65,16 @@
       "detail": "The Fédération Internationale des Échecs was established during the 1924 Summer Olympic period.",
       "sourceTitle": "FIDE — 100 years since its founding",
       "sourceUrl": "https://www.fide.com/from-paris-and-the-world-with-chess-fide-celebrates-100-years-since-its-founding/",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE official centenary report 20 Jul 2024: FIDE founded in Paris in 1924; centenary marked 20 July 2024",
+      "sourceTier": 1,
+      "editorialScore": 94,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 1: founding date/place confirmed against FIDE official centenary report fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-006",

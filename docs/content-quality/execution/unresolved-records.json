@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-15",
+  "totalNeedsResearch": 4211,
+  "queues": {
+    "legacy-quotes": 1163,
+    "legacy-facts": 606,
+    "legacy-tips": 1097,
+    "history-all": 1346
+  },
+  "nextBatches": [
+    "Theory quotes sourced to Chess Fundamentals Part I/7 (Wikisource fetch + exact check).",
+    "Philosophy/competition legacy quotes with chesshistory.com and Wikisource primary URLs (fetch + exact check per record).",
+    "Next SME tip tranche (tip-018 onward handwritten range; reject absolutes lacking qualification).",
+    "Dated history anniversaries (34 remaining) against FIDE/official/federation sources; undated legacy history per-event."
+  ]
+}

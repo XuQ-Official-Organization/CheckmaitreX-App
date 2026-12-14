@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-15",
+  "note": "Per-record reasons are preserved in each record reviewNote field. Counts reconcile with category-inventory.json.",
+  "totalRejected": 8844,
+  "byCategory": {
+    "quotes-template-pattern-exact": 7000,
+    "facts-template-exact": 942,
+    "tips-template-exact-parse": 891,
+    "history": 0
+  },
+  "historyNote": "Combinatorial history records (1,000) are needs_research, not rejected, pending per-event authoritative verification."
+}

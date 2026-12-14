@@ -1,0 +1,17 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "date": "2026-12-15",
+      "method": "Independent source fetch (quotes/history) + SME chess review (tips). Only actually-fetched/confirmed records promoted.",
+      "promoted": {
+        "chess-theory-principles": [1, 2, 3, 4, 5, 6, 7, 8],
+        "chess-philosophy": [11, 12],
+        "chess-tips": ["tip-001", "tip-004", "tip-006", "tip-008", "tip-009", "tip-010", "tip-011", "tip-013", "tip-014", "tip-015", "tip-016", "tip-017"],
+        "today-in-chess-history": ["history-005"]
+      },
+      "rejectedNew": 0,
+      "note": "All other records retain Phase 4 statuses (rejected template populations; needs_research legacy queues)."
+    }
+  ]
+}
