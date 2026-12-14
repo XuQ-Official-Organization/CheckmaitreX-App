@@ -3764,11 +3764,16 @@
       "text": "Each move must be played with one hand only under the over-the-board FIDE Laws of Chess.",
       "sourceTitle": "FIDE Laws of Chess, Article 4.1",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Laws of Chess 2023 Article 4.1: Each move must be played with one hand only (handbook.fide.com E012023 fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 14: confirmed against FIDE Laws handbook fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-255",
@@ -3786,11 +3791,16 @@
       "text": "A draw by agreement is available only after both players have made at least one move, under the standard FIDE Laws.",
       "sourceTitle": "FIDE Laws of Chess, Article 5.2.3",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Laws of Chess 2023 Article 5.2.3: draw agreement ending game provided both players have made at least one move (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 14: confirmed against FIDE Laws handbook fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-257",
@@ -3808,11 +3818,16 @@
       "text": "A resignation loses the game unless the opponent cannot checkmate the resigning player's king by any possible series of legal moves; then the result is a draw.",
       "sourceTitle": "FIDE Laws of Chess, Article 5.1.2",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Laws of Chess 2023 Article 5.1.2: resign loses unless opponent cannot checkmate by any possible series legal moves then draw (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 14: confirmed against FIDE Laws handbook fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-259",
@@ -3830,11 +3845,16 @@
       "text": "Under FIDE's standard over-the-board rules, a player may not use notes, sources of information or advice, or analyse another chessboard during a game (Article 11.3.1).",
       "sourceTitle": "FIDE Laws of Chess, Article 11.3.1",
       "sourceUrl": "https://handbook.fide.com/chapter/E012023",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Laws of Chess 2023 Article 11.3.1: players forbidden use notes sources advice or analyse game on another chessboard (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 14: confirmed against FIDE Laws handbook fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-261",

@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3730,
+  "totalNeedsResearch": 3705,
   "queues": {
-    "legacy-quotes": 1112,
-    "legacy-facts": 411,
-    "legacy-tips": 872,
-    "history-all": 1335
+    "legacy-quotes": 1107,
+    "legacy-facts": 407,
+    "legacy-tips": 859,
+    "history-all": 1332
   },
   "flagged": [
     { "id": "history-198", "issue": "Steinitz birth 05-17 vs Britannica May 14, 1836 conflict." },
@@ -27,12 +27,16 @@
     { "id": "fact-221,222,224,238,239; tip-250,256", "issue": "Subset/near duplicates of published facts 144/145/180/228/227 and tips 242/226 - held." },
     { "id": "fact-232,236; learning/competition 37-48", "issue": "First-major-Philippines and online-rapid loci unfetched; L/C 37-48 Wikiquote Tier 3/generic - pending." },
     { "id": "theory 18,34-42; philosophy 10", "issue": "Spliced/unlocated paraphrase-suspect quotations held quarantined." },
-    { "id": "duplicate records (ledgers Batches 3-13)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "fact-241-253,255,257,259", "issue": "Laws-family duplicates/subsets of published facts - held pending merge-or-retire decisions (Batch 14)." },
+    { "id": "tip-269,271,273,275,277,278,284", "issue": "Near-duplicates of promoted tips 169/172/152/081+105/109/110/251 respectively - held (Batch 14 re-screen)." },
+    { "id": "history-legacy 25,30,32", "issue": "HL25 prudence phrase absent from fetched Psychology text; HL30 Marshall wording variant (extra 'he'); HL32 Wikiquote Tier 3 only - primary loci pending." },
+    { "id": "history-011,012,013,015,016,017,019,020", "issue": "Cross-category duplicates of published facts 137,138,217,218,139,140,141,142 - held pending merge-or-retire decisions." },
+    { "id": "duplicate records (ledgers Batches 3-14)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 241 onward (many timeline duplicates already published; resolve held loci 151/155/173/176/206/232/236).",
-    "Tips 266 onward SME tranche (tip-203/216/235/250/256 held).",
-    "Learning 49 onward / Competition 49 onward primary loci / History-Legacy 25 onward.",
+    "Facts 261 onward Laws family (check duplicates before promoting; resolve held loci 151/155/173/176/206/232/236).",
+    "Tips 286 onward SME tranche (tip-203/216/235/250/256/269/271/273/275/277/278/284 held).",
+    "Learning 49 onward / Competition 49 onward primary loci / History-Legacy 33 onward.",
     "Dated history Tier 1/2 confirmations."
   ]
 }

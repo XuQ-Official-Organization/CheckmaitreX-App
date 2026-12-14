@@ -219,6 +219,27 @@
         { "ids": "learning 37-48, competition 37-48", "reason": "Wikiquote Tier 3 only / generic Wikisource paraphrase-suspects; Competition 48 Tartakower phrase absent from fetched quotations page text." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 14,
+      "date": "2026-12-15",
+      "method": "FIDE Handbook E012023 fetched (laws2023.txt): Art 4.1 (254), 5.2.3 (256), 5.1.2 (258), 11.3.1 (260) exact; Winter Psychology/Pondering/Napier byte-context exact checks HL26-29,31; FIDE History timeline loci history-010/014/018; SME tips 266-285 with near-duplicate screening against published tips.",
+      "promoted": {
+        "chess-history-legacy-quotes": [26, 27, 28, 29, 31],
+        "chess-facts": ["fact-254", "fact-256", "fact-258", "fact-260"],
+        "chess-tips": ["tip-266", "tip-267", "tip-268", "tip-270", "tip-272", "tip-274", "tip-276", "tip-279", "tip-280", "tip-281", "tip-282", "tip-283", "tip-285"],
+        "today-in-chess-history": ["history-010", "history-014", "history-018"]
+      },
+      "heldBack": [
+        { "ids": "fact-241-253,255,257,259", "reason": "Laws-family duplicates/subsets of already-published facts (threefold/fivefold, 50/75-move, stalemate, mate, castling, en passant, promotion, check, touch-move, j'adoube, clock-hand, dead position, scoresheet families)." },
+        { "ids": "tip-269,271,284", "reason": "Near-duplicates of promoted tips 169 (model games), 172 (challenge majority base), 251 (cramped exchanges) respectively." },
+        { "ids": "tip-273,275,277,278", "reason": "Near-duplicates of promoted tips 152 (contest opponent open file), 081/105 (queen endings perpetual check), 109 (bishop vs knight structure), 110 (knight vs bishop outposts) - identified on Batch 14 re-screen, held." },
+        { "id": "history-legacy 25", "reason": "Capablanca 'play with prudence and take no risks' phrase absent from fetched Winter Psychology page text." },
+        { "id": "history-legacy 30", "reason": "Napier Marshall wording variant: record has extra 'he' vs fetched Amenities item 180 ('as to style, has clearly been...') - held pending exact-source decision." },
+        { "id": "history-legacy 32", "reason": "Sir Thomas Arnold quote sourced via Wikiquote Tier 3 only - primary locus pending." },
+        { "ids": "history-011,012,013,015,016,017,019,020", "reason": "Cross-category duplicates of already-published facts 137,138,217,218,139,140,141,142 respectively - held pending merge-or-retire decisions." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

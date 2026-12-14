@@ -175,11 +175,16 @@
       "detail": "International chess leaders began an initiative to create a permanent international chess federation; the effort was interrupted by the First World War.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Chess Museum FIDE History timeline: 1913-1914 British Chess Federation and Russia Germany initiated international federation initiative not realized due WWI onset (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 14: confirmed against FIDE History timeline fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-011",
@@ -231,11 +236,16 @@
       "detail": "The Buenos Aires Olympiad and FIDE Congress became the last pre-war gathering before World War II disrupted international chess.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Chess Museum FIDE History timeline: 1939 Buenos Aires last pre-war FIDE Congress and Olympiad activities suspended WWII outbreak (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 14: confirmed against FIDE History timeline fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-015",
@@ -287,11 +297,16 @@
       "detail": "The first FIDE qualification cycle culminated in the Botvinnik–Bronstein World Championship match.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Chess Museum FIDE History timeline: 1951 Moscow first three-year qualification cycle 1948-1951 concluded Botvinnik-Bronstein match Botvinnik retained (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 14: confirmed against FIDE History timeline fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-019",
