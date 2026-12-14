@@ -351,6 +351,25 @@
         { "ids": "tip-375,377,378,380,381,382,383,384,385,386,387,388,389,390", "reason": "Near-duplicates of promoted tips: 375~142/220 prophylaxis, 377~059 rook ending activation, 378~214 IQP activity, 380~075/027 pawn-storm king safety, 381~151 minor-piece exchange structure, 382~058/226 passed-pawn blockade check, 383~255/033 rook behind passed pawn, 384~282 weak-square occupation, 385~039 automatic recapture, 386~134 forcing exchanges under attack, 387~274/198 queen exchange king activity, 388~005/023 worst-piece improvement, 389~087/297 strongest/resilient reply per candidate, 390~050/171/032 majority passed-pawn support." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 21,
+      "date": "2026-12-15",
+      "method": "FIDE Laws 2023 Arts 4.4.2-4.9, 6.2.2, 6.2.3, 6.3.2, 6.7.2, 6.11.4, 7.5.1 exact facts 361-373/376 (saved laws2023.txt re-verified clause by clause); Museum bios Zhu/Bykova/Chiburdanidze/Polgar (history-071/072/075/076/078); SME tips 391-406 screened against all published tips (11 distinct).",
+      "promoted": {
+        "chess-facts": ["fact-361", "fact-362", "fact-363", "fact-364", "fact-365", "fact-366", "fact-367", "fact-368", "fact-369", "fact-370", "fact-371", "fact-372", "fact-373", "fact-376"],
+        "chess-tips": ["tip-391", "tip-392", "tip-393", "tip-394", "tip-396", "tip-397", "tip-398", "tip-399", "tip-401", "tip-405", "tip-406"],
+        "today-in-chess-history": ["history-071", "history-072", "history-075", "history-076", "history-078"]
+      },
+      "heldBack": [
+        { "id": "fact-374", "reason": "Article 7.2.2 board-transfer rule duplicates published fact-298 (same rule, wording variant) - held duplicate." },
+        { "id": "fact-375", "reason": "Article 7.3 reversed-colours ten-move rule duplicates published fact-299 (same rule, wording variant) - held duplicate." },
+        { "id": "history-073", "reason": "Bykova first woman to regain title in 1958 duplicates published fact-118 - held cross-category." },
+        { "id": "history-074", "reason": "Maia bio supports youngest-at-the-time wording in Pitsunda 1978 (born 1961 in bio header) but explicit age-17 locus absent from fetched Tier 1 text - held pending age locus." },
+        { "id": "history-077", "reason": "Xie ending Maia reign in 1991 as first Chinese champion duplicates published facts 116/126 - held cross-category." },
+        { "ids": "tip-395,400,402,403,404", "reason": "Near-duplicates of promoted tips: 395~217/218 opposite-castling race, 400~198/274 queen-exchange king/endgame check, 402~127/037 candidate-move list, 403~075 kingside pawn storm centre check, 404~059/117 rook-ending activation before pawn advance." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
