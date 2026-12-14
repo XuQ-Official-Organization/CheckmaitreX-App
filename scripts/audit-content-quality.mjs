@@ -24,6 +24,10 @@ import ts from 'typescript'
 
 const VERIFICATION_STATUSES = new Set(['verified', 'needs_research', 'disputed', 'rejected'])
 const PUBLICATION_STATUSES = new Set(['draft', 'under_review', 'approved', 'published', 'quarantined', 'archived'])
+const EDITORIAL_REVIEW_STATUSES = new Set(['not_reviewed', 'in_review', 'approved', 'rejected', 'revision_required'])
+const CONTENT_ORIGINS = new Set(['external_fact', 'historical_record', 'attributed_quote', 'original_editorial', 'original_chess_tip'])
+const FACTUAL_ORIGINS = new Set(['external_fact', 'historical_record', 'attributed_quote'])
+const ORIGINAL_ORIGINS = new Set(['original_editorial', 'original_chess_tip'])
 const NEAR_DUP_THRESHOLD = 0.85
 
 // Known synthetic template families identified in the Phase 1 baseline.
@@ -62,26 +66,34 @@ function skeleton(text) {
 let hardFailed = false
 
 function checkStatusFields(label, record) {
-  const { verificationStatus, publicationStatus, sourceTier, editorialScore } = record
-  if (verificationStatus !== undefined && !VERIFICATION_STATUSES.has(verificationStatus)) {
-    console.error(`✗ ${label}: invalid verificationStatus "${verificationStatus}"`)
-    hardFailed = true
+  const { verificationStatus, publicationStatus, editorialReviewStatus, contentOrigin, evidenceLocator, sourceTier, editorialScore, reviewedBy } = record
+  const fail = (msg) => { console.error(`✗ ${label}: ${msg}`); hardFailed = true }
+  if (verificationStatus !== undefined && !VERIFICATION_STATUSES.has(verificationStatus)) fail(`invalid verificationStatus "${verificationStatus}"`)
+  if (publicationStatus !== undefined && !PUBLICATION_STATUSES.has(publicationStatus)) fail(`invalid publicationStatus "${publicationStatus}"`)
+  if (editorialReviewStatus !== undefined && !EDITORIAL_REVIEW_STATUSES.has(editorialReviewStatus)) fail(`invalid editorialReviewStatus "${editorialReviewStatus}"`)
+  if (contentOrigin !== undefined && !CONTENT_ORIGINS.has(contentOrigin)) fail(`invalid contentOrigin "${contentOrigin}"`)
+  if (sourceTier !== undefined && ![1, 2, 3].includes(sourceTier)) fail(`invalid sourceTier "${sourceTier}"`)
+  if (editorialScore !== undefined && (!Number.isInteger(editorialScore) || editorialScore < 0 || editorialScore > 100)) fail(`impossible editorialScore "${editorialScore}"`)
+  const factual = FACTUAL_ORIGINS.has(contentOrigin)
+  const original = ORIGINAL_ORIGINS.has(contentOrigin)
+  if (verificationStatus === 'verified') {
+    if (!Number.isInteger(editorialScore) || editorialScore < 90) fail('verified record without editorialScore >= 90')
+    if (contentOrigin === undefined) fail('verified record without contentOrigin')
+    if (factual) {
+      if (typeof evidenceLocator !== 'string' || !evidenceLocator.trim()) fail('verified factual record without evidenceLocator')
+      if (sourceTier !== 1 && sourceTier !== 2) fail('verified factual record requires sourceTier 1 or 2 (Tier 3 alone is insufficient)')
+    }
   }
-  if (publicationStatus !== undefined && !PUBLICATION_STATUSES.has(publicationStatus)) {
-    console.error(`✗ ${label}: invalid publicationStatus "${publicationStatus}"`)
-    hardFailed = true
-  }
-  if (sourceTier !== undefined && ![1, 2, 3].includes(sourceTier)) {
-    console.error(`✗ ${label}: invalid sourceTier "${sourceTier}"`)
-    hardFailed = true
-  }
-  if (verificationStatus === 'verified' && editorialScore !== undefined && editorialScore < 90) {
-    console.error(`✗ ${label}: verified record with editorialScore ${editorialScore} < 90`)
-    hardFailed = true
+  if (publicationStatus === 'published') {
+    if (editorialReviewStatus !== 'approved') fail('published record without editorialReviewStatus=approved')
+    if (typeof reviewedBy !== 'string' || !reviewedBy.trim()) fail('published record without reviewedBy attribution')
+    if (!Number.isInteger(editorialScore) || editorialScore < 90) fail('published record without editorialScore >= 90')
+    if (contentOrigin === undefined) fail('published record without contentOrigin')
+    if (factual && verificationStatus !== 'verified') fail('published factual record is not verified')
+    if (original && verificationStatus !== undefined && verificationStatus !== 'verified') fail('published original record carries a non-verified status')
   }
   if (verificationStatus === 'verified' && (publicationStatus === 'quarantined' || publicationStatus === 'archived')) {
-    console.error(`✗ ${label}: verified record is quarantined/archived (contradictory states)`)
-    hardFailed = true
+    fail('verified record is quarantined/archived (contradictory states)')
   }
 }
 
@@ -158,8 +170,12 @@ for (const [category, path, exportName] of quoteFiles) {
     const record = {
       verificationStatus: propertyValue(entry, 'verificationStatus'),
       publicationStatus: propertyValue(entry, 'publicationStatus'),
+      editorialReviewStatus: propertyValue(entry, 'editorialReviewStatus'),
+      contentOrigin: propertyValue(entry, 'contentOrigin'),
+      evidenceLocator: propertyValue(entry, 'evidenceLocator'),
       sourceTier: propertyValue(entry, 'sourceTier'),
       editorialScore: propertyValue(entry, 'editorialScore'),
+      reviewedBy: propertyValue(entry, 'reviewedBy'),
     }
     checkStatusFields(`${category}#${id}`, record)
     if (record.verificationStatus === 'verified' && !propertyValue(entry, 'evidenceLocator')) {

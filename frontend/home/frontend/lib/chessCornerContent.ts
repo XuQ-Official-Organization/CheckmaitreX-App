@@ -4,14 +4,22 @@ import tipsData from '../data/chess-corner/tips.json'
 import { getLocalDateKey, getLocalDayNumber } from './dailyDate'
 import {
   publishableSubset,
+  type ContentOrigin,
+  type EditorialReviewStatus,
   type PublicationStatus,
   type SourceTier,
   type VerificationStatus,
 } from './contentPublication'
 
-export type { PublicationStatus, SourceTier, VerificationStatus }
+export type {
+  ContentOrigin,
+  EditorialReviewStatus,
+  PublicationStatus,
+  SourceTier,
+  VerificationStatus,
+}
 
-/** Additive provenance fields shared by Chess Corner records. Denotes review state only; absent = legacy unmarked. */
+/** Additive provenance fields shared by Chess Corner records. The fail-closed gate requires them for publication; absent = not publishable. */
 export type ContentProvenanceFields = {
   verificationStatus?: VerificationStatus
   publicationStatus?: PublicationStatus
@@ -19,6 +27,10 @@ export type ContentProvenanceFields = {
   sourceTier?: SourceTier
   editorialScore?: number
   lastVerifiedAt?: string
+  contentOrigin?: ContentOrigin
+  editorialReviewStatus?: EditorialReviewStatus
+  reviewedBy?: string
+  reviewNote?: string
 }
 
 export type ChessCornerFact = {
@@ -50,9 +62,9 @@ const tips = tipsData as ContentFile<ChessCornerTip>
 const history = historyData as ContentFile<ChessHistoryEvent>
 
 /**
- * Publication gate (Phase 3): selectors only ever see publishable records.
- * `publishableSubset` falls back to the full library if filtering would
- * empty it, so daily rotation can never crash or go blank.
+ * Publication gate (fail-closed): selectors only ever see publishable
+ * records. An empty eligible library yields a safe empty state (nulls)
+ * rendered by the UI — the unfiltered library is NEVER used as a fallback.
  */
 const publishableFacts = publishableSubset(facts.items)
 const publishableTips = publishableSubset(tips.items)
@@ -68,6 +80,15 @@ export function getDailyChessCornerContent(date = new Date()) {
   const dayNumber = getLocalDayNumber(date)
   const monthDay = getLocalDateKey(date).slice(5)
   const historyCycleLength = publishableHistory.length
+  if (historyCycleLength === 0) {
+    return {
+      dateKey: getLocalDateKey(date),
+      fact: publishableFacts.length ? selectByDay(publishableFacts, dayNumber) : null,
+      tip: publishableTips.length ? selectByDay(publishableTips, dayNumber, 3) : null,
+      history: null,
+      historyIsExactDate: false,
+    }
+  }
   const historyCycleStart = Math.floor(dayNumber / historyCycleLength) * historyCycleLength
   const historyCycleSlot = dayNumber - historyCycleStart
   const historyOrder = publishableHistory.map((_, index) =>
@@ -99,8 +120,8 @@ export function getDailyChessCornerContent(date = new Date()) {
 
   return {
     dateKey: getLocalDateKey(date),
-    fact: selectByDay(publishableFacts, dayNumber),
-    tip: selectByDay(publishableTips, dayNumber, 3),
+    fact: publishableFacts.length ? selectByDay(publishableFacts, dayNumber) : null,
+    tip: publishableTips.length ? selectByDay(publishableTips, dayNumber, 3) : null,
     history: historyEvent,
     historyIsExactDate,
   }

@@ -66,10 +66,16 @@ for (const [category, path, exportName] of files) {
     const publicationStatus = propertyValue(entry, 'publicationStatus')
     const VALID_PUBLICATION = [undefined, 'draft', 'under_review', 'approved', 'published', 'quarantined', 'archived']
     const editorialScore = propertyValue(entry, 'editorialScore')
+    const evidenceLocator = propertyValue(entry, 'evidenceLocator')
+    const contentOrigin = propertyValue(entry, 'contentOrigin')
+    const VALID_ORIGINS = [undefined, 'external_fact', 'historical_record', 'attributed_quote', 'original_editorial', 'original_chess_tip']
     if (!Number.isInteger(id) || !quote?.trim() || !author?.trim() ||
         entryCategory !== category || !source?.trim() || !sourceUrl?.trim() ||
         !VALID_STATUSES.includes(status) || !VALID_PUBLICATION.includes(publicationStatus) ||
-        (status === 'verified' && editorialScore !== undefined && editorialScore < 90)) {
+        !VALID_ORIGINS.includes(contentOrigin) ||
+        (status === 'verified' && contentOrigin !== 'original_editorial' && contentOrigin !== 'original_chess_tip' && !evidenceLocator?.trim()) ||
+        (status === 'verified' && (editorialScore === undefined || editorialScore < 90)) ||
+        (status === 'verified' && (publicationStatus === 'quarantined' || publicationStatus === 'archived'))) {
       console.error(`✗ ${category}[${index}]: missing/invalid required field or category mismatch`)
       failed = true
     }

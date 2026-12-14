@@ -988,9 +988,13 @@ function RatingIcon({ name }: { name: string }) {
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Fact</h3>
-                <p>{chessCornerContent.fact.text}</p>
+                <p>{chessCornerContent.fact ? chessCornerContent.fact.text : 'This card is undergoing editorial verification and will return once reviewed content is available.'}</p>
               </div>
-              <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>
+              {chessCornerContent.fact ? (
+                <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>
+              ) : (
+                <span className="cx-corner-card-footnote">Editorial verification in progress</span>
+              )}
             </article>
 
             <article className="cx-corner-card cx-corner-history" role="group" aria-roledescription="slide" aria-label="Slide 4 of 5: Today in Chess">
@@ -999,12 +1003,22 @@ function RatingIcon({ name }: { name: string }) {
                 <CalendarDays size={22} aria-hidden="true" />
               </div>
               <div className="cx-corner-card-copy">
-                <span className="cx-corner-year">{chessCornerContent.history.year}</span>
+                {chessCornerContent.history ? <span className="cx-corner-year">{chessCornerContent.history.year}</span> : null}
                 <h3>Today in Chess</h3>
-                <strong>{chessCornerContent.history.title}</strong>
-                <p>{chessCornerContent.history.detail}</p>
+                {chessCornerContent.history ? (
+                  <>
+                    <strong>{chessCornerContent.history.title}</strong>
+                    <p>{chessCornerContent.history.detail}</p>
+                  </>
+                ) : (
+                  <p>This card is undergoing editorial verification and will return once reviewed content is available.</p>
+                )}
               </div>
-              <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>
+              {chessCornerContent.history ? (
+                <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>
+              ) : (
+                <span className="cx-corner-card-footnote">Editorial verification in progress</span>
+              )}
             </article>
 
             <article className="cx-corner-card cx-corner-tip" role="group" aria-roledescription="slide" aria-label="Slide 5 of 5: Chess Tip of the Day">
@@ -1014,7 +1028,7 @@ function RatingIcon({ name }: { name: string }) {
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Tip of the Day</h3>
-                <p>{chessCornerContent.tip.text}</p>
+                <p>{chessCornerContent.tip ? chessCornerContent.tip.text : 'This card is undergoing editorial verification and will return once reviewed content is available.'}</p>
               </div>
               <span className="cx-corner-card-footnote">Small habits. Stronger decisions.</span>
             </article>
