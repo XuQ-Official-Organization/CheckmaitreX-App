@@ -1,10 +1,10 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3854,
+  "totalNeedsResearch": 3810,
   "queues": {
-    "legacy-quotes": 1132,
-    "legacy-facts": 459,
-    "legacy-tips": 928,
+    "legacy-quotes": 1127,
+    "legacy-facts": 439,
+    "legacy-tips": 909,
     "history-all": 1335
   },
   "flagged": [
@@ -18,13 +18,16 @@
     { "id": "fact-176", "issue": "Spassky thirteen-medal scope ambiguous in bio (Soviet appearances vs France) - pending clarification." },
     { "id": "tip-203", "issue": "Weak colour-complex bishop-exchange advice wording ambiguous - editorial clarification pending." },
     { "id": "learning 1,2,3,5,6 + competition 1,3,7,9", "issue": "Phrases absent from fetched cited Winter pages; primary book/magazine loci pending." },
+    { "id": "tip-216", "issue": "Near-duplicate of tip-214 (IQP holder activity/break) - held." },
+    { "id": "history-legacy 1,2", "issue": "Franklin opening wording mismatch (extra 'the') vs Wikisource djvu/187 - held." },
+    { "id": "learning 15,17,18-24; competition 13-24 (exc. promoted); HL 3,4,6,8", "issue": "Unfetched/absent phrases or Wikiquote Tier 3 only - primary loci pending." },
     { "id": "theory 18,34-42; philosophy 10", "issue": "Spliced/unlocated paraphrase-suspect quotations held quarantined." },
-    { "id": "duplicate records (ledgers Batches 3-10)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "duplicate records (ledgers Batches 3-11)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 181 onward (museum bios continue; resolve fact-151/155/173/176 loci).",
-    "Tips 206 onward SME tranche (tip-203 wording held).",
-    "Learning/Competition/History-Legacy quote further tranches via primary loci.",
+    "Facts 201 onward (museum bios continue; resolve fact-151/155/173/176 loci).",
+    "Tips 226 onward SME tranche (tip-203 wording, tip-216 near-duplicate held).",
+    "Learning 25 onward / Competition primary loci / History-Legacy 9 onward.",
     "Dated history Tier 1/2 confirmations."
   ]
 }

@@ -163,6 +163,25 @@
         { "ids": "competition 1,3,7,9 Penn/Boden; 4,10 Alekhine PDF unfetched; 2,5,12 duplicates", "reason": "Penn/Boden phrases absent from fetched advice/winter145 texts; Alekhine PDF text not extracted; 2/5/12 are excerpt/duplicate copies of promoted 8/11/6." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 11,
+      "date": "2026-12-15",
+      "method": "FIDE Museum bios fetched (anand, steinitz, lasker; saved euwe/capablanca/alekhin); kasparov.com HBR interview; chess.com Naroditsky article; Winter whenyousee/winter58/english/mackenzie/bird/napier/advice/pillsbury1/quotations checks; Wikisource Franklin djvu/187-189 REST; SME tips 206-225.",
+      "promoted": {
+        "chess-learning-mastery": [13, 14, 16],
+        "chess-history-legacy-quotes": [5, 7],
+        "chess-facts": ["fact-181", "fact-182", "fact-183", "fact-184", "fact-185", "fact-186", "fact-187", "fact-188", "fact-189", "fact-190", "fact-191", "fact-192", "fact-193", "fact-194", "fact-195", "fact-196", "fact-197", "fact-198", "fact-199", "fact-200"],
+        "chess-tips": ["tip-206", "tip-207", "tip-208", "tip-209", "tip-210", "tip-211", "tip-212", "tip-213", "tip-214", "tip-215", "tip-217", "tip-218", "tip-219", "tip-220", "tip-221", "tip-222", "tip-223", "tip-224", "tip-225"]
+      },
+      "heldBack": [
+        { "id": "tip-216", "reason": "Near-duplicate semantic content of promoted tip-214 (IQP holder space/activity/central break)." },
+        { "ids": "learning 15,17; 18-24", "reason": "Ashley article text not obtained in fetched page shell; Tarrasch phrase absent from fetched napier page; 18-24 Wikiquote Tier 3 only." },
+        { "ids": "competition 13,14; 15-24", "reason": "Penn/Pillsbury phrases absent from fetched advice/pillsbury1 texts; 15-24 Wikiquote Tier 3 only." },
+        { "ids": "history-legacy 1,2", "reason": "Record wording adds 'the' before 'most universal' vs Wikisource djvu/187 opening text (long-s normalized) - exact-wording mismatch, held." },
+        { "ids": "history-legacy 3,4,6,8", "reason": "Damiano/Byron/Blackburne/Bird phrases absent from fetched whenyousee/quotations/english/bird texts - primary loci pending." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
