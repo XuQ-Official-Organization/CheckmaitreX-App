@@ -295,6 +295,25 @@
         { "id": "history-044", "reason": "Euwe 1935 champion/comeback supported by Euwe bio, but detail score 15.5-14.5 not in fetched bio - held pending score locus." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 18,
+      "date": "2026-12-15",
+      "method": "FIDE Handbook E012023 Arts 11.4-12.9.6 exact facts 315-326; timeline unofficial Paris 1924 Czechoslovakia (fact-329) + Fischer Random Wesley So (history-049); OlimpBase 30th Manila 1992 standings Russia 1st (history-048 Tier2); SME tips 345-359 screened (10 distinct, 5 near-duplicates held). FIDE centenary article re-fetched - fifteen count not located.",
+      "promoted": {
+        "chess-facts": ["fact-315", "fact-316", "fact-317", "fact-318", "fact-319", "fact-320", "fact-321", "fact-322", "fact-323", "fact-324", "fact-325", "fact-326", "fact-329"],
+        "chess-tips": ["tip-348", "tip-349", "tip-350", "tip-351", "tip-354", "tip-355", "tip-356", "tip-357", "tip-358", "tip-359"],
+        "today-in-chess-history": ["history-048", "history-049"]
+      },
+      "heldBack": [
+        { "id": "fact-327", "reason": "FIDE founding Paris 20 July 1924 duplicate core of published history-005 - held cross-category." },
+        { "id": "fact-328", "reason": "'Fifteen delegates signed proclamation act' count not located in re-fetched FIDE centenary article (replica signing at 2024 centenary only) - held pending locus." },
+        { "ids": "tip-345,346,347,352,353", "reason": "Near-duplicates of promoted tips 312/117 (rook-ending king/rook activity), 117 (rook checks from side), 064 (post-exchange reassessment), 172 (challenge majority base), 296/280 family (pawn-break readiness)." },
+        { "ids": "history-047,050,052,053", "reason": "Cross-category duplicates of published facts 231 (Hungary women Thessaloniki 1988), 234/235 (Online Olympiad Russia-India), 237 (Chennai 186), 138 (Menchik inaugural 1927) - held." },
+        { "id": "history-051", "reason": "Online Olympiad rapid time-control locus pending (same held locus as fact-236) - held." },
+        { "id": "history-054", "reason": "Menchik bio notable-game caption supports 1937 championship match, but detail clause 'before match format became predominant in 1950s' not located in fetched bio - held." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

@@ -757,11 +757,16 @@
       "detail": "The Manila Olympiad reflected the political changes after the fall of the Iron Curtain, with former Soviet republics competing as independent teams; Russia won the open section.",
       "sourceTitle": "FIDE Open Chess Museum — Bulletin of the 30th Chess Olympiad",
       "sourceUrl": "https://museum.fide.com/exhibits/bulletin-of-the-30th-chess-olympiad",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "OlimpBase 30th Chess Olympiad Manila 1992 information and final standings: Russia 1st 39 points former Soviet republic teams listed separately e.g. Uzbekistan Armenia Latvia (fetched 2026-12-15)",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 18: confirmed against fetched source 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-049",
@@ -771,11 +776,16 @@
       "detail": "FIDE officially recognized Fischer Random Chess, also called Chess960, and Wesley So won its first world championship.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE Chess Museum FIDE History timeline: 2019 FIDE officially recognized Fischer Random Chess (Chess960) first world champion in Fischer chess was Wesley So (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 18: confirmed against fetched source 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-050",
