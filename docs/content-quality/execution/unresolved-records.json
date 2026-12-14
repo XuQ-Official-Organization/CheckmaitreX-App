@@ -1,24 +1,24 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 4048,
+  "totalNeedsResearch": 4015,
   "queues": {
-    "legacy-quotes": 1151,
-    "legacy-facts": 546,
-    "legacy-tips": 1016,
+    "legacy-quotes": 1146,
+    "legacy-facts": 532,
+    "legacy-tips": 1002,
     "history-all": 1335
   },
   "flagged": [
-    { "id": "history-198", "issue": "Steinitz birth monthDay 05-17 in record vs Britannica May 14, 1836. Reconcile before correction/promotion." },
-    { "id": "history-003", "issue": "Morphy birth: ANB HTTP 403; Britannica slug 404. Verify via alternate Tier 1/2 source." },
-    { "id": "chessTheoryPrinciples id 18", "issue": "Spliced Capablanca quotation (II.13, sentences from different paragraphs). Keep quarantined." },
-    { "id": "chessTheoryPrinciples ids 34-37", "issue": "Phrases absent from cited Part I/6 Wikisource text (REST fetched). Likely paraphrases; do not publish as Capablanca quotations without locus." },
-    { "id": "near-duplicate facts/tips (ledgers Batches 3-5)", "issue": "Mathematically valid but duplicative claims held quarantined pending editorial merge-or-retire decisions." },
-    { "id": "history-205", "issue": "Deep Blue May 11, 1997 exact day unconfirmed (IBM page: May 1997 only)." }
+    { "id": "history-198", "issue": "Steinitz birth 05-17 vs Britannica May 14, 1836 conflict." },
+    { "id": "history-003", "issue": "Morphy birth Tier 1/2 confirmation pending (ANB 403; Britannica 404)." },
+    { "id": "history-205", "issue": "Deep Blue May 11, 1997 exact day unconfirmed (IBM: May 1997 only)." },
+    { "id": "fact-085", "issue": "Mazatlan 1988 first rapid championship: locus not in fetched FIDE Museum homepage list." },
+    { "id": "theory 18,34-42; philosophy 10", "issue": "Spliced/unlocated paraphrase-suspect quotations held quarantined." },
+    { "id": "philosophy 6,8,9 + near-duplicate facts/tips ledgers", "issue": "Duplicates of published records held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 081 onward: inspect sourceTitles (post-Laws tranches need per-claim Tier 1/2 fetch).",
-    "Tips 106 onward SME tranche.",
-    "Theory 32 (Fischer 1961 American Chess Quarterly primary), 33 (proverb lexicography), other categories' Wikisource/FIDE/chesshistory primaries.",
-    "Dated history Tier 1/2 confirmations (Britannica/FIDE/OlimpBase patterns)."
+    "Facts 101 onward (FIDE Museum list continues + Laws).",
+    "Tips 126 onward SME tranche.",
+    "Strategy/psychology/learning/competition/history-legacy quote categories: Wikisource REST + chesshistory fetches per record.",
+    "Dated history Tier 1/2 confirmations."
   ]
 }

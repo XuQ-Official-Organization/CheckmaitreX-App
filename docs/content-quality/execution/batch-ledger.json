@@ -78,6 +78,25 @@
         { "ids": "theory 32,33,34,35,36,37", "reason": "32 Tier-3 Wikiquote only; 33 proverb needs lexicographic source; 34-37 phrases absent from cited Chess Fundamentals Part I/6 REST text - unlocated/likely paraphrase." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 6,
+      "date": "2026-12-15",
+      "method": "Cambridge UP Franklin text; Winter chesshistory lasker1/tarrasch/quotations; Wikisource REST Table-Talk djvu210; FIDE Museum homepage 50-facts; FIDE Laws; SME tips.",
+      "promoted": {
+        "chess-philosophy": [1, 3, 4, 5, 7],
+        "chess-facts": ["fact-081", "fact-082", "fact-083", "fact-084", "fact-086", "fact-087", "fact-088", "fact-089", "fact-090", "fact-091", "fact-096", "fact-097", "fact-098", "fact-100"],
+        "chess-tips": ["tip-107", "tip-108", "tip-109", "tip-110", "tip-111", "tip-113", "tip-117", "tip-118", "tip-120", "tip-121", "tip-122", "tip-123", "tip-124", "tip-125"]
+      },
+      "heldBack": [
+        { "ids": "philosophy 6,8,9", "reason": "Exact duplicates of promoted philosophy 1,3,4." },
+        { "id": "philosophy 10", "reason": "Pratt longer variant phrase absent from Winter quotations page; unconfirmed." },
+        { "id": "fact-085", "reason": "Mazatlan 1988 rapid claim not found in fetched FIDE Museum homepage facts list." },
+        { "ids": "fact-092,093,094,095,099", "reason": "Near-duplicates/corollaries of published facts." },
+        { "ids": "tip-106,112,114,115,116,119", "reason": "Near-duplicates of published tips." },
+        { "ids": "theory 38-44", "reason": "Generic-source Capablanca paraphrase-suspects (38-42) and Tier-3 Wikiquote (43-44); no locus fetched." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
