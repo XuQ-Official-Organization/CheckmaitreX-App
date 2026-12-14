@@ -1,24 +1,24 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3973,
+  "totalNeedsResearch": 3932,
   "queues": {
-    "legacy-quotes": 1141,
-    "legacy-facts": 512,
-    "legacy-tips": 985,
+    "legacy-quotes": 1136,
+    "legacy-facts": 494,
+    "legacy-tips": 967,
     "history-all": 1335
   },
   "flagged": [
     { "id": "history-198", "issue": "Steinitz birth 05-17 vs Britannica May 14, 1836 conflict." },
     { "id": "history-003", "issue": "Morphy birth Tier 1/2 confirmation pending." },
-    { "id": "history-205", "issue": "Deep Blue May 11, 1997 exact day unconfirmed (IBM: May 1997)." },
-    { "id": "fact-085", "issue": "Mazatlan 1988 rapid championship locus not found in fetched museum texts." },
+    { "id": "history-205", "issue": "Deep Blue May 11, 1997 exact day unconfirmed." },
+    { "id": "fact-085", "issue": "Mazatlan 1988 rapid championship locus pending." },
     { "id": "theory 18,34-42; philosophy 10", "issue": "Spliced/unlocated paraphrase-suspect quotations held quarantined." },
-    { "id": "duplicate records (ledgers Batches 3-7)", "issue": "Near-duplicates and cross-category duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "duplicate records (ledgers Batches 3-8)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 121 onward (museum champion bios men/women continue).",
-    "Tips 146 onward SME tranche.",
-    "Psychology/learning/competition/history-legacy quote first tranches via Wikisource REST/chesshistory.",
+    "Facts 141 onward (museum bios/timeline continue).",
+    "Tips 166 onward SME tranche.",
+    "Learning/Competition/History-Legacy quote first tranches.",
     "Dated history Tier 1/2 confirmations."
   ]
 }

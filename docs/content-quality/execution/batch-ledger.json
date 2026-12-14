@@ -113,6 +113,22 @@
         { "ids": "tip-126,128,145", "reason": "Near-duplicates of published tips." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 8,
+      "date": "2026-12-15",
+      "method": "FIDE Museum bios (vera-menchik, zhu-chen fetched; others saved) + /fide-history timeline (facts 121-134,137-140); chesshistory Winter purdy/pondering/napier/psychology/pillsbury1 (psychology 1-5); SME tips (18).",
+      "promoted": {
+        "chess-psychology-mindset": [1, 2, 3, 4, 5],
+        "chess-facts": ["fact-121", "fact-122", "fact-123", "fact-124", "fact-125", "fact-126", "fact-127", "fact-128", "fact-129", "fact-130", "fact-131", "fact-132", "fact-133", "fact-134", "fact-137", "fact-138", "fact-139", "fact-140"],
+        "chess-tips": ["tip-146", "tip-147", "tip-148", "tip-150", "tip-151", "tip-152", "tip-153", "tip-154", "tip-155", "tip-156", "tip-157", "tip-158", "tip-159", "tip-160", "tip-162", "tip-163", "tip-164", "tip-165"]
+      },
+      "heldBack": [
+        { "ids": "fact-135,136", "reason": "Duplicates of published facts 105 and 124 respectively." },
+        { "ids": "tip-149,161", "reason": "Near-duplicates of published tips (earliest-decision review; knight-outpost challenge)." },
+        { "ids": "psychology 6-10", "reason": "Exact duplicate legacy copies of promoted psychology 1-5." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

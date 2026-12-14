@@ -1,16 +1,16 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-7",
-  "completedBatches": [1, 2, 3, 4, 5, 6, 7],
-  "publishedTotal": 272,
+  "checkpoint": "phase4b-batch-8",
+  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8],
+  "publishedTotal": 313,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 8: facts 121 onward (FIDE Museum champion bios continue: men champions pages + women champions pages at museum.fide.com/champions/<slug>); tips 146 onward SME tranche; psychology/learning/competition/history-legacy quote categories first tranches (Wikisource REST + chesshistory exact-check, one of each duplicate pair); dated history Tier 1/2. Resume from this checkpoint; do not fabricate.",
+  "nextAction": "Batch 9: facts 141 onward (museum men/women champion bios + fide-history timeline continue); tips 166 onward SME tranche; Learning & Mastery + Competition & Sportsmanship first quote tranches (Wikisource REST/chesshistory exact-check, one of each duplicate pair); dated history Tier 1/2. Resume from checkpoint only; no fabricated shortcuts.",
   "blockers": [
-    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,973 remain; new authoring needed beyond queue clearance); do not fabricate shortcuts.",
-    "history-198 Steinitz birth conflict (05-17 vs Britannica May 14 1836); history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
-    "Theory 18 spliced, 34-42 unlocated paraphrase-suspects; philosophy 10 unconfirmed variant; cross-category duplicate quotes held (strategy 2,4,7).",
-    "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner (recommend close as superseded)."
+    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,932 remain; new authoring needed beyond queue clearance).",
+    "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed; fact-085 Mazatlan locus pending.",
+    "Theory 18 spliced; theory 34-42 unlocated paraphrase-suspects; duplicate records held pending editorial merge-or-retire.",
+    "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."
   ]
 }
