@@ -34,3 +34,6 @@ jobs:
 
       - name: Run content validation, selector tests, TypeScript, and Vite build
         run: npm run build
+
+      - name: Report content coverage against the 1,500 per-category target
+        run: npm run report:content
