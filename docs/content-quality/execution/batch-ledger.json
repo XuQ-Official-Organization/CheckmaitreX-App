@@ -182,6 +182,25 @@
         { "ids": "history-legacy 3,4,6,8", "reason": "Damiano/Byron/Blackburne/Bird phrases absent from fetched whenyousee/quotations/english/bird texts - primary loci pending." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 12,
+      "date": "2026-12-15",
+      "method": "Saved FIDE bios (euwe/lasker/capablanca/smyslov/petrosian/steinitz) + Museum 50-facts + FIDE History timeline loci for facts 201-220; Winter pondering page byte-context exact checks HL10-16; SME tips 226-245.",
+      "promoted": {
+        "chess-history-legacy-quotes": [10, 11, 12, 13, 14, 15, 16],
+        "chess-facts": ["fact-201", "fact-202", "fact-203", "fact-204", "fact-205", "fact-207", "fact-208", "fact-213", "fact-214", "fact-215", "fact-216", "fact-217", "fact-218", "fact-219", "fact-220"],
+        "chess-tips": ["tip-226", "tip-227", "tip-228", "tip-229", "tip-230", "tip-231", "tip-232", "tip-233", "tip-234", "tip-236", "tip-237", "tip-238", "tip-239", "tip-240", "tip-241", "tip-242", "tip-243", "tip-244", "tip-245"]
+      },
+      "heldBack": [
+        { "id": "fact-206", "reason": "Spassky 69pts/94 games tied in bio to Soviet appearances before France move (cf fact-176) - total-Olympiad scope ambiguous, held." },
+        { "ids": "fact-209,210,211", "reason": "Subset duplicates of published facts 188,152,150 respectively." },
+        { "id": "fact-212", "reason": "Duplicate of held fact-151 (Gareyev simultaneous locus pending)." },
+        { "id": "tip-235", "reason": "Near-duplicate of promoted tip-196 (zwischenzug between captures/recapture)." },
+        { "id": "history-legacy 9", "reason": "Tartakower quote appears as image (tartakowerquote.jpg) on Winter quotations page; English text not OCR/primary-verified - held." },
+        { "ids": "learning 25-36, competition 25-36", "reason": "Wikiquote Tier 3 only or generic Wikisource citations with phrases absent from checked texts - primary loci pending." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

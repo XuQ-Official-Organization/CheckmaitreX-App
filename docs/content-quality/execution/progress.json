@@ -1,14 +1,14 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-11",
-  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
-  "publishedTotal": 435,
+  "checkpoint": "phase4b-batch-12",
+  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "publishedTotal": 476,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 12: facts 201 onward (museum bios continue; held fact-151/155/173/176 loci still pending); tips 226 onward SME tranche (tip-203 wording, tip-216 near-duplicate held); Learning 25 onward + Competition primary loci (Wikiquote-only ids held Tier 3); History-Legacy 9 onward; dated history Tier 1/2. Resume from checkpoint only; no fabricated shortcuts.",
+  "nextAction": "Batch 13: facts 221 onward (museum 50-facts/timeline continue; held fact-151/155/173/176/206 loci pending); tips 246 onward SME tranche (tip-203 wording, tip-216/235 near-duplicates held); Learning 37 onward / Competition 37 onward primary loci (25-36 Wikiquote/generic held); History-Legacy 17 onward; dated history Tier 1/2. Resume from checkpoint only; no fabricated shortcuts.",
   "blockers": [
-    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,810 remain; new authoring needed beyond queue clearance).",
+    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,769 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed; fact-085 Mazatlan locus pending.",
     "Theory 18 spliced; theory 34-42 unlocated paraphrase-suspects; duplicate records held pending editorial merge-or-retire.",
     "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."
