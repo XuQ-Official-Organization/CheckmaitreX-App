@@ -10,9 +10,9 @@
     "chess-competition-sportsmanship": { "total": 1164, "rejected": 1000, "needsResearch": 160, "published": 4, "gapToTarget": 1996 },
     "chess-theory-principles": { "total": 1181, "rejected": 1000, "needsResearch": 151, "published": 30, "gapToTarget": 1970 },
     "chess-history-legacy-quotes": { "total": 1181, "rejected": 1000, "needsResearch": 159, "published": 22, "gapToTarget": 1978 },
-    "chess-facts": { "total": 1548, "rejected": 942, "needsResearch": 386, "published": 220, "gapToTarget": 1780 },
-    "chess-tips": { "total": 2000, "rejected": 891, "needsResearch": 835, "published": 274, "gapToTarget": 1726 },
-    "today-in-chess-history": { "total": 1347, "rejected": 0, "needsResearch": 1329, "published": 18, "gapToTarget": 1982 }
+    "chess-facts": { "total": 1548, "rejected": 942, "needsResearch": 372, "published": 234, "gapToTarget": 1766 },
+    "chess-tips": { "total": 2000, "rejected": 891, "needsResearch": 831, "published": 278, "gapToTarget": 1722 },
+    "today-in-chess-history": { "total": 1347, "rejected": 0, "needsResearch": 1325, "published": 22, "gapToTarget": 1978 }
   },
-  "totals": { "records": 13078, "rejected": 8833, "needsResearch": 3656, "published": 589 }
+  "totals": { "records": 13078, "rejected": 8833, "needsResearch": 3634, "published": 611 }
 }

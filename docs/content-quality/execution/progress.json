@@ -1,14 +1,14 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-16",
-  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
-  "publishedTotal": 589,
+  "checkpoint": "phase4b-batch-17",
+  "completedBatches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  "publishedTotal": 611,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 17: facts 300 onward Laws family (check duplicates before promoting; held fact-151/155/173/176/206/232/236 loci pending - fact-085 Mazatlan locus resolved Batch 16); tips 330 onward SME tranche (many near-duplicates held - see unresolved ledger); Learning 50 onward / Competition 50 onward primary loci (37-48 Wikiquote/generic held); History-Legacy 33 onward all Wikiquote Tier 3 held pending primary loci; dated history 039 onward Tier 1/2 (030-034 cross-category duplicates held, 037 medal claim pending). Resume from checkpoint only; no fabricated shortcuts.",
+  "nextAction": "Batch 18: facts 315 onward Laws/App family (check duplicates before promoting; held fact-151/155/173/176/206/232/236 loci pending); tips 345 onward SME tranche (many near-duplicates held - see unresolved ledger); Learning 50 onward / Competition 50 onward primary loci (37-48 Wikiquote/generic held); History-Legacy 33 onward all Wikiquote Tier 3 held pending primary loci; dated history 047 onward Tier 1/2 (039 48-games, 042 Astana, 044 Euwe score loci pending). Resume from checkpoint only; no fabricated shortcuts.",
   "blockers": [
-    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,656 remain; new authoring needed beyond queue clearance).",
+    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,634 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
     "Theory 18 spliced; theory 34-42 unlocated paraphrase-suspects; duplicate records held pending editorial merge-or-retire.",
     "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."

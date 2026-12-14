@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-12-15",
-  "totalNeedsResearch": 3656,
+  "totalNeedsResearch": 3634,
   "queues": {
     "legacy-quotes": 1106,
-    "legacy-facts": 386,
-    "legacy-tips": 835,
-    "history-all": 1329
+    "legacy-facts": 372,
+    "legacy-tips": 831,
+    "history-all": 1325
   },
   "flagged": [
     { "id": "history-198", "issue": "Steinitz birth 05-17 vs Britannica May 14, 1836 conflict." },
@@ -38,12 +38,15 @@
     { "id": "fact-286,288", "issue": "Duplicates of published facts 258 and 053 - held pending merge-or-retire decisions (Batch 16)." },
     { "id": "tip-313,316,317,318,322,324,327", "issue": "Near-duplicates of promoted tips 105,130,151,175,223,236,005 - held (Batch 16 screen)." },
     { "id": "history-030-035,037", "issue": "Cross-category duplicates of published/promoted facts 226,234/235,237,227,228,085; history-037 Baguio medal detail not located in fetched texts - held." },
-    { "id": "duplicate records (ledgers Batches 3-16)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "fact-312", "issue": "Fifty-move claim procedure variant of published fifty-move family (fact-027) - held duplicate family (Batch 17)." },
+    { "id": "tip-333,334,335,336,337,339,340,341,342,343,344", "issue": "Near-duplicates of promoted tips 315,174,175,151,095,160,075,217,200/234,138/201,163/113 - held (Batch 17 screen)." },
+    { "id": "history-039,040,042,044", "issue": "039 48-games count absent from fetched Kasparov bio; 040 duplicate of fact-186; 042 Astana locus absent from Ding bio; 044 Euwe 15.5-14.5 score absent from Euwe bio - held pending loci." },
+    { "id": "duplicate records (ledgers Batches 3-17)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 300 onward Laws family (check duplicates before promoting; resolve held loci 151/155/173/176/206/232/236).",
-    "Tips 330 onward SME tranche (held near-duplicates listed in flagged).",
+    "Facts 315 onward Laws/App family (check duplicates before promoting; resolve held loci 151/155/173/176/206/232/236).",
+    "Tips 345 onward SME tranche (held near-duplicates listed in flagged).",
     "Learning 50 onward / Competition 50 onward primary loci / History-Legacy 33-40 Wikiquote held.",
-    "Dated history 039 onward Tier 1/2 confirmations."
+    "Dated history 047 onward Tier 1/2 confirmations."
   ]
 }

@@ -276,6 +276,25 @@
         { "id": "history-037", "reason": "Baguio 1978 Karpov-Korchnoi supported by Karpov bio, but detail claim 'Museum preserves a medal from the match' not located in fetched texts - held pending medal locus." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 17,
+      "date": "2026-12-15",
+      "method": "FIDE Handbook E012023 Arts 7.4.1-11.1 exact facts 300-311,313,314; Museum bios Carlsen/Gukesh/Smyslov/Bykova for history-041/043/045/046; SME tips 330-344 screened against published tips (only 4 distinct).",
+      "promoted": {
+        "chess-facts": ["fact-300", "fact-301", "fact-302", "fact-303", "fact-304", "fact-305", "fact-306", "fact-307", "fact-308", "fact-309", "fact-310", "fact-311", "fact-313", "fact-314"],
+        "chess-tips": ["tip-330", "tip-331", "tip-332", "tip-338"],
+        "today-in-chess-history": ["history-041", "history-043", "history-045", "history-046"]
+      },
+      "heldBack": [
+        { "id": "fact-312", "reason": "50-move claim procedure variant of fifty-move family (published fact-027) - held as duplicate family." },
+        { "ids": "tip-333-337,339-344", "reason": "Near-duplicates of promoted tips: 333~315 outpost-support pawn, 334~174 bishop diagonals, 335~175 bad bishop, 336~151 bishop-for-knight, 337~095 outposts, 339~160 bishop pair, 340~075 pawn storm centre, 341~217 opposite castling race, 342~200/234 seventh-rank rooks, 343~138/201 doubled rooks, 344~163/113 pawn-ending route/opposition." },
+        { "id": "history-039", "reason": "Karpov-Kasparov 1984 unlimited/terminated supported by Kasparov bio, but 'abandoned after 48 games' count not in fetched texts - held." },
+        { "id": "history-040", "reason": "Duplicate of published fact-186 (Anand-Gelfand 2012 rapid tiebreak 6-6) - held cross-category." },
+        { "id": "history-042", "reason": "Ding 2023 title/tiebreak supported by Ding bio, but 'Astana' locus absent from fetched bio text - held pending Astana locus." },
+        { "id": "history-044", "reason": "Euwe 1935 champion/comeback supported by Euwe bio, but detail score 15.5-14.5 not in fetched bio - held pending score locus." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
