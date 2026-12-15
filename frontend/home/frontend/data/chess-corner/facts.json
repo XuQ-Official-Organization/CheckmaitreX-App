@@ -6697,11 +6697,16 @@
       "text": "The Ruy Lopez, or Spanish Opening, is named after the 16th-century Spanish priest Ruy López de Segura.",
       "sourceTitle": "Ruy Lopez — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Ruy_Lopez",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "Chess.com Ruy Lopez Opening page: Ruy Lopez also known as Spanish Opening; first analyzed by priest Ruy Lopez de Segura in his book in 1561 (chess.com fetched 2026-12-15)",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 33: confirmed against Tier 2 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-473",

@@ -596,6 +596,22 @@
         { "ids": "history-391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415", "reason": "Tournament-win template block (continues at least to history-470 per title extraction): no Tier 1/2 loci fetched; multiple face-wrong event/city claims (393 Gukesh 2024 WC Stockholm, 396 Karpov 1986 WC Manila, 402 Nepomniachtchi 2024 Olympiad Chennai, 411 Ding 2023 World Cup London) - held texts preserved pending individual authoritative verification only. Same held class as histories 348-390 (Batches 30-31)." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 33,
+      "date": "2026-12-15",
+      "method": "Fact-472 Ruy Lopez priest clause locused Tier 2 on saved Chess.com Ruy Lopez Opening page (also known as Spanish Opening; first analyzed by priest Ruy Lopez de Segura, book 1561) - named-after-16th-century-Spanish-priest paraphrase locus accepted per fact-593 precedent. Held rechecks: fact-401 zugzwang terms page resolves German locale, etymology clause zug/Zwang absent; fact-446 Anastasia mate terms+article 404; fact-405 knight terms 404, no jump wording in saved piece-values page. Tips 631-655 SME screened vs 460 published (13 promoted). History dataset scan: ALL histories 348-1347 (1000 records) match tournament-win template title player won event - entire block is one held suspect class; pre-348 dated records are the promotable history pool (OlimpBase queue completed Batches 29-30).",
+      "promoted": {
+        "chess-facts": ["fact-472"],
+        "chess-tips": ["tip-631", "tip-633", "tip-634", "tip-635", "tip-636", "tip-639", "tip-640", "tip-645", "tip-646", "tip-648", "tip-649", "tip-651", "tip-653"],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "ids": "fact-401,405,446", "reason": "Rechecked Batch 33 still no exact locus: 401 Chess.com zugzwang terms page is German locale definition, German etymology (zug=move, Zwang=compulsion) clause absent; 446 Anastasia mate Chess.com terms and article URLs 404; 405 knight terms page 404, explicit jump-over wording absent saved Chess.com pages. Held texts preserved." },
+        { "ids": "history-348,349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,467,468,469,470", "reason": "Batch 33 dataset scan confirms tournament-win template block runs histories 348-1347 inclusive (1000 records, 0 non-template titles from 348). Whole block held suspect class: no Tier 1/2 loci fetched per record; sampled records face-wrong on city/event/year. Individual authoritative verification only for any future promotion; never en bloc. Supersedes range-by-range holds in Batches 30-32 (348-470 all within this block)." },
+        { "ids": "tip-632,637,638,641,642,643,644,647,650,652,654,655", "reason": "Near-duplicates of published tips: 632~tip-167 post-tactical reassessment, 637~tip-117 rook-ending rook activity vs passive pawn guarding, 638~tip-130 strong-outpost support challenge (cf held 568), 641~tip-587 lone-queen attack reinforcement count attackers, 642~tip-413 rook pawn chase bishop weakness, 643~tip-571 crowded pieces pawn-exchange release, 644~tip-164 two-target attack principle, 647~tip-033 rook behind passed pawn, 650~tip-231/451 rook-pair trade evaluation, 652~tip-005 improve least active piece, 654~tip-070 postgame calculation/evaluation error distinction, 655~tip-249/070 write candidates before engine." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
