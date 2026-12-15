@@ -4225,6 +4225,93 @@
         }
       ],
       "note": "Batch 60 = 4 history promotions (175, 237, 265, 288) + 4 rejections (198, 217, 241, 244). Published total now 1459 (history 284). NeedsResearch 2774; Rejected 8845; Total 13078. Gate violations 0. Inventory 13,078 < 20,000 target: source-backed NEW authoring plan and owner scope/source authorization needed."
+    },
+    {
+      "batch": 61,
+      "date": "2026-12-15",
+      "method": "Pre-template history NR pool (60 records listed in b60-nr-list.txt) audited clause-by-clause against newly confirmed Tier 1 FIDE official pages fetched 2026-12-15: birthplace.txt (Fédération Internationale des Échecs full French name, July 20 Paris proclamation act), fidehistory.txt (1924 June 20 Paris founding + June 12-20 tournament), fidecentenary.txt (International Chess Day July 20, centenary of founding, place where FIDE was founded in 1924). 2 promoted (208, 260); 0 rejections; remaining 50 pre-template records held or template-block held.",
+      "promoted": {
+        "today-in-chess-history": [
+          "history-208",
+          "history-260"
+        ]
+      },
+      "rejectedNew": [],
+      "heldBack": [
+        {
+          "id": "history-208",
+          "reason": "PROMOTED this batch."
+        },
+        {
+          "id": "history-260",
+          "reason": "PROMOTED this batch."
+        },
+        {
+          "id": "history-178",
+          "reason": "Chess.com Anand profile confirms 2000 FIDE knockout championship, final-round win over Alexei Shirov (3.5-0.5), FIDE champion 2000-2002; Tehran venue and literal “seven consecutive match victories” count absent from fetched Tier 1/2 sources; held strictly."
+        },
+        {
+          "id": "history-220",
+          "reason": "Chess.com Anand profile confirms 2007 world championship win by full point in double round-robin; Mexico City and “first Indian world champion” clauses absent from fetched Tier 1/2 sources; held strictly."
+        },
+        {
+          "id": "history-294",
+          "reason": "same as history-220 (Mexico City venue clause absent); held strictly."
+        },
+        {
+          "id": "history-179",
+          "reason": "Chess.com profile confirms 2002 128-player knockout, 18-year-old winner, final vs Vasyl Ivanchuk; Moscow venue clause absent; held strictly."
+        },
+        {
+          "id": "history-181",
+          "reason": "Chess.com Topalov profile confirms 2005 eight-player double round-robin tournament and FIDE world champion 2005; San Luis/Argentina venue clauses absent; held strictly."
+        },
+        {
+          "id": "history-292",
+          "reason": "same as history-181 (San Luis venue clause absent); held strictly."
+        },
+        {
+          "id": "history-230",
+          "reason": "Chess.com Botvinnik profile confirms Aug 17 1911 – May 5 1995 (age 83), father of Soviet Chess School; FIDE Museum prints 1911–1994 (conflict) and Moscow death place absent from fetched sources; held pending resolution."
+        },
+        {
+          "id": "history-283",
+          "reason": "Chess.com Karpov/Kasparov profiles confirm 1987 12-12, Karpov led 12-11 with one game left, Kasparov won game 24 and retained title; FIDE Museum lists “Linares (1987) (12-12)” vs record Seville; held on venue conflict."
+        },
+        {
+          "id": "history-280",
+          "reason": "Chess.com confirms 1984 match ended at 5-3 after Game 48, Campomanes declaration citing player health; literal “five months”/“abandoned” wording absent; held."
+        },
+        {
+          "id": "history-258",
+          "reason": "Chess.com confirms 1910 Lasker-Schlechter drawn match and Lasker retained title; literal “narrowly” absent; held."
+        },
+        {
+          "id": "history-198",
+          "reason": "REJECTED Batch 60: birth date 17 May 1836 contradicted by Chess.com profile May 14, 1836 and FIDE Museum 1836–1900."
+        },
+        {
+          "id": "history-217",
+          "reason": "REJECTED Batch 60: death date 18 December 1946 contradicted by Chess.com article/profile March 23/24, 1946 and FIDE Museum 1892–1946."
+        },
+        {
+          "id": "history-241",
+          "reason": "REJECTED Batch 60: “longest title match in history” for 1978 32-game match contradicted by FIDE Museum stating 1984 match became longest and Chess.com 1984 Game 48."
+        },
+        {
+          "id": "history-244",
+          "reason": "REJECTED Batch 60: age 54 contradicted by Chess.com profile (Jun 17 1929 – Aug 13 1984, age 55) and FIDE Museum 1929–1984; stomach cancer absent."
+        },
+        {
+          "id": "history-remaining-pretemplate",
+          "reason": "Remaining 50 pre-template NR history records not promoted/rejected this batch (held records from Batch 59-61); 1000 template-block records 348-1347 remain held individual-verification-only."
+        },
+        {
+          "id": "history-template-block",
+          "reason": "Template-block combinatorial records 348-1347 (1000) remain needs_research; individual verification required, no bulk promotion."
+        }
+      ],
+      "note": "Batch 61 = 2 history promotions (208, 260) + 0 rejections. Published total now 1461 (history 286). NeedsResearch 2772; Rejected 8845; Total 13078. Gate violations 0. Inventory 13,078 < 20,000 target: source-backed NEW authoring plan and owner scope/source authorization needed."
     }
   ]
 }

@@ -3878,11 +3878,16 @@
       "detail": "The Fédération Internationale des Échecs was established in Paris; 20 July is now celebrated as International Chess Day.",
       "sourceTitle": "FIDE — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/FIDE",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 61: every clause (Fédération Internationale des Échecs established in Paris; 20 July celebrated as International Chess Day) confirmed across Tier 1 FIDE official pages (birthplace article, FIDE history timeline, FIDE centenary report) fetched 2026-12-15. The venue, full French name, Paris, and International Chess Day/July 20 clauses are all confirmed; the June 20 vs July 20 founding-day conflict documented in fidehistory is not asserted by either record, so records are promoted on confirmed clauses only.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE, \"FIDE: birthplace and parents\" (fide.com, fetched 2026-12-15, saved birthplace.txt): \"On July 20, 1924, FIDE was born in Paris... On 20 July, the last day of the games, 15 delegates from all over the World signed the proclamation act of what was originally known as “Fédération Internationale des Échecs” or “FIE”\"; combined with FIDE history timeline (museum.fide.com/fide-history, fetched 2026-12-15, saved fidehistory.txt): \"1924 June 20, Paris The International Chess Federation (FIE, later FIDE) was established\"; FIDE centenary report (fide.com, fetched 2026-12-15, saved fidecentenary.txt): \"Chess stars and officials gathered in Paris on International Chess Day – July 20 – as the chess world marked the centenary of the founding of the International Chess Federation (FIDE)\" and \"the place where FIDE was founded in 1924\"."
     },
     {
       "id": "history-209",
@@ -4718,11 +4723,16 @@
       "detail": "The Fédération Internationale des Échecs (FIDE) is founded during the Paris 1924 tournament.",
       "sourceTitle": "FIDE — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/FIDE",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 61: every clause (FIDE founded in Paris during the Paris 1924 tournament) confirmed across Tier 1 FIDE history timeline and Tier 1 FIDE centenary report fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE history timeline (museum.fide.com/fide-history, fetched 2026-12-15, saved fidehistory.txt): \"1924 June 20, Paris The International Chess Federation (FIE, later FIDE) was established... From June 12 to 20, an international team tournament took place—an unofficial Chess Olympiad\"; combined with FIDE centenary report (fide.com, saved fidecentenary.txt): \"the place where FIDE was founded in 1924\" and \"Chess stars and officials gathered in Paris on International Chess Day – July 20\"."
     },
     {
       "id": "history-261",
