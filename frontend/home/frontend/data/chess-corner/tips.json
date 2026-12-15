@@ -7906,11 +7906,14 @@
     {
       "id": "tip-711",
       "text": "If a tactical threat forces your opponent into passive defence, improve your pieces and preserve the pressure instead of rushing to win material.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 36: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-712",
@@ -7924,20 +7927,26 @@
     {
       "id": "tip-713",
       "text": "Before choosing a long-term plan, identify the pawn breaks available to both sides; the plan should account for the structural changes those breaks can create.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 36: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-714",
       "text": "When a central pawn is blocked, decide whether to maintain the blockade or prepare a break; exchanging the blockading piece without a replacement may release the opponent.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 36: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-715",
@@ -7969,11 +7978,14 @@
     {
       "id": "tip-718",
       "text": "If you can exchange your opponent's active piece for a passive one, assess the resulting pawn structure before making the trade; a favourable piece exchange can still create weak squares.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 36: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-719",

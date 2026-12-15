@@ -641,6 +641,21 @@
         { "ids": "tip-681,686,687,693,694,696,697,698,700,701,702,703,704,705", "reason": "Near-duplicates of published tips: 681~tip-662/065 annotated/model games study understanding plans, 686~tip-661 own-games training positions, 687~tip-309 one lesson to apply, 693~tip-113 pawn-ending tempos decide result, 694~tip-206 rook-ending checking distance calculation, 696~tip-576/539 bishop-vs-knight both-wings pawns, 697~tip-110 knight-vs-bishop outposts, 698~tip-056/093 opposite-coloured bishop endings not automatically drawn, 700~tip-032 support passed pawn before advancing, 701~tip-504 queen-ending checks restrict coordination, 702~tip-593 bishop-pair pawn colour fixing, 703~tip-120 backward-pawn open-file pressure before exchange, 704~tip-138 doubling rooks trade relieves, 705~tip-139 rook lift route safety." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 36,
+      "date": "2026-12-15",
+      "method": "Held-loci retries via new Chess.com terms pages: fact-405 Knight terms (/terms/chess-knight) exact locus only piece that can hop or jump over another piece promoted Tier 2; fact-410 Grandmaster terms (/terms/grandmaster-chess) GM highest achievable title aside from world champion, held for life, awarded by FIDE promoted Tier 2 score 92. Rechecked unchanged: fact-433 Morphy page confirms 1857 American Chess Congress won by Morphy but New York venue clause absent; 402/417/437/448/420 no saved loci. Tips 706-730 SME screened vs 504 published (4 promoted, 21 near-dups held). History block 348-1347 remains held suspect.",
+      "promoted": {
+        "chess-facts": ["fact-405", "fact-410"],
+        "chess-tips": ["tip-711", "tip-713", "tip-714", "tip-718"],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "ids": "tip-706,707,708,709,710,712,715,716,717,719,720,721,722,723,724,725,726,727,728,729,730", "reason": "Near-duplicates of published tips: 706~tip-159/050 queenside majority advance check, 707~tip-051 space avoid pawn exchanges, 708~tip-443/164 second target opposite wing, 709~tip-156 exposed-centre king development, 710~tip-292/121 doubled pawns compensation, 712~tip-472 technical ending drawing-resource check, 715~tip-152 contest open file before second weakness, 716~tip-033 rook behind passed pawn, 717~tip-175/536 restricted bishop pawn break plus own king lines, 719~tip-025 knight stable outposts enemy pawns cannot drive, 720~tip-414/023 improve least useful piece adding attackers, 721~tip-157/379 open lines vs king only when pieces join, 722~tip-616 queen trade ahead passed pawn/rook calculation, 723~tip-640/314 worse-position counterplay vs passive simplification, 724~tip-027/217 opposite-castling own shelter, 725~tip-563 trapped bishop pawn break release, 726~tip-047 counterattack while defending weak target, 727~tip-009/601 pawn move vacated squares, 728~tip-477/102 closed position wing break plan, 729~tip-593/702 strong bishop colour-fixing context, 730~tip-004/028 exchanges to reduce counterplay." },
+        { "ids": "fact-433", "reason": "Recheck Batch 36: Chess.com Morphy player page confirms 1857 American Chess Congress breakthrough/won but does not state New York venue - held strict clause standard. 402/417/437/448/420 no new loci." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

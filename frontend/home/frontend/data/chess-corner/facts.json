@@ -5935,11 +5935,16 @@
       "text": "The knight is the only chess piece that can jump over intervening pieces.",
       "sourceTitle": "Knight (chess) — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Knight_(chess)",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "Chess.com Knight terms page: knight is the only piece that can hop or jump over another piece; unlike any other piece the knight can hop over other pieces (chess.com fetched 2026-12-15)",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 36: confirmed against Tier 2 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-406",
@@ -5990,11 +5995,16 @@
       "text": "Grandmaster is the highest chess title awarded by FIDE, and once awarded it is held for life.",
       "sourceTitle": "Grandmaster (chess) — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Grandmaster_(chess)",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "Chess.com Grandmaster terms page: aside from world champion the GM title is the highest a chess player can achieve; once earned the title is held for life; awarded by FIDE (chess.com fetched 2026-12-15)",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 36: confirmed against Tier 2 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-411",
