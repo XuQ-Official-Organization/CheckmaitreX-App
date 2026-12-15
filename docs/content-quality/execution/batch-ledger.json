@@ -670,6 +670,20 @@
         { "ids": "tip-731,732,733,734,737,738,739,740,741,743,744,745,746,747,748,749,750,751,752,753,754,755,756,757,760,761,763,764,765,767,768,769,770,771,772,773,774,775,776,777,779,780", "reason": "Near-duplicates of published tips: 731~tip-195/038, 732~tip-470/158, 733~tip-087, 734~tip-038/196, 737~tip-047, 738~tip-182, 739~tip-146, 740~tip-017/006, 741~tip-131/241/565, 743~tip-469/541, 744~tip-238, 745~tip-267, 746~tip-570/113, 747~tip-039/195, 748~tip-237/195, 749~tip-144, 750~tip-483, 751~tip-328/011, 752~tip-688, 753~tip-075, 754~tip-051/083, 755~tip-600, 756~tip-244/212, 757~tip-246, 760~tip-173, 761~tip-536/175, 763~tip-138, 764~tip-120, 765~tip-379, 767~tip-477/728, 768~tip-492/276, 769~tip-533, 770~tip-031, 771~tip-051, 772~tip-224/165, 773~tip-253, 774~tip-448/595, 775~tip-130/568, 776~tip-413, 777~tip-546/175, 779~tip-607, 780~tip-560." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 38,
+      "date": "2026-12-15",
+      "method": "Tips 781-835 SME screened vs 516 published (5 promoted: 799 king-to-centre timing check, 810 dual-purpose move preference, 813 pre-tournament opening review sheet, 821 opening prep proportional to repertoire, 833 repertoire file aim-position/structure notes). Facts held recheck: Chess.com terms chess-checkmate 404, anastasias-mate-pattern 404 - no new loci. No history promotions (block 348-1347 remains held suspect).",
+      "promoted": {
+        "chess-facts": [],
+        "chess-tips": ["tip-799", "tip-810", "tip-813", "tip-821", "tip-833"],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "ids": "tip-781,782,783,784,785,786,787,788,789,790,791,792,793,794,795,796,797,798,800,801,802,803,804,805,806,807,808,809,811,812,814,815,816,817,818,819,820,822,823,824,825,826,827,828,829,830,831,832,834,835", "reason": "Near-duplicates of published tips: 781~tip-174, 782~tip-109, 783~tip-053, 784~tip-122, 785~tip-028/004, 786~tip-047/165, 787~tip-123, 788~tip-152, 789~tip-062/215, 790~tip-025, 791~tip-160, 792~tip-612/366, 793~tip-164/258, 794~tip-160, 795~tip-622, 796~tip-151/594, 797~tip-200/619, 798~tip-620/058, 800~tip-252, 801~tip-617, 802~tip-051, 803~tip-122/079, 804~tip-443, 805~tip-174/445, 806~tip-475/055, 807~tip-219/009, 808~tip-063, 809~tip-432, 811~tip-451, 812~tip-005, 814~tip-070/249, 815~tip-194, 816~tip-659, 817~tip-656, 818~tip-666/664, 819~tip-666, 820~tip-653, 822~tip-146, 823~tip-511, 824~tip-682, 825~tip-070/249/679, 826~tip-665, 827~tip-208, 828~tip-147, 829~tip-664, 830~tip-658, 831~tip-678, 832~tip-666, 834~tip-572, 835~tip-659/066." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
