@@ -3421,6 +3421,233 @@
         }
       ],
       "note": "Batch 56 = 8 promoted (facts) + 1 rejected (fact-437). Published total now 1420 (facts 517). NeedsResearch 2824; Rejected 8834; Total 13078. Gate violations 0. Inventory still 13,078 < 20,000 target: source-backed NEW authoring plan and owner scope/source authorization needed."
+    },
+    {
+      "batch": 57,
+      "date": "2026-12-15",
+      "method": "Pre-template history NR pool (102 records with id < 348) audited clause-by-clause against fetched Tier 1 FIDE Chess Museum sources: FIDE History timeline (museum.fide.com/fide-history), champion biographies already fetched/saved (Petrosian, Spassky, Carlsen, Karpov, Menchik) plus newly fetched Euwe, Capablanca, Anand pages (b57-museum, 2026-12-15); Tier 2 OlimpBase Men's Chess Olympiads summary table (ol-men.html) and Chess.com Ruy Lopez page (b56-chesscom). 14 promoted: 050 (first Online Olympiad 2020 pandemic Russia/India shared 1st), 052 (44th Chennai 2022 188 teams/186 countries record), 110 (Capablanca best first board 1939 Buenos Aires combined), 145 (Euwe FIDE President 1970-1978 two terms), 161 (1976 Haifa/Tripoli parallel events due political reasons), 162 (1993 Kasparov-Short split outside FIDE), 167 (2023 Belgrade first disabilities Olympiad 26 countries), 273 (Petrosian dethroned Botvinnik 1963 ninth champion), 274 (Petrosian defended title vs Spassky 1966), 279 (Karpov beat Korchnoi 1981 Merano), 296 (Anand beat Topalov 2010 Sofia), 297 (Carlsen beat Anand 2013 Chennai), 301 (Carlsen beat Nepomniachtchi 2021 Dubai), 312 (1948 Hague-Moscow WC Botvinnik). 7 rejected as factually incorrect: history-200 (60-year career impossible; Capablanca 1888-1942), history-224 (Marshall Attack 1936 vs Tier 2 first used 1918), history-324 (Soviet won 1976 Haifa; OlimpBase USA 1st, FIDE timeline USSR did not participate), history-325 (Soviet won 1978 Buenos Aires; OlimpBase HUN 1st), history-332 (Ukraine won 1992 Manila; OlimpBase RUS 1st), history-338 (Russia won 2004 Calvia; OlimpBase UKR 1st), history-346 (Armenia won 2022 Chennai open; OlimpBase UZB 1st).",
+      "promoted": {
+        "today-in-chess-history": [
+          "history-050",
+          "history-052",
+          "history-110",
+          "history-145",
+          "history-161",
+          "history-162",
+          "history-167",
+          "history-273",
+          "history-274",
+          "history-279",
+          "history-296",
+          "history-297",
+          "history-301",
+          "history-312"
+        ]
+      },
+      "rejectedNew": [
+        "history-200",
+        "history-224",
+        "history-324",
+        "history-325",
+        "history-332",
+        "history-338",
+        "history-346"
+      ],
+      "heldBack": [
+        {
+          "id": "history-068",
+          "reason": "Carlsen museum page says prevailing in tiebreaks over Caruana (London, 2018); lacks classical portion drawn and rapid tiebreak clauses."
+        },
+        {
+          "id": "history-166",
+          "reason": "FIDE timeline has 2018 Batumi Dvorkovich elected FIDE President (reelected 2022) but lacks record clause at the 2018 Chess Olympiad."
+        },
+        {
+          "id": "history-172",
+          "reason": "FIDE timeline confirms 1948 Hague-Moscow World Championship/Botvinnik; five-player tournament clause not in fetched locus."
+        },
+        {
+          "id": "history-178",
+          "reason": "Anand biography confirms 2000 seven straight matches and final vs Shirov (3.5-0.5) but does not name Tehran; held."
+        },
+        {
+          "id": "history-181",
+          "reason": "2005 Topalov San Luis eight-player double round-robin / Argentina clauses not in fetched FIDE timeline."
+        },
+        {
+          "id": "history-200",
+          "reason": "REJECTED false 60-year career clause."
+        },
+        {
+          "id": "history-208",
+          "reason": "FIDE timeline has 20 July celebrated as International Chess Day and founding entry says 1924 June 20 Paris; French name Fédération Internationale des Échecs absent from fetched FIDE pages; held on date/name clauses."
+        },
+        {
+          "id": "history-220",
+          "reason": "Anand biography confirms 2007 World Championship win/undefeated but lacks Mexico City and first Indian world champion wording; held."
+        },
+        {
+          "id": "history-221",
+          "reason": "Menchik page says died 1944 German air raid on Kent; record says 27 Sept London age 38; conflict/absent exact date; held."
+        },
+        {
+          "id": "history-222",
+          "reason": "Menchik page gives born 1906, inaugural 1927 win, longest-reigning and 59 games row but no 16 Feb date; held."
+        },
+        {
+          "id": "history-235",
+          "reason": "BCF 1904 founded / ECF 2012 rename not checked against official ECF page this batch."
+        },
+        {
+          "id": "history-237",
+          "reason": "Capablanca page gives 1921 Havana +4 -0 =10 (9-5) but Lasker 27-year reign page not fetched this batch; held for combined-locus verification."
+        },
+        {
+          "id": "history-238",
+          "reason": "FIDE timeline/Menchik page confirm 1927 London inaugural champion but not 10.5/11 score clause; held."
+        },
+        {
+          "id": "history-239",
+          "reason": "Karpov page confirms crowned after Fischer refused; revised match conditions clause absent; held."
+        },
+        {
+          "id": "history-241",
+          "reason": "Karpov page confirms Baguio 1978 but not 32 games/6-5/21 draws; held."
+        },
+        {
+          "id": "history-242",
+          "reason": "Petrosian page confirms 1963 dethroned Botvinnik and ninth champion but not Moscow venue; held."
+        },
+        {
+          "id": "history-244",
+          "reason": "Petrosian page gives 1929-1984 but no 13 Aug date/cause stomach cancer/age 54; held."
+        },
+        {
+          "id": "history-245",
+          "reason": "Spassky page confirms won crown Moscow 1969 vs ninth champion 12.5-10.5 but does not state tenth world champion ordinal; held."
+        },
+        {
+          "id": "history-260",
+          "reason": "FIDE timeline confirms founded Paris 1924 during international team tournament but French name not in fetched FIDE page; held."
+        },
+        {
+          "id": "history-265",
+          "reason": "Alekhine page not fetched this batch; Estoril/Portugal and only champion to die holding title pending check."
+        },
+        {
+          "id": "history-274",
+          "reason": "promoted"
+        },
+        {
+          "id": "history-275",
+          "reason": "Spassky page confirms won crown 1969 vs Petrosian but lacks tenth World Champion ordinal; held."
+        },
+        {
+          "id": "history-276",
+          "reason": "Fischer page not fetched this batch; Match of the Century phrase also unconfirmed."
+        },
+        {
+          "id": "history-277",
+          "reason": "Karpov page confirms crowned after Fischer refused; 1975 year/default clause needs WCH timeline fetch; held."
+        },
+        {
+          "id": "history-278",
+          "reason": "Karpov page confirms Baguio 1978 win but tightly contested characterization absent; held."
+        },
+        {
+          "id": "history-280",
+          "reason": "Karpov/Kasparov pages checked: match terminated reference exists but five months/abandoned wording not confirmed."
+        },
+        {
+          "id": "history-281",
+          "reason": "Kasparov page not fetched this batch; youngest champion at 22 pending."
+        },
+        {
+          "id": "history-283",
+          "reason": "Kasparov page not fetched; 1987 Seville 12-12 details pending."
+        },
+        {
+          "id": "history-284",
+          "reason": "Kasparov page not fetched; 1990 New York/Lyon details pending."
+        },
+        {
+          "id": "history-288",
+          "reason": "IBM page not fetched this batch; 3.5-2.5 rematch clauses pending."
+        },
+        {
+          "id": "history-289",
+          "reason": "Kramnik page not fetched this batch; London 2000 Classical match pending (facts 178/462 evidence exists but fresh locus check deferred)."
+        },
+        {
+          "id": "history-290",
+          "reason": "Ponomariov 2002 Moscow age 18 Ivanchuk final clauses not in fetched pages."
+        },
+        {
+          "id": "history-291",
+          "reason": "Kasimdzhanov 2004 knockout clauses not in fetched pages."
+        },
+        {
+          "id": "history-292",
+          "reason": "Topalov 2005 San Luis clauses not in fetched FIDE timeline."
+        },
+        {
+          "id": "history-293",
+          "reason": "Kramnik-Topalov 2006 Elista unification in FIDE timeline; undisputed wording check pending."
+        },
+        {
+          "id": "history-294",
+          "reason": "Anand 2007 Mexico City clauses not in fetched pages."
+        },
+        {
+          "id": "history-303",
+          "reason": "Gukesh 2024 youngest undisputed champion at 18 not in fetched sources."
+        },
+        {
+          "id": "history-304",
+          "reason": "Capablanca London 1927 ahead Alekhine/Nimzowitsch not in fetched Capablanca bio."
+        },
+        {
+          "id": "history-307",
+          "reason": "Botvinnik Moscow 1941/1942/1944 Absolute/Moscow tournaments not checked (Botvinnik page not fetched)."
+        },
+        {
+          "id": "history-308",
+          "reason": "Botvinnik 1942 Moscow tournament not checked."
+        },
+        {
+          "id": "history-309",
+          "reason": "Botvinnik 1944 Moscow tournament not checked."
+        },
+        {
+          "id": "history-310",
+          "reason": "USA-USSR 1945 radio match score not in fetched sources."
+        },
+        {
+          "id": "history-324",
+          "reason": "REJECTED false Soviet winner."
+        },
+        {
+          "id": "history-325",
+          "reason": "REJECTED false Soviet winner."
+        },
+        {
+          "id": "history-332",
+          "reason": "REJECTED false Ukraine winner."
+        },
+        {
+          "id": "history-338",
+          "reason": "REJECTED false Russia winner."
+        },
+        {
+          "id": "history-346",
+          "reason": "REJECTED false Armenia winner."
+        },
+        {
+          "id": "history-remaining-pretemplate",
+          "reason": "Remaining 81 pre-template NR history records (including 100, 104, 175, 183, 198, 199, 201, 205-207, 210-219, 223, 225-232, 236, 247-251, 255, 257-259, 262, 269, 271, 277, 281, 283, 284, 288-294, 296-297, 301, 303-304, 307-312, 324-325, 332, 338, 346 and others) not verified this batch; 1000 template-block records 348-1347 remain held individual-verification-only."
+        }
+      ],
+      "note": "Batch 57 = 14 history promotions + 7 evidence-backed rejections (history-200, 224, 324, 325, 332, 338, 346). Published total now 1434 (history 259). NeedsResearch 2803; Rejected 8841; Total 13078. Gate violations 0. Inventory 13,078 < 20,000 target: source-backed NEW authoring plan and owner scope/source authorization needed."
     }
   ]
 }

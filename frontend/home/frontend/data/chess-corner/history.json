@@ -935,11 +935,16 @@
       "detail": "FIDE organized an Online Olympiad during the pandemic, and Russia and India shared first place.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: every clause (2020, FIDE first Online Olympiad, during pandemic, Russia and India shared first place) confirmed in Tier 1 FIDE History timeline fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, FIDE History timeline (museum.fide.com/fide-history, fetched 2026-12-15): \"2020 June 24 – August 30, Online The first Online Olympiad by FIDE due to the pandemic. Russia and India shared the first place\""
     },
     {
       "id": "history-051",
@@ -968,11 +973,16 @@
       "detail": "The 44th Chess Olympiad in Chennai featured 188 teams representing 186 FIDE member countries.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: every clause (2022, 44th Chess Olympiad Chennai, participation record, 188 teams representing 186 FIDE member countries) confirmed in Tier 1 FIDE History timeline fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, FIDE History timeline (museum.fide.com/fide-history, fetched 2026-12-15): \"2022 July 28 – August 09, Chennai (India) The 44th World Chess Olympiad – the first after the end of the Covid19 pandemic. A record number of teams and countries participated - 188 teams representing 186 FIDE member countries\""
     },
     {
       "id": "history-053",
@@ -2050,11 +2060,16 @@
       "detail": "At the 1939 Olympiad in Buenos Aires, Capablanca recorded the best result on the first board.",
       "sourceTitle": "FIDE Open Chess Museum — José Raúl Capablanca",
       "sourceUrl": "https://museum.fide.com/champions/jose-raul-capablanca",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: best first-board result at 1939 Chess Olympiad and Buenos Aires venue confirmed across fetched Tier 1 FIDE Museum pages; promoted verified/published.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, José Raúl Capablanca biography (museum.fide.com/champions/jose-raul-capablanca, fetched 2026-12-15): \"achieved the best result on the first board at the Chess Olympiad in 1939\"; combined with FIDE History timeline: \"1939 Buenos Aires (Argentina) The last pre-war FIDE Congress and Olympiad\""
     },
     {
       "id": "history-111",
@@ -2710,11 +2725,16 @@
       "detail": "Euwe's presidency of FIDE ran from 1970 to 1978, a period during which he served two terms.",
       "sourceTitle": "FIDE Open Chess Museum — Max Euwe",
       "sourceUrl": "https://museum.fide.com/champions/max-euwe",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: every clause (elected 1970, presidency 1970-1978, two terms) confirmed in Tier 1 FIDE Museum Euwe biography fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, Max Euwe biography (museum.fide.com/champions/max-euwe, fetched 2026-12-15): \"Euwe was elected President of FIDE in 1970 and served in this position for two terms (1970-1978).\""
     },
     {
       "id": "history-146",
@@ -3009,11 +3029,16 @@
       "detail": "The official Olympiad was held in Haifa while a separate event took place in Tripoli, reflecting the political tensions of the period.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: 1976 parallel events in Haifa and Tripoli due to political reasons, official International Olympiad vs separate Counter-Olympiad, confirmed in Tier 1 FIDE History timeline fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, FIDE History timeline (museum.fide.com/fide-history, fetched 2026-12-15): \"1976 Haifa (Israel) Tripoli (Libya) Due to political reasons, parallel events occurred: the International Olympiad in Israel (48 participants) and the \\\"Counter-Olympiad\\\" in Libya\""
     },
     {
       "id": "history-162",
@@ -3023,11 +3048,16 @@
       "detail": "Garry Kasparov and Nigel Short played their title match outside FIDE jurisdiction, leading to competing world championship titles.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: clause-by-clause paraphrase exact — 1993 Kasparov-Short title match outside FIDE auspices led to split and competing world championship titles; confirmed Tier 1 FIDE History timeline fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, FIDE History timeline (museum.fide.com/fide-history, fetched 2026-12-15): \"1993 Linares (Spain) Garry Kasparov and Nigel Short refused to play a world championship match under the auspices of FIDE, leading to a split and the simultaneous pursuit of two world champion titles\""
     },
     {
       "id": "history-163",
@@ -3108,11 +3138,16 @@
       "detail": "The first-ever Olympiad for players with disabilities took place in Belgrade, with 26 national teams participating.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: every clause (2023, Belgrade, first-ever Olympiad for players with disabilities, 26 national teams) confirmed in Tier 1 FIDE History timeline fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, FIDE History timeline (museum.fide.com/fide-history, fetched 2026-12-15): \"2023 January 29 – February 04, Belgrade (Serbia) The first-ever chess Olympiad for players with disabilities. Teams from 26 countries participated, and Poland took the first place\""
     },
     {
       "id": "history-168",
@@ -3690,11 +3725,14 @@
       "detail": "The Cuban prodigy became a world champion in 1921 and lost only 34 games in a 60-year career.",
       "sourceTitle": "José Raúl Capablanca — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Jos%C3%A9_Ra%C3%BAl_Capablanca",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 57: REJECTED as factually incorrect. Record detail claims Capablanca lost 34 games in a \"60-year career\", but Tier 1 FIDE Museum biography dates him 1888–1942 (lifespan under 54 years) and references his adult career; a 60-year career is impossible. Record preserved, quarantined from publication.",
+      "evidenceLocator": "FIDE Chess Museum, José Raúl Capablanca biography (museum.fide.com/champions/jose-raul-capablanca, fetched 2026-12-15): \"Biography (1888 – 1942)... Cuban chess prodigy... Throughout his adult career, he lost only 34 games\"",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "history-201",
@@ -4046,11 +4084,14 @@
       "detail": "Frank Marshall introduced his pawn-sacrificing system against the Ruy Lopez during his game with Capablanca at the New York tournament.",
       "sourceTitle": "Marshall Attack — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Marshall_Attack",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 57: REJECTED as factually incorrect. Record year 1936 says Marshall Attack was first played in 1936; Tier 2 Chess.com Ruy Lopez page states Marshall used it for the first time against Capablanca in 1918. Record preserved, quarantined from publication.",
+      "evidenceLocator": "Chess.com Ruy Lopez opening page (chess.com/openings/Ruy-Lopez-Opening, fetched 2026-12-15, Tier 2), Marshall Attack section: \"The Marshall Attack was developed by the brilliant attacking player Frank Marshall and used for the first time against Jose Raul Capablanca in 1918.\"",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "history-225",
@@ -4832,11 +4873,16 @@
       "detail": "Tigran Petrosian defeats Mikhail Botvinnik to become the ninth World Chess Champion.",
       "sourceTitle": "World Chess Championship 1963 — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1963",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: 1963 defeat of Botvinnik and ninth World Chess Champion identification confirmed on Tier 1 FIDE Museum Petrosian biography fetched 2026-12-15; promoted verified/published.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, Tigran Petrosian biography (museum.fide.com/champions/tigran-petrosian, fetched 2026-12-15): \"In 1963, he dethroned Botvinnik (+5-2=15)\"; page text identifies Petrosian: \"Perhaps the ninth world champion was most dangerous in counterattacks\""
     },
     {
       "id": "history-274",
@@ -4846,11 +4892,16 @@
       "detail": "Tigran Petrosian defends his world title by defeating Boris Spassky in the 1966 match.",
       "sourceTitle": "World Chess Championship 1966 — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1966",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: Petrosian defended world title/defeated Spassky in the 1966 match confirmed across fetched Tier 1 FIDE Museum Petrosian and Spassky biographies.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, Tigran Petrosian biography (museum.fide.com/champions/tigran-petrosian, fetched 2026-12-15): \"three years later defended his title in the match against Spassky (12½-11½)\" and notable game note \"the tenth game of the 1966 World Chess Championship match, which Petrosian won\"; combined with Boris Spassky biography: \"lost the title match (Moscow, 1966)\""
     },
     {
       "id": "history-275",
@@ -4916,11 +4967,16 @@
       "detail": "Anatoly Karpov defeats Viktor Korchnoi in the 1981 world championship match in Merano.",
       "sourceTitle": "World Chess Championship 1981 — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1981",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: Karpov defeat of Korchnoi in 1981 world championship match in Merano confirmed Tier 1 FIDE Museum Karpov biography fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, Anatoly Karpov biography (museum.fide.com/champions/anatoly-karpov, fetched 2026-12-15): \"He retained his crown for over ten years, defeating Korchnoi in the title matches in Baguio (1978) and Merano (1981).\""
     },
     {
       "id": "history-280",
@@ -5179,11 +5235,16 @@
       "detail": "Viswanathan Anand defeats Veselin Topalov in the 2010 world championship match in Sofia.",
       "sourceTitle": "World Chess Championship 2010 — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_2010",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: Anand defended world title by defeating Topalov in 2010 in Sofia confirmed Tier 1 FIDE Museum Anand biography fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, Viswanathan Anand biography (museum.fide.com/champions/viswanathan-anand, fetched 2026-12-15): \"he successfully defended his title by defeating Kramnik 6½-4½ (Bonn, 2008), Topalov 6½-5½ (Sofia, 2010)\""
     },
     {
       "id": "history-297",
@@ -5193,11 +5254,16 @@
       "detail": "Magnus Carlsen defeats Viswanathan Anand in the 2013 world championship match in Chennai.",
       "sourceTitle": "World Chess Championship 2013 — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_2013",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: Carlsen defeat of Anand in 2013 World Championship match in Chennai confirmed Tier 1 FIDE Museum Carlsen biography fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, Magnus Carlsen biography (museum.fide.com/champions/magnus-carlsen, fetched 2026-12-15): \"The same year, he convincingly defeated Viswanathan Anand in the title match by a score of 6½–3½, becoming the World Champion\"; notable game note: \"Game 9 of the 2013 World Championship match in Chennai\""
     },
     {
       "id": "history-298",
@@ -5264,11 +5330,16 @@
       "detail": "Magnus Carlsen defeats Ian Nepomniachtchi in the 2021 world championship match in Dubai to retain his title.",
       "sourceTitle": "World Chess Championship 2021 — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_2021",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: 2021 match win over Nepomniachtchi in Dubai within Carlsen title reign, retaining championship before declining next defense, confirmed Tier 1 FIDE Museum Carlsen biography fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, Magnus Carlsen biography (museum.fide.com/champions/magnus-carlsen, fetched 2026-12-15): \"During his reign, Magnus defended the title... In 2021, Carlsen beat Ian Nepomniachtchi in Dubai 7½–3½ and, shortly after the match, announced that he would not defend his title\""
     },
     {
       "id": "history-302",
@@ -5438,11 +5509,16 @@
       "detail": "The 1948 World Championship tournament is held jointly in The Hague and Moscow, won by Botvinnik.",
       "sourceTitle": "1948 World Chess Championship — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/1948_World_Chess_Championship",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 57: 1948 World Championship jointly in The Hague and Moscow won by Botvinnik confirmed Tier 1 FIDE History timeline fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, FIDE History timeline (museum.fide.com/fide-history, fetched 2026-12-15): \"1948 Hague - Moscow FIDE conducted the first World Championship (M. Botvinnik became the world champion)\""
     },
     {
       "id": "history-313",
@@ -5661,11 +5737,14 @@
       "detail": "The Soviet team wins the 1976 Chess Olympiad in Haifa.",
       "sourceTitle": "22nd Chess Olympiad — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/22nd_Chess_Olympiad",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 57: REJECTED as factually incorrect. Record claims Soviet team won 1976 Haifa Olympiad; Tier 2 OlimpBase lists USA as winner (NED, ENG next) and Tier 1 FIDE timeline states the USSR did not participate in either 1976 event. Record preserved, quarantined from publication.",
+      "evidenceLocator": "OlimpBase Men's Chess Olympiads summary table (olimpbase.org, saved ol-men.html fetched 2026-12-15): \"22. Haifa 1976 USA NED ENG\"; FIDE Chess Museum FIDE History timeline 1976: USSR and socialist countries \"did not participate in either the Olympiad or the \\\"Counter-Olympiad\\\"\"",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "history-325",
@@ -5675,11 +5754,14 @@
       "detail": "The Soviet team wins the 1978 Chess Olympiad in Buenos Aires.",
       "sourceTitle": "23rd Chess Olympiad — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/23rd_Chess_Olympiad",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 57: REJECTED as factually incorrect. Record claims Soviet team won 1978 Buenos Aires Olympiad; Tier 2 OlimpBase summary lists HUN first, URS second, USA third. Record preserved, quarantined from publication.",
+      "evidenceLocator": "OlimpBase Men's Chess Olympiads summary table (olimpbase.org, saved ol-men.html fetched 2026-12-15): \"23. Buenos Aires 1978 HUN URS USA\"",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "history-326",
@@ -5803,11 +5885,14 @@
       "detail": "The former Soviet republics compete separately; Ukraine wins the 1992 Chess Olympiad in Manila.",
       "sourceTitle": "30th Chess Olympiad — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/30th_Chess_Olympiad",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 57: REJECTED as factually incorrect. Record claims Ukraine won 1992 Manila Olympiad; Tier 2 OlimpBase lists Russia 1st, Uzbekistan and Armenia next (Ukraine not top three). Record preserved, quarantined from publication.",
+      "evidenceLocator": "OlimpBase Men's Chess Olympiads summary table (olimpbase.org, saved ol-men.html fetched 2026-12-15): \"30. Manila 1992 RUS UZB ARM\"; OlimpBase 30th Chess Olympiad Manila 1992 page: Russia 1st 39 points",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "history-333",
@@ -5912,11 +5997,14 @@
       "detail": "Russia wins the 2004 Chess Olympiad in Calvià.",
       "sourceTitle": "36th Chess Olympiad — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/36th_Chess_Olympiad",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 57: REJECTED as factually incorrect. Record claims Russia won 2004 Calvià Olympiad; Tier 2 OlimpBase summary lists Ukraine 1st, Russia 2nd, Armenia 3rd. Record preserved, quarantined from publication.",
+      "evidenceLocator": "OlimpBase Men's Chess Olympiads summary table (olimpbase.org, saved ol-men.html fetched 2026-12-15): \"36. Calvià 2004 UKR RUS ARM\"",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "history-339",
@@ -6059,11 +6147,14 @@
       "detail": "Armenia wins the open section at the 2022 Chess Olympiad in Chennai.",
       "sourceTitle": "44th Chess Olympiad — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/44th_Chess_Olympiad",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 57: REJECTED as factually incorrect. Record claims Armenia won 2022 Chennai Olympiad open section; Tier 2 OlimpBase summary lists Uzbekistan 1st, Armenia 2nd, India 2nd team third. Record preserved, quarantined from publication.",
+      "evidenceLocator": "OlimpBase Men's Chess Olympiads summary table (olimpbase.org, saved ol-men.html fetched 2026-12-15): \"44. Chennai 2022 UZB ARM IND2\"",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15"
     },
     {
       "id": "history-347",

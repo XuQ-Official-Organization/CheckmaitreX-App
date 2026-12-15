@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-56",
+  "checkpoint": "phase4b-batch-57",
   "completedBatches": [
     1,
     2,
@@ -58,12 +58,13 @@
     53,
     54,
     55,
-    56
+    56,
+    57
   ],
-  "publishedTotal": 1420,
+  "publishedTotal": 1434,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 57: (1) audit remaining non-target quote NR pools (1,056 total quote NR; 387 Capablanca/Lasker/Nimzowitsch/Franklin exhausted in Batch 55) and history-003 Morphy Tier 1/2 locus; (2) draft and present source-backed NEW authoring plan for inventory shortfall (13,078 existing records vs 20,000 target; published 1420 after Batch 56) requiring owner scope/source authorization before generating new records. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
+  "nextAction": "Batch 58: continue history pre-template NR audit (81 of 102 remain after Batch 57) with Tier 1 FIDE Museum champion pages and Tier 2 OlimpBase/Chess.com loci; audit remaining non-target quote NR pools; draft and present source-backed NEW authoring plan for inventory shortfall (13,078 existing records vs 20,000 target; published 1434 after Batch 57) requiring owner scope/source authorization before generating new records. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
