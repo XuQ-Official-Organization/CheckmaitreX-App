@@ -656,6 +656,20 @@
         { "ids": "fact-433", "reason": "Recheck Batch 36: Chess.com Morphy player page confirms 1857 American Chess Congress breakthrough/won but does not state New York venue - held strict clause standard. 402/417/437/448/420 no new loci." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 37,
+      "date": "2026-12-15",
+      "method": "Tips 731-780 SME screened vs 508 published (8 promoted, 42 near-dups held). Held fact rechecks: fact-446 Anastasia Chess.com terms 404; fact-448 tablebase /terms/tablebase resolves German-locale Schachbegriffe page confirming seven-piece tablebase limit but no 517-move forced-win record clause - held. No history promotions (block 348-1347 remains held suspect).",
+      "promoted": {
+        "chess-facts": [],
+        "chess-tips": ["tip-735", "tip-736", "tip-742", "tip-758", "tip-759", "tip-762", "tip-766", "tip-778"],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "ids": "tip-731,732,733,734,737,738,739,740,741,743,744,745,746,747,748,749,750,751,752,753,754,755,756,757,760,761,763,764,765,767,768,769,770,771,772,773,774,775,776,777,779,780", "reason": "Near-duplicates of published tips: 731~tip-195/038, 732~tip-470/158, 733~tip-087, 734~tip-038/196, 737~tip-047, 738~tip-182, 739~tip-146, 740~tip-017/006, 741~tip-131/241/565, 743~tip-469/541, 744~tip-238, 745~tip-267, 746~tip-570/113, 747~tip-039/195, 748~tip-237/195, 749~tip-144, 750~tip-483, 751~tip-328/011, 752~tip-688, 753~tip-075, 754~tip-051/083, 755~tip-600, 756~tip-244/212, 757~tip-246, 760~tip-173, 761~tip-536/175, 763~tip-138, 764~tip-120, 765~tip-379, 767~tip-477/728, 768~tip-492/276, 769~tip-533, 770~tip-031, 771~tip-051, 772~tip-224/165, 773~tip-253, 774~tip-448/595, 775~tip-130/568, 776~tip-413, 777~tip-546/175, 779~tip-607, 780~tip-560." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }

@@ -8134,20 +8134,26 @@
     {
       "id": "tip-735",
       "text": "If a combination wins material but leaves your king exposed, calculate the opponent's forcing checks before deciding that the material gain is decisive.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 37: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-736",
       "text": "When a pinned piece appears overloaded, calculate whether the pin can be increased with tempo; adding an attacker without improving the position may allow an escape.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 37: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-737",
@@ -8197,11 +8203,14 @@
     {
       "id": "tip-742",
       "text": "Use checks selectively during calculation: a check that improves the opponent's king or forces your own piece onto a worse square may help the defender.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 37: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-743",
@@ -8341,20 +8350,26 @@
     {
       "id": "tip-758",
       "text": "If you can provoke an opponent pawn move that weakens a square, plan how a piece will occupy or attack that square before making the provocation.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 37: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-759",
       "text": "When your opponent has a queenside majority, consider whether a central break can distract their pieces or create a passed pawn on the other wing.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 37: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-760",
@@ -8377,11 +8392,14 @@
     {
       "id": "tip-762",
       "text": "When both sides have isolated pawns, assess which side can blockade and attack the weakness with more pieces; the number of targets alone does not determine the ending.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 37: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-763",
@@ -8413,11 +8431,14 @@
     {
       "id": "tip-766",
       "text": "If you are ahead in development, look for a central opening that uses your lead before the opponent completes coordination; delay can erase the advantage.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 37: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-767",
@@ -8521,11 +8542,14 @@
     {
       "id": "tip-778",
       "text": "If the opponent's queen is active near your king, consider exchanging queens or forcing it away before pursuing a distant pawn; king safety can outweigh a small material gain.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 37: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-779",
