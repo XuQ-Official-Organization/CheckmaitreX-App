@@ -6342,11 +6342,16 @@
       "text": "A queen is worth roughly nine points of material, a rook five, a bishop or knight three, and a pawn one in standard material evaluation.",
       "sourceTitle": "Chess piece value — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Chess_piece_value",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "Chess.com Chess Piece Value term page: a pawn is worth one point, a knight or bishop three points, a rook five points and a queen nine points (chess.com fetched 2026-12-15)",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 25: confirmed against Tier 2 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-443",
@@ -6364,11 +6369,16 @@
       "text": "Judit Polgár earned the Grandmaster title at 15 years and 4 months in 1991, breaking Bobby Fischer's long-standing record.",
       "sourceTitle": "Judit Polgár — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Judit_Polg%C3%A1r",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "Chess.com Judit Polgar player page: in 1991, at the age of 15 years and four months, she broke Bobby Fischer's record of being the youngest grandmaster in history (chess.com fetched 2026-12-15)",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 25: confirmed against Tier 2 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-445",
@@ -6397,11 +6407,16 @@
       "text": "The Petroff Defence (Russian Game) begins 1.e4 e5 2.Nf3 Nf6 and is named after Alexander Petrov.",
       "sourceTitle": "Petrov's Defence — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Petrov%27s_Defence",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "Chess.com Petrov's Defense opening page: Petrov's Defense begins 1.e4 e5 2.Nf3 Nf6; named for the 19th century Russian master Alexander Petrov (chess.com fetched 2026-12-15)",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 25: confirmed against Tier 2 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-448",

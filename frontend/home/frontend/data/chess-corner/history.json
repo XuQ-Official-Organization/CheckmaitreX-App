@@ -2555,11 +2555,16 @@
       "detail": "The first FIDE qualification cycle ended with the 1951 Botvinnik–Bronstein match, in which Botvinnik retained his title.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE History timeline (museum.fide.com/fide-history): cycle established by FIDE (1948-1951) concluded with the Botvinnik-Bronstein World Championship match; Botvinnik retained his title 1951 (fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 25: confirmed against Tier 1 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-161",
@@ -2779,11 +2784,16 @@
       "detail": "Sindarov defeated Wei Yi in the final tiebreak of the 2025 World Cup in Goa.",
       "sourceTitle": "FIDE — Javokhir Sindarov crowned 2025 FIDE World Cup Champion",
       "sourceUrl": "https://www.fide.com/javokhir-sindarov-crowned-2025-fide-world-cup-champion/",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "FIDE article Javokhir Sindarov crowned 2025 FIDE World Cup Champion: secured title after tiebreak, youngest FIDE World Cup Champion; final narrowed to Wei Yi and Sindarov, tiebreak result Wei Yi 0.5-1.5 Sindarov; dateline Goa, India (fide.com fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 25: confirmed against Tier 1 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "history-177",

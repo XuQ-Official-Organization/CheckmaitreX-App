@@ -65,12 +65,20 @@
     { "id": "history-104,107,109,111,126,143", "issue": "Tier 1 locus clause gaps in Museum bios: 104 Ding first-Chinese top-10 clause, 107 Alekhine 18.5-15.5 score, 109 Euwe 1937 Netherlands 15.5-9.5 score, 111 London Rules $10,000, 126 Karpov won Leningrad Interzonal 1973 (bio: excellent results/qualified only), 143 Rueb diploma 17 Dec 1935 - held (Batch 24)." },
     { "id": "history-105,106,108,110,112,113,114,115,118,119,120,121,122,123,124,125,132,133,134,135,136,137,139,140,141,142,144,145,146", "issue": "Duplicates of published facts 132,154,203,203,158,157,157,161,164,165,166,159,168,169,160,171/172,178,179,180,183,184,185,187/208,188,188,191,190,190,195 - held pending merge-or-retire (Batch 24)." },
     { "id": "tip-447,449,450,455,457,458,462", "issue": "Near-duplicates of promoted tips 132,160,217/218,200,132,320,030/206 - held (Batch 24 screen)." },
-    { "id": "duplicate records (ledgers Batches 3-24)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "fact-441,445,446,448,456,464", "issue": "Tier 1/2 loci absent (Wikipedia Tier 3 only): 441 Thompson problemist 1870s columns, 445 Staunton Illustrated London News 1845 first column, 446 Anastasia's mate pattern, 448 seven-piece tablebase longest forced win 517 moves, 456 Tal youngest champion 1960 aged 23 clause absent in Museum Tal bio, 464 Topalov San Luis 2005 - held (Batch 25)." },
+    { "id": "fact-443,449,450,451,452,453,454,455,457,459,460,461,462,463,465,466,467,468", "issue": "Duplicates of published facts/history 213,208,187,history-009,154,156,139,158/169,161,164,165,166+history-063,178,182,105+history-066,137,history-005,347 - held pending merge-or-retire (Batch 25)." },
+    { "id": "fact-458", "issue": "RECORD TEXT ERROR: states Spassky became world champion in 1966 defeating Petrosian; Museum bios confirm Spassky lost 1966 title match (history-116) and won crown 1969 (history-117). Text preserved not edited - held flagged (Batch 25; cf fact-439 side error Batch 24)." },
+    { "id": "history-147,148,149,150,151,152,153,154,155,156,158,159,161,162,163,164,165,166,167,168,169,170,171,172,173,174,178,184,190,191", "issue": "Duplicates of published facts/history 202,189,139,207,152,150,149,214,219,220/387,223,174,225/240,227/384,229,230,233+048,218/379,139,140,145,182,085,h070,h036 - held pending merge-or-retire (Batch 25)." },
+    { "id": "history-157", "issue": "Gareyev 48 simultaneous blindfold games 2016 won 35: Museum homepage fact 27 lacks simultaneous descriptor - held same gap as fact-151 (Batch 25 re-verified)." },
+    { "id": "history-175", "issue": "Score conflict: record 6.5-2.5 Ju-Tan 2025 vs FIDE clinching article match-score box 6.5-2 (finale article no score). Fifth title/venues confirmed Tier 1 - held texts preserved pending score locus (Batch 25)." },
+    { "id": "history-177,179,180,181,182,183,185,186,187,188,189,192", "issue": "Tier 1 loci absent: 177 Khalifman 1999, 179 Ponomariov 2002, 180 Kasimdzhanov 2004, 181 Topalov San Luis 2005, 182 Tal Portoroz 1958, 183 Fine declined 1948, 185-189/192 rapid/blitz champions by year - held (Batch 25)." },
+    { "id": "tip-463,466,468,474,476,478", "issue": "Near-duplicates of promoted tips 198/274,100,151,443,175,238/018 - held (Batch 25 screen)." },
+    { "id": "duplicate records (ledgers Batches 3-25)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 441 onward (resolve held OlimpBase/Tier 1/2 loci 395-398/401/402/405/410/414/415/416/417/418/420/422/424/425/432/437/440 and fact-151 descriptor, 433 NY venue, 434/435 wording clauses when sources fetched; loci 155/173/176/206/232/330/331/338 pending; fact-439 side error flagged - record text preserved).",
-    "Tips 463 onward SME tranche (held near-duplicates listed in flagged).",
+    "Facts 469 onward (resolve held OlimpBase/Tier 1/2 loci 395-398/401/402/405/410/414/415/416/417/418/420/422/424/425/432/437/440/441/445/446/448/456/464 and fact-151 descriptor, 433 NY venue, 434/435 wording clauses when sources fetched; loci 155/173/176/206/232/330/331/338 pending; fact-439/458 record errors flagged - texts preserved).",
+    "Tips 479 onward SME tranche (held near-duplicates listed in flagged).",
     "Learning 50 onward / Competition 50 onward primary loci / History-Legacy 33-40 Wikiquote held.",
-    "Dated history 147 onward Tier 1/2 confirmations; held loci history-104/107/109/111/126/143 clauses, history-067/068 rapid-tiebreak formats, history-074/100 age-17."
+    "Dated history 193 onward Tier 1/2 confirmations; held loci history-104/107/109/111/126/143 clauses, 175 score conflict, 177/179/180/181/182/183/185-189/192 loci, history-067/068 rapid-tiebreak formats, history-074/100 age-17."
   ]
 }
