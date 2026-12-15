@@ -2538,6 +2538,48 @@
       "heldBack": [],
       "rejectedNew": 0,
       "note": "Batch 43 = 6 museum (Tier 2) facts promoted. Published total now 1185 (facts 443). Remaining facts needs_research: 164."
+    },
+    {
+      "batch": 44,
+      "date": "2026-12-15",
+      "method": "FIDE Chess Museum Tier 2 pages fetched 2026-12-15 (museum.fide.com home, fide-history, geography-of-chess-olympiads). 19 held-needs_research museum facts verified clause-by-clause against museum text; promoted to verified/published Tier 2. fact-151/212 (Gareyev 48 games 2016 winning 35), fact-221 (1986 Dubai 108 teams), fact-222 (1999 IOC recognition June 15), fact-224 (2006 Kramnik-Topalov reunification), fact-238 (2024 Budapest 188/169 teams), fact-239 (2023 Belgrade 26 teams), fact-332 (1927 London Olympiad), fact-333 (1927 Womens Championship Menchik), fact-335 (1939 Buenos Aires suspended), fact-336 (1950 International Grandmaster), fact-338 (since 1950 biennial), fact-378 (1939 Germany won Buenos Aires), fact-380 (1948-1951 qualification cycle Botvinnik retained), fact-381 (1969 July 20 International Chess Day), fact-382 (2006 Grischuk blitz Rishon LeZion), fact-383 (2019 Fischer Random So won), fact-386 (1964 Tel Aviv 50 teams), fact-388 (1971 first rating list Fischer 2760 Spassky 2690). Held: fact-327 (museum June 20 vs record July 20 date discrepancy), fact-385 (page says Karpov won Mazatlan 1988 not Tal Saint John), fact-155/209/210/211/232/236/390/391 (clauses not located in fetched museum sources).",
+      "promoted": {
+        "chess-facts": [
+          "fact-151",
+          "fact-212",
+          "fact-221",
+          "fact-222",
+          "fact-224",
+          "fact-238",
+          "fact-239",
+          "fact-332",
+          "fact-333",
+          "fact-335",
+          "fact-336",
+          "fact-338",
+          "fact-378",
+          "fact-380",
+          "fact-381",
+          "fact-382",
+          "fact-383",
+          "fact-386",
+          "fact-388"
+        ],
+        "chess-tips": [],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        {
+          "id": "fact-327",
+          "reason": "Museum fide-history text says June 20 Paris founding; record claims July 20. Date clause mismatch under strict standard."
+        },
+        {
+          "id": "fact-385",
+          "reason": "Museum text says Karpov won 1988 Mazatlan rapid; record claims Tal won Saint John 1988 blitz age 51. Locus conflict."
+        }
+      ],
+      "rejectedNew": 0,
+      "note": "Batch 44 = 19 museum (Tier 2) facts promoted. Published total now 1204 (facts 462). Remaining facts needs_research: 145."
     }
   ]
 }
