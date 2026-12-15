@@ -3850,6 +3850,271 @@
         }
       ],
       "note": "Batch 58 = 9 history promotions + 0 rejections. Published total now 1443 (history 268). NeedsResearch 2794; Rejected 8841; Total 13078. Gate violations 0. Inventory 13,078 < 20,000 target: source-backed NEW authoring plan and owner scope/source authorization needed."
+    },
+    {
+      "batch": 59,
+      "date": "2026-12-15",
+      "method": "Pre-template history NR pool continued (72 records with id < 348 after Batch 58) audited clause-by-clause against newly fetched Tier 2 Chess.com \"All The World Chess Champions\" list/article (chess.com/article/view/world-chess-champions, updated 2026-12-10, saved b59) and Chess.com \"Paul Morphy\" article (chess.com/article/view/paul-morphy, saved b59), combined with saved Tier 1 FIDE Chess Museum champion biographies and FIDE History timeline. 12 promoted: 172 (1948 five-player Hague-Moscow FIDE tournament won by Botvinnik), 216 (Botvinnik won first FIDE World Championship 1948 after Alekhine death; combined pages), 225 (Tal 1960 age 23 beat Botvinnik 12.5-8.5 Moscow eighth champion), 232 (Morphy won First American Chess Congress 1857 New York, 1858 European tour), 245 (Spassky beat Petrosian Moscow 1969 tenth champion), 257 (Lasker beat Marshall 1907 WC match), 259 (Capablanca beat Lasker 1921 third official champion), 269 (Smyslov beat Botvinnik 1957 seventh champion), 271 (Tal beat Botvinnik 1960 eighth champion age 23), 275 (Spassky beat Petrosian 1969 tenth champion), 290 (Ponomariov 2002 FIDE knockout champion age 18), 291 (Kasimdzhanov 2004 FIDE knockout champion). 0 rejections this batch.",
+      "promoted": {
+        "today-in-chess-history": [
+          "history-172",
+          "history-216",
+          "history-225",
+          "history-232",
+          "history-245",
+          "history-257",
+          "history-259",
+          "history-269",
+          "history-271",
+          "history-275",
+          "history-290",
+          "history-291"
+        ]
+      },
+      "rejectedNew": [],
+      "heldBack": [
+        {
+          "id": "history-068",
+          "reason": "Carlsen museum page says prevailing in tiebreaks over Caruana (London, 2018); lacks classical portion drawn and rapid tiebreak clauses."
+        },
+        {
+          "id": "history-104",
+          "reason": "Ding Liren museum page confirms August 2015 top-10 rating 2770 and first Chinese to break 2800, but not first Chinese player to reach top ten; held."
+        },
+        {
+          "id": "history-166",
+          "reason": "FIDE timeline has 2018 Batumi Dvorkovich elected FIDE President (reelected 2022) but lacks record clause at the 2018 Chess Olympiad."
+        },
+        {
+          "id": "history-175",
+          "reason": "Ju Wenjun 2025 match Shanghai/Chongqing 6.5-2.5 fifth consecutive title not yet checked against FIDE official report; Chess.com women page only through 2023 titles."
+        },
+        {
+          "id": "history-178",
+          "reason": "Anand biography confirms 2000 seven straight matches and final vs Shirov (3.5-0.5) but does not name Tehran; held."
+        },
+        {
+          "id": "history-179",
+          "reason": "Chess.com confirms Ponomariov 2002 age 18 knockout youngest FIDE champion, but Moscow venue / Ivanchuk final clauses absent; held."
+        },
+        {
+          "id": "history-181",
+          "reason": "Topalov 2005 eight-player field confirmed by Chess.com, but double round-robin / Argentina / San Luis clauses absent; held."
+        },
+        {
+          "id": "history-183",
+          "reason": "Reuben Fine declined 1948 invitation not checked against Tier 1/2 locus."
+        },
+        {
+          "id": "history-198",
+          "reason": "Steinitz museum/Chess.com confirm first WC 1886, Prague native, father of positional chess; 17 May birth date absent and wording differs; held."
+        },
+        {
+          "id": "history-201",
+          "reason": "Morphy Chess.com article confirms died July 10 1884 age 47, but American genius/dominated 1857-1859 wording and death place clauses not literal; held."
+        },
+        {
+          "id": "history-205",
+          "reason": "Deep Blue 1997 May 11 Game 6 19 moves clauses not in fetched sources."
+        },
+        {
+          "id": "history-206",
+          "reason": "Fischer 1972 Reykjavik title confirmed; exact 1 Sept date and 21st game clauses absent."
+        },
+        {
+          "id": "history-207",
+          "reason": "Steinitz 1886 first WC vs Zukertort confirmed; 29 March final game/New Orleans clauses absent."
+        },
+        {
+          "id": "history-208",
+          "reason": "FIDE about/timeline pages confirm Paris 1924 and July 20 International Chess Day, but founding entry says June 20 and French name absent; held."
+        },
+        {
+          "id": "history-210",
+          "reason": "Maroczy birth 3 May 1870 / Maroczy Bind clauses not in fetched sources."
+        },
+        {
+          "id": "history-211",
+          "reason": "Marshall birth 10 Aug 1877 / US Championship 27 years / Marshall Attack clauses not in fetched sources."
+        },
+        {
+          "id": "history-212",
+          "reason": "Tartakower birth 22 Feb 1887 / aphorisms clauses not in fetched sources."
+        },
+        {
+          "id": "history-213",
+          "reason": "Tartakower death 5 Feb 1956 Paris age 68 clauses not in fetched sources."
+        },
+        {
+          "id": "history-214",
+          "reason": "Marshall death 9 Nov 1944 age 67 Jersey City clauses not in fetched sources."
+        },
+        {
+          "id": "history-215",
+          "reason": "Maroczy death 29 May 1951 Budapest age 81 clauses not in fetched sources."
+        },
+        {
+          "id": "history-217",
+          "reason": "Chess.com confirms only champion to die holding title 1946, but record 18 Dec date/Estoril/age 53 clauses absent; date flagged for verification."
+        },
+        {
+          "id": "history-218",
+          "reason": "Alekhine born 1892 undefeated champion confirmed; 31 Oct date/Moscow/Russian-French clauses absent; held."
+        },
+        {
+          "id": "history-219",
+          "reason": "Kramnik/Kasparov/Chess.com confirm 2000 London Classical title win and Kasparov 1985-2000 reign, but literal 15-year reign clause absent; held."
+        },
+        {
+          "id": "history-220",
+          "reason": "Anand 2007 tournament win confirmed, but Mexico City and first Indian world champion clauses absent; held."
+        },
+        {
+          "id": "history-221",
+          "reason": "Chess.com confirms died 1944 Luftwaffe bombing London age 38 while champion; exact 27 Sept date and 17-year unbeaten clause not literal; held."
+        },
+        {
+          "id": "history-222",
+          "reason": "Menchik born 1906, first Women's World Champion 1927 confirmed; 16 Feb date and British/17-year unbeaten clauses not literal; held."
+        },
+        {
+          "id": "history-223",
+          "reason": "Morphy 1858 tour and 1859 retirement confirmed, but age 22 legal career New Orleans clause absent; held."
+        },
+        {
+          "id": "history-226",
+          "reason": "Tal 1958 Portoroz Interzonal Yugoslavia clauses not in fetched sources."
+        },
+        {
+          "id": "history-230",
+          "reason": "Botvinnik museum states (1911-1994) conflicting with record 1995 death; held pending second source."
+        },
+        {
+          "id": "history-231",
+          "reason": "London 1851 Anderssen/Staunton fourth clauses not in fetched sources."
+        },
+        {
+          "id": "history-235",
+          "reason": "BCF 1904 founded / ECF 2012 rename not checked."
+        },
+        {
+          "id": "history-236",
+          "reason": "Hastings 1895 Lasker third clauses not in fetched sources."
+        },
+        {
+          "id": "history-237",
+          "reason": "FIDE Capablanca/Lasker confirm 1921 Havana +4-0=10 and 27-year reign, but explicit 9-5 score clause absent; held."
+        },
+        {
+          "id": "history-238",
+          "reason": "Menchik 1927 London inaugural confirmed, but 10.5/11 score clause absent; held."
+        },
+        {
+          "id": "history-239",
+          "reason": "Karpov/Fischer/Chess.com confirm 1975 default, but FIDE awarded/revised match conditions clauses absent; held."
+        },
+        {
+          "id": "history-241",
+          "reason": "Karpov-Korchnoi 1978 Baguio confirmed, but 32 games/6-5/21 draws clauses absent; held."
+        },
+        {
+          "id": "history-242",
+          "reason": "Petrosian 1963 ninth champion confirmed, but Moscow venue clause absent; held."
+        },
+        {
+          "id": "history-244",
+          "reason": "Petrosian 1929-1984 confirmed, but 13 Aug/stomach cancer/Moscow/age 54 clauses absent; held."
+        },
+        {
+          "id": "history-247",
+          "reason": "1970 USSR vs Rest of World Belgrade score/phrase not in fetched sources."
+        },
+        {
+          "id": "history-248",
+          "reason": "Ruy Lopez 1561 Spanish priest book confirmed, but Libros del Ajedrez title/earliest modern book clauses absent; held."
+        },
+        {
+          "id": "history-249",
+          "reason": "Philidor 1749 book confirmed, but English title/standard reference over a century clauses absent; held."
+        },
+        {
+          "id": "history-250",
+          "reason": "La Bourdonnais vs McDonnell 1834 London clauses not in fetched sources."
+        },
+        {
+          "id": "history-251",
+          "reason": "London 1851 first international tournament clauses not in fetched sources."
+        },
+        {
+          "id": "history-255",
+          "reason": "London 1883 Zukertort ahead of Steinitz clauses not in fetched sources."
+        },
+        {
+          "id": "history-258",
+          "reason": "Chess.com confirms 1910 Lasker retained title in drawn match vs Schlechter, but narrowly characterization absent; held."
+        },
+        {
+          "id": "history-260",
+          "reason": "FIDE timeline confirms Paris 1924 founding during tournament, but French name absent; held."
+        },
+        {
+          "id": "history-265",
+          "reason": "Chess.com confirms only champion to die while holding title 1946, but Estoril Portugal clause absent; held."
+        },
+        {
+          "id": "history-276",
+          "reason": "Fischer 1972 Reykjavik 11th champion confirmed, but Match of the Century phrase absent; held."
+        },
+        {
+          "id": "history-278",
+          "reason": "Karpov 1978 Baguio win vs Korchnoi confirmed, but tightly contested characterization absent; held."
+        },
+        {
+          "id": "history-280",
+          "reason": "1984 Karpov-Kasparov match terminated/controversy confirmed, but five months and 1984-85 clauses not literal; held."
+        },
+        {
+          "id": "history-283",
+          "reason": "Chess.com confirms Kasparov 1987 drawn match retained title, but Seville venue conflicts with museum Linares listing; held."
+        },
+        {
+          "id": "history-288",
+          "reason": "Deep Blue 1997 3.5-2.5 rematch clauses not in fetched sources."
+        },
+        {
+          "id": "history-292",
+          "reason": "Chess.com confirms 2005 eight-player FIDE tournament won by Topalov, but San Luis venue clause absent; held."
+        },
+        {
+          "id": "history-294",
+          "reason": "Chess.com confirms 2007 eight-player tournament won by Anand, but Mexico City venue clause absent; held."
+        },
+        {
+          "id": "history-304",
+          "reason": "Capablanca London 1927 ahead of Alekhine/Nimzowitsch not in fetched Capablanca bio/Chess.com article; held."
+        },
+        {
+          "id": "history-307",
+          "reason": "Botvinnik 1941 Absolute Championship clause not in fetched sources."
+        },
+        {
+          "id": "history-308",
+          "reason": "Botvinnik 1942 Moscow tournament clause not in fetched sources."
+        },
+        {
+          "id": "history-309",
+          "reason": "Botvinnik 1944 Moscow tournament clause not in fetched sources."
+        },
+        {
+          "id": "history-310",
+          "reason": "USA-USSR 1945 radio match score clauses not in fetched sources."
+        },
+        {
+          "id": "history-remaining-pretemplate",
+          "reason": "Remaining 60 pre-template NR history records not verified this batch; 1000 template-block records 348-1347 remain held individual-verification-only."
+        }
+      ],
+      "note": "Batch 59 = 12 history promotions + 0 rejections. Published total now 1455 (history 280). NeedsResearch 2782; Rejected 8841; Total 13078. Gate violations 0. Inventory 13,078 < 20,000 target: source-backed NEW authoring plan and owner scope/source authorization needed."
     }
   ]
 }
