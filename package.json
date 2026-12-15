@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "validate:chess-corner": "node scripts/validate-chess-corner.mjs",
     "test:chess-corner": "node scripts/test-chess-corner-selector.mjs",
-    "audit:daily-quotes": "node scripts/audit-daily-quotes.mjs"
+    "audit:daily-quotes": "node scripts/audit-daily-quotes.mjs",
+    "report:content": "node scripts/report-content-coverage.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

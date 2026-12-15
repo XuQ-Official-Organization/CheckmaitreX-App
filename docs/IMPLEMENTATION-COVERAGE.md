@@ -1,6 +1,6 @@
 # CheckmaîtréX implementation coverage matrix
 
-**Branch:** `feat/home-dynamic-welcome`  
+**Baseline:** `main`  
 **Purpose:** Keep implementation balanced across content, product modules, shared features, backend foundations, quality, and release work. This is an audit baseline, not a completion certificate.
 
 ## Working rules
@@ -33,11 +33,11 @@ Counts are current source-file inventory counts, not a certification that every 
 
 | Library | Current entries | Target | Gap |
 |---|---:|---:|---:|
-| Chess Facts | 398 | 10,000 | 9,602 |
-| Chess Tips | 932 | 10,000 | 9,068 |
-| Today in Chess | 197 | 10,000 | 9,803 |
+| Chess Facts | 398 | 1,500 | 1,102 |
+| Chess Tips | 932 | 1,500 | 568 |
+| Today in Chess | 197 | 1,500 | 1,303 |
 
-All new facts/history require source title and HTTPS URL. Tips must remain original, actionable, technically sound, and non-repetitive. Year-only history spotlights must not be presented as exact-date anniversaries.
+All new facts/history require source title and HTTPS URL. Tips must remain original, actionable, technically sound, and non-repetitive. Year-only history spotlights must not be presented as exact-date anniversaries. The repository owner confirmed a 1,500-per-category target for these three libraries, superseding the earlier 10,000-per-library goal. Track the live gap with `npm run report:content`.
 
 ### Five Home daily cards
 
@@ -94,7 +94,7 @@ The daily editorial cards are the exception: their GitHub-managed JSON files are
 |---|---|---|
 | Chess Corner content validation | `validate:chess-corner` script exists | Run on each batch; expand checks as needed |
 | Chess Corner selector tests | `test:chess-corner` script exists | Run and preserve no-repeat/date behavior |
-| Daily Quote validation | Seven TypeScript category files and typed schema exist | Add explicit automated integrity/coverage checks without altering quote behavior |
+| Daily Quote validation | `audit:daily-quotes` structural check plus `report:content` coverage report exist | Run on each batch; keep target gaps visible without blocking CI |
 | TypeScript/build | CI invokes `npm run build` | Confirm latest branch CI result |
 | Responsive QA | CSS/page files exist | Test Android, iPhone, tablet, laptop and desktop |
 | Functional QA | Routes/components exist | Exercise all navigation, controls, empty/error states and persistence |
@@ -114,8 +114,8 @@ For each continuation batch, select work from more than one workstream when prac
 
 ## Current verified snapshot
 
-- Daily Quote: 133 total across seven categories.
-- Chess Corner: 398 facts, 932 tips, 197 history entries.
+- Daily Quote: 133 total across seven categories (target 1,500 per category / 10,500 total).
+- Chess Corner: 398 facts, 932 tips, 197 history entries (target 1,500 per library / 4,500 total).
 - Six primary navigation module source structures and five shared-feature source structures are present.
 - Seven backend directories are placeholders only in the inspected repository tree.
 - The current work is not production-ready or fully verified. This matrix must be updated only when evidence changes.
