@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-52",
+  "checkpoint": "phase4b-batch-53",
   "completedBatches": [
     1,
     2,
@@ -54,12 +54,13 @@
     49,
     50,
     51,
-    52
+    52,
+    53
   ],
-  "publishedTotal": 1366,
+  "publishedTotal": 1396,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 53: (1) primary-cited needsResearch subsets in remaining 6 quote categories (theory/strategy/psychology/learning/competition/history-legacy): extract NR records, fetch cited Wikisource/Gutenberg/chesshistory loci, promote exact wording+attribution only. (2) Wikiquote-only pools (~142/category): trace to primary texts grouped by author in bounded sub-batches; Wikiquote alone never verifies. (3) Capablanca endgame quotes (philosophy ids 42, 82) locus hunt in 1921 edition (archive.org scan); Franklin Morals of Chess via Gutenberg text. (4) Held opening loci via ChessBase (Evans 490, Marshall 437, Berlin 436). Resume from checkpoint only.",
+  "nextAction": "Batch 54: (1) Wikiquote-only NR pools (~879 across 7 quote categories): trace grouped by author to primary texts (Wikisource/Gutenberg/chesshistory) in bounded sub-batches; Wikiquote alone never verifies. (2) Theory Wikisource-cited paraphrase pool (49): quotes absent from cited Chess Fundamentals/My System loci - needs alternative editions (archive.org scans) or stays held. (3) Remaining facts loci via ChessBase (Evans 490, Marshall 437, Berlin 436, Smith-Morra 1042). (4) History-003 Morphy Tier 2 locus. Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",

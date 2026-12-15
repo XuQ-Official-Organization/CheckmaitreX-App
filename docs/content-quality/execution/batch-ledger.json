@@ -3116,6 +3116,68 @@
         }
       ],
       "note": "Batch 52 = 4 promoted. Published total now 1366."
+    },
+    {
+      "batch": 53,
+      "date": "2026-12-15",
+      "method": "All 212 primary-cited needsResearch quotes across theory/strategy/psychology/learning/competition/history-legacy extracted; only 35 unique source URLs. Pages bulk-fetched via curl (31 substantive; Cambridge paywall challenge page, 1.1KB failed libarch PDF, Wikipedia Tier 3 excluded by rule). Normalized exact-substring matching plus fragment diagnostics and per-match context/attribution review. 30 promotions on exact wording+attribution: strategy 5 (Purdy x2 dup ids 4/10, Philidor 7, Carlsen via Chess.com news 13, Napier 14), psychology 6 (Purdy 6, Napier 7, Capablanca 8, Pillsbury 9/12, Lewis 10), learning 10 (Napier 1/7 dup, Keres 2/8, Abrahams 3/9, Maroczy 6/12 dup, Capablanca 10, Tarrasch-via-Napier 17), competition 5 (Boden 3/9 dup, Steinitz 5, Lasker-on-Steinitz 12, Penn 13), history-legacy 4 (Damiano 3, Blackburne 6, Bird 8, Tartakower 9 customary translation). Theory: 0/49 - distinctive fragments absent from cited Wikisource loci (paraphrased/invented wording), all held. Other Wikisource-cited unmatched quotes likewise held.",
+      "promoted": {
+        "chess-strategy-calculations": [
+          4,
+          7,
+          10,
+          13,
+          14
+        ],
+        "chess-psychology-mindset": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          12
+        ],
+        "chess-learning-mastery": [
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          17
+        ],
+        "chess-competition-sportsmanship": [
+          3,
+          5,
+          9,
+          12,
+          13
+        ],
+        "chess-history-legacy-quotes": [
+          3,
+          6,
+          8,
+          9
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "theory-primary-cited-class",
+          "reason": "49 records: exact wording absent from cited Wikisource loci (fragment diagnostics confirm paraphrase/invention); 1 Wikipedia Tier 3 excluded by rule"
+        },
+        {
+          "id": "remaining-primary-cited-182",
+          "reason": "182 of 212 primary-cited records did not match cited loci verbatim (133 unmatched incl. paywalled Cambridge x2, failed libarch PDF x2, Wikipedia x1); held pending alternative Tier 1/2 loci"
+        },
+        {
+          "id": "wikiquote-only-pools",
+          "reason": "~879 needsResearch records across 7 quote categories cite only Wikiquote (Tier 3) - primary-text tracing required per quote, bounded sub-batches"
+        }
+      ],
+      "note": "Batch 53 = 30 promoted. Published total now 1396."
     }
   ]
 }
