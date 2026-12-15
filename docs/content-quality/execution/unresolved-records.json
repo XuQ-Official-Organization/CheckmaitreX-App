@@ -59,12 +59,18 @@
     { "id": "fact-399,400,403,404,406,407,408,409,411,412,413", "issue": "Duplicates of published facts/history 139,082,history-009,164,004,005,founding-005 family,137,347,104,138 - held pending merge-or-retire (Batch 23)." },
     { "id": "history-091,094,096,097,098,099,100", "issue": "Duplicates of published facts 111/123,129,history-071,130,112,131 or locus pending (100 age-17 = history-074) - held (Batch 23)." },
     { "id": "tip-423,425,426,427,429,430,431,433,434,436,437,438", "issue": "Near-duplicates of promoted tips 215/062,160,105/081,120/213,200,410,122,362/132,217/218,095/396,059,139 - held (Batch 23 screen)." },
-    { "id": "duplicate records (ledgers Batches 3-23)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "fact-417,418,420,422,424,425,432,437,440", "issue": "Tier 1/2 loci absent (Wikipedia Tier 3 only or institutional pages lack clause): 417 Hastings 1895, 418 Lucena 1497, 420 Morphy Paris 1858 blindfold, 422 Karnamak c.600, 424 chessboxing Berlin 2003, 425 Hall of Fame St Louis 2013, 432 earliest pieces 7th c, 437 Marshall 1936 (Chessgames 403), 440 de Cessolis c.1275 - held (Batch 24)." },
+    { "id": "fact-419,423,428,429,430,436", "issue": "Duplicates of published facts 007/021/022,150,151,187/208,101+history-062,178 - held pending merge-or-retire (Batch 24)." },
+    { "id": "fact-433,434,435,439", "issue": "Locus clause gaps/record error: 433 WCHOF Morphy bio confirms 1857 Congress win, New York venue unstated; 434 statistical/at-master-level wording exceeds Chess.com locus; 435 ...c5 clause absent in Chess.com KID page; 439 record says Black sacrifices knight in Fried Liver, Chess.com confirms White sacrifices - record text error flagged, texts preserved not edited - held (Batch 24)." },
+    { "id": "history-104,107,109,111,126,143", "issue": "Tier 1 locus clause gaps in Museum bios: 104 Ding first-Chinese top-10 clause, 107 Alekhine 18.5-15.5 score, 109 Euwe 1937 Netherlands 15.5-9.5 score, 111 London Rules $10,000, 126 Karpov won Leningrad Interzonal 1973 (bio: excellent results/qualified only), 143 Rueb diploma 17 Dec 1935 - held (Batch 24)." },
+    { "id": "history-105,106,108,110,112,113,114,115,118,119,120,121,122,123,124,125,132,133,134,135,136,137,139,140,141,142,144,145,146", "issue": "Duplicates of published facts 132,154,203,203,158,157,157,161,164,165,166,159,168,169,160,171/172,178,179,180,183,184,185,187/208,188,188,191,190,190,195 - held pending merge-or-retire (Batch 24)." },
+    { "id": "tip-447,449,450,455,457,458,462", "issue": "Near-duplicates of promoted tips 132,160,217/218,200,132,320,030/206 - held (Batch 24 screen)." },
+    { "id": "duplicate records (ledgers Batches 3-24)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 417 onward (resolve held OlimpBase/Tier 1/2 loci 395-398/401/402/405/410/414/415/416 and fact-151 descriptor when sources fetched; loci 155/173/176/206/232/330/331/338 pending).",
-    "Tips 447 onward SME tranche (held near-duplicates listed in flagged).",
+    "Facts 441 onward (resolve held OlimpBase/Tier 1/2 loci 395-398/401/402/405/410/414/415/416/417/418/420/422/424/425/432/437/440 and fact-151 descriptor, 433 NY venue, 434/435 wording clauses when sources fetched; loci 155/173/176/206/232/330/331/338 pending; fact-439 side error flagged - record text preserved).",
+    "Tips 463 onward SME tranche (held near-duplicates listed in flagged).",
     "Learning 50 onward / Competition 50 onward primary loci / History-Legacy 33-40 Wikiquote held.",
-    "Dated history 103 onward Tier 1/2 confirmations; held loci history-067/068 rapid-tiebreak formats, history-074/100 age-17."
+    "Dated history 147 onward Tier 1/2 confirmations; held loci history-104/107/109/111/126/143 clauses, history-067/068 rapid-tiebreak formats, history-074/100 age-17."
   ]
 }
