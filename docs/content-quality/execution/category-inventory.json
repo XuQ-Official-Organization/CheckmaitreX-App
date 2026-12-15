@@ -6,9 +6,9 @@
     "chess-philosophy": {
       "total": 1164,
       "rejected": 1000,
-      "needsResearch": 157,
-      "published": 7,
-      "gapToTarget": 1993
+      "needsResearch": 153,
+      "published": 11,
+      "gapToTarget": 1989
     },
     "chess-strategy-calculations": {
       "total": 1164,
@@ -77,7 +77,7 @@
   "totals": {
     "records": 13078,
     "rejected": 8833,
-    "needsResearch": 2883,
-    "published": 1362
+    "needsResearch": 2879,
+    "published": 1366
   }
 }

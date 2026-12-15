@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-51",
+  "checkpoint": "phase4b-batch-52",
   "completedBatches": [
     1,
     2,
@@ -53,12 +53,13 @@
     48,
     49,
     50,
-    51
+    51,
+    52
   ],
-  "publishedTotal": 1362,
+  "publishedTotal": 1366,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 52: (1) inventory-remediate daily-quotes TS categories in frontend/home/frontend/data/daily-quotes/index.ts (~1100 needsResearch; quotes need Tier 1/2 attribution, Wikiquote alone never verifies); (2) remaining opening loci via ChessBase/365chess (Albin 569, Stafford 573, Latvian 909, Marshall 437, Fried Liver 439, Evans 490, Smith-Morra 1042, Berlin 436 Kramnik-2000, Modern 495/519/907 1.e4 g6); (3) clause-bound holds: Sicilian 434/471 master-level qualifier, KID 435 c5-break, KID 476 dynamic, QGD 482 respected, Dutch 498 unbalanced/fighting, Stonewall 513 solid. History-003 Morphy via fetchable Tier 2. Block 348-1347 individual-only. Resume from checkpoint only.",
+  "nextAction": "Batch 53: (1) primary-cited needsResearch subsets in remaining 6 quote categories (theory/strategy/psychology/learning/competition/history-legacy): extract NR records, fetch cited Wikisource/Gutenberg/chesshistory loci, promote exact wording+attribution only. (2) Wikiquote-only pools (~142/category): trace to primary texts grouped by author in bounded sub-batches; Wikiquote alone never verifies. (3) Capablanca endgame quotes (philosophy ids 42, 82) locus hunt in 1921 edition (archive.org scan); Franklin Morals of Chess via Gutenberg text. (4) Held opening loci via ChessBase (Evans 490, Marshall 437, Berlin 436). Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",

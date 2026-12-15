@@ -3056,6 +3056,66 @@
         }
       ],
       "note": "Batch 51 = 14 promoted. Published total now 1362."
+    },
+    {
+      "batch": 52,
+      "date": "2026-12-15",
+      "method": "Philosophy needsResearch pool inventoried: 156 records, of which 142 cite only en.wikiquote.org (Tier 3 - never verifies alone, held as class). The 14 primary-cited records were checked quote-by-quote against fetched Tier 1/2 loci: Wikisource proofread first-edition transcriptions (Table-Talk 1821 djvu/210 = printed p.198; Chess Fundamentals Part I/1, I/3, I/5) and E. Winter chesshistory.com quotations/philidor pages reproducing cited editions with page numbers. 4 promotions on EXACT wording+attribution matches: Hazlitt Table-Talk p.198 (Tier 1), Lasker Manual p.262 (Tier 2), Tarrasch Game of Chess p.xi Smith/Bone translation (Tier 2), Philidor Chess Analysed 1750 pp.ix-x (Tier 2). Held: Franklin id6 (wording not located in any fetched Tier 1/2 text; Cambridge paywalled; Wikisource Morals of Chess 1793/1841 URLs 404), Pratt id10 (locus gives fragment only; essential-tendency clause unverified), Pratt id13 (not on locus), Capablanca ids 42/82/92/142/111/132/161 (exact wording not located in fetched Chess Fundamentals loci).",
+      "promoted": {
+        "chess-philosophy": [
+          2,
+          8,
+          9,
+          14
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "philosophy-6",
+          "reason": "Franklin quote wording not located in fetched Tier 1/2 text (Cambridge abstract paywalled; Wikisource versions 404)"
+        },
+        {
+          "id": "philosophy-10",
+          "reason": "Pratt locus gives fragment only (a gymnasium of the mind); in-its-essential-tendency clause unverified"
+        },
+        {
+          "id": "philosophy-13",
+          "reason": "Pratt suffrages-of-contemplative-men quote not located on cited locus"
+        },
+        {
+          "id": "philosophy-42",
+          "reason": "Capablanca endgame-study quote exact wording not located in fetched Chess Fundamentals loci (Part I/1, I/3); record cites nonexistent Part III in this edition"
+        },
+        {
+          "id": "philosophy-82",
+          "reason": "Capablanca every-player-endgame quote not located in fetched loci"
+        },
+        {
+          "id": "philosophy-92",
+          "reason": "Chess-is-a-language-unto-itself quote not located in fetched introduction/preface loci"
+        },
+        {
+          "id": "philosophy-142",
+          "reason": "duplicate of philosophy-92; not located"
+        },
+        {
+          "id": "philosophy-111",
+          "reason": "In-chess-every-piece-has-a-purpose not located in Part I/5 Relative Value of the Pieces"
+        },
+        {
+          "id": "philosophy-132",
+          "reason": "duplicate of philosophy-111; not located"
+        },
+        {
+          "id": "philosophy-161",
+          "reason": "duplicate of philosophy-111; not located"
+        },
+        {
+          "id": "philosophy-wikiquote-class",
+          "reason": "142 needsResearch records cite only en.wikiquote.org (Tier 3); Wikiquote alone never verifies - primary-text tracing required per quote"
+        }
+      ],
+      "note": "Batch 52 = 4 promoted. Published total now 1366."
     }
   ]
 }
