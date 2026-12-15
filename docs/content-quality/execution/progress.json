@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-47",
+  "checkpoint": "phase4b-batch-48",
   "completedBatches": [
     1,
     2,
@@ -49,12 +49,13 @@
     44,
     45,
     46,
-    47
+    47,
+    48
   ],
-  "publishedTotal": 1300,
+  "publishedTotal": 1317,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 48: remaining museum champion pages (ding-liren history-099/104/105, gukesh-dommaraju history-091, vera-menchik history-053, magnus-carlsen done), scoresheets thematic (history-044), women champions exhibit (history-054), olympiad bulletin exhibits (history-047/168/169/170), wch2023 champions page (5 records). Then Wikipedia facts 399+ via Chess.com/OlimpBase Tier 1/2 loci. Pre-348 history mining continues; block 348-1347 individual-only. Resume from checkpoint only.",
+  "nextAction": "Batch 49: remaining 0-347 history NR (~107): fetch his.fide.com/historical-documents (2), academic.oup Morphy (history-003), fide.com Ju Wenjun news (1), bulletin-30th exhibit (history-170), records-of-olympiads exhibit (history-051), 1948 memorabilia (history-172 dup). Wikipedia-cited singles need Tier 1/2 alternatives (Britannica/FIDE/OlimpBase/ChessBase). Facts 399+ Wikipedia via Chess.com terms/OlimpBase. Block 348-1347 individual-only. Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",

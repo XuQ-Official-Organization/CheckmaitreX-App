@@ -2807,6 +2807,56 @@
       ],
       "rejectedNew": 0,
       "note": "Batch 47 = 27 records promoted. Published total now 1300 (facts 469, history 223)."
+    },
+    {
+      "batch": 48,
+      "date": "2026-12-15",
+      "method": "FIDE Tier 2 fetched 2026-12-15: museum Ding Liren (Sep 2017 first Chinese Candidates qualifier via WC final; 2800 barrier first Chinese 14th ever), Gukesh (2019 GM 12y7m17d second-youngest), Vera Menchik (inaugural 1927, dominant pre-war); scoresheets thematic (Euwe 1935 comeback 15.5-14.5); Euwe diploma exhibit (Rueb, Amsterdam 17 Dec 1935); women champions facts exhibit (lone 1937 match, predominant 1950s); bulletin-28th exhibit (Thessaloniki 1988 Soviet six-point win Kasparov+Karpov top boards, Hungary women beat USSR with Polgars); fide-history (Thessaloniki 1984 88 teams); WCH2023 champions timeline official FIDE (Lasker defenses Marshall 1907/Tarrasch 1908/Janowsky 1910/Schlechter 1910; Petrosian ninth champion 1963; Khalifman Las Vegas 1999 knockout beat Akopian; Kasimdzhanov Tripoli 2004 beat Adams final). 17 history promoted.",
+      "promoted": {
+        "today-in-chess-history": [
+          "history-044",
+          "history-047",
+          "history-053",
+          "history-054",
+          "history-091",
+          "history-099",
+          "history-105",
+          "history-115",
+          "history-143",
+          "history-147",
+          "history-148",
+          "history-149",
+          "history-150",
+          "history-168",
+          "history-169",
+          "history-177",
+          "history-180"
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "history-104",
+          "reason": "First-Chinese-top-10 clause absent on Ding Liren page (page states Aug 2015 top-10 2770 only)"
+        },
+        {
+          "id": "history-178",
+          "reason": "Tehran venue clause absent on WCH2023 timeline Anand section"
+        },
+        {
+          "id": "history-179",
+          "reason": "Moscow venue clause absent on WCH2023 timeline Ponomariov section"
+        },
+        {
+          "id": "history-181",
+          "reason": "Eight-player double round-robin format clause absent on timeline Topalov section"
+        },
+        {
+          "id": "history-172",
+          "reason": "Duplicate clause set covered by history-152 (1948 Hague-Moscow Botvinnik)"
+        }
+      ],
+      "rejectedNew": 0,
+      "note": "Batch 48 = 17 history promoted. Published total now 1317 (history 240)."
     }
   ]
 }
