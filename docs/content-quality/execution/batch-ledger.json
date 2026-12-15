@@ -2954,6 +2954,108 @@
         }
       ],
       "note": "Batch 50 = 24 promoted + 1 rejected (fact-458 false). Published total now 1348."
+    },
+    {
+      "batch": 51,
+      "date": "2026-12-15",
+      "method": "Opening-move and characterization facts verified clause-by-clause against Tier 2 Chess.com opening pages (already-fetched op-*.txt/cc-*.txt loci in tmp plus live webfetch of chess.com/openings/Alekhines-Defense, Slav-Defense, Kings-Indian-Defense, Nimzowitsch-Larsen-Attack). Moves-only promotions per precedent (550s exact move strings found in locus): Scandinavian 551, Philidor 553, Vienna 557, Benoni 562, Trompowsky 575, Petrov 775, Bird 1041, Alekhine 973, Slav 570, Vienna Gambit 1173, Larsen 908. Characterization promotions where every clause appears verbatim/paraphrase-exact in locus: Trompowsky offbeat 505, Petrov most-solid 492, Pirc allows-expand/counterattack 518. 14 promoted. Held: Sicilian 434/471 (at-master-level qualifier absent; locus says masters and beginners alike), KID 435 (c5 break absent), KID 476 (dynamic absent), QGD 482 (respected absent, template file), Dutch 498 (unbalanced/fighting absent), Stonewall 513 (solid absent), Modern 495/519/907 (hypermodern/1.e4 g6 not located), Albin 569/Stafford 573/Latvian 909/Marshall 437/FriedLiver 439 (template-failure files), Berlin 436 + Smith-Morra 1042 + Evans 490 (no Chess.com page; URLs redirect to index).",
+      "promoted": {
+        "chess-facts": [
+          "fact-551",
+          "fact-553",
+          "fact-557",
+          "fact-562",
+          "fact-575",
+          "fact-505",
+          "fact-775",
+          "fact-492",
+          "fact-1041",
+          "fact-973",
+          "fact-570",
+          "fact-1173",
+          "fact-908",
+          "fact-518"
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "fact-434",
+          "reason": "statistically/at-master-level qualifiers absent in Sicilian locus (most popular response to 1.e4; employed by masters and beginners alike)"
+        },
+        {
+          "id": "fact-471",
+          "reason": "at-master-level qualifier absent in Sicilian locus"
+        },
+        {
+          "id": "fact-435",
+          "reason": "...c5 break clause absent on KID page (hypermodern, concedes centre, ...e5 thematic break confirmed)"
+        },
+        {
+          "id": "fact-476",
+          "reason": "dynamic characterization absent on KID page (sharp/aggressive stated)"
+        },
+        {
+          "id": "fact-482",
+          "reason": "most-respected characterization not located; cc-queens-gambit.txt is template failure"
+        },
+        {
+          "id": "fact-498",
+          "reason": "unbalanced/fighting clauses absent in Dutch locus (1.d4 f5 confirmed)"
+        },
+        {
+          "id": "fact-513",
+          "reason": "solid clause absent in Dutch locus (Stonewall c6-d5-e6-f5 structure confirmed)"
+        },
+        {
+          "id": "fact-495",
+          "reason": "hypermodern/occupy-centre clauses not located in Modern locus"
+        },
+        {
+          "id": "fact-519",
+          "reason": "occupy-centre/undermines clauses not located in Modern locus"
+        },
+        {
+          "id": "fact-907",
+          "reason": "1.e4 g6 not located in Modern locus"
+        },
+        {
+          "id": "fact-569",
+          "reason": "Albin locus file is template failure; moves not located"
+        },
+        {
+          "id": "fact-573",
+          "reason": "Stafford locus file is template failure; moves not located"
+        },
+        {
+          "id": "fact-909",
+          "reason": "Latvian locus file is template failure; moves not located"
+        },
+        {
+          "id": "fact-437",
+          "reason": "Marshall cc file template failure; 1936/pawn-sacrifice clauses not located"
+        },
+        {
+          "id": "fact-439",
+          "reason": "Fried Liver cc file template failure"
+        },
+        {
+          "id": "fact-436",
+          "reason": "Berlin Kramnik-2000-London clauses not located; chess.com/openings/Berlin-Defense redirects to index"
+        },
+        {
+          "id": "fact-485",
+          "reason": "Giuoco Piano oldest-opening clause not located; file template failure"
+        },
+        {
+          "id": "fact-490",
+          "reason": "Evans Gambit: no Tier 2 locus found (chess.com openings URL redirects to index; terms page 404)"
+        },
+        {
+          "id": "fact-1042",
+          "reason": "Smith-Morra: no locus (chess.com/openings/Smith-Morra-Gambit redirects to index)"
+        }
+      ],
+      "note": "Batch 51 = 14 promoted. Published total now 1362."
     }
   ]
 }

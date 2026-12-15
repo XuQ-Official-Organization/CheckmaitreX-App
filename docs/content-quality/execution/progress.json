@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-50",
+  "checkpoint": "phase4b-batch-51",
   "completedBatches": [
     1,
     2,
@@ -52,12 +52,13 @@
     47,
     48,
     49,
-    50
+    50,
+    51
   ],
-  "publishedTotal": 1348,
+  "publishedTotal": 1362,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 51: opening-move facts via already-fetched Chess.com op-*.txt loci in tmp (verify each move sequence clause-by-clause; moves-only promotion precedent) + cc-*.txt loci (Sicilian fact-434/471 characterization clauses, KID 435/476, QGD 482, Italian/Giuoco 485, Evans 490/571, Petrov 492/775, Marshall 437, Fried Liver 439, tablebase 448). Daily-quotes TS categories (~1100 NR across 7 files in daily-quotes/) inventory next. History-003 Morphy needs alternative to blocked academic.oup (ChessBase Morphy / Britannica search slug). Block 348-1347 individual-only. Resume from checkpoint only.",
+  "nextAction": "Batch 52: (1) inventory-remediate daily-quotes TS categories in frontend/home/frontend/data/daily-quotes/index.ts (~1100 needsResearch; quotes need Tier 1/2 attribution, Wikiquote alone never verifies); (2) remaining opening loci via ChessBase/365chess (Albin 569, Stafford 573, Latvian 909, Marshall 437, Fried Liver 439, Evans 490, Smith-Morra 1042, Berlin 436 Kramnik-2000, Modern 495/519/907 1.e4 g6); (3) clause-bound holds: Sicilian 434/471 master-level qualifier, KID 435 c5-break, KID 476 dynamic, QGD 482 respected, Dutch 498 unbalanced/fighting, Stonewall 513 solid. History-003 Morphy via fetchable Tier 2. Block 348-1347 individual-only. Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
