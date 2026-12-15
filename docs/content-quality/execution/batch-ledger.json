@@ -2580,6 +2580,69 @@
       ],
       "rejectedNew": 0,
       "note": "Batch 44 = 19 museum (Tier 2) facts promoted. Published total now 1204 (facts 462). Remaining facts needs_research: 145."
+    },
+    {
+      "batch": 45,
+      "date": "2026-12-15",
+      "method": "FIDE Chess Museum fide-history page (museum.fide.com/fide-history, Tier 2) fetched 2026-12-15. 26 history records verified clause-by-clause against museum text and promoted to verified/published Tier 2: history-011 (1927 London Olympiad Hungary), history-012 (1927 Women's Championship Menchik), history-013 (1930 Hamburg professionals ban lifted), history-015 (1946 Winterthur post-war congress restoration), history-016 (1948 Hague-Moscow Botvinnik), history-017 (1950 International Grandmaster 27 players), history-019 (1957 Emmen first Women's Olympiad USSR), history-020 (1964 Tel Aviv 50 teams), history-022 (1971 first rating list), history-023 (1976 Haifa-Tripoli parallel), history-024 (1986 Dubai 108 teams), history-025 (1993 Kasparov-Short split), history-026 (1999 IOC recognition), history-027 (2006 Kramnik-Topalov reunification), history-028 (2011 blitz/rapid ratings), history-029 (2018 Batumi Dvorkovich), history-030 (2019 Fischer Random recognized), history-031 (2020 Online Olympiad Russia-India shared), history-032 (2022 Chennai 188 teams), history-033 (2023 Belgrade disability 26 countries), history-034 (2024 Budapest 45th Olympiad record teams), history-035 (1988 Mazatlan Karpov blitz), history-159 (1947 USSR joined FIDE), history-171 (1946 Winterthur congress), history-173 (1950 International Grandmaster), history-174 (1999 IOC recognition Seoul June 15).",
+      "promoted": {
+        "today-in-chess-history": [
+          "history-011",
+          "history-012",
+          "history-013",
+          "history-015",
+          "history-016",
+          "history-017",
+          "history-019",
+          "history-020",
+          "history-022",
+          "history-023",
+          "history-024",
+          "history-025",
+          "history-026",
+          "history-027",
+          "history-028",
+          "history-029",
+          "history-030",
+          "history-031",
+          "history-032",
+          "history-033",
+          "history-034",
+          "history-035",
+          "history-159",
+          "history-171",
+          "history-173",
+          "history-174"
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "history-050",
+          "reason": "Online Olympiad record not located in fide-history text under distinct clause"
+        },
+        {
+          "id": "history-052",
+          "reason": "Chennai participation record overlaps history-032; duplicate clause hold"
+        },
+        {
+          "id": "history-161",
+          "reason": "Haifa-Tripoli clause covered by history-023; duplicate hold"
+        },
+        {
+          "id": "history-162",
+          "reason": "Kasparov-Short clause covered by history-025; duplicate hold"
+        },
+        {
+          "id": "history-166",
+          "reason": "Dvorkovich Batumi covered by history-029; duplicate hold"
+        },
+        {
+          "id": "history-167",
+          "reason": "Belgrade disability covered by history-033; duplicate hold"
+        }
+      ],
+      "rejectedNew": 0,
+      "note": "Batch 45 = 26 history (Tier 2) records promoted. Published total now 1230 (history 160). Remaining history needsResearch: 1187."
     }
   ]
 }

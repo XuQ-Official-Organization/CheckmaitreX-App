@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-44",
+  "checkpoint": "phase4b-batch-45",
   "completedBatches": [
     1,
     2,
@@ -46,12 +46,13 @@
     41,
     42,
     43,
-    44
+    44,
+    45
   ],
-  "publishedTotal": 1204,
+  "publishedTotal": 1230,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 45: Remaining museum facts held (fact-155,209,210,211,232,236,385,327,390,391 need alternative Tier 1/2 fetches); Wikipedia Tier 1/2 fetches for facts 399+ (OlimpBase/Chess.com/FIDE). Pre-348 history loci mining continues. History block 348-1347 held suspect individual-only. Resume from checkpoint only.",
+  "nextAction": "Batch 46: Wikipedia Tier 1/2 fetches for facts 399+ (OlimpBase/Chess.com/FIDE). Pre-348 history loci mining continues. History block 348-1347 held suspect individual-only. Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
