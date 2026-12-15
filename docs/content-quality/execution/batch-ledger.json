@@ -684,6 +684,20 @@
         { "ids": "tip-781,782,783,784,785,786,787,788,789,790,791,792,793,794,795,796,797,798,800,801,802,803,804,805,806,807,808,809,811,812,814,815,816,817,818,819,820,822,823,824,825,826,827,828,829,830,831,832,834,835", "reason": "Near-duplicates of published tips: 781~tip-174, 782~tip-109, 783~tip-053, 784~tip-122, 785~tip-028/004, 786~tip-047/165, 787~tip-123, 788~tip-152, 789~tip-062/215, 790~tip-025, 791~tip-160, 792~tip-612/366, 793~tip-164/258, 794~tip-160, 795~tip-622, 796~tip-151/594, 797~tip-200/619, 798~tip-620/058, 800~tip-252, 801~tip-617, 802~tip-051, 803~tip-122/079, 804~tip-443, 805~tip-174/445, 806~tip-475/055, 807~tip-219/009, 808~tip-063, 809~tip-432, 811~tip-451, 812~tip-005, 814~tip-070/249, 815~tip-194, 816~tip-659, 817~tip-656, 818~tip-666/664, 819~tip-666, 820~tip-653, 822~tip-146, 823~tip-511, 824~tip-682, 825~tip-070/249/679, 826~tip-665, 827~tip-208, 828~tip-147, 829~tip-664, 830~tip-658, 831~tip-678, 832~tip-666, 834~tip-572, 835~tip-659/066." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 39,
+      "date": "2026-12-15",
+      "method": "Tips 836-870 SME screened vs 521 published (6 promoted: 837 game-score position reconstruction before analysis, 838 defensive-calculation training finding opponent best resource, 849 known-opponent structure/decision-pattern preparation, 850 positional-advantage conversion improving one piece at a time checking new weakness, 855 hanging-pawns advance/exchange/fix central-square audit, 861 queen-vs-rook-and-minor imbalance king-safety/coordination priority). Facts/history no new loci or promotions this batch.",
+      "promoted": {
+        "chess-facts": [],
+        "chess-tips": ["tip-837", "tip-838", "tip-849", "tip-850", "tip-855", "tip-861"],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "ids": "tip-836,839,840,841,842,843,844,845,846,847,848,851,852,853,854,856,857,858,859,860,862,863,864,865,866,867,868,869,870", "reason": "Near-duplicates of published tips: 836~tip-667, 839~tip-208, 840~tip-107/070, 841~tip-672, 842~tip-713, 843~tip-542/141, 844~tip-649, 845~tip-682/521, 846~tip-492/276, 847~tip-249, 848~tip-668, 851~tip-129, 852~tip-669/666, 853~tip-577, 854~tip-459, 856~tip-080/569, 857~tip-133, 858~tip-132, 859~tip-565, 860~tip-570, 862~tip-496/323, 863~tip-170/222, 864~tip-245, 865~tip-465, 866~tip-326/174, 867~tip-139, 868~tip-221, 869~tip-714/225, 870~tip-373." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
