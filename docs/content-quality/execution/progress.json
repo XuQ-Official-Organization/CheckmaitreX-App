@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-49",
+  "checkpoint": "phase4b-batch-50",
   "completedBatches": [
     1,
     2,
@@ -51,12 +51,13 @@
     46,
     47,
     48,
-    49
+    49,
+    50
   ],
-  "publishedTotal": 1324,
+  "publishedTotal": 1348,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 50: Wikipedia facts 399+ Tier 1/2 loci mining (Chess.com terms pages, OlimpBase, FIDE handbook) + remaining 0-347 history Wikipedia singles via Britannica/FIDE alternatives (history-003 Morphy via Britannica; academic.oup 403-blocked). Held: history-175 (score rendering ambiguous on FIDE news page), history-183 (1948 numeral absent on his.fide.com page). Block 348-1347 individual-only. Other 7 categories NR pools (~1100) in separate data files to inventory next. Resume from checkpoint only.",
+  "nextAction": "Batch 51: opening-move facts via already-fetched Chess.com op-*.txt loci in tmp (verify each move sequence clause-by-clause; moves-only promotion precedent) + cc-*.txt loci (Sicilian fact-434/471 characterization clauses, KID 435/476, QGD 482, Italian/Giuoco 485, Evans 490/571, Petrov 492/775, Marshall 437, Fried Liver 439, tablebase 448). Daily-quotes TS categories (~1100 NR across 7 files in daily-quotes/) inventory next. History-003 Morphy needs alternative to blocked academic.oup (ChessBase Morphy / Britannica search slug). Block 348-1347 individual-only. Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",

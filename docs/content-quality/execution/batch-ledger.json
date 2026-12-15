@@ -2891,6 +2891,69 @@
       ],
       "rejectedNew": 0,
       "note": "Batch 49 = 7 records promoted. Published total now 1324."
+    },
+    {
+      "batch": 50,
+      "date": "2026-12-15",
+      "method": "Tier 1/2 loci already fetched Batches 42-49 re-applied clause-by-clause to Wikipedia-cited facts: museum champion pages (Lasker 27y 1894-1921 longest: 403/451; Fischer 12.5-8.5 Reykjavik 1972: 404/459; Steinitz 1886 Zuckertort first official: 429/449/450; Capablanca Havana 1921: 452; Alekhine die undefeated crown to 1946: 453; Smyslov 1957: 455; Petrosian dethroned Botvinnik 1963: 457; Karpov 1975 default: 460; Kasparov 13-11 youngest 1985: 461; Kramnik London 2000 classical: 462; Carlsen 2013 beat Anand: 465), fide-history (Botvinnik 1948: 399; London 1927 Olympiad Hungary: 409/466; Menchik London 1927: 413), museum main fact26 Deep Thought (423), ChessBase London 1851 (402), WCH2023 timeline Topalov 2005 (464), FIDE Laws 2023 Tier 1 Art 3.7.3.1-2 en passant (407) and 3.7.3.3 promotion list (419). 24 promoted. fact-458 REJECTED incorrect (Spassky lost 1966 match, won crown 1969 per timeline).",
+      "promoted": {
+        "chess-facts": [
+          "fact-399",
+          "fact-402",
+          "fact-403",
+          "fact-404",
+          "fact-407",
+          "fact-409",
+          "fact-413",
+          "fact-419",
+          "fact-423",
+          "fact-429",
+          "fact-449",
+          "fact-450",
+          "fact-451",
+          "fact-452",
+          "fact-453",
+          "fact-455",
+          "fact-457",
+          "fact-459",
+          "fact-460",
+          "fact-461",
+          "fact-462",
+          "fact-464",
+          "fact-465",
+          "fact-466"
+        ]
+      },
+      "rejectedNew": [
+        "fact-458"
+      ],
+      "heldBack": [
+        {
+          "id": "fact-406",
+          "reason": "Only-move-two-pieces clause absent in FIDE Laws text (3.8.2 states king+rook single move without only)"
+        },
+        {
+          "id": "fact-412",
+          "reason": "May 2014 date clause absent on Carlsen museum page (peak 2882 highest stated without date)"
+        },
+        {
+          "id": "fact-428",
+          "reason": "Las Vegas venue clause absent on museum main page Gareyev clause"
+        },
+        {
+          "id": "fact-454",
+          "reason": "First-Soviet-world-champion characterization clause not explicit on fetched loci"
+        },
+        {
+          "id": "fact-456",
+          "reason": "Youngest-at-the-time clause absent on fetched Tal loci"
+        },
+        {
+          "id": "fact-463",
+          "reason": "First-Asian-world-champion clause absent on Anand museum page"
+        }
+      ],
+      "note": "Batch 50 = 24 promoted + 1 rejected (fact-458 false). Published total now 1348."
     }
   ]
 }
