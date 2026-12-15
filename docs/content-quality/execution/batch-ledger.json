@@ -542,6 +542,26 @@
         { "ids": "tip-537,545,549,555", "reason": "Near-duplicates of published tips: 537~tip-238 overloaded piece every duty incompatible threat, 545~tip-392 contest opening file with rook, 549~tip-111 opposite-bishop middlegame squares bishop cannot control, 555~tip-413 rook pawn chase bishop/night lasting weakness." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 30,
+      "date": "2026-12-15",
+      "method": "Facts: fact-099 locused Tier 1 FIDE Laws 2023 Appendix C.5/C.6 (files a-h, ranks 1-8; screened vs published notation facts 051/100 - distinct); fact-644 Grunfeld moves + fact-645 Budapest moves re-grepped in saved Chess.com opening pages (Tier 2). Template trait facts 616-643 (often-leads) and 646-660 (known-for) are Phase-4 rejected-pool records - held, no Tier 1/2 loci. OlimpBase remaining Olympiad years fetched /{year}/{year}fa.html standings (1958/1962/1964/1966/1972/1974/1980/1982/1984/1986/1988/1990/1994/1998/2000/2002/2008/2010/2012/2014/2016/2018 verified 1st place matches record) + 2024 info page (45th Budapest (Hungary) venue locus) - 23 promoted; 4 years conflicted vs records held. SME tips 556-580 screened vs 406 published tips (19 distinct promoted).",
+      "promoted": {
+        "chess-facts": ["fact-099", "fact-644", "fact-645"],
+        "chess-tips": ["tip-557", "tip-558", "tip-559", "tip-560", "tip-563", "tip-564", "tip-565", "tip-566", "tip-567", "tip-569", "tip-570", "tip-571", "tip-572", "tip-573", "tip-574", "tip-575", "tip-576", "tip-577", "tip-578"],
+        "today-in-chess-history": ["history-315", "history-317", "history-318", "history-319", "history-322", "history-323", "history-326", "history-327", "history-328", "history-329", "history-330", "history-331", "history-333", "history-335", "history-336", "history-337", "history-340", "history-341", "history-342", "history-343", "history-344", "history-345", "history-347"]
+      },
+      "heldBack": [
+        { "id": "history-324", "reason": "LOCUS CONFLICT: record Soviet team wins 1976 Haifa Olympiad vs OlimpBase 22nd Olympiad Haifa 1976 standings 1 United States. Held texts preserved." },
+        { "id": "history-325", "reason": "LOCUS CONFLICT: record Soviet team wins 1978 Buenos Aires Olympiad vs OlimpBase 23rd Olympiad Buenos Aires 1978 standings 1 Hungary (Soviet Union 2nd). Held texts preserved." },
+        { "id": "history-338", "reason": "LOCUS CONFLICT: record Russia wins 2004 Calvia Olympiad vs OlimpBase 36th Olympiad Calvia 2004 standings 1 Ukraine. Held texts preserved (cf history-332 Manila pattern)." },
+        { "id": "history-346", "reason": "LOCUS CONFLICT: record Armenia wins open section Chennai 2022 vs OlimpBase 44th Olympiad Chennai 2022 standings 1 Uzbekistan (Armenia 2nd). Held texts preserved." },
+        { "ids": "fact-616,617,618,619,620,621,622,623,624,625,626,627,628,629,630,631,632,633,634,635,636,637,638,639,640,641,642,643,646,647,648,649,650,651,652,653,654,655,656,657,658,659,660", "reason": "Template often-leads/known-for trait facts (Phase-4 rejected pool): no Tier 1/2 loci found in saved Chess.com opening pages this session - held rejected/quarantined. Moves-definition records in same range (644/645) promoted; trait characterizations require explicit locus per strict clause standard." },
+        { "ids": "history-348,349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365", "reason": "Tournament-win records (player X won event Y in city Z years): no Tier 1/2 loci fetched this session; several suspect on face (348 Zukertort 1878 WC London, 349 Hou Yifan 2008 London, 350 Nepomniachtchi 2021 Candidates St Petersburg, 356 Lasker 1899 Candidates Hastings) - held texts preserved pending per-record authoritative confirmation. Do not promote en bloc." },
+        { "ids": "tip-556,561,562,568,579,580", "reason": "Near-duplicates of published tips: 556~tip-082/162 minor-piece ending piece value vs pawn structure, 561~tip-164 create second weakness defender cannot guard, 562~tip-081 queen-and-pawn ending king safety before pushing passed pawns, 568~tip-130 challenge strong outpost, 579~tip-138 doubling rooks trade relieves passivity, 580~tip-027/217/513 opposite-side castling race/pawn-storm defence." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
