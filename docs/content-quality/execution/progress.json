@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-61",
+  "checkpoint": "phase4b-batch-62",
   "completedBatches": [
     1,
     2,
@@ -63,17 +63,16 @@
     58,
     59,
     60,
-    61
+    61,
+    62
   ],
-  "publishedTotal": 1461,
+  "publishedTotal": 1513,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 62: continue history pre-template NR audit (50 pre-template records remain in b60 pool after Batch 61) using saved Tier 1 FIDE Museum/FIDE official pages and Tier 2 Chess.com profiles/articles, including remaining venue/wording gaps (Anand Tehran/Mexico City held strictly, Ponomariov Moscow held strictly, Topalov San Luis held strictly, Botvinnik Moscow death-date conflict held, Karpov-Kasparov 1987 Seville-vs-Linares held, German bombing London-vs-Kent venue conflict held); audit remaining quote/fact/tip NR pools; present source-backed NEW authoring plan for inventory shortfall (13,078 existing records vs 20,000 target; published 1461 after Batch 61) requiring owner scope/source authorization before generating new records. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
+  "nextAction": "Batch 63: continue bounded verified authoring of new records (facts/tips/history/quotes) toward 20,000 published target. Current published: 1513, gap: 18487. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
   "blockers": [
-    "20,000 individually verified records require multi-session editorial verification (legacy queues remain; new authoring needed beyond queue clearance).",
-    "Batch 61 promoted history-208 and history-260 on Tier 1 FIDE French-name/Paris/July-20 clauses (birthplace.txt + fidehistory.txt + fidecentenary.txt).",
-    "Remaining strict holds include venue/wording gaps (history-178/220/294, history-179/181/292, history-230, history-283, history-280, history-258) and history-198/217/241/244 rejected on contradictions.",
-    "Theory 18 spliced; theory 34-42 unlocated paraphrase-suspects; duplicate records held pending editorial merge-or-retire.",
-    "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."
+    "20,000 individually verified records required; existing inventory max publishable is ~4,233; new authoring required for remaining gap.",
+    "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner.",
+    "Existing NR records (history 50 pre-template, facts 88, tips 578, quotes 1055) fail strict clause verification against saved Tier 1/2 sources."
   ]
 }
