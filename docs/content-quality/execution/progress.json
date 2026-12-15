@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-67",
+  "checkpoint": "phase4b-batch-68",
   "completedBatches": [
     1,
     2,
@@ -69,12 +69,13 @@
     64,
     65,
     66,
-    67
+    67,
+    68
   ],
-  "publishedTotal": 1862,
+  "publishedTotal": 1974,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 68: continue bounded verified authoring of new records (facts/tips/history/quotes) toward 20,000 published target. Current published: 1862, gap: 18138. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
+  "nextAction": "Batch 69: continue bounded verified authoring of new records (facts/tips/history/quotes) toward 20,000 published target. Current published: 1974, gap: 18026. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
   "blockers": [
     "20,000 individually verified records required; existing inventory max publishable is ~4,233; new authoring required for remaining gap.",
     "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner.",
