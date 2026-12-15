@@ -3258,6 +3258,169 @@
         }
       ],
       "note": "Batch 55 = 5 promoted. Published total now 1412. Targeted Capablanca/Lasker/Nimzowitsch/Franklin NR pools (387 current NR) now exhausted with 0 further exact promoters; pools are largely paraphrased/synthetic. Inventory total 13078 < 20000 target requires new source-backed authoring plus owner scope decision."
+    },
+    {
+      "batch": 56,
+      "date": "2026-12-15",
+      "method": "Factual NR pool (97 facts) checked clause-by-clause against live Tier 1/2 sources fetched 2026-12-15: FIDE official pages (handbook.fide.com Laws of Chess 2023 text, fide.com/about-fide, museum.fide.com/fide-history, old.fide.com 42nd Olympiad article), FIDE identity manual PDF (identity.pdf), and 31 Chess.com opening pages (chess.com/openings/*, saved b56-chesscom/*.html/txt; some slugs redirected to index/template pages: kings-gambit-accepted, kings-gambit-declined, polish? no Polish fetched, queens-gambit-declined, two-knights-defense, pirc fd). Exact normalized move-sequence search + manual context review; strict clause standard for characterization facts. 8 promotions: FIDE history/founding facts 337 (first official Olympiad London 1927, name Olympiad 1952), 341 (IOC recognition as Global Sporting Organization 1999; recognized/recognised orthography), 467 (founded Paris 1924); move-only opening facts 555 Scotch 1.e4 e5 2.Nf3 Nc6 3.d4, 565 Grob 1.g4, 566 Sokolsky 1.b4, 569 Albin Countergambit 1.d4 d5 2.c4 e5, 571 Evans Gambit 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4. 1 rejection: fact-437 Marshall Attack claimed introduced 1936; Tier 2 Chess.com Ruy Lopez page says first used vs Capablanca in 1918.",
+      "promoted": {
+        "chess-facts": [
+          "fact-337",
+          "fact-341",
+          "fact-467",
+          "fact-555",
+          "fact-565",
+          "fact-566",
+          "fact-569",
+          "fact-571"
+        ]
+      },
+      "rejectedNew": [
+        "fact-437"
+      ],
+      "heldBack": [
+        {
+          "id": "fact-075",
+          "reason": "FIDE Laws 5.2.2 says neither player can checkmate with any series of legal moves and defines dead position, but lacks \"possible\" and the clause \"not simply because one side has too little material to win\"."
+        },
+        {
+          "id": "fact-094",
+          "reason": "FIDE Laws text fetched 2026-12-15 does not contain captured-rook-cannot-castle / loss-of-castling-possibility wording."
+        },
+        {
+          "id": "fact-327",
+          "reason": "museum.fide.com/fide-history says FIDE established \"1924 June 20, Paris\" (conflicts with record 20 July 1924) and calls event unofficial Chess Olympiad without record clause \"alongside the Olympic Games\"; held as date conflict."
+        },
+        {
+          "id": "fact-408",
+          "reason": "FIDE About page confirms founded 1924 in Paris but no 20 July date; museum date conflict; date-bearing duplicate of promoted fact-467 held."
+        },
+        {
+          "id": "fact-467",
+          "reason": "promoted"
+        },
+        {
+          "id": "fact-330",
+          "reason": "Fetched FIDE Identity Manual 2013 PDF text does not contain 1924 Paris / 54 players / 18 countries clauses."
+        },
+        {
+          "id": "fact-331",
+          "reason": "45th Chess Olympiad invitation PDF fetch failed (HTTP 000, size 0); no locus obtained."
+        },
+        {
+          "id": "fact-436",
+          "reason": "Chess.com Ruy Lopez page confirms Kramnik used Berlin Defense to dethrone Kasparov in their world championship match in 2000, but lacks London clause and says dethrone not hold."
+        },
+        {
+          "id": "fact-437",
+          "reason": "REJECTED false: Chess.com Ruy Lopez page says Marshall used attack first vs Capablanca in 1918, contradicting record 1936."
+        },
+        {
+          "id": "fact-439",
+          "reason": "Fried Liver Attack not present on fetched Chess.com Italian Game page; no Tier 2 locus, characterization unverified."
+        },
+        {
+          "id": "fact-434",
+          "reason": "Sicilian page says most popular response to 1.e4 and employed by masters and beginners alike; \"statistically ... at master level\" qualifiers absent."
+        },
+        {
+          "id": "fact-471",
+          "reason": "Sicilian page lacks \"at master level\" qualifier."
+        },
+        {
+          "id": "fact-476",
+          "reason": "KID page says hypermodern aggressive opening response to 1.d4; lacks \"dynamic\" and \"favoured by attacking players\"."
+        },
+        {
+          "id": "fact-498",
+          "reason": "Dutch page has 1.d4 f5 and \"imbalanced yet flexible positions\"; lacks \"unbalanced, fighting game\"."
+        },
+        {
+          "id": "fact-482",
+          "reason": "Chess.com QGD page is template failure (622 chars); respected characterization not located."
+        },
+        {
+          "id": "fact-513",
+          "reason": "Dutch Stonewall structure confirmed, but \"solid pawn formation\" clause absent."
+        },
+        {
+          "id": "fact-490",
+          "reason": "Italian Game page calls Evans suitable for aggressive player / adds spice; not \"aggressive offshoot\" verbatim and no standalone Evans page."
+        },
+        {
+          "id": "fact-1108",
+          "reason": "Semi-Slav on Chess.com Slav page starts 1.d4 d5 2.c4 c6 3.Nf3 e6; record sequence 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 matches Slav Main Line locus not named Semi-Slav."
+        },
+        {
+          "id": "fact-521",
+          "reason": "Alekhine page fetched has 1.e4 Nf6 but no \"invites White to advance pawns\" wording."
+        },
+        {
+          "id": "fact-577",
+          "reason": "Scotch page contains moves 1.e4 e5 2.Nf3 Nc6 3.d4 for Scotch Game but locus does not name Uralsky Gambit."
+        },
+        {
+          "id": "fact-507",
+          "reason": "Barcza System 1.Nf3 d5 2.g3 not found in fetched Reti opening page."
+        },
+        {
+          "id": "fact-516",
+          "reason": "Czech Benoni moves 1.d4 Nf6 2.c4 c5 3.d5 e5 not found in fetched pages."
+        },
+        {
+          "id": "fact-522",
+          "reason": "Nimzowitsch Defence page not fetched (direct slug probe interrupted); moves 1.e4 Nc6 not located in fetched corpus."
+        },
+        {
+          "id": "fact-523",
+          "reason": "Owen's Defence 1.e4 b6 not located in fetched corpus."
+        },
+        {
+          "id": "fact-524",
+          "reason": "Elephant Gambit 1.e4 e5 2.Nf3 d5 not located in fetched corpus."
+        },
+        {
+          "id": "fact-525",
+          "reason": "Latvian Gambit 1.e4 e5 2.Nf3 f5 not located in fetched corpus."
+        },
+        {
+          "id": "fact-536",
+          "reason": "Halloween Gambit moves 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Nxe5 not located in fetched corpus."
+        },
+        {
+          "id": "fact-573",
+          "reason": "Stafford Gambit page redirected; moves not located."
+        },
+        {
+          "id": "fact-576",
+          "reason": "Blackmar-Diemer Gambit moves 1.d4 d5 2.e4 not located."
+        },
+        {
+          "id": "fact-777",
+          "reason": "Max Lange Attack moves 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O not located in fetched Scotch/Italian pages."
+        },
+        {
+          "id": "fact-907",
+          "reason": "Modern Defence 1.e4 g6 page not fetched/located."
+        },
+        {
+          "id": "fact-1042",
+          "reason": "Smith-Morra Gambit moves 1.e4 c5 2.d4 cxd4 3.c3 not located in fetched pages."
+        },
+        {
+          "id": "fact-909",
+          "reason": "Latvian Gambit moves 1.e4 e5 2.Nf3 f5 not located in fetched corpus."
+        },
+        {
+          "id": "facts-remaining-openings",
+          "reason": "Remaining opening characterization facts (478 English flexible flank, 485 Giuoco Piano oldest, 495/519 Modern hypermodern/occupy-centre, 506 London move-order, 510 Sokolsky unconventional flank, 511 Grob most aggressive, 520 Scandinavian immediately challenges centre, 526/527 KG accepted/declined, 532 Stanley, 534 Danish, 537-548 & 777 variation characterizations) lack exact clause matches in fetched Tier 2 pages; held under strict clause standard."
+        },
+        {
+          "id": "facts-remaining-history",
+          "reason": "Remaining Wikipedia-cited history/biography/records facts (400, 401, 406, 411, 412, 414, 415, 417, 418, 420, 422, 424, 425, 428, 430, 432, 433, 440, 441, 443, 445, 446, 448, 454, 456, 463, 468, 470, 483, 488, 503, 504, 515) lack fetched Tier 1/2 loci verified this batch; held pending official/archival sources."
+        }
+      ],
+      "note": "Batch 56 = 8 promoted (facts) + 1 rejected (fact-437). Published total now 1420 (facts 517). NeedsResearch 2824; Rejected 8834; Total 13078. Gate violations 0. Inventory still 13,078 < 20,000 target: source-backed NEW authoring plan and owner scope/source authorization needed."
     }
   ]
 }
