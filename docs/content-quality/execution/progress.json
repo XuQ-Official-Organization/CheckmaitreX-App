@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-42",
+  "checkpoint": "phase4b-batch-43",
   "completedBatches": [
     1,
     2,
@@ -44,12 +44,13 @@
     39,
     40,
     41,
-    42
+    42,
+    43
   ],
-  "publishedTotal": 1179,
+  "publishedTotal": 1185,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 43: FIDE Museum facts (Tier 1) held loci 135,136,151,155,170,173,176,206,209-212,221,222,224,232,236,238,239,327-333,335-338,341,378,380-383,385,386,388,390,391; Wikipedia facts 399+ need Tier 1/2 fetches. Pre-348 history loci mining continues. History block 348-1347 held suspect individual-only. Resume from checkpoint only.",
+  "nextAction": "Batch 44: Continue FIDE Museum (Tier 1) facts remaining (135,136,151,155,170,173,176,206,209-212,221,222,224,232,236,238,239,327-333,335-338,341,378,380-383,385,386,388,390,391) verified; pursue FIDE Museum / Wikipedia Tier 1/2 fetches. History-Legacy pre-348 loci mining continues. History block 348-1347 held suspect individual-only. Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",

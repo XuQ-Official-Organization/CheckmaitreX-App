@@ -2518,6 +2518,26 @@
       ],
       "rejectedNew": 0,
       "note": "Batch 42 = 60 facts promoted (all FIDE Laws Tier 1). Published total now 1179 (facts 437). Remaining facts needs_research: 170."
+    },
+    {
+      "batch": 43,
+      "date": "2026-12-15",
+      "method": "FIDE Chess Museum Tier 1 pages fetched 2026-12-15. 6 held-needs_research museum facts verified against exact biography text on museum pages: fact-135 (Carlsen Candidates London 2013 tiebreaks over Kramnik), fact-136 (Menchik 8 titles + 59 consecutive wins), fact-170 (Petrosian Candidates Curacao 1962), fact-173 (Karpov Interzonal Leningrad 1973), fact-176 (Spassky 13 Olympiad medals), fact-206 (Spassky 69 points in 94 Olympiad games). Source Tier 2 set. evidenceLocator/reviewNote/editorialScore/reviewedBy/lastVerifiedAt set accordingly.",
+      "promoted": {
+        "chess-facts": [
+          "fact-135",
+          "fact-136",
+          "fact-170",
+          "fact-173",
+          "fact-176",
+          "fact-206"
+        ],
+        "chess-tips": [],
+        "today-in-chess-history": []
+      },
+      "heldBack": [],
+      "rejectedNew": 0,
+      "note": "Batch 43 = 6 museum (Tier 2) facts promoted. Published total now 1185 (facts 443). Remaining facts needs_research: 164."
     }
   ]
 }
