@@ -73,12 +73,21 @@
     { "id": "history-175", "issue": "Score conflict: record 6.5-2.5 Ju-Tan 2025 vs FIDE clinching article match-score box 6.5-2 (finale article no score). Fifth title/venues confirmed Tier 1 - held texts preserved pending score locus (Batch 25)." },
     { "id": "history-177,179,180,181,182,183,185,186,187,188,189,192", "issue": "Tier 1 loci absent: 177 Khalifman 1999, 179 Ponomariov 2002, 180 Kasimdzhanov 2004, 181 Topalov San Luis 2005, 182 Tal Portoroz 1958, 183 Fine declined 1948, 185-189/192 rapid/blitz champions by year - held (Batch 25)." },
     { "id": "tip-463,466,468,474,476,478", "issue": "Near-duplicates of promoted tips 198/274,100,151,443,175,238/018 - held (Batch 25 screen)." },
-    { "id": "duplicate records (ledgers Batches 3-25)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
+    { "id": "fact-472,476,478,482,483", "issue": "Chess.com opening-page clause gaps: 472 Ruy Lopez named-after-priest (slugs redirect generic), 476 KID dynamic/favoured-by-attacking-players absent, 478 English flexible absent, 482 QGD most-respected absent in extract, 483 Grünfeld counterplay absent - held (Batch 26)." },
+    { "id": "fact-470,471", "issue": "470~fact-438 QG oldest (promoted Batch 24); 471 Sicilian at-master-level wording exceeds Chess.com locus (cf fact-434) - held (Batch 26)." },
+    { "id": "history-211", "issue": "LOCUS CONFLICT: record Marshall US Championship 27 years vs FIDE Museum homepage Marshall card 30 years. Held texts preserved pending authoritative resolution (Batch 26)." },
+    { "id": "history-221", "issue": "LOCUS CONFLICT: record Menchik killed air raid on London vs Museum Menchik bio German air raid on Kent 1944. Held texts preserved (Batch 26)." },
+    { "id": "history-198", "issue": "BLOCKED: Steinitz birth conflict record 05-17 vs Britannica May 14 1836 (unchanged, Batch 26 re-confirmed held)." },
+    { "id": "history-205", "issue": "Partial locus update: IBM refetch confirms Game 6 win 3.5-2.5/first computer vs reigning champion May 1997; 19-moves resignation/New York/exact-day clauses still absent - held (Batch 26)." },
+    { "id": "history-193,196,197,201,206,210,212,213,214,215,217,218,223,224", "issue": "Tier 1/2 loci absent or single-clause gaps (rapid-blitz year records, London 1851/Immortal Game, Morphy exact death date, Fischer 21st game, Maróczy/Tartakower/Marshall birth-death loci, Alekhine Estoril/Moscow loci, Morphy Britain tour, Marshall Attack 1936) - held (Batch 26)." },
+    { "id": "history-199,200,207,208,209,216,219,220,222", "issue": "Duplicates of published records history-009/006, fact-187/208, history-005, fact-137/377, fact-139, fact-178, fact-183, fact-138 - held pending merge-or-retire (Batch 26)." },
+    { "id": "tip-480,485,488,493,494", "issue": "Near-duplicates of promoted tips 292,050/171,251,244,338 - held (Batch 26 screen)." },
+    { "id": "duplicate records (ledgers Batches 3-26)", "issue": "Duplicates held pending editorial merge-or-retire decisions." }
   ],
   "nextBatches": [
-    "Facts 469 onward (resolve held OlimpBase/Tier 1/2 loci 395-398/401/402/405/410/414/415/416/417/418/420/422/424/425/432/437/440/441/445/446/448/456/464 and fact-151 descriptor, 433 NY venue, 434/435 wording clauses when sources fetched; loci 155/173/176/206/232/330/331/338 pending; fact-439/458 record errors flagged - texts preserved).",
-    "Tips 479 onward SME tranche (held near-duplicates listed in flagged).",
+    "Facts 485 onward (resolve held OlimpBase/Tier 1/2 loci 395-398/401/402/405/410/414/415/416/417/418/420/422/424/425/432/437/440/441/445/446/448/456/464/472/476/478/482/483 and fact-151 descriptor, 433 NY venue, 434/471/435 wording clauses when sources fetched; loci 155/173/176/206/232/330/331/338 pending; fact-439/458 record errors flagged - texts preserved).",
+    "Tips 495 onward SME tranche (held near-duplicates listed in flagged).",
     "Learning 50 onward / Competition 50 onward primary loci / History-Legacy 33-40 Wikiquote held.",
-    "Dated history 193 onward Tier 1/2 confirmations; held loci history-104/107/109/111/126/143 clauses, 175 score conflict, 177/179/180/181/182/183/185-189/192 loci, history-067/068 rapid-tiebreak formats, history-074/100 age-17."
+    "Dated history 225 onward Tier 1/2 confirmations; held loci history-104/107/109/111/126/143 clauses, 175 score conflict, 177/179/180/181/182/183/185-189/192/193 loci, 196/197 London 1851, 198 birth conflict, 201 Morphy date, 205 19-moves clause, 206 21st game, 211 Marshall-years conflict, 212-215/217/218 loci, 221 Menchik venue conflict, 223/224 loci, history-067/068 formats, history-074/100 age-17."
   ]
 }
