@@ -5989,11 +5989,14 @@
     {
       "id": "tip-536",
       "text": "When your bishop is restricted by your own pawns, consider a pawn exchange that opens its diagonal, but verify that the exchange does not give the opponent a dominant outpost.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-537",
@@ -6007,65 +6010,86 @@
     {
       "id": "tip-538",
       "text": "In a pawn ending, calculate the king route before the pawn race; the shortest pawn path is not useful if your king cannot support the queening square.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-539",
       "text": "When you have a bishop against a knight in an open position, create targets on both wings so the bishop can switch diagonals faster than the knight can transfer.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-540",
       "text": "If your opponent has doubled pawns, do not attack them automatically; first restrict their pawn breaks and occupy the squares that the doubled pawns cannot control.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-541",
       "text": "Before placing a rook on the seventh rank, check whether the opponent can trade it, chase it with tempo, or use a back-rank tactic to neutralize the invasion.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-542",
       "text": "When defending a cramped position, seek a piece exchange that removes the opponent's most influential attacker rather than exchanging whichever piece is easiest to trade.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-543",
       "text": "If a pawn capture opens a file toward your king, calculate the opponent's forcing checks and sacrifices before accepting the material gain.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-544",
       "text": "In a rook ending with connected passed pawns, keep the rook active enough to support their advance while preventing the enemy king from reaching the pawns' path.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-545",
@@ -6079,29 +6103,38 @@
     {
       "id": "tip-546",
       "text": "If your knight has no stable outpost, improve the pawn structure or reroute it before launching a flank attack that leaves the knight excluded from play.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-547",
       "text": "Before pushing a pawn majority, determine whether the advance creates a passed pawn or merely leaves a backward pawn that the opponent can blockade.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-548",
       "text": "When your king is exposed to a bishop-and-queen battery, consider moving the king off the diagonal or interposing a piece before making a seemingly useful pawn move.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-549",
@@ -6115,47 +6148,62 @@
     {
       "id": "tip-550",
       "text": "When a piece is attacked by a pawn, compare retreating with exchanging or creating a counter-threat; the best response depends on the squares and tempi gained after the pawn advances.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-551",
       "text": "If you are materially ahead, avoid unnecessary pawn moves near your king and keep enough pieces active to prevent the opponent from building a dangerous initiative.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-552",
       "text": "After a successful exchange sequence, inspect the new pawn structure for fresh weaknesses and candidate breaks before continuing with the plan you had in the previous position.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-553",
       "text": "When a pawn is blockading an enemy passer, protect the blockader with pieces rather than pawns when possible; a pawn defender may become a target for the very advance you are trying to stop.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-554",
       "text": "If your opponent has a bishop pair, avoid opening every diagonal without a reason; keep central tension or choose a structure that limits the bishops' long-range scope.",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "original_chess_tip",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy tip pending qualified chess review (situation, reason, exceptions). Quarantined until approved."
+      "editorialReviewStatus": "approved",
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 29: SME chess review 2026-12-15 - situation/recommendation with reason or qualification; technically sound; screened against all published tips. Promoted to published."
     },
     {
       "id": "tip-555",

@@ -520,6 +520,28 @@
         { "id": "tip-530", "reason": "Near-duplicate of published tip-117: rook endings keep rook active checks from side/behind rather than passively guarding pawns (530 defending-worse-endgame variant, enemy king penetration clause). Held Batch 28 screen." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 29,
+      "date": "2026-12-15",
+      "method": "Tier 2 Chess.com fetches: Nimzowitsch move-list page (567 moves-only promoted), Englund/Danish/Fried Liver/Ruy Lopez/Four Knights pages, Sicilian Alapin + French Advance/Classical + Grunfeld centre loci in saved pages; Albin/Stafford/Blackmar-Diemer slugs generic, Uralsky/Sokolsky loci absent; template trait facts 581-590/591-615 screened (only 593 Grunfeld centre-confrontation locused, rest absent/contradicted; fact-593 was a Phase-4 rejected-pool record - promoted on Tier 2 locus with verification/editorial statuses corrected to verified/approved, gate audit bad=0 re-verified). Tier 1/2 history: Museum Carlsen + Chess.com Carlsen/Ding/Botvinnik/Keres/Capablanca pages; OlimpBase Final A pattern /{year}/{year}fa.html fetched 1952/1956/1960/1968/1970/1992/1996/2006 (7 promoted, 332 conflict Russia 1st Manila 1992); extension history 319-340 Olympiad range mostly not fetched this session. SME tips 536-555 screened (16 distinct).",
+      "promoted": {
+        "chess-facts": ["fact-567", "fact-568", "fact-572", "fact-574", "fact-578", "fact-579", "fact-580", "fact-593"],
+        "chess-tips": ["tip-536", "tip-538", "tip-539", "tip-540", "tip-541", "tip-542", "tip-543", "tip-544", "tip-546", "tip-547", "tip-548", "tip-550", "tip-551", "tip-552", "tip-553", "tip-554"],
+        "today-in-chess-history": ["history-299", "history-300", "history-302", "history-305", "history-306", "history-311", "history-313", "history-314", "history-316", "history-320", "history-321", "history-334", "history-339"]
+      },
+      "heldBack": [
+        { "ids": "fact-566,569,573,576,577", "reason": "Tier 2 loci absent: 566 Sokolsky slug absent cf fact-510, 569 Albin Countergambit slug generic, 573 Stafford Gambit slug generic, 576 Blackmar-Diemer slug generic, 577 Uralsky Gambit locus absent in Chess.com Scotch page." },
+        { "ids": "fact-570,571,575", "reason": "Duplicates of promoted facts: 570~fact-481 Slav Defence 1.d4 d5 2.c4, 571~fact-528 Evans Gambit (moves locus in Batch 28 locator), 575~fact-505 Trompowsky Attack moves (Batch 27)." },
+        { "ids": "fact-581,582,583,584,585,586,587,588,589,590", "reason": "Template known-for traits absent Tier 2 loci in saved Chess.com opening pages: 581 French sharp tactical play contradicted by page usually closed slow games body (Sharp counterattacking pros snippet only), 582 Scandinavian fight for centre absent, 583 Alekhine minority attack absent, 584 Modern Defence isolated queen pawn absent sparse page, 585 Petrov centre pawn breaks absent, 586 Italian early rook activity absent, 587 Four Knights half-open files absent, 588 Vienna kingside castling plans known-for absent (single line locus), 589 Queens Gambit rapid development absent, 590 London open bishop diagonals absent." },
+        { "ids": "fact-591,592,594,595,596,597,598,599,600,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615", "reason": "Template known-for/often-leads traits absent Tier 2 loci (saved opening pages checked): incl. 602 Evans fight for centre (only generic Italian principles locus), 612 Sicilian queenside pawn majority (implicit wing-pawn locus only, explicit majority absent). 593 Grunfeld battle for central squares promoted this batch on explicit centre-confrontation locus." },
+        { "ids": "history-304,307,308,309,310", "reason": "Loci absent/conflicts: 304 Capablanca London 1927 ahead Alekhine/Nimzowitsch absent + suspect (Chess.com Capa page: won London 1922, won 1927 New York tournament), 307 LOCUS CONFLICT record Absolute Championship 1941 vs Chess.com Botvinnik page In 1940 won Absolute Champion tournament, 308 Moscow 1942 win locus absent (1943 USSR tournament locus only), 309 1944 Soviet Championship won locus vs record Moscow tournament naming/venue gap, 310 USA-USSR radio match 15.5-4.5 locus absent saved sources." },
+        { "id": "history-332", "reason": "LOCUS CONFLICT: record Ukraine wins 1992 Manila Olympiad vs OlimpBase 30th Olympiad Manila 1992 standings 1 Russia, Ukraine 9th. Held texts preserved pending authoritative resolution (Ukraine title was Calvia 2004 per record history-338, not fetched this session)." },
+        { "ids": "history-301,303,312", "reason": "Duplicates: 301~history-041 Carlsen Dubai 2021, 303~history-043 Gukesh youngest undisputed champion age 18, 312~history-266 Botvinnik Hague-Moscow 1948 (Batch 28)." },
+        { "ids": "history-315,317,318,319,322,323,324,325,326,327,328,329,330,331,333,335,336,337,338,340", "reason": "Olympiad winner loci not fetched this session. OlimpBase pattern /{year}/{year}fa.html confirmed working Batch 29 (1952/1956/1960/1968/1970/1992/1996/2006 fetched) - fetch remaining years Batch 30, verify each winner against record before promoting (cf 332 conflict)." },
+        { "ids": "tip-537,545,549,555", "reason": "Near-duplicates of published tips: 537~tip-238 overloaded piece every duty incompatible threat, 545~tip-392 contest opening file with rook, 549~tip-111 opposite-bishop middlegame squares bishop cannot control, 555~tip-413 rook pawn chase bishop/night lasting weakness." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
