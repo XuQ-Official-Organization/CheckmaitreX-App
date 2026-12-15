@@ -627,6 +627,20 @@
         { "ids": "tip-657,673,675,679,680", "reason": "Near-duplicates of published tips: 657~tip-194 recurring-mistakes record/train pattern, 673~tip-070/249 own evaluation/candidates before engine, 675~tip-194 recurring mistake focused exercise, 679~tip-249 candidate-move log before engine, 680~tip-666 (promoted this batch) delayed revisit without solution spaced retrieval." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 35,
+      "date": "2026-12-15",
+      "method": "OlimpBase Men's Chess Olympiads trivia page (olimpbase.org/articles/trivia.html) fetched via index.php link discovery - facts 395-398 promoted Tier 2 score 92 on exact loci (longest game Seirawan-Xu Thessaloniki 1988 190 moves draw; shortest game Calvia 3 halfmoves Fedorov-Kachieshvili round 11 draw + 36th Olympiad Calvia 2004 year confirmation; most appearances 20 Portisch and Torre; biggest gap 48 years Kortschnoj 1960-2008). Tips 682-705 SME screened vs 493 published (11 promoted). History 196/197/249/250 unchanged held (no new loci this batch).",
+      "promoted": {
+        "chess-facts": ["fact-395", "fact-396", "fact-397", "fact-398"],
+        "chess-tips": ["tip-682", "tip-683", "tip-684", "tip-685", "tip-688", "tip-689", "tip-690", "tip-691", "tip-692", "tip-695", "tip-699"],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "ids": "tip-681,686,687,693,694,696,697,698,700,701,702,703,704,705", "reason": "Near-duplicates of published tips: 681~tip-662/065 annotated/model games study understanding plans, 686~tip-661 own-games training positions, 687~tip-309 one lesson to apply, 693~tip-113 pawn-ending tempos decide result, 694~tip-206 rook-ending checking distance calculation, 696~tip-576/539 bishop-vs-knight both-wings pawns, 697~tip-110 knight-vs-bishop outposts, 698~tip-056/093 opposite-coloured bishop endings not automatically drawn, 700~tip-032 support passed pawn before advancing, 701~tip-504 queen-ending checks restrict coordination, 702~tip-593 bishop-pair pawn colour fixing, 703~tip-120 backward-pawn open-file pressure before exchange, 704~tip-138 doubling rooks trade relieves, 705~tip-139 rook lift route safety." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
