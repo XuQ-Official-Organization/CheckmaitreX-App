@@ -2469,11 +2469,16 @@
       "text": "Alexander Alekhine regained the World Championship in 1937 by defeating Max Euwe 15½–9½.",
       "sourceTitle": "FIDE Open Chess Museum — 50 Facts About Chess",
       "sourceUrl": "https://museum.fide.com/",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 47: promoted against FIDE museum/FIDE official Tier 2 source fetched 2026-12-15 (https://museum.fide.com/). Exact clauses verified against page text.",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum (museum.fide.com/exhibits/1937-world-championship-match-between-max-euwe-and-alexander-alekhine), played in Netherlands 1937, Alekhine regained title winning 15.5-9.5"
     },
     {
       "id": "fact-156",
@@ -6109,11 +6114,16 @@
       "text": "At the 1988 World Blitz Championship in Saint John, Mikhail Tal won the title at age 51.",
       "sourceTitle": "FIDE History — Open Chess Museum",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 47: promoted against FIDE museum/FIDE official Tier 2 source fetched 2026-12-15 (https://museum.fide.com/fide-history). Exact clauses verified against page text.",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE World Rapid and Blitz 2019 history (worldrapidandblitz2019.fide.com/history), Blitz Open 1988 Saint John (Canada) knockout 1. M.Tal 2. R.Vaganian; museum main page lists Mikhail Tal 1936-1992 (age 51 in 1988)"
     },
     {
       "id": "fact-386",

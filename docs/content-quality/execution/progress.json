@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-46",
+  "checkpoint": "phase4b-batch-47",
   "completedBatches": [
     1,
     2,
@@ -48,12 +48,13 @@
     43,
     44,
     45,
-    46
+    46,
+    47
   ],
-  "publishedTotal": 1273,
+  "publishedTotal": 1300,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 47: fetch worldrapidandblitz2019.fide.com/history (history-184..193, fact-385 Tal Saint John), medals thematic page (history-037,039,040,042), Euwe-Alekhine 1937 exhibit (fact-155, history-109), 1927 resignation-note exhibit (history-107,111). Remaining museum champion pages: bykova, chiburdanidze, xie-jun, zhu-chen, hou-yifan, gukesh, ding-liren, menchik. Pre-348 history loci mining continues. History block 348-1347 held suspect individual-only. Resume from checkpoint only.",
+  "nextAction": "Batch 48: remaining museum champion pages (ding-liren history-099/104/105, gukesh-dommaraju history-091, vera-menchik history-053, magnus-carlsen done), scoresheets thematic (history-044), women champions exhibit (history-054), olympiad bulletin exhibits (history-047/168/169/170), wch2023 champions page (5 records). Then Wikipedia facts 399+ via Chess.com/OlimpBase Tier 1/2 loci. Pre-348 history mining continues; block 348-1347 individual-only. Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",

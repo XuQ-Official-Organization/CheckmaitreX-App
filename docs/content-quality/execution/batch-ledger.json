@@ -2753,6 +2753,60 @@
       ],
       "rejectedNew": 0,
       "note": "Batch 46 = 43 records promoted (5 facts + 38 history). Published total now 1273. Facts published 467, history published 198."
+    },
+    {
+      "batch": 47,
+      "date": "2026-12-15",
+      "method": "FIDE official/Tier 2 fetched 2026-12-15: worldrapidandblitz2019.fide.com/history (Rapid/Blitz winners lists 1988-2018), museum medals thematic page (1978 Baguio, 1984 Moscow 48 games, 2012 Anand-Gelfand 2.5-1.5, 2023 Ding Astana), 1937 Euwe-Alekhine exhibit (15.5-9.5 Netherlands), 1927 resignation-note exhibit (18.5-15.5, London rules $10000), champion pages Bykova (1952 Candidates Moscow, 1956/1958 regain), Chiburdanidze (1977 Kushnir final, 1978 Pitsunda youngest, lost 1991 to Xie), Xie Jun (first Chinese WC), Zhu Chen (Moscow 2001 5-3 ninth), Hou Yifan (2006 debut 11/13 aged 12, GM Aug 2008). 27 records promoted.",
+      "promoted": {
+        "chess-facts": [
+          "fact-155",
+          "fact-385"
+        ],
+        "today-in-chess-history": [
+          "history-037",
+          "history-039",
+          "history-040",
+          "history-042",
+          "history-073",
+          "history-074",
+          "history-077",
+          "history-082",
+          "history-094",
+          "history-096",
+          "history-097",
+          "history-098",
+          "history-107",
+          "history-109",
+          "history-111",
+          "history-184",
+          "history-185",
+          "history-186",
+          "history-187",
+          "history-188",
+          "history-189",
+          "history-190",
+          "history-191",
+          "history-192",
+          "history-193"
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "history-100",
+          "reason": "Duplicate clause set covered by history-074 (Chiburdanidze 1978 youngest champion)"
+        },
+        {
+          "id": "fact-232",
+          "reason": "Manila 1926..1992 Philippines first-major-event clause absent on fide-history page"
+        },
+        {
+          "id": "fact-236",
+          "reason": "2021 online rapid clause absent; fide-history covers 2020 only"
+        }
+      ],
+      "rejectedNew": 0,
+      "note": "Batch 47 = 27 records promoted. Published total now 1300 (facts 469, history 223)."
     }
   ]
 }
