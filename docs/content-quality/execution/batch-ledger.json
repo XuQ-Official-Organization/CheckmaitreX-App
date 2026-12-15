@@ -3219,6 +3219,45 @@
         }
       ],
       "note": "Batch 54 = 11 promoted. Published total now 1407."
+    },
+    {
+      "batch": 55,
+      "date": "2026-12-15",
+      "method": "Full-text primary/critical edition verification of 387 current-NR author-filtered quotes (Capablanca 172, Lasker 102, Nimzowitsch 107, Franklin 6): fetched complete Wikisource Chess Fundamentals Part I (33 sections) + Part II (14 sections) proofread texts (47 chapters, 331,155 canonical chars; positive control passed); Wikisource My System (preface, bio, Part 1 Ch.1-4; later chapters redlinks); Internet Archive full scan OCR of My System (mysystemchesstre0000aron, 1930 Harcourt Brace) and Lasker Manual of Chess (bwb_S0-CIH-670, E.P. Dutton 1927; positive controls id8 and id55 passed), plus Common Sense in Chess OCR, fetched Wikiquote Emanuel Lasker page, and Winter lasker1/mysystem pages; Tier 1 Yale Papers of Benjamin Franklin vol.29 p.750 (Columbian Magazine Dec 1786 reprint) + Wikisource proofread Morals of Chess texts (1793 Works pp.177-181, 1841). Matching canonicalized punctuation/hyphens/long-s, exact full quote + ellipsis-segment + fragment diagnostics, then manual context/attribution review. 5 promotions: Nimzowitsch strategy 9 (exact dictum in Winter mysystem.html reproducing London 1929 p.181 and IA p.181; duplicate of already-published id142); Franklin philosophy 6, competition 2, history-legacy 1 and 2 (all exact in Tier 1 texts).",
+      "promoted": {
+        "chess-strategy-calculations": [
+          9
+        ],
+        "chess-philosophy": [
+          6
+        ],
+        "chess-competition-sportsmanship": [
+          2
+        ],
+        "chess-history-legacy-quotes": [
+          1,
+          2
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "capablanca-172",
+          "reason": "All 172 current-NR Capablanca quotes checked against complete available Wikisource Chess Fundamentals Part I (33) + Part II (14): 0 exact matches; 170 absent, 2 composite/paraphrase near-hits held (theory-18 adds sentence not in locus; strategy-21 only common phrase fragment)."
+        },
+        {
+          "id": "lasker-102",
+          "reason": "All 102 current-NR Lasker quotes absent from Wikiquote Emanuel Lasker page and exact-match 0 against 1927 Manual of Chess OCR, Common Sense in Chess OCR, and Winter lasker1 page. Only candidate philosophy-33 appears on Winter lasker1/whenyousee as old aphorism misattributed to Lasker (Damiano 1512; attribution explicitly unresolved) - held."
+        },
+        {
+          "id": "nimzowitsch-106",
+          "reason": "Only id9 exact in full IA My System scan OCR (and Winter mysystem.html); remaining 106 are paraphrases/absent (e.g., theory 61/110/160 say then...then destroy vs book next...lastly destroy / then...and lastly destroy). Wikisource available text (Part 1 Ch.1-4) gave 0 exact."
+        },
+        {
+          "id": "franklin-2",
+          "reason": "philosophy-21 has singular effect vs original effects and drops leading For; philosophy-79 alters to and useful qualities ... and strengthened vs original qualities of the mind, useful in the course of human life, are to be acquired or strengthened. Held under strict clause standard."
+        }
+      ],
+      "note": "Batch 55 = 5 promoted. Published total now 1412. Targeted Capablanca/Lasker/Nimzowitsch/Franklin NR pools (387 current NR) now exhausted with 0 further exact promoters; pools are largely paraphrased/synthetic. Inventory total 13078 < 20000 target requires new source-backed authoring plus owner scope decision."
     }
   ]
 }
