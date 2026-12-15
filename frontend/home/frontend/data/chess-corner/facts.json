@@ -3701,11 +3701,16 @@
       "text": "The 1992 Manila Olympiad was the first major chess event in the Philippines after the 1978 Karpov–Korchnoi World Championship match in Baguio.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 49: promoted against Tier 2 source fetched 2026-12-15 (https://museum.fide.com/fide-history). Exact clauses verified against page text.",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum (museum.fide.com/exhibits/bulletin-of-the-30th-chess-olympiad), 1992 Manila Olympiad second significant chess event in Philippines, first major event was Karpov-Korchnoi World Championship match 1978 in Baguio"
     },
     {
       "id": "fact-233",
@@ -3760,11 +3765,16 @@
       "text": "FIDE's online Olympiad editions in 2020 and 2021 used rapid time controls.",
       "sourceTitle": "FIDE Open Chess Museum — FIDE History and Olympiad Records",
       "sourceUrl": "https://museum.fide.com/fide-history",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 49: promoted against Tier 2 source fetched 2026-12-15 (https://museum.fide.com/fide-history). Exact clauses verified against page text.",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum (museum.fide.com/exhibits/records-of-chess-olympiads), amid COVID-19 pandemic FIDE held Online Chess Olympiad in 2020 and 2021 with a rapid time control"
     },
     {
       "id": "fact-237",

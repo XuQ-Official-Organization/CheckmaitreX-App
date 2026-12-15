@@ -2857,6 +2857,40 @@
       ],
       "rejectedNew": 0,
       "note": "Batch 48 = 17 history promoted. Published total now 1317 (history 240)."
+    },
+    {
+      "batch": 49,
+      "date": "2026-12-15",
+      "method": "Tier 2 fetched 2026-12-15: museum bulletin-30th exhibit (Manila 1992 second major Philippines event after 1978 Baguio Karpov-Korchnoi; 12 of 15 ex-Soviet republics independent, Russia gold) -> fact-232, history-170; museum records-of-olympiads exhibit (Online Olympiad 2020+2021 rapid) -> fact-236, history-051; FIDE Historical Committee his.fide.com (1958 Portoroz Interzonal Tal won, Fischer debut cycle) -> history-182; ChessBase Tier 2 (1851 London first international tournament 16KO Staunton organizer Anderssen won Staunton 4th; Immortal Game 21 June 1851 skittles after official match not tournament) -> history-196,197.",
+      "promoted": {
+        "chess-facts": [
+          "fact-232",
+          "fact-236"
+        ],
+        "today-in-chess-history": [
+          "history-051",
+          "history-170",
+          "history-182",
+          "history-196",
+          "history-197"
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "history-175",
+          "reason": "FIDE news page fact sheet rendering Match score 6.5-2 ambiguous vs record 6.5-2.5; fifth-consecutive clause not explicit"
+        },
+        {
+          "id": "history-183",
+          "reason": "1948 numeral absent on his.fide.com Fine text (states invited eight years after 1938, declined professional reasons)"
+        },
+        {
+          "id": "history-003",
+          "reason": "academic.oup ANB page 403 blocked on fetch; needs alternative Tier 2 locus (Britannica Morphy)"
+        }
+      ],
+      "rejectedNew": 0,
+      "note": "Batch 49 = 7 records promoted. Published total now 1324."
     }
   ]
 }

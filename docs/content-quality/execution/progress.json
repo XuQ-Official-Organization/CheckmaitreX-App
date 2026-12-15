@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-48",
+  "checkpoint": "phase4b-batch-49",
   "completedBatches": [
     1,
     2,
@@ -50,12 +50,13 @@
     45,
     46,
     47,
-    48
+    48,
+    49
   ],
-  "publishedTotal": 1317,
+  "publishedTotal": 1324,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 49: remaining 0-347 history NR (~107): fetch his.fide.com/historical-documents (2), academic.oup Morphy (history-003), fide.com Ju Wenjun news (1), bulletin-30th exhibit (history-170), records-of-olympiads exhibit (history-051), 1948 memorabilia (history-172 dup). Wikipedia-cited singles need Tier 1/2 alternatives (Britannica/FIDE/OlimpBase/ChessBase). Facts 399+ Wikipedia via Chess.com terms/OlimpBase. Block 348-1347 individual-only. Resume from checkpoint only.",
+  "nextAction": "Batch 50: Wikipedia facts 399+ Tier 1/2 loci mining (Chess.com terms pages, OlimpBase, FIDE handbook) + remaining 0-347 history Wikipedia singles via Britannica/FIDE alternatives (history-003 Morphy via Britannica; academic.oup 403-blocked). Held: history-175 (score rendering ambiguous on FIDE news page), history-183 (1948 numeral absent on his.fide.com page). Block 348-1347 individual-only. Other 7 categories NR pools (~1100) in separate data files to inventory next. Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
