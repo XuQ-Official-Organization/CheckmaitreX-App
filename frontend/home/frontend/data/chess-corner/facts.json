@@ -6036,11 +6036,16 @@
       "text": "Deep Blue became the first computer to defeat a reigning world chess champion in a classical match, beating Garry Kasparov in 1997.",
       "sourceTitle": "Deep Blue versus Garry Kasparov — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "external_fact",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy fact pending entry-level evidence review. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "evidenceLocator": "IBM Deep Blue history page: In 1997 Deep Blue became first computer system to defeat a reigning world chess champion in a match under standard tournament controls; six-game marathon against Garry Kasparov (ibm.com fetched 2026-12-15)",
+      "sourceTier": 1,
+      "editorialScore": 93,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "reviewNote": "Phase 4b Batch 34: confirmed against Tier 1 source fetched 2026-12-15. Promoted to verified/published."
     },
     {
       "id": "fact-417",

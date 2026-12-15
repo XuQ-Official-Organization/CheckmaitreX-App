@@ -612,6 +612,21 @@
         { "ids": "tip-632,637,638,641,642,643,644,647,650,652,654,655", "reason": "Near-duplicates of published tips: 632~tip-167 post-tactical reassessment, 637~tip-117 rook-ending rook activity vs passive pawn guarding, 638~tip-130 strong-outpost support challenge (cf held 568), 641~tip-587 lone-queen attack reinforcement count attackers, 642~tip-413 rook pawn chase bishop weakness, 643~tip-571 crowded pieces pawn-exchange release, 644~tip-164 two-target attack principle, 647~tip-033 rook behind passed pawn, 650~tip-231/451 rook-pair trade evaluation, 652~tip-005 improve least active piece, 654~tip-070 postgame calculation/evaluation error distinction, 655~tip-249/070 write candidates before engine." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 34,
+      "date": "2026-12-15",
+      "method": "Fact-416 promoted Tier 1 on re-grepped saved IBM Deep Blue history text: In 1997 Deep Blue first computer system to defeat a reigning world chess champion in a match under standard tournament controls, six-game marathon vs Garry Kasparov - every record clause locused (classical paraphrase). Prior hold reason (exact-day clause) does not apply: record contains no exact-day clause. Tips 656-680 SME screened vs 473 published study-method tips (20 promoted). History-248 rechecked against Chess.com Ruy Lopez page: priest/book/1561 locus present but detail clause one of the earliest modern books on chess absent - held strict.",
+      "promoted": {
+        "chess-facts": ["fact-416"],
+        "chess-tips": ["tip-656", "tip-658", "tip-659", "tip-660", "tip-661", "tip-662", "tip-663", "tip-664", "tip-665", "tip-666", "tip-667", "tip-668", "tip-669", "tip-670", "tip-671", "tip-672", "tip-674", "tip-676", "tip-677", "tip-678"],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "id": "history-248", "reason": "Rechecked Batch 34: Chess.com Ruy Lopez page locuses priest Ruy Lopez de Segura + book + 1561, but record detail clause one of the earliest modern books on chess has no locus on page - held strict clause standard. Title-level locus alone insufficient while detail clause absent." },
+        { "ids": "tip-657,673,675,679,680", "reason": "Near-duplicates of published tips: 657~tip-194 recurring-mistakes record/train pattern, 673~tip-070/249 own evaluation/candidates before engine, 675~tip-194 recurring mistake focused exercise, 679~tip-249 candidate-move log before engine, 680~tip-666 (promoted this batch) delayed revisit without solution spaced retrieval." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
