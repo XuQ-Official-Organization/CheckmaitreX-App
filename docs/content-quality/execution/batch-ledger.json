@@ -698,6 +698,21 @@
         { "ids": "tip-836,839,840,841,842,843,844,845,846,847,848,851,852,853,854,856,857,858,859,860,862,863,864,865,866,867,868,869,870", "reason": "Near-duplicates of published tips: 836~tip-667, 839~tip-208, 840~tip-107/070, 841~tip-672, 842~tip-713, 843~tip-542/141, 844~tip-649, 845~tip-682/521, 846~tip-492/276, 847~tip-249, 848~tip-668, 851~tip-129, 852~tip-669/666, 853~tip-577, 854~tip-459, 856~tip-080/569, 857~tip-133, 858~tip-132, 859~tip-565, 860~tip-570, 862~tip-496/323, 863~tip-170/222, 864~tip-245, 865~tip-465, 866~tip-326/174, 867~tip-139, 868~tip-221, 869~tip-714/225, 870~tip-373." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 40,
+      "date": "2026-12-15",
+      "method": "Tips 871-945 SME screened vs 527 published (4 promoted: 910 threat classification immediate/positional/apparent tempo decision, 924 compare two same-structure different-placement model games, 932 track one piece route/pawn enabling moves in master game, 937 multi-move plan checked against opponent two-move threats). Held 71 near-dups including quote-style aphorism block 935-945 (not promoted as tips: 934 Lucena/Philidor claim unverified). No facts/history promotions this batch.",
+      "promoted": {
+        "chess-facts": [],
+        "chess-tips": ["tip-910", "tip-924", "tip-932", "tip-937"],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "ids": "tip-871,872,873,874,875,876,877,878,879,880,881,882,883,884,885,886,887,888,889,890,891,892,893,894,895,896,897,898,899,900,901,902,903,904,905", "reason": "Near-duplicates of published tips: 871~tip-735, 872~tip-399/167, 873~tip-612, 874~tip-008, 875~tip-238/018, 876~tip-038/196, 877~tip-441/132, 878~tip-210/076, 879~tip-051/009, 880~tip-224, 881~tip-487/274, 882~tip-136/459, 883~tip-441, 884~tip-240, 885~tip-075/379, 886~tip-412, 887~tip-130/568, 888~tip-629/117, 889~tip-470, 890~tip-742, 891~tip-658/565, 892~tip-167/399, 893~tip-151, 894~tip-283/051, 895~tip-500, 896~tip-413, 897~tip-062/215, 898~tip-062/215/623, 899~tip-122/452, 900~tip-217, 901~tip-238/018, 902~tip-028/004, 903~tip-640/224, 904~tip-037/127, 905~tip-741/131/565." },
+        { "ids": "tip-906,907,908,909,911,912,913,914,915,916,917,918,919,920,921,922,923,925,926,927,928,929,930,931,933,934,935,936,938,939,940,941,942,943,944,945", "reason": "Near-duplicates/unverified: 906~tip-102/122, 907~tip-025/790, 908~tip-109/539, 909~tip-560/451, 911~tip-653, 912~tip-850/511, 913~tip-666/852, 914~tip-819/666, 915~tip-825/679, 916~tip-659, 917~tip-656/817, 918~tip-671/194, 919~tip-682/845, 920~tip-664, 921~tip-665, 922~tip-660/658, 923~tip-070/249, 925~tip-833, 926~tip-664, 927~tip-511/850, 928~tip-167/008, 929~tip-070/249, 930~tip-666, 931~tip-662, 933~tip-112/718, 934 Lucena/Philidor frequency claim unverified no locus, 935 quote-style aphorism no verified origin/dup of 652, 936~tip-260/945, 938 knight-rim aphorism unverified, 939~tip-156/123, 940~tip-051/052, 941~tip-012/135, 942~tip-025, 943~tip-356/597, 944~tip-028/004, 945~tip-174/094." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
