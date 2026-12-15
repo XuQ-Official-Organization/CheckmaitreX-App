@@ -11,8 +11,8 @@
     "chess-theory-principles": { "total": 1181, "rejected": 1000, "needsResearch": 151, "published": 30, "gapToTarget": 1970 },
     "chess-history-legacy-quotes": { "total": 1181, "rejected": 1000, "needsResearch": 159, "published": 22, "gapToTarget": 1978 },
     "chess-facts": { "total": 1548, "rejected": 942, "needsResearch": 237, "published": 369, "gapToTarget": 1631 },
-    "chess-tips": { "total": 2000, "rejected": 891, "needsResearch": 668, "published": 441, "gapToTarget": 1559 },
+    "chess-tips": { "total": 2000, "rejected": 891, "needsResearch": 649, "published": 460, "gapToTarget": 1540 },
     "today-in-chess-history": { "total": 1347, "rejected": 0, "needsResearch": 1213, "published": 134, "gapToTarget": 1866 }
   },
-  "totals": { "records": 13078, "rejected": 8833, "needsResearch": 3224, "published": 1021 }
+  "totals": { "records": 13078, "rejected": 8833, "needsResearch": 3205, "published": 1040 }
 }
