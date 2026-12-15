@@ -3295,11 +3295,16 @@
       "detail": "Ju Wenjun defeated Tan Zhongyi in the 2025 match in Shanghai and Chongqing, securing a 6.5–2.5 score.",
       "sourceTitle": "FIDE — Crowning a Champion: Ju Wenjun clinches her fifth title",
       "sourceUrl": "https://www.fide.com/crowning-a-champion-ju-wenjun-clinches-her-fifth-title/",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 60: every clause (Ju Wenjun defeated Tan Zhongyi in the 2025 match in Shanghai and Chongqing, securing the 6.5–2.5 score and fifth consecutive title) confirmed across Tier 1 FIDE official match site and FIDE championship reports fetched 2026-12-15. Official site scoreboard reads \"2.5:6.5\" with Ju Wenjun listed as world champion and Tan Zhongyi as challenger; FIDE closing report names Ju Wenjun winner and Tan Zhongyi runner-up and states \"fifth consecutive world title\".",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Women's World Championship 2025 official match site (womenworldchampionship2025.fide.com, fetched 2026-12-15, saved b60/ju-official.html): \"SHANGHAI & CHONGQING, CHINA 2.5:6.5 FIDE Women's World Championship Match 1-23 APRIL 2025 Ju Wenjun world champion Tan Zhongyi Challenger\"; combined with FIDE news, \"Grand finale in Chongqing: FIDE Women's World Championship Match 2025 comes to a close\" (fide.com, fetched 2026-12-15, saved fide-ju2025b.txt): \"the Winner of the 2025 FIDE Women's World Championship Match: Ju Wenjun, clinching her fifth consecutive world title\" and runner-up Tan Zhongyi (closing ceremony in Chongqing's Fuling District); FIDE news, \"Crowning a Champion: Ju Wenjun clinches her fifth title\" (fide.com, fetched 2026-12-15, saved fide-ju2025.txt): \"Match score: 6.5-2 (in favour of Ju Wenjun)\" (typographical omission of .5 in that line; official match site gives both numbers 2.5:6.5)."
     },
     {
       "id": "history-176",
@@ -3707,11 +3712,14 @@
       "detail": "The Prague-born Austrian became the first official World Chess Champion in 1886 and founded the science of positional play.",
       "sourceTitle": "Wilhelm Steinitz — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Wilhelm_Steinitz",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 60: REJECTED as factually incorrect. Record dates Wilhelm Steinitz's birth as 17 May 1836 (monthDay 05-17), but the Tier 2 Chess.com profile gives May 14, 1836 (consistent with FIDE Museum's 1836–1900 lifespan); the birth day/month is contradicted. Record preserved and quarantined from publication.",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "Chess.com, \"Wilhelm Steinitz\" top-player profile (chess.com/players/wilhelm-steinitz, fetched 2026-12-15, saved clean/pl-steinitz.txt): \"Life May 14, 1836 - Aug 12, 1900 (age 64) Place of birth Prague, Kingdom of Bohemia Federation Austria\"; combined with FIDE Chess Museum, Wilhelm Steinitz biography (museum.fide.com, fetched 2026-12-15, saved b58-museum/wilhelm-steinitz.txt): \"Biography (1836 – 1900) The first world champion in chess history (1886–1894). Wilhelm Steinitz, a native of Prague...\""
     },
     {
       "id": "history-199",
@@ -4006,11 +4014,14 @@
       "detail": "The reigning world champion died in Estoril, Portugal, at age 53, leaving the world title vacant.",
       "sourceTitle": "Alexander Alekhine — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Alexander_Alekhine",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 60: REJECTED as factually incorrect. Record dates Alexander Alekhine's death as 18 December 1946 (monthDay 12-18), but Tier 2 Chess.com sources give March 23 or early March 24, 1946, with the profile giving \"Mar 24, 1946 (age 53)\"; FIDE Museum confirms 1892–1946. The month/day clause is contradicted. Record preserved and quarantined from publication.",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "Chess.com, \"Alexander Alekhine\" article (saved b59/art_alexander-alekhine.txt, fetched 2026-12-15): \"On March 23 or early March 24, 1946 he died in his hotel room in Estoril, Potugal... Some say he died of a heart attack at the age of 53\"; Chess.com, \"Alexander Alekhine\" top-player profile (saved clean/pl-alekhine.txt, fetched 2026-12-15): \"Life Oct 31, 1892 - Mar 24, 1946 (age 53)\"; FIDE Chess Museum, Alexander Alekhine biography (saved b58-museum/alexander-alekhin.txt): \"Biography (1892 – 1946)\"."
     },
     {
       "id": "history-218",
@@ -4324,11 +4335,16 @@
       "detail": "José Raúl Capablanca defeated Emanuel Lasker 9–5 in Havana, ending Lasker's 27-year reign.",
       "sourceTitle": "World Chess Championship 1921 — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1921",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 60: every clause (1921, Capablanca defeated Lasker 9–5 — Capablanca 4 wins + 10 draws vs Lasker 5 draws over 14 games — in Havana, ending Lasker's 27-year reign) confirmed across Tier 2 Chess.com Lasker and Capablanca player profiles fetched 2026-12-15.",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "Chess.com, \"Emanuel Lasker\" top-player profile (chess.com/players/emanuel-lasker, fetched 2026-12-15, saved clean/pl-lasker.txt): \"holding the title from 1894-1921. Lasker's 27 year reign is the longest in history\"; \"Lasker resigned the match after game 14. The score was heavily in Capablanca's favor 9-5 (4 losses and 10 draws)\"; \"Lasker's 27-year reign as world champion ended after the loss to Capablanca\"; combined with Chess.com, \"Jose Raul Capablanca\" top-player profile (saved clean/pl-capa.txt, fetched 2026-12-15): \"The Capablanca-Lasker match was played in 1921 in Havana, Cuba... Lasker resigned the match after game 14, Capablanca had won 4 games, lost zero, and drawn 10.\""
     },
     {
       "id": "history-238",
@@ -4385,11 +4401,14 @@
       "detail": "The world championship match in Baguio lasted 32 games, the longest title match in history, before Karpov won 6–5 with 21 draws.",
       "sourceTitle": "World Chess Championship 1978 — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/World_Chess_Championship_1978",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 60: REJECTED as factually incorrect. Record claims the 1978 Karpov–Korchnoi match (32 games, Karpov 6–5 with 21 draws) was \"the longest title match in history\"; Tier 1 FIDE Chess Museum states the 1984 Karpov–Kasparov match \"became the longest in history\" and Tier 2 Chess.com confirms that match reached Game 48 (48 games > 32), so the superlative clause is false. The 1978 length/score clauses are otherwise confirmed by Chess.com. Record preserved and quarantined from publication.",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "FIDE Chess Museum, Garry Kasparov biography (museum.fide.com/champions/garry-kasparov, fetched 2026-12-15, saved b58-museum/garry-kasparov.txt): \"His unlimited first-to-win-six-games match with Karpov (Moscow, 1984) became the longest in history. It was terminated without result and stirred up much controversy.\"; combined with Chess.com, \"Anatoly Karpov\" profile (saved clean/pl-anatoly-karpov.txt, fetched 2026-12-15): 1978 match \"In the first-to-six-wins format, Karpov took a 5-2 lead after 27 games, but Korchnoi tied the match in game 31 before Karpov prevailed in the 32nd game.\"; Chess.com, \"Garry Kasparov\" profile (saved clean/pl-kasparov.txt, fetched 2026-12-15): \"And in Game 48, again. The match score was now 5-3...but it was over.\""
     },
     {
       "id": "history-242",
@@ -4432,11 +4451,14 @@
       "detail": "The ninth world champion died of stomach cancer in Moscow at age 54.",
       "sourceTitle": "Tigran Petrosian — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Tigran_Petrosian",
-      "verificationStatus": "needs_research",
+      "verificationStatus": "rejected",
       "publicationStatus": "quarantined",
       "contentOrigin": "historical_record",
       "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "reviewNote": "Phase 4b Batch 60: REJECTED as factually incorrect. Record states Tigran Petrosian died at age 54; Tier 2 Chess.com profile gives Jun 17, 1929 – Aug 13, 1984 (age 55) and Tier 1 FIDE Museum confirms 1929–1984. The age clause is contradicted (55 vs 54), and the stomach-cancer clause is absent from fetched Tier 1/2 sources. Record preserved and quarantined from publication.",
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "Chess.com, \"Tigran Petrosian\" top-player profile (chess.com/players/tigran-petrosian, fetched 2026-12-15, saved clean/pl-tigran-petrosian.txt): \"Life Jun 17, 1929 - Aug 13, 1984 (age 55)... Tigran Petrosian was the ninth world chess champion (1963-1969)\"; combined with FIDE Chess Museum, Tigran Petrosian biography (fetched 2026-12-15, saved mus-tigran-petrosian.txt): \"Biography (1929 – 1984)\"."
     },
     {
       "id": "history-245",
@@ -4786,11 +4808,16 @@
       "detail": "Alexander Alekhine dies in Estoril, Portugal, the only world champion to die while holding the title.",
       "sourceTitle": "Alexander Alekhine — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Alexander_Alekhine",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 60: every clause (Alexander Alekhine died in Estoril, Portugal in 1946, the only world champion to die while holding the title) confirmed across Tier 2 Chess.com History of Chess article, Chess.com Alekhine article, and Chess.com Botvinnik profile fetched 2026-12-15.",
+      "sourceTier": 2,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "Chess.com, \"History of Chess\" article (saved b59/art_history-of-chess.txt, fetched 2026-12-15): \"Alekhine won the return match in 1937 and held the title until his death in 1946. He is the only chess world champion to pass away while holding the title.\"; Chess.com, \"Alexander Alekhine\" article (saved b59/art_alexander-alekhine.txt, fetched 2026-12-15): \"On March 23 or early March 24, 1946 he died in his hotel room in Estoril, Potugal... at the age of 53\"; Chess.com, \"Mikhail Botvinnik\" top-player profile (saved clean/pl-mikhail-botvinnik.txt, fetched 2026-12-15): \"This was the first time (and only time in the current history of chess) that the world champion had passed away while holding the title.\""
     },
     {
       "id": "history-266",
@@ -5198,11 +5225,16 @@
       "detail": "Deep Blue defeats Garry Kasparov 3.5–2.5 in the 1997 rematch, the first computer to win a match against a world champion.",
       "sourceTitle": "Deep Blue versus Garry Kasparov — Wikipedia",
       "sourceUrl": "https://en.wikipedia.org/wiki/Deep_Bible_versus_Garry_Kasparov",
-      "verificationStatus": "needs_research",
-      "publicationStatus": "quarantined",
+      "verificationStatus": "verified",
+      "publicationStatus": "published",
       "contentOrigin": "historical_record",
-      "editorialReviewStatus": "not_reviewed",
-      "reviewNote": "Phase 4 remediation: legacy history record pending per-event authoritative verification. Quarantined until verified."
+      "editorialReviewStatus": "approved",
+      "reviewNote": "Phase 4b Batch 60: every clause (Deep Blue defeated Garry Kasparov 3.5–2.5 in the 1997 rematch, the first computer to win a match against a world champion) confirmed on Tier 1 IBM official Deep Blue page fetched 2026-12-15.",
+      "sourceTier": 1,
+      "editorialScore": 92,
+      "reviewedBy": "Kilo Code QA agent 2026-12-15",
+      "lastVerifiedAt": "2026-12-15",
+      "evidenceLocator": "IBM, official Deep Blue heritage page (ibm.com/history/deep-blue, fetched 2026-12-15, saved ibmdeep2.txt): \"In May 1997... it became the first computer system to defeat a reigning world chess champion in a match under standard tournament controls\"; \"Deep Blue again squared off against Kasparov in May 1997, this time at the Equitable Center in New York... Deep Blue prevailed in the tension-filled Game 6, thereby achieving a resounding victory, 3.5–2.5, in the rematch and becoming the first computer system to defeat a reigning world champion under standard tournament time controls.\""
     },
     {
       "id": "history-289",

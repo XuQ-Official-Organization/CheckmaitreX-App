@@ -4115,6 +4115,116 @@
         }
       ],
       "note": "Batch 59 = 12 history promotions + 0 rejections. Published total now 1455 (history 280). NeedsResearch 2782; Rejected 8841; Total 13078. Gate violations 0. Inventory 13,078 < 20,000 target: source-backed NEW authoring plan and owner scope/source authorization needed."
+    },
+    {
+      "batch": 60,
+      "date": "2026-12-15",
+      "method": "Pre-template history NR pool (60 records listed in b60-nr-list.txt) audited clause-by-clause against Tier 1 official pages (FIDE Women's World Championship 2025 match site + FIDE reports fide-ju2025.txt/fide-ju2025b.txt, IBM official Deep Blue heritage page ibmdeep2.txt) and Tier 2 Chess.com player profiles/articles (clean/pl-*.txt; b59/art_*.txt; b60/pl-anand/topalov/ponomariov.txt), plus FIDE Museum champion pages. 4 promoted (175, 237, 265, 288); 4 rejected on clear Tier 1/2 contradictions (198, 217, 241, 244); remaining 52 pre-template records held or template-block held.",
+      "promoted": {
+        "today-in-chess-history": [
+          "history-175",
+          "history-237",
+          "history-265",
+          "history-288"
+        ]
+      },
+      "rejectedNew": [
+        "history-198",
+        "history-217",
+        "history-241",
+        "history-244"
+      ],
+      "heldBack": [
+        {
+          "id": "history-178",
+          "reason": "Chess.com Anand profile confirms 2000 FIDE knockout championship, final-round win over Alexei Shirov (3-1 after draw + 3 wins), and FIDE champion 2000-2002; Tehran venue and literal \"seven consecutive match victories\" count absent from fetched Tier 1/2 sources."
+        },
+        {
+          "id": "history-179",
+          "reason": "Chess.com profile confirms 2002 128-player knockout, 18-year-old winner, final opponent Ukrainian Vasyl Ivanchuk, and world title at 18; Moscow venue clause absent; \"youngest FIDE World Champion at the time\" superlative confirmed by Chess.com world champions article (youngest FIDE world champion) but record held strictly for missing Moscow."
+        },
+        {
+          "id": "history-181",
+          "reason": "Chess.com Topalov profile confirms 2005 eight-player double round-robin tournament and FIDE world champion in 2005 (scored 10/14); San Luis and Argentina venue clauses absent from fetched Tier 1/2 sources; held."
+        },
+        {
+          "id": "history-220",
+          "reason": "Chess.com Anand profile confirms 2007 world championship win by a full point in a double round-robin; Mexico City and \"first Indian world champion\" clauses absent from fetched Tier 1/2 sources; held."
+        },
+        {
+          "id": "history-292",
+          "reason": "Chess.com Topalov profile confirms 2005 FIDE world champion and 8-player double round-robin; San Luis venue clause absent; held."
+        },
+        {
+          "id": "history-294",
+          "reason": "Chess.com Anand profile confirms 2007 world championship win; Mexico City venue clause absent; held."
+        },
+        {
+          "id": "history-198",
+          "reason": "REJECTED: birth date 17 May 1836 contradicted by Chess.com profile May 14, 1836 and FIDE Museum 1836–1900."
+        },
+        {
+          "id": "history-217",
+          "reason": "REJECTED: death date 18 December 1946 contradicted by Chess.com article/profile March 23/24, 1946 and FIDE Museum 1892–1946."
+        },
+        {
+          "id": "history-241",
+          "reason": "REJECTED: \"longest title match in history\" for 1978 32-game match contradicted by FIDE Museum stating 1984 match became longest and Chess.com 1984 Game 48."
+        },
+        {
+          "id": "history-244",
+          "reason": "REJECTED: age 54 contradicted by Chess.com profile (Jun 17, 1929 – Aug 13, 1984, age 55) and FIDE Museum 1929–1984; stomach cancer absent."
+        },
+        {
+          "id": "history-208",
+          "reason": "FIDE centenary/about pages confirm Paris 1924 and International Chess Day 20 July, but full French name still absent and founding date June 20 vs July 20 conflict; held."
+        },
+        {
+          "id": "history-260",
+          "reason": "FIDE timeline confirms Paris 1924 founding during tournament; full French name absent; held."
+        },
+        {
+          "id": "history-230",
+          "reason": "Chess.com Botvinnik profile confirms Aug 17, 1911 – May 5, 1995 (age 83) and father of Soviet Chess School; FIDE Museum prints 1911–1994 and Moscow death place absent; held pending resolution."
+        },
+        {
+          "id": "history-283",
+          "reason": "Chess.com Karpov/Kasparov profiles confirm 1987 12-12, Karpov led 12-11 with one game left, Kasparov won game 24 and retained title; FIDE Museum lists \"Linares (1987) (12-12)\" vs record Seville; held on venue conflict."
+        },
+        {
+          "id": "history-280",
+          "reason": "Chess.com confirms 1984 match ended at 5-3 after Game 48, Campomanes declaration citing player health; literal \"five months\"/\"abandoned\" wording absent; held."
+        },
+        {
+          "id": "history-258",
+          "reason": "Chess.com confirms 1910 Lasker–Schlechter drawn match and Lasker retained title; literal \"narrowly\" absent; held."
+        },
+        {
+          "id": "history-265",
+          "reason": "PROMOTED this batch."
+        },
+        {
+          "id": "history-288",
+          "reason": "PROMOTED this batch."
+        },
+        {
+          "id": "history-237",
+          "reason": "PROMOTED this batch."
+        },
+        {
+          "id": "history-175",
+          "reason": "PROMOTED this batch."
+        },
+        {
+          "id": "history-remaining-pretemplate",
+          "reason": "Remaining 52 pre-template NR history records not promoted/rejected this batch (including held records from Batch 59-60); 1000 template-block records 348-1347 remain held individual-verification-only."
+        },
+        {
+          "id": "history-template-block",
+          "reason": "Template-block combinatorial records 348-1347 (1000) remain needs_research; individual verification required, no bulk promotion."
+        }
+      ],
+      "note": "Batch 60 = 4 history promotions (175, 237, 265, 288) + 4 rejections (198, 217, 241, 244). Published total now 1459 (history 284). NeedsResearch 2774; Rejected 8845; Total 13078. Gate violations 0. Inventory 13,078 < 20,000 target: source-backed NEW authoring plan and owner scope/source authorization needed."
     }
   ]
 }

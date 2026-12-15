@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-59",
+  "checkpoint": "phase4b-batch-60",
   "completedBatches": [
     1,
     2,
@@ -61,15 +61,16 @@
     56,
     57,
     58,
-    59
+    59,
+    60
   ],
-  "publishedTotal": 1455,
+  "publishedTotal": 1459,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 60: continue history pre-template NR audit (60 of 72 remain after Batch 59) using saved Tier 1 FIDE Museum pages and Tier 2 Chess.com world champions/Morphy pages (b59) plus newly fetched loci; audit remaining quote/fact/tip NR pools; present source-backed NEW authoring plan for inventory shortfall (13,078 existing records vs 20,000 target; published 1455 after Batch 59) requiring owner scope/source authorization before generating new records. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
+  "nextAction": "Batch 61: continue history pre-template NR audit (52 pre-template records remain in b60 pool after Batch 60) using saved Tier 1 FIDE Museum/FIDE official pages and Tier 2 Chess.com profiles/articles, including remaining venue-only gaps (Anand Tehran/Mexico City, Ponomariov Moscow, Topalov San Luis/Argentina, Ju Wenjun resolved); audit remaining quote/fact/tip NR pools; present source-backed NEW authoring plan for inventory shortfall (13,078 existing records vs 20,000 target; published 1459 after Batch 60) requiring owner scope/source authorization before generating new records. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
   "blockers": [
-    "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
-    "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",
+    "20,000 individually verified records require multi-session editorial verification (legacy queues remain; new authoring needed beyond queue clearance).",
+    "history-198, history-217, history-241, history-244 rejected in Batch 60 on Tier 1/2 contradictions; remaining pre-template holds include venue/wording gaps (e.g. history-178/220/294, history-179/181/292, history-208/260, history-230, history-283).",
     "Theory 18 spliced; theory 34-42 unlocated paraphrase-suspects; duplicate records held pending editorial merge-or-retire.",
     "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."
   ]
