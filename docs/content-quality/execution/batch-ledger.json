@@ -713,6 +713,20 @@
         { "ids": "tip-906,907,908,909,911,912,913,914,915,916,917,918,919,920,921,922,923,925,926,927,928,929,930,931,933,934,935,936,938,939,940,941,942,943,944,945", "reason": "Near-duplicates/unverified: 906~tip-102/122, 907~tip-025/790, 908~tip-109/539, 909~tip-560/451, 911~tip-653, 912~tip-850/511, 913~tip-666/852, 914~tip-819/666, 915~tip-825/679, 916~tip-659, 917~tip-656/817, 918~tip-671/194, 919~tip-682/845, 920~tip-664, 921~tip-665, 922~tip-660/658, 923~tip-070/249, 925~tip-833, 926~tip-664, 927~tip-511/850, 928~tip-167/008, 929~tip-070/249, 930~tip-666, 931~tip-662, 933~tip-112/718, 934 Lucena/Philidor frequency claim unverified no locus, 935 quote-style aphorism no verified origin/dup of 652, 936~tip-260/945, 938 knight-rim aphorism unverified, 939~tip-156/123, 940~tip-051/052, 941~tip-012/135, 942~tip-025, 943~tip-356/597, 944~tip-028/004, 945~tip-174/094." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 41,
+      "date": "2026-12-15",
+      "method": "Tips 946-1109 SME screened vs 531 published (0 promoted). All 164 held: generic aphorism/template-style volume or near-duplicate of published tips (951~tip-937 plan length; 957~tip-490/135 tempi; 961~tip-439 stalemate; 963~tip-019/143/736 pin; 946/998/1062 doubled pawns; 956/997/1060 bishop pair; 983/989/1002 checks-captures-threats; 985/1103 castle early; 986/1101 centre; 990/991 rooks on files; 992/1107 king active endgame; 993/1050 opposition; 995/1088 simplify ahead; 1004/950/1028 analyse losses; 1009/1071/1081 Lucena; 1013/907/1046 knight outpost; 1025/839 scoresheet; 1030/1066 puzzles daily; 1051/1001 en prise; 1098/910 move order/threat). No facts/history promotions this batch.",
+      "promoted": {
+        "chess-facts": [],
+        "chess-tips": [],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "ids": "tip-946,947,948,949,950,951,952,953,954,955,956,957,958,959,960,961,962,963,964,965,966,967,968,969,970,971,972,973,974,975,976,977,978,979,980,981,982,983,984,985,986,987,988,989,990,991,992,993,994,995,996,997,998,999,1000,1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1041,1042,1043,1044,1045,1046,1047,1048,1049,1050,1051,1052,1053,1054,1055,1056,1057,1058,1059,1060,1061,1062,1063,1064,1065,1066,1067,1068,1069,1070,1071,1072,1073,1074,1075,1076,1077,1078,1079,1080,1081,1082,1083,1084,1085,1086,1087,1088,1089,1090,1091,1092,1093,1094,1095,1096,1097,1098,1099,1100,1101,1102,1103,1104,1105,1106,1107,1108,1109", "reason": "Near-duplicates of published tips or generic aphorism/template-style volume (never template-generate volume). Screened vs 531 published; no distinct qualified recommendation surviving comparison. Held, not promoted." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
