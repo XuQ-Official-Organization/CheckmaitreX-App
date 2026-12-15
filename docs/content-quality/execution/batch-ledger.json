@@ -3178,6 +3178,47 @@
         }
       ],
       "note": "Batch 53 = 30 promoted. Published total now 1396."
+    },
+    {
+      "batch": 54,
+      "date": "2026-12-15",
+      "method": "879 Wikiquote-only needsResearch quotes (7 categories) matched against 31-page Tier 1/2 corpus (Wikisource Chess Fundamentals/Franklin + E. Winter Chess Notes author pages + Chess.com/USChess news): exact normalized quote occurrence PLUS author surname within +/-600 chars on same page, then manual wide-context attribution review of every candidate. 11 promotions: philosophy 4 (Kasparov Sunday Times 1986 via pondering p; Hardy Mathematician Apology p15; Pillsbury self-hypnotism interview; Lasker Manual p262 creative-combination continuation), strategy 2 (Nimzowitsch restrain/blockade/destroy My System p246 via quotations page; Tarrasch tempo Schachzeitung 1933 via pondering p), psychology 4 (Pillsbury interview quotes x4), competition 1 (Anderssen tournament quote via Steinitz ICM Aug 1886). Remaining 868 held: exact wording absent from corpus pages (Winter pages are selective miscellanea, not full texts) - full-text primary loci needed per author/book.",
+      "promoted": {
+        "chess-philosophy": [
+          18,
+          25,
+          48,
+          55
+        ],
+        "chess-strategy-calculations": [
+          142,
+          143
+        ],
+        "chess-psychology-mindset": [
+          14,
+          21,
+          24,
+          63
+        ],
+        "chess-competition-sportsmanship": [
+          15
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "wikiquote-corpus-unmatched-868",
+          "reason": "Exact wording not present in fetched Tier 2 corpus pages; Winter miscellanea pages are selective. Requires full-text primary loci (Gutenberg/Wikisource/archive.org) per author - Batch 55."
+        },
+        {
+          "id": "nimzowitsch-105",
+          "reason": "My System quotes largely paraphrastic vs Winter mysystem page excerpts; needs full My System text locus."
+        },
+        {
+          "id": "lasker-103",
+          "reason": "Only Manual p262 continuation matched; rest need Common Sense in Chess / Primer / Manual full texts."
+        }
+      ],
+      "note": "Batch 54 = 11 promoted. Published total now 1407."
     }
   ]
 }

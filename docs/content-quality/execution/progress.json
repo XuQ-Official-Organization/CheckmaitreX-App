@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-15",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-53",
+  "checkpoint": "phase4b-batch-54",
   "completedBatches": [
     1,
     2,
@@ -55,12 +55,13 @@
     50,
     51,
     52,
-    53
+    53,
+    54
   ],
-  "publishedTotal": 1396,
+  "publishedTotal": 1407,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 54: (1) Wikiquote-only NR pools (~879 across 7 quote categories): trace grouped by author to primary texts (Wikisource/Gutenberg/chesshistory) in bounded sub-batches; Wikiquote alone never verifies. (2) Theory Wikisource-cited paraphrase pool (49): quotes absent from cited Chess Fundamentals/My System loci - needs alternative editions (archive.org scans) or stays held. (3) Remaining facts loci via ChessBase (Evans 490, Marshall 437, Berlin 436, Smith-Morra 1042). (4) History-003 Morphy Tier 2 locus. Resume from checkpoint only.",
+  "nextAction": "Batch 55: full-text loci for remaining Wikiquote-only pools via Gutenberg/Wikisource/archive.org primary texts grouped by author: Nimzowitsch My System full text (105 recs), Lasker Common Sense in Chess + Manual full texts (103), Tarrasch Die moderne Schachpartie excerpts, Capablanca Chess Fundamentals IA djvu.txt (search all categories), Franklin Morals of Chess Gutenberg. Match exact wording+attribution only; Wikiquote never the locus. Also: ChessBase loci for facts Evans 490/Marshall 437/Berlin 436/Smith-Morra 1042; history-003 Morphy Tier 2. Resume from checkpoint only.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues 3,127 remain; new authoring needed beyond queue clearance).",
     "history-198 Steinitz birth conflict; history-003 Morphy Tier1/2 pending; history-205 exact day unconfirmed.",

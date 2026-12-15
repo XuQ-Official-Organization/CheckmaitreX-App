@@ -6,23 +6,23 @@
     "chess-philosophy": {
       "total": 1164,
       "rejected": 1000,
-      "needsResearch": 153,
-      "published": 11,
-      "gapToTarget": 1989
+      "needsResearch": 149,
+      "published": 15,
+      "gapToTarget": 1985
     },
     "chess-strategy-calculations": {
       "total": 1164,
       "rejected": 1000,
-      "needsResearch": 154,
-      "published": 10,
-      "gapToTarget": 1990
+      "needsResearch": 152,
+      "published": 12,
+      "gapToTarget": 1988
     },
     "chess-psychology-mindset": {
       "total": 1162,
       "rejected": 1000,
-      "needsResearch": 151,
-      "published": 11,
-      "gapToTarget": 1989
+      "needsResearch": 147,
+      "published": 15,
+      "gapToTarget": 1985
     },
     "chess-learning-mastery": {
       "total": 1167,
@@ -34,9 +34,9 @@
     "chess-competition-sportsmanship": {
       "total": 1164,
       "rejected": 1000,
-      "needsResearch": 155,
-      "published": 9,
-      "gapToTarget": 1991
+      "needsResearch": 154,
+      "published": 10,
+      "gapToTarget": 1990
     },
     "chess-theory-principles": {
       "total": 1181,
@@ -77,7 +77,7 @@
   "totals": {
     "records": 13078,
     "rejected": 8833,
-    "needsResearch": 2849,
-    "published": 1396
+    "needsResearch": 2838,
+    "published": 1407
   }
 }
