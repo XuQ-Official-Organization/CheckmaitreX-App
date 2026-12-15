@@ -2643,6 +2643,116 @@
       ],
       "rejectedNew": 0,
       "note": "Batch 45 = 26 history (Tier 2) records promoted. Published total now 1230 (history 160). Remaining history needsResearch: 1187."
+    },
+    {
+      "batch": 46,
+      "date": "2026-12-15",
+      "method": "FIDE Chess Museum Tier 2 pages fetched 2026-12-15 (champions: emanuel-lasker, jose-raul-capablanca, max-euwe, vasily-smyslov, michael-botvinnik, alexander-alekhin, magnus-carlsen, vladimir-kramnik, viswanathan-anand, robert-bobby-fischer, garry-kasparov, wilhelm-steinitz; plus main page facts 24/26/41/47 and earlier karpov/petrosian files). 43 records verified clause-by-clause and promoted Tier 2: facts 209,210,211,390,391 (Lasker 1894 Steinitz; space game June 9 1970 Soyuz-9 draw; Deep Thought beat Larsen 1988 first computer vs GM) and 38 history (067 Carlsen-Karjakin NY 2016 tiebreaks; 106 Capa-Lasker Havana 1921 +4=10; 108 Capa Moscow 1936; 112-114 Smyslov/Botvinnik 1956-1961; 118 Fischer Reykjavik 1972 12.5-8.5 11th; 119 Karpov crowned 12th after Fischer 1975 refusal (Fischer page); 120 Kasparov 13-11 youngest; 121 Smyslov Senior 1991 age 70; 122/123 Smyslov Candidates Zurich 1953/Amsterdam 1956; 124 Petrosian Curacao 1962; 125 Fischer Palma 1970; 126 Karpov Leningrad 1973; 132-134 Kramnik 2000/2004/2006; 135-137 Anand 2007/2008/2010; 139 Steinitz Zuckertort 1886 US; 140/141 Lasker-Steinitz 1894/1896-97; 142 Euwe amateur 1928; 144 Euwe FIDE president 1970-1978; 146 Alekhine Soviet Russia 1920; 151 Euwe fifth champion 1935; 152 Botvinnik 1948 Hague-Moscow (fide-history+botvinnik); 153 Steinitz-Andersen 1866; 154-158 main-page records (space, Deep Thought, Thornton-Walker 1992, Gareyev 48/35, Muttenz 1459 in 2018); 163-165 Karpov FIDE titles 1993/1996/1998).",
+      "promoted": {
+        "chess-facts": [
+          "fact-209",
+          "fact-210",
+          "fact-211",
+          "fact-390",
+          "fact-391"
+        ],
+        "today-in-chess-history": [
+          "history-067",
+          "history-106",
+          "history-108",
+          "history-112",
+          "history-113",
+          "history-114",
+          "history-118",
+          "history-119",
+          "history-120",
+          "history-121",
+          "history-122",
+          "history-123",
+          "history-124",
+          "history-125",
+          "history-126",
+          "history-132",
+          "history-133",
+          "history-134",
+          "history-135",
+          "history-136",
+          "history-137",
+          "history-139",
+          "history-140",
+          "history-141",
+          "history-142",
+          "history-144",
+          "history-146",
+          "history-151",
+          "history-152",
+          "history-153",
+          "history-154",
+          "history-155",
+          "history-156",
+          "history-157",
+          "history-158",
+          "history-163",
+          "history-164",
+          "history-165"
+        ]
+      },
+      "heldBack": [
+        {
+          "id": "fact-155",
+          "reason": "15.5-9.5 score clause absent on Alekhine and Euwe champion pages; pending 1937 match exhibit fetch"
+        },
+        {
+          "id": "history-068",
+          "reason": "Classical-portion-drawn clause absent on Carlsen page (page states prevailing in tiebreaks London 2018 only)"
+        },
+        {
+          "id": "history-110",
+          "reason": "Buenos Aires venue clause absent on Capablanca page; page states best first-board result Olympiad 1939 without venue"
+        },
+        {
+          "id": "history-115",
+          "reason": "Ninth champion ordinal clause absent on Petrosian page"
+        },
+        {
+          "id": "history-145",
+          "reason": "Duplicate clause set covered by history-144 (Euwe FIDE presidency 1970-1978 two terms)"
+        },
+        {
+          "id": "history-147",
+          "reason": "1907 defense year clause absent on Lasker page (Marshall listed without year)"
+        },
+        {
+          "id": "history-148",
+          "reason": "1908 defense year clause absent on Lasker page"
+        },
+        {
+          "id": "history-149",
+          "reason": "1910 defense year clause absent on Lasker page"
+        },
+        {
+          "id": "history-150",
+          "reason": "1910 defense year clause absent on Lasker page"
+        },
+        {
+          "id": "history-107",
+          "reason": "18.5-15.5 score detail pending 1927 resignation-note exhibit fetch"
+        },
+        {
+          "id": "history-109",
+          "reason": "15.5-9.5 score detail pending 1937 Euwe-Alekhine exhibit fetch"
+        },
+        {
+          "id": "history-111",
+          "reason": "London Rules 10000 clause absent on Capablanca page"
+        },
+        {
+          "id": "history-119-note",
+          "reason": "Promoted via combined Karpov+Fischer page loci for 1975 refusal year"
+        }
+      ],
+      "rejectedNew": 0,
+      "note": "Batch 46 = 43 records promoted (5 facts + 38 history). Published total now 1273. Facts published 467, history published 198."
     }
   ]
 }
