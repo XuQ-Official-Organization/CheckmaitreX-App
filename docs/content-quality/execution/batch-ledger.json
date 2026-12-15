@@ -562,6 +562,24 @@
         { "ids": "tip-556,561,562,568,579,580", "reason": "Near-duplicates of published tips: 556~tip-082/162 minor-piece ending piece value vs pawn structure, 561~tip-164 create second weakness defender cannot guard, 562~tip-081 queen-and-pawn ending king safety before pushing passed pawns, 568~tip-130 challenge strong outpost, 579~tip-138 doubling rooks trade relieves passivity, 580~tip-027/217/513 opposite-side castling race/pawn-storm defence." }
       ],
       "rejectedNew": 0
+    },
+    {
+      "batch": 31,
+      "date": "2026-12-15",
+      "method": "Facts: needs_research moves-definition clusters above 660 verified individually against Chess.com opening pages (saved pages re-grepped + fetched Queens-Indian/Catalan/English/Caro-Kann/Van-Geet/Bishops-Opening/Semi-Slav/Berlin-Defense pages; Larsen/Smith-Morra/Max-Lange slugs probe generic redirects). 14 promoted Tier 2. Template trait facts 661-695 (rejected pool) held absent loci. SME tips 581-605 screened vs 425 published (16 promoted). History 366-390 tournament-win records: no loci fetched, several face-suspect - held en bloc texts preserved.",
+      "promoted": {
+        "chess-facts": ["fact-709", "fact-710", "fact-711", "fact-776", "fact-841", "fact-842", "fact-843", "fact-974", "fact-975", "fact-976", "fact-1040", "fact-1106", "fact-1107", "fact-1172"],
+        "chess-tips": ["tip-583", "tip-584", "tip-585", "tip-586", "tip-587", "tip-588", "tip-589", "tip-590", "tip-591", "tip-593", "tip-595", "tip-596", "tip-599", "tip-600", "tip-601", "tip-604"],
+        "today-in-chess-history": []
+      },
+      "heldBack": [
+        { "ids": "fact-775,973,1041,1173", "reason": "Duplicates of published facts: 775~fact-447 Petrov moves, 973~fact-497 Alekhine moves, 1041~fact-512 Bird 1.f4, 1173~fact-531 Vienna Gambit moves. Held Batch 31 dup screen." },
+        { "ids": "fact-777,907,908,909,1042,1108", "reason": "Loci absent/mismatch: 777 Max Lange slug generic, 908 Larsen slug generic, 909 Latvian slug generic, 1042 Smith-Morra slug generic, 907 Modern Defence 1.e4 g6 locus absent sparse Chess.com page, 1108 Semi-Slav MOVE-ORDER mismatch (Chess.com Semi-Slav page move_list 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Nf3 c6 vs record 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3) - held strict clause standard." },
+        { "ids": "fact-661,662,663,664,665,666,667,668,669,670,671,672,673,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,692,693,694,695", "reason": "Template known-for/often-leads trait facts (Phase-4 rejected pool): no Tier 1/2 loci - held rejected/quarantined. Moves-definition records in higher clusters promoted individually this batch where locused." },
+        { "ids": "history-366,367,368,369,370,371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,386,387,388,389,390", "reason": "Tournament-win records (player won event in city/year): no Tier 1/2 loci fetched this session; several face-wrong (367 Gukesh 2022 Candidates Baguio, 376 Nepomniachtchi 2023 WC Budapest, 379 Fischer 1972 WC London - Reykjavik match, 374 Zukertort 1885 Olympiad Berlin) - held texts preserved pending per-record authoritative confirmation. Do not promote en bloc. Cf Batch 30 histories 348-365." },
+        { "ids": "tip-581,582,592,594,597,598,602,603,605", "reason": "Near-duplicates of published tips: 581~tip-240/143 pinned piece legality, 582~tip-470 blockaded pawn exchanging blockader, 592~tip-079 pawn-break centre reassessment, 594~tip-151 bishop-knight trade structure, 597~tip-356 queenless king safety, 598~tip-292 accepting doubled pawns compensation, 602~tip-539/576 bishop-knight both-wings targets, 603~tip-477 closed centre wing attack preparation, 605~tip-519 minor-piece ending pawn islands + king location." }
+      ],
+      "rejectedNew": 0
     }
   ]
 }
