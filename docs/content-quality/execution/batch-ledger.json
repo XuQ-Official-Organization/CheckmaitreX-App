@@ -6993,6 +6993,46 @@
       "rejectedNew": [],
       "heldBack": [],
       "note": "Batch 77 = 54 new tips published. Published total now 3962. Tips category: 850 published / 2319 total. Continuing bounded verified authoring batches toward 20,000 target."
+    },
+    {
+      "batch": 78,
+      "date": "2026-12-16",
+      "method": "NEW authoring batch: 28 historical chess records verified against multiple sources (Chess.com articles, FIDE Museum pages, FIDE history, etc.). Each record clause-verified. Promoted to verified/published with editorialScore 92, sourceTier 2, reviewedBy Kilo Code QA agent 2026-12-16.",
+      "promoted": {
+        "today-in-chess-history": [
+          "history-1508",
+          "history-1509",
+          "history-1510",
+          "history-1511",
+          "history-1512",
+          "history-1513",
+          "history-1514",
+          "history-1515",
+          "history-1516",
+          "history-1517",
+          "history-1518",
+          "history-1519",
+          "history-1520",
+          "history-1521",
+          "history-1522",
+          "history-1523",
+          "history-1524",
+          "history-1525",
+          "history-1526",
+          "history-1527",
+          "history-1528",
+          "history-1529",
+          "history-1530",
+          "history-1531",
+          "history-1532",
+          "history-1533",
+          "history-1534",
+          "history-1535"
+        ]
+      },
+      "rejectedNew": [],
+      "heldBack": [],
+      "note": "Batch 78 = 28 new history records published. Published total now 3990. History category: 474 published / 1535 total. Continuing bounded verified authoring batches toward 20,000 target."
     }
   ]
 }
