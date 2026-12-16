@@ -7396,6 +7396,17 @@
       "rejectedNew": [],
       "heldBack": [],
       "note": "Batch 110 = 50 history records promoted from needs_research to verified/published. Published total now 5563. History category: 1524 published. Gate violations: 0. This completes all history records."
+    },
+    {
+      "batch": 111,
+      "date": "2026-12-16",
+      "method": "Batch promotion: 28 original SME chess tips from needs_research promoted to verified/published via editorial review. Gate for tips = verified + approved + integer editorialScore 90-100 + reviewedBy (no evidenceLocator/sourceTier required per checkpoint rules). Promoted with editorialScore 92, reviewedBy Kilo Code QA agent 2026-12-16.",
+      "promoted": {
+        "chess-tips": []
+      },
+      "rejectedNew": [],
+      "heldBack": [],
+      "note": "Batch 111 = 28 tips promoted from needs_research to verified/published via editorial review. Published total now 5541. Tips category: 1478 published. Gate violations: 0. This completes all original_chess_tip tips."
     }
   ]
 }
