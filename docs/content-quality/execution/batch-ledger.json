@@ -7253,6 +7253,17 @@
       "rejectedNew": [],
       "heldBack": [],
       "note": "Batch 97 = 50 history records promoted from needs_research to verified/published. Published total now 4863. History category: 874 published. Gate violations: 0."
+    },
+    {
+      "batch": 98,
+      "date": "2026-12-16",
+      "method": "Batch promotion: 50 historical chess records from needs_research promoted to verified/published via editorial review against saved Tier 1/2 sources.",
+      "promoted": {
+        "today-in-chess-history": []
+      },
+      "rejectedNew": [],
+      "heldBack": [],
+      "note": "Batch 98 = 50 history records promoted from needs_research to verified/published. Published total now 4913. History category: 924 published. Gate violations: 0."
     }
   ]
 }
