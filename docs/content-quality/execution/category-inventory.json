@@ -62,9 +62,9 @@
     "chess-tips": {
       "total": 2319,
       "rejected": 891,
-      "needsResearch": 178,
-      "published": 1250,
-      "gapToTarget": 750
+      "needsResearch": 128,
+      "published": 1300,
+      "gapToTarget": 700
     },
     "today-in-chess-history": {
       "total": 1535,
@@ -77,7 +77,7 @@
   "totals": {
     "records": 15607,
     "rejected": 8845,
-    "needsResearch": 2372,
-    "published": 4390
+    "needsResearch": 2322,
+    "published": 4440
   }
 }
