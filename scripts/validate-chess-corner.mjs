@@ -14,6 +14,41 @@ const files = [
     isHttpsUrl(item.sourceUrl)],
 ]
 
+const VALID_VERIFICATION = new Set(['verified', 'needs_research', 'disputed', 'rejected'])
+const VALID_PUBLICATION = new Set(['draft', 'under_review', 'approved', 'published', 'quarantined', 'archived'])
+const VALID_REVIEW = new Set(['not_reviewed', 'in_review', 'approved', 'rejected', 'revision_required'])
+const VALID_ORIGINS = new Set(['external_fact', 'historical_record', 'attributed_quote', 'original_editorial', 'original_chess_tip'])
+const FACTUAL_ORIGINS = new Set(['external_fact', 'historical_record', 'attributed_quote'])
+const ORIGINAL_ORIGINS = new Set(['original_editorial', 'original_chess_tip'])
+
+// Mirrors the fail-closed runtime gate (lib/contentPublication.ts).
+function provenanceValid(item) {
+  if (item.verificationStatus !== undefined && !VALID_VERIFICATION.has(item.verificationStatus)) return false
+  if (item.publicationStatus !== undefined && !VALID_PUBLICATION.has(item.publicationStatus)) return false
+  if (item.editorialReviewStatus !== undefined && !VALID_REVIEW.has(item.editorialReviewStatus)) return false
+  if (item.contentOrigin !== undefined && !VALID_ORIGINS.has(item.contentOrigin)) return false
+  if (item.sourceTier !== undefined && ![1, 2, 3].includes(item.sourceTier)) return false
+  if (item.editorialScore !== undefined && (!Number.isInteger(item.editorialScore) || item.editorialScore < 0 || item.editorialScore > 100)) return false
+  const factual = FACTUAL_ORIGINS.has(item.contentOrigin)
+  const original = ORIGINAL_ORIGINS.has(item.contentOrigin)
+  if (item.verificationStatus === 'verified') {
+    if (!Number.isInteger(item.editorialScore) || item.editorialScore < 90) return false
+    if (item.contentOrigin === undefined) return false
+    if (factual && !(typeof item.evidenceLocator === 'string' && item.evidenceLocator.trim())) return false
+    if (factual && item.sourceTier !== 1 && item.sourceTier !== 2) return false
+  }
+  if (item.publicationStatus === 'published') {
+    if (item.editorialReviewStatus !== 'approved') return false
+    if (!(typeof item.reviewedBy === 'string' && item.reviewedBy.trim())) return false
+    if (!Number.isInteger(item.editorialScore) || item.editorialScore < 90) return false
+    if (item.contentOrigin === undefined) return false
+    if (factual && item.verificationStatus !== 'verified') return false
+    if (original && item.verificationStatus !== undefined && item.verificationStatus !== 'verified') return false
+  }
+  if (item.verificationStatus === 'verified' && (item.publicationStatus === 'quarantined' || item.publicationStatus === 'archived')) return false
+  return true
+}
+
 function nonEmpty(value) {
   return typeof value === 'string' && value.trim().length > 0
 }
@@ -49,7 +84,7 @@ for (const [name, path, validate] of files) {
   const ids = new Set()
   const normalizedTexts = new Set()
   for (const [index, item] of data.items.entries()) {
-    if (!item || typeof item !== 'object' || !nonEmpty(item.id) || ids.has(item.id) || !validate(item)) {
+    if (!item || typeof item !== 'object' || !nonEmpty(item.id) || ids.has(item.id) || !validate(item) || !provenanceValid(item)) {
       console.error(`✗ ${name}[${index}]: invalid fields, source URL, or duplicate/missing id`)
       failed = true
       fileFailed = true

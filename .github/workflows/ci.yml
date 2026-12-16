@@ -32,5 +32,30 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Run content validation, selector tests, TypeScript, and Vite build
-        run: npm run build
+      - name: Validate Chess Corner content
+        run: npm run validate:chess-corner
+
+      - name: Audit Daily Chess Quotes
+        run: npm run audit:daily-quotes
+
+      - name: Audit content quality (fail-closed gates + legacy debt report)
+        run: npm run audit:content-quality
+
+      - name: Test Chess Corner selector (eligible-length cycles)
+        run: npm run test:chess-corner
+
+      - name: Test publication gate (fail-closed unit tests)
+        run: npm run test:content-publication
+
+      - name: TypeScript check
+        run: ./node_modules/.bin/tsc -b
+
+      - name: Production build
+        run: ./node_modules/.bin/vite build
+
+      # Report-only for now: surfaces dependency vulnerabilities without
+      # conflating pre-existing advisories with content/build failures.
+      # Tighten to a hard gate once the advisory baseline is reviewed.
+      - name: Dependency audit (report)
+        continue-on-error: true
+        run: npm audit --audit-level=high

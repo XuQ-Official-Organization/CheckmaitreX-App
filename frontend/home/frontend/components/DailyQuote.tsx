@@ -330,7 +330,22 @@ function getDailyQuote(): ChessQuote | null {
 function DailyQuote() {
   const dailyQuote = getDailyQuote()
 
-  if (!dailyQuote) return null
+  if (!dailyQuote) {
+    return (
+      <section className="cx-section cx-daily-quote" role="group" aria-roledescription="slide" aria-label="Slide 1 of 5: Daily Chess Quote">
+        <div className="cx-daily-quote-card">
+          <div className="cx-daily-quote-heading">
+            <div>
+              <span className="cx-overline">DAILY INSPIRATION</span>
+            </div>
+          </div>
+          <blockquote className="cx-daily-quote-text">
+            Daily quotes are undergoing editorial verification and will return once reviewed quotations are available.
+          </blockquote>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section className="cx-section cx-daily-quote" role="group" aria-roledescription="slide" aria-label="Slide 1 of 5: Daily Chess Quote">
