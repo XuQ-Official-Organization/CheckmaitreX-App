@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-16",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-113",
+  "checkpoint": "phase4b-batch-114",
   "completedBatches": [
     1,
     2,
@@ -112,12 +112,13 @@
     110,
     111,
     112,
-    113
+    113,
+    114
   ],
-  "publishedTotal": 5629,
+  "publishedTotal": 5672,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 114: all facts from needs_research now published. Need to create new verified records toward 20,000 published target. Current published: 5629, gap: 14371. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
+  "nextAction": "Batch 115: continue creating new verified facts/tips/history records toward 20,000 published target. Current published: 5672, gap: 14328. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues remain; new authoring needed beyond queue clearance).",
     "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."
