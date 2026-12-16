@@ -53,11 +53,11 @@
       "gapToTarget": 1972
     },
     "chess-facts": {
-      "total": 11783,
+      "total": 12643,
       "rejected": 943,
       "needsResearch": -50,
-      "published": 10890,
-      "gapToTarget": -8890
+      "published": 11750,
+      "gapToTarget": -9750
     },
     "chess-tips": {
       "total": 2369,
@@ -75,9 +75,9 @@
     }
   },
   "totals": {
-    "records": 15687,
+    "records": 16547,
     "rejected": 1845,
     "needsResearch": -300,
-    "published": 14142
+    "published": 15002
   }
 }
