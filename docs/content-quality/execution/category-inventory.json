@@ -60,24 +60,24 @@
       "gapToTarget": -539
     },
     "chess-tips": {
-      "total": 2319,
+      "total": 2369,
       "rejected": 891,
-      "needsResearch": 0,
-      "published": 1428,
+      "needsResearch": 28,
+      "published": 1450,
       "gapToTarget": 572
     },
     "today-in-chess-history": {
       "total": 1535,
       "rejected": 11,
-      "needsResearch": 200,
-      "published": 1324,
-      "gapToTarget": 676
+      "needsResearch": 100,
+      "published": 1424,
+      "gapToTarget": 576
     }
   },
   "totals": {
-    "records": 15607,
-    "rejected": 8845,
-    "needsResearch": 1494,
-    "published": 5313
+    "records": 7474,
+    "rejected": 1845,
+    "needsResearch": 216,
+    "published": 5413
   }
 }
