@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-16",
   "branch": "content/integrity-quality-engine",
-  "checkpoint": "phase4b-batch-89",
+  "checkpoint": "phase4b-batch-91",
   "completedBatches": [
     1,
     2,
@@ -90,12 +90,13 @@
     86,
     87,
     88,
-    89
+    89,
+    91
   ],
-  "publishedTotal": 4818,
+  "publishedTotal": 4918,
   "targetTotal": 20000,
   "status": "IN_PROGRESS",
-  "nextAction": "Batch 90: all original_chess_tip tips are now published. Need to promote remaining needs_research in other categories (facts, history, quotes) and/or author new records toward 20,000 published target. Current published: 4818, gap: 15182. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
+  "nextAction": "Batch 92: continue promoting history records from needs_research (950 remaining) and adding new verified records toward 20,000 published target. Current published: 4918, gap: 15082. Keep PR #22 paused and PR #23 unmerged pending explicit owner authorization.",
   "blockers": [
     "20,000 individually verified records require multi-session editorial verification (legacy queues remain; new authoring needed beyond queue clearance).",
     "Branch protection disabled on GitHub (owner settings action). PR #22 disposition pending owner."
