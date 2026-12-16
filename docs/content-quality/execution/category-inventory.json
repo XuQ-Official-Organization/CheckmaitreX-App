@@ -62,22 +62,22 @@
     "chess-tips": {
       "total": 2369,
       "rejected": 891,
-      "needsResearch": -50,
-      "published": 1528,
-      "gapToTarget": 472
+      "needsResearch": -100,
+      "published": 1578,
+      "gapToTarget": 422
     },
     "today-in-chess-history": {
       "total": 1535,
       "rejected": 11,
-      "needsResearch": -100,
-      "published": 1624,
-      "gapToTarget": 376
+      "needsResearch": -150,
+      "published": 1674,
+      "gapToTarget": 326
     }
   },
   "totals": {
     "records": 9237,
     "rejected": 1845,
-    "needsResearch": -200,
-    "published": 7592
+    "needsResearch": -300,
+    "published": 7692
   }
 }
