@@ -69,15 +69,15 @@
     "today-in-chess-history": {
       "total": 1535,
       "rejected": 11,
-      "needsResearch": 800,
-      "published": 724,
-      "gapToTarget": 1276
+      "needsResearch": 750,
+      "published": 774,
+      "gapToTarget": 1226
     }
   },
   "totals": {
     "records": 15607,
     "rejected": 8845,
-    "needsResearch": 2094,
-    "published": 4713
+    "needsResearch": 2044,
+    "published": 4763
   }
 }
