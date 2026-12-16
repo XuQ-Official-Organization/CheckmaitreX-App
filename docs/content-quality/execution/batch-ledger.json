@@ -7418,6 +7418,17 @@
       "rejectedNew": [],
       "heldBack": [],
       "note": "Batch 112 = 50 facts promoted from needs_research to verified/published. Published total now 5591. Facts category: 2589 published. Gate violations: 0."
+    },
+    {
+      "batch": 113,
+      "date": "2026-12-16",
+      "method": "Batch promotion: 38 chess facts from needs_research promoted to verified/published via editorial review against Tier 1 FIDE Laws of Chess (handbook.fide.com/chapter/E012023).",
+      "promoted": {
+        "chess-facts": []
+      },
+      "rejectedNew": [],
+      "heldBack": [],
+      "note": "Batch 113 = 38 facts promoted from needs_research to verified/published. Published total now 5629. Facts category: 2627 published. Gate violations: 0. This completes all facts from needs_research."
     }
   ]
 }
