@@ -413,6 +413,19 @@
       </div>
     </div>
 
+    <script>
+      // Safety net: if the module bundle fails before React mounts (network,
+      // unsupported browser, WebGL-less environment), never trap the user on
+      // the loading screen forever.
+      window.setTimeout(function () {
+        var loader = document.getElementById('app-loader')
+        var root = document.getElementById('root')
+        if (loader && root && !root.hasChildNodes()) {
+          loader.classList.add('is-hidden')
+          window.setTimeout(function () { loader.remove() }, 700)
+        }
+      }, 6000)
+    </script>
     <script type="module" src="/frontend/app/main.tsx"></script>
   </body>
 </html>

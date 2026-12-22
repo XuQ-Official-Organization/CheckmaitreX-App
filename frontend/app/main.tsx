@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import * as THREE from 'three'
 
 import App from './App'
+import ErrorBoundary from './ErrorBoundary'
 import checkmaitrexLogo from '../shared/assets/logos/CheckmaitreX-App-Logo.png'
 
 import '../shared/styles/global.css'
@@ -451,69 +452,81 @@ function createLoadingScene() {
   }
 }
 
-// Artificial loading duration
+// Loading duration: previously this escalated from 1s to 10s across visits
+// (stored attempt counter), which made the production app appear permanently
+// stuck on the splash screen. The app itself initializes in well under a
+// second, so keep only a short brand moment.
 
 function getLoadingDurationSeconds() {
-  const storageKey = 'checkmaitrex-loading-attempt'
-
-  try {
-    const previousAttempt = Number(
-      window.localStorage.getItem(storageKey) || '0',
-    )
-
-    const attempt = Number.isFinite(previousAttempt)
-      ? Math.max(0, Math.floor(previousAttempt)) + 1
-      : 1
-
-    window.localStorage.setItem(
-      storageKey,
-      String(attempt),
-    )
-
-    if (attempt <= 10) {
-      return attempt
-    }
-
-    return Math.floor(Math.random() * 10) + 1
-  } catch {
-    return 1
-  }
+  return 0.9
 }
 
-const stopLoadingScene = createLoadingScene()
+// The 3D loader is decorative. It must never be able to prevent the real
+// application from starting, so any failure while building the scene
+// (no WebGL, context loss, old WebView, ...) falls back to a no-op cleanup.
+let stopLoadingScene: () => void = () => {}
+try {
+  stopLoadingScene = createLoadingScene()
+} catch {
+  stopLoadingScene = () => {}
+}
 const loadingDuration = getLoadingDurationSeconds()
+
+// Apply the persisted/system theme before first paint of the app shell.
+try {
+  const savedTheme = window.localStorage.getItem('cx-theme')
+  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
+  document.documentElement.dataset.theme =
+    savedTheme === 'light' || savedTheme === 'dark'
+      ? savedTheme
+      : prefersLight
+        ? 'light'
+        : 'dark'
+} catch {
+  document.documentElement.dataset.theme = 'dark'
+}
 
 // Startup application
 
 function StartupApp() {
   useEffect(() => {
     const loader = document.getElementById('app-loader')
+    let cleanupTimer: number | undefined
 
     const loadingTimer = window.setTimeout(() => {
       loader?.classList.add('is-hidden')
 
-      const cleanupTimer = window.setTimeout(() => {
+      cleanupTimer = window.setTimeout(() => {
         loader?.remove()
         stopLoadingScene()
       }, 650)
-
-      return () => {
-        window.clearTimeout(cleanupTimer)
-      }
     }, loadingDuration * 1000)
 
     return () => {
       window.clearTimeout(loadingTimer)
+      if (cleanupTimer !== undefined) {
+        window.clearTimeout(cleanupTimer)
+      }
     }
   }, [])
 
-  return <App />
+  return (
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  )
 }
 
-// Render application
+// Render application (guarded: a missing #root must not trap the loader)
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <StartupApp />
-  </StrictMode>,
-)
+const rootElement = document.getElementById('root')
+
+if (rootElement) {
+  createRoot(rootElement).render(
+    <StrictMode>
+      <StartupApp />
+    </StrictMode>,
+  )
+} else {
+  document.getElementById('app-loader')?.classList.add('is-hidden')
+}
