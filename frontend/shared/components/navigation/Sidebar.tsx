@@ -43,7 +43,7 @@ const navigation = [
   {
     title: 'CHESS & TRAINING',
     items: [
-      { label: 'Analysis', path: '', icon: BookOpen, disabled: true, external: false },
+      { label: 'Analysis', path: '/analysis', icon: BookOpen, disabled: false, external: false },
       { label: 'Opening Explorer', path: '', icon: Compass, disabled: true, external: false },
       { label: 'Practice', path: '', icon: Dumbbell, disabled: true, external: false },
       { label: 'Insights', path: '', icon: Lightbulb, disabled: true, external: false },
@@ -101,7 +101,7 @@ const mobileNavigation = [
 function Sidebar() {
   return (
     <>
-      <aside className="sidebar desktop-sidebar">
+      <aside className="sidebar desktop-sidebar glass-nav">
         <div className="sidebar-brand">
           <img
             src={checkmaitrexLogo}
@@ -195,7 +195,7 @@ function Sidebar() {
         </div>
       </aside>
 
-      <nav className="mobile-bottom-nav">
+      <nav className="mobile-bottom-nav glass-nav">
 
         {mobileNavigation.map((item) => {
           const Icon = item.icon

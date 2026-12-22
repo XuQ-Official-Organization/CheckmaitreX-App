@@ -178,9 +178,28 @@ function PlayComputerPage() {
       return
     }
 
-    setStartMessage(
-      'Your bot selection is ready. The chessboard interface will be connected in the next stage.',
-    )
+    // Map the existing bot categories to the documented local search depths.
+    const difficultyByCategory: Record<string, string> = {
+      'New to Chess': '1',
+      Beginner: '1',
+      Intermediate: '2',
+      Advanced: '2',
+      Expert: '3',
+      Master: '3',
+      Grandmaster: '3',
+      Personalities: '2',
+      'CheckmaîtréX Bots': '3',
+      Engines: '3',
+    }
+    const category = categories.find((c) => selectedBot.startsWith(c))
+    const params = new URLSearchParams({
+      difficulty: difficultyByCategory[category ?? ''] ?? '2',
+      bot: selectedBot,
+      color: selectedSide,
+      time: timeControl,
+      variant: selectedVariant,
+    })
+    navigate(`/play/computer/game?${params.toString()}`)
   }
 
   return (

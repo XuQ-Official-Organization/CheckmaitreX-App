@@ -20,6 +20,9 @@ import SendChallengeLinkPage from '../../play/frontend/pages/SendChallengeLinkPa
 import PlayCoachPage from '../../play/frontend/pages/PlayCoachPage'
 import PlayTournamentsPage from '../../play/frontend/pages/PlayTournamentsPage'
 import TournamentDetailsPage from '../../play/frontend/pages/TournamentDetailsPage'
+import LocalGamePage from '../../play/frontend/pages/LocalGamePage'
+import ComputerGamePage from '../../play/frontend/pages/ComputerGamePage'
+import AnalysisPage from '../../play/frontend/pages/AnalysisPage'
 
 // PUZZLES
 import PuzzlesPage from '../../puzzles/frontend/pages/PuzzlesPage'
@@ -173,15 +176,18 @@ function AppRoutes() {
           element={<PlayPage />}
         />
 
-        <Route
-          path="play/now"
-          element={<PlayDestinationPage title="Play Now" />}
-        />
+        <Route path="play/now" element={<LocalGamePage />} />
+
+        <Route path="play/local" element={<LocalGamePage />} />
 
         <Route
           path="play/computer"
           element={<PlayComputerPage />}
         />
+
+        <Route path="play/computer/game" element={<ComputerGamePage />} />
+
+        <Route path="analysis" element={<AnalysisPage />} />
 
         <Route
           path="play/friend"
@@ -198,10 +204,7 @@ function AppRoutes() {
           element={<SendChallengeLinkPage />}
         />
 
-        <Route
-          path="play/friend/pass-and-play"
-          element={<PlayDestinationPage title="Pass & Play" />}
-        />
+        <Route path="play/friend/pass-and-play" element={<LocalGamePage />} />
 
         <Route
           path="play/coach"

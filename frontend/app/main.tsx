@@ -8,6 +8,7 @@ import ErrorBoundary from './ErrorBoundary'
 import checkmaitrexLogo from '../shared/assets/logos/CheckmaitreX-App-Logo.png'
 
 import '../shared/styles/global.css'
+import '../shared/styles/liquid-glass.css'
 
 function createLoadingScene() {
   const container = document.getElementById('loader-scene')
