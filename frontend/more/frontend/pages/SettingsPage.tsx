@@ -1,4 +1,5 @@
 
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Accessibility,
@@ -9,57 +10,157 @@ import {
   Info,
   LockKeyhole,
   Palette,
+  Trash2,
   UserRound,
 } from 'lucide-react'
 import '../styles/SettingsPage.css'
 
-const settingsSections = [
-  {
-    title: 'Account',
-    description: 'Manage your profile and account information.',
-    icon: UserRound,
-    path: '/settings/account',
-  },
-  {
-    title: 'Appearance',
-    description: 'Customize the look and display of CheckmaîtréX.',
-    icon: Palette,
-    path: '/settings/appearance',
-  },
-  {
-    title: 'Gameplay',
-    description: 'Configure your chess and playing preferences.',
-    icon: Gamepad2,
-    path: '/settings/gameplay',
-  },
-  {
-    title: 'Notifications',
-    description: 'Choose which updates and alerts you receive.',
-    icon: Bell,
-    path: '/settings/notifications',
-  },
-  {
-    title: 'Privacy & Safety',
-    description: 'Manage visibility, privacy, and safety preferences.',
-    icon: LockKeyhole,
-    path: '/settings/privacy',
-  },
-  {
-    title: 'Accessibility',
-    description: 'Adjust options that make the app easier to use.',
-    icon: Accessibility,
-    path: '/settings/accessibility',
-  },
-  {
-    title: 'About',
-    description: 'View information about CheckmaîtréX App.',
-    icon: Info,
-    path: '/settings/about',
-  },
-]
+type ThemeChoice = 'dark' | 'light' | 'system'
+
+function initialThemeChoice(): ThemeChoice {
+  try {
+    const saved = window.localStorage.getItem('cx-theme')
+    if (saved === 'dark' || saved === 'light') return saved
+  } catch {
+    // Fall through to system preference.
+  }
+  return 'system'
+}
+
+function initialBoardTheme(): string {
+  try {
+    return window.localStorage.getItem('cx-board-theme') ?? 'classic'
+  } catch {
+    return 'classic'
+  }
+}
+
+function initialReduceMotion(): boolean {
+  try {
+    return window.localStorage.getItem('cx-motion') === 'reduced'
+  } catch {
+    return false
+  }
+}
 
 function SettingsPage() {
   const navigate = useNavigate()
+  const [openSection, setOpenSection] = useState<string | null>('Appearance')
+  const [themeChoice, setThemeChoice] = useState<ThemeChoice>(initialThemeChoice)
+  const [boardTheme, setBoardTheme] = useState(initialBoardTheme)
+  const [reduceMotion, setReduceMotion] = useState(initialReduceMotion)
+  const [feedback, setFeedback] = useState('')
+
+  const applyTheme = (choice: ThemeChoice) => {
+    setThemeChoice(choice)
+    const resolved =
+      choice === 'system'
+        ? window.matchMedia('(prefers-color-scheme: light)').matches
+          ? 'light'
+          : 'dark'
+        : choice
+    document.documentElement.dataset.theme = resolved
+    try {
+      if (choice === 'system') {
+        window.localStorage.removeItem('cx-theme')
+      } else {
+        window.localStorage.setItem('cx-theme', choice)
+      }
+    } catch {
+      // Preference persistence is best-effort.
+    }
+    setFeedback(`Theme set to ${resolved}.`)
+  }
+
+  const applyBoardTheme = (value: string) => {
+    setBoardTheme(value)
+    try {
+      window.localStorage.setItem('cx-board-theme', value)
+    } catch {
+      // Best-effort persistence.
+    }
+    setFeedback('Board theme saved — it applies to new games.')
+  }
+
+  const applyReduceMotion = (enabled: boolean) => {
+    setReduceMotion(enabled)
+    if (enabled) {
+      document.documentElement.dataset.motion = 'reduced'
+    } else {
+      delete document.documentElement.dataset.motion
+    }
+    try {
+      window.localStorage.setItem('cx-motion', enabled ? 'reduced' : 'full')
+    } catch {
+      // Best-effort persistence.
+    }
+    setFeedback(enabled ? 'Reduced motion on.' : 'Full motion on.')
+  }
+
+  const clearLocalData = () => {
+    if (
+      !window.confirm(
+        'Delete locally saved games and puzzle progress from this browser?',
+      )
+    ) {
+      return
+    }
+    try {
+      window.localStorage.removeItem('cx-game-history-v1')
+      window.localStorage.removeItem('cx-puzzle-progress-v1')
+      setFeedback('Local games and puzzle progress cleared.')
+    } catch {
+      setFeedback('Could not clear local data in this browser.')
+    }
+  }
+
+  const toggleSection = (title: string) =>
+    setOpenSection((current) => (current === title ? null : title))
+
+  const sections = [
+    {
+      title: 'Account',
+      description: 'Manage your profile and account information.',
+      icon: UserRound,
+      action: () => navigate('/settings/account'),
+    },
+    {
+      title: 'Appearance',
+      description: 'Customize the look and display of CheckmaîtréX.',
+      icon: Palette,
+      action: () => toggleSection('Appearance'),
+    },
+    {
+      title: 'Gameplay',
+      description: 'Open the chess board and start playing.',
+      icon: Gamepad2,
+      action: () => navigate('/play/local'),
+    },
+    {
+      title: 'Notifications',
+      description: 'Choose which updates and alerts you receive.',
+      icon: Bell,
+      action: () => navigate('/notifications'),
+    },
+    {
+      title: 'Privacy & Safety',
+      description: 'Manage locally stored games and progress.',
+      icon: LockKeyhole,
+      action: () => toggleSection('Privacy & Safety'),
+    },
+    {
+      title: 'Accessibility',
+      description: 'Adjust motion and display options.',
+      icon: Accessibility,
+      action: () => toggleSection('Accessibility'),
+    },
+    {
+      title: 'About',
+      description: 'View legal information about CheckmaîtréX App.',
+      icon: Info,
+      action: () => navigate('/legal'),
+    },
+  ]
 
   return (
     <main className="settings-page">
@@ -88,33 +189,120 @@ function SettingsPage() {
         </div>
 
         <div className="settings-categories">
-          {settingsSections.map((section) => {
+          {sections.map((section) => {
             const Icon = section.icon
 
             return (
-              <button
-                type="button"
-                className="settings-category-card"
-                key={section.title}
-                onClick={() => navigate(section.path)}
-              >
-                <span className="settings-category-icon">
-                  <Icon size={20} />
-                </span>
+              <div key={section.title}>
+                <button
+                  type="button"
+                  className="settings-category-card"
+                  onClick={section.action}
+                  aria-expanded={
+                    ['Appearance', 'Privacy & Safety', 'Accessibility'].includes(
+                      section.title,
+                    )
+                      ? openSection === section.title
+                      : undefined
+                  }
+                >
+                  <span className="settings-category-icon">
+                    <Icon size={20} />
+                  </span>
 
-                <span className="settings-category-copy">
-                  <strong>{section.title}</strong>
-                  <span>{section.description}</span>
-                </span>
+                  <span className="settings-category-copy">
+                    <strong>{section.title}</strong>
+                    <span>{section.description}</span>
+                  </span>
 
-                <ChevronRight
-                  className="settings-category-arrow"
-                  size={18}
-                />
-              </button>
+                  <ChevronRight
+                    className="settings-category-arrow"
+                    size={18}
+                  />
+                </button>
+
+                {section.title === 'Appearance' &&
+                  openSection === 'Appearance' && (
+                    <div
+                      className="glass-panel"
+                      style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 12 }}
+                    >
+                      <label style={{ display: 'grid', gap: 6 }}>
+                        <span>Theme</span>
+                        <select
+                          className="glass-select"
+                          value={themeChoice}
+                          onChange={(e) => applyTheme(e.target.value as ThemeChoice)}
+                        >
+                          <option value="dark">Dark</option>
+                          <option value="light">Light</option>
+                          <option value="system">System preference</option>
+                        </select>
+                      </label>
+                      <label style={{ display: 'grid', gap: 6 }}>
+                        <span>Chessboard theme</span>
+                        <select
+                          className="glass-select"
+                          value={boardTheme}
+                          onChange={(e) => applyBoardTheme(e.target.value)}
+                        >
+                          <option value="classic">Classic warm</option>
+                          <option value="midnight">Midnight</option>
+                          <option value="forest">Forest</option>
+                        </select>
+                      </label>
+                    </div>
+                  )}
+
+                {section.title === 'Accessibility' &&
+                  openSection === 'Accessibility' && (
+                    <div
+                      className="glass-panel"
+                      style={{ padding: 16, margin: '10px 0 14px' }}
+                    >
+                      <label
+                        style={{ display: 'flex', gap: 10, alignItems: 'center' }}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={reduceMotion}
+                          onChange={(e) => applyReduceMotion(e.target.checked)}
+                        />
+                        Reduce motion (disable decorative animation)
+                      </label>
+                    </div>
+                  )}
+
+                {section.title === 'Privacy & Safety' &&
+                  openSection === 'Privacy & Safety' && (
+                    <div
+                      className="glass-panel"
+                      style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}
+                    >
+                      <p style={{ margin: 0, color: 'var(--cx-muted)', fontSize: 13 }}>
+                        CheckmaîtréX stores games, puzzle progress, and
+                        preferences only in this browser. There is no account
+                        sync in this frontend build.
+                      </p>
+                      <button
+                        type="button"
+                        className="glass-button"
+                        onClick={clearLocalData}
+                      >
+                        <Trash2 size={15} /> Clear local games &amp; progress
+                      </button>
+                    </div>
+                  )}
+              </div>
             )
           })}
         </div>
+
+        {feedback && (
+          <p className="glass-panel" style={{ padding: '10px 14px' }} role="status">
+            {feedback}
+          </p>
+        )}
       </section>
     </main>
   )

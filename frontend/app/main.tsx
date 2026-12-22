@@ -483,6 +483,9 @@ try {
       : prefersLight
         ? 'light'
         : 'dark'
+  if (window.localStorage.getItem('cx-motion') === 'reduced') {
+    document.documentElement.dataset.motion = 'reduced'
+  }
 } catch {
   document.documentElement.dataset.theme = 'dark'
 }

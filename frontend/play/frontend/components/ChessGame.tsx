@@ -150,7 +150,16 @@ function ChessGame({
   const [drawOfferedBy, setDrawOfferedBy] = useState<Color | null>(null)
   const [acceptedDraw, setAcceptedDraw] = useState(false)
   const [message, setMessage] = useState('')
-  const [boardTheme, setBoardTheme] = useState<BoardTheme>('classic')
+  const [boardTheme, setBoardTheme] = useState<BoardTheme>(() => {
+    try {
+      const saved = window.localStorage.getItem('cx-board-theme')
+      return saved === 'midnight' || saved === 'forest' || saved === 'classic'
+        ? saved
+        : 'classic'
+    } catch {
+      return 'classic'
+    }
+  })
   const [showCoordinates, setShowCoordinates] = useState(true)
   const [isLightTheme, setIsLightTheme] = useState(
     () =>
@@ -665,7 +674,15 @@ function ChessGame({
               <select
                 className="glass-select"
                 value={boardTheme}
-                onChange={(e) => setBoardTheme(e.target.value as BoardTheme)}
+                onChange={(e) => {
+                  const next = e.target.value as BoardTheme
+                  setBoardTheme(next)
+                  try {
+                    window.localStorage.setItem('cx-board-theme', next)
+                  } catch {
+                    // Board preference is best-effort.
+                  }
+                }}
               >
                 <option value="classic">Classic warm</option>
                 <option value="midnight">Midnight</option>

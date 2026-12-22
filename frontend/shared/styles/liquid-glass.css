@@ -154,3 +154,12 @@
     transition: none;
   }
 }
+
+/* Manual accessibility setting (Settings → Accessibility). */
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
