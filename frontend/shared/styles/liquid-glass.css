@@ -1,27 +1,69 @@
 /* =====================================================
-   CHECKMAÎTRÉX — LIQUID GLASS DESIGN TOKENS
+   CHECKMAÎTRÉX — LIQUID GLASS DESIGN SYSTEM (v2)
    Original translucent design system inspired by modern
-   glassmorphism principles. Presentation layer only:
-   the chessboard keeps solid, high-contrast surfaces.
-   existing dark/gold brand tokens (--cx-*) are preserved.
+   iOS Liquid Glass principles. Not affiliated with Apple;
+   no proprietary assets are used.
+
+   Brand identity is preserved: the --cx-* gold/dark tokens
+   from global.css remain the source of truth, and semantic
+   tokens below derive from them. Glass surfaces are neutral;
+   brand gold appears in accents, selection, and controls.
+
+   Material levels (controlled blur/opacity/shadow per level):
+     Level 0 — ambient atmosphere (app background)
+     Level 1 — standard panels
+     Level 2 — elevated cards / interactive surfaces
+     Level 3 — floating navigation & controls
+     Level 4 — modal / focused surfaces
+   Every blurred surface also has an opaque fallback for
+   browsers without backdrop-filter support, and a
+   forced-colors fallback for high-contrast modes.
    ===================================================== */
 
+/* -------------------------
+   1. SEMANTIC COLOR TOKENS
+------------------------- */
+
 :root {
+  --color-bg-primary: var(--cx-bg);
+  --color-bg-secondary: var(--cx-surface);
+  --color-bg-elevated: var(--cx-surface-2);
+  --color-text-primary: var(--cx-text);
+  --color-text-secondary: #c9c7c2;
+  --color-text-muted: var(--cx-muted);
+  --color-accent: var(--cx-gold);
+  --color-accent-hover: var(--cx-gold-light);
+  --color-accent-active: rgba(217, 180, 91, 0.2);
+  --color-success: var(--cx-green);
+  --color-warning: #e6a15e;
+  --color-error: var(--cx-red);
+
+  /* Chessboard tokens (mirrored by ChessBoard.css themes). */
+  --board-light: #eed9b7;
+  --board-dark: #a9805a;
+  --board-selected: rgba(240, 212, 138, 0.95);
+  --board-last-move: rgba(240, 212, 138, 0.42);
+  --board-legal-dot: rgba(23, 18, 3, 0.34);
+  --board-check: #e11d2e;
+
+  /* Legacy glass tokens (kept for existing pages). */
   --glass-bg: rgba(24, 24, 29, 0.72);
   --glass-bg-strong: rgba(22, 22, 27, 0.88);
+  --glass-bg-elevated: rgba(32, 32, 39, 0.82);
   --glass-bg-soft: rgba(255, 255, 255, 0.045);
   --glass-border: rgba(240, 212, 138, 0.16);
   --glass-border-strong: rgba(240, 212, 138, 0.38);
   --glass-highlight: rgba(255, 255, 255, 0.09);
+  --glass-edge-light: rgba(255, 255, 255, 0.16);
   --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
   --glass-shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --glass-shadow-floating: 0 22px 54px rgba(0, 0, 0, 0.5);
   --glass-blur: blur(18px) saturate(1.35);
   --glass-radius: 18px;
   --glass-radius-sm: 12px;
   --glass-radius-pill: 999px;
 }
 
-/* Light theme tokens (applied via main.tsx from stored/system preference). */
 :root[data-theme='light'] {
   --cx-bg: #eef0f4;
   --cx-sidebar: rgba(255, 255, 255, 0.82);
@@ -31,36 +73,255 @@
   --cx-text: #17171c;
   --cx-muted: #5d5d66;
   --cx-border: rgba(23, 23, 28, 0.12);
+
+  --color-text-secondary: #34343c;
+  --color-accent-active: rgba(146, 110, 38, 0.16);
+
   --glass-bg: rgba(255, 255, 255, 0.66);
-  --glass-bg-strong: rgba(255, 255, 255, 0.86);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.8);
   --glass-bg-soft: rgba(23, 23, 28, 0.045);
   --glass-border: rgba(146, 110, 38, 0.22);
   --glass-border-strong: rgba(146, 110, 38, 0.45);
   --glass-highlight: rgba(255, 255, 255, 0.65);
-  --glass-shadow: 0 18px 44px rgba(31, 38, 58, 0.14);
+  --glass-edge-light: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 18px 44px rgba(31, 38, 58, 0.16);
   --glass-shadow-soft: 0 8px 24px rgba(31, 38, 58, 0.1);
+  --glass-shadow-floating: 0 22px 54px rgba(31, 38, 58, 0.2);
 }
 
-/* Opaque fallback first, then enhance where backdrop-filter works. */
+/* -------------------------
+   2. AMBIENT ATMOSPHERE (LEVEL 0)
+   Static layered gradients (no animated layers = no
+   continuous compositing cost on mobile GPUs).
+------------------------- */
+
+.app-shell {
+  background:
+    radial-gradient(920px 520px at 12% -12%, rgba(217, 180, 91, 0.15), transparent 56%),
+    radial-gradient(840px 620px at 108% 112%, rgba(143, 24, 35, 0.13), transparent 56%),
+    radial-gradient(700px 420px at 62% 108%, rgba(120, 130, 160, 0.07), transparent 60%),
+    var(--color-bg-primary);
+}
+
+:root[data-theme='light'] .app-shell {
+  background:
+    radial-gradient(920px 520px at 12% -12%, rgba(217, 180, 91, 0.2), transparent 56%),
+    radial-gradient(840px 620px at 108% 112%, rgba(143, 24, 35, 0.1), transparent 56%),
+    var(--color-bg-primary);
+}
+
+.app-main {
+  background: transparent;
+}
+
+/* -------------------------
+   3. GLASS MATERIAL LEVELS
+   --lg-* variables are set per level; .glass-surface and
+   the legacy .glass-panel consume them.
+------------------------- */
+
+.glass-surface,
 .glass-panel {
-  border: 1px solid var(--glass-border);
-  border-radius: var(--glass-radius);
-  background: var(--glass-bg-strong);
-  box-shadow: var(--glass-shadow-soft), inset 0 1px 0 var(--glass-highlight);
+  position: relative;
+  border: 1px solid var(--lg-border, var(--glass-border));
+  border-radius: var(--lg-radius, var(--glass-radius));
+  background: var(--lg-bg-fallback, var(--glass-bg-strong));
+  box-shadow: var(--lg-shadow, var(--glass-shadow-soft)),
+    inset 0 1px 0 var(--glass-edge-light);
+}
+
+/* Specular top-edge light + faint directional sheen. */
+.glass-surface::before,
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--glass-edge-light),
+    transparent 34%
+  );
+  opacity: 0.55;
+}
+
+.glass-level-1 {
+  --lg-bg: var(--glass-bg);
+  --lg-bg-fallback: var(--glass-bg-strong);
+  --lg-blur: blur(14px) saturate(1.3);
+  --lg-border: var(--glass-border);
+  --lg-radius: var(--glass-radius);
+  --lg-shadow: var(--glass-shadow-soft);
+}
+
+.glass-level-2 {
+  --lg-bg: var(--glass-bg-elevated);
+  --lg-bg-fallback: var(--glass-bg-elevated);
+  --lg-blur: blur(20px) saturate(1.45);
+  --lg-border: rgba(240, 212, 138, 0.24);
+  --lg-radius: var(--glass-radius);
+  --lg-shadow: var(--glass-shadow);
+}
+
+.glass-level-3 {
+  --lg-bg: rgba(26, 26, 32, 0.68);
+  --lg-bg-fallback: var(--glass-bg-strong);
+  --lg-blur: blur(24px) saturate(1.55);
+  --lg-border: var(--glass-border-strong);
+  --lg-radius: 22px;
+  --lg-shadow: var(--glass-shadow-floating);
+}
+
+:root[data-theme='light'] .glass-level-3 {
+  --lg-bg: rgba(255, 255, 255, 0.72);
+}
+
+.glass-level-4 {
+  --lg-bg: rgba(24, 24, 29, 0.9);
+  --lg-bg-fallback: var(--glass-bg-strong);
+  --lg-blur: blur(10px) saturate(1.25);
+  --lg-border: var(--glass-border-strong);
+  --lg-radius: 24px;
+  --lg-shadow: var(--glass-shadow-floating);
+}
+
+:root[data-theme='light'] .glass-level-4 {
+  --lg-bg: rgba(255, 255, 255, 0.92);
+}
+
+/* Legacy alias: .glass-panel behaves as Level 1. */
+.glass-panel {
+  --lg-bg: var(--glass-bg);
+  --lg-bg-fallback: var(--glass-bg-strong);
+  --lg-blur: var(--glass-blur);
+  --lg-border: var(--glass-border);
+  --lg-radius: var(--glass-radius);
+  --lg-shadow: var(--glass-shadow-soft);
+}
+
+/* Elevated card alias. */
+.glass-card {
+  --lg-bg: var(--glass-bg-elevated);
+  --lg-bg-fallback: var(--glass-bg-elevated);
+  --lg-blur: blur(20px) saturate(1.45);
+  --lg-border: rgba(240, 212, 138, 0.24);
+  --lg-radius: var(--glass-radius);
+  --lg-shadow: var(--glass-shadow);
+  position: relative;
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius);
+  background: var(--lg-bg-fallback);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--glass-edge-light);
+}
+
+.glass-floating {
+  --lg-bg: rgba(26, 26, 32, 0.68);
+  --lg-bg-fallback: var(--glass-bg-strong);
+  --lg-blur: blur(24px) saturate(1.55);
+  --lg-border: var(--glass-border-strong);
+  --lg-radius: 22px;
+  --lg-shadow: var(--glass-shadow-floating);
+  position: relative;
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius);
+  background: var(--lg-bg-fallback);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--glass-edge-light);
+}
+
+.glass-modal {
+  --lg-bg: rgba(24, 24, 29, 0.9);
+  --lg-bg-fallback: var(--glass-bg-strong);
+  --lg-blur: blur(10px) saturate(1.25);
+  --lg-border: var(--glass-border-strong);
+  --lg-radius: 24px;
+  --lg-shadow: var(--glass-shadow-floating);
+  position: relative;
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius);
+  background: var(--lg-bg-fallback);
+  box-shadow: var(--lg-shadow), inset 0 1px 0 var(--glass-edge-light);
+}
+
+:root[data-theme='light'] .glass-card {
+  --lg-border: rgba(146, 110, 38, 0.3);
+}
+
+:root[data-theme='light'] .glass-floating {
+  --lg-bg: rgba(255, 255, 255, 0.72);
+}
+
+:root[data-theme='light'] .glass-modal {
+  --lg-bg: rgba(255, 255, 255, 0.92);
 }
 
 @supports (backdrop-filter: blur(1px)) {
-  .glass-panel {
+  .glass-surface,
+  .glass-panel,
+  .glass-card,
+  .glass-floating,
+  .glass-modal {
     background: linear-gradient(
         145deg,
         var(--glass-highlight),
         transparent 42%
       ),
-      var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
+      var(--lg-bg);
+    backdrop-filter: var(--lg-blur, var(--glass-blur));
+    -webkit-backdrop-filter: var(--lg-blur, var(--glass-blur));
   }
 }
+
+/* Interactive elevation: restrained lift + border brightening. */
+.glass-interactive {
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+@media (hover: hover) {
+  .glass-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--glass-border-strong);
+  }
+}
+
+/* -------------------------
+   4. NAVIGATION GLASS (LEVEL 3)
+------------------------- */
+
+.glass-nav {
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--glass-edge-light);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-nav {
+    background: linear-gradient(
+        180deg,
+        var(--glass-highlight),
+        transparent 30%
+      ),
+      rgba(26, 26, 32, 0.68);
+    backdrop-filter: blur(24px) saturate(1.55);
+    -webkit-backdrop-filter: blur(24px) saturate(1.55);
+  }
+
+  :root[data-theme='light'] .glass-nav {
+    background: linear-gradient(
+        180deg,
+        var(--glass-highlight),
+        transparent 30%
+      ),
+      rgba(255, 255, 255, 0.72);
+  }
+
+  .mobile-bottom-nav.glass-nav {
+    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--glass-edge-light);
+  }
+}
+
+/* -------------------------
+   5. BUTTONS
+------------------------- */
 
 .glass-button {
   display: inline-flex;
@@ -71,9 +332,9 @@
   padding: 9px 16px;
   border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius-pill);
-  color: var(--cx-text);
+  color: var(--color-text-primary);
   background: var(--glass-bg-soft);
-  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  box-shadow: inset 0 1px 0 var(--glass-edge-light);
   font: inherit;
   font-size: 13px;
   font-weight: 650;
@@ -106,6 +367,54 @@
   border-color: rgba(255, 241, 196, 0.85);
 }
 
+.glass-button-danger {
+  border-color: rgba(225, 109, 109, 0.45);
+  color: #ffb4b4;
+  background: rgba(225, 109, 109, 0.12);
+}
+
+:root[data-theme='light'] .glass-button-danger {
+  color: #9c2424;
+  background: rgba(225, 109, 109, 0.12);
+}
+
+.glass-button-ghost {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.glass-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  background: var(--glass-bg-soft);
+  box-shadow: inset 0 1px 0 var(--glass-edge-light);
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease;
+  flex-shrink: 0;
+}
+
+.glass-icon-button:hover:not(:disabled) {
+  border-color: var(--glass-border-strong);
+  transform: translateY(-1px);
+}
+
+.glass-icon-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* -------------------------
+   6. INPUTS & TOGGLE
+------------------------- */
+
 .glass-input,
 .glass-select,
 .glass-textarea {
@@ -114,7 +423,7 @@
   padding: 9px 12px;
   border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius-sm);
-  color: var(--cx-text);
+  color: var(--color-text-primary);
   background: var(--glass-bg-strong);
   font: inherit;
   font-size: 13px;
@@ -127,30 +436,206 @@
   font-size: 12px;
 }
 
-/* Sidebar / bottom nav become glass surfaces over the app background. */
-.glass-nav {
-  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--glass-highlight);
+.glass-input:focus,
+.glass-select:focus,
+.glass-textarea:focus {
+  border-color: var(--glass-border-strong);
+  outline: 2px solid rgba(217, 180, 91, 0.55);
+  outline-offset: 1px;
+}
+
+.glass-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  min-height: 42px;
+}
+
+.glass-toggle-input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 46px;
+  height: 27px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--glass-radius-pill);
+  background: var(--glass-bg-soft);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.glass-toggle-input::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #d8d8de);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 160ms ease;
+}
+
+.glass-toggle-input:checked {
+  background: linear-gradient(180deg, #f0d48a, #d9b45b);
+  border-color: rgba(240, 212, 138, 0.7);
+}
+
+.glass-toggle-input:checked::after {
+  transform: translateX(19px);
+  background: linear-gradient(180deg, #fff8e6, #f0dcc0);
+}
+
+.glass-toggle-input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* -------------------------
+   7. BADGE, DIVIDER, PLAYER CARD
+------------------------- */
+
+.glass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-pill);
+  background: var(--glass-bg-soft);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.glass-badge[data-tone='gold'] {
+  border-color: var(--glass-border-strong);
+  color: var(--color-accent-hover);
+  background: rgba(217, 180, 91, 0.12);
+}
+
+.glass-badge[data-tone='success'] {
+  border-color: rgba(85, 189, 131, 0.45);
+  color: var(--color-success);
+}
+
+.glass-badge[data-tone='error'] {
+  border-color: rgba(225, 109, 109, 0.45);
+  color: var(--color-error);
+}
+
+.glass-divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--glass-border-strong),
+    transparent
+  );
+}
+
+.glass-player-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 14px;
+}
+
+.glass-player-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--glass-border-strong);
+  border-radius: 50%;
+  background: var(--glass-bg-soft);
+  color: var(--color-accent-hover);
+  font-size: 19px;
+}
+
+.glass-player-captured {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px;
+  min-height: 20px;
+  color: var(--color-text-muted);
+  font-size: 17px;
+}
+
+.glass-player-material {
+  margin-left: 6px;
+  color: var(--color-accent-hover);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.glass-player-clock {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius-pill);
+  background: var(--glass-bg-soft);
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-player-clock.is-active {
+  border-color: var(--glass-border-strong);
+  color: var(--color-accent-hover);
+}
+
+/* -------------------------
+   8. MODAL SHELL
+------------------------- */
+
+.glass-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(5, 5, 8, 0.62);
 }
 
 @supports (backdrop-filter: blur(1px)) {
-  .glass-nav {
-    background: linear-gradient(
-        180deg,
-        var(--glass-highlight),
-        transparent 30%
-      ),
-      var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-  }
-
-  .mobile-bottom-nav.glass-nav {
-    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--glass-highlight);
+  .glass-modal-backdrop {
+    backdrop-filter: blur(6px) saturate(1.2);
+    -webkit-backdrop-filter: blur(6px) saturate(1.2);
   }
 }
 
+.glass-modal-surface {
+  width: 100%;
+  max-width: 440px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* -------------------------
+   9. FALLBACKS & ACCESSIBILITY
+------------------------- */
+
 @media (prefers-reduced-motion: reduce) {
-  .glass-button {
+  .glass-button,
+  .glass-icon-button,
+  .glass-interactive,
+  .glass-toggle-input,
+  .glass-toggle-input::after {
     transition: none;
   }
 }
@@ -162,4 +647,28 @@
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
+}
+
+/* Windows high-contrast / forced-colors mode: drop glass entirely. */
+@media (forced-colors: active) {
+  .glass-surface,
+  .glass-panel,
+  .glass-card,
+  .glass-floating,
+  .glass-modal,
+  .glass-nav,
+  .glass-button,
+  .glass-icon-button {
+    background: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    forced-color-adjust: none;
+  }
+
+  .glass-surface::before,
+  .glass-panel::before {
+    display: none;
+  }
 }
