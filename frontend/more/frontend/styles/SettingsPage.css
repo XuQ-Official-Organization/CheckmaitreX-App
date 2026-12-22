@@ -293,3 +293,31 @@
     transition: none;
   }
 }
+
+/* =====================================================
+   LIQUID GLASS v2 — theme-aware settings palette.
+   The base palette above is hard-coded dark; in light
+   theme the glass panels rendered light while labels
+   stayed near-white. Map settings vars onto the shared
+   semantic tokens so both themes stay readable.
+   ===================================================== */
+
+:root[data-theme='light'] .settings-page {
+  --settings-bg: transparent;
+  --settings-surface: var(--glass-bg-strong);
+  --settings-surface-hover: var(--glass-bg-elevated);
+  --settings-text: var(--color-text-primary);
+  --settings-muted: var(--color-text-muted);
+  --settings-border: var(--glass-border);
+  background: transparent;
+}
+
+:root[data-theme='light'] .settings-page-header {
+  background:
+    radial-gradient(
+      ellipse at 85% 0%,
+      rgba(217, 180, 91, 0.14),
+      transparent 42%
+    ),
+    var(--glass-bg-strong);
+}

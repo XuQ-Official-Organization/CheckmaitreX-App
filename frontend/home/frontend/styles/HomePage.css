@@ -3203,6 +3203,17 @@
   box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
+/* The welcome card keeps a dark brand gradient in both themes,
+   so its heading/copy must stay light regardless of --cx-text. */
+.cx-home .cx-welcome-card h1,
+.cx-home .cx-welcome-copy h1 {
+  color: #f3f1eb;
+}
+
+.cx-home .cx-welcome-copy p {
+  color: #b9b6ad;
+}
+
 .cx-home .cx-feature-card,
 .cx-home .cx-news-card,
 .cx-home .cx-corner-card,
