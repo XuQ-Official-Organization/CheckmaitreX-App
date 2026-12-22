@@ -1,5 +1,6 @@
 import { Component } from 'react'
 import type { ReactNode } from 'react'
+import GlassButton from '../shared/components/glass/GlassButton'
 
 type Props = {
   children: ReactNode
@@ -43,13 +44,12 @@ class ErrorBoundary extends Component<Props, State> {
           preferences are untouched. Reloading usually resolves this.
         </p>
         <p style={{ opacity: 0.75, wordBreak: 'break-word' }}>{this.state.message}</p>
-        <button
-          type="button"
-          className="glass-button glass-button-primary"
+        <GlassButton
+          variant="primary"
           onClick={() => window.location.reload()}
         >
           Reload application
-        </button>
+        </GlassButton>
       </main>
     )
   }

@@ -1,5 +1,6 @@
 
 import { Sparkles } from 'lucide-react'
+import GlassBadge from '../../../../shared/components/glass/GlassBadge'
 import { panelTitles } from '../../data/panelTitles'
 import { PanelIntro } from '../PanelIntro'
 import type { LearnPanelKey } from '../../types/learn'
@@ -20,6 +21,7 @@ export function PlaceholderPanel({
       />
 
       <div className="learn-panel-card">
+        <GlassBadge tone="gold">PREVIEW — NOT YET IMPLEMENTED</GlassBadge>
         <Sparkles size={25} />
         <h3>Coming together in the Academy</h3>
         <p>

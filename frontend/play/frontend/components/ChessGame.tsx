@@ -34,6 +34,11 @@ import {
   crossCheckLegalMoves,
   loadRustWasm,
 } from '../../../shared/chess/wasmAdapter'
+import GlassButton from '../../../shared/components/glass/GlassButton'
+import GlassIconButton from '../../../shared/components/glass/GlassIconButton'
+import GlassModal from '../../../shared/components/glass/GlassModal'
+import GlassPlayerCard from '../../../shared/components/glass/GlassPlayerCard'
+import GlassToggle from '../../../shared/components/glass/GlassToggle'
 import '../styles/ChessGame.css'
 
 export type GameMode = 'local' | 'computer' | 'analysis'
@@ -511,23 +516,16 @@ function ChessGame({
   return (
     <main className="cx-game-page">
       <header className="cx-game-header">
-        <button
-          type="button"
-          className="glass-button"
-          onClick={() => navigate(backPath)}
-          aria-label={backLabel}
-        >
+        <GlassButton onClick={() => navigate(backPath)} aria-label={backLabel}>
           <ArrowLeft size={17} /> {backLabel}
-        </button>
+        </GlassButton>
         <h1>{title}</h1>
-        <button
-          type="button"
-          className="glass-button"
+        <GlassIconButton
           onClick={toggleTheme}
           aria-label={isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'}
         >
           {isLightTheme ? <Moon size={17} /> : <Sun size={17} />}
-        </button>
+        </GlassIconButton>
       </header>
 
       {variantNotice && (
@@ -538,27 +536,16 @@ function ChessGame({
 
       <div className="cx-game-layout">
         <section className="cx-game-board-column">
-          <div className="cx-game-player-bar glass-panel">
-            <span className="cx-game-avatar" aria-hidden="true">
-              {GLYPHS[topColor].p}
-            </span>
-            <strong>{nameFor(topColor)}</strong>
-            <span className="cx-game-captured" aria-label="Pieces captured by this player">
-              {capturedByTop.map((p, i) => (
-                <span key={i}>{GLYPHS[topColor][p]}</span>
-              ))}
-              {materialEdge > 0 && (
-                <span className="cx-game-material">+{materialEdge.toFixed(1)}</span>
-              )}
-            </span>
-            {control.id !== 'none' && (
-              <span
-                className={`cx-game-clock${liveGame.turn() === topColor && !isOver ? ' is-active' : ''}`}
-              >
-                {formatClock(clocks[topColor])}
-              </span>
-            )}
-          </div>
+          <GlassPlayerCard
+            name={nameFor(topColor)}
+            avatarGlyph={GLYPHS[topColor].p}
+            capturedGlyphs={capturedByTop.map((p) => GLYPHS[topColor][p])}
+            materialEdge={materialEdge > 0 ? `+${materialEdge.toFixed(1)}` : null}
+            clockText={
+              control.id !== 'none' ? formatClock(clocks[topColor]) : null
+            }
+            clockActive={liveGame.turn() === topColor && !isOver}
+          />
 
           <ChessBoard
             game={displayGame}
@@ -573,27 +560,21 @@ function ChessGame({
             onDropMove={handleDrop}
           />
 
-          <div className="cx-game-player-bar glass-panel">
-            <span className="cx-game-avatar" aria-hidden="true">
-              {GLYPHS[bottomColor].p}
-            </span>
-            <strong>{nameFor(bottomColor)}</strong>
-            <span className="cx-game-captured" aria-label="Pieces captured by this player">
-              {(bottomColor === 'w' ? captured.byBlack : captured.byWhite).map((p, i) => (
-                <span key={i}>{GLYPHS[bottomColor][p]}</span>
-              ))}
-              {materialEdge < 0 && (
-                <span className="cx-game-material">+{Math.abs(materialEdge).toFixed(1)}</span>
-              )}
-            </span>
-            {control.id !== 'none' && (
-              <span
-                className={`cx-game-clock${liveGame.turn() === bottomColor && !isOver ? ' is-active' : ''}`}
-              >
-                {formatClock(clocks[bottomColor])}
-              </span>
-            )}
-          </div>
+          <GlassPlayerCard
+            name={nameFor(bottomColor)}
+            avatarGlyph={GLYPHS[bottomColor].p}
+            capturedGlyphs={(bottomColor === 'w'
+              ? captured.byBlack
+              : captured.byWhite
+            ).map((p) => GLYPHS[bottomColor][p])}
+            materialEdge={
+              materialEdge < 0 ? `+${Math.abs(materialEdge).toFixed(1)}` : null
+            }
+            clockText={
+              control.id !== 'none' ? formatClock(clocks[bottomColor]) : null
+            }
+            clockActive={liveGame.turn() === bottomColor && !isOver}
+          />
 
           <p className="cx-game-status glass-panel" role="status">
             {statusText}
@@ -610,43 +591,40 @@ function ChessGame({
 
         <aside className="cx-game-side glass-panel">
           <section className="cx-game-controls" aria-label="Game controls">
-            <button type="button" className="glass-button" onClick={undo} disabled={historyVerbose.length === 0}>
+            <GlassButton onClick={undo} disabled={historyVerbose.length === 0}>
               <Undo2 size={16} /> Undo
-            </button>
-            <button type="button" className="glass-button" onClick={restart}>
+            </GlassButton>
+            <GlassButton onClick={restart}>
               <RotateCcw size={16} /> Restart
-            </button>
-            <button
-              type="button"
-              className="glass-button"
+            </GlassButton>
+            <GlassButton
               onClick={() => setOrientation((c) => (c === 'w' ? 'b' : 'w'))}
             >
               Flip board
-            </button>
-            <button
-              type="button"
-              className="glass-button"
+            </GlassButton>
+            <GlassButton
+              variant="danger"
               onClick={() => {
                 setResignedBy(mode === 'computer' ? playerColor : liveGame.turn())
               }}
               disabled={isOver}
             >
               <Flag size={16} /> Resign
-            </button>
-            <button type="button" className="glass-button" onClick={offerDraw} disabled={isOver || drawOfferedBy !== null}>
+            </GlassButton>
+            <GlassButton onClick={offerDraw} disabled={isOver || drawOfferedBy !== null}>
               <Scale size={16} /> Offer draw
-            </button>
+            </GlassButton>
           </section>
 
           {drawOfferedBy !== null && !isOver && (
             <div className="cx-game-draw-offer" role="group" aria-label="Draw offer">
               <span>{nameFor(drawOfferedBy)} offers a draw.</span>
-              <button type="button" className="glass-button glass-button-primary" onClick={() => setAcceptedDraw(true)}>
+              <GlassButton variant="primary" onClick={() => setAcceptedDraw(true)}>
                 Accept
-              </button>
-              <button type="button" className="glass-button" onClick={() => setDrawOfferedBy(null)}>
+              </GlassButton>
+              <GlassButton onClick={() => setDrawOfferedBy(null)}>
                 Decline
-              </button>
+              </GlassButton>
             </div>
           )}
 
@@ -689,14 +667,11 @@ function ChessGame({
                 <option value="forest">Forest</option>
               </select>
             </label>
-            <label className="cx-game-checkbox">
-              <input
-                type="checkbox"
-                checked={showCoordinates}
-                onChange={(e) => setShowCoordinates(e.target.checked)}
-              />
-              Coordinates
-            </label>
+            <GlassToggle
+              checked={showCoordinates}
+              onChange={setShowCoordinates}
+              label="Coordinates"
+            />
           </section>
 
           <section className="cx-game-moves" aria-label="Move history">
@@ -798,38 +773,31 @@ function ChessGame({
       </div>
 
       {pendingPromotion && (
-        <div className="cx-game-modal-backdrop">
-          <div
-            className="cx-game-modal glass-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Choose promotion piece"
-          >
-            <h2>Promote pawn to</h2>
-            <div className="cx-game-promotion-row">
-              {PROMOTION_PIECES.map((piece) => (
-                <button
-                  key={piece}
-                  type="button"
-                  className="glass-button cx-game-promotion-button"
-                  aria-label={`Promote to ${piece}`}
-                  onClick={() =>
-                    doMove(pendingPromotion.from, pendingPromotion.to, piece)
-                  }
-                >
-                  {GLYPHS[liveGame.turn()][piece]}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className="glass-button"
-              onClick={() => setPendingPromotion(null)}
-            >
-              Cancel
-            </button>
+        <GlassModal
+          open
+          onClose={() => setPendingPromotion(null)}
+          label="Choose promotion piece"
+        >
+          <h2>Promote pawn to</h2>
+          <div className="cx-game-promotion-row">
+            {PROMOTION_PIECES.map((piece) => (
+              <GlassButton
+                key={piece}
+                variant="ghost"
+                className="cx-game-promotion-button"
+                aria-label={`Promote to ${piece}`}
+                onClick={() =>
+                  doMove(pendingPromotion.from, pendingPromotion.to, piece)
+                }
+              >
+                {GLYPHS[liveGame.turn()][piece]}
+              </GlassButton>
+            ))}
           </div>
-        </div>
+          <GlassButton onClick={() => setPendingPromotion(null)}>
+            Cancel
+          </GlassButton>
+        </GlassModal>
       )}
     </main>
   )

@@ -13,6 +13,8 @@ import {
   Trash2,
   UserRound,
 } from 'lucide-react'
+import GlassButton from '../../../shared/components/glass/GlassButton'
+import GlassToggle from '../../../shared/components/glass/GlassToggle'
 import '../styles/SettingsPage.css'
 
 type ThemeChoice = 'dark' | 'light' | 'system'
@@ -260,16 +262,11 @@ function SettingsPage() {
                       className="glass-panel"
                       style={{ padding: 16, margin: '10px 0 14px' }}
                     >
-                      <label
-                        style={{ display: 'flex', gap: 10, alignItems: 'center' }}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={reduceMotion}
-                          onChange={(e) => applyReduceMotion(e.target.checked)}
-                        />
-                        Reduce motion (disable decorative animation)
-                      </label>
+                      <GlassToggle
+                        checked={reduceMotion}
+                        onChange={applyReduceMotion}
+                        label="Reduce motion (disable decorative animation)"
+                      />
                     </div>
                   )}
 
@@ -284,13 +281,9 @@ function SettingsPage() {
                         preferences only in this browser. There is no account
                         sync in this frontend build.
                       </p>
-                      <button
-                        type="button"
-                        className="glass-button"
-                        onClick={clearLocalData}
-                      >
+                      <GlassButton variant="danger" onClick={clearLocalData}>
                         <Trash2 size={15} /> Clear local games &amp; progress
-                      </button>
+                      </GlassButton>
                     </div>
                   )}
               </div>
