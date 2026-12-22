@@ -29,6 +29,31 @@ Status key: NOT STARTED · IN PROGRESS · BLOCKED · IMPLEMENTED — NOT VERIFIE
 | Security | No secrets added; imports validated; no new external calls | n/a | Local only | n/a | Error boundary | Dependency audit NOT run (offline constraint) | Branch pushed | Code review of diff | IMPLEMENTED — NOT VERIFIED | Run `npm audit` in CI/owner environment |
 | Vercel Preview | Not deployed this phase (code-only instruction) | n/a | n/a | Branch pushed to GitHub | n/a | n/a | PENDING | Commits pushed; owner to trigger/inspect preview of `feat/next-generation-chess-frontend` | OWNER APPROVAL REQUIRED | Generate preview after owner review of this branch |
 
+## Liquid Glass v2 Overhaul (iOS 27-inspired) — evidence
+
+Statuses use the overhaul taxonomy: NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VERIFIED · BLOCKED.
+Full design documentation: `docs/LIQUID_GLASS_DESIGN_SYSTEM.md`. Screenshots:
+`docs/visual-verification/before/` and `docs/visual-verification/after/` (10 routes × desktop/mobile).
+
+| Task | Evidence | Status |
+|---|---|---|
+| Phase 0 audit (tokens, duplicated blur in 11 legacy CSS files, mixed hard-coded themes) | Audit in PR description of commit `9114d9a`; before-screenshots + metrics captured first | VERIFIED |
+| Unified semantic tokens + 5 glass material levels, atmosphere, specular edges, forced-colors fallback | `liquid-glass.css` v2; `tests/design-system.test.ts` (9 tests incl. token/level/fallback assertions) | VERIFIED |
+| Reusable glass components (Surface/Panel/Card/Button/IconButton/Badge/Divider/Toggle/Modal/PlayerCard) | `frontend/shared/components/glass/`; server-render tests pass; adopted in ChessGame, Settings, ErrorBoundary | VERIFIED |
+| Application-wide application (Home, Play, Computer setup, Puzzles, Learn, Watch, Profile, Settings, game screens) | Per-module override blocks; after-screenshots for all routes | VERIFIED |
+| Light-theme contrast defects fixed (Home topbar/welcome, Play/Computer/Puzzles headers, Settings palette) | Before: invisible greeting/titles. After: re-screenshotted readable (`home-desktop`, `play-mobile`, `puzzles-desktop`, `settings-desktop`) | VERIFIED |
+| Chessboard/gameplay regression (click/drag paths, promotion modal, clocks, undo, resign/draw) | CDP interaction probe: e4/e5 local, computer replied Nc6, Ra8# puzzle solved, GlassPlayerCard renders, 0 console errors | VERIFIED |
+| Rust/WASM preserved + cross-verified in browser | Status text on game screens: "Rust/WASM v0.1.0 verified · 20 legal moves match chess.js"; `cargo test` 16 passed | VERIFIED |
+| Responsive (1280×900, 390×844, 10 routes) | `metrics.json`: no horizontal overflow, loader gone, on every route/viewport | VERIFIED |
+| Accessibility (focus, labels, reduced motion, forced-colors) | Manual + DOM checks; no automated axe run | TESTED |
+| Performance measured | Build: JS 4.6 MB / 618 KB gzip, CSS 456 KB / 70 KB gzip (vs 613 KB gzip pre-overhaul); blur applied selectively | TESTED |
+| Full test suite + production build | `bunx tsc -b` ✅ · `bun test tests/` ✅ 29 pass · `cargo test` ✅ 16 pass · `bun run build` ✅ | VERIFIED |
+| Vercel Preview of final commit | Pending final push verification (see final report) | IN PROGRESS |
+
+Known v2 limitations are listed in `docs/LIQUID_GLASS_DESIGN_SYSTEM.md`
+(light theme token-driven on some legacy surfaces, single JS chunk,
+no Stockfish, variants use standard rules with notice).
+
 ## Limitations (honest)
 
 - Stockfish is **not** bundled; the computer opponent is a transparent depth-1–3 material search in TypeScript, labelled as a local heuristic everywhere it appears.
