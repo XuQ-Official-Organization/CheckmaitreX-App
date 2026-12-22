@@ -30,6 +30,10 @@ import {
   requiresPromotion,
   tryApplyMove,
 } from '../../../shared/chess/engine'
+import {
+  crossCheckLegalMoves,
+  loadRustWasm,
+} from '../../../shared/chess/wasmAdapter'
 import '../styles/ChessGame.css'
 
 export type GameMode = 'local' | 'computer' | 'analysis'
@@ -171,6 +175,46 @@ function ChessGame({
     b: parseTimeControlId(defaultControlId).baseMs,
   })
   const savedResultRef = useRef<string | null>(null)
+  const [wasmStatus, setWasmStatus] = useState(
+    'Rules engine: chess.js · Rust/WASM check pending…',
+  )
+
+  // Load the Rust/WASM core (best-effort) and cross-verify its legal-move
+  // generation against chess.js for the starting position. The UI reports
+  // the outcome honestly; gameplay always continues on chess.js rules.
+  useEffect(() => {
+    let cancelled = false
+    loadRustWasm()
+      .then((loaded) => {
+        if (cancelled) return
+        if (loaded.status !== 'loaded') {
+          setWasmStatus(
+            `Rules engine: chess.js fallback · Rust/WASM unavailable (${loaded.error})`,
+          )
+          return
+        }
+        try {
+          const check = crossCheckLegalMoves(gameRef.current.fen())
+          setWasmStatus(
+            check.match
+              ? `Rules engine: Rust/WASM v${loaded.version} verified · ${check.rustCount} legal moves match chess.js`
+              : `Rules engine: chess.js (Rust/WASM v${loaded.version} loaded but move sets differ: Rust ${check.rustCount} vs chess.js ${check.chessJsCount})`,
+          )
+        } catch (error) {
+          setWasmStatus(
+            `Rules engine: chess.js fallback · Rust/WASM check failed (${error instanceof Error ? error.message : 'unknown error'})`,
+          )
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setWasmStatus('Rules engine: chess.js fallback · Rust/WASM unavailable')
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const liveGame = gameRef.current
   const liveStatus = getStatus(liveGame)
@@ -727,6 +771,7 @@ function ChessGame({
                 <Copy size={15} /> Copy FEN
               </button>
             </div>
+            <p className="cx-game-hint">{wasmStatus}</p>
             <p className="cx-game-hint">
               Material estimate (not an engine evaluation):{' '}
               {material > 0 ? `White +${material.toFixed(1)}` : material < 0 ? `Black +${Math.abs(material).toFixed(1)}` : 'Level'}
