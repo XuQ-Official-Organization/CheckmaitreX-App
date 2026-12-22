@@ -23,6 +23,9 @@ import TournamentDetailsPage from '../../play/frontend/pages/TournamentDetailsPa
 import LocalGamePage from '../../play/frontend/pages/LocalGamePage'
 import ComputerGamePage from '../../play/frontend/pages/ComputerGamePage'
 import AnalysisPage from '../../play/frontend/pages/AnalysisPage'
+import OpeningsPage from '../../play/frontend/pages/OpeningsPage'
+import GameHistoryPage from '../../play/frontend/pages/GameHistoryPage'
+import LeaderboardPage from '../../play/frontend/pages/LeaderboardPage'
 
 // PUZZLES
 import PuzzlesPage from '../../puzzles/frontend/pages/PuzzlesPage'
@@ -188,6 +191,12 @@ function AppRoutes() {
         <Route path="play/computer/game" element={<ComputerGamePage />} />
 
         <Route path="analysis" element={<AnalysisPage />} />
+
+        <Route path="openings" element={<OpeningsPage />} />
+
+        <Route path="history" element={<GameHistoryPage />} />
+
+        <Route path="leaderboard" element={<LeaderboardPage />} />
 
         <Route
           path="play/friend"
