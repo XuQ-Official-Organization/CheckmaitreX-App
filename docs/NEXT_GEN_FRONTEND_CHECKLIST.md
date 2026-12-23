@@ -78,6 +78,21 @@ Evidence: `docs/liquid-glass/OPEN_SOURCE_RESEARCH.md`, `SOURCE_COMPARISON.md`,
 | Rust/WASM regression | `cargo test` 16 passed (re-run this phase); browser WASM cross-check text present | VERIFIED |
 | New Vercel Preview on final commit | Pending final push (see report) | IN PROGRESS |
 
+## Full-platform completion pass (visible transformation + data layer)
+
+| Area | Frontend UI | Backend | Database | Integrations | Security | Accessibility | Testing | Preview | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| Visible Liquid Glass transformation (aurora, floating shell, pill topbar, glass welcome, frosted cards, Learn/Watch sheets) | Verified | n/a | n/a | n/a | n/a | Verified (see axe row) | Passed | Pending final push | Before: `docs/visual-verification/before` + this session's baseline probe; After: `docs/liquid-glass/visual/after` (16 captures, quality=high) |
+| Local-first data repository (games, puzzle progress, Watch Later, prefs; export/import) | Verified | Not implemented (hosted backend BLOCKED on owner provider/credentials) | Implemented (versioned localStorage, schema v1, sanitized) | n/a | Implemented (validated import, clear-with-confirm) | n/a | Passed (6 repository tests) | Pending | `frontend/shared/data/repository.ts`, `tests/repository.test.ts` |
+| Learn Downloads + Watch Later panels (were LibraryPanel aliases) | Verified | n/a | Implemented (shared Watch Later store) | Implemented (generates real .pgn/.txt from app data) | n/a | Implemented | Passed (build + route probe) | Pending | `DownloadsPanel.tsx`, `WatchLaterPanel.tsx` |
+| Watch sample labelling + persisted bookmarks | Verified | Not implemented | Implemented | n/a | n/a | Implemented | Passed | Pending | Header SAMPLE badge; modal honest text; repository-backed saves |
+| Analysis heuristic suggestion | Implemented | n/a | n/a | Heuristic only (Stockfish BLOCKED: GPL-3.0 engine + bundling decision for owner) | n/a | Implemented | Passed (unit + build) | Pending | `ChessGame.suggestMove`, labelled depth-3 material search |
+| Accessibility (automated axe) | Verified | n/a | n/a | axe-core devDep + `scripts/axe-probe.mjs` | n/a | Verified | Passed (0 violations on home/play/puzzles/learn/settings/lab) | Pending | Board semantics, single-main landmarks, labelled navs/asides fixed from critical axe findings |
+| Security audit | n/a | n/a | n/a | n/a | Implemented (no dangerous sinks/secrets found; `bun audit`: no vulnerabilities in 175 packages) | n/a | Passed | Pending | Grep audit + bun audit output recorded in final report |
+| Hosted backend / auth / cloud sync | Not implemented | BLOCKED (owner must choose provider + credentials; no production DB writes authorized) | BLOCKED | BLOCKED | BLOCKED | n/a | Not started | Not deployed | Repository interface (`LocalRepository` shapes) is the documented integration boundary |
+| Stockfish WASM engine | Not implemented | n/a | n/a | BLOCKED (GPL-3.0 licensing decision + mobile bundle/perf validation) | n/a | n/a | Not started | Not deployed | Heuristic opponent remains honestly labelled; Rust/WASM verified separately |
+| CI (feature branch) | n/a | n/a | n/a | Implemented (workflow triggers on this branch) | Implemented | n/a | Passed (`51266383336` at `70cac47`; re-polled for final HEAD) | Pending | `.github/workflows/ci.yml` |
+
 ## Limitations (honest)
 
 - Stockfish is **not** bundled; the computer opponent is a transparent depth-1–3 material search in TypeScript, labelled as a local heuristic everywhere it appears.
