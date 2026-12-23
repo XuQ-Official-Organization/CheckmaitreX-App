@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 
 export type GlassLightPosition = { x: number; y: number }
@@ -34,6 +34,19 @@ export function useGlassInteraction<T extends HTMLElement>() {
   const pressedRef = useRef(false)
   const frameRef = useRef<number | null>(null)
   const pendingRef = useRef<GlassLightPosition | null>(null)
+
+  // Do not leave a queued animation frame behind when a surface unmounts.
+  // This matters for route transitions and rapidly dismissed glass overlays.
+  useEffect(() => {
+    return () => {
+      if (frameRef.current !== null) {
+        window.cancelAnimationFrame(frameRef.current)
+        frameRef.current = null
+      }
+      pendingRef.current = null
+      pressedRef.current = false
+    }
+  }, [])
 
   const applyPosition = useCallback((event: ReactPointerEvent<T>) => {
     const element = ref.current
