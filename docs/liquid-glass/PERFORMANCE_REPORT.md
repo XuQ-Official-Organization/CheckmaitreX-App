@@ -71,3 +71,39 @@ nothing about thermals or battery; treat these as regression signals.
   Android path but slightly less "glassy" than desktop.
 - The Lab's animated-gradient tile is a demo surface only and is not
   present in gameplay routes.
+
+
+
+## Follow-up build evidence — route splitting and deferred Home content
+
+Verified from GitHub Actions run `51265723875` on commit `dd14b97`:
+
+- `bun test tests/`: **40 pass, 0 fail**.
+- Rust chess core: **16 pass, 0 fail**.
+- Rust/WASM binding crate: `cargo test` succeeded; currently 0 unit tests.
+- Content validation and daily quote audit passed.
+- TypeScript and Vite production build passed; 1795 modules transformed;
+  Vite build stage completed in 5.42 seconds.
+
+Vite emitted 108 JavaScript assets. The first Home route requires:
+
+| Chunk | Raw size | Gzip size | Loading |
+|---|---:|---:|---|
+| Shared application entry | 793.48 KB | 219.58 KB | Initial |
+| Home page | 2,417.03 KB | 136.00 KB | Initial route |
+| Chess Corner data | 1,016.42 KB | 136.03 KB | Deferred dynamic import |
+
+The initial route is approximately 355.58 KB gzip. The Chess Corner data
+is a separate asynchronous chunk and is not required to render the
+initial Home shell. This is approximately 42.8% below the historical
+622.02 KB gzip single-bundle baseline.
+
+**Important limitation:** Vite still reports chunks larger than 500 KB
+after minification (raw size). This is a build warning, not a failed
+build. The shared entry and Home chunk remain large in raw bytes; further
+targeted splitting is still warranted. No real-device network, battery,
+thermal, or frame-time improvement is claimed from bundle sizes alone.
+
+The prior Android-emulation measurements (~42–52 fps and ~13.5 MB JS
+heap) predate this route/content split. Re-measure on an actual Android
+device before making current-device performance claims.

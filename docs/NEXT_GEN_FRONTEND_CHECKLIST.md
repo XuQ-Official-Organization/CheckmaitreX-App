@@ -92,7 +92,7 @@ Evidence: `docs/liquid-glass/OPEN_SOURCE_RESEARCH.md`, `SOURCE_COMPARISON.md`,
 
 This section supersedes any older "pending final push" statements above.
 The approved working branch was re-read from GitHub before each write.
-Latest observed branch HEAD at this checklist update: `6633f7c72fda210beef1ab5c112f310cffb7a106`.
+Latest observed branch HEAD at this checklist update: `dd14b9762179dc2045427dbb397ec80e50283066`.
 
 | Task | Evidence / current state | Status | Remaining work |
 |---|---|---|---|
@@ -103,10 +103,10 @@ Latest observed branch HEAD at this checklist update: `6633f7c72fda210beef1ab5c1
 | Glass pointer lifecycle cleanup | `useGlassInteraction` cancels pending animation frames and clears pending interaction state on unmount. Commit `93f19ed`. | IMPLEMENTED | Confirm test/build and browser route-transition behavior. |
 | Dialog keyboard accessibility | `GlassModal` now moves focus into the dialog, traps Tab/Shift+Tab, closes on Escape, and restores prior focus. Commit `2a6a39c`. | IMPLEMENTED | Keyboard interaction test in browser and automated accessibility audit remain. |
 | Dialog focus regression assertion | Server-render test asserts the dialog has a programmatic focus target. Commit `6633f7c`. | IMPLEMENTED | CI result pending. |
-| Vercel Preview for contrast fix | Deployment `dpl_HcHT95CzrcizdRy47oFhDpQ2L1wV` reached READY and its Git source is commit `56a83d3`. | VERIFIED (DEPLOYMENT METADATA) | Newer commits after `56a83d3` require their own Preview verification. |
+| Latest Vercel Preview | Deployment `dpl_GQRbuvQYKaidnEXgjgLHqGCwikMY` is `READY`, target `preview`, and source commit is `dd14b97`. | VERIFIED (DEPLOYMENT METADATA) | Browser-level visual inspection is still blocked by deployment protection. |
 | Physical Android verification | Existing evidence is Android-emulated Chrome only. | BLOCKED | Requires a physical Android device and measured touch/GPU/thermal/battery data. |
 | Automated accessibility audit | No axe/Playwright accessibility report is currently recorded. | NOT STARTED | Add automated axe checks and resolve findings. |
-| Route-level code splitting | Existing build remains a large single JS chunk. | BLOCKED | Implement and measure safe route/Three.js splitting without breaking routes. |
+| Route-level code splitting | React.lazy route chunks; Home content data deferred into a separate chunk. CI/Vercel build output records 108 JS assets; initial Home route chunks total 355.58 KB gzip. | VERIFIED (BUILD OUTPUT) | Large raw chunks still trigger Vite warning; further splitting and physical-device measurement remain. |
 | Chess engine scope | Rust/WASM core and current standard-chess functionality remain; Stockfish and playable variants are not integrated. | BLOCKED | Separate engineering work; do not represent as completed. |
 
 ### Current verification boundaries
@@ -114,4 +114,28 @@ Latest observed branch HEAD at this checklist update: `6633f7c72fda210beef1ab5c1
 - A GitHub commit proves the source change exists; it does not prove runtime behavior.
 - A Vercel `READY` state proves deployment readiness for its exact source commit; it does not prove the latest branch HEAD is deployed or that SSO-protected pages were visually inspected.
 - The v3 screenshot and performance sets predate the latest contrast and accessibility hardening commits. They are historical evidence, not fresh evidence for those changes.
-- The latest CI run is pending at the time of this checklist update. No new test pass is claimed here.
+- Latest CI run `51265723875` passed on commit `dd14b97`; see the dated verification update below. Browser-level visual verification remains unclaimed.
+
+
+### Final automated and Preview verification update — 2026-12-23
+
+| Check | Receipt | Status |
+|---|---|---|
+| Branch HEAD | `dd14b9762179dc2045427dbb397ec80e50283066` on `feat/next-generation-chess-frontend`. | VERIFIED |
+| Bun tests | GitHub Actions run `51265723875`: **40 pass, 0 fail**. Includes route-splitting and deferred Home content tests. | VERIFIED |
+| Rust chess core | `cargo test --manifest-path crates/chess-core/Cargo.toml`: **16 pass, 0 fail**. | VERIFIED |
+| Rust/WASM binding crate | `cargo test --manifest-path crates/chess-wasm/Cargo.toml`: command succeeded; crate currently reports 0 unit tests. This is a compile/test-command receipt, not a WASM browser runtime test. | TESTED |
+| Content validation | Chess Corner validation and daily quote audit completed in the production build. | VERIFIED |
+| TypeScript + Vite production build | `npm run build` passed; Vite reported 1795 modules transformed and built in 5.42 seconds. | VERIFIED |
+| Dependency audit signal | Vercel install reported 104 packages audited and 0 vulnerabilities. npm also warned that esbuild's install script is not covered by the newer install-scripts allowlist. | TESTED |
+| Vercel Preview | `dpl_GQRbuvQYKaidnEXgjgLHqGCwikMY`, READY, target Preview, exact source commit `dd14b97`. | VERIFIED |
+| Physical Android | No physical device measurement. | BLOCKED |
+| Browser visual / keyboard audit | Deployment is protected; no new browser screenshot, axe report, or physical-device keyboard test is claimed. | BLOCKED |
+
+The initial Home route now loads the shared entry chunk (219.58 KB gzip)
+and Home page chunk (136.00 KB gzip), approximately 355.58 KB gzip total.
+The larger Chess Corner content chunk (136.03 KB gzip) is fetched after
+the Home page mounts. Compared with the historical 622.02 KB gzip
+single-bundle baseline, the initial route payload is approximately 42.8%
+smaller. This is a build-output comparison, not a measured real-device
+network or performance result.

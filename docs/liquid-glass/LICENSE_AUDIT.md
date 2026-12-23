@@ -46,3 +46,21 @@ If a candidate is adopted later, requirements before merging:
 2. Retain the upstream `LICENSE`/`NOTICE` in the repository and add an
    attribution entry to `docs/liquid-glass/SOURCE_COMPARISON.md`.
 3. Re-run `npm audit` and the Android performance probe (Phase 9).
+
+
+
+## Dependency audit receipt — 2026-12-23
+
+The Vercel Preview build for commit `dd14b97` reported:
+
+- `npm install`: 104 packages audited.
+- Vulnerabilities reported by npm: **0**.
+- Install-script warning: `esbuild@0.25.12` has a postinstall script
+  not yet covered by npm's newer `allowScripts` allowlist.
+
+No new third-party Liquid Glass runtime dependency was added in this
+follow-up. The zero-vulnerability result is the npm install audit
+reported by the Vercel build; it is not a substitute for a pinned
+lockfile-based audit of every transitive license and supply-chain
+artifact. Review the esbuild install-script warning before tightening
+install-script policy.

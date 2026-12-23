@@ -72,3 +72,21 @@ committed after-images.
 - Light-theme captures reflect the headless colour-scheme default;
   dark-theme appearance uses the same tokens with dark values and was
   spot-checked in earlier captures (Settings/Watch dark surfaces).
+
+
+
+## Post-v3 contrast and deployment status
+
+The Liquid Glass Lab tile-label contrast correction is committed as
+`56a83d3`. It gives labels a more opaque light surface on light samples
+and a dark high-contrast surface on dark, saturated, and textured samples.
+
+The corrected source is included in the latest Preview deployment
+`dpl_GQRbuvQYKaidnEXgjgLHqGCwikMY`, READY from commit `dd14b97`.
+No new screenshot set was captured for this follow-up because the
+protected Preview could not be inspected in the browser environment.
+The earlier 28-route screenshot set remains historical v3 evidence and
+must not be represented as a fresh capture of commit `dd14b97`.
+
+Owner visual review on the Preview and physical Android screenshots are
+still required before this follow-up can be marked visually VERIFIED.

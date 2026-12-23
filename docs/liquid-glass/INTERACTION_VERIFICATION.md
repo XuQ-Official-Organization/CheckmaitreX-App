@@ -68,3 +68,24 @@ CSS; the in-app Reduce Motion setting (`data-motion='reduced'`, Settings →
 Accessibility) applies the same globally. Covered by static CSS tests in
 `tests/design-system.test.ts` and manual settings-page screenshots.
 **Tested, not device-verified.**
+
+
+
+## Follow-up interaction hardening
+
+Implemented after the original v3 interaction capture:
+
+- `useGlassInteraction` cancels a queued animation frame and clears
+  pending pointer state when the surface unmounts.
+- `GlassModal` moves focus into the open dialog, contains Tab and
+  Shift+Tab navigation, closes on Escape, and restores the previously
+  focused element when dismissed.
+- A design-system test asserts that the dialog has a programmatic focus
+  target.
+- Route chunks are lazy-loaded while the shared application shell keeps
+  its navigation mounted; a polite loading status is exposed.
+
+Automated CI on commit `dd14b97` passed 40 Bun tests and the TypeScript /
+production build. These tests prove source/build invariants and rendered
+dialog markup; they do **not** replace a browser-level keyboard focus
+session or a screen-reader audit. Those remain unverified.

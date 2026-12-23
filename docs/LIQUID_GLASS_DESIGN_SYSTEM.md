@@ -283,3 +283,26 @@ These changes are implemented in source. Their latest automated and
 browser verification status is tracked in
 `docs/NEXT_GEN_FRONTEND_CHECKLIST.md`; no result is promoted to VERIFIED
 until its run or interaction evidence exists.
+
+
+
+### Route and content loading performance follow-up
+
+All route page components are now loaded through React.lazy dynamic
+imports. The shared AppLayout keeps global navigation mounted while
+a page chunk loads and exposes a polite loading status.
+
+The large Home Chess Corner fact, tip, and history libraries are also
+loaded asynchronously after the Home page mounts. The user-facing
+cards retain loading text until that data chunk resolves; the date-keyed
+effect refreshes the selected daily content when the local date changes.
+
+Verified build output on `dd14b97`:
+- Shared entry: 219.58 KB gzip.
+- Home page chunk: 136.00 KB gzip.
+- Deferred Chess Corner content: 136.03 KB gzip.
+- Initial Home route JS: approximately 355.58 KB gzip.
+- Vite build completed in 5.42 seconds.
+
+The large-chunk warning remains and the new bundle numbers are build
+metrics only. Physical Android performance has not been re-measured.
