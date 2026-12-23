@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
-type DailyChessCornerContent = ReturnType<typeof import('../lib/chessCornerContent').getDailyChessCornerContent'>
+type DailyChessCornerContent = ReturnType<typeof import('../lib/chessCornerContent').getDailyChessCornerContent>
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
 import '../styles/HomePage.css'
 import {
