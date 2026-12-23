@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
+import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
 import '../styles/OpeningsPage.css'
 
 type SamplePlayer = {
@@ -50,7 +51,7 @@ function LeaderboardPage() {
         <span style={{ width: 92 }} />
       </header>
 
-      <section className="glass-panel" style={{ padding: 18 }}>
+      <LiquidGlassSurface preset="card" style={{ padding: 18 }}>
         <p>
           <span className="cx-sample-badge">SAMPLE DATA — NOT GLOBAL RANKINGS</span>
         </p>
@@ -101,7 +102,7 @@ function LeaderboardPage() {
             ))}
           </tbody>
         </table>
-      </section>
+      </LiquidGlassSurface>
     </main>
   )
 }

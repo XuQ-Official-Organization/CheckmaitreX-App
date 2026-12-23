@@ -102,22 +102,33 @@
 ------------------------- */
 
 .app-shell {
-  /* Smoked-graphite aurora: saturated enough to refract through glass. */
+  /* Smoked-graphite aurora with hard-edged sun rays so refraction
+     displacement is actually visible through glass surfaces. */
   background:
-    radial-gradient(980px 560px at 10% -12%, rgba(230, 178, 80, 0.34), transparent 58%),
-    radial-gradient(860px 640px at 108% 8%, rgba(96, 84, 196, 0.3), transparent 58%),
-    radial-gradient(760px 560px at 88% 112%, rgba(20, 130, 140, 0.26), transparent 60%),
-    radial-gradient(700px 480px at 18% 108%, rgba(143, 24, 35, 0.2), transparent 60%),
+    repeating-conic-gradient(
+      from -18deg at 88% -8%,
+      rgba(240, 196, 100, 0.1) 0deg 3deg,
+      transparent 3deg 15deg
+    ),
+    radial-gradient(980px 560px at 10% -12%, rgba(230, 178, 80, 0.38), transparent 58%),
+    radial-gradient(860px 640px at 108% 8%, rgba(96, 84, 196, 0.34), transparent 58%),
+    radial-gradient(760px 560px at 88% 112%, rgba(20, 140, 150, 0.3), transparent 60%),
+    radial-gradient(700px 480px at 18% 108%, rgba(160, 32, 48, 0.24), transparent 60%),
     #0a0a10;
 }
 
 :root[data-theme='light'] .app-shell {
-  /* Pearl aurora: peach / lavender / mint / sky mesh on pearl white. */
+  /* Pearl aurora with hard-edged sun rays on pearl white. */
   background:
-    radial-gradient(900px 540px at 12% -10%, rgba(246, 196, 120, 0.55), transparent 58%),
-    radial-gradient(880px 600px at 95% 4%, rgba(178, 168, 245, 0.5), transparent 58%),
-    radial-gradient(820px 620px at 78% 108%, rgba(140, 216, 190, 0.45), transparent 60%),
-    radial-gradient(760px 520px at 4% 96%, rgba(150, 190, 245, 0.42), transparent 60%),
+    repeating-conic-gradient(
+      from -18deg at 88% -8%,
+      rgba(242, 178, 84, 0.14) 0deg 3deg,
+      transparent 3deg 15deg
+    ),
+    radial-gradient(900px 540px at 12% -10%, rgba(246, 196, 120, 0.62), transparent 58%),
+    radial-gradient(880px 600px at 95% 4%, rgba(172, 160, 245, 0.56), transparent 58%),
+    radial-gradient(820px 620px at 78% 108%, rgba(128, 216, 184, 0.5), transparent 60%),
+    radial-gradient(760px 520px at 4% 96%, rgba(140, 184, 245, 0.48), transparent 60%),
     #f4f2f8;
 }
 
@@ -734,7 +745,11 @@
    glassQuality.ts from real device capability signals.
    ===================================================== */
 
-:root[data-glass-quality='high'] .glass-refract {
+:root[data-glass-quality='high'] .glass-refract,
+:root[data-glass-quality='high'] .glass-panel,
+:root[data-glass-quality='high'] .glass-card,
+:root[data-glass-quality='high'] .glass-floating,
+:root[data-glass-quality='high'] .glass-surface {
   backdrop-filter: blur(16px) saturate(1.5) url(#cx-glass-refraction);
   -webkit-backdrop-filter: blur(16px) saturate(1.5);
 }
@@ -861,6 +876,34 @@
 
 .glass-morph-in--br {
   transform-origin: bottom right;
+}
+
+/* =====================================================
+   15. LIBRARY CONTENT-WRAPPER LAYOUT FIXES
+   simple-liquid-glass wraps children in a plain block
+   div (last child). Restore flex/grid layouts of the
+   containers that host it, scoped by data attribute so
+   the CSS-glass fallback (no wrapper) is unaffected.
+   ===================================================== */
+
+.cx-welcome-card[data-liquid-glass] > div:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+}
+
+.cx-game-side[data-liquid-glass] > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+}
+
+.cx-settings-appearance[data-liquid-glass] > div:last-child {
+  display: grid;
+  gap: 12px;
 }
 
 /* =====================================================

@@ -39,6 +39,7 @@ import GlassIconButton from '../../../shared/components/glass/GlassIconButton'
 import GlassModal from '../../../shared/components/glass/GlassModal'
 import GlassPlayerCard from '../../../shared/components/glass/GlassPlayerCard'
 import GlassToggle from '../../../shared/components/glass/GlassToggle'
+import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
 import {
   repository,
   type StoredGame,
@@ -586,7 +587,7 @@ function ChessGame({
           )}
         </section>
 
-        <aside className="cx-game-side glass-panel" aria-label="Game panel">
+        <LiquidGlassSurface preset="card" className="cx-game-side" role="complementary" aria-label="Game panel">
           <section className="cx-game-controls" aria-label="Game controls">
             <GlassButton onClick={undo} disabled={historyVerbose.length === 0}>
               <Undo2 size={16} /> Undo
@@ -771,7 +772,7 @@ function ChessGame({
               {material > 0 ? `White +${material.toFixed(1)}` : material < 0 ? `Black +${Math.abs(material).toFixed(1)}` : 'Level'}
             </p>
           </section>
-        </aside>
+        </LiquidGlassSurface>
       </div>
 
       {pendingPromotion && (

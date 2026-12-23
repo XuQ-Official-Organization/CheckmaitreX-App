@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
 import ChessBoard from '../../../shared/components/chess/ChessBoard'
 import { OPENINGS } from '../../../shared/data/openings'
 import { createGame } from '../../../shared/chess/engine'
+import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
 import '../styles/OpeningsPage.css'
 
 function positionAfter(moves: string[], step: number) {
@@ -84,7 +85,7 @@ function OpeningsPage() {
           ))}
         </section>
 
-        <section className="glass-panel cx-openings-detail" aria-label="Opening details">
+        <LiquidGlassSurface preset="card" className="cx-openings-detail" role="region" aria-label="Opening details">
           <span className="cx-opening-eco">{selected.eco}</span>
           <h2>{selected.name}</h2>
           <p>{selected.description}</p>
@@ -161,7 +162,7 @@ function OpeningsPage() {
             Step {step} of {selected.moves.length}. No popularity statistics
             are shown — only the move sequence and description.
           </p>
-        </section>
+        </LiquidGlassSurface>
       </div>
     </main>
   )

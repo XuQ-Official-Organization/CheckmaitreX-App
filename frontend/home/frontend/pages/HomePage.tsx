@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
+import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
 type DailyChessCornerContent = ReturnType<typeof import('../lib/chessCornerContent').getDailyChessCornerContent>
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
 import '../styles/HomePage.css'
@@ -539,7 +540,7 @@ function RatingIcon({ name }: { name: string }) {
       </header>
        <main className="cx-main-content">
   <section className="cx-section">
-    <section className="cx-welcome-card glass-refract" aria-label="Personalized welcome">
+    <LiquidGlassSurface preset="hero" className="cx-welcome-card" role="region" aria-label="Personalized welcome">
       <div className="cx-welcome-copy">
         <span className="cx-welcome-date">{welcomeDate}</span>
         <h1>
@@ -551,7 +552,7 @@ function RatingIcon({ name }: { name: string }) {
         <span>♞</span>
         <small>MAKE YOUR NEXT MOVE</small>
       </div>
-    </section>
+    </LiquidGlassSurface>
 
     <section className="cx-section cx-news-section" aria-labelledby="cx-news-title">
       <div className="cx-section-heading cx-news-heading">

@@ -17,6 +17,7 @@ import { Download, Upload } from 'lucide-react'
 import GlassButton from '../../../shared/components/glass/GlassButton'
 import { repository } from '../../../shared/data/repository'
 import GlassToggle from '../../../shared/components/glass/GlassToggle'
+import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
 import '../styles/SettingsPage.css'
 
 type ThemeChoice = 'dark' | 'light' | 'system'
@@ -256,9 +257,10 @@ function SettingsPage() {
 
                 {section.title === 'Appearance' &&
                   openSection === 'Appearance' && (
-                    <div
-                      className="glass-panel"
-                      style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 12 }}
+                    <LiquidGlassSurface
+                      preset="card"
+                      className="cx-settings-appearance"
+                      style={{ padding: 16, margin: '10px 0 14px' }}
                     >
                       <label style={{ display: 'grid', gap: 6 }}>
                         <span>Theme</span>
@@ -292,7 +294,7 @@ function SettingsPage() {
                         (auto-detected from hardware, data-saver, and motion
                         preferences; refraction is enabled on high-end Chromium).
                       </p>
-                    </div>
+                    </LiquidGlassSurface>
                   )}
 
                 {section.title === 'Accessibility' &&
