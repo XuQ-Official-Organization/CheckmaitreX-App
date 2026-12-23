@@ -825,7 +825,7 @@
 }
 
 .cx-play-page .cx-play-header h1 {
-  color: inherit;
+  color: var(--color-text-primary);
 }
 
 @supports (backdrop-filter: blur(1px)) {

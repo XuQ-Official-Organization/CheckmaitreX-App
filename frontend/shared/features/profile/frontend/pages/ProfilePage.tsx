@@ -307,6 +307,16 @@ function ActivityTimeline() {
     return <Users size={16} />
   }
   const toneFor = (category: string) => {
+    // Category tones must pass contrast in both themes: the light
+    // palette is darkened (axe-verified), the dark palette stays vivid.
+    const isLight =
+      typeof document !== 'undefined' &&
+      document.documentElement.dataset.theme === 'light'
+    if (isLight) {
+      if (category === 'Games' || category === 'Achievements') return '#8a6420'
+      if (category === 'Learning') return '#2f5fb3'
+      return '#177245'
+    }
     if (category === 'Games' || category === 'Achievements') return '#d6ad55'
     if (category === 'Learning') return '#78a9dc'
     return '#75b995'
@@ -337,7 +347,7 @@ function ActivityTimeline() {
                   <small style={{ color: 'var(--cx-muted)', fontSize: 10, whiteSpace: 'nowrap' }}>{item.time}</small>
                 </span>
                 <span style={{ display: 'block', marginTop: 5, color: 'var(--cx-muted)', fontSize: 11, lineHeight: 1.45 }}>{item.detail}</span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', marginTop: 8, padding: '3px 8px', borderRadius: 999, color: tone, background: tone + '18', fontSize: 9, fontWeight: 650, letterSpacing: '.02em' }}>{item.category}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', marginTop: 8, padding: '3px 8px', borderRadius: 999, color: '#f3f1eb', background: '#1a1a2e', border: '2px solid ' + tone, fontSize: 9, fontWeight: 650, letterSpacing: '.02em' }}>{item.category}</span>
               </span>
             </li>
           )
@@ -600,7 +610,7 @@ function ProfilePage() {
           <p className="cx-profile-bio">{profile.bio || 'No bio added yet.'}</p>
 
 
-<div className="cx-profile-meta-row">
+<div className="cx-profile-meta-row" tabIndex={0} aria-label="Profile details">
   <div className="cx-profile-meta-item">
     <CalendarDays size={16} />
     <div>
@@ -637,8 +647,8 @@ function ProfilePage() {
 
 <div className="cx-profile-stat-groups">
   <div className="cx-profile-stat-group">
-    <h3>Social Statistics</h3>
-    <div className="cx-profile-stat-track">
+    <h2>Social Statistics</h2>
+    <div className="cx-profile-stat-track" tabIndex={0} aria-label="Social statistics">
       {[
         ['—', 'Friends'],
         ['—', 'Profile Views'],
@@ -660,8 +670,8 @@ function ProfilePage() {
   </div>
 
   <div className="cx-profile-stat-group">
-    <h3>Chess Statistics</h3>
-    <div className="cx-profile-stat-track">
+    <h2>Chess Statistics</h2>
+    <div className="cx-profile-stat-track" tabIndex={0} aria-label="Chess statistics">
       {[
         ['—', 'Total Games'],
         ['—', 'Wins'],
@@ -839,14 +849,14 @@ function ProfilePage() {
                 <h2>Ratings</h2>
                 <button className="cx-profile-view-all" onClick={() => navigate('/profile/ratings')} type="button">View All <ChevronRight size={15} /></button>
               </div>
-              <div className="cx-profile-rating-track">
+              <div className="cx-profile-rating-track" tabIndex={0} aria-label="Ratings">
                 {ratings.map((item) => (
                   <article className="cx-profile-rating-card" key={item.name}>
                     <span>{item.name}</span><strong>{item.rating}</strong><small>{item.change}</small>
                   </article>
                 ))}
               </div>
-              <div className="cx-profile-insights-track">
+              <div className="cx-profile-insights-track" tabIndex={0} aria-label="Insights">
                 <article className="cx-profile-chart-card">
                   <div><ChartNoAxesCombined size={18} /><strong>Rating Progress</strong></div>
                   <p>Rating history will appear here when game data is connected.</p>
@@ -918,7 +928,7 @@ function ProfilePage() {
         {(activeTab === 'Overview' || activeTab === 'Friends') && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-friends" aria-labelledby="cx-profile-tab-friends" tabIndex={0}>
             <div className="cx-profile-section-heading"><h2>Friends</h2></div>
-            <div className="cx-profile-friends-track">
+            <div className="cx-profile-friends-track" tabIndex={0} aria-label="Friends">
               {friends.map((friend) => (
                 <article className="cx-profile-friend-card" key={friend.username}>
                   <div className="cx-profile-friend-avatar"><CircleUserRound size={29} /></div>
@@ -1016,6 +1026,8 @@ function AchievementCards({
   return (
     <div
       className={`cx-achievement-list ${preview ? 'preview' : ''}`}
+      tabIndex={0}
+      aria-label="Achievements list"
       style={{ gridTemplateRows: `repeat(${rows}, minmax(160px, auto))` }}
     >
       {items.map((achievement) => (

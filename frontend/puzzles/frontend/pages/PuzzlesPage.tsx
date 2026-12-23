@@ -106,7 +106,7 @@ function PuzzlesPage() {
                 <span className="cx-puzzles-area-count">SWIPE TO EXPLORE</span>
               </div>
 
-              <div className="cx-overall-slider">
+              <div className="cx-overall-slider" tabIndex={0} aria-label="Overall progress cards">
                 <article className="cx-overall-card main">
                   <div className="cx-overall-card-top">
                     <span className="cx-overall-icon"><Crown size={19} /></span>

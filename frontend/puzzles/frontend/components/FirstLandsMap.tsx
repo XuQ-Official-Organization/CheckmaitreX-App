@@ -253,7 +253,6 @@ function FirstLandsMap({ areas, onSelectArea }: FirstLandsMapProps) {
                       key={area.id}
                       className={`cx-fl-area area-${String(area.number).padStart(3, '0')} ${index % 2 === 0 ? 'area-raised' : 'area-lower'}`}
                       onClick={() => onSelectArea(area)}
-                      aria-label={`Open Area ${String(area.number).padStart(3, '0')}: ${area.name}`}
                     >
                       <AreaScene number={area.number} />
 

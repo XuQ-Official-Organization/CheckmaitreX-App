@@ -28,7 +28,6 @@ function VideoCard({
       <button
         className={`cx-watch-thumbnail ${video.thumbnail}`}
         onClick={() => onOpen(video)}
-        aria-label={`Play ${video.title}`}
       >
         <span className="cx-watch-thumbnail-brand">
           CHECKMAÎTRÉX
@@ -47,6 +46,7 @@ function VideoCard({
         <span className="cx-watch-duration">
           {video.duration}
         </span>
+        <span className="cx-sr-only">Play {video.title}</span>
       </button>
 
       <div className="cx-watch-card-info">

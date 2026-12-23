@@ -131,11 +131,6 @@ function MorePage() {
                     key={item.label}
                     onClick={() => item.path && navigate(item.path)}
                     disabled={!available}
-                    aria-label={
-                      available
-                        ? `Open ${item.label}`
-                        : `${item.label}, coming soon`
-                    }
                   >
                     <span className="more-item-icon">
                       <Icon size={20} />

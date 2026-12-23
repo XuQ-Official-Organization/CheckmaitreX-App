@@ -63,7 +63,7 @@ function TournamentDetailsPage() {
 
         <div className="cx-tournament-detail-empty">
           <Trophy size={32} />
-          <h2>Tournament Not Found</h2>
+          <h1>Tournament Not Found</h1>
           <p>This tournament may no longer be available.</p>
         </div>
       </main>
