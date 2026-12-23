@@ -22,7 +22,9 @@ function AppLayout() {
       <GlassRefractionFilter />
       <Sidebar />
 
-      <main className="app-main">
+      {/* Pages render their own single <main>; the shell stays a div so
+          landmarks never nest or duplicate (axe landmark rules). */}
+      <div className="app-main">
         <Suspense
           fallback={
             <div
@@ -37,7 +39,7 @@ function AppLayout() {
         >
           <Outlet />
         </Suspense>
-      </main>
+      </div>
     </div>
   )
 }

@@ -101,7 +101,7 @@ const mobileNavigation = [
 function Sidebar() {
   return (
     <>
-      <aside className="sidebar desktop-sidebar glass-nav glass-refract">
+      <aside className="sidebar desktop-sidebar glass-nav glass-refract" aria-label="Main sidebar">
         <div className="sidebar-brand">
           <img
             src={checkmaitrexLogo}
@@ -120,7 +120,7 @@ function Sidebar() {
           </div>
         </div>
 
-        <nav className="sidebar-navigation">
+        <nav className="sidebar-navigation" aria-label="Primary">
           {navigation.map((section) => (
             <div className="sidebar-section" key={section.title}>
               <div className="sidebar-section-title">
@@ -195,7 +195,7 @@ function Sidebar() {
         </div>
       </aside>
 
-      <nav className="mobile-bottom-nav glass-nav glass-refract">
+      <nav className="mobile-bottom-nav glass-nav glass-refract" aria-label="Primary mobile">
 
         {mobileNavigation.map((item) => {
           const Icon = item.icon

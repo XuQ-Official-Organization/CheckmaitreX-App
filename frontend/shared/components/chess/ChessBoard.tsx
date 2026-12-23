@@ -81,7 +81,7 @@ function ChessBoard({
 
   return (
     <div className="cx-board-frame glass-refract" data-board-theme={boardTheme}>
-      <div className="cx-board-grid" role="grid" aria-label="Chessboard">
+      <div className="cx-board-grid" aria-label="Chessboard">
         {ranks.map((rank, rowIndex) =>
           files.map((file, colIndex) => {
             const square = `${file}${rank}`
@@ -105,7 +105,7 @@ function ChessBoard({
               .filter(Boolean)
               .join(' ')
 
-            const label = piece
+            const srLabel = piece
               ? `${square}, ${piece.color === 'w' ? 'white' : 'black'} ${PIECE_NAMES[piece.type]}`
               : square
 
@@ -114,8 +114,6 @@ function ChessBoard({
                 key={square}
                 type="button"
                 className={classes}
-                role="gridcell"
-                aria-label={label}
                 data-square={square}
                 onClick={() => onSquareClick(square)}
                 onDragOver={(event) => {
@@ -134,6 +132,7 @@ function ChessBoard({
                 {showCoordinates && rowIndex === ranks.length - 1 && (
                   <span className="cx-board-coordinate is-file">{file}</span>
                 )}
+                <span className="cx-board-sr-only">{srLabel}</span>
                 {target !== undefined && !isCaptureTarget && (
                   <span className="cx-board-move-dot" aria-hidden="true" />
                 )}

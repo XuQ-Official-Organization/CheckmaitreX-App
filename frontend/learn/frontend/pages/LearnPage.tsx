@@ -116,7 +116,7 @@ function LearnPage() {
   )
 
   return (
-    <div className="learn-page">
+    <main className="learn-page">
       <header className="learn-header">
         <button
           className="learn-icon-btn"
@@ -193,7 +193,7 @@ function LearnPage() {
           />
         </section>
       ) : (
-        <main className="learn-content">
+        <div className="learn-content">
           <section className="learn-welcome">
             <div>
               <span className="learn-eyebrow">
@@ -500,9 +500,9 @@ function LearnPage() {
             <strong>CHECKMAÎTRÉX CHESS CLUB</strong>
             <span>Calculate. Conquer. Checkmate.</span>
           </footer>
-        </main>
+        </div>
       )}
-    </div>
+    </main>
   )
 }
 

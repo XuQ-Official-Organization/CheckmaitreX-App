@@ -586,7 +586,7 @@ function ChessGame({
           )}
         </section>
 
-        <aside className="cx-game-side glass-panel">
+        <aside className="cx-game-side glass-panel" aria-label="Game panel">
           <section className="cx-game-controls" aria-label="Game controls">
             <GlassButton onClick={undo} disabled={historyVerbose.length === 0}>
               <Undo2 size={16} /> Undo

@@ -448,7 +448,7 @@ function ProfilePage() {
   }
 
   return (
-    <div className="cx-profile-page">
+    <main className="cx-profile-page">
       <div className="cx-profile-cover">
         {profile.coverPhoto ? (
           <img src={profile.coverPhoto} alt="Profile cover" />
@@ -521,7 +521,7 @@ function ProfilePage() {
         </div>
       </div>
 
-      <main className="cx-profile-content">
+      <div className="cx-profile-content">
         <section className="cx-profile-identity">
           <div className="cx-profile-identity-top">
             <div className="cx-profile-avatar-column">
@@ -981,9 +981,9 @@ function ProfilePage() {
           </section>
         )}
 
-      </main>
+      </div>
       {showQR && <QRPreview onClose={() => setShowQR(false)} />}
-    </div>
+    </main>
   )
 }
 function GameRows() {

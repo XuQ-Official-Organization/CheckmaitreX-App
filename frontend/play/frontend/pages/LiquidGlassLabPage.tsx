@@ -162,9 +162,32 @@ function LiquidGlassLabPage() {
             onPointerUp={onPuckRelease}
             onPointerCancel={onPuckRelease}
             role="slider"
-            aria-label="Draggable glass puck. Release to spring back."
+            aria-label="Draggable glass puck. Release to spring back. Arrow keys move it."
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round((puck.x / 400) * 100)}
             aria-valuetext={puck.dragging ? 'dragging' : 'at rest'}
             tabIndex={0}
+            onKeyDown={(event) => {
+              const stage = stageRef.current?.getBoundingClientRect()
+              if (!stage) return
+              const step = 12
+              let handled = true
+              setPuck((p) => {
+                let { x, y } = p
+                if (event.key === 'ArrowLeft') x -= step
+                else if (event.key === 'ArrowRight') x += step
+                else if (event.key === 'ArrowUp') y -= step
+                else if (event.key === 'ArrowDown') y += step
+                else handled = false
+                return {
+                  x: Math.min(Math.max(0, x), stage.width - 104),
+                  y: Math.min(Math.max(0, y), stage.height - 64),
+                  dragging: p.dragging,
+                }
+              })
+              if (handled) event.preventDefault()
+            }}
           >
             Drag me
           </div>
@@ -209,6 +232,8 @@ function LiquidGlassLabPage() {
           </div>
           <div
             className="glass-edge-fade-y cx-lab-scroll-box"
+            tabIndex={0}
+            aria-label="Scrollable demonstration content"
             onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 12)}
           >
             {Array.from({ length: 14 }, (_, i) => (

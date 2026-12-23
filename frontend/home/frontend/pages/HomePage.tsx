@@ -494,7 +494,7 @@ function RatingIcon({ name }: { name: string }) {
               <button
                 className="cx-user-streak cx-user-streak-button"
                 type="button"
-                aria-label="Open CheckmaîtréXStreak"
+                aria-label={`Open CheckmaîtréX Streak — ${playerProfile.streak}`}
                 onClick={() => navigate('/streak')}
               >
                 <StreakBadge
@@ -516,7 +516,7 @@ function RatingIcon({ name }: { name: string }) {
             <a className="cx-icon-button" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open CheckmaîtréX Chess Academy (opens in a new tab)" title="CheckmaîtréX Chess Academy"><GraduationCap size={19} aria-hidden="true" /></a>
           </div>
           <div className="cx-command-dock">
-            <button type="button" className={`cx-command-trigger ${isCommandDockOpen ? 'is-open' : ''}`} aria-label="Open Home command dock" aria-expanded={isCommandDockOpen} aria-controls="cx-home-command-panel" onClick={() => setIsCommandDockOpen((open) => !open)}>
+            <button type="button" className={`cx-command-trigger ${isCommandDockOpen ? 'is-open' : ''}`} aria-label="TOOLS — open Home command dock" aria-expanded={isCommandDockOpen} aria-controls="cx-home-command-panel" onClick={() => setIsCommandDockOpen((open) => !open)}>
               <Grid2X2 size={18} aria-hidden="true" /><span>TOOLS</span><ChevronDown size={14} aria-hidden="true" />
             </button>
             {isCommandDockOpen && (
@@ -601,7 +601,7 @@ function RatingIcon({ name }: { name: string }) {
         }}
       >
         {featuredChessNews.map((story, index) => (
-          <article className={"cx-news-card cx-news-" + story.accent} key={story.headline} role="group" aria-roledescription="slide" aria-label={"Story " + (index + 1) + " of " + featuredChessNews.length}>
+          <article className={"cx-news-card cx-news-" + story.accent} key={story.headline} aria-label={"Story " + (index + 1) + " of " + featuredChessNews.length}>
             <div className="cx-news-card-copy">
               <div className="cx-news-card-topline">
                 <span className="cx-news-category">{story.category}</span>
@@ -984,7 +984,7 @@ function RatingIcon({ name }: { name: string }) {
           >
             <DailyQuote />
 
-            <article className="cx-corner-card cx-corner-challenge" role="group" aria-roledescription="slide" aria-label="Slide 2 of 5: Daily Chess Challenge">
+            <article className="cx-corner-card cx-corner-challenge" aria-label="Slide 2 of 5: Daily Chess Challenge">
               <div className="cx-corner-card-top">
                 <span>PLAY & THINK</span>
                 <Target size={22} aria-hidden="true" />
@@ -998,7 +998,7 @@ function RatingIcon({ name }: { name: string }) {
               </button>
             </article>
 
-            <article className="cx-corner-card cx-corner-fact" role="group" aria-roledescription="slide" aria-label="Slide 3 of 5: Chess Fact">
+            <article className="cx-corner-card cx-corner-fact" aria-label="Slide 3 of 5: Chess Fact">
               <div className="cx-corner-card-top">
                 <span>KNOW YOUR GAME</span>
                 <Sparkles size={22} aria-hidden="true" />
@@ -1010,7 +1010,7 @@ function RatingIcon({ name }: { name: string }) {
               {chessCornerContent && <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>}
             </article>
 
-            <article className="cx-corner-card cx-corner-history" role="group" aria-roledescription="slide" aria-label="Slide 4 of 5: Today in Chess">
+            <article className="cx-corner-card cx-corner-history" aria-label="Slide 4 of 5: Today in Chess">
               <div className="cx-corner-card-top">
                 <span>FROM THE CHESS ARCHIVE</span>
                 <CalendarDays size={22} aria-hidden="true" />
@@ -1024,7 +1024,7 @@ function RatingIcon({ name }: { name: string }) {
               {chessCornerContent && <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>}
             </article>
 
-            <article className="cx-corner-card cx-corner-tip" role="group" aria-roledescription="slide" aria-label="Slide 5 of 5: Chess Tip of the Day">
+            <article className="cx-corner-card cx-corner-tip" aria-label="Slide 5 of 5: Chess Tip of the Day">
               <div className="cx-corner-card-top">
                 <span>LEVEL UP YOUR PLAY</span>
                 <Lightbulb size={22} aria-hidden="true" />

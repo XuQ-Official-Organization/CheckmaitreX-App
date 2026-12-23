@@ -25,7 +25,7 @@ function GlassPlayerCard({
         {avatarGlyph}
       </span>
       <strong>{name}</strong>
-      <span className="glass-player-captured" aria-label={capturedLabel}>
+      <span className="glass-player-captured" role="img" aria-label={capturedLabel}>
         {capturedGlyphs.map((glyph, i) => (
           <span key={i}>{glyph}</span>
         ))}
