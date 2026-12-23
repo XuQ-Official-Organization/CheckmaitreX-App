@@ -54,6 +54,30 @@ Known v2 limitations are listed in `docs/LIQUID_GLASS_DESIGN_SYSTEM.md`
 (light theme token-driven on some legacy surfaces, single JS chunk,
 no Stockfish, variants use standard rules with notice).
 
+## Advanced Liquid Glass (v3) — research, prototype, integration
+
+Evidence: `docs/liquid-glass/OPEN_SOURCE_RESEARCH.md`, `SOURCE_COMPARISON.md`,
+`LICENSE_AUDIT.md`, `VISUAL_VERIFICATION.md`, `INTERACTION_VERIFICATION.md`,
+`PERFORMANCE_REPORT.md`; screenshots in `docs/liquid-glass/visual/`.
+
+| Task | Evidence | Status |
+|---|---|---|
+| Baseline verified (HEAD `8e165bc` was current; branch clean; no open PRs) | Phase 0 inspection commands + prior visual set reused as baseline | VERIFIED |
+| Open-source research (glassy-liquid, simple-liquid-glass, liquidGL, gentpan/liquidglass + search) | Source-level inspection of clones (architecture, deps, tests, maintenance) | VERIFIED |
+| License audit (all MIT; liquidGL GitHub API `NOASSERTION` vs MIT file noted) | `LICENSE_AUDIT.md`; no code copied | VERIFIED |
+| Source comparison + selection (independent engine; no dependency adopted) | `SOURCE_COMPARISON.md` matrix | VERIFIED |
+| Interactive prototype (`/liquid-glass-lab`: refraction, touch light, drag spring, morph menu, scroll, tiers, fallback, board protection) | CDP probe: light tracked 25%→46%, puck `114,74 → 24,24`, morph panel opens, 0 console errors; lab screenshots | VERIFIED |
+| Optical rendering (SVG displacement on high tier, blur medium, opaque low) | `GlassRefractionFilter` mounted in AppLayout; tier logic unit-tested; headless detected `medium` so high-tier displacement is code/shader-path verified, not screenshot-verified | TESTED |
+| Adaptive materials (theme/tier/quality-aware) | Tokens + `data-glass-quality` applied pre-paint; Settings shows tier | TESTED |
+| Touch response + spring motion + morphing + scroll-aware nav | Lab CDP probe (above); Home command dock morph class; modal morph animation | VERIFIED |
+| Application-wide integration (refraction on nav/board-frame/modal, edge fades, all modules reviewed) | 28-route after-set (`docs/liquid-glass/visual/after/`): 0 overflow, 0 console errors | VERIFIED |
+| Chess regression (CDP: local e4/e5, computer reply, puzzle solve, WASM status) | Interaction probe results in `INTERACTION_VERIFICATION.md` | VERIFIED |
+| Android verification | Emulated Android Chrome (Pixel UA, touch): tap e2→e4 works, ~51 fps scroll, heap ~13.5 MB. **No physical device available** | TESTED |
+| Accessibility | Focus/labels/reduced-motion/forced-colors implemented + static tests; no automated axe run | TESTED |
+| Performance measured | Bundle JS 622,019 B gzip / CSS 71,789 B gzip (+~0.6%/+2% vs v2); heap/fps above | TESTED |
+| Rust/WASM regression | `cargo test` 16 passed (re-run this phase); browser WASM cross-check text present | VERIFIED |
+| New Vercel Preview on final commit | Pending final push (see report) | IN PROGRESS |
+
 ## Limitations (honest)
 
 - Stockfish is **not** bundled; the computer opponent is a transparent depth-1–3 material search in TypeScript, labelled as a local heuristic everywhere it appears.

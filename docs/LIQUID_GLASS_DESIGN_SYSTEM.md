@@ -154,6 +154,68 @@ light-theme text), translucent elevated cards on Home/Play/Puzzles,
 glass-framed board with solid squares, Level-2 player bars, danger-tinted
 Resign, pill toggle switch, and a proper blurred modal for promotion.
 
+## Advanced engine (v3) — research-informed interactive layer
+
+Phase 3 research (`docs/liquid-glass/OPEN_SOURCE_RESEARCH.md`,
+`SOURCE_COMPARISON.md`, `LICENSE_AUDIT.md`) evaluated glassy-liquid,
+simple-liquid-glass, liquidGL, and gentpan/liquidglass from source.
+All four are MIT, but none was adopted as a dependency: each would
+replace our component layer or add a persistent GL/canvas cost that
+conflicts with the Android-first performance rules. The techniques
+below are independently implemented equivalents.
+
+### Rendering architecture
+
+- **Primary optical path:** CSS `backdrop-filter` materials (Levels 0–4)
+  plus SVG `feDisplacementMap` backdrop refraction
+  (`GlassRefractionFilter`, canvas-generated radial displacement map)
+  applied only to `.glass-refract` surfaces (floating nav, modals,
+  board frame, lab pucks) and only on the `high` quality tier in
+  Chromium. Other browsers drop the `url()` declaration and keep blur.
+- **No WebGL/WebGPU is used for glass.** This eliminates GL
+  context-loss handling for UI surfaces and avoids a full-screen canvas
+  (the main cost of liquidGL-style renderers on Android).
+- **Quality tiers** (`glassQuality.ts`, applied to
+  `<html data-glass-quality>` before first paint in `main.tsx`):
+  `low` (Save-Data / reduced-motion / ≤2 cores / ≤1 GiB: opaque, no
+  backdrop-filter), `medium` (default: blur only), `high`
+  (≥8 cores + ≥4 GiB: blur + SVG refraction). The tier is shown in
+  Settings → Appearance and can be forced in the Lab.
+
+### Interaction physics
+
+- **Touch illumination** (`useGlassInteraction`): pointer tracking writes
+  `--glass-light-x/y` + `--glass-press`; buttons and interactive surfaces
+  render a localized radial highlight at the touch point (rAF-throttled,
+  pointer-capture based, cleaned up on release).
+- **Press deformation:** subtle scale on press with spring-enter easing
+  (`--spring-enter: cubic-bezier(0.34, 1.45, 0.64, 1)`), disabled under
+  reduced motion.
+- **Morphing:** modals, the Home command dock, and lab menus enter with
+  scale/translate spring animations from their trigger origin
+  (`cx-glass-morph-in` keyframes).
+- **Scroll-aware navigation:** `AppLayout` toggles `.is-scrolled` on the
+  shell after 24px of scroll; floating nav gains elevation/opacity.
+  `.glass-edge-fade-x/y` utilities fade scroll edges (Home tracks, lab).
+- **Drag spring-back** is demonstrated in the Lab (puck springs home on
+  release); gameplay drag-and-drop for pieces is unchanged and never
+  glass-deformed.
+
+### Interactive prototype
+
+`/liquid-glass-lab` (linked from Settings → Appearance) demonstrates all
+of the above over light/dark/colour/textured/animated/board backgrounds,
+with a forced-opaque fallback toggle and tier switcher. Behavioral
+evidence: `docs/liquid-glass/INTERACTION_VERIFICATION.md`.
+Screenshots: `docs/liquid-glass/visual/`.
+
+### Attribution
+
+No third-party source code, shaders, or assets were copied. Upstream
+projects are credited as research references in
+`docs/liquid-glass/OPEN_SOURCE_RESEARCH.md`; adoption requirements are
+recorded in `docs/liquid-glass/LICENSE_AUDIT.md`.
+
 ## Known limitations
 
 - Light theme is token-driven; a few legacy pages still contain hard-coded
