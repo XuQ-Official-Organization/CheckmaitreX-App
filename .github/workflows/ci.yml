@@ -6,7 +6,7 @@ on:
       - main
   push:
     branches:
-      - feat/home-dynamic-welcome
+      - feat/next-generation-chess-frontend
 
 permissions:
   contents: read
@@ -16,10 +16,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Validate content and production build
+  build-and-test:
+    name: TypeScript, application, chess, and glass regression
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -29,8 +29,23 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install JavaScript dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Run content validation, selector tests, TypeScript, and Vite build
+      - name: Run complete Bun test suite
+        run: bun test tests/
+
+      - name: Test Rust chess core
+        run: cargo test --manifest-path crates/chess-core/Cargo.toml
+
+      - name: Test Rust/WASM binding crate on native target
+        run: cargo test --manifest-path crates/chess-wasm/Cargo.toml
+
+      - name: Run content validation, TypeScript, and production build
         run: npm run build
