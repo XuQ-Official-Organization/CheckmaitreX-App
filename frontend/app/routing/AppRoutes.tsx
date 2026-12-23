@@ -1,89 +1,68 @@
-
-import {
-  Navigate,
-  Route,
-  Routes,
-} from 'react-router-dom'
-
+import { lazy } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout'
-// SHARED: ASSISTANT
-import MaitronXPage from '../../shared/features/assistant/frontend/pages/MaitronXPage'
-// HOME
-import HomePage from '../../home/frontend/pages/HomePage'
 
-// PLAY
-import PlayPage from '../../play/frontend/pages/PlayPage'
-import PlayDestinationPage from '../../play/frontend/pages/PlayDestinationPage'
-import PlayComputerPage from '../../play/frontend/pages/PlayComputerPage'
-import PlayFriendPage from '../../play/frontend/pages/PlayFriendPage'
-import SendChallengeLinkPage from '../../play/frontend/pages/SendChallengeLinkPage'
-import PlayCoachPage from '../../play/frontend/pages/PlayCoachPage'
-import PlayTournamentsPage from '../../play/frontend/pages/PlayTournamentsPage'
-import TournamentDetailsPage from '../../play/frontend/pages/TournamentDetailsPage'
-import LocalGamePage from '../../play/frontend/pages/LocalGamePage'
-import ComputerGamePage from '../../play/frontend/pages/ComputerGamePage'
-import AnalysisPage from '../../play/frontend/pages/AnalysisPage'
-import OpeningsPage from '../../play/frontend/pages/OpeningsPage'
-import GameHistoryPage from '../../play/frontend/pages/GameHistoryPage'
-import LeaderboardPage from '../../play/frontend/pages/LeaderboardPage'
-import LiquidGlassLabPage from '../../play/frontend/pages/LiquidGlassLabPage'
+// Route-level lazy imports keep the initial mobile shell smaller.
+const MaitronXPage = lazy(() => import('../../shared/features/assistant/frontend/pages/MaitronXPage'))
+const HomePage = lazy(() => import('../../home/frontend/pages/HomePage'))
 
-// PUZZLES
-import PuzzlesPage from '../../puzzles/frontend/pages/PuzzlesPage'
-import PuzzleDestinationPage from '../../puzzles/frontend/pages/PuzzleDestinationPage'
-import PlayPuzzlesPage from '../../puzzles/frontend/pages/PlayPuzzlesPage'
-import PuzzleLevelPage from '../../puzzles/frontend/pages/PuzzleLevelPage'
-import PuzzleThemesPage from '../../puzzles/frontend/pages/PuzzleThemesPage'
-import PuzzleThemeCategoryPage from '../../puzzles/frontend/pages/PuzzleThemeCategoryPage'
-import PuzzleThemeDetailPage from '../../puzzles/frontend/pages/PuzzleThemeDetailPage'
-import PuzzleThemeSetPage from '../../puzzles/frontend/pages/PuzzleThemeSetPage'
-import PuzzleXStreakPage from '../../puzzles/frontend/pages/PuzzleXStreakPage'
-import PuzzleStormPage from '../../puzzles/frontend/pages/PuzzleStormPage'
-import PuzzleRushPage from '../../puzzles/frontend/pages/PuzzleRushPage'
-import PuzzleBattlePage from '../../puzzles/frontend/pages/PuzzleBattlePage'
-import PuzzleTurboPage from '../../puzzles/frontend/pages/PuzzleTurboPage'
-import PuzzleDashboardPage from '../../puzzles/frontend/pages/PuzzleDashboardPage'
-import PuzzleHistoryPage from '../../puzzles/frontend/pages/PuzzleHistoryPage'
+const PlayPage = lazy(() => import('../../play/frontend/pages/PlayPage'))
+const PlayDestinationPage = lazy(() => import('../../play/frontend/pages/PlayDestinationPage'))
+const PlayComputerPage = lazy(() => import('../../play/frontend/pages/PlayComputerPage'))
+const PlayFriendPage = lazy(() => import('../../play/frontend/pages/PlayFriendPage'))
+const SendChallengeLinkPage = lazy(() => import('../../play/frontend/pages/SendChallengeLinkPage'))
+const PlayCoachPage = lazy(() => import('../../play/frontend/pages/PlayCoachPage'))
+const PlayTournamentsPage = lazy(() => import('../../play/frontend/pages/PlayTournamentsPage'))
+const TournamentDetailsPage = lazy(() => import('../../play/frontend/pages/TournamentDetailsPage'))
+const LocalGamePage = lazy(() => import('../../play/frontend/pages/LocalGamePage'))
+const ComputerGamePage = lazy(() => import('../../play/frontend/pages/ComputerGamePage'))
+const AnalysisPage = lazy(() => import('../../play/frontend/pages/AnalysisPage'))
+const OpeningsPage = lazy(() => import('../../play/frontend/pages/OpeningsPage'))
+const GameHistoryPage = lazy(() => import('../../play/frontend/pages/GameHistoryPage'))
+const LeaderboardPage = lazy(() => import('../../play/frontend/pages/LeaderboardPage'))
+const LiquidGlassLabPage = lazy(() => import('../../play/frontend/pages/LiquidGlassLabPage'))
 
-// LEARN
-import LearnPage from '../../learn/frontend/pages/LearnPage'
+const PuzzlesPage = lazy(() => import('../../puzzles/frontend/pages/PuzzlesPage'))
+const PuzzleDestinationPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleDestinationPage'))
+const PlayPuzzlesPage = lazy(() => import('../../puzzles/frontend/pages/PlayPuzzlesPage'))
+const PuzzleLevelPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleLevelPage'))
+const PuzzleThemesPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemesPage'))
+const PuzzleThemeCategoryPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeCategoryPage'))
+const PuzzleThemeDetailPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeDetailPage'))
+const PuzzleThemeSetPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeSetPage'))
+const PuzzleXStreakPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleXStreakPage'))
+const PuzzleStormPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleStormPage'))
+const PuzzleRushPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleRushPage'))
+const PuzzleBattlePage = lazy(() => import('../../puzzles/frontend/pages/PuzzleBattlePage'))
+const PuzzleTurboPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleTurboPage'))
+const PuzzleDashboardPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleDashboardPage'))
+const PuzzleHistoryPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleHistoryPage'))
 
-// WATCH
-import WatchPage from '../../watch/frontend/pages/WatchPage'
+const LearnPage = lazy(() => import('../../learn/frontend/pages/LearnPage'))
+const WatchPage = lazy(() => import('../../watch/frontend/pages/WatchPage'))
 
-// MORE
-import MorePage from '../../more/frontend/pages/MorePage'
-// SETTINGS
-import SettingsPage from '../../more/frontend/pages/SettingsPage'
-import AccountSettingsPage from '../../more/frontend/pages/AccountSettingsPage'
-import LegalCenterPage from '../../more/frontend/pages/LegalCenterPage'
-// SHARED: PROFILE
-import ProfilePage, {
-  ProfileRatingsPage,
-  ProfileGamesPage,
-  ProfileFriendsPage,
-  ProfileAchievementsPage,
-} from '../../shared/features/profile/frontend/pages/ProfilePage'
+const MorePage = lazy(() => import('../../more/frontend/pages/MorePage'))
+const SettingsPage = lazy(() => import('../../more/frontend/pages/SettingsPage'))
+const AccountSettingsPage = lazy(() => import('../../more/frontend/pages/AccountSettingsPage'))
+const LegalCenterPage = lazy(() => import('../../more/frontend/pages/LegalCenterPage'))
 
-import EditProfilePage from '../../shared/features/profile/frontend/pages/EditProfilePage'
-import TitleApplicationPage from '../../shared/features/profile/frontend/pages/TitleApplicationPage'
+const ProfileModule = () => import('../../shared/features/profile/frontend/pages/ProfilePage')
+const ProfilePage = lazy(() => ProfileModule().then((module) => ({ default: module.default })))
+const ProfileRatingsPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileRatingsPage })))
+const ProfileGamesPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileGamesPage })))
+const ProfileFriendsPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileFriendsPage })))
+const ProfileAchievementsPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileAchievementsPage })))
+const EditProfilePage = lazy(() => import('../../shared/features/profile/frontend/pages/EditProfilePage'))
+const TitleApplicationPage = lazy(() => import('../../shared/features/profile/frontend/pages/TitleApplicationPage'))
+const ProfileSelectionModule = () => import('../../shared/features/profile/frontend/pages/ProfileSelectionPages')
+const FlairSelectionPage = lazy(() => ProfileSelectionModule().then((module) => ({ default: module.FlairSelectionPage })))
+const CountrySelectionPage = lazy(() => ProfileSelectionModule().then((module) => ({ default: module.CountrySelectionPage })))
+const ProfileAvatarSelectionPage = lazy(() => import('../../shared/features/profile/frontend/pages/ProfileAvatarSelectionPage'))
+const ProfileCoverSelectionPage = lazy(() => import('../../shared/features/profile/frontend/pages/ProfileCoverSelectionPage'))
 
-import {
-  FlairSelectionPage,
-  CountrySelectionPage,
-} from '../../shared/features/profile/frontend/pages/ProfileSelectionPages'
-
-import ProfileAvatarSelectionPage from '../../shared/features/profile/frontend/pages/ProfileAvatarSelectionPage'
-import ProfileCoverSelectionPage from '../../shared/features/profile/frontend/pages/ProfileCoverSelectionPage'
-
-// SHARED: NOTIFICATIONS
-import NotificationsPage from '../../shared/features/notifications/frontend/pages/NotificationsPage'
-
-// SHARED: STREAK
-import StreakPage from '../../shared/features/streak/frontend/pages/StreakPage'
-
-// SHARED: SEARCH
-import SearchPage from '../../shared/features/search/frontend/pages/SearchPage'
+const NotificationsPage = lazy(() => import('../../shared/features/notifications/frontend/pages/NotificationsPage'))
+const StreakPage = lazy(() => import('../../shared/features/streak/frontend/pages/StreakPage'))
+const SearchPage = lazy(() => import('../../shared/features/search/frontend/pages/SearchPage'))
 
 function AppRoutes() {
   return (
