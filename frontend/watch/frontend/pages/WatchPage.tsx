@@ -14,6 +14,7 @@ import type {
   WatchCategory,
   WatchItem,
 } from '../types/watch'
+import { repository } from '../../../shared/data/repository'
 import '../styles/WatchPage.css'
 
 const series: WatchSeries[] = [
@@ -44,7 +45,9 @@ function WatchPage() {
   const [activeCategory, setActiveCategory] =
     useState<WatchCategory>('All')
   const [searchQuery, setSearchQuery] = useState('')
-  const [savedVideos, setSavedVideos] = useState<number[]>([])
+  const [savedVideos, setSavedVideos] = useState<number[]>(() =>
+    repository().watchLater(),
+  )
   const [showWatchLater, setShowWatchLater] = useState(false)
   const [selectedVideo, setSelectedVideo] =
     useState<WatchItem | null>(null)
@@ -74,11 +77,11 @@ function WatchPage() {
   const featuredVideo = videos.find((video) => video.featured)
 
   const toggleSaved = (id: number) => {
-    setSavedVideos((current) =>
-      current.includes(id)
-        ? current.filter((savedId) => savedId !== id)
-        : [...current, id],
-    )
+    const next = savedVideos.includes(id)
+      ? savedVideos.filter((savedId) => savedId !== id)
+      : [...savedVideos, id]
+    setSavedVideos(next)
+    repository().saveWatchLater(next)
   }
 
   const openVideo = (video: WatchItem) => {
@@ -138,6 +141,9 @@ function WatchPage() {
             Events, stories, announcements, and moments from the
             chess community.
           </p>
+          <span className="glass-badge" data-tone="gold">
+            SAMPLE CONTENT — NO VIDEO FILES ATTACHED
+          </span>
         </div>
 
         <div className="cx-watch-header-actions">

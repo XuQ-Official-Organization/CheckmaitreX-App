@@ -38,6 +38,8 @@ import { AchievementsPanel } from '../components/panels/AchievementsPanel'
 import { MasterclassPanel } from '../components/panels/MasterclassPanel'
 import { LearningPathPanel } from '../components/panels/LearningPathPanel'
 import { PlaceholderPanel } from '../components/panels/PlaceholderPanel'
+import { DownloadsPanel } from '../components/panels/DownloadsPanel'
+import { WatchLaterPanel } from '../components/panels/WatchLaterPanel'
 
 import '../styles/LearnPage.css'
 
@@ -539,14 +541,18 @@ function PanelContent({
 }) {
   switch (panel) {
     case 'library':
-    case 'downloads':
-    case 'later':
       return (
         <LibraryPanel
           panel={panel}
           filteredCourses={filteredCourses}
         />
       )
+
+    case 'downloads':
+      return <DownloadsPanel />
+
+    case 'later':
+      return <WatchLaterPanel />
 
     case 'dashboard':
       return <DashboardPanel />

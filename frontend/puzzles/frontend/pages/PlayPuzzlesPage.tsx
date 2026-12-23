@@ -17,37 +17,20 @@ import {
   legalMovesFrom,
   tryApplyMove,
 } from '../../../shared/chess/engine'
+import {
+  repository,
+  type PuzzleProgress,
+} from '../../../shared/data/repository'
 import '../styles/PlayPuzzlesPage.css'
 
-const PROGRESS_STORAGE_KEY = 'cx-puzzle-progress-v1'
-
-type Progress = {
-  solvedIds: string[]
-  wrongAttempts: number
-  correctAttempts: number
-}
+type Progress = PuzzleProgress
 
 function loadProgress(): Progress {
-  try {
-    const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY)
-    if (!raw) return { solvedIds: [], wrongAttempts: 0, correctAttempts: 0 }
-    const parsed = JSON.parse(raw) as Progress
-    return {
-      solvedIds: Array.isArray(parsed.solvedIds) ? parsed.solvedIds : [],
-      wrongAttempts: Number(parsed.wrongAttempts ?? 0),
-      correctAttempts: Number(parsed.correctAttempts ?? 0),
-    }
-  } catch {
-    return { solvedIds: [], wrongAttempts: 0, correctAttempts: 0 }
-  }
+  return repository().puzzleProgress()
 }
 
 function saveProgress(progress: Progress) {
-  try {
-    window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(progress))
-  } catch {
-    // Progress persistence is best-effort.
-  }
+  repository().savePuzzleProgress(progress)
 }
 
 function normalizeSan(san: string): string {

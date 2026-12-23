@@ -39,6 +39,10 @@ import GlassIconButton from '../../../shared/components/glass/GlassIconButton'
 import GlassModal from '../../../shared/components/glass/GlassModal'
 import GlassPlayerCard from '../../../shared/components/glass/GlassPlayerCard'
 import GlassToggle from '../../../shared/components/glass/GlassToggle'
+import {
+  repository,
+  type StoredGame,
+} from '../../../shared/data/repository'
 import '../styles/ChessGame.css'
 
 export type GameMode = 'local' | 'computer' | 'analysis'
@@ -78,7 +82,6 @@ const TIME_CONTROLS: TimeControl[] = [
   ),
 ]
 
-const HISTORY_STORAGE_KEY = 'cx-game-history-v1'
 const GLYPHS: Record<Color, Record<PieceSymbol, string>> = {
   w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
   b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' },
@@ -96,28 +99,10 @@ function formatClock(ms: number): string {
   return `${minutes}:${String(seconds).padStart(2, '0')}`
 }
 
-type StoredGame = {
-  id: string
-  playedAt: string
-  mode: GameMode
-  result: string
-  reason: string
-  pgn: string
-  fen: string
-}
-
 function appendStoredGame(record: StoredGame) {
-  try {
-    const raw = window.localStorage.getItem(HISTORY_STORAGE_KEY)
-    const existing: StoredGame[] = raw ? (JSON.parse(raw) as StoredGame[]) : []
-    existing.unshift(record)
-    window.localStorage.setItem(
-      HISTORY_STORAGE_KEY,
-      JSON.stringify(existing.slice(0, 50)),
-    )
-  } catch {
-    // Local history is best-effort; gameplay does not depend on storage.
-  }
+  // Persistence goes through the shared versioned repository (same
+  // storage key as earlier builds, so existing games are preserved).
+  repository().saveGame(record)
 }
 
 function ChessGame({
@@ -420,6 +405,18 @@ function ChessGame({
     bump()
   }
 
+  function suggestMove() {
+    const move = chooseComputerMove(liveGame.fen(), 3)
+    if (!move) {
+      setMessage('No legal move to suggest in this position.')
+      return
+    }
+    setSelected(move.from)
+    setMessage(
+      `Heuristic suggestion: ${move.san} (material search, depth 3 — not an engine evaluation).`,
+    )
+  }
+
   function offerDraw() {
     if (isOver) return
     if (mode === 'computer') {
@@ -614,6 +611,11 @@ function ChessGame({
             <GlassButton onClick={offerDraw} disabled={isOver || drawOfferedBy !== null}>
               <Scale size={16} /> Offer draw
             </GlassButton>
+            {mode === 'analysis' && (
+              <GlassButton onClick={suggestMove} disabled={isOver}>
+                Suggest move (heuristic)
+              </GlassButton>
+            )}
           </section>
 
           {drawOfferedBy !== null && !isOver && (

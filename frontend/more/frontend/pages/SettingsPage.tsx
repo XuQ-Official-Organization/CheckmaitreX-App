@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Accessibility,
@@ -13,7 +13,9 @@ import {
   Trash2,
   UserRound,
 } from 'lucide-react'
+import { Download, Upload } from 'lucide-react'
 import GlassButton from '../../../shared/components/glass/GlassButton'
+import { repository } from '../../../shared/data/repository'
 import GlassToggle from '../../../shared/components/glass/GlassToggle'
 import '../styles/SettingsPage.css'
 
@@ -102,21 +104,47 @@ function SettingsPage() {
     setFeedback(enabled ? 'Reduced motion on.' : 'Full motion on.')
   }
 
+  const importInputRef = useRef<HTMLInputElement>(null)
+
+  const exportData = () => {
+    const blob = new Blob(
+      [JSON.stringify(repository().exportAll(), null, 2)],
+      { type: 'application/json' },
+    )
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = 'checkmaitrex-data.json'
+    anchor.click()
+    URL.revokeObjectURL(url)
+    setFeedback('Exported local games, progress, and preferences as JSON.')
+  }
+
+  const importData = async (file: File | undefined) => {
+    if (!file) return
+    try {
+      const parsed = JSON.parse(await file.text()) as unknown
+      const result = repository().importAll(parsed)
+      setFeedback(
+        `Imported ${result.games} game(s) and ${result.watchLater} Watch Later item(s). Reload pages to see them.`,
+      )
+    } catch (error) {
+      setFeedback(
+        `Import failed: ${error instanceof Error ? error.message : 'invalid file'}`,
+      )
+    }
+  }
+
   const clearLocalData = () => {
     if (
       !window.confirm(
-        'Delete locally saved games and puzzle progress from this browser?',
+        'Delete locally saved games, puzzle progress, and Watch Later from this browser?',
       )
     ) {
       return
     }
-    try {
-      window.localStorage.removeItem('cx-game-history-v1')
-      window.localStorage.removeItem('cx-puzzle-progress-v1')
-      setFeedback('Local games and puzzle progress cleared.')
-    } catch {
-      setFeedback('Could not clear local data in this browser.')
-    }
+    repository().clearUserData()
+    setFeedback('Local games, progress, and Watch Later cleared.')
   }
 
   const toggleSection = (title: string) =>
@@ -292,9 +320,30 @@ function SettingsPage() {
                         preferences only in this browser. There is no account
                         sync in this frontend build.
                       </p>
-                      <GlassButton variant="danger" onClick={clearLocalData}>
-                        <Trash2 size={15} /> Clear local games &amp; progress
-                      </GlassButton>
+                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                        <GlassButton onClick={exportData}>
+                          <Download size={15} /> Export my data (JSON)
+                        </GlassButton>
+                        <GlassButton
+                          onClick={() => importInputRef.current?.click()}
+                        >
+                          <Upload size={15} /> Import data file
+                        </GlassButton>
+                        <GlassButton variant="danger" onClick={clearLocalData}>
+                          <Trash2 size={15} /> Clear local data
+                        </GlassButton>
+                      </div>
+                      <input
+                        ref={importInputRef}
+                        type="file"
+                        accept="application/json,.json"
+                        hidden
+                        aria-label="Import CheckmaîtréX data JSON"
+                        onChange={(event) => {
+                          void importData(event.target.files?.[0])
+                          event.target.value = ''
+                        }}
+                      />
                     </div>
                   )}
               </div>

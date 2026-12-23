@@ -1,29 +1,14 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Download, Play, Trash2 } from 'lucide-react'
+import {
+  repository,
+  type StoredGame,
+} from '../../../shared/data/repository'
 import '../styles/OpeningsPage.css'
 
-type StoredGame = {
-  id: string
-  playedAt: string
-  mode: string
-  result: string
-  reason: string
-  pgn: string
-  fen: string
-}
-
-const STORAGE_KEY = 'cx-game-history-v1'
-
 function loadGames(): StoredGame[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return []
-    const parsed = JSON.parse(raw) as unknown
-    return Array.isArray(parsed) ? (parsed as StoredGame[]) : []
-  } catch {
-    return []
-  }
+  return repository().games()
 }
 
 function movesPreview(pgn: string): string {
@@ -36,11 +21,7 @@ function GameHistoryPage() {
 
   const persist = (next: StoredGame[]) => {
     setGames(next)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-    } catch {
-      // Storage unavailable; list already updated in memory.
-    }
+    repository().replaceGames(next)
   }
 
   const removeGame = (id: string) => {
