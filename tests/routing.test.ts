@@ -44,4 +44,14 @@ describe('route-level code splitting', () => {
     expect(layout).toContain('<Outlet />')
     expect(layout).toContain('aria-live="polite"')
   })
+
+  test('large Home Chess Corner libraries are loaded after the Home route mounts', () => {
+    const home = readFileSync(
+      new URL('../frontend/home/frontend/pages/HomePage.tsx', import.meta.url),
+      'utf8',
+    )
+    expect(home).toContain("import('../lib/chessCornerContent')")
+    expect(home).not.toContain("import { getDailyChessCornerContent }")
+    expect(home).toContain('Loading today’s chess fact')
+  })
 })
