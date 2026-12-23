@@ -5,6 +5,7 @@ import * as THREE from 'three'
 
 import App from './App'
 import ErrorBoundary from './ErrorBoundary'
+import { applyGlassQuality } from '../shared/components/glass/glassQuality'
 import checkmaitrexLogo from '../shared/assets/logos/CheckmaitreX-App-Logo.png'
 
 import '../shared/styles/global.css'
@@ -489,6 +490,9 @@ try {
 } catch {
   document.documentElement.dataset.theme = 'dark'
 }
+
+// Device-capability glass quality tier (low/medium/high) for <html>.
+applyGlassQuality()
 
 // Startup application
 

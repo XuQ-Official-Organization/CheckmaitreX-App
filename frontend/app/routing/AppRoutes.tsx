@@ -26,6 +26,7 @@ import AnalysisPage from '../../play/frontend/pages/AnalysisPage'
 import OpeningsPage from '../../play/frontend/pages/OpeningsPage'
 import GameHistoryPage from '../../play/frontend/pages/GameHistoryPage'
 import LeaderboardPage from '../../play/frontend/pages/LeaderboardPage'
+import LiquidGlassLabPage from '../../play/frontend/pages/LiquidGlassLabPage'
 
 // PUZZLES
 import PuzzlesPage from '../../puzzles/frontend/pages/PuzzlesPage'
@@ -197,6 +198,8 @@ function AppRoutes() {
         <Route path="history" element={<GameHistoryPage />} />
 
         <Route path="leaderboard" element={<LeaderboardPage />} />
+
+        <Route path="liquid-glass-lab" element={<LiquidGlassLabPage />} />
 
         <Route
           path="play/friend"

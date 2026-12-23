@@ -241,6 +241,9 @@ function SettingsPage() {
                           <option value="system">System preference</option>
                         </select>
                       </label>
+                      <GlassButton onClick={() => navigate('/liquid-glass-lab')}>
+                        Open the Liquid Glass lab
+                      </GlassButton>
                       <label style={{ display: 'grid', gap: 6 }}>
                         <span>Chessboard theme</span>
                         <select

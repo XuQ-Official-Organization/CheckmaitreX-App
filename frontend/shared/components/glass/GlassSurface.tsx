@@ -1,4 +1,5 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
+import type { CSSProperties, HTMLAttributes, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
+import { useGlassInteraction } from './useGlassInteraction'
 
 export type GlassLevel = 0 | 1 | 2 | 3 | 4
 
@@ -19,8 +20,14 @@ function GlassSurface({
   className = '',
   children,
   style,
+  onPointerDown,
+  onPointerMove,
+  onPointerUp,
+  onPointerCancel,
+  onPointerLeave,
   ...rest
 }: Props) {
+  const glass = useGlassInteraction<HTMLDivElement>()
   const levelClass = level === 0 ? '' : `glass-level-${level}`
   const classes = [
     level === 0 ? '' : 'glass-surface',
@@ -31,8 +38,25 @@ function GlassSurface({
     .filter(Boolean)
     .join(' ')
 
+  const chain =
+    (glassHandler: (e: ReactPointerEvent<HTMLDivElement>) => void, userHandler?: typeof glassHandler) =>
+    (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (interactive) glassHandler(event)
+      userHandler?.(event)
+    }
+
   return (
-    <div className={classes} style={style} {...rest}>
+    <div
+      ref={glass.ref}
+      className={classes}
+      style={style}
+      onPointerDown={chain(glass.handlers.onPointerDown, onPointerDown)}
+      onPointerMove={chain(glass.handlers.onPointerMove, onPointerMove)}
+      onPointerUp={chain(glass.handlers.onPointerUp, onPointerUp)}
+      onPointerCancel={chain(glass.handlers.onPointerCancel, onPointerCancel)}
+      onPointerLeave={chain(glass.handlers.onPointerLeave, onPointerLeave)}
+      {...rest}
+    >
       {children}
     </div>
   )

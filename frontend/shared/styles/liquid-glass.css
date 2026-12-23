@@ -62,6 +62,11 @@
   --glass-radius: 18px;
   --glass-radius-sm: 12px;
   --glass-radius-pill: 999px;
+
+  /* Spring-like motion curves (interruptible, overshoot on enter). */
+  --spring-enter: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --spring-exit: cubic-bezier(0.55, 0, 0.68, 0.19);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root[data-theme='light'] {
@@ -333,13 +338,20 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--glass-radius-pill);
   color: var(--color-text-primary);
-  background: var(--glass-bg-soft);
+  /* Touch-origin illumination driven by useGlassInteraction. */
+  background:
+    radial-gradient(
+      140px circle at var(--glass-light-x, 50%) var(--glass-light-y, 50%),
+      rgba(255, 255, 255, calc(var(--glass-press, 0) * 0.3)),
+      transparent 70%
+    ),
+    var(--glass-bg-soft);
   box-shadow: inset 0 1px 0 var(--glass-edge-light);
   font: inherit;
   font-size: 13px;
   font-weight: 650;
   cursor: pointer;
-  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+  transition: transform 180ms var(--spring-enter), border-color 140ms ease, background 140ms ease;
 }
 
 .glass-button:hover:not(:disabled) {
@@ -671,4 +683,177 @@
   .glass-panel::before {
     display: none;
   }
+}
+
+/* =====================================================
+   10. TOUCH ILLUMINATION & PRESS DEFORMATION
+   --glass-light-x/y and --glass-press are set by
+   useGlassInteraction from the live pointer position.
+   ===================================================== */
+
+.glass-interactive::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    190px circle at var(--glass-light-x, 50%) var(--glass-light-y, 50%),
+    rgba(255, 255, 255, calc(var(--glass-press, 0) * 0.22)),
+    transparent 70%
+  );
+}
+
+.glass-interactive:active {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-button:active,
+  .glass-icon-button:active,
+  .glass-interactive:active {
+    transform: none;
+  }
+}
+
+:root[data-motion='reduced'] .glass-button:active,
+:root[data-motion='reduced'] .glass-interactive:active {
+  transform: none;
+}
+
+/* =====================================================
+   11. REFRACTION & QUALITY TIERS
+   High quality: Chromium/Android SVG backdrop displacement
+   + blur. Medium: blur only. Low: opaque, no backdrop work.
+   Tiers are set on <html data-glass-quality> by
+   glassQuality.ts from real device capability signals.
+   ===================================================== */
+
+:root[data-glass-quality='high'] .glass-refract {
+  backdrop-filter: blur(16px) saturate(1.5) url(#cx-glass-refraction);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+}
+
+:root[data-glass-quality='medium'] .glass-refract {
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+}
+
+:root[data-glass-quality='low'] .glass-surface,
+:root[data-glass-quality='low'] .glass-panel,
+:root[data-glass-quality='low'] .glass-card,
+:root[data-glass-quality='low'] .glass-floating,
+:root[data-glass-quality='low'] .glass-modal,
+:root[data-glass-quality='low'] .glass-nav {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--glass-bg-strong);
+}
+
+/* =====================================================
+   12. SCROLL-AWARE NAVIGATION & EDGE FADE
+   .app-shell.is-scrolled is toggled by AppLayout's
+   passive scroll listener.
+   ===================================================== */
+
+.app-shell.is-scrolled .glass-nav {
+  box-shadow: 16px 0 40px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 var(--glass-edge-light);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .app-shell.is-scrolled .glass-nav {
+    background: linear-gradient(
+        180deg,
+        var(--glass-highlight),
+        transparent 30%
+      ),
+      rgba(22, 22, 27, 0.84);
+  }
+
+  :root[data-theme='light'] .app-shell.is-scrolled .glass-nav {
+    background: linear-gradient(
+        180deg,
+        var(--glass-highlight),
+        transparent 30%
+      ),
+      rgba(255, 255, 255, 0.88);
+  }
+}
+
+.glass-edge-fade-x {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 24px,
+    #000 calc(100% - 24px),
+    transparent
+  );
+}
+
+.glass-edge-fade-y {
+  mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent
+  );
+}
+
+/* =====================================================
+   13. MORPHING ENTRY (menus, popovers, modals)
+   Spring-eased scale/translate from the element origin.
+   ===================================================== */
+
+@keyframes cx-glass-morph-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cx-glass-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.glass-modal-surface {
+  animation: cx-glass-morph-in 380ms var(--spring-enter) both;
+  transform-origin: center;
+}
+
+.glass-modal-backdrop {
+  animation: cx-glass-fade-in 220ms ease-out both;
+}
+
+.glass-morph-in {
+  animation: cx-glass-morph-in 360ms var(--spring-enter) both;
+  transform-origin: top left;
+}
+
+.glass-morph-in--br {
+  transform-origin: bottom right;
 }
