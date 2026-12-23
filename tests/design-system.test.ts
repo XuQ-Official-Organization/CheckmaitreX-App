@@ -45,6 +45,7 @@ describe('Liquid Glass components', () => {
     )
     expect(open).toContain('role="dialog"')
     expect(open).toContain('aria-label="Test dialog"')
+    expect(open).toContain('tabindex="-1"')
     expect(open).toContain('inside')
 
     const closed = renderToStaticMarkup(
