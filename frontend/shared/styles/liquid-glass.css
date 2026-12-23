@@ -47,9 +47,9 @@
   --board-check: #e11d2e;
 
   /* Legacy glass tokens (kept for existing pages). */
-  --glass-bg: rgba(24, 24, 29, 0.72);
-  --glass-bg-strong: rgba(22, 22, 27, 0.88);
-  --glass-bg-elevated: rgba(32, 32, 39, 0.82);
+  --glass-bg: rgba(24, 24, 29, 0.62);
+  --glass-bg-strong: rgba(22, 22, 27, 0.8);
+  --glass-bg-elevated: rgba(32, 32, 39, 0.74);
   --glass-bg-soft: rgba(255, 255, 255, 0.045);
   --glass-border: rgba(240, 212, 138, 0.16);
   --glass-border-strong: rgba(240, 212, 138, 0.38);
@@ -82,9 +82,9 @@
   --color-text-secondary: #34343c;
   --color-accent-active: rgba(146, 110, 38, 0.16);
 
-  --glass-bg: rgba(255, 255, 255, 0.66);
-  --glass-bg-strong: rgba(255, 255, 255, 0.88);
-  --glass-bg-elevated: rgba(255, 255, 255, 0.8);
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.66);
   --glass-bg-soft: rgba(23, 23, 28, 0.045);
   --glass-border: rgba(146, 110, 38, 0.22);
   --glass-border-strong: rgba(146, 110, 38, 0.45);
@@ -102,18 +102,23 @@
 ------------------------- */
 
 .app-shell {
+  /* Smoked-graphite aurora: saturated enough to refract through glass. */
   background:
-    radial-gradient(920px 520px at 12% -12%, rgba(217, 180, 91, 0.15), transparent 56%),
-    radial-gradient(840px 620px at 108% 112%, rgba(143, 24, 35, 0.13), transparent 56%),
-    radial-gradient(700px 420px at 62% 108%, rgba(120, 130, 160, 0.07), transparent 60%),
-    var(--color-bg-primary);
+    radial-gradient(980px 560px at 10% -12%, rgba(230, 178, 80, 0.34), transparent 58%),
+    radial-gradient(860px 640px at 108% 8%, rgba(96, 84, 196, 0.3), transparent 58%),
+    radial-gradient(760px 560px at 88% 112%, rgba(20, 130, 140, 0.26), transparent 60%),
+    radial-gradient(700px 480px at 18% 108%, rgba(143, 24, 35, 0.2), transparent 60%),
+    #0a0a10;
 }
 
 :root[data-theme='light'] .app-shell {
+  /* Pearl aurora: peach / lavender / mint / sky mesh on pearl white. */
   background:
-    radial-gradient(920px 520px at 12% -12%, rgba(217, 180, 91, 0.2), transparent 56%),
-    radial-gradient(840px 620px at 108% 112%, rgba(143, 24, 35, 0.1), transparent 56%),
-    var(--color-bg-primary);
+    radial-gradient(900px 540px at 12% -10%, rgba(246, 196, 120, 0.55), transparent 58%),
+    radial-gradient(880px 600px at 95% 4%, rgba(178, 168, 245, 0.5), transparent 58%),
+    radial-gradient(820px 620px at 78% 108%, rgba(140, 216, 190, 0.45), transparent 60%),
+    radial-gradient(760px 520px at 4% 96%, rgba(150, 190, 245, 0.42), transparent 60%),
+    #f4f2f8;
 }
 
 .app-main {
@@ -856,4 +861,115 @@
 
 .glass-morph-in--br {
   transform-origin: bottom right;
+}
+
+/* =====================================================
+   14. FLOATING SHELL (v3 visible transformation)
+   Detached glass rail + floating tab pill over the
+   aurora atmosphere. Parent-scoped selectors beat the
+   legacy sidebar rules regardless of bundle order.
+   ===================================================== */
+
+@media (min-width: 1051px) {
+  .sidebar.desktop-sidebar {
+    left: 14px;
+    top: 14px;
+    height: calc(100dvh - 28px);
+    width: 262px;
+    border-radius: 26px;
+    border: 1px solid var(--glass-border-strong);
+  }
+
+  .app-shell .app-main {
+    margin-left: 290px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .sidebar.desktop-sidebar {
+    left: 12px;
+    top: 12px;
+    height: calc(100dvh - 24px);
+    width: 213px;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border-strong);
+  }
+
+  .app-shell .app-main {
+    margin-left: 237px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 760px) {
+  .sidebar.desktop-sidebar {
+    left: 10px;
+    top: 10px;
+    height: calc(100dvh - 20px);
+    width: 64px;
+    border-radius: 22px;
+    border: 1px solid var(--glass-border-strong);
+  }
+
+  .app-shell .app-main {
+    margin-left: 84px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mobile-bottom-nav.glass-nav {
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: auto;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border-strong);
+    overflow: hidden;
+  }
+
+  .app-shell .app-main {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Home root lets the aurora through (was flat var(--cx-bg)). */
+.app-shell .cx-home {
+  background: transparent;
+}
+
+/* Learn/Watch become floating smoked-glass sheets over the aurora.
+   Their inner content was designed for dark surfaces and keeps
+   light text; the sheet edge + radius make the transformation
+   visible without rewriting every inner rule. */
+.app-shell .learn-page {
+  margin: 14px;
+  min-height: calc(100dvh - 28px);
+  border-radius: 28px;
+  border: 1px solid var(--glass-border-strong);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), transparent 42%),
+    rgba(13, 13, 17, 0.86);
+  box-shadow: var(--glass-shadow-floating);
+  overflow: hidden;
+}
+
+.app-shell .cx-watch-page {
+  margin: 14px;
+  min-height: calc(100dvh - 28px);
+  border-radius: 28px;
+  border: 1px solid var(--glass-border-strong);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), transparent 42%),
+    rgba(13, 13, 17, 0.86);
+  box-shadow: var(--glass-shadow-floating);
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .app-shell .learn-page,
+  .app-shell .cx-watch-page {
+    margin: 10px;
+    min-height: calc(100dvh - 20px);
+    border-radius: 24px;
+  }
 }

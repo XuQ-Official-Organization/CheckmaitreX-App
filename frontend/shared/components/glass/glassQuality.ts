@@ -10,8 +10,9 @@ export type GlassQualitySignals = {
 /**
  * Device → glass quality tier. Pure and testable: callers inject signals.
  *
- * Android-first policy: unknown devices default to `medium` (blur, no
- * displacement). `high` (with SVG refraction) requires strong hints.
+ * Android-first policy: modern phones (≥4 cores — virtually all current
+ * Android devices) get `high` (SVG refraction) unless memory is very low.
+ * Unknown-signal devices default to `medium` (blur, no displacement).
  * Save-Data and reduced-motion always force `low` (near-opaque surfaces,
  * no backdrop-filter, no deformation animation).
  */
@@ -22,7 +23,7 @@ export function detectGlassQuality(signals: GlassQualitySignals): GlassQuality {
   if ((cores !== undefined && cores <= 2) || (memory !== undefined && memory <= 1)) {
     return 'low'
   }
-  if (cores !== undefined && cores >= 8 && memory !== undefined && memory >= 4) {
+  if (cores !== undefined && cores >= 4 && (memory === undefined || memory >= 3)) {
     return 'high'
   }
   return 'medium'

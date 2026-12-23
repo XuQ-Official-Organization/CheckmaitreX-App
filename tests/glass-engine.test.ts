@@ -22,8 +22,13 @@ describe('glass quality tiers', () => {
     expect(
       detectGlassQuality({ hardwareConcurrency: 8, deviceMemory: 6 }),
     ).toBe('high')
+    // Modern Android phones (8 cores / 8 GiB class, incl. memory-unknown
+    // Chromium builds) must reach the refraction tier.
+    expect(detectGlassQuality({ hardwareConcurrency: 4 })).toBe('high')
     expect(detectGlassQuality({})).toBe('medium')
-    expect(detectGlassQuality({ hardwareConcurrency: 4 })).toBe('medium')
+    expect(
+      detectGlassQuality({ hardwareConcurrency: 4, deviceMemory: 2 }),
+    ).toBe('medium')
   })
 })
 
