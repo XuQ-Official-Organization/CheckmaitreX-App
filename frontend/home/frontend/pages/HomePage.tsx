@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
-import { getDailyChessCornerContent } from '../lib/chessCornerContent'
+type DailyChessCornerContent = ReturnType<typeof import('../lib/chessCornerContent').getDailyChessCornerContent'>
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
 import '../styles/HomePage.css'
 import {
@@ -247,7 +247,24 @@ function RatingIcon({ name }: { name: string }) {
   const [chessCornerIndex, setChessCornerIndex] = useState(0)
   const [isCommandDockOpen, setIsCommandDockOpen] = useState(false)
   const [currentTime, setCurrentTime] = useState(() => new Date())
-  const chessCornerContent = getDailyChessCornerContent(currentTime)
+  const [chessCornerContent, setChessCornerContent] = useState<DailyChessCornerContent | null>(null)
+  const currentDateKey = currentTime.toDateString()
+
+  // Keep the sizeable Chess Corner libraries out of the initial Home chunk.
+  // The content module is fetched asynchronously and cached by the browser.
+  useEffect(() => {
+    let cancelled = false
+    void import('../lib/chessCornerContent')
+      .then(({ getDailyChessCornerContent }) => {
+        if (!cancelled) setChessCornerContent(getDailyChessCornerContent(currentTime))
+      })
+      .catch(() => {
+        if (!cancelled) setChessCornerContent(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [currentDateKey])
 
   useEffect(() => {
     const clock = window.setInterval(() => {
@@ -988,9 +1005,9 @@ function RatingIcon({ name }: { name: string }) {
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Fact</h3>
-                <p>{chessCornerContent.fact.text}</p>
+                <p>{chessCornerContent?.fact.text ?? 'Loading today’s chess fact…'}</p>
               </div>
-              <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>
+              {chessCornerContent && <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>}
             </article>
 
             <article className="cx-corner-card cx-corner-history" role="group" aria-roledescription="slide" aria-label="Slide 4 of 5: Today in Chess">
@@ -999,12 +1016,12 @@ function RatingIcon({ name }: { name: string }) {
                 <CalendarDays size={22} aria-hidden="true" />
               </div>
               <div className="cx-corner-card-copy">
-                <span className="cx-corner-year">{chessCornerContent.history.year}</span>
+                <span className="cx-corner-year">{chessCornerContent?.history.year ?? "—"}</span>
                 <h3>Today in Chess</h3>
-                <strong>{chessCornerContent.history.title}</strong>
-                <p>{chessCornerContent.history.detail}</p>
+                <strong>{chessCornerContent?.history.title ?? "Loading chess history…"}</strong>
+                <p>{chessCornerContent?.history.detail ?? "Today’s chess archive is loading."}</p>
               </div>
-              <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>
+              {chessCornerContent && <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>}
             </article>
 
             <article className="cx-corner-card cx-corner-tip" role="group" aria-roledescription="slide" aria-label="Slide 5 of 5: Chess Tip of the Day">
@@ -1014,7 +1031,7 @@ function RatingIcon({ name }: { name: string }) {
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Tip of the Day</h3>
-                <p>{chessCornerContent.tip.text}</p>
+                <p>{chessCornerContent?.tip.text ?? 'Loading today’s chess tip…'}</p>
               </div>
               <span className="cx-corner-card-footnote">Small habits. Stronger decisions.</span>
             </article>
