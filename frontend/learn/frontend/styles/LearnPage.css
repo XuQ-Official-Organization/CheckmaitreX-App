@@ -458,4 +458,18 @@
     linear-gradient(155deg, var(--glass-highlight), transparent 46%),
     var(--glass-bg-strong);
   box-shadow: var(--glass-shadow-soft), inset 0 1px 0 var(--glass-edge-light);
+  /* Cards now follow the active theme via glass vars; their legacy
+     hard-coded light text (designed for dark surfaces) must follow. */
+  color: var(--color-text-primary);
+}
+
+.learn-header-title h1,
+.learn-welcome h2 {
+  color: var(--color-text-primary);
+}
+
+.learn-welcome p,
+.learn-category-card p,
+.learn-tool-card p {
+  color: var(--color-text-secondary);
 }

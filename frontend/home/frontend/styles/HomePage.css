@@ -3214,6 +3214,11 @@
   color: #b9b6ad;
 }
 
+/* Command dock morphs out of its trigger (top-right origin). */
+.cx-home .cx-command-panel {
+  transform-origin: top right;
+}
+
 .cx-home .cx-feature-card,
 .cx-home .cx-news-card,
 .cx-home .cx-corner-card,

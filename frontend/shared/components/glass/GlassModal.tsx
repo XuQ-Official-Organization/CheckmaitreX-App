@@ -29,7 +29,7 @@ function GlassModal({ open, onClose, label, children }: Props) {
       }}
     >
       <div
-        className="glass-modal glass-modal-surface"
+        className="glass-modal glass-modal-surface glass-refract"
         role="dialog"
         aria-modal="true"
         aria-label={label}

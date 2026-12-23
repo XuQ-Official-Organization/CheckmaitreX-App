@@ -101,7 +101,7 @@ const mobileNavigation = [
 function Sidebar() {
   return (
     <>
-      <aside className="sidebar desktop-sidebar glass-nav">
+      <aside className="sidebar desktop-sidebar glass-nav glass-refract">
         <div className="sidebar-brand">
           <img
             src={checkmaitrexLogo}
@@ -195,7 +195,7 @@ function Sidebar() {
         </div>
       </aside>
 
-      <nav className="mobile-bottom-nav glass-nav">
+      <nav className="mobile-bottom-nav glass-nav glass-refract">
 
         {mobileNavigation.map((item) => {
           const Icon = item.icon

@@ -503,7 +503,7 @@ function RatingIcon({ name }: { name: string }) {
               <Grid2X2 size={18} aria-hidden="true" /><span>TOOLS</span><ChevronDown size={14} aria-hidden="true" />
             </button>
             {isCommandDockOpen && (
-              <div className="cx-command-panel" id="cx-home-command-panel" role="group" aria-label="Home tools">
+              <div className="cx-command-panel glass-morph-in" id="cx-home-command-panel" role="group" aria-label="Home tools">
                 <div className="cx-command-panel-heading">
                   <div><span>QUICK ACCESS</span><strong>Command Dock</strong></div>
                   <button type="button" className="cx-command-close" aria-label="Close command dock" onClick={() => setIsCommandDockOpen(false)}>×</button>
@@ -545,7 +545,7 @@ function RatingIcon({ name }: { name: string }) {
         <span className="cx-news-hint">Auto-scroll · Swipe to explore</span>
       </div>
       <div
-        className="cx-news-track"
+        className="cx-news-track glass-edge-fade-x"
         ref={newsTrackRef}
         role="region"
         aria-label="Chess World Today featured stories"
@@ -708,7 +708,7 @@ function RatingIcon({ name }: { name: string }) {
     <MaitronXAssistant homepageMode />
 
 <div
-  className="cx-feature-track"
+  className="cx-feature-track glass-edge-fade-x"
   ref={featureTrackRef}
   onScroll={updateFeatureIndex}
   role="region"

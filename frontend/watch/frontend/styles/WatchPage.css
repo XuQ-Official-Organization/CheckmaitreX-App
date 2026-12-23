@@ -1314,3 +1314,17 @@
   border-color: var(--glass-border);
   box-shadow: var(--glass-shadow-soft), inset 0 1px 0 var(--glass-edge-light);
 }
+
+/* Header surface now follows the active theme via glass vars;
+   legacy --watch-text is hard-coded light and must not win here. */
+.cx-watch-page .cx-watch-header {
+  color: var(--color-text-primary);
+}
+
+.cx-watch-page .cx-watch-header h1 {
+  color: var(--color-text-primary);
+}
+
+.cx-watch-page .cx-watch-header p {
+  color: var(--color-text-secondary);
+}

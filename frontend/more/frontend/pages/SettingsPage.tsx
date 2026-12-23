@@ -52,6 +52,9 @@ function SettingsPage() {
   const [boardTheme, setBoardTheme] = useState(initialBoardTheme)
   const [reduceMotion, setReduceMotion] = useState(initialReduceMotion)
   const [feedback, setFeedback] = useState('')
+  const [glassQuality] = useState(
+    () => document.documentElement.dataset.glassQuality ?? 'medium',
+  )
 
   const applyTheme = (choice: ThemeChoice) => {
     setThemeChoice(choice)
@@ -256,6 +259,11 @@ function SettingsPage() {
                           <option value="forest">Forest</option>
                         </select>
                       </label>
+                      <p style={{ margin: 0, color: 'var(--cx-muted)', fontSize: 12 }}>
+                        Glass quality on this device: <strong>{glassQuality}</strong>{' '}
+                        (auto-detected from hardware, data-saver, and motion
+                        preferences; refraction is enabled on high-end Chromium).
+                      </p>
                     </div>
                   )}
 

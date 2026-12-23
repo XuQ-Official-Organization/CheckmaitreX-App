@@ -80,7 +80,7 @@ function ChessBoard({
   )
 
   return (
-    <div className="cx-board-frame" data-board-theme={boardTheme}>
+    <div className="cx-board-frame glass-refract" data-board-theme={boardTheme}>
       <div className="cx-board-grid" role="grid" aria-label="Chessboard">
         {ranks.map((rank, rowIndex) =>
           files.map((file, colIndex) => {
