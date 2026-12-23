@@ -1,5 +1,5 @@
 
-import { useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Outlet } from 'react-router-dom'
 import Sidebar from '../../shared/components/navigation/Sidebar'
 import GlassRefractionFilter from '../../shared/components/glass/GlassRefractionFilter'
@@ -23,7 +23,20 @@ function AppLayout() {
       <Sidebar />
 
       <main className="app-main">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div
+              className="glass-panel"
+              role="status"
+              aria-live="polite"
+              style={{ minHeight: '40vh', display: 'grid', placeItems: 'center', padding: 24 }}
+            >
+              Loading page…
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
     </div>
   )
