@@ -62,7 +62,7 @@ Evidence: `docs/liquid-glass/OPEN_SOURCE_RESEARCH.md`, `SOURCE_COMPARISON.md`,
 
 | Task | Evidence | Status |
 |---|---|---|
-| Baseline verified (HEAD `8e165bc` was current; branch clean; no open PRs) | Phase 0 inspection commands + prior visual set reused as baseline | VERIFIED |
+| Historical v3 baseline (`8e165bc` was HEAD at the time of that phase) | Phase 0 inspection and prior visual set; subsequent commits and repository-wide open PRs are tracked separately below | VERIFIED (HISTORICAL) |
 | Open-source research (glassy-liquid, simple-liquid-glass, liquidGL, gentpan/liquidglass + search) | Source-level inspection of clones (architecture, deps, tests, maintenance) | VERIFIED |
 | License audit (all MIT; liquidGL GitHub API `NOASSERTION` vs MIT file noted) | `LICENSE_AUDIT.md`; no code copied | VERIFIED |
 | Source comparison + selection (independent engine; no dependency adopted) | `SOURCE_COMPARISON.md` matrix | VERIFIED |
@@ -86,3 +86,32 @@ Evidence: `docs/liquid-glass/OPEN_SOURCE_RESEARCH.md`, `SOURCE_COMPARISON.md`,
 - No Web Worker yet: heuristic search (depth ≤3) runs on the main thread and is fast at this size.
 - Light theme is token-based; some legacy pages retain hard-coded dark surfaces.
 - Bundle is a single ~4.7 MB JS chunk (gzip ~613 kB) — code-splitting is future work.
+
+
+## Direct execution follow-up — 2026-12-23
+
+This section supersedes any older "pending final push" statements above.
+The approved working branch was re-read from GitHub before each write.
+Latest observed branch HEAD at this checklist update: `6633f7c72fda210beef1ab5c112f310cffb7a106`.
+
+| Task | Evidence / current state | Status | Remaining work |
+|---|---|---|---|
+| Actual branch state | GitHub branch `feat/next-generation-chess-frontend` points to the latest commit above; writes were limited to this branch. | VERIFIED | Re-check before every subsequent write. |
+| Liquid Glass Lab contrast correction | Commit `56a83d31b4ac074ed34821c4c8c6c06ed169cedb`; stronger text/background contrast and distinct light/dark label surfaces. | IMPLEMENTED | Capture fresh Preview screenshot and inspect on Android. |
+| Feature-branch CI trigger | `.github/workflows/ci.yml` now triggers on pushes to this branch (previously it only triggered pushes to `feat/home-dynamic-welcome`). | IMPLEMENTED | Confirm run result. |
+| Complete automated test coverage in CI | Workflow now runs `bun test tests/`, Rust chess-core tests, Rust/WASM crate native tests, and `npm run build` (content checks, TypeScript, Vite production build). | IN PROGRESS | Latest run for commit `6633f7c` must complete successfully. |
+| Glass pointer lifecycle cleanup | `useGlassInteraction` cancels pending animation frames and clears pending interaction state on unmount. Commit `93f19ed`. | IMPLEMENTED | Confirm test/build and browser route-transition behavior. |
+| Dialog keyboard accessibility | `GlassModal` now moves focus into the dialog, traps Tab/Shift+Tab, closes on Escape, and restores prior focus. Commit `2a6a39c`. | IMPLEMENTED | Keyboard interaction test in browser and automated accessibility audit remain. |
+| Dialog focus regression assertion | Server-render test asserts the dialog has a programmatic focus target. Commit `6633f7c`. | IMPLEMENTED | CI result pending. |
+| Vercel Preview for contrast fix | Deployment `dpl_HcHT95CzrcizdRy47oFhDpQ2L1wV` reached READY and its Git source is commit `56a83d3`. | VERIFIED (DEPLOYMENT METADATA) | Newer commits after `56a83d3` require their own Preview verification. |
+| Physical Android verification | Existing evidence is Android-emulated Chrome only. | BLOCKED | Requires a physical Android device and measured touch/GPU/thermal/battery data. |
+| Automated accessibility audit | No axe/Playwright accessibility report is currently recorded. | NOT STARTED | Add automated axe checks and resolve findings. |
+| Route-level code splitting | Existing build remains a large single JS chunk. | BLOCKED | Implement and measure safe route/Three.js splitting without breaking routes. |
+| Chess engine scope | Rust/WASM core and current standard-chess functionality remain; Stockfish and playable variants are not integrated. | BLOCKED | Separate engineering work; do not represent as completed. |
+
+### Current verification boundaries
+
+- A GitHub commit proves the source change exists; it does not prove runtime behavior.
+- A Vercel `READY` state proves deployment readiness for its exact source commit; it does not prove the latest branch HEAD is deployed or that SSO-protected pages were visually inspected.
+- The v3 screenshot and performance sets predate the latest contrast and accessibility hardening commits. They are historical evidence, not fresh evidence for those changes.
+- The latest CI run is pending at the time of this checklist update. No new test pass is claimed here.
