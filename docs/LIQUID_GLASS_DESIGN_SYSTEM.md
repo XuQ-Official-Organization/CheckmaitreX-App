@@ -1,4 +1,4 @@
-# CheckmaîtréX — Liquid Glass Design System (v2)
+# CheckmaîtréX — Liquid Glass Design System (v3)
 
 An original translucent design system inspired by modern iOS Liquid Glass
 principles. It is an independent web implementation: no Apple branding,
@@ -226,3 +226,60 @@ recorded in `docs/liquid-glass/LICENSE_AUDIT.md`.
   heuristic (depth 1–3). Chess variants use standard rules with an
   explicit notice.
 - Learn module still contains preview panels (badged as such).
+
+
+## Advanced interactive layer (v3)
+
+The v3 work adds a progressive-enhancement layer on top of the shared
+material/component system. It does not replace the existing React
+component architecture or chess UI.
+
+### Shared optical and interaction primitives
+
+- `glassQuality.ts` chooses `low`, `medium`, or `high` from available
+  device hints, Save-Data, and reduced-motion preference. Unknown devices
+  default to medium; strong device hints are required for high.
+- `GlassRefractionFilter` creates a radial displacement-map image and
+  registers an SVG filter. Only surfaces explicitly marked
+  `.glass-refract` opt into the experimental high-tier path. The
+  standard blur/opaque paths remain the compatibility fallback.
+- `useGlassInteraction` tracks pointer position, throttles style updates
+  through requestAnimationFrame, and resets press state on release or
+  cancellation. Pending animation frames are cancelled on unmount.
+- `GlassModal` provides Escape/backdrop dismissal, initial focus,
+  Tab/Shift+Tab containment, and focus restoration on close.
+- Shared spring tokens are used for short, interruptible enter/return
+  transitions. Reduced-motion preferences suppress nonessential movement.
+
+### Material and behavior boundaries
+
+The implementation uses CSS/SVG and compositor effects rather than a
+persistent WebGL/WebGPU glass canvas. This is deliberate for Android
+resource predictability. The current implementation does **not** perform
+per-pixel live background sampling or full physical Fresnel simulation;
+adaptive tint is driven by theme/material tokens and controlled
+surface-specific styling. The high-tier SVG displacement path is
+browser-dependent and must not be described as universally supported.
+Where it is unavailable, surfaces degrade to blur or opaque materials.
+
+The chessboard squares and pieces remain solid. Refraction is limited to
+surrounding frames and selected overlays so optical distortion cannot
+compromise move input or board readability.
+
+### Latest hardening changes
+
+- Liquid Glass Lab tile labels use stronger foreground/background
+  separation on light and saturated/dark samples
+  (`56a83d3`).
+- Pointer interaction cleanup cancels queued animation frames on
+  component unmount (`93f19ed`).
+- Glass dialogs manage keyboard focus and restore the invoking focus
+  target (`2a6a39c`).
+- The feature branch CI workflow now runs the Bun test suite, both Rust
+  crate test suites, and the TypeScript/Vite build on pushes to
+  `feat/next-generation-chess-frontend`.
+
+These changes are implemented in source. Their latest automated and
+browser verification status is tracked in
+`docs/NEXT_GEN_FRONTEND_CHECKLIST.md`; no result is promoted to VERIFIED
+until its run or interaction evidence exists.
