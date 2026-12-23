@@ -5,8 +5,8 @@ import { ArrowLeft } from 'lucide-react'
 import ChessBoard from '../../../shared/components/chess/ChessBoard'
 import GlassButton from '../../../shared/components/glass/GlassButton'
 import GlassPanel from '../../../shared/components/glass/GlassPanel'
-import GlassSurface from '../../../shared/components/glass/GlassSurface'
 import GlassToggle from '../../../shared/components/glass/GlassToggle'
+import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
 import {
   currentGlassQuality,
   type GlassQuality,
@@ -107,9 +107,9 @@ function LiquidGlassLabPage() {
         <div className="cx-lab-tile-grid">
           {TILE_BACKGROUNDS.map((tile) => (
             <div key={tile.id} className={`cx-lab-tile ${tile.className}`}>
-              <GlassPanel level={2} className="cx-lab-tile-puck glass-refract">
+              <LiquidGlassSurface preset="card" className="cx-lab-tile-puck glass-refract">
                 {tile.label}
-              </GlassPanel>
+              </LiquidGlassSurface>
             </div>
           ))}
         </div>
@@ -123,8 +123,8 @@ function LiquidGlassLabPage() {
           via <code>useGlassInteraction</code>) and the surface deforms
           subtly while pressed.
         </p>
-        <GlassSurface
-          level={2}
+        <LiquidGlassSurface
+          preset="card"
           interactive
           className="cx-lab-touch-area glass-refract"
           onPointerDown={(e) => updateLight(e, '1')}
@@ -138,7 +138,7 @@ function LiquidGlassLabPage() {
               light → x {lightPos.x}% · y {lightPos.y}% · press {lightPos.press}
             </div>
           </div>
-        </GlassSurface>
+        </LiquidGlassSurface>
       </section>
 
       <section className="glass-panel cx-lab-section">
@@ -247,9 +247,9 @@ function LiquidGlassLabPage() {
         <h2>6 · Chromatic edge sample</h2>
         <p>RGB-split text over the colourful tile shows controlled chromatic aberration.</p>
         <div className="cx-lab-tile cx-lab-bg-color">
-          <GlassPanel level={2} className="cx-lab-tile-puck glass-refract">
+          <LiquidGlassSurface preset="card" className="cx-lab-tile-puck glass-refract">
             <span className="cx-lab-chromatic">LIQUID GLASS</span>
-          </GlassPanel>
+          </LiquidGlassSurface>
         </div>
       </section>
 

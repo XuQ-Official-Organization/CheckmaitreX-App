@@ -71,7 +71,7 @@ function GlassRefractionFilter() {
         <feDisplacementMap
           in="SourceGraphic"
           in2="glass-map"
-          scale="14"
+          scale="30"
           xChannelSelector="R"
           yChannelSelector="G"
         />

@@ -26,19 +26,23 @@ Notes:
   devDependencies (lockfiles exist in A and B); any future adoption must
   re-run `npm audit` on the exact lockfile.
 
-## Decision
+## Decision (updated: library adopted for demo surfaces)
 
-**No third-party source code was copied into CheckmaîtréX.**
+**`simple-liquid-glass@6.0.0` is now a runtime dependency** (MIT,
+Copyright (c) 2025 lucaperullo; licence text ships in
+`node_modules/simple-liquid-glass/LICENSE` and is included in all copies
+via the package). It powers `LiquidGlassSurface` demo/lab surfaces
+(tiles, touch playground) where its centered-content model fits.
+Complex app layouts (welcome card, sidebar, game panel, modal) keep the
+independently implemented CSS/SVG-displacement engine because the
+library's inner wrapper breaks their flex/grid layouts and its ref
+handle cannot host the modal focus trap.
 
-All four candidates are MIT, so reuse would have been legally permitted
-(with attribution retained). Adoption was rejected on engineering grounds
-(see `SOURCE_COMPARISON.md`), not license grounds. The implementation in
-this branch is independently written from public techniques
-(SVG `feDisplacementMap` backdrop refraction, spring-bezier CSS motion,
-pointer-tracked illumination, device-quality tiers). Where a candidate's
-*idea* informed a design choice (e.g. tiered quality levels), that is
-credited in `OPEN_SOURCE_RESEARCH.md`; no code, shaders, displacement
-assets, or text were copied.
+All other candidates remain not adopted for the engineering reasons in
+`SOURCE_COMPARISON.md`. No other third-party code, shaders, or assets
+were copied. Techniques in our own engine (SVG `feDisplacementMap`
+backdrop refraction, spring-bezier motion, pointer-tracked illumination,
+device-quality tiers) are independently implemented.
 
 If a candidate is adopted later, requirements before merging:
 

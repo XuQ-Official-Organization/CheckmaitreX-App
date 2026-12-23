@@ -539,7 +539,7 @@ function RatingIcon({ name }: { name: string }) {
       </header>
        <main className="cx-main-content">
   <section className="cx-section">
-    <section className="cx-welcome-card" aria-label="Personalized welcome">
+    <section className="cx-welcome-card glass-refract" aria-label="Personalized welcome">
       <div className="cx-welcome-copy">
         <span className="cx-welcome-date">{welcomeDate}</span>
         <h1>

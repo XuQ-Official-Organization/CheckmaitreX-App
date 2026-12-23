@@ -40,9 +40,16 @@ Scoring: ● strong · ◐ partial · ○ weak, based on source inspection
 
 ## What was reused
 
-Nothing verbatim. No code, shaders, assets, or text from A–D appears in
-this repository. Techniques reimplemented independently: displacement-map
-edge refraction, device quality tiers, pointer-origin illumination,
+`simple-liquid-glass@6.0.0` is used as a library dependency (not copied
+source) for lab/demo surfaces via `LiquidGlassSurface`
+(`frontend/shared/components/glass/LiquidGlassSurface.tsx`), gated by
+the same quality tiers (low tier falls back to our CSS glass). Its
+inner content-wrapper layout is unsuitable for the app's complex
+layouts (welcome flex row, sidebar scroll area, modal focus trap), so
+production chrome keeps the independent CSS/SVG-displacement engine —
+the same displacement technique, implemented in our own code.
+Techniques reimplemented independently: displacement-map edge
+refraction, device quality tiers, pointer-origin illumination,
 spring-eased morphing, scroll-aware elevation.
 
 ## Attribution
