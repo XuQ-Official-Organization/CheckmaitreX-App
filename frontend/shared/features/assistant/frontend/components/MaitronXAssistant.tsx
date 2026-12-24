@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Mic, MicOff, Moon, ShieldCheck } from 'lucide-react'
 
 type Activity = {
   type: 'game' | 'puzzle' | 'lesson' | 'tournament'
@@ -1058,6 +1059,7 @@ export default function MaitronXAssistant({
                   className="mx-tool"
                   onClick={stopConversation}
                 >
+                  <MicOff size={14} />
                   End voice
                 </button>
               ) : (
@@ -1066,6 +1068,7 @@ export default function MaitronXAssistant({
                   className="mx-tool"
                   onClick={() => setShowPermission(true)}
                 >
+                  <Mic size={14} />
                   Voice
                 </button>
               )
@@ -1077,6 +1080,7 @@ export default function MaitronXAssistant({
                 className="mx-tool"
                 onClick={toggleSleepMode}
               >
+                <Moon size={14} />
                 {sleepMode ? 'Wake MaîtronX' : 'Sleep Mode'}
               </button>
             )}
@@ -1217,6 +1221,10 @@ export default function MaitronXAssistant({
             aria-modal="true"
             aria-labelledby="mx-permission-title"
           >
+            <div className="mx-permission-icon">
+              <ShieldCheck size={25} />
+            </div>
+
             <h3 id="mx-permission-title">
               Enable Voice Conversation
             </h3>
