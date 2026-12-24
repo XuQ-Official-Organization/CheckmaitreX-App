@@ -2045,7 +2045,16 @@
   overflow-wrap: anywhere;
 }
 
-.cx-home .cx-command-item:hover {
+.cx-home .cx-home .cx-command-item:disabled,
+.cx-home .cx-command-item:disabled:hover {
+  cursor: not-allowed;
+  opacity: 0.68;
+  border-color: rgba(255, 255, 255, 0.07);
+  color: var(--cx-text);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.cx-command-item:hover {
   border-color: rgba(217, 180, 91, 0.38);
   color: var(--cx-gold-light);
   background: rgba(217, 180, 91, 0.09);
