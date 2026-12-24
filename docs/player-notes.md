@@ -23,16 +23,41 @@ Examples of applicable surfaces include the Profile page, friends lists, player 
 
 ## Note creation and lifecycle
 
-Players should be able to create, edit/replace, and delete their own Note. The active Note should be temporary rather than permanent profile content.
+Players should be able to create, edit/replace, and delete their own Note. The active Note is temporary rather than permanent profile content.
 
-The following behavior is a proposed baseline inspired by Messenger and requires final product confirmation before implementation:
-- Short text and emoji content.
-- A maximum length of 60 characters.
-- Automatic expiration 24 hours after creation.
+### Character limit
+
+- A Note may contain up to **60 characters**.
+- Enforce the limit in both the interface and backend so it cannot be bypassed through direct requests.
+- Define character counting consistently for Unicode and emoji (for example, user-perceived grapheme clusters rather than raw UTF-16 code units) during implementation.
+
+### Expiration choices
+
+When creating a Note, the player can choose one of four expiration durations:
+
+- **3 hours**
+- **6 hours**
+- **12 hours**
+- **24 hours**
+
+The selected duration is measured from the Note's successful creation time. The Note expires automatically when that duration elapses. The system must use authoritative server timestamps, not the device clock.
+
 - Creating a new Note replaces the player's previous active Note.
 - The player can delete the active Note before it expires.
+- Expired or deleted Notes must stop appearing across all profile-icon surfaces.
+- If no duration is selected, the interface must require a valid choice or apply a clearly documented default; do not silently invent a default.
 
-The system must determine active/expired state using authoritative timestamps, not the device clock. Expired or deleted Notes must stop appearing across all profile-icon surfaces.
+## Suspicious-content detection
+
+Player Notes must be checked automatically for suspicious content when a player enters or submits a Note.
+
+- The system should screen Note content for suspicious or potentially abusive material before it is displayed to other players.
+- Detection should be designed to identify relevant risks such as scams/phishing attempts, malicious links, spam, impersonation attempts, harassment, threats, and attempts to share sensitive personal information.
+- Detection must not rely only on a client-side check; validation and enforcement must be performed by trusted backend services.
+- Record appropriate moderation signals and outcomes securely, with access limited to authorized moderation processes.
+- Do not expose internal detection rules or sensitive moderation signals to ordinary users.
+
+The exact response to a suspicious Note—such as blocking publication, asking the player to edit it, temporarily holding it for review, or allowing it with restrictions—requires a documented moderation policy before implementation. Detection must be tested for false positives and false negatives, and should not automatically label a player as malicious solely because a Note was flagged.
 
 ## Interaction and privacy
 
@@ -49,22 +74,27 @@ The system must determine active/expired state using authoritative timestamps, n
 - Provide accessible text for assistive technology, identifying the content as the player's Note.
 - Ensure the bubble does not cover the profile photo, verified badge, presence indicator, or important interactive elements.
 - When there is no active Note, do not reserve visible bubble space or render a bubble shell.
+- Provide a clear way to choose the expiration duration when creating a Note and communicate when it will expire.
 
 ## Backend, database, and security requirements
 
-- Store the Note with an account/player reference, content, creation timestamp, expiration timestamp, and lifecycle state (or an equivalent derivable state).
-- Enforce content length and allowed content server-side.
+- Store the Note with an account/player reference, content, creation timestamp, selected expiration duration, expiration timestamp, and lifecycle state (or an equivalent derivable state).
+- Enforce the 60-character limit, supported content, and valid expiration choices server-side.
 - Enforce ownership for create, update/replace, and delete operations.
 - Determine expiration server-side and ensure expired Notes are excluded from all relevant profile-icon data responses.
+- Run suspicious-content detection through trusted backend validation before publication, according to an approved moderation policy.
 - Apply authorization and profile/social visibility checks server-side; hiding a bubble in the frontend alone is not sufficient.
 - Ensure updates and deletions propagate consistently to all surfaces that render the player's profile icon.
 - Prevent stale client caches from continuing to show deleted or expired Notes beyond the defined refresh behavior.
-- Avoid exposing private Note data through public or unauthorized APIs.
+- Avoid exposing private Note data or internal moderation signals through public or unauthorized APIs.
 
 ## Implementation and verification checklist
 
-- [ ] Confirm final Note length, supported content types, and expiration duration.
-- [ ] Confirm audience/privacy controls and whether Notes support replies or private-message entry.
+- [ ] Implement and test the 60-character limit, including emoji and Unicode counting.
+- [ ] Implement the four expiration choices: 3, 6, 12, and 24 hours.
+- [ ] Define and document the behavior when no expiration choice is selected.
+- [ ] Define the suspicious-content categories, detection approach, and moderation response policy.
+- [ ] Test suspicious-content detection for false positives, false negatives, and bypass attempts.
 - [ ] Define the canonical active-Note data contract and lifecycle.
 - [ ] Implement create, replace/update, and delete operations with server-side ownership checks.
 - [ ] Implement authoritative expiration handling.
@@ -72,10 +102,10 @@ The system must determine active/expired state using authoritative timestamps, n
 - [ ] Ensure no bubble or placeholder appears when no active Note exists.
 - [ ] Ensure expiry and deletion remove the bubble consistently across all surfaces.
 - [ ] Enforce profile/social visibility and prevent unauthorized Note access.
-- [ ] Test active, absent, expired, deleted, replaced, unauthorized, and stale-cache states.
+- [ ] Test active, absent, each expiration duration, expired, deleted, replaced, suspicious, unauthorized, and stale-cache states.
 - [ ] Verify responsive layout, accessibility, and conflicts with avatar decorations, verified badges, and presence indicators.
 - [ ] Verify frontend, backend, database, integrations, security, and deployment behavior before marking the feature complete.
 
 ## Status
 
-**Cross-app Notes-bubble placement and conditional-display rule approved for documentation.** The 60-character limit, 24-hour lifetime, emoji support, audience controls, and reply behavior are documented as proposed/pending decisions where noted. This document does not claim that Player Notes or any UI, backend, database, integration, or tests are implemented.
+**Approved for documentation:** cross-app conditional Notes-bubble placement, 60-character maximum, selectable 3/6/12/24-hour expiration, and automatic suspicious-content detection. The exact moderation response, audience/privacy controls, and reply behavior remain pending product decisions. This document does not claim that Player Notes or any UI, backend, database, integration, moderation system, or tests are implemented.
