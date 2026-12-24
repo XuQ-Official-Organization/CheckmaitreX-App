@@ -1,15 +1,5 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import {
-  ArrowLeft,
-  History,
-  Plus,
-  Send,
-  X,
-  MessageSquare,
-  Sparkles,
-} from 'lucide-react'
-
 import MaitronXAssistant from '../components/MaitronXAssistant'
 
 type ChatMessage = {
@@ -95,19 +85,19 @@ export default function MaitronXPage() {
           gap: 8px;
         }
 
-        .mx-page-icon {
-          display: grid;
-          place-items: center;
-          width: 39px;
-          height: 39px;
+        .mx-page-control {
+          min-height: 38px;
+          padding: 8px 12px;
           border: 1px solid #d9b45b35;
-          border-radius: 11px;
+          border-radius: 10px;
           color: #e5bd68;
           background: #191713;
+          font: inherit;
+          font-size: 11px;
           cursor: pointer;
         }
 
-        .mx-page-icon:hover {
+        .mx-page-control:hover {
           border-color: #d9b45b;
           background: #292216;
         }
@@ -162,10 +152,6 @@ export default function MaitronXPage() {
           gap: 9px;
           min-height: 145px;
           text-align: center;
-        }
-
-        .mx-conversation-empty svg {
-          color: #d9b45b;
         }
 
         .mx-conversation-empty strong {
@@ -314,9 +300,6 @@ export default function MaitronXPage() {
         }
 
         .mx-history-item {
-          display: flex;
-          align-items: center;
-          gap: 8px;
           color: #c9c1b3;
           font-size: 11px;
         }
@@ -343,35 +326,29 @@ export default function MaitronXPage() {
       <header className="mx-page-header">
         <button
           type="button"
-          className="mx-page-icon"
-          aria-label="Back to homepage"
+          className="mx-page-control"
           onClick={() => navigate('/')}
         >
-          <ArrowLeft size={19} />
+          Back to Home
         </button>
 
-        <div className="mx-page-brand">
-          <Sparkles size={19} />
-          MaîtronX
-        </div>
+        <div className="mx-page-brand">MaîtronX</div>
 
         <div className="mx-page-actions">
           <button
             type="button"
-            className="mx-page-icon"
-            aria-label="Conversation history"
+            className="mx-page-control"
             onClick={() => setShowHistory((previous) => !previous)}
           >
-            <History size={18} />
+            History
           </button>
 
           <button
             type="button"
-            className="mx-page-icon"
-            aria-label="New conversation"
+            className="mx-page-control"
             onClick={startNewConversation}
           >
-            <Plus size={19} />
+            New Conversation
           </button>
         </div>
       </header>
@@ -383,22 +360,18 @@ export default function MaitronXPage() {
 
             <button
               type="button"
-              className="mx-page-icon"
-              aria-label="Close history"
+              className="mx-page-control"
               onClick={() => setShowHistory(false)}
             >
-              <X size={16} />
+              Close
             </button>
           </div>
 
           {messages.length > 0 ? (
-            <div className="mx-history-item">
-              <MessageSquare size={15} />
-              Current conversation
-            </div>
+            <div className="mx-history-item">Current conversation</div>
           ) : (
             <div className="mx-history-empty">
-              Wala pang conversation sa session na ito.
+              No conversations in this session yet.
             </div>
           )}
         </section>
@@ -419,10 +392,9 @@ export default function MaitronXPage() {
       <section className="mx-conversation">
         {messages.length === 0 ? (
           <div className="mx-conversation-empty">
-            <Sparkles size={25} />
             <strong>Start a conversation</strong>
             <span>
-              Mag-type ng tanong o pumili ng topic sa ibaba.
+              Type a question or choose a topic below.
             </span>
           </div>
         ) : (
@@ -438,15 +410,11 @@ export default function MaitronXPage() {
       </section>
 
       <div className="mx-backend-notice">
-        Frontend preview: Ang message composer at conversation
-        interface ay prototype pa lamang. Magiging available
-        ang AI responses at synced chat history kapag nakakonekta
-        na ang backend.
+        Preview: The message composer and conversation interface are currently a prototype. AI responses and synced chat history will be available when the backend is connected.
       </div>
 
       <section className="mx-topics">
         <div className="mx-topics-title">
-          <Sparkles size={15} />
           Explore Chess Topics
         </div>
 
@@ -484,7 +452,7 @@ export default function MaitronXPage() {
           aria-label="Send message"
           disabled={!input.trim()}
         >
-          <Send size={17} />
+          Send
         </button>
       </form>
     </main>
