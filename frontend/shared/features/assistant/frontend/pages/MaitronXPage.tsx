@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { ArrowLeft, History, Plus, Send, X, MessageSquare } from 'lucide-react'
 import MaitronXAssistant from '../components/MaitronXAssistant'
 
 type ChatMessage = {
@@ -85,19 +86,19 @@ export default function MaitronXPage() {
           gap: 8px;
         }
 
-        .mx-page-control {
-          min-height: 38px;
-          padding: 8px 12px;
+        .mx-page-icon {
+          display: grid;
+          place-items: center;
+          width: 39px;
+          height: 39px;
           border: 1px solid #d9b45b35;
-          border-radius: 10px;
+          border-radius: 11px;
           color: #e5bd68;
           background: #191713;
-          font: inherit;
-          font-size: 11px;
           cursor: pointer;
         }
 
-        .mx-page-control:hover {
+        .mx-page-icon:hover {
           border-color: #d9b45b;
           background: #292216;
         }
@@ -300,6 +301,9 @@ export default function MaitronXPage() {
         }
 
         .mx-history-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
           color: #c9c1b3;
           font-size: 11px;
         }
@@ -326,10 +330,11 @@ export default function MaitronXPage() {
       <header className="mx-page-header">
         <button
           type="button"
-          className="mx-page-control"
+          className="mx-page-icon"
+          aria-label="Back to homepage"
           onClick={() => navigate('/')}
         >
-          Back to Home
+          <ArrowLeft size={19} />
         </button>
 
         <div className="mx-page-brand">MaîtronX</div>
@@ -337,18 +342,20 @@ export default function MaitronXPage() {
         <div className="mx-page-actions">
           <button
             type="button"
-            className="mx-page-control"
+            className="mx-page-icon"
+            aria-label="Conversation history"
             onClick={() => setShowHistory((previous) => !previous)}
           >
-            History
+            <History size={18} />
           </button>
 
           <button
             type="button"
-            className="mx-page-control"
+            className="mx-page-icon"
+            aria-label="New conversation"
             onClick={startNewConversation}
           >
-            New Conversation
+            <Plus size={19} />
           </button>
         </div>
       </header>
@@ -360,15 +367,19 @@ export default function MaitronXPage() {
 
             <button
               type="button"
-              className="mx-page-control"
+              className="mx-page-icon"
+              aria-label="Close history"
               onClick={() => setShowHistory(false)}
             >
-              Close
+              <X size={16} />
             </button>
           </div>
 
           {messages.length > 0 ? (
-            <div className="mx-history-item">Current conversation</div>
+            <div className="mx-history-item">
+              <MessageSquare size={15} />
+              Current conversation
+            </div>
           ) : (
             <div className="mx-history-empty">
               No conversations in this session yet.
@@ -452,7 +463,7 @@ export default function MaitronXPage() {
           aria-label="Send message"
           disabled={!input.trim()}
         >
-          Send
+          <Send size={17} />
         </button>
       </form>
     </main>
