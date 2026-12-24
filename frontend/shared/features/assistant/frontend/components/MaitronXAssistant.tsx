@@ -1235,9 +1235,8 @@ export default function MaitronXAssistant({
             </h3>
 
             <p>
-              Kailangan ni MaîtronX ang microphone access para marinig ang
-              iyong boses. Ang permission request ng Android o browser ay
-              lalabas pagkatapos mong magpatuloy.
+              MaîtronX needs microphone access to hear your voice. The Android or
+              browser permission prompt will appear after you continue.
             </p>
 
             {permissionError && (
