@@ -837,7 +837,7 @@ function ProfilePage() {
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
                 <h2>Ratings</h2>
-                <button className="cx-profile-view-all" onClick={() => navigate('/profile/ratings')} type="button">View All <ChevronRight size={15} /></button>
+                <button className="cx-profile-view-all" onClick={() => navigate('/profile/games')} type="button">View All <ChevronRight size={15} /></button>
               </div>
               <div className="cx-profile-rating-track">
                 {ratings.map((item) => (
@@ -910,7 +910,7 @@ function ProfilePage() {
 
         {activeTab === 'Games' && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-games" aria-labelledby="cx-profile-tab-games" tabIndex={0}>
-            <div className="cx-profile-section-heading"><h2>Game History</h2></div>
+            <div className="cx-profile-section-heading"><h2>Game History</h2><button className="cx-profile-view-all" onClick={() => navigate('/profile/games')} type="button">View All <ChevronRight size={15} /></button></div>
             <GameRows />
           </section>
         )}
