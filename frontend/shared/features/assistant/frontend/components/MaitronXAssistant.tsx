@@ -12,6 +12,7 @@ type Props = {
   recentActivity?: Activity | null
   fullPage?: boolean
   homepageMode?: boolean
+  voiceRequestSignal?: number
 }
 
 type Status =
@@ -135,6 +136,7 @@ export default function MaitronXAssistant({
   recentActivity = null,
   fullPage = false,
   homepageMode = false,
+  voiceRequestSignal = 0,
 }: Props) {
   const navigate = useNavigate()
 
@@ -170,6 +172,17 @@ export default function MaitronXAssistant({
   useEffect(() => {
     setMessage(getGreeting(recentActivity))
   }, [recentActivity])
+
+  useEffect(() => {
+    if (voiceRequestSignal > 0) {
+      if (activeRef.current) {
+        stopConversation()
+      } else {
+        setPermissionError('')
+        setShowPermission(true)
+      }
+    }
+  }, [voiceRequestSignal])
 
   useEffect(() => {
     const handleOnline = () => {
