@@ -389,10 +389,10 @@ export default function MaitronXPage() {
       )}
 
       <section className="mx-page-intro">
-        <h1>Meet MaîtronX</h1>
+        <h1>Think Beyond the Board.</h1>
         <p>
-          Your chess companion for learning, exploring,
-          and improving your game.
+          Explore chess through deeper insights, strategic thinking,
+          and meaningful conversation.
         </p>
       </section>
 
