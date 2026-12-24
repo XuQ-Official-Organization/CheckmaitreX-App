@@ -514,6 +514,7 @@ function RatingIcon({ name }: { name: string }) {
                   <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); window.open('https://checkmaitrex-official-store.pages.dev', '_blank', 'noopener,noreferrer') }}><Store size={19} /><span>Official Store</span></button>
                   <a className="cx-command-item" href="https://checkmaitrex-chess-club.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}><UsersRound size={19} /><span>Chess Club</span></a>
                   <a className="cx-command-item" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}><GraduationCap size={19} /><span>Chess Academy</span></a>
+                  <button type="button" className="cx-command-item" disabled aria-label="Chess Media external link coming soon" title="External destination to be added"><Newspaper size={19} /><span>Chess Media</span></button>
                 </div>
               </div>
             )}
