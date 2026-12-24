@@ -505,7 +505,7 @@ function RatingIcon({ name }: { name: string }) {
             {isCommandDockOpen && (
               <div className="cx-command-panel" id="cx-home-command-panel" role="group" aria-label="Home tools">
                 <div className="cx-command-panel-heading">
-                  <div><span>QUICK ACCESS</span><strong>Command Dock</strong></div>
+                  <div><span>WORKSPACE</span><strong>Your essential destinations, all in one place.</strong></div>
                   <button type="button" className="cx-command-close" aria-label="Close command dock" onClick={() => setIsCommandDockOpen(false)}>×</button>
                 </div>
                 <div className="cx-command-grid">
