@@ -376,6 +376,8 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
   useAutoHorizontalScroll(homeLiveShowcaseTrackRef, 0.6)
   const [featureIndex, setFeatureIndex] = useState(0)
   const [newsIndex, setNewsIndex] = useState(0)
+  const [rankingFormat, setRankingFormat] = useState('Rapid')
+  const [calendarVariant, setCalendarVariant] = useState(0)
   const [dailyDiscoveryIndex, setDailyDiscoveryIndex] = useState(0)
   const [chessCornerIndex, setChessCornerIndex] = useState(0)
   const [isCommandDockOpen, setIsCommandDockOpen] = useState(false)
@@ -436,6 +438,13 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
     const interval = window.setInterval(() => {
       setDailyDiscoveryIndex((prev) => (prev + 1) % 12)
     }, 4000)
+    return () => window.clearInterval(interval)
+  }, [])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setCalendarVariant((prev) => (prev + 1) % 3)
+    }, 6000)
     return () => window.clearInterval(interval)
   }, [])
 
@@ -858,36 +867,62 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
         </div>
       </section>
 
-      <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
-        {[
-          { key: 'upcoming', label: 'Upcoming Tournaments', detail: 'Open registration and scheduled events' },
-          { key: 'live', label: 'Live Tournaments', detail: 'In-progress competitions' },
-          { key: 'past', label: 'Past Tournaments', detail: 'Completed events and results' },
-        ].map((item) => (
-          <section key={item.key} className="cx-discovery-card cx-tournaments" aria-labelledby={`cx-tournaments-${item.key}`} role="button" tabIndex={0} onClick={() => navigate(`/tournaments?segment=${item.key}`)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate(`/tournaments?segment=${item.key}`) } }} style={{ maxHeight: 210, overflowY: 'auto', scrollBehavior: 'auto' }}>
-            <div className="cx-section-heading cx-tournaments-fixed-header">
-              <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id={`cx-tournaments-${item.key}`}>{item.label}</h2></div>
-              <Trophy size={21} />
-            </div>
-            {Array.from({ length: 10 }, (_, i) => (
-              <button type="button" key={i} className="cx-tournament-category-row" onClick={(event) => { event.stopPropagation(); navigate(`/tournaments?segment=${item.key}`) }}>
-                <strong>{item.label.replace(' Tournaments', '')} Tournament {i + 1}</strong>
-                <span>{item.detail}</span>
-                <ChevronRight size={14} />
-              </button>
-            ))}
-            <p className="cx-discovery-footnote">Tap to open. Illustrative entries only.</p>
-          </section>
-        ))}
+      <section className="cx-section" aria-label="Tournaments">
+        <div className="cx-section-heading">
+          <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2>Tournaments</h2></div>
+          <Trophy size={21} />
+        </div>
+        <div className="cx-tournaments-row" style={{ display: 'flex', gap: 12, overflowX: 'auto' }}>
+          {[
+            { key: 'upcoming', label: 'Upcoming Tournaments', detail: 'Open registration and scheduled events' },
+            { key: 'live', label: 'Live Tournaments', detail: 'In-progress competitions' },
+            { key: 'past', label: 'Past Tournaments', detail: 'Completed events and results' },
+          ].map((item) => (
+            <section key={item.key} className="cx-discovery-card cx-tournaments" aria-labelledby={`cx-tournaments-${item.key}`} role="button" tabIndex={0} onClick={() => navigate(`/tournaments?segment=${item.key}`)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate(`/tournaments?segment=${item.key}`) } }} style={{ maxHeight: 210, overflowY: 'auto', scrollBehavior: 'auto', flex: '0 0 280px' }}>
+              <div className="cx-section-heading cx-tournaments-fixed-header">
+                <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id={`cx-tournaments-${item.key}`}>{item.label}</h2></div>
+                <Trophy size={21} />
+              </div>
+              {Array.from({ length: 10 }, (_, i) => (
+                <button type="button" key={i} className="cx-tournament-category-row" onClick={(event) => { event.stopPropagation(); navigate(`/tournaments?segment=${item.key}`) }}>
+                  <strong>{item.label.replace(' Tournaments', '')} Tournament {i + 1}</strong>
+                  <span>{item.detail}</span>
+                  <ChevronRight size={14} />
+                </button>
+              ))}
+              <p className="cx-discovery-footnote">Tap to open. Illustrative entries only.</p>
+            </section>
+          ))}
+        </div>
+      </section>
 
+      <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
         <section className="cx-discovery-card cx-chess-calendar" aria-labelledby="cx-calendar-title" role="button" tabIndex={0} onClick={() => navigate('/chess-calendar')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/chess-calendar') } }}>
           <div className="cx-section-heading">
             <div><span className="cx-overline">EVENT SCHEDULE</span><h2 id="cx-calendar-title">Chess Calendar</h2></div>
             <CalendarDays size={21} />
           </div>
-          <div className="cx-calendar-month"><strong>December 2026</strong><span>EVENT OVERVIEW</span></div>
-          <div className="cx-calendar-weekdays">{['S','M','T','W','T','F','S'].map((day, i) => <span key={day + i}>{day}</span>)}</div>
-          <div className="cx-calendar-days">{Array.from({length: 35}, (_, i) => i < 2 || i > 32 ? null : i - 1).map((day, i) => <span className={day === 13 ? 'is-today' : [15, 19, 26].includes(day || 0) ? 'has-event' : ''} key={i}>{day}</span>)}</div>
+          {calendarVariant === 0 && (
+            <>
+              <div className="cx-calendar-month"><strong>December 2026</strong><span>EVENT OVERVIEW</span></div>
+              <div className="cx-calendar-weekdays">{['S','M','T','W','T','F','S'].map((day, i) => <span key={day + i}>{day}</span>)}</div>
+              <div className="cx-calendar-days">{Array.from({length: 35}, (_, i) => i < 2 || i > 32 ? null : i - 1).map((day, i) => <span className={day === 13 ? 'is-today' : [15, 19, 26].includes(day || 0) ? 'has-event' : ''} key={i}>{day}</span>)}</div>
+            </>
+          )}
+          {calendarVariant === 1 && (
+            <div style={{ display: 'grid', gap: 6, padding: '8px 0' }}>
+              {['Dec 15 · Blitz Arena', 'Dec 19 · Rapid Open', 'Dec 26 · Classical Cup'].map((e) => (
+                <div key={e} style={{ padding: '8px 10px', border: '1px solid var(--cx-border)', borderRadius: 8, background: 'var(--cx-surface-2)', color: 'var(--cx-text)', fontSize: 11 }}>{e}</div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 2 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, padding: '8px 0' }}>
+              {Array.from({ length: 12 }, (_, i) => (
+                <span key={i} style={{ width: 28, height: 28, display: 'grid', placeItems: 'center', borderRadius: 6, background: [15, 19, 26].includes(i + 14) ? 'var(--cx-gold)' : 'var(--cx-surface-2)', color: [15, 19, 26].includes(i + 14) ? '#17110a' : 'var(--cx-text)', fontSize: 10, fontWeight: 700 }}>{i + 14}</span>
+              ))}
+            </div>
+          )}
           <p className="cx-discovery-footnote">Tap to open the full chess calendar. Sample dates require a verified schedule.</p>
         </section>
 
@@ -896,13 +931,20 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
             <div><span className="cx-overline">PLAYER STANDINGS</span><h2 id="cx-rankings-title">Live Chess Rankings</h2></div>
             <Crown size={21} />
           </div>
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }} onClick={(e) => e.stopPropagation()}>
+            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'].map((f) => (
+              <button key={f} type="button" onClick={() => setRankingFormat(f)} style={{ padding: '4px 8px', borderRadius: 8, border: '1px solid var(--cx-border)', background: rankingFormat === f ? 'var(--cx-gold)' : 'var(--cx-surface-2)', color: rankingFormat === f ? '#17110a' : 'var(--cx-text)', fontSize: 9, fontWeight: 700, cursor: 'pointer' }}>
+                {f}
+              </button>
+            ))}
+          </div>
           <div className="cx-ranking-list cx-ranking-list--scroll" ref={rankingListRef} tabIndex={0} aria-label="Live chess rankings" onClick={(event) => event.stopPropagation()}>
             {Array.from({ length: 12 }, (_, index) => (
               <article key={index}>
                 <span>{index + 1}</span>
                 <div>
                   <strong>Sample Player {String(index + 1).padStart(3, '0')}</strong>
-                  <small>Global leaderboard preview</small>
+                  <small>{rankingFormat} · Global leaderboard preview</small>
                 </div>
                 <b>{2200 - index * 12}</b>
               </article>
