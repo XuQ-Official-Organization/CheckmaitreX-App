@@ -27,7 +27,7 @@ type NotificationItem = {
   title: string
   message: string
   time: string
-  date: 'Today' | 'Yesterday'
+  date: 'Today' | 'Yesterday' | 'Earlier'
   icon: LucideIcon
   destination: string
   read: boolean
@@ -296,6 +296,25 @@ function NotificationsPage() {
                 </div>
               </section>
             )}
+
+            <section className="cx-notification-group">
+              <h2>Earlier · 30-day history</h2>
+              <div className="cx-notification-list">
+                {renderNotification({
+                  ...initialNotifications[0],
+                  id: 99,
+                  date: 'Earlier',
+                  time: '3 weeks ago',
+                  read: true,
+                })}
+              </div>
+              <p
+                className="cx-notification-retention"
+                style={{ margin: '10px 2px 0', color: 'var(--cx-muted)', fontSize: 11 }}
+              >
+                History is retained for 30 days in this preview.
+              </p>
+            </section>
           </>
         )}
       </main>

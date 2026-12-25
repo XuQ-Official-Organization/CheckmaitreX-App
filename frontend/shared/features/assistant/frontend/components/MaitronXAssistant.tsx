@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
-import {
-  Mic,
-  MicOff,
-  Moon,
-  ShieldCheck,
-} from 'lucide-react'
+import { Mic, MicOff, Moon, ShieldCheck } from 'lucide-react'
 
 type Activity = {
   type: 'game' | 'puzzle' | 'lesson' | 'tournament'
@@ -17,6 +12,7 @@ type Props = {
   recentActivity?: Activity | null
   fullPage?: boolean
   homepageMode?: boolean
+  voiceRequestSignal?: number
 }
 
 type Status =
@@ -64,20 +60,20 @@ declare global {
 
 function getGreeting(activity?: Activity | null) {
   if (!activity) {
-    return 'Hello! Nandito ako. Ano ang gusto mong pag-usapan tungkol sa chess?'
+    return "Hello! I'm here. What would you like to discuss about chess?"
   }
 
   const greetings: Record<Activity['type'], string> = {
-    game: 'Napansin ko ang recent game activity mo. ',
-    puzzle: 'May recent puzzle activity ka. ',
-    lesson: 'May recent chess lesson activity ka. ',
-    tournament: 'May recent tournament activity ka. ',
+    game: 'I noticed your recent game activity. ',
+    puzzle: 'I noticed your recent puzzle activity. ',
+    lesson: 'I noticed your recent chess lesson activity. ',
+    tournament: 'I noticed your recent tournament activity. ',
   }
 
   return (
     greetings[activity.type] +
     activity.summary +
-    ' Gusto mo ba itong pag-aralan natin?'
+    ' Would you like to review it together?'
   )
 }
 
@@ -140,6 +136,7 @@ export default function MaitronXAssistant({
   recentActivity = null,
   fullPage = false,
   homepageMode = false,
+  voiceRequestSignal = 0,
 }: Props) {
   const navigate = useNavigate()
 
@@ -197,6 +194,17 @@ export default function MaitronXAssistant({
   }, [sleepMode])
 
   useEffect(() => {
+    if (voiceRequestSignal > 0) {
+      if (activeRef.current) {
+        stopConversation()
+      } else {
+        setPermissionError('')
+        setShowPermission(true)
+      }
+    }
+  }, [voiceRequestSignal])
+
+  useEffect(() => {
     return () => {
       activeRef.current = false
 
@@ -221,7 +229,7 @@ export default function MaitronXAssistant({
     setStatus(navigator.onLine ? 'online' : 'offline')
     setTranscript('')
     setMessage(
-      'Voice session ended. Nandito ako kapag gusto mong magpatuloy.'
+      'Voice session ended. I\'m here whenever you\'d like to continue.'
     )
   }
 
@@ -232,7 +240,7 @@ export default function MaitronXAssistant({
     if (!SpeechRecognition) {
       setStatus('error')
       setMessage(
-        'Hindi available ang voice recognition sa browser na ito. Gumamit ng updated browser na sumusuporta sa speech recognition.'
+        'Voice recognition is not available in this environment. Try an updated environment that supports speech recognition.'
       )
       return
     }
@@ -242,14 +250,14 @@ export default function MaitronXAssistant({
 
       recognition.continuous = true
       recognition.interimResults = true
-      recognition.lang = 'fil-PH'
+      recognition.lang = 'en-US'
 
       recognitionRef.current = recognition
       activeRef.current = true
 
       setStatus('listening')
       setTranscript('')
-      setMessage('Nakikinig ako. Maaari kang magsalita nang natural.')
+      setMessage('I\'m listening. You can speak naturally.')
 
       recognition.onresult = (event) => {
         let current = ''
@@ -280,7 +288,7 @@ export default function MaitronXAssistant({
           setTranscript(spoken)
           setStatus('thinking')
           setMessage(
-            `Narinig ko ang sinabi mo: “${spoken}”. Ang AI response ay ikokonekta pa sa CCC backend.`
+            `I heard you say: “${spoken}”. AI responses are not connected to the backend yet.`
           )
 
           window.setTimeout(() => {
@@ -298,17 +306,17 @@ export default function MaitronXAssistant({
         ) {
           activeRef.current = false
           setStatus('error')
-          setMessage('Hindi naibigay ang microphone permission.')
+          setMessage('Microphone permission was not granted.')
 
           setPermissionError(
-            'Hindi pinayagan ang microphone. Maaari mong baguhin ito sa site permissions ng browser.'
+            'Microphone access was denied. You can change this in your device or app permissions.'
           )
         } else if (event.error === 'no-speech') {
           setStatus('listening')
         } else {
           setStatus('error')
           setMessage(
-            'Na-interrupt ang voice input. Maaari mong subukan muli.'
+            'Voice input was interrupted. Please try again.'
           )
         }
       }
@@ -329,7 +337,7 @@ export default function MaitronXAssistant({
     } catch {
       activeRef.current = false
       setStatus('error')
-      setMessage('Hindi masimulan ang voice session.')
+      setMessage('The voice session could not be started.')
     }
   }
 
@@ -338,7 +346,7 @@ export default function MaitronXAssistant({
 
     if (!navigator.mediaDevices?.getUserMedia) {
       setPermissionError(
-        'Hindi suportado ang microphone access. Buksan ang website gamit ang secure HTTPS connection at updated browser.'
+        'Microphone access is not supported here. Use a secure connection and an up-to-date environment.'
       )
       return
     }
@@ -358,7 +366,7 @@ export default function MaitronXAssistant({
       setStatus('error')
 
       setPermissionError(
-        'Hindi naibigay ang microphone permission. Tingnan ang browser site settings at subukan muli.'
+        'Microphone permission was not granted. Check your device or app settings and try again.'
       )
     }
   }
@@ -1235,9 +1243,8 @@ export default function MaitronXAssistant({
             </h3>
 
             <p>
-              Kailangan ni MaîtronX ang microphone access para marinig ang
-              iyong boses. Ang permission request ng Android o browser ay
-              lalabas pagkatapos mong magpatuloy.
+              MaîtronX needs microphone access to hear your voice. Your device will
+              ask for permission after you continue.
             </p>
 
             {permissionError && (

@@ -5,6 +5,8 @@ import {
   Activity,
   BookOpen,
   Users,
+  BadgeCheck,
+  MessageSquare,
   CalendarDays,
   Camera,
   Check,
@@ -363,6 +365,7 @@ function ProfilePage() {
   const [activeTab, setActiveTab] = useState('Overview')
   const [showQR, setShowQR] = useState(false)
   const [showProfileSettings, setShowProfileSettings] = useState(false)
+  const [showPlayerNote, setShowPlayerNote] = useState(false)
   const [settingsPosition, setSettingsPosition] = useState({ top: 60, right: 12 })
   const profileSettingsRef = useRef<HTMLDivElement>(null)
   const profileSettingsButtonRef = useRef<HTMLButtonElement>(null)
@@ -545,6 +548,55 @@ function ProfilePage() {
                   <CircleUserRound size={54} />
                 )}
               </div>
+              <button
+                type="button"
+                aria-label="View sample player note"
+                aria-expanded={showPlayerNote}
+                onClick={() => setShowPlayerNote((open) => !open)}
+                style={{
+                  position: 'absolute',
+                  top: 4,
+                  right: 4,
+                  display: 'grid',
+                  placeItems: 'center',
+                  width: 26,
+                  height: 26,
+                  padding: 0,
+                  border: '1px solid var(--cx-border)',
+                  borderRadius: '50%',
+                  color: 'var(--cx-gold)',
+                  background: 'var(--cx-surface)',
+                  cursor: 'pointer',
+                }}
+              >
+                <MessageSquare size={14} />
+              </button>
+              {showPlayerNote && (
+                <div
+                  role="status"
+                  style={{
+                    position: 'absolute',
+                    top: 44,
+                    right: 0,
+                    width: 220,
+                    padding: 12,
+                    border: '1px solid var(--cx-border)',
+                    borderRadius: 12,
+                    color: 'var(--cx-text)',
+                    background: 'var(--cx-surface)',
+                    boxShadow: '0 12px 30px #0009',
+                    fontSize: 11,
+                    lineHeight: 1.5,
+                    zIndex: 30,
+                  }}
+                >
+                  <strong>Player note</strong>
+                  <p style={{ margin: '6px 0 0', color: 'var(--cx-muted)' }}>
+                    Sample note from a community member. Suspicious content is
+                    screened before it is shown.
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="cx-profile-name-area">
@@ -558,7 +610,23 @@ function ProfilePage() {
 )}
               </h1>
               <span>{profile.username}</span>
-<div className="cx-profile-location-status">
+                <span
+                  className="cx-profile-verified-badge"
+                  title="Assigned by CheckmaîtréX staff. Owner/admin only; no self-service requests."
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    marginLeft: 6,
+                    color: '#d6ad55',
+                    fontSize: 11,
+                    fontWeight: 700,
+                  }}
+                >
+                  <BadgeCheck size={14} aria-hidden="true" />
+                  Verified
+                </span>
+                <div className="cx-profile-location-status">
   {profile.location && (
     <span className="cx-profile-location">
       <MapPin size={12} /> {profile.location}
@@ -839,6 +907,30 @@ function ProfilePage() {
               <article className="cx-profile-chart-card"><div><Gamepad2 size={18} /><strong>Recent Result</strong></div><p>{games[0].result} against {games[0].opponent} in {games[0].mode}. Review the recent match list for more context.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Games')}>View Games <ChevronRight size={15} /></button></article>
               <article className="cx-profile-chart-card"><div><Activity size={18} /><strong>Activity Pulse</strong></div><p>See your five latest chess-related actions in chronological order, without mixing them into match history.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Activity')}>View Activity <ChevronRight size={15} /></button></article>
             </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+                gap: 10,
+                marginTop: 12,
+              }}
+            >
+              <article style={{ padding: 14, borderRadius: 12, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
+                <span style={{ color: 'var(--cx-gold)', fontSize: 9, fontWeight: 800, letterSpacing: '.1em' }}>PERSONAL BEST</span>
+                <strong style={{ display: 'block', marginTop: 6, color: 'var(--cx-text)', fontSize: 15 }}>—</strong>
+                <small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Peak rating not recorded</small>
+              </article>
+              <article style={{ padding: 14, borderRadius: 12, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
+                <span style={{ color: 'var(--cx-gold)', fontSize: 9, fontWeight: 800, letterSpacing: '.1em' }}>TOURNAMENT RESULT</span>
+                <strong style={{ display: 'block', marginTop: 6, color: 'var(--cx-text)', fontSize: 15 }}>Sample</strong>
+                <small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Sample tournament result</small>
+              </article>
+              <article style={{ padding: 14, borderRadius: 12, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
+                <span style={{ color: 'var(--cx-gold)', fontSize: 9, fontWeight: 800, letterSpacing: '.1em' }}>RATING MILESTONE</span>
+                <strong style={{ display: 'block', marginTop: 6, color: 'var(--cx-muted)', fontSize: 15 }}>Locked</strong>
+                <small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Unlocks when rating history is available</small>
+              </article>
+            </div>
           </section>
         )}
 
@@ -847,7 +939,7 @@ function ProfilePage() {
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
                 <h2>Ratings</h2>
-                <button className="cx-profile-view-all" onClick={() => navigate('/profile/ratings')} type="button">View All <ChevronRight size={15} /></button>
+                <button className="cx-profile-view-all" onClick={() => navigate('/profile/games')} type="button">View All <ChevronRight size={15} /></button>
               </div>
               <div className="cx-profile-rating-track" tabIndex={0} aria-label="Ratings">
                 {ratings.map((item) => (
@@ -875,6 +967,72 @@ function ProfilePage() {
                   <div className="cx-profile-insight-placeholder"><span>Highest rating</span><strong>—</strong><span>Milestones reached</span><strong>—</strong></div>
                   <small>Requires rating history · No live data</small>
                 </article>
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'minmax(0, 1.6fr) minmax(220px, 1fr)',
+                  gap: 14,
+                  marginTop: 16,
+                }}
+              >
+                <div style={{ padding: 16, borderRadius: 14, border: '1px solid var(--cx-border)', background: 'var(--cx-surface)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                    <h3 style={{ margin: 0, color: 'var(--cx-text)', fontSize: 13 }}>Rating history (sample)</h3>
+                    <span style={{ color: 'var(--cx-gold)', fontSize: 9, fontWeight: 800, letterSpacing: '.08em' }}>PROTOTYPE DATA</span>
+                  </div>
+                  <div style={{ overflowX: 'auto', marginTop: 12 }} tabIndex={0} role="region" aria-label="Rating history data table">
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
+                      <caption style={{ textAlign: 'left', color: 'var(--cx-muted)', fontSize: 11, paddingBottom: 8 }}>Sample rating history by format. Not live data.</caption>
+                      <thead>
+                        <tr style={{ color: 'var(--cx-muted)', textAlign: 'left', borderBottom: '1px solid var(--cx-border)' }}>
+                          <th scope="col" style={{ padding: '8px 6px' }}>Format</th>
+                          <th scope="col" style={{ padding: '8px 6px' }}>Rating</th>
+                          <th scope="col" style={{ padding: '8px 6px' }}>Change</th>
+                          <th scope="col" style={{ padding: '8px 6px' }}>Date</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style={{ borderBottom: '1px solid var(--cx-border)' }}>
+                          <th scope="row" style={{ textAlign: 'left', padding: '8px 6px', color: 'var(--cx-text)' }}>Blitz</th>
+                          <td style={{ padding: '8px 6px' }}>1420</td>
+                          <td style={{ padding: '8px 6px', color: 'var(--cx-green)' }}>+12</td>
+                          <td style={{ padding: '8px 6px', color: 'var(--cx-muted)' }}>Sample game</td>
+                        </tr>
+                        <tr style={{ borderBottom: '1px solid var(--cx-border)' }}>
+                          <th scope="row" style={{ textAlign: 'left', padding: '8px 6px', color: 'var(--cx-text)' }}>Rapid</th>
+                          <td style={{ padding: '8px 6px' }}>1388</td>
+                          <td style={{ padding: '8px 6px', color: 'var(--cx-green)' }}>+5</td>
+                          <td style={{ padding: '8px 6px', color: 'var(--cx-muted)' }}>Sample game</td>
+                        </tr>
+                        <tr>
+                          <th scope="row" style={{ textAlign: 'left', padding: '8px 6px', color: 'var(--cx-text)' }}>Classical</th>
+                          <td style={{ padding: '8px 6px' }}>—</td>
+                          <td style={{ padding: '8px 6px', color: 'var(--cx-muted)' }}>No rating yet</td>
+                          <td style={{ padding: '8px 6px', color: 'var(--cx-muted)' }}>—</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div style={{ padding: 16, borderRadius: 14, border: '1px solid var(--cx-border)', background: 'var(--cx-surface)' }}>
+                  <h3 style={{ margin: 0, color: 'var(--cx-text)', fontSize: 13 }}>Milestones</h3>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 8, fontSize: 11 }}>
+                    <li style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                      <span style={{ color: 'var(--cx-text)' }}>Rating 1200</span>
+                      <strong style={{ color: 'var(--cx-green)', fontSize: 10 }}>Reached</strong>
+                    </li>
+                    <li style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                      <span style={{ color: 'var(--cx-text)' }}>Rating 1500</span>
+                      <strong style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Locked</strong>
+                    </li>
+                    <li style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                      <span style={{ color: 'var(--cx-text)' }}>Rating 1800</span>
+                      <strong style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Locked</strong>
+                    </li>
+                  </ul>
+                  <small style={{ display: 'block', marginTop: 12, color: 'var(--cx-muted)', fontSize: 10 }}>Locked/upcoming milestones are clearly labelled.</small>
+                </div>
               </div>
             </section>
           </div>
@@ -920,14 +1078,14 @@ function ProfilePage() {
 
         {activeTab === 'Games' && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-games" aria-labelledby="cx-profile-tab-games" tabIndex={0}>
-            <div className="cx-profile-section-heading"><h2>Game History</h2></div>
+            <div className="cx-profile-section-heading"><h2>Game History</h2><button className="cx-profile-view-all" onClick={() => navigate('/profile/games')} type="button">View All <ChevronRight size={15} /></button></div>
             <GameRows />
           </section>
         )}
 
         {(activeTab === 'Overview' || activeTab === 'Friends') && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-friends" aria-labelledby="cx-profile-tab-friends" tabIndex={0}>
-            <div className="cx-profile-section-heading"><h2>Friends</h2></div>
+            <div className="cx-profile-section-heading"><h2>Friends</h2><button className="cx-profile-view-all" onClick={() => navigate('/profile/friends')} type="button">View All <ChevronRight size={15} /></button></div>
             <div className="cx-profile-friends-track" tabIndex={0} aria-label="Friends">
               {friends.map((friend) => (
                 <article className="cx-profile-friend-card" key={friend.username}>
@@ -947,7 +1105,7 @@ function ProfilePage() {
 
         {(activeTab === 'Overview' || activeTab === 'Achievements') && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-achievements" aria-labelledby="cx-profile-tab-achievements" tabIndex={0}>
-            <div className="cx-profile-section-heading"><h2>Achievements</h2></div>
+            <div className="cx-profile-section-heading"><h2>Achievements</h2><button className="cx-profile-view-all" onClick={() => navigate('/profile/achievements')} type="button">View All <ChevronRight size={15} /></button></div>
             <AchievementCards items={achievements.filter((achievement) => achievement.achieved)} locked={false} rows={1} preview />
           </section>
         )}
@@ -970,6 +1128,20 @@ function ProfilePage() {
                 <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-accent, #d6ad55)' }}><Trophy size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Achievement collection</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>{achievements.filter((item) => item.achieved).length} earned achievements are represented in this preview.</small></span></li>
                 <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-muted)' }}><ChartNoAxesCombined size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Rating milestones</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Personal bests and rating milestones will populate when verified rating history is connected.</small></span></li>
               </ol>
+            </div>
+            <div
+              style={{
+                marginTop: 14,
+                padding: '10px 12px',
+                borderRadius: 10,
+                border: '1px solid var(--cx-border)',
+                color: 'var(--cx-muted)',
+                fontSize: 11,
+                lineHeight: 1.5,
+              }}
+            >
+              <strong>Data labels:</strong> Sample data for this prototype. No target
+              dates are shown without a defensible estimate.
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 14 }}>
               <article style={{ padding: 16, borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>PERSONAL BEST</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 25 }}>—</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Peak rating not recorded</small></article>

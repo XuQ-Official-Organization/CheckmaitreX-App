@@ -124,9 +124,9 @@
 .cx-profile-stat-group h3 {
   margin: 0 0 2px;
   color: var(--cx-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.2;
   letter-spacing: 0.8px;
   text-transform: uppercase;
 }

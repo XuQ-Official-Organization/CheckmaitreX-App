@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -7,7 +7,10 @@ import {
   Send,
   X,
   MessageSquare,
-  Sparkles,
+  Camera,
+  Image as ImageIcon,
+  FileText,
+  Mic,
 } from 'lucide-react'
 
 import MaitronXAssistant from '../components/MaitronXAssistant'
@@ -33,6 +36,12 @@ export default function MaitronXPage() {
   const [input, setInput] = useState('')
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [showHistory, setShowHistory] = useState(false)
+  const [showAttachmentMenu, setShowAttachmentMenu] = useState(false)
+  const [voiceRequestSignal, setVoiceRequestSignal] = useState(0)
+  const [selectedFiles, setSelectedFiles] = useState<string[]>([])
+  const cameraInputRef = useRef<HTMLInputElement>(null)
+  const photoInputRef = useRef<HTMLInputElement>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   function sendMessage(value = input) {
     const text = value.trim()
@@ -164,10 +173,6 @@ export default function MaitronXPage() {
           text-align: center;
         }
 
-        .mx-conversation-empty svg {
-          color: #d9b45b;
-        }
-
         .mx-conversation-empty strong {
           color: #e5bd68;
           font-size: 13px;
@@ -271,6 +276,67 @@ export default function MaitronXPage() {
           color: #777168;
         }
 
+        .mx-composer-action {
+          display: grid;
+          place-items: center;
+          flex: 0 0 38px;
+          width: 38px;
+          height: 38px;
+          border: 1px solid #d9b45b40;
+          border-radius: 10px;
+          color: #e5bd68;
+          background: #211d16;
+          cursor: pointer;
+        }
+
+        .mx-composer-action:hover,
+        .mx-composer-action[aria-expanded="true"] {
+          border-color: #d9b45b;
+          background: #292216;
+        }
+
+        .mx-attachment-menu {
+          position: absolute;
+          z-index: 20;
+          left: 0;
+          bottom: calc(100% + 10px);
+          display: grid;
+          gap: 4px;
+          width: 170px;
+          padding: 7px;
+          border: 1px solid #d9b45b55;
+          border-radius: 12px;
+          background: #191713;
+          box-shadow: 0 12px 30px #0009;
+        }
+
+        .mx-attachment-option {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          width: 100%;
+          padding: 10px;
+          border: 0;
+          border-radius: 8px;
+          color: #e6d4aa;
+          background: transparent;
+          font: inherit;
+          font-size: 12px;
+          text-align: left;
+          cursor: pointer;
+        }
+
+        .mx-attachment-option:hover {
+          background: #292216;
+        }
+
+        .mx-selected-files {
+          margin-top: 8px;
+          color: #aaa39a;
+          font-size: 10px;
+          overflow-wrap: anywhere;
+        }
+
         .mx-send {
           display: grid;
           place-items: center;
@@ -350,10 +416,7 @@ export default function MaitronXPage() {
           <ArrowLeft size={19} />
         </button>
 
-        <div className="mx-page-brand">
-          <Sparkles size={19} />
-          MaîtronX
-        </div>
+        <div className="mx-page-brand">MaîtronX</div>
 
         <div className="mx-page-actions">
           <button
@@ -398,31 +461,30 @@ export default function MaitronXPage() {
             </div>
           ) : (
             <div className="mx-history-empty">
-              Wala pang conversation sa session na ito.
+              No conversations in this session yet.
             </div>
           )}
         </section>
       )}
 
       <section className="mx-page-intro">
-        <h1>Meet MaîtronX</h1>
+        <h1>Think Beyond the Board.</h1>
         <p>
-          Your chess companion for learning, exploring,
-          and improving your game.
+          Explore chess through deeper insights, strategic thinking,
+          and meaningful conversation.
         </p>
       </section>
 
       <section className="mx-page-assistant">
-        <MaitronXAssistant fullPage />
+        <MaitronXAssistant fullPage voiceRequestSignal={voiceRequestSignal} />
       </section>
 
       <section className="mx-conversation">
         {messages.length === 0 ? (
           <div className="mx-conversation-empty">
-            <Sparkles size={25} />
             <strong>Start a conversation</strong>
             <span>
-              Mag-type ng tanong o pumili ng topic sa ibaba.
+              Type a question or choose a topic below.
             </span>
           </div>
         ) : (
@@ -438,15 +500,11 @@ export default function MaitronXPage() {
       </section>
 
       <div className="mx-backend-notice">
-        Frontend preview: Ang message composer at conversation
-        interface ay prototype pa lamang. Magiging available
-        ang AI responses at synced chat history kapag nakakonekta
-        na ang backend.
+        Preview: The message composer and conversation interface are currently a prototype. AI responses and synced chat history will be available when the backend is connected.
       </div>
 
       <section className="mx-topics">
         <div className="mx-topics-title">
-          <Sparkles size={15} />
           Explore Chess Topics
         </div>
 
@@ -471,12 +529,72 @@ export default function MaitronXPage() {
           sendMessage()
         }}
       >
+        <div className="mx-attachment-wrap">
+          <button
+            type="button"
+            className="mx-composer-action"
+            aria-label="Add attachment"
+            aria-expanded={showAttachmentMenu}
+            aria-haspopup="menu"
+            onClick={() => setShowAttachmentMenu((open) => !open)}
+          >
+            <Plus size={19} />
+          </button>
+
+          {showAttachmentMenu && (
+            <div className="mx-attachment-menu" role="menu" aria-label="Add attachment">
+              <button type="button" className="mx-attachment-option" role="menuitem" onClick={() => { setShowAttachmentMenu(false); cameraInputRef.current?.click() }}>
+                <Camera size={17} /> Camera
+              </button>
+              <button type="button" className="mx-attachment-option" role="menuitem" onClick={() => { setShowAttachmentMenu(false); photoInputRef.current?.click() }}>
+                <ImageIcon size={17} /> Photos
+              </button>
+              <button type="button" className="mx-attachment-option" role="menuitem" onClick={() => { setShowAttachmentMenu(false); fileInputRef.current?.click() }}>
+                <FileText size={17} /> Files
+              </button>
+            </div>
+          )}
+        </div>
+
+        <input
+          ref={cameraInputRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          hidden
+          onChange={(event) => setSelectedFiles(Array.from(event.target.files ?? []).map((file) => file.name))}
+        />
+        <input
+          ref={photoInputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          hidden
+          onChange={(event) => setSelectedFiles(Array.from(event.target.files ?? []).map((file) => file.name))}
+        />
+        <input
+          ref={fileInputRef}
+          type="file"
+          multiple
+          hidden
+          onChange={(event) => setSelectedFiles(Array.from(event.target.files ?? []).map((file) => file.name))}
+        />
+
         <input
           value={input}
           onChange={(event) => setInput(event.target.value)}
           placeholder="Ask MaîtronX about chess..."
           aria-label="Message MaîtronX"
         />
+
+        <button
+          type="button"
+          className="mx-composer-action"
+          aria-label="Start voice conversation"
+          onClick={() => setVoiceRequestSignal((value) => value + 1)}
+        >
+          <Mic size={18} />
+        </button>
 
         <button
           type="submit"
@@ -487,6 +605,11 @@ export default function MaitronXPage() {
           <Send size={17} />
         </button>
       </form>
+      {selectedFiles.length > 0 && (
+        <div className="mx-selected-files" aria-live="polite">
+          Selected: {selectedFiles.join(', ')}
+        </div>
+      )}
     </main>
   )
 }
