@@ -161,7 +161,7 @@ the same unread count used by the UI.
 - Production promotion is a separate, approved step.
 ## Homepage (Home discovery) handoff notes
 
-Status: **frontend frozen / waiting for backend implementation.**
+Status: **frontend ready for backend implementation / not finalized.**
 Last updated: 2026-12-25
 
 ### Current prototype behavior
@@ -169,28 +169,31 @@ Last updated: 2026-12-25
 - Daily Chess Discovery section with rotating title across 12 categories
   (Puzzle, Player, Game, Move, Opening, Strategy, Tactic, Lesson, Endgame,
   History, Term, Quote) and a vertical auto-scrolling feed page.
-- Tournaments row: 3 cards (Upcoming, Live, Past), each with 10 sample
-  tournaments and internal vertical auto-scroll.
+- Tournaments row: 3 cards (Upcoming, Live, Past), each with sample
+  tournaments and vertical auto-scroll.
 - Calendar card with 10 layout variants (auto-rotating).
 - Live Chess Rankings card with format switch (Bullet/Blitz/Rapid/Classical/Daily).
 - Recent Chess Highlights, Featured Live Games (Bullet/Blitz/Rapid/Classical/Daily),
-  Game History (scrollable, 30 games), Ratings (infinite auto-scroll),
-  Friends, Featured News.
+  Game History (scrollable, 30 games), Ratings (auto-scroll), Friends,
+  Featured News.
 - All data is sample/illustrative. No backend calls.
 
 ### Backend needed
 
 - Daily content feed API (puzzle, player, game, move, opening, strategy, tactic,
   lesson, endgame, history, term, quote of the day).
-- Tournament list API (upcoming/live/past, 10 recent per category).
+- Tournament list API (upcoming/live/past).
 - Calendar events API (verified schedule).
 - Live rankings API (Bullet/Blitz/Rapid/Classical/Daily top-100).
 - Highlights feed API.
-- Game history API (30 recent games).
+- Game history API.
 - Rating history API (Bullet/Blitz/Rapid/Classical/Daily).
 
 ### Blockers / notes
 
-- Frontend is frozen; only minor polish adjustments expected.
+- Homepage is ready for backend, but **not finalized**. Changes and adjustments
+  are expected after proceeding to the Play Page.
+- Buttons, cards, and sections are in place; backend should swap mock data
+  through the data seam without rewriting the UI.
 - Promotion to production requires explicit approval and an integration pass.
 - Preview deployment is for UX/prototype review only.
