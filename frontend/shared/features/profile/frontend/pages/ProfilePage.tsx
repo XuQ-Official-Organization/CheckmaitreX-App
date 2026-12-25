@@ -358,7 +358,7 @@ const activitySamples = [
   { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity', time: 'Sample · Earlier', daysAgo: 12, sortOrder: 1 },
 ]
 
-function useAutoHorizontalScroll<T extends HTMLElement>(ref: RefObject<T | null>, speed = 1.5) {
+function useAutoHorizontalScroll<T extends HTMLElement>(ref: RefObject<T | null>, speed = 1.5, infinite = false) {
   useEffect(() => {
     const element = ref.current
     if (!element) return
@@ -370,9 +370,10 @@ function useAutoHorizontalScroll<T extends HTMLElement>(ref: RefObject<T | null>
 
     const tick = () => {
       if (!paused) {
-        const max = element.scrollWidth - element.clientWidth
+        const loopPoint = infinite ? element.scrollWidth / 4 : element.scrollWidth
+        const max = loopPoint - element.clientWidth
         if (max > 1) {
-          if (element.scrollLeft >= max - 1) element.scrollLeft = 0
+          if (element.scrollLeft >= loopPoint - 1) element.scrollLeft = 0
           else element.scrollLeft += speed
         }
       }
@@ -505,9 +506,9 @@ function ProfilePage() {
   const insightsTrackRef = useRef<HTMLDivElement>(null)
   const historyTrackRef = useRef<HTMLDivElement>(null)
 
-  useAutoHorizontalScroll(ratingTrackRef, 0.2)
-  useAutoHorizontalScroll(insightsTrackRef, 1.5)
-  useAutoHorizontalScroll(historyTrackRef, 1.5)
+  useAutoHorizontalScroll(ratingTrackRef, 0.2, true)
+  useAutoHorizontalScroll(insightsTrackRef, 0.4, true)
+  useAutoHorizontalScroll(historyTrackRef, 0.4, true)
 
   useEffect(() => {
     if (!showQR) return
@@ -1056,8 +1057,8 @@ function ProfilePage() {
                 <button className="cx-profile-view-all" onClick={() => navigate('/profile/ratings')} type="button">View All <ChevronRight size={15} /></button>
               </div>
               <div className="cx-profile-rating-track" ref={ratingTrackRef} tabIndex={0} aria-label="Ratings by format">
-                {ratings.map((item) => (
-                  <article className="cx-profile-rating-card" key={item.name}>
+                {[...ratings, ...ratings, ...ratings, ...ratings].map((item, idx) => (
+                  <article className="cx-profile-rating-card" key={`${item.name}-${idx}`}>
                     <span>{item.name}</span><strong>{item.rating}</strong><small>{item.change}</small>
                   </article>
                 ))}
