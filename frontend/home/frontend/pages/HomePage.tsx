@@ -376,6 +376,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
   useAutoHorizontalScroll(homeLiveShowcaseTrackRef, 0.6)
   const [featureIndex, setFeatureIndex] = useState(0)
   const [newsIndex, setNewsIndex] = useState(0)
+  const [dailyDiscoveryIndex, setDailyDiscoveryIndex] = useState(0)
   const [chessCornerIndex, setChessCornerIndex] = useState(0)
   const [isCommandDockOpen, setIsCommandDockOpen] = useState(false)
   const [currentTime, setCurrentTime] = useState(() => new Date())
@@ -430,6 +431,13 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
     }, 6500)
     return () => window.clearInterval(interval)
   }, [newsIndex])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setDailyDiscoveryIndex((prev) => (prev + 1) % 12)
+    }, 4000)
+    return () => window.clearInterval(interval)
+  }, [])
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -543,6 +551,13 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
     month: 'long',
     day: 'numeric',
   }).format(currentTime)
+
+  const dailyDiscoveryItems = [
+    'Puzzle of the Day', 'Player of the Day', 'Game of the Day', 'Move of the Day',
+    'Opening of the Day', 'Strategy of the Day', 'Tactic of the Day', 'Lesson of the Day',
+    'Endgame of the Day', 'Chess History of the Day', 'Chess Term of the Day', 'Quote of the Day',
+  ]
+  const dailyDiscoveryTitle = dailyDiscoveryItems[dailyDiscoveryIndex]
 
   const verifiedTitle =
     playerProfile.chessTitle &&
@@ -811,24 +826,35 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
       <section className="cx-section cx-puzzle-day" aria-labelledby="cx-puzzle-day-title">
         <div className="cx-section-heading">
           <div>
-            <span className="cx-overline">DAILY TACTICAL CHALLENGE</span>
-            <h2 id="cx-puzzle-day-title">Puzzle of the Day</h2>
+            <span className="cx-overline">DAILY CHESS DISCOVERY</span>
+            <h2 id="cx-puzzle-day-title">{dailyDiscoveryTitle}</h2>
           </div>
           <span className="cx-preview-tag">DAILY FEATURE</span>
         </div>
         <div className="cx-puzzle-day-card">
-          <div className="cx-puzzle-board" role="img" aria-label="Illustrative chess puzzle board">
-            {['♜','','','♚','','','', '', '','','♟','','♟','','','', '','','','','♙','','','', '','','♙','','','','','', '','','','','♕','','','', '','','','','','','','', '','','','','','','','', '','','','','♔','','',''].map((piece, index) => (
-              <span className={(Math.floor(index / 8) + index % 8) % 2 === 0 ? 'light' : 'dark'} key={index}>{piece}</span>
-            ))}
-          </div>
-          <div className="cx-puzzle-copy">
-            <span className="cx-puzzle-kicker">TODAY'S POSITION · PREVIEW</span>
-            <h3>Find the best move</h3>
-            <p>Test your calculation with one carefully selected position. Solve it to reveal the tactical idea.</p>
-            <div className="cx-puzzle-meta"><span>Difficulty: Intermediate</span><span>White to move</span></div>
-            <button type="button" className="cx-discovery-action" onClick={() => navigate('/puzzles/solve')}>Solve Puzzle <ChevronRight size={16} /></button>
-          </div>
+          {dailyDiscoveryTitle === 'Puzzle of the Day' ? (
+            <>
+              <div className="cx-puzzle-board" role="img" aria-label="Illustrative chess puzzle board">
+                {['♜','','','♚','','','', '', '','','♟','','♟','','','', '','','','','♙','','','', '','','♙','','','','','', '','','','','♕','','','', '','','','','','','','', '','','','','','','','', '','','','','♔','','',''].map((piece, index) => (
+                  <span className={(Math.floor(index / 8) + index % 8) % 2 === 0 ? 'light' : 'dark'} key={index}>{piece}</span>
+                ))}
+              </div>
+              <div className="cx-puzzle-copy">
+                <span className="cx-puzzle-kicker">TODAY'S POSITION · PREVIEW</span>
+                <h3>Find the best move</h3>
+                <p>Test your calculation with one carefully selected position. Solve it to reveal the tactical idea.</p>
+                <div className="cx-puzzle-meta"><span>Difficulty: Intermediate</span><span>White to move</span></div>
+                <button type="button" className="cx-discovery-action" onClick={() => navigate('/puzzles/solve')}>Solve Puzzle <ChevronRight size={16} /></button>
+              </div>
+            </>
+          ) : (
+            <div className="cx-puzzle-copy" style={{ padding: 16 }}>
+              <span className="cx-puzzle-kicker">DAILY CHESS DISCOVERY</span>
+              <h3>{dailyDiscoveryTitle}</h3>
+              <p>Today's featured chess content. Tap to explore the full presentation.</p>
+              <button type="button" className="cx-discovery-action" onClick={() => navigate('/daily-chess-discovery')}>Explore <ChevronRight size={16} /></button>
+            </div>
+          )}
         </div>
       </section>
 
