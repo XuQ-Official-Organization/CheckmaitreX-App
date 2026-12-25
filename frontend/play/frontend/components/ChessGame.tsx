@@ -162,6 +162,7 @@ function ChessGame({
   const [showCoordinates, setShowCoordinates] = useState(true)
   const [boardMenuOpen, setBoardMenuOpen] = useState(false)
   const [showGameOverModal, setShowGameOverModal] = useState(false)
+  const [showGameStartAnimation, setShowGameStartAnimation] = useState(true)
   const [isLightTheme, setIsLightTheme] = useState(
     () =>
       typeof document !== 'undefined' &&
@@ -271,6 +272,14 @@ function ChessGame({
       setShowGameOverModal(false)
     }
   }, [isOver, result])
+
+  // Hide game-start animation after 2.5s.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setShowGameStartAnimation(false)
+    }, 2500)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   const displayGame = useMemo(
     () =>
@@ -565,6 +574,31 @@ function ChessGame({
         <p className="cx-game-notice" role="note">
           {variantNotice}
         </p>
+      )}
+
+      {showGameStartAnimation && (
+        <div className="cx-game-start-overlay" aria-hidden="true">
+          <div className="cx-game-start-board">
+            <div className="cx-game-start-grid">
+              {Array.from({ length: 64 }, (_, i) => (
+                <span
+                  key={i}
+                  className={`cx-game-start-square ${(Math.floor(i / 8) + (i % 8)) % 2 === 0 ? 'light' : 'dark'}`}
+                  style={{ animationDelay: `${(i % 8) * 0.03 + Math.floor(i / 8) * 0.03}s` }}
+                />
+              ))}
+            </div>
+            <div className="cx-game-start-pieces">
+              <span className="cx-game-start-piece cx-game-start-piece-w" style={{ animationDelay: '0.6s' }}>♔</span>
+              <span className="cx-game-start-piece cx-game-start-piece-b" style={{ animationDelay: '0.8s' }}>♚</span>
+            </div>
+          </div>
+          <div className="cx-game-start-logo">
+            <span className="cx-game-start-title">CheckmaîtréX</span>
+            <span className="cx-game-start-subtitle">Calculate. Conquer. Checkmate.</span>
+          </div>
+          <div className="cx-game-start-glow" />
+        </div>
       )}
 
       <div className="cx-game-layout">
