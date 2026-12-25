@@ -59,6 +59,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cx-board-intro { animation: none; opacity: 0; visibility: hidden; }
+  .cx-board-intro { animation: none; opacity: 1; visibility: visible; }
   .cx-board-intro-fallback-orbit { animation: none; }
 }
