@@ -273,10 +273,11 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
 
     const tick = () => {
       if (!paused) {
-        const loopPoint = infinite ? element.scrollWidth / 4 : element.scrollWidth
-        const max = loopPoint - element.clientWidth
+        const max = infinite
+          ? (element.scrollWidth / 2) - element.clientWidth
+          : element.scrollWidth - element.clientWidth
         if (max > 1) {
-          if (element.scrollLeft >= loopPoint - 1) element.scrollLeft = 0
+          if (element.scrollLeft >= (infinite ? element.scrollWidth / 2 : max) - 1) element.scrollLeft = 0
           else element.scrollLeft += speed
         }
       }
@@ -1098,7 +1099,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
 </div>
 
 <div className="cx-rating-track" ref={homeRatingTrackRef} role="region" aria-label="Chess ratings" tabIndex={0} style={{ scrollBehavior: 'auto' }}>
-            {[...ratings, ...ratings, ...ratings, ...ratings].map((rating, index) => (
+            {[...ratings, ...ratings].map((rating, index) => (
               <article className="cx-rating-card" key={`${rating.name}-${index}`}>
                 <div className="cx-rating-icon">
                   <RatingIcon name={rating.name} />
@@ -1128,7 +1129,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
 </div>
 
 <div className="cx-friends-track" ref={homeFriendsTrackRef} role="region" aria-label="Friends list" tabIndex={0} style={{ scrollBehavior: 'auto' }}>
-            {[...visibleFriends, ...visibleFriends, ...visibleFriends, ...visibleFriends].map((friend, idx) => (
+            {[...visibleFriends, ...visibleFriends].map((friend, idx) => (
               <article className="cx-friend-card" key={`${friend.username}-${idx}`}>
                 <div className="cx-friend-avatar">
                   <CircleUserRound size={31} />
@@ -1221,7 +1222,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
             tabIndex={0}
             style={{ scrollBehavior: 'auto' }}
           >
-            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'] .concat(['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily']).concat(['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily']).concat(['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily']).map((name, idx) => (
+            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily', 'Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'].map((name, idx) => (
               <article className="cx-live-board-card is-selectable" key={`${name}-${idx}`}>
                 <div className="cx-live-board-preview" aria-hidden="true">
                   <div className="cx-live-board-pattern">
