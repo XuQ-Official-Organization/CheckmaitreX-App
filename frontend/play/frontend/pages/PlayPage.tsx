@@ -174,6 +174,7 @@ function PlayPage() {
   )
 
   const [showMoreTimeControls, setShowMoreTimeControls] = useState(false)
+  const [showExploreMore, setShowExploreMore] = useState(false)
 
   useEffect(() => {
     try {
@@ -595,61 +596,86 @@ function PlayPage() {
             const Icon = item.icon
 
             return (
-              <button
-                type="button"
-                key={item.path}
-                className="cx-play-option"
-                onClick={() => navigate(item.path)}
-              >
-                <span className="cx-play-option-icon">
-                  <Icon size={23} strokeWidth={1.8} />
-                </span>
+              <>
+                <button
+                  type="button"
+                  key={`dest-${item.path}`}
+                  className="cx-play-option"
+                  onClick={() => navigate(item.path)}
+                >
+                  <span className="cx-play-option-icon">
+                    <Icon size={23} strokeWidth={1.8} />
+                  </span>
 
-                <span className="cx-play-option-text">
-                  <strong>{item.title}</strong>
-                  <span>{item.description}</span>
-                </span>
+                  <span className="cx-play-option-text">
+                    <strong>{item.title}</strong>
+                    <span>{item.description}</span>
+                  </span>
 
-                <ChevronRight
-                  className="cx-play-option-arrow"
-                  size={19}
-                />
-              </button>
+                  <ChevronRight
+                    className="cx-play-option-arrow"
+                    size={19}
+                  />
+                </button>
+
+                {item.title === 'Tournaments' && (
+                  <>
+                    <button
+                      type="button"
+                      key="explore-more"
+                      className="cx-play-option cx-play-explore-more"
+                      onClick={() => setShowExploreMore((value) => !value)}
+                    >
+                      <span className="cx-play-option-icon">
+                        <ChevronDown size={21} />
+                      </span>
+
+                      <span className="cx-play-option-text">
+                        <strong>Explore More</strong>
+                      </span>
+
+                      <ChevronDown
+                        className={`cx-play-explore-arrow ${showExploreMore ? 'rotated' : ''}`}
+                        size={19}
+                      />
+                    </button>
+
+                    {showExploreMore && [
+                      { title: 'Game Lobby', path: '/play-features?feature=lobby', icon: Bot },
+                      { title: 'Spectator Mode', path: '/play-features?feature=spectator', icon: Users },
+                      { title: 'Challenge Center', path: '/play-features?feature=challenge', icon: GraduationCap },
+                      { title: 'Playing Goals', path: '/play-features?feature=goals', icon: Trophy },
+                      { title: 'Fair Play', path: '/play-features?feature=fairplay', icon: ShieldCheck },
+                    ].map((item) => {
+                      const Icon = item.icon
+
+                      return (
+                        <button
+                          type="button"
+                          key={`explore-${item.path}`}
+                          className="cx-play-option cx-play-explore-sub"
+                          onClick={() => navigate(item.path)}
+                        >
+                          <span className="cx-play-option-icon">
+                            <Icon size={23} strokeWidth={1.8} />
+                          </span>
+
+                          <span className="cx-play-option-text">
+                            <strong>{item.title}</strong>
+                          </span>
+
+                          <ChevronRight
+                            className="cx-play-option-arrow"
+                            size={19}
+                          />
+                        </button>
+                      )
+                    })}
+                  </>
+                )}
+              </>
             )
           })}
-        </section>
-
-        <section className="cx-play-options">
-          <div className="cx-play-section-heading">
-            <div>
-              <span className="cx-play-panel-overline">MORE PLAY FEATURES</span>
-              <h2>Explore More</h2>
-            </div>
-          </div>
-
-          {[
-            { title: 'Game Lobby', path: '/play-features?feature=lobby' },
-            { title: 'Spectator Mode', path: '/play-features?feature=spectator' },
-            { title: 'Challenge Center', path: '/play-features?feature=challenge' },
-            { title: 'Playing Goals', path: '/play-features?feature=goals' },
-            { title: 'Fair Play', path: '/play-features?feature=fairplay' },
-          ].map((item) => (
-            <button
-              type="button"
-              key={item.title}
-              className="cx-play-option"
-              onClick={() => navigate(item.path)}
-            >
-              <span className="cx-play-option-text">
-                <strong>{item.title}</strong>
-              </span>
-
-              <ChevronRight
-                className="cx-play-option-arrow"
-                size={19}
-              />
-            </button>
-          ))}
         </section>
 
         <footer className="cx-play-footer">
