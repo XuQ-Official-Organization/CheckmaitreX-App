@@ -3437,3 +3437,11 @@
   scrollbar-color: var(--cx-gold) var(--cx-border);
   scroll-behavior: auto;
 }
+
+.cx-tournaments-fixed-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--cx-surface);
+  padding-bottom: 6px;
+}
