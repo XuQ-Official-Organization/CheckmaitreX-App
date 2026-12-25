@@ -3337,3 +3337,85 @@
     -webkit-backdrop-filter: blur(16px) saturate(1.4);
   }
 }
+
+/* Welcome emblem logo */
+.cx-home .cx-welcome-emblem > img.cx-welcome-logo {
+  width: clamp(62px, 9vw, 104px);
+  height: auto;
+  border-radius: 50%;
+  object-fit: contain;
+  animation: cx-welcome-logo-spin 18s linear infinite;
+  filter: drop-shadow(0 6px 18px rgba(217, 180, 91, 0.28));
+}
+
+@keyframes cx-welcome-logo-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-home .cx-welcome-emblem > img.cx-welcome-logo {
+    animation: none;
+  }
+}
+
+/* Clickable discovery cards */
+.cx-home .cx-discovery-card[role="button"] {
+  cursor: pointer;
+}
+
+/* Vertical category lists */
+.cx-tournament-category-list,
+.cx-ranking-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 128px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 2px 4px 2px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cx-gold) var(--cx-border);
+}
+
+.cx-tournament-category-row,
+.cx-ranking-category-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--cx-border);
+  border-radius: 10px;
+  color: var(--cx-text);
+  background: var(--cx-surface-2);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cx-tournament-category-row strong,
+.cx-ranking-category-row strong {
+  display: block;
+  color: var(--cx-text);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.cx-tournament-category-row span,
+.cx-ranking-category-row span {
+  color: var(--cx-muted);
+  font-size: 9px;
+}
+
+.cx-tournament-category-row svg,
+.cx-ranking-category-row svg {
+  margin-left: auto;
+  color: var(--cx-gold);
+  flex: 0 0 auto;
+}
+
+.cx-tournament-category-row:hover,
+.cx-ranking-category-row:hover {
+  border-color: rgba(217, 180, 91, 0.45);
+}

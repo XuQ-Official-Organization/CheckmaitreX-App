@@ -20,6 +20,9 @@ const AnalysisPage = lazy(() => import('../../play/frontend/pages/AnalysisPage')
 const OpeningsPage = lazy(() => import('../../play/frontend/pages/OpeningsPage'))
 const GameHistoryPage = lazy(() => import('../../play/frontend/pages/GameHistoryPage'))
 const LeaderboardPage = lazy(() => import('../../play/frontend/pages/LeaderboardPage'))
+const TournamentsPage = lazy(() => import('../../play/frontend/pages/TournamentsPage'))
+const ChessCalendarPage = lazy(() => import('../../play/frontend/pages/ChessCalendarPage'))
+const LiveRankingsPage = lazy(() => import('../../play/frontend/pages/LiveRankingsPage'))
 const LiquidGlassLabPage = lazy(() => import('../../play/frontend/pages/LiquidGlassLabPage'))
 
 const PuzzlesPage = lazy(() => import('../../puzzles/frontend/pages/PuzzlesPage'))
@@ -37,6 +40,7 @@ const PuzzleBattlePage = lazy(() => import('../../puzzles/frontend/pages/PuzzleB
 const PuzzleTurboPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleTurboPage'))
 const PuzzleDashboardPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleDashboardPage'))
 const PuzzleHistoryPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleHistoryPage'))
+const PuzzleSolvePage = lazy(() => import('../../puzzles/frontend/pages/PuzzleSolvePage'))
 
 const LearnPage = lazy(() => import('../../learn/frontend/pages/LearnPage'))
 const WatchPage = lazy(() => import('../../watch/frontend/pages/WatchPage'))
@@ -218,6 +222,21 @@ function AppRoutes() {
           element={<TournamentDetailsPage />}
         />
 
+        <Route
+          path="tournaments"
+          element={<TournamentsPage />}
+        />
+
+        <Route
+          path="chess-calendar"
+          element={<ChessCalendarPage />}
+        />
+
+        <Route
+          path="live-rankings"
+          element={<LiveRankingsPage />}
+        />
+
         {/* PUZZLES */}
 
         <Route
@@ -297,6 +316,11 @@ function AppRoutes() {
           element={<PuzzleTurboPage />}
         />
         
+        <Route
+          path="puzzles/solve"
+          element={<PuzzleSolvePage />}
+        />
+
         <Route
           path="puzzles/:section"
           element={<PuzzleDestinationPage />}

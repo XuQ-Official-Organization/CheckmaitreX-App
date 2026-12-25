@@ -1,0 +1,104 @@
+.cx-live-rankings-page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 18px 40px;
+}
+
+.cx-live-rankings-note {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  background: var(--cx-surface);
+  color: var(--cx-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cx-sample-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 8px;
+  border: 1px solid rgba(217, 180, 91, 0.45);
+  border-radius: 999px;
+  color: var(--cx-gold);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.cx-live-rankings-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cx-live-rankings-tabs button {
+  padding: 8px 12px;
+  border: 1px solid var(--cx-border);
+  border-radius: 999px;
+  color: var(--cx-muted);
+  background: var(--cx-surface);
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.cx-live-rankings-tabs button.active {
+  background: var(--cx-gold);
+  color: #171717;
+  border-color: var(--cx-gold);
+}
+
+.cx-live-rankings-list {
+  max-height: 520px;
+  overflow-y: auto;
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  background: var(--cx-surface);
+  scrollbar-width: thin;
+}
+
+.cx-live-rankings-list article {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--cx-border);
+}
+
+.cx-live-rankings-list article > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(217, 180, 91, 0.12);
+  color: var(--cx-gold);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.cx-live-rankings-list article div {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cx-live-rankings-list article strong {
+  color: var(--cx-text);
+  font-size: 12px;
+}
+
+.cx-live-rankings-list article small {
+  color: var(--cx-muted);
+  font-size: 9px;
+}
+
+.cx-live-rankings-list article b {
+  color: var(--cx-text);
+  font-size: 13px;
+  font-weight: 800;
+}

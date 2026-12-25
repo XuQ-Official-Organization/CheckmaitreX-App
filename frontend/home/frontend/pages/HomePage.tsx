@@ -6,6 +6,7 @@ import DailyQuote from '../components/DailyQuote'
 import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
 type DailyChessCornerContent = ReturnType<typeof import('../lib/chessCornerContent').getDailyChessCornerContent>
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
+import checkmaitrexLogo from '../../../shared/assets/logos/CheckmaitreX-App-Logo.png'
 import '../styles/HomePage.css'
 import {
   ChevronRight,
@@ -236,13 +237,87 @@ function RatingIcon({ name }: { name: string }) {
 }
 
 
+
+function useAutoVerticalScroll(ref: React.RefObject<HTMLDivElement | null>, speed = 0.6) {
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    let idle: ReturnType<typeof setTimeout> | undefined
+    let paused = false
+
+    const tick = () => {
+      if (!paused) {
+        const max = element.scrollHeight - element.clientHeight
+        if (max > 1) {
+          if (element.scrollTop >= max - 1) element.scrollTop = 0
+          else element.scrollTop += speed
+        }
+      }
+      frame = requestAnimationFrame(tick)
+    }
+
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(tick)
+    }
+
+    const pause = () => {
+      paused = true
+      if (idle) {
+        clearTimeout(idle)
+        idle = undefined
+      }
+    }
+
+    const resume = () => {
+      paused = false
+      start()
+    }
+
+    const pauseTemporarily = () => {
+      pause()
+      if (idle) clearTimeout(idle)
+      idle = setTimeout(() => {
+        idle = undefined
+        resume()
+      }, 2500)
+    }
+
+    element.addEventListener('mouseenter', pause)
+    element.addEventListener('focusin', pause)
+    element.addEventListener('pointermove', pauseTemporarily)
+    element.addEventListener('touchstart', pauseTemporarily, { passive: true })
+    element.addEventListener('mouseleave', resume)
+    element.addEventListener('focusout', resume)
+
+    start()
+
+    return () => {
+      cancelAnimationFrame(frame)
+      if (idle) clearTimeout(idle)
+      element.removeEventListener('mouseenter', pause)
+      element.removeEventListener('focusin', pause)
+      element.removeEventListener('pointermove', pauseTemporarily)
+      element.removeEventListener('touchstart', pauseTemporarily)
+      element.removeEventListener('mouseleave', resume)
+      element.removeEventListener('focusout', resume)
+    }
+  }, [ref, speed])
+}
+
   function HomePage() {
   const navigate = useNavigate() 
   const featureTrackRef = useRef<HTMLDivElement>(null)
   const newsTrackRef = useRef<HTMLDivElement>(null)
   const newsAutoScrollPauseUntilRef = useRef(0)
+  const tournamentCategoryRef = useRef<HTMLDivElement>(null)
+  const rankingCategoryRef = useRef<HTMLDivElement>(null)
   const chessCornerTrackRef = useRef<HTMLDivElement>(null)
   const autoScrollPauseUntilRef = useRef(0)
+  useAutoVerticalScroll(tournamentCategoryRef, 0.5)
+  useAutoVerticalScroll(rankingCategoryRef, 0.5)
   const [featureIndex, setFeatureIndex] = useState(0)
   const [newsIndex, setNewsIndex] = useState(0)
   const [chessCornerIndex, setChessCornerIndex] = useState(0)
@@ -578,7 +653,7 @@ function RatingIcon({ name }: { name: string }) {
         <p>{welcomeMessage}</p>
       </div>
       <div className="cx-welcome-emblem" aria-hidden="true">
-        <span>♞</span>
+        <img src={checkmaitrexLogo} alt="" className="cx-welcome-logo" />
         <small>MAKE YOUR NEXT MOVE</small>
       </div>
     </LiquidGlassSurface>
@@ -696,26 +771,34 @@ function RatingIcon({ name }: { name: string }) {
             <h3>Find the best move</h3>
             <p>Test your calculation with one carefully selected position. Solve it to reveal the tactical idea.</p>
             <div className="cx-puzzle-meta"><span>Difficulty: Intermediate</span><span>White to move</span></div>
-            <button type="button" className="cx-discovery-action" onClick={() => navigate('/puzzles')}>Solve Puzzle <ChevronRight size={16} /></button>
+            <button type="button" className="cx-discovery-action" onClick={() => navigate('/puzzles/solve')}>Solve Puzzle <ChevronRight size={16} /></button>
           </div>
         </div>
       </section>
 
       <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
-        <section className="cx-discovery-card cx-tournaments" aria-labelledby="cx-tournaments-title">
+        <section className="cx-discovery-card cx-tournaments" aria-labelledby="cx-tournaments-title" role="button" tabIndex={0} onClick={() => navigate('/tournaments?segment=upcoming')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/tournaments?segment=upcoming') } }}>
           <div className="cx-section-heading">
             <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id="cx-tournaments-title">Upcoming Tournaments</h2></div>
             <Trophy size={21} />
           </div>
-          <div className="cx-event-list">
-            <article><span className="cx-event-date">JAN<br /><strong>08</strong></span><div><strong>Open Championship</strong><span>Classical · International</span></div><em>PREVIEW</em></article>
-            <article><span className="cx-event-date">JAN<br /><strong>16</strong></span><div><strong>Rapid Masters</strong><span>Rapid · Open</span></div><em>PREVIEW</em></article>
-            <article><span className="cx-event-date">JAN<br /><strong>24</strong></span><div><strong>Weekend Blitz Cup</strong><span>Blitz · Online</span></div><em>PREVIEW</em></article>
+          <div className="cx-tournament-category-list" ref={tournamentCategoryRef} tabIndex={0} aria-label="Tournament categories" onClick={(event) => event.stopPropagation()}>
+            {[
+              { key: 'upcoming', label: 'Upcoming Tournaments', detail: 'Open registration and scheduled events' },
+              { key: 'live', label: 'Live Tournaments', detail: 'In-progress competitions' },
+              { key: 'past', label: 'Past Tournaments', detail: 'Completed events and results' },
+            ].map((item) => (
+              <button type="button" key={item.key} className="cx-tournament-category-row" onClick={() => navigate(`/tournaments?segment=${item.key}`)}>
+                <strong>{item.label}</strong>
+                <span>{item.detail}</span>
+                <ChevronRight size={14} />
+              </button>
+            ))}
           </div>
-          <p className="cx-discovery-footnote">Illustrative entries only. Official event data is not connected.</p>
+          <p className="cx-discovery-footnote">Tap a category to open the tournaments page. Illustrative entries only.</p>
         </section>
 
-        <section className="cx-discovery-card cx-chess-calendar" aria-labelledby="cx-calendar-title">
+        <section className="cx-discovery-card cx-chess-calendar" aria-labelledby="cx-calendar-title" role="button" tabIndex={0} onClick={() => navigate('/chess-calendar')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/chess-calendar') } }}>
           <div className="cx-section-heading">
             <div><span className="cx-overline">EVENT SCHEDULE</span><h2 id="cx-calendar-title">Chess Calendar</h2></div>
             <CalendarDays size={21} />
@@ -723,18 +806,24 @@ function RatingIcon({ name }: { name: string }) {
           <div className="cx-calendar-month"><strong>December 2026</strong><span>EVENT OVERVIEW</span></div>
           <div className="cx-calendar-weekdays">{['S','M','T','W','T','F','S'].map((day, i) => <span key={day + i}>{day}</span>)}</div>
           <div className="cx-calendar-days">{Array.from({length: 35}, (_, i) => i < 2 || i > 32 ? null : i - 1).map((day, i) => <span className={day === 13 ? 'is-today' : [15, 19, 26].includes(day || 0) ? 'has-event' : ''} key={i}>{day}</span>)}</div>
-          <p className="cx-discovery-footnote">Sample calendar layout · event dates require a verified schedule.</p>
+          <p className="cx-discovery-footnote">Tap to open the full chess calendar. Sample dates require a verified schedule.</p>
         </section>
 
-        <section className="cx-discovery-card cx-live-rankings" aria-labelledby="cx-rankings-title">
+        <section className="cx-discovery-card cx-live-rankings" aria-labelledby="cx-rankings-title" role="button" tabIndex={0} onClick={() => navigate('/live-rankings')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/live-rankings') } }}>
           <div className="cx-section-heading">
             <div><span className="cx-overline">PLAYER STANDINGS</span><h2 id="cx-rankings-title">Live Chess Rankings</h2></div>
             <Crown size={21} />
           </div>
-          <div className="cx-ranking-list">
-            {['Top-ranked player','Second-ranked player','Third-ranked player'].map((player, i) => <article key={player}><span>{i + 1}</span><div><strong>{player}</strong><small>Global leaderboard preview</small></div><b>—</b></article>)}
+          <div className="cx-ranking-category-list" ref={rankingCategoryRef} tabIndex={0} aria-label="Ranking formats" onClick={(event) => event.stopPropagation()}>
+            {['Bullet', 'Blitz', 'Rapid', 'Daily'].map((format) => (
+              <button type="button" key={format} className="cx-ranking-category-row" onClick={() => navigate(`/live-rankings?format=${format.toLowerCase()}`)}>
+                <strong>Live Chess Rankings</strong>
+                <span>{format}</span>
+                <ChevronRight size={14} />
+              </button>
+            ))}
           </div>
-          <p className="cx-discovery-footnote">No live ratings are displayed until a trusted ranking source is connected.</p>
+          <p className="cx-discovery-footnote">Tap a format to open the rankings page. Sample data only.</p>
         </section>
 
         <section className="cx-discovery-card cx-highlights" aria-labelledby="cx-highlights-title">
