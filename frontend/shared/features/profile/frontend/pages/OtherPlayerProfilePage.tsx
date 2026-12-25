@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, User, MapPin, Swords, Eye, EyeOff, Users } from 'lucide-react'
+import { ArrowLeft, User, MapPin, Swords, Eye, Users, Lock } from 'lucide-react'
 
 import '../styles/ProfileLayout.css'
 
@@ -23,13 +23,12 @@ export default function OtherPlayerProfilePage() {
   const navigate = useNavigate()
   const [visibility] = useState<Visibility>(otherPlayer.visibility)
 
-  const isPublic = visibility === 'public'
-  const isFriends = visibility === 'friends'
-  const isPrivate = visibility === 'private'
+  // Viewer relationship (prototype: assume viewer is NOT a friend unless added)
+  const viewerIsFriend = false
+  const canSeeDetails = visibility === 'public' || (visibility === 'friends' && viewerIsFriend)
 
-  // For demo: assume viewer is a friend
-  const viewerIsFriend = true
-  const canSeeDetails = isPublic || (isFriends && viewerIsFriend) || isPrivate === false
+  const isPrivate = visibility === 'private'
+  const isFriendsOnly = visibility === 'friends' && !viewerIsFriend
 
   return (
     <main className="cx-profile-page">
@@ -61,7 +60,7 @@ export default function OtherPlayerProfilePage() {
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginLeft: 8, fontSize: 10, color: 'var(--cx-muted)' }}>
                   {visibility === 'public' && <><Eye size={12} /> Public</>}
                   {visibility === 'friends' && <><Users size={12} /> Friends only</>}
-                  {visibility === 'private' && <><EyeOff size={12} /> Private</>}
+                  {visibility === 'private' && <><Lock size={12} /> Private</>}
                 </span>
               </div>
               {canSeeDetails && (
@@ -93,13 +92,23 @@ export default function OtherPlayerProfilePage() {
           </section>
         )}
 
-        {!canSeeDetails && (
-          <section className="cx-profile-section" aria-label="Privacy notice">
-            <p style={{ color: 'var(--cx-muted)', fontSize: 12 }}>
-              {isPrivate
-                ? 'This profile is private. Only basic information is visible.'
-                : 'This profile is visible to friends only. Add this player as a friend to see their details.'}
-            </p>
+        {isPrivate && (
+          <section className="cx-profile-section" aria-label="Private profile notice">
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, padding: 32, textAlign: 'center', color: 'var(--cx-muted)' }}>
+              <Lock size={32} />
+              <p style={{ fontSize: 13 }}>This profile is private.</p>
+              <p style={{ fontSize: 11 }}>Only basic information is shown.</p>
+            </div>
+          </section>
+        )}
+
+        {isFriendsOnly && (
+          <section className="cx-profile-section" aria-label="Friends only notice">
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, padding: 32, textAlign: 'center', color: 'var(--cx-muted)' }}>
+              <Users size={32} />
+              <p style={{ fontSize: 13 }}>This profile is visible to friends only.</p>
+              <p style={{ fontSize: 11 }}>Add this player as a friend to see their details.</p>
+            </div>
           </section>
         )}
 
