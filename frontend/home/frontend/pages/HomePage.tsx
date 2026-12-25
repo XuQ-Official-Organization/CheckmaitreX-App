@@ -359,7 +359,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
         const max = el.scrollHeight - el.clientHeight
         if (max > 1) {
           if (el.scrollTop >= max - 1) el.scrollTop = 0
-          else el.scrollTop += 0.4
+          else el.scrollTop += 0.2
         }
         frame = requestAnimationFrame(tick)
         frames.push(frame)
