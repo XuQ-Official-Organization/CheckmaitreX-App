@@ -646,6 +646,10 @@ function PlayPage() {
                       { title: 'Challenge Center', path: '/play-features?feature=challenge', icon: GraduationCap },
                       { title: 'Playing Goals', path: '/play-features?feature=goals', icon: Trophy },
                       { title: 'Fair Play', path: '/play-features?feature=fairplay', icon: ShieldCheck },
+                      { title: 'Practice Arena', path: '/play-features?feature=practice-arena', icon: FlaskConical },
+                      { title: 'Private Game Rooms', path: '/play-features?feature=private-rooms', icon: Package },
+                      { title: 'Team Matches', path: '/play-features?feature=team-matches', icon: Mountain },
+                      { title: 'Play Challenges', path: '/play-features?feature=play-challenges', icon: Flame },
                     ].map((item) => {
                       const Icon = item.icon
 
