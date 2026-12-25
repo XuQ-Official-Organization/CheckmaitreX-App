@@ -8,6 +8,7 @@ import {
   Copy,
   Download,
   Flag,
+  Lightbulb,
   Menu,
   MessageCircle,
   RotateCcw,
@@ -722,7 +723,7 @@ function ChessGame({
               onClick={() => setBoardMenuOpen(false)}
               aria-label="Chat"
             >
-              <MessageCircle size={18} />
+              {mode === 'computer' ? <Lightbulb size={18} /> : <MessageCircle size={18} />}
             </button>
             <button
               type="button"
