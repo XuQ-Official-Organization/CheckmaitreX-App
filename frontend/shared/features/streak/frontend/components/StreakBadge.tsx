@@ -3,30 +3,13 @@ import { Sparkles } from 'lucide-react'
 import { getBadgeTier, getEvolutionMarkCount } from '../data/streakConfig'
 import CssStreakFlame from './CssStreakFlame'
 import StreakFlame3D from './StreakFlame3D'
+import { setFlameMode, useFlameMode, type FlameMode } from '../state/flameMode'
 import '../styles/StreakBadge.css'
-
-type FlameMode = '2d' | '3d'
 
 type StreakBadgeProps = {
   days: number
   size?: 'large' | 'compact'
   showModeSwitch?: boolean
-}
-
-const FLAME_MODE_STORAGE_KEY = 'checkmaitrex:streak-flame-mode'
-
-function readFlameMode(): FlameMode {
-  if (typeof window === 'undefined') {
-    return '3d'
-  }
-
-  try {
-    return window.localStorage.getItem(FLAME_MODE_STORAGE_KEY) === '2d'
-      ? '2d'
-      : '3d'
-  } catch {
-    return '3d'
-  }
 }
 
 function getPrefersReducedMotion() {
@@ -69,23 +52,15 @@ function StreakBadge({
   const tier = getBadgeTier(safeDays)
   const evolutionMarks = getEvolutionMarkCount(safeDays)
 
-  const [flameStyle, setFlameStyle] = useState<FlameMode>(readFlameMode)
+  const flameStyle = useFlameMode()
   const reducedMotion = usePrefersReducedMotion()
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(FLAME_MODE_STORAGE_KEY, flameStyle)
-    } catch {
-      // Private mode / disabled storage: the choice still works for the session.
-    }
-  }, [flameStyle])
-
   const handleFallback = useCallback(() => {
-    setFlameStyle('2d')
+    setFlameMode('2d')
   }, [])
 
   const handleModeChange = useCallback((next: FlameMode) => {
-    setFlameStyle(next)
+    setFlameMode(next)
   }, [])
 
   const isYearlyMilestone =
@@ -148,7 +123,7 @@ function StreakBadge({
           )}
         </span>
 
-        {showModeSwitch && flameStyle === '3d' ? (
+        {flameStyle === '3d' ? (
           <StreakFlame3D
             days={safeDays}
             quality="high"
