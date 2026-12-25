@@ -1,5 +1,5 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Gamepad2, Eye, Swords, Settings2, Target, Users, ShieldCheck, BarChart3 } from 'lucide-react'
+import { ArrowLeft, Gamepad2, Eye, Swords, Target, ShieldCheck } from "lucide-react"
 
 import '../styles/PlayFeaturesPage.css'
 
@@ -7,11 +7,8 @@ const features = [
   { key: 'lobby', title: 'Game Lobby', icon: Gamepad2, description: 'Open challenges, active games, private rooms, and quick join options.' },
   { key: 'spectator', title: 'Spectator Mode', icon: Eye, description: 'Watch live games, featured matches, friends, and tournament spectating.' },
   { key: 'challenge', title: 'Challenge Center', icon: Swords, description: 'Received and sent challenges, invitations, and challenge history.' },
-  { key: 'setup', title: 'Game Setup Studio', icon: Settings2, description: 'Advanced match configuration before starting a game.' },
   { key: 'goals', title: 'Playing Goals', icon: Target, description: 'Daily, weekly, rating, and personal playing objectives.' },
-  { key: 'friends', title: 'Friends Playing', icon: Users, description: 'Online friends, current games, invites, and recent opponents.' },
-  { key: 'fairplay', title: 'Fair Play & Protection', icon: ShieldCheck, description: 'Anti-cheating, monitoring, disconnection handling, and reporting.' },
-  { key: 'stats', title: 'Play Statistics', icon: BarChart3, description: 'Compact personal performance summary and detailed stats.' },
+  { key: 'fairplay', title: 'Fair Play', icon: ShieldCheck, description: 'Fair play guidelines, reporting, notices, appeals, and help.' },
 ]
 
 function PlayFeaturesPage() {

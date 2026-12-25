@@ -631,11 +631,8 @@ function PlayPage() {
             { title: 'Game Lobby', path: '/play-features?feature=lobby' },
             { title: 'Spectator Mode', path: '/play-features?feature=spectator' },
             { title: 'Challenge Center', path: '/play-features?feature=challenge' },
-            { title: 'Game Setup Studio', path: '/play-features?feature=setup' },
             { title: 'Playing Goals', path: '/play-features?feature=goals' },
-            { title: 'Friends Playing', path: '/play-features?feature=friends' },
             { title: 'Fair Play', path: '/play-features?feature=fairplay' },
-            { title: 'Play Statistics', path: '/play-features?feature=stats' },
           ].map((item) => (
             <button
               type="button"
