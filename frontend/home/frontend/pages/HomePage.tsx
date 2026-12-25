@@ -443,7 +443,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setCalendarVariant((prev) => (prev + 1) % 3)
+      setCalendarVariant((prev) => (prev + 1) % 10)
     }, 6000)
     return () => window.clearInterval(interval)
   }, [])
@@ -903,11 +903,11 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
             <CalendarDays size={21} />
           </div>
           {calendarVariant === 0 && (
-            <>
+            <div>
               <div className="cx-calendar-month"><strong>December 2026</strong><span>EVENT OVERVIEW</span></div>
               <div className="cx-calendar-weekdays">{['S','M','T','W','T','F','S'].map((day, i) => <span key={day + i}>{day}</span>)}</div>
               <div className="cx-calendar-days">{Array.from({length: 35}, (_, i) => i < 2 || i > 32 ? null : i - 1).map((day, i) => <span className={day === 13 ? 'is-today' : [15, 19, 26].includes(day || 0) ? 'has-event' : ''} key={i}>{day}</span>)}</div>
-            </>
+            </div>
           )}
           {calendarVariant === 1 && (
             <div style={{ display: 'grid', gap: 6, padding: '8px 0' }}>
@@ -921,6 +921,67 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
               {Array.from({ length: 12 }, (_, i) => (
                 <span key={i} style={{ width: 28, height: 28, display: 'grid', placeItems: 'center', borderRadius: 6, background: [15, 19, 26].includes(i + 14) ? 'var(--cx-gold)' : 'var(--cx-surface-2)', color: [15, 19, 26].includes(i + 14) ? '#17110a' : 'var(--cx-text)', fontSize: 10, fontWeight: 700 }}>{i + 14}</span>
               ))}
+            </div>
+          )}
+          {calendarVariant === 3 && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, padding: '8px 0' }}>
+              {Array.from({ length: 31 }, (_, i) => (
+                <span key={i} style={{ aspectRatio: '1', display: 'grid', placeItems: 'center', borderRadius: 4, background: [15, 19, 26].includes(i + 1) ? 'var(--cx-gold)' : 'var(--cx-surface-2)', color: [15, 19, 26].includes(i + 1) ? '#17110a' : 'var(--cx-text)', fontSize: 9, fontWeight: 700 }}>{i + 1}</span>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 4 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '8px 0' }}>
+              {['Mon 15', 'Tue 16', 'Wed 17', 'Thu 18', 'Fri 19'].map((d, i) => (
+                <div key={d} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px', borderRadius: 6, background: i === 2 ? 'var(--cx-surface-2)' : 'transparent', border: '1px solid var(--cx-border)' }}>
+                  <span style={{ color: 'var(--cx-gold)', fontSize: 10, fontWeight: 800, width: 40 }}>{d}</span>
+                  <span style={{ color: 'var(--cx-text)', fontSize: 10 }}>{i === 2 ? 'Rapid Open' : '—'}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 5 && (
+            <div style={{ display: 'flex', gap: 8, overflowX: 'auto', padding: '8px 0' }}>
+              {['W1', 'W2', 'W3', 'W4'].map((w, i) => (
+                <div key={w} style={{ flex: '0 0 60px', padding: '8px', borderRadius: 8, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)', textAlign: 'center' }}>
+                  <strong style={{ display: 'block', color: 'var(--cx-gold)', fontSize: 11 }}>{w}</strong>
+                  <span style={{ color: 'var(--cx-muted)', fontSize: 9 }}>{i === 1 ? '2 events' : '—'}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 6 && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, padding: '8px 0' }}>
+              {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m, i) => (
+                <div key={m} style={{ padding: '6px', borderRadius: 6, background: i === 11 ? 'var(--cx-gold)' : 'var(--cx-surface-2)', color: i === 11 ? '#17110a' : 'var(--cx-text)', fontSize: 9, fontWeight: 700, textAlign: 'center' }}>{m}</div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 7 && (
+            <div style={{ display: 'grid', gap: 4, padding: '8px 0' }}>
+              {Array.from({ length: 5 }, (_, i) => (
+                <div key={i} style={{ height: 8, borderRadius: 4, background: 'var(--cx-surface-2)', overflow: 'hidden' }}>
+                  <div style={{ width: `${30 + i * 15}%`, height: '100%', background: 'var(--cx-gold)', borderRadius: 4 }} />
+                </div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 8 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '8px 0', justifyContent: 'center' }}>
+              {Array.from({ length: 28 }, (_, i) => (
+                <span key={i} style={{ width: 14, height: 14, borderRadius: '50%', background: [15, 19, 26].includes(i + 1) ? 'var(--cx-gold)' : 'var(--cx-surface-2)' }} />
+              ))}
+            </div>
+          )}
+          {calendarVariant === 9 && (
+            <div style={{ padding: '8px 0', textAlign: 'center' }}>
+              <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--cx-gold)' }}>Dec 25</div>
+              <div style={{ fontSize: 10, color: 'var(--cx-muted)' }}>Today · 3 events</div>
+              <div style={{ marginTop: 8, display: 'grid', gap: 4 }}>
+                {['Blitz Arena 14:00', 'Rapid Open 18:00'].map((e) => (
+                  <div key={e} style={{ padding: '4px 8px', borderRadius: 6, background: 'var(--cx-surface-2)', color: 'var(--cx-text)', fontSize: 10 }}>{e}</div>
+                ))}
+              </div>
             </div>
           )}
           <p className="cx-discovery-footnote">Tap to open the full chess calendar. Sample dates require a verified schedule.</p>

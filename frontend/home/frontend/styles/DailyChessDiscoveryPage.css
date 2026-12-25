@@ -112,3 +112,27 @@
   color: var(--cx-muted);
   font-size: 10px;
 }
+
+.cx-dcd-card-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cx-dcd-card-save,
+.cx-dcd-card-done {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--cx-border);
+  border-radius: 8px;
+  background: var(--cx-surface-2);
+  color: var(--cx-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cx-dcd-card.is-done {
+  border-color: var(--cx-gold);
+  background: color-mix(in srgb, var(--cx-gold) 8%, var(--cx-surface));
+}

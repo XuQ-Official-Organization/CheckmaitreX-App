@@ -24,6 +24,8 @@ export default function DailyChessDiscoveryPage() {
   const feedRef = useRef<HTMLDivElement>(null)
   const [paused, setPaused] = useState(false)
   const [manualPauseUntil, setManualPauseUntil] = useState(0)
+  const [completed, setCompleted] = useState<string[]>([])
+  const [saved, setSaved] = useState<string[]>([])
 
   useEffect(() => {
     const el = feedRef.current
@@ -86,7 +88,7 @@ export default function DailyChessDiscoveryPage() {
         {DAILY_ITEMS.map((item) => {
           const Icon = item.icon
           return (
-            <article key={item.key} className="cx-dcd-card">
+            <article key={item.key} className={`cx-dcd-card ${completed.includes(item.key) ? 'is-done' : ''}`}>
               <div className="cx-dcd-card-icon">
                 <Icon size={20} />
               </div>
@@ -94,9 +96,17 @@ export default function DailyChessDiscoveryPage() {
                 <strong>{item.title}</strong>
                 <p>{item.body}</p>
               </div>
-              <button type="button" className="cx-dcd-card-action" onClick={() => navigate(`/puzzles`)}>
-                Open
-              </button>
+              <div className="cx-dcd-card-actions">
+                <button type="button" className="cx-dcd-card-action" onClick={() => navigate(`/daily-chess-discovery`)}>
+                  Open
+                </button>
+                <button type="button" className="cx-dcd-card-save" onClick={() => setSaved((prev) => prev.includes(item.key) ? prev.filter((k) => k !== item.key) : [...prev, item.key])}>
+                  {saved.includes(item.key) ? '★' : '☆'}
+                </button>
+                <button type="button" className="cx-dcd-card-done" onClick={() => setCompleted((prev) => prev.includes(item.key) ? prev.filter((k) => k !== item.key) : [...prev, item.key])}>
+                  {completed.includes(item.key) ? '✓' : '○'}
+                </button>
+              </div>
             </article>
           )
         })}
@@ -109,7 +119,7 @@ export default function DailyChessDiscoveryPage() {
         </div>
         <div className="cx-dcd-extra">
           <strong>Daily Completion</strong>
-          <span>2 / 12 done</span>
+          <span>{completed.length} / 12 done</span>
         </div>
       </section>
     </main>
