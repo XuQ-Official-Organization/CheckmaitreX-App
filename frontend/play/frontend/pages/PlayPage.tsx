@@ -618,7 +618,7 @@ function PlayPage() {
                   />
                 </button>
 
-                {item.title === 'Tournaments' && (
+                {item.title === 'Chess Lab' && (
                   <>
                     <button
                       type="button"
