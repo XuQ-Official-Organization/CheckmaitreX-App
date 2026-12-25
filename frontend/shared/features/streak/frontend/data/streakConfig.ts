@@ -14,6 +14,27 @@ export const STREAK_MILESTONES = [
   array.indexOf(value) === index
 )).sort((a, b) => a - b)
 
+export function getBadgeTier(days: number): string {
+  if (days >= 3650) return 'eternal'
+  if (days >= 1825) return 'legacy'
+  if (days >= 1500) return 'transcendent'
+  if (days >= 1000) return 'mythic'
+  if (days >= 500) return 'legendary'
+  if (days >= 300) return 'royal'
+  if (days >= 100) return 'master'
+  if (days >= 60) return 'advanced'
+  if (days >= 30) return 'awakened'
+
+  return 'starter'
+}
+
+export function getEvolutionMarkCount(days: number): number {
+  if (days < 100) return 0
+
+  // The ring is capped visually, but the glow keeps evolving.
+  return Math.min(Math.floor(days / 100), 36)
+}
+
 export const STREAK_GRACE_PERIOD_DAYS = 1
 
 export const ELIGIBLE_STREAK_ACTIONS = [

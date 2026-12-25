@@ -287,6 +287,14 @@ function StreakPage() {
         <footer className="cx-streak-footer">
           © {new Date().getFullYear()} CheckmaîtréX • All rights reserved.
           <span>Calculate. Conquer. Checkmate.</span>
+          <button
+            type="button"
+            className="cx-streak-flame-lab-link"
+            onClick={() => navigate('/streak-flame-lab')}
+          >
+            <Flame size={13} />
+            Prototype: 3D flame
+          </button>
         </footer>
       </main>
     </div>

@@ -1,0 +1,31 @@
+/* 3D streak flame prototype.
+   The canvas is the outer-glow box (158 × 174); the shader flame body is
+   centered at 126 × 145. The large badge is unchanged at 190 × 190. */
+
+.cx-streak-flame-3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 158px;
+  height: 174px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cx-streak-flame-3d canvas {
+  display: block;
+  width: 158px;
+  height: 174px;
+}
+
+.cx-streak-flame-3d--fallback {
+  z-index: 0;
+}
+
+.cx-streak-flame-3d--fallback .cx-shared-streak-flame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

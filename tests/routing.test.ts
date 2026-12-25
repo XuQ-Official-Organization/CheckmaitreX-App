@@ -34,9 +34,14 @@ describe('route-level code splitting', () => {
       'settings',
       'profile',
       'liquid-glass-lab',
+      'streak-flame-lab',
     ]) {
       expect(routes).toContain(`path="${path}"`)
     }
+  })
+
+  test('the 3D flame lab is lazily loaded', () => {
+    expect(routes).toContain("lazy(() => import('../../shared/features/streak/frontend/pages/StreakFlameLabPage'))")
   })
 
   test('the app shell keeps navigation mounted while a route chunk loads', () => {

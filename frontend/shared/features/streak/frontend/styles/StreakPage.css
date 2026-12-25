@@ -491,6 +491,32 @@
   font-size: 9px;
 }
 
+.cx-streak-flame-lab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  padding: 4px 8px;
+  border: 1px solid rgba(217, 180, 91, 0.22);
+  border-radius: 999px;
+  background: rgba(217, 180, 91, 0.06);
+  color: var(--cx-gold);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cx-streak-flame-lab-link:hover {
+  border-color: rgba(217, 180, 91, 0.45);
+  background: rgba(217, 180, 91, 0.11);
+}
+
+.cx-streak-flame-lab-link:focus-visible {
+  outline: 2px solid var(--cx-gold);
+  outline-offset: 2px;
+}
+
 @keyframes cx-streak-aura-pulse {
   0%, 100% {
     transform: scale(0.88);

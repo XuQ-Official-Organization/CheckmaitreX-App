@@ -62,6 +62,7 @@ const ProfileCoverSelectionPage = lazy(() => import('../../shared/features/profi
 
 const NotificationsPage = lazy(() => import('../../shared/features/notifications/frontend/pages/NotificationsPage'))
 const StreakPage = lazy(() => import('../../shared/features/streak/frontend/pages/StreakPage'))
+const StreakFlameLabPage = lazy(() => import('../../shared/features/streak/frontend/pages/StreakFlameLabPage'))
 const SearchPage = lazy(() => import('../../shared/features/search/frontend/pages/SearchPage'))
 
 function AppRoutes() {
@@ -134,6 +135,11 @@ function AppRoutes() {
         <Route
           path="streak"
           element={<StreakPage />}
+        />
+
+        <Route
+          path="streak-flame-lab"
+          element={<StreakFlameLabPage />}
         />
 
         <Route
