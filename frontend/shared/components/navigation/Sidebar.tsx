@@ -108,6 +108,8 @@ function Sidebar() {
     }
   })
 
+  const [mobileNavExpanded, setMobileNavExpanded] = useState(false)
+
   const toggleCollapsed = () => {
     setCollapsed((prev) => {
       const next = !prev
@@ -238,24 +240,73 @@ function Sidebar() {
       </aside>
 
       <nav className="mobile-bottom-nav glass-nav glass-refract" aria-label="Primary mobile">
+        <div className="mobile-nav-scroll">
+          {mobileNavigation.slice(0, 3).map((item) => {
+            const Icon = item.icon
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === '/'}
+                className={({ isActive }) =>
+                  `mobile-nav-link${isActive ? ' active' : ''}`
+                }
+              >
+                <Icon size={20} strokeWidth={1.8} />
+                <span>{item.label}</span>
+              </NavLink>
+            )
+          })}
 
-        {mobileNavigation.map((item) => {
-          const Icon = item.icon
+          <button
+            type="button"
+            className="mobile-nav-arrow"
+            onClick={() => setMobileNavExpanded((v) => !v)}
+            aria-label={mobileNavExpanded ? 'Collapse navigation' : 'Expand navigation'}
+            aria-expanded={mobileNavExpanded}
+          >
+            {mobileNavExpanded ? '▼' : '▲'}
+          </button>
 
-          return (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === '/'}
-              className={({ isActive }) =>
-                `mobile-nav-link${isActive ? ' active' : ''}`
-              }
-            >
-              <Icon size={20} strokeWidth={1.8} />
-              <span>{item.label}</span>
-            </NavLink>
-          )
-        })}
+          {mobileNavigation.slice(3).map((item) => {
+            const Icon = item.icon
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === '/'}
+                className={({ isActive }) =>
+                  `mobile-nav-link${isActive ? ' active' : ''}`
+                }
+              >
+                <Icon size={20} strokeWidth={1.8} />
+                <span>{item.label}</span>
+              </NavLink>
+            )
+          })}
+        </div>
+
+        {mobileNavExpanded && (
+          <div className="mobile-nav-expanded">
+            {mobileNavigation.map((item) => {
+              const Icon = item.icon
+              return (
+                <NavLink
+                  key={`exp-${item.path}`}
+                  to={item.path}
+                  end={item.path === '/'}
+                  className={({ isActive }) =>
+                    `mobile-nav-expanded-link${isActive ? ' active' : ''}`
+                  }
+                  onClick={() => setMobileNavExpanded(false)}
+                >
+                  <Icon size={22} strokeWidth={1.8} />
+                  <span>{item.label}</span>
+                </NavLink>
+              )
+            })}
+          </div>
+        )}
       </nav>
     </>
   )
