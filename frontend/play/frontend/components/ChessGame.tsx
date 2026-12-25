@@ -13,8 +13,11 @@ import {
   Moon,
   RotateCcw,
   Scale,
+  Share2,
+  Star,
   Sun,
   Undo2,
+  X,
   Zap,
 } from 'lucide-react'
 
@@ -158,6 +161,7 @@ function ChessGame({
   })
   const [showCoordinates, setShowCoordinates] = useState(true)
   const [boardMenuOpen, setBoardMenuOpen] = useState(false)
+  const [showGameOverModal, setShowGameOverModal] = useState(false)
   const [isLightTheme, setIsLightTheme] = useState(
     () =>
       typeof document !== 'undefined' &&
@@ -258,6 +262,15 @@ function ChessGame({
           ? { value: liveStatus.result, reason: liveStatus.resultReason ?? '' }
           : null
   const isOver = result !== null
+
+  // Show game-over modal when game ends.
+  useEffect(() => {
+    if (isOver && result) {
+      setShowGameOverModal(true)
+    } else {
+      setShowGameOverModal(false)
+    }
+  }, [isOver, result])
 
   const displayGame = useMemo(
     () =>
@@ -1069,6 +1082,75 @@ function ChessGame({
           </GlassButton>
         </GlassModal>
       )}
+      {showGameOverModal && result && (
+        <GlassModal
+          open={showGameOverModal}
+          onClose={() => setShowGameOverModal(false)}
+          label="Game over"
+        >
+          <div className="cx-game-over-modal">
+            <button
+              type="button"
+              className="cx-game-over-close"
+              onClick={() => setShowGameOverModal(false)}
+              aria-label="Close"
+            >
+              <X size={18} />
+            </button>
+
+            <button
+              type="button"
+              className="cx-game-over-share"
+              onClick={() => {
+                copyFen()
+              }}
+              aria-label="Share"
+            >
+              <Share2 size={18} />
+            </button>
+
+            <h2 className="cx-game-over-title">
+              {result.value === '1-0'
+                ? mode === 'computer'
+                  ? playerColor === 'w' ? 'You Won!' : 'You Lose!'
+                  : 'White Wins!'
+                : result.value === '0-1'
+                  ? mode === 'computer'
+                    ? playerColor === 'b' ? 'You Won!' : 'You Lose!'
+                    : 'Black Wins!'
+                  : 'Draw!'}
+            </h2>
+
+            <p className="cx-game-over-score">{result.value}</p>
+
+            <p className="cx-game-over-rating">
+              Rating change: <span className="cx-positive">+12</span> (sample)
+            </p>
+
+            <div className="cx-game-over-moves">
+              <span className="cx-game-over-move-quality">
+                <Zap size={14} /> 5 Great
+              </span>
+              <span className="cx-game-over-move-quality">
+                <Star size={14} /> 3 Best
+              </span>
+            </div>
+
+            <div className="cx-game-over-actions">
+              <GlassButton onClick={() => { setShowGameOverModal(false); restart() }}>
+                New Game
+              </GlassButton>
+              <GlassButton onClick={() => { setShowGameOverModal(false); restart() }}>
+                Rematch
+              </GlassButton>
+              <GlassButton onClick={() => { setShowGameOverModal(false); navigate('/analysis') }}>
+                Analyze
+              </GlassButton>
+            </div>
+          </div>
+        </GlassModal>
+      )}
+
     </main>
   )
 }
