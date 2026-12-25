@@ -159,3 +159,38 @@ the same unread count used by the UI.
 - Accessibility and responsive checks pass.
 - This doc and the feature status table are updated.
 - Production promotion is a separate, approved step.
+## Homepage (Home discovery) handoff notes
+
+Status: **frontend frozen / waiting for backend implementation.**
+Last updated: 2026-12-25
+
+### Current prototype behavior
+
+- Daily Chess Discovery section with rotating title across 12 categories
+  (Puzzle, Player, Game, Move, Opening, Strategy, Tactic, Lesson, Endgame,
+  History, Term, Quote) and a vertical auto-scrolling feed page.
+- Tournaments row: 3 cards (Upcoming, Live, Past), each with 10 sample
+  tournaments and internal vertical auto-scroll.
+- Calendar card with 10 layout variants (auto-rotating).
+- Live Chess Rankings card with format switch (Bullet/Blitz/Rapid/Classical/Daily).
+- Recent Chess Highlights, Featured Live Games (Bullet/Blitz/Rapid/Classical/Daily),
+  Game History (scrollable, 30 games), Ratings (infinite auto-scroll),
+  Friends, Featured News.
+- All data is sample/illustrative. No backend calls.
+
+### Backend needed
+
+- Daily content feed API (puzzle, player, game, move, opening, strategy, tactic,
+  lesson, endgame, history, term, quote of the day).
+- Tournament list API (upcoming/live/past, 10 recent per category).
+- Calendar events API (verified schedule).
+- Live rankings API (Bullet/Blitz/Rapid/Classical/Daily top-100).
+- Highlights feed API.
+- Game history API (30 recent games).
+- Rating history API (Bullet/Blitz/Rapid/Classical/Daily).
+
+### Blockers / notes
+
+- Frontend is frozen; only minor polish adjustments expected.
+- Promotion to production requires explicit approval and an integration pass.
+- Preview deployment is for UX/prototype review only.
