@@ -27,6 +27,7 @@ import {
   LifeBuoy,
 } from 'lucide-react'
 
+import { useState } from 'react'
 import checkmaitrexLogo from '../../assets/logos/CheckmaitreX-App-Logo.png'
 
 const navigation = [
@@ -99,9 +100,32 @@ const mobileNavigation = [
 ]
 
 function Sidebar() {
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem('cx-sidebar-collapsed') === 'true'
+    } catch {
+      return false
+    }
+  })
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      const next = !prev
+      try {
+        localStorage.setItem('cx-sidebar-collapsed', String(next))
+      } catch {
+        // localStorage optional
+      }
+      return next
+    })
+  }
+
   return (
     <>
-      <aside className="sidebar desktop-sidebar glass-nav glass-refract" aria-label="Main sidebar">
+      <aside
+        className={`sidebar desktop-sidebar glass-nav glass-refract ${collapsed ? 'collapsed' : ''}`}
+        aria-label="Main sidebar"
+      >
         <div className="sidebar-brand">
           <img
             src={checkmaitrexLogo}
@@ -109,23 +133,27 @@ function Sidebar() {
             className="sidebar-brand-logo"
           />
 
-          <div className="sidebar-brand-text">
-            <div className="sidebar-brand-name">
-              CheckmaîtréX App
-            </div>
+          {!collapsed && (
+            <div className="sidebar-brand-text">
+              <div className="sidebar-brand-name">
+                CheckmaîtréX App
+              </div>
 
-            <div className="sidebar-brand-caption">
-              OFFICIAL WEB PLATFORM
+              <div className="sidebar-brand-caption">
+                OFFICIAL WEB PLATFORM
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         <nav className="sidebar-navigation" aria-label="Primary">
           {navigation.map((section) => (
             <div className="sidebar-section" key={section.title}>
-              <div className="sidebar-section-title">
-                {section.title}
-              </div>
+              {!collapsed && (
+                <div className="sidebar-section-title">
+                  {section.title}
+                </div>
+              )}
 
               {section.items.map((item) => {
                 const Icon = item.icon
@@ -136,10 +164,10 @@ function Sidebar() {
                       key={item.label}
                       className="sidebar-link disabled"
                       aria-disabled="true"
-                      title="Not available yet"
+                      title={collapsed ? item.label : 'Not available yet'}
                     >
                       <Icon size={18} strokeWidth={1.8} />
-                      <span>{item.label}</span>
+                      {!collapsed && <span>{item.label}</span>}
                     </div>
                   )
                 }
@@ -152,9 +180,10 @@ function Sidebar() {
                       target="_blank"
                       rel="noreferrer"
                       className="sidebar-link"
+                      title={collapsed ? item.label : undefined}
                     >
                       <Icon size={18} strokeWidth={1.8} />
-                      <span>{item.label}</span>
+                      {!collapsed && <span>{item.label}</span>}
                     </a>
                   )
                 }
@@ -167,9 +196,10 @@ function Sidebar() {
                     className={({ isActive }) =>
                       `sidebar-link${isActive ? ' active' : ''}`
                     }
+                    title={collapsed ? item.label : undefined}
                   >
                     <Icon size={18} strokeWidth={1.8} />
-                    <span>{item.label}</span>
+                    {!collapsed && <span>{item.label}</span>}
                   </NavLink>
                 )
               })}
@@ -177,22 +207,34 @@ function Sidebar() {
           ))}
         </nav>
 
-        <div className="sidebar-footer">
-          <div className="sidebar-footer-copyright">
-            © {new Date().getFullYear()} CheckmaîtréX App
-            <span>•</span>
-            All rights reserved.
+        <button
+          type="button"
+          className="sidebar-collapse-toggle"
+          onClick={toggleCollapsed}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-expanded={!collapsed}
+        >
+          {collapsed ? '▶' : '◀'}
+        </button>
+
+        {!collapsed && (
+          <div className="sidebar-footer">
+            <div className="sidebar-footer-copyright">
+              © {new Date().getFullYear()} CheckmaîtréX App
+              <span>•</span>
+              All rights reserved.
+            </div>
+
+
+            <div className="sidebar-footer-tagline">
+              Calculate. Conquer. Checkmate.
+            </div>
+
+            <a href="/legal" className="sidebar-footer-legal">
+              Legal Center
+            </a>
           </div>
-
-
-          <div className="sidebar-footer-tagline">
-            Calculate. Conquer. Checkmate.
-          </div>
-
-          <a href="/legal" className="sidebar-footer-legal">
-            Legal Center
-          </a>
-        </div>
+        )}
       </aside>
 
       <nav className="mobile-bottom-nav glass-nav glass-refract" aria-label="Primary mobile">
