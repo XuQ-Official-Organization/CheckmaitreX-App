@@ -46,8 +46,10 @@ security-critical, **S** = static/content, **M** = meta/audit.
 | `profile-rating-analytics.md` | R | Not until data exists | Prototype | Rating history, distribution, milestones | Accessible table/alternatives, mobile-first, locked milestones labeled. |
 
 Related branch code (not a separate doc): MaitronX English copy, voice
-permission flow, attachment picker, and Home WORKSPACE/Chess Media changes are
-frontend prototypes with the same rules.
+permission flow, attachment picker, Home WORKSPACE/Chess Media changes, and
+the profile journey/activity/games/ratings preview improvements are frontend
+prototypes using sample data. They keep the same prototype-only rules and must
+not be promoted to production without an integration pass.
 
 ## First slice: notifications handoff notes
 

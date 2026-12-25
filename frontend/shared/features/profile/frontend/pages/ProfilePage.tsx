@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -19,6 +19,7 @@ import {
   Settings,
   Pencil,
   QrCode,
+  Send,
   Share2,
   Sparkles,
   Trophy,
@@ -26,7 +27,10 @@ import {
   X,
   ChartNoAxesCombined,
   Eye,
+  Flag,
+  History,
   Lock,
+  Target,
   WifiOff,
 } from 'lucide-react'
 import { playerProfile } from '../../../../data/playerProfile'
@@ -181,6 +185,13 @@ const games = [
   { opponent: 'Opponent Five', mode: 'Blitz', result: 'Victory', rating: '+8', date: 'Sample game' },
 ]
 
+const ratingHistorySamples = [
+  { format: 'Blitz', rating: 1420, change: '+12', date: 'Sample game' },
+  { format: 'Rapid', rating: 1388, change: '+5', date: 'Sample game' },
+]
+
+const ratingMilestones = [1200, 1500, 1800]
+
 
 const friends = [
   { name: 'PlayerOne', username: 'playerone', status: 'online', lastActive: '' },
@@ -215,6 +226,53 @@ const achievements = [
 ]
 
 const achievementCategories = ['All', 'Games', 'Puzzles', 'Lessons', 'Streaks', 'Tournaments', 'Social']
+
+const recentAchievementDates: Record<string, string> = {
+  'First Victory': new Date(Date.now() - 86400000).toISOString(),
+  'Tactical Mind': new Date(Date.now() - 3 * 86400000).toISOString(),
+  'Consistent Player': new Date(Date.now() - 6 * 86400000).toISOString(),
+  'Chess Explorer': new Date(Date.now() - 5 * 86400000).toISOString(),
+}
+
+const RARITY_RANK: Record<string, number> = {
+  Common: 1,
+  Rare: 2,
+  Epic: 3,
+  Legendary: 4,
+}
+
+const RECENT_ACTIVITY_DAYS = 7
+const MAX_ACTIVITY_ITEMS = 30
+
+const topRecentAchievement = achievements
+  .filter((item) => item.achieved && Boolean(recentAchievementDates[item.name]))
+  .filter((item) => {
+    const achievedAt = new Date(recentAchievementDates[item.name] ?? 0).getTime()
+    return Date.now() - achievedAt <= RECENT_ACTIVITY_DAYS * 86400000
+  })
+  .sort((a, b) => {
+    const rankDiff = (RARITY_RANK[b.rarity] ?? 0) - (RARITY_RANK[a.rarity] ?? 0)
+    if (rankDiff !== 0) return rankDiff
+    return new Date(recentAchievementDates[b.name] ?? 0).getTime() -
+      new Date(recentAchievementDates[a.name] ?? 0).getTime()
+  })[0]
+
+const highestSampleRating = ratingHistorySamples.reduce(
+  (maximum, row) => Math.max(maximum, row.rating),
+  0
+)
+const highestSampleFormat =
+  ratingHistorySamples.find((row) => row.rating === highestSampleRating)?.format ?? '—'
+const sampleRatingLow = Math.min(...ratingHistorySamples.map((row) => row.rating))
+const sampleRatingHigh = Math.max(...ratingHistorySamples.map((row) => row.rating))
+const reachedMilestones = ratingMilestones.filter(
+  (milestone) => milestone <= highestSampleRating
+)
+const nextRatingMilestone =
+  ratingMilestones.find((milestone) => milestone > highestSampleRating) ?? null
+const nextLockedAchievement = achievements
+  .filter((item) => !item.achieved)
+  .sort((a, b) => (RARITY_RANK[b.rarity] ?? 0) - (RARITY_RANK[a.rarity] ?? 0))[0]
 
 const tabs = ['Overview', 'Highlights', 'Ratings', 'Activity', 'Games', 'Friends', 'Achievements', 'Journey', 'Details']
 // Frontend preview only. Backend presence integration will come later.
@@ -294,12 +352,109 @@ function QRPreview({ onClose }: { onClose: () => void }) {
 }
 
 const activitySamples = [
-  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Sample · Today', sortOrder: 5 },
-  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Sample · Today', sortOrder: 4 },
-  { id: 'achievement-1', category: 'Achievements', title: 'Earned First Victory', detail: 'Achievement unlocked', time: 'Sample · Previous day', sortOrder: 3 },
-  { id: 'lesson-1', category: 'Learning', title: 'Reviewed Opening Principles', detail: 'Lesson activity', time: 'Yesterday', sortOrder: 2 },
-  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity', time: 'Sample · Earlier', sortOrder: 1 },
+  { id: 'game-1', category: 'Games', title: 'Completed a Rapid Game', detail: 'Victory · Sample opponent', time: 'Sample · Today', daysAgo: 0, sortOrder: 5 },
+  { id: 'learning-1', category: 'Learning', title: 'Practised chess tactics', detail: 'Puzzle training session', time: 'Sample · Today', daysAgo: 0, sortOrder: 4 },
+  { id: 'achievement-1', category: 'Achievements', title: 'Earned First Victory', detail: 'Achievement unlocked', time: 'Sample · Yesterday', daysAgo: 1, sortOrder: 3 },
+  { id: 'lesson-1', category: 'Learning', title: 'Reviewed Opening Principles', detail: 'Lesson activity', time: 'Yesterday', daysAgo: 1, sortOrder: 2 },
+  { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity', time: 'Sample · Earlier', daysAgo: 12, sortOrder: 1 },
 ]
+
+type ProfileNote = {
+  id: number
+  author: 'me' | 'them'
+  text: string
+  time: string
+}
+
+const initialNotes: ProfileNote[] = [
+  { id: 1, author: 'them', text: 'Good luck with your next game!', time: '2m ago' },
+  { id: 2, author: 'them', text: 'Your tactics improved last week.', time: '1h ago' },
+]
+
+const blockedNoteTerms = ['bad', 'stupid', 'hate', 'spam', 'scam', 'attack']
+const NOTE_MAX_LENGTH = 24
+const NOTE_TIERS = [3, 6, 12, 18, 24]
+
+function getNoteTier(length: number) {
+  if (length === 0) return 'empty'
+  if (length < 3) return 'short'
+  const tier = NOTE_TIERS.find((value) => length <= value)
+  return tier ? String(tier) : '24'
+}
+
+function isBlockedNote(text: string) {
+  const normalized = text.toLowerCase()
+  return blockedNoteTerms.some((term) => normalized.includes(term))
+}
+
+function useAutoHorizontalScroll<T extends HTMLElement>(ref: RefObject<T | null>, speed = 1.5) {
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    let idle: ReturnType<typeof setTimeout> | undefined
+    let paused = false
+
+    const tick = () => {
+      if (!paused) {
+        const max = element.scrollWidth - element.clientWidth
+        if (max > 1) {
+          if (element.scrollLeft >= max - 1) element.scrollLeft = 0
+          else element.scrollLeft += speed
+        }
+      }
+      frame = requestAnimationFrame(tick)
+    }
+
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(tick)
+    }
+
+    const pause = () => {
+      paused = true
+      if (idle) {
+        clearTimeout(idle)
+        idle = undefined
+      }
+    }
+
+    const resume = () => {
+      paused = false
+      start()
+    }
+
+    const pauseTemporarily = () => {
+      pause()
+      if (idle) clearTimeout(idle)
+      idle = setTimeout(() => {
+        idle = undefined
+        resume()
+      }, 2500)
+    }
+
+    element.addEventListener('mouseenter', pause)
+    element.addEventListener('focusin', pause)
+    element.addEventListener('pointermove', pauseTemporarily)
+    element.addEventListener('touchstart', pauseTemporarily, { passive: true })
+    element.addEventListener('mouseleave', resume)
+    element.addEventListener('focusout', resume)
+
+    start()
+
+    return () => {
+      cancelAnimationFrame(frame)
+      if (idle) clearTimeout(idle)
+      element.removeEventListener('mouseenter', pause)
+      element.removeEventListener('focusin', pause)
+      element.removeEventListener('pointermove', pauseTemporarily)
+      element.removeEventListener('touchstart', pauseTemporarily)
+      element.removeEventListener('mouseleave', resume)
+      element.removeEventListener('focusout', resume)
+    }
+  }, [ref, speed])
+}
 
 function ActivityTimeline() {
   const iconFor = (category: string) => {
@@ -324,17 +479,19 @@ function ActivityTimeline() {
     return '#75b995'
   }
 
-  const latestFive = activitySamples
+  const recentActivities = activitySamples
+    .filter((item) => item.daysAgo <= RECENT_ACTIVITY_DAYS)
     .slice()
     .sort((a, b) => b.sortOrder - a.sortOrder)
-    .slice(0, 5)
+    .slice(0, MAX_ACTIVITY_ITEMS)
 
   return (
-    <section className="cx-profile-section" aria-label="Five most recent activities">
-      <ol className="cx-profile-activity-list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-        {latestFive.map((item, index) => {
+    <section className="cx-profile-section" aria-label={`Recent activities from the last ${RECENT_ACTIVITY_DAYS} days`}>
+      <div className="cx-profile-activity-scroll" tabIndex={0} role="region" aria-label="Recent activity timeline">
+        <ol className="cx-profile-activity-list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+          {recentActivities.map((item, index) => {
           const tone = toneFor(item.category)
-          const isLast = index === latestFive.length - 1
+          const isLast = index === recentActivities.length - 1
           return (
             <li key={item.id} style={{ display: 'grid', gridTemplateColumns: '36px minmax(0, 1fr)', columnGap: 13, minHeight: 88 }}>
               <span aria-hidden="true" style={{ position: 'relative', display: 'flex', justifyContent: 'center' }}>
@@ -354,7 +511,11 @@ function ActivityTimeline() {
             </li>
           )
         })}
-      </ol>
+        </ol>
+      </div>
+      {recentActivities.length < 5 && (
+        <p className="cx-profile-preview-note">Showing the last {RECENT_ACTIVITY_DAYS} days; add more activity to fill this timeline.</p>
+      )}
     </section>
   )
 }
@@ -365,10 +526,45 @@ function ProfilePage() {
   const [activeTab, setActiveTab] = useState('Overview')
   const [showQR, setShowQR] = useState(false)
   const [showProfileSettings, setShowProfileSettings] = useState(false)
-  const [showPlayerNote, setShowPlayerNote] = useState(false)
+  const [showNotes, setShowNotes] = useState(false)
+  const [noteDraft, setNoteDraft] = useState('')
+  const [noteError, setNoteError] = useState('')
+  const [notes, setNotes] = useState<ProfileNote[]>(initialNotes)
   const [settingsPosition, setSettingsPosition] = useState({ top: 60, right: 12 })
+
+  const noteTier = getNoteTier(noteDraft.length)
+  const noteBlocked = noteDraft.trim().length > 0 && isBlockedNote(noteDraft)
+
+  function submitNote(event: FormEvent) {
+    event.preventDefault()
+    const text = noteDraft.trim()
+
+    if (!text) {
+      setNoteError('Write a note first.')
+      return
+    }
+
+    if (isBlockedNote(text)) {
+      setNoteError('This note can’t be shown. Please try different wording.')
+      return
+    }
+
+    setNotes((current) => [
+      { id: Date.now(), author: 'me', text, time: 'Just now' },
+      ...current,
+    ])
+    setNoteDraft('')
+    setNoteError('')
+  }
   const profileSettingsRef = useRef<HTMLDivElement>(null)
   const profileSettingsButtonRef = useRef<HTMLButtonElement>(null)
+  const ratingTrackRef = useRef<HTMLDivElement>(null)
+  const insightsTrackRef = useRef<HTMLDivElement>(null)
+  const historyTrackRef = useRef<HTMLDivElement>(null)
+
+  useAutoHorizontalScroll(ratingTrackRef, 1.5)
+  useAutoHorizontalScroll(insightsTrackRef, 1.5)
+  useAutoHorizontalScroll(historyTrackRef, 1.5)
 
   useEffect(() => {
     if (!showQR) return
@@ -422,6 +618,30 @@ function ProfilePage() {
   const wins = games.filter((game) => game.result === 'Victory').length
   const losses = games.filter((game) => game.result === 'Defeat').length
   const draws = games.filter((game) => game.result === 'Draw').length
+  const achievedCount = achievements.filter((item) => item.achieved).length
+  const journeyStageIndex = totalGames < 5 ? 0 : totalGames < 12 ? 1 : totalGames < 25 ? 2 : 3
+  const journeyStages = [
+    { title: 'First Steps', detail: 'A small snapshot of your games and early progress.' },
+    { title: 'On the Board', detail: 'More games are reflected in your win rate and activity.' },
+    { title: 'Rising Player', detail: 'Your achievements and sample ratings are starting to line up.' },
+    { title: 'Player in the Making', detail: 'A fuller profile with milestones and a clear next goal.' },
+  ]
+  const journeyStage = journeyStages[journeyStageIndex]
+  const journeyProgress = Math.round(((journeyStageIndex + 1) / journeyStages.length) * 100)
+  const journeyGoal = nextRatingMilestone
+    ? {
+        title: `Reach ${nextRatingMilestone}`,
+        detail: `${nextRatingMilestone - highestSampleRating} points above your highest sample rating.`,
+      }
+    : nextLockedAchievement
+      ? {
+          title: `Unlock ${nextLockedAchievement.name}`,
+          detail: 'Next locked achievement in this preview.',
+        }
+      : {
+          title: 'Keep your streak alive',
+          detail: 'Your next goal will appear here when new progress is available.',
+        }
 
   const shareProfile = async () => {
     const url = window.location.href
@@ -550,9 +770,9 @@ function ProfilePage() {
               </div>
               <button
                 type="button"
-                aria-label="View sample player note"
-                aria-expanded={showPlayerNote}
-                onClick={() => setShowPlayerNote((open) => !open)}
+                aria-label="Open my notes"
+                aria-expanded={showNotes}
+                onClick={() => setShowNotes((open) => !open)}
                 style={{
                   position: 'absolute',
                   top: 4,
@@ -571,30 +791,68 @@ function ProfilePage() {
               >
                 <MessageSquare size={14} />
               </button>
-              {showPlayerNote && (
-                <div
-                  role="status"
-                  style={{
-                    position: 'absolute',
-                    top: 44,
-                    right: 0,
-                    width: 220,
-                    padding: 12,
-                    border: '1px solid var(--cx-border)',
-                    borderRadius: 12,
-                    color: 'var(--cx-text)',
-                    background: 'var(--cx-surface)',
-                    boxShadow: '0 12px 30px #0009',
-                    fontSize: 11,
-                    lineHeight: 1.5,
-                    zIndex: 30,
-                  }}
-                >
-                  <strong>Player note</strong>
-                  <p style={{ margin: '6px 0 0', color: 'var(--cx-muted)' }}>
-                    Sample note from a community member. Suspicious content is
-                    screened before it is shown.
-                  </p>
+              {showNotes && (
+                <div className="cx-profile-notes-panel" role="dialog" aria-label="My notes">
+                  <div className="cx-profile-notes-header">
+                    <strong>Notes</strong>
+                    <button
+                      type="button"
+                      aria-label="Close notes"
+                      onClick={() => setShowNotes(false)}
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
+
+                  <div className="cx-profile-notes-list">
+                    {notes.map((note) => (
+                      <div
+                        key={note.id}
+                        className={`cx-profile-note-bubble ${note.author === 'me' ? 'mine' : ''}`}
+                      >
+                        <span>{note.text}</span>
+                        <small>{note.time}</small>
+                      </div>
+                    ))}
+                  </div>
+
+                  <form className="cx-profile-notes-composer" onSubmit={submitNote}>
+                    <input
+                      value={noteDraft}
+                      onChange={(event) => {
+                        setNoteDraft(event.target.value)
+                        if (noteError) setNoteError('')
+                      }}
+                      maxLength={NOTE_MAX_LENGTH}
+                      placeholder="Write a note..."
+                      aria-label="Write a note"
+                    />
+                    <button
+                      type="submit"
+                      aria-label="Send note"
+                      disabled={!noteDraft.trim()}
+                    >
+                      <Send size={15} />
+                    </button>
+                  </form>
+
+                  <div className="cx-profile-notes-footer">
+                    <span>{noteDraft.length}/{NOTE_MAX_LENGTH}</span>
+                    <span className={`cx-note-tier tier-${noteTier}`}>
+                      {noteDraft.length > 0 ? `Tier ${noteTier}` : 'Short note'}
+                    </span>
+                  </div>
+
+                  {noteBlocked && (
+                    <p className="cx-note-error" role="alert">
+                      This note can’t be shown. Please try different wording.
+                    </p>
+                  )}
+                  {noteError && !noteBlocked && (
+                    <p className="cx-note-error" role="alert">
+                      {noteError}
+                    </p>
+                  )}
                 </div>
               )}
             </div>
@@ -715,7 +973,7 @@ function ProfilePage() {
 
 <div className="cx-profile-stat-groups">
   <div className="cx-profile-stat-group">
-    <h2>Social Statistics</h2>
+    <h2 style={{ fontSize: 12, lineHeight: 1.2, letterSpacing: '.08em' }}>Social Statistics</h2>
     <div className="cx-profile-stat-track" tabIndex={0} aria-label="Social statistics">
       {[
         ['—', 'Friends'],
@@ -738,7 +996,7 @@ function ProfilePage() {
   </div>
 
   <div className="cx-profile-stat-group">
-    <h2>Chess Statistics</h2>
+    <h2 style={{ fontSize: 12, lineHeight: 1.2, letterSpacing: '.08em' }}>Chess Statistics</h2>
     <div className="cx-profile-stat-track" tabIndex={0} aria-label="Chess statistics">
       {[
         ['—', 'Total Games'],
@@ -881,7 +1139,7 @@ function ProfilePage() {
               <div className="cx-profile-overview-highlights">
                 <article className="cx-profile-chart-card">
                   <div><Trophy size={18} /><strong>Achievement Spotlight</strong></div>
-                  <p>{achievements.find((item) => item.achieved)?.name || 'Your first achievement'} — {achievements.filter((item) => item.achieved).length} achievements currently shown in this profile preview.</p>
+                  <p>{topRecentAchievement ? `${topRecentAchievement.name} — ${topRecentAchievement.rarity}, earned in the last ${RECENT_ACTIVITY_DAYS} days.` : `No achievement in the last ${RECENT_ACTIVITY_DAYS} days yet.`} {achievedCount} achievements are shown in this preview.</p>
                   <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Achievements')}>Explore Achievements <ChevronRight size={15} /></button>
                 </article>
                 <article className="cx-profile-chart-card">
@@ -891,7 +1149,7 @@ function ProfilePage() {
                 </article>
                 <article className="cx-profile-chart-card">
                   <div><Activity size={18} /><strong>Activity Pulse</strong></div>
-                  <p>Follow your five latest chess-related actions in the activity timeline, separately from match results and achievements.</p>
+                  <p>Follow your latest chess-related actions in the activity timeline, separately from match results and achievements.</p>
                   <button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Activity')}>View Activity <ChevronRight size={15} /></button>
                 </article>
               </div>
@@ -903,9 +1161,9 @@ function ProfilePage() {
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-highlights" aria-labelledby="cx-profile-tab-highlights" tabIndex={0}>
             <div className="cx-profile-section-heading"><div><h2>Recent Highlights</h2><p className="cx-profile-preview-note">A curated snapshot of standout profile moments, separate from your full activity timeline.</p></div><Sparkles size={20} /></div>
             <div className="cx-profile-overview-highlights">
-              <article className="cx-profile-chart-card"><div><Trophy size={18} /><strong>Achievement Spotlight</strong></div><p>{achievements.find((item) => item.achieved)?.name || 'Your first achievement'} — {achievements.filter((item) => item.achieved).length} achievements currently shown in this profile preview.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Achievements')}>Explore Achievements <ChevronRight size={15} /></button></article>
+              <article className="cx-profile-chart-card"><div><Trophy size={18} /><strong>Achievement Spotlight</strong></div><p>{topRecentAchievement ? `${topRecentAchievement.name} — ${topRecentAchievement.rarity}, earned in the last ${RECENT_ACTIVITY_DAYS} days.` : `No achievement in the last ${RECENT_ACTIVITY_DAYS} days yet.`} {achievedCount} achievements are shown in this preview.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Achievements')}>Explore Achievements <ChevronRight size={15} /></button></article>
               <article className="cx-profile-chart-card"><div><Gamepad2 size={18} /><strong>Recent Result</strong></div><p>{games[0].result} against {games[0].opponent} in {games[0].mode}. Review the recent match list for more context.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Games')}>View Games <ChevronRight size={15} /></button></article>
-              <article className="cx-profile-chart-card"><div><Activity size={18} /><strong>Activity Pulse</strong></div><p>See your five latest chess-related actions in chronological order, without mixing them into match history.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Activity')}>View Activity <ChevronRight size={15} /></button></article>
+              <article className="cx-profile-chart-card"><div><Activity size={18} /><strong>Activity Pulse</strong></div><p>See your latest chess-related actions in chronological order, without mixing them into match history.</p><button className="cx-profile-view-all" type="button" onClick={() => setActiveTab('Activity')}>View Activity <ChevronRight size={15} /></button></article>
             </div>
             <div
               style={{
@@ -917,8 +1175,8 @@ function ProfilePage() {
             >
               <article style={{ padding: 14, borderRadius: 12, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
                 <span style={{ color: 'var(--cx-gold)', fontSize: 9, fontWeight: 800, letterSpacing: '.1em' }}>PERSONAL BEST</span>
-                <strong style={{ display: 'block', marginTop: 6, color: 'var(--cx-text)', fontSize: 15 }}>—</strong>
-                <small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Peak rating not recorded</small>
+                <strong style={{ display: 'block', marginTop: 6, color: 'var(--cx-text)', fontSize: 15 }}>{highestSampleRating}</strong>
+                <small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Highest sample · {highestSampleFormat}</small>
               </article>
               <article style={{ padding: 14, borderRadius: 12, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
                 <span style={{ color: 'var(--cx-gold)', fontSize: 9, fontWeight: 800, letterSpacing: '.1em' }}>TOURNAMENT RESULT</span>
@@ -927,8 +1185,8 @@ function ProfilePage() {
               </article>
               <article style={{ padding: 14, borderRadius: 12, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}>
                 <span style={{ color: 'var(--cx-gold)', fontSize: 9, fontWeight: 800, letterSpacing: '.1em' }}>RATING MILESTONE</span>
-                <strong style={{ display: 'block', marginTop: 6, color: 'var(--cx-muted)', fontSize: 15 }}>Locked</strong>
-                <small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Unlocks when rating history is available</small>
+                <strong style={{ display: 'block', marginTop: 6, color: 'var(--cx-text)', fontSize: 15 }}>{reachedMilestones.length}/{ratingMilestones.length}</strong>
+                <small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Sample milestones reached</small>
               </article>
             </div>
           </section>
@@ -939,17 +1197,17 @@ function ProfilePage() {
             <section className="cx-profile-section">
               <div className="cx-profile-section-heading">
                 <h2>Ratings</h2>
-                <button className="cx-profile-view-all" onClick={() => navigate('/profile/games')} type="button">View All <ChevronRight size={15} /></button>
+                <button className="cx-profile-view-all" onClick={() => navigate('/profile/ratings')} type="button">View All <ChevronRight size={15} /></button>
               </div>
-              <div className="cx-profile-rating-track" tabIndex={0} aria-label="Ratings">
+              <div className="cx-profile-rating-track" ref={ratingTrackRef} tabIndex={0} aria-label="Ratings by format">
                 {ratings.map((item) => (
                   <article className="cx-profile-rating-card" key={item.name}>
                     <span>{item.name}</span><strong>{item.rating}</strong><small>{item.change}</small>
                   </article>
                 ))}
               </div>
-              <div className="cx-profile-insights-track" tabIndex={0} aria-label="Insights">
-                <article className="cx-profile-chart-card">
+              <div className="cx-profile-insights-track" ref={insightsTrackRef} tabIndex={0} aria-label="Rating insights">
+                <article className="cx-profile-chart-card cx-profile-insight-card">
                   <div><ChartNoAxesCombined size={18} /><strong>Rating Progress</strong></div>
                   <p>Rating history will appear here when game data is connected.</p>
                   <div className="cx-profile-chart-placeholder"><span /><span /><span /><span /><span /><span /><span /></div>
@@ -957,81 +1215,50 @@ function ProfilePage() {
                 </article>
                 <article className="cx-profile-chart-card cx-profile-insight-card">
                   <div><ChartNoAxesCombined size={18} /><strong>Rating Distribution</strong></div>
-                  <p>Your rating range and consistency will appear here when rating history is available.</p>
-                  <div className="cx-profile-insight-placeholder"><span>Rating range</span><strong>—</strong><span>Consistency</span><strong>—</strong></div>
-                  <small>Requires rating history · No live data</small>
+                  <p>Your sample rating range is shown from the listed history; consistency will update with live data.</p>
+                  <div className="cx-profile-insight-placeholder"><span>Rating range</span><strong>{sampleRatingLow}–{sampleRatingHigh}</strong><span>Consistency</span><strong>—</strong></div>
+                  <small>Sample history · No live data</small>
                 </article>
                 <article className="cx-profile-chart-card cx-profile-insight-card">
                   <div><Trophy size={18} /><strong>Rating Milestones</strong></div>
-                  <p>Your reached rating milestones and personal bests will appear here.</p>
-                  <div className="cx-profile-insight-placeholder"><span>Highest rating</span><strong>—</strong><span>Milestones reached</span><strong>—</strong></div>
-                  <small>Requires rating history · No live data</small>
+                  <p>{reachedMilestones.length} of {ratingMilestones.length} sample milestones reached. Next: {nextRatingMilestone ?? 'all reached'}.</p>
+                  <div className="cx-profile-insight-placeholder"><span>Highest rating</span><strong>{highestSampleRating}</strong><span>Milestones reached</span><strong>{reachedMilestones.length}/{ratingMilestones.length}</strong></div>
+                  <small>Sample rating history · No live data</small>
                 </article>
               </div>
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'minmax(0, 1.6fr) minmax(220px, 1fr)',
-                  gap: 14,
-                  marginTop: 16,
-                }}
-              >
-                <div style={{ padding: 16, borderRadius: 14, border: '1px solid var(--cx-border)', background: 'var(--cx-surface)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-                    <h3 style={{ margin: 0, color: 'var(--cx-text)', fontSize: 13 }}>Rating history (sample)</h3>
-                    <span style={{ color: 'var(--cx-gold)', fontSize: 9, fontWeight: 800, letterSpacing: '.08em' }}>PROTOTYPE DATA</span>
-                  </div>
-                  <div style={{ overflowX: 'auto', marginTop: 12 }} tabIndex={0} role="region" aria-label="Rating history data table">
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11 }}>
-                      <caption style={{ textAlign: 'left', color: 'var(--cx-muted)', fontSize: 11, paddingBottom: 8 }}>Sample rating history by format. Not live data.</caption>
-                      <thead>
-                        <tr style={{ color: 'var(--cx-muted)', textAlign: 'left', borderBottom: '1px solid var(--cx-border)' }}>
-                          <th scope="col" style={{ padding: '8px 6px' }}>Format</th>
-                          <th scope="col" style={{ padding: '8px 6px' }}>Rating</th>
-                          <th scope="col" style={{ padding: '8px 6px' }}>Change</th>
-                          <th scope="col" style={{ padding: '8px 6px' }}>Date</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr style={{ borderBottom: '1px solid var(--cx-border)' }}>
-                          <th scope="row" style={{ textAlign: 'left', padding: '8px 6px', color: 'var(--cx-text)' }}>Blitz</th>
-                          <td style={{ padding: '8px 6px' }}>1420</td>
-                          <td style={{ padding: '8px 6px', color: 'var(--cx-green)' }}>+12</td>
-                          <td style={{ padding: '8px 6px', color: 'var(--cx-muted)' }}>Sample game</td>
-                        </tr>
-                        <tr style={{ borderBottom: '1px solid var(--cx-border)' }}>
-                          <th scope="row" style={{ textAlign: 'left', padding: '8px 6px', color: 'var(--cx-text)' }}>Rapid</th>
-                          <td style={{ padding: '8px 6px' }}>1388</td>
-                          <td style={{ padding: '8px 6px', color: 'var(--cx-green)' }}>+5</td>
-                          <td style={{ padding: '8px 6px', color: 'var(--cx-muted)' }}>Sample game</td>
-                        </tr>
-                        <tr>
-                          <th scope="row" style={{ textAlign: 'left', padding: '8px 6px', color: 'var(--cx-text)' }}>Classical</th>
-                          <td style={{ padding: '8px 6px' }}>—</td>
-                          <td style={{ padding: '8px 6px', color: 'var(--cx-muted)' }}>No rating yet</td>
-                          <td style={{ padding: '8px 6px', color: 'var(--cx-muted)' }}>—</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
+              <div className="cx-profile-history-card">
+                <div className="cx-profile-history-card-heading">
+                  <div><History size={18} /><h3>Rating History <span>(Sample)</span></h3><p>Sample rating history by format. Not live data.</p></div>
+                  <span className="cx-prototype-label">Prototype data</span>
                 </div>
-                <div style={{ padding: 16, borderRadius: 14, border: '1px solid var(--cx-border)', background: 'var(--cx-surface)' }}>
-                  <h3 style={{ margin: 0, color: 'var(--cx-text)', fontSize: 13 }}>Milestones</h3>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'grid', gap: 8, fontSize: 11 }}>
-                    <li style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                      <span style={{ color: 'var(--cx-text)' }}>Rating 1200</span>
-                      <strong style={{ color: 'var(--cx-green)', fontSize: 10 }}>Reached</strong>
-                    </li>
-                    <li style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                      <span style={{ color: 'var(--cx-text)' }}>Rating 1500</span>
-                      <strong style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Locked</strong>
-                    </li>
-                    <li style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                      <span style={{ color: 'var(--cx-text)' }}>Rating 1800</span>
-                      <strong style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Locked</strong>
-                    </li>
-                  </ul>
-                  <small style={{ display: 'block', marginTop: 12, color: 'var(--cx-muted)', fontSize: 10 }}>Locked/upcoming milestones are clearly labelled.</small>
+                <div className="cx-profile-history-track" ref={historyTrackRef} tabIndex={0} role="region" aria-label="Sample rating history">
+                  <article className="cx-profile-chart-card cx-profile-history-card">
+                    <div className="cx-profile-history-table-wrap" tabIndex={0} role="region" aria-label="Sample rating history table">
+                      <table className="cx-profile-history-table">
+                        <caption className="sr-only">Sample rating history by format.</caption>
+                        <thead>
+                          <tr><th scope="col">Format</th><th scope="col">Rating</th><th scope="col">Change</th><th scope="col">Date</th></tr>
+                        </thead>
+                        <tbody>
+                          {ratingHistorySamples.map((row) => (
+                            <tr key={row.format}>
+                              <th scope="row">{row.format}</th>
+                              <td>{row.rating}</td>
+                              <td className="cx-positive">{row.change}</td>
+                              <td>{row.date}</td>
+                            </tr>
+                          ))}
+                          <tr>
+                            <th scope="row">Classical</th>
+                            <td>—</td>
+                            <td>No rating yet</td>
+                            <td>—</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <small>Highest sample: {highestSampleRating} ({highestSampleFormat}). {reachedMilestones.length}/{ratingMilestones.length} milestones reached; next: {nextRatingMilestone ?? 'all'}.</small>
+                  </article>
                 </div>
               </div>
             </section>
@@ -1079,7 +1306,7 @@ function ProfilePage() {
         {activeTab === 'Games' && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-games" aria-labelledby="cx-profile-tab-games" tabIndex={0}>
             <div className="cx-profile-section-heading"><h2>Game History</h2><button className="cx-profile-view-all" onClick={() => navigate('/profile/games')} type="button">View All <ChevronRight size={15} /></button></div>
-            <GameRows />
+            <GameHistory />
           </section>
         )}
 
@@ -1113,39 +1340,121 @@ function ProfilePage() {
         {(activeTab === 'Overview' || activeTab === 'Journey') && (
           <section className="cx-profile-section cx-profile-chess-journey" role="tabpanel" id="cx-profile-panel-journey" aria-labelledby="cx-profile-tab-journey" tabIndex={0}>
             <div className="cx-profile-section-heading">
-              <div><span style={{ display: 'block', color: 'var(--cx-muted)', fontSize: 10, fontWeight: 750, letterSpacing: '.13em', textTransform: 'uppercase', marginBottom: 5 }}>PLAYER DEVELOPMENT</span><h2 style={{ margin: 0 }}>Chess Journey</h2><p className="cx-profile-preview-note">A structured view of your playing progress, personal records and next goals.</p></div>
+              <div>
+                <span className="cx-journey-eyebrow">Player Development</span>
+                <h2 style={{ margin: 0 }}>
+                  Chess Journey{' '}
+                  <span className="cx-journey-stage">
+                    Stage {journeyStageIndex + 1} of 4 · {journeyStage.title}
+                  </span>
+                </h2>
+                <p className="cx-profile-preview-note">
+                  {journeyStage.detail} Personalized from your listed games,
+                  achievements and sample rating history.
+                </p>
+              </div>
               <Trophy size={21} aria-hidden="true" />
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))', gap: 10, marginTop: 16 }}>
-              <article style={{ padding: '16px', borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>GAMES PLAYED</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 27 }}>{totalGames}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Across listed formats</small></article>
-              <article style={{ padding: '16px', borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>WIN RATE</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 27 }}>{totalGames ? Math.round((wins / totalGames) * 100) : 0}%</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Based on listed games</small></article>
-              <article style={{ padding: '16px', borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>ACHIEVEMENTS</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 27 }}>{achievements.filter((item) => item.achieved).length}</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Earned in this preview</small></article>
+
+            <div className="cx-journey-progress">
+              <div className="cx-journey-progress-meta">
+                <span>Journey progress</span>
+                <strong>{journeyProgress}%</strong>
+              </div>
+              <div className="cx-journey-progress-track">
+                <span style={{ width: `${journeyProgress}%` }} />
+              </div>
             </div>
-            <div style={{ marginTop: 16, padding: 18, borderRadius: 14, border: '1px solid var(--cx-border)', background: 'var(--cx-surface)' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}><strong style={{ color: 'var(--cx-text)', fontSize: 13 }}>Your development path</strong><span style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Progress updates with verified player data</span></div>
-              <ol style={{ listStyle: 'none', padding: 0, margin: '17px 0 0', display: 'grid', gap: 14 }}>
-                <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-accent, #d6ad55)' }}><Check size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Your games record</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>A starting snapshot of wins, draws and losses is available above.</small></span></li>
-                <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-accent, #d6ad55)' }}><Trophy size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Achievement collection</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>{achievements.filter((item) => item.achieved).length} earned achievements are represented in this preview.</small></span></li>
-                <li style={{ display: 'grid', gridTemplateColumns: '30px minmax(0,1fr)', gap: 10, alignItems: 'start' }}><span style={{ width: 28, height: 28, borderRadius: 50, display: 'grid', placeItems: 'center', background: 'var(--cx-surface-2)', color: 'var(--cx-muted)' }}><ChartNoAxesCombined size={15}/></span><span><strong style={{ display: 'block', color: 'var(--cx-text)', fontSize: 12 }}>Rating milestones</strong><small style={{ color: 'var(--cx-muted)', fontSize: 11 }}>Personal bests and rating milestones will populate when verified rating history is connected.</small></span></li>
+
+            <div className="cx-journey-metrics">
+              <article>
+                <span>Games played</span>
+                <strong>{totalGames}</strong>
+                <small>Across listed formats</small>
+              </article>
+              <article>
+                <span>Win rate</span>
+                <strong>{totalGames ? Math.round((wins / totalGames) * 100) : 0}%</strong>
+                <small>{wins} wins · {draws} draws · {losses} losses</small>
+              </article>
+              <article>
+                <span>Achievements</span>
+                <strong>{achievedCount}</strong>
+                <small>of {achievements.length} in this preview</small>
+              </article>
+              <article>
+                <span>Highest sample rating</span>
+                <strong>{highestSampleRating}</strong>
+                <small>{highestSampleFormat} · sample history</small>
+              </article>
+            </div>
+
+            <div className="cx-journey-path">
+              <div className="cx-journey-path-heading">
+                <strong>Your development path</strong>
+                <span>Personalized from your current player data</span>
+              </div>
+              <ol>
+                <li>
+                  <span className="cx-journey-icon"><Target size={15} /></span>
+                  <span className="cx-journey-text">
+                    <strong>Games record</strong>
+                    <small>
+                      {totalGames} games · {wins} wins, {draws} draws, {losses} losses.
+                      Win rate {totalGames ? Math.round((wins / totalGames) * 100) : 0}%.
+                    </small>
+                  </span>
+                </li>
+                <li>
+                  <span className="cx-journey-icon"><Trophy size={15} /></span>
+                  <span className="cx-journey-text">
+                    <strong>Achievement collection</strong>
+                    <small>
+                      {achievedCount} of {achievements.length} earned.{' '}
+                      {topRecentAchievement
+                        ? `Latest: ${topRecentAchievement.name} (${topRecentAchievement.rarity}).`
+                        : 'No achievement in the last 7 days.'}
+                    </small>
+                  </span>
+                </li>
+                <li>
+                  <span className="cx-journey-icon"><ChartNoAxesCombined size={15} /></span>
+                  <span className="cx-journey-text">
+                    <strong>Rating progress</strong>
+                    <small>
+                      Highest sample {highestSampleRating} ({highestSampleFormat}).
+                      {reachedMilestones.length}/{ratingMilestones.length} milestones reached
+                      {nextRatingMilestone ? `; next ${nextRatingMilestone}.` : '.'}
+                    </small>
+                  </span>
+                </li>
+                <li>
+                  <span className="cx-journey-icon"><Flag size={15} /></span>
+                  <span className="cx-journey-text">
+                    <strong>Next goal</strong>
+                    <small>{journeyGoal.title} — {journeyGoal.detail}</small>
+                  </span>
+                </li>
               </ol>
             </div>
-            <div
-              style={{
-                marginTop: 14,
-                padding: '10px 12px',
-                borderRadius: 10,
-                border: '1px solid var(--cx-border)',
-                color: 'var(--cx-muted)',
-                fontSize: 11,
-                lineHeight: 1.5,
-              }}
-            >
-              <strong>Data labels:</strong> Sample data for this prototype. No target
-              dates are shown without a defensible estimate.
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 14 }}>
-              <article style={{ padding: 16, borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>PERSONAL BEST</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 25 }}>—</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>Peak rating not recorded</small></article>
-              <article style={{ padding: 16, borderRadius: 13, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)' }}><span style={{ color: 'var(--cx-muted)', fontSize: 10, fontWeight: 700 }}>NEXT GOAL</span><strong style={{ display: 'block', marginTop: 8, color: 'var(--cx-text)', fontSize: 14 }}>Set a rating target</strong><small style={{ color: 'var(--cx-muted)', fontSize: 10 }}>A measurable target appears once rating history is available.</small></article>
+
+            <p className="cx-journey-footnote">
+              <strong>Data labels:</strong> Prototype data derived from listed games,
+              sample achievements and sample rating history. No target dates are shown
+              without a defensible estimate.
+            </p>
+
+            <div className="cx-journey-cards">
+              <article>
+                <span>Personal best</span>
+                <strong>{highestSampleRating}</strong>
+                <small>{highestSampleFormat} · highest sample rating</small>
+              </article>
+              <article>
+                <span>Next goal</span>
+                <strong>{journeyGoal.title}</strong>
+                <small>{journeyGoal.detail}</small>
+              </article>
             </div>
           </section>
         )}
@@ -1168,18 +1477,49 @@ function ProfilePage() {
     </main>
   )
 }
-function GameRows() {
+type GameFilter = 'All' | 'Victory' | 'Defeat' | 'Draw'
+
+function GameHistory() {
+  const [filter, setFilter] = useState<GameFilter>('All')
+  const filteredGames = games.filter((game) => filter === 'All' || game.result === filter)
+  const wins = games.filter((game) => game.result === 'Victory').length
+  const winRate = games.length ? Math.round((wins / games.length) * 100) : 0
+
   return (
-    <div className="cx-profile-game-list">
-      {games.map((game, index) => (
-        <article className="cx-profile-game-row" key={`${game.opponent}-${index}`}>
-          <div className={`cx-profile-game-result ${game.result.toLowerCase()}`}>
-            {game.result === 'Victory' ? '+' : game.result === 'Defeat' ? '−' : '='}
-          </div>
-          <div className="cx-profile-game-info"><strong>{game.opponent}</strong><span>{game.mode} · {game.date}</span></div>
-          <strong className={`cx-profile-game-rating ${game.result.toLowerCase()}`}>{game.rating}</strong>
-        </article>
-      ))}
+    <div className="cx-profile-game-history">
+      <div className="cx-profile-game-history-summary">
+        <span><strong>{games.length}</strong> Games</span>
+        <span><strong>{wins}</strong> Wins</span>
+        <span><strong>{winRate}%</strong> Win rate</span>
+      </div>
+      <div className="cx-profile-game-filters" role="group" aria-label="Filter games by result">
+        {(['All', 'Victory', 'Defeat', 'Draw'] as GameFilter[]).map((option) => (
+          <button
+            key={option}
+            type="button"
+            className={filter === option ? 'active' : ''}
+            aria-pressed={filter === option}
+            onClick={() => setFilter(option)}
+          >
+            {option === 'Victory' ? 'Wins' : option === 'Defeat' ? 'Losses' : option === 'Draw' ? 'Draws' : 'All'}
+          </button>
+        ))}
+      </div>
+      {filteredGames.length > 0 ? (
+        <div className="cx-profile-game-list">
+          {filteredGames.map((game, index) => (
+            <article className="cx-profile-game-row" key={`${game.opponent}-${index}`}>
+              <div className={`cx-profile-game-result ${game.result.toLowerCase()}`}>
+                {game.result === 'Victory' ? '+' : game.result === 'Defeat' ? '−' : '='}
+              </div>
+              <div className="cx-profile-game-info"><strong>{game.opponent}</strong><span>{game.mode} · {game.date}</span></div>
+              <strong className={`cx-profile-game-rating ${game.result.toLowerCase()}`}>{game.rating}</strong>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="cx-profile-empty">No games match this filter yet.</p>
+      )}
     </div>
   )
 }
@@ -2230,34 +2570,40 @@ function ProfileDetailPage({
                 <span>Sample game history</span>
               </div>
             </div>
-            <GameRows />
+            <GameHistory />
           </>
         )}
 {type === 'friends' && (
-  <>
-    <div className="cx-profile-detail-friends">
-      {friends.map((friend) => (
-    <div className="cx-profile-detail-friend" key={friend.username}>
-      <CircleUserRound size={32} />
-      <strong>{friend.name}</strong>
-      <span>@{friend.username}</span>
-      <span className={`cx-profile-friend-status ${friend.status}`}>
-        <i />
-        {friend.status === 'offline'
-          ? `Active ${friend.lastActive} ago`
-          : friend.status === 'online'
-            ? 'Online'
-            : friend.status === 'queue'
-              ? 'Queue'
-              : 'Playing'}
-      </span>
-    </div>
-  ))}
-</div>
+          <>
+            <div className="cx-profile-friends-summary">
+              <span><strong>{friends.length}</strong> Connections</span>
+              <span><strong>{friends.filter((friend) => friend.status === 'online').length}</strong> Online</span>
+              <span><strong>{friends.filter((friend) => friend.status === 'playing').length}</strong> Playing</span>
+              <span><strong>{friends.filter((friend) => friend.status === 'offline').length}</strong> Offline</span>
+            </div>
+            <div className="cx-profile-detail-friends">
+              {friends.map((friend) => (
+                <div className="cx-profile-detail-friend" key={friend.username}>
+                  <CircleUserRound size={32} />
+                  <strong>{friend.name}</strong>
+                  <span>@{friend.username}</span>
+                  <span className={`cx-profile-friend-status ${friend.status}`}>
+                    <i />
+                    {friend.status === 'offline'
+                      ? `Active ${friend.lastActive} ago`
+                      : friend.status === 'online'
+                        ? 'Online'
+                        : friend.status === 'queue'
+                          ? 'Queue'
+                          : 'Playing'}
+                  </span>
+                </div>
+              ))}
+            </div>
 
             <p className="cx-profile-preview-note">
-              Friend search and friend requests will be implemented
-              during the backend phase.
+              Sample connections for this preview. Friend search, friend requests
+              and messaging will be implemented during the backend phase.
             </p>
           </>
         )}
