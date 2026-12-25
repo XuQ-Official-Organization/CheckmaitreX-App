@@ -3425,3 +3425,15 @@
 .cx-ranking-category-row:hover {
   border-color: rgba(217, 180, 91, 0.45);
 }
+
+/* Scrollable highlight and ranking lists */
+.cx-home .cx-highlight-list--scroll,
+.cx-home .cx-ranking-list--scroll {
+  max-height: 150px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cx-gold) var(--cx-border);
+  scroll-behavior: auto;
+}

@@ -373,8 +373,8 @@ const initialNotes: ProfileNote[] = [
 ]
 
 const blockedNoteTerms = ['bad', 'stupid', 'hate', 'spam', 'scam', 'attack']
-const NOTE_MAX_LENGTH = 24
-const NOTE_TIERS = [3, 6, 12, 18, 24]
+const NOTE_MAX_LENGTH = 60
+const NOTE_TIERS = [3, 6, 12, 18, 24, 60]
 
 function getNoteTier(length: number) {
   if (length === 0) return 'empty'

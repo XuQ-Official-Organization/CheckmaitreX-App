@@ -1258,7 +1258,8 @@
 .cx-note-tier.tier-6,
 .cx-note-tier.tier-12,
 .cx-note-tier.tier-18,
-.cx-note-tier.tier-24 {
+.cx-note-tier.tier-24,
+.cx-note-tier.tier-60 {
   color: var(--cx-gold);
 }
 

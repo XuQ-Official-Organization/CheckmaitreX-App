@@ -191,7 +191,7 @@ function RatingIcon({ name }: { name: string }) {
 
 
 
-function useAutoVerticalScroll(ref: React.RefObject<HTMLDivElement | null>, speed = 0.6) {
+function useAutoVerticalScroll(ref: React.RefObject<HTMLElement | null>, speed = 0.6) {
   useEffect(() => {
     const element = ref.current
     if (!element) return
@@ -261,7 +261,7 @@ function useAutoVerticalScroll(ref: React.RefObject<HTMLDivElement | null>, spee
 }
 
 
-function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, speed = 0.6) {
+function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, speed = 0.6, infinite = false) {
   useEffect(() => {
     const element = ref.current
     if (!element) return
@@ -273,9 +273,11 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
 
     const tick = () => {
       if (!paused) {
-        const max = element.scrollWidth - element.clientWidth
+        const max = infinite
+          ? (element.scrollWidth / 2) - element.clientWidth
+          : element.scrollWidth - element.clientWidth
         if (max > 1) {
-          if (element.scrollLeft >= max - 1) element.scrollLeft = 0
+          if (element.scrollLeft >= (infinite ? element.scrollWidth / 2 : max) - 1) element.scrollLeft = 0
           else element.scrollLeft += speed
         }
       }
@@ -338,14 +340,16 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
   const homeRatingTrackRef = useRef<HTMLDivElement>(null)
   const homeFriendsTrackRef = useRef<HTMLDivElement>(null)
   const homeLiveShowcaseTrackRef = useRef<HTMLDivElement>(null)
-  const tournamentCategoryRef = useRef<HTMLDivElement>(null)
-  const rankingCategoryRef = useRef<HTMLDivElement>(null)
+  const tournamentCardRef = useRef<HTMLElement>(null)
+  const rankingListRef = useRef<HTMLDivElement>(null)
+  const highlightsListRef = useRef<HTMLDivElement>(null)
   const chessCornerTrackRef = useRef<HTMLDivElement>(null)
   const autoScrollPauseUntilRef = useRef(0)
-  useAutoVerticalScroll(tournamentCategoryRef, 0.5)
-  useAutoVerticalScroll(rankingCategoryRef, 0.5)
+  useAutoVerticalScroll(tournamentCardRef, 0.5)
+  useAutoVerticalScroll(rankingListRef, 0.5)
+  useAutoVerticalScroll(highlightsListRef, 0.5)
   useAutoHorizontalScroll(featureTrackRef, 0.6)
-  useAutoHorizontalScroll(homeRatingTrackRef, 0.6)
+  useAutoHorizontalScroll(homeRatingTrackRef, 0.6, true)
   useAutoHorizontalScroll(homeFriendsTrackRef, 0.6)
   useAutoHorizontalScroll(homeLiveShowcaseTrackRef, 0.6)
   const [featureIndex, setFeatureIndex] = useState(0)
@@ -807,24 +811,22 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
       </section>
 
       <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
-        <section className="cx-discovery-card cx-tournaments" aria-labelledby="cx-tournaments-title" role="button" tabIndex={0} onClick={() => navigate('/tournaments?segment=upcoming')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/tournaments?segment=upcoming') } }}>
+        <section className="cx-discovery-card cx-tournaments" ref={tournamentCardRef} aria-labelledby="cx-tournaments-title" role="button" tabIndex={0} onClick={() => navigate('/tournaments?segment=upcoming')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/tournaments?segment=upcoming') } }} style={{ maxHeight: 210, overflowY: 'auto', scrollBehavior: 'auto' }}>
           <div className="cx-section-heading">
             <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id="cx-tournaments-title">Upcoming Tournaments</h2></div>
             <Trophy size={21} />
           </div>
-          <div className="cx-tournament-category-list" ref={tournamentCategoryRef} tabIndex={0} aria-label="Tournament categories" onClick={(event) => event.stopPropagation()}>
-            {[
-              { key: 'upcoming', label: 'Upcoming Tournaments', detail: 'Open registration and scheduled events' },
-              { key: 'live', label: 'Live Tournaments', detail: 'In-progress competitions' },
-              { key: 'past', label: 'Past Tournaments', detail: 'Completed events and results' },
-            ].map((item) => (
-              <button type="button" key={item.key} className="cx-tournament-category-row" onClick={() => navigate(`/tournaments?segment=${item.key}`)}>
-                <strong>{item.label}</strong>
-                <span>{item.detail}</span>
-                <ChevronRight size={14} />
-              </button>
-            ))}
-          </div>
+          {[
+            { key: 'upcoming', label: 'Upcoming Tournaments', detail: 'Open registration and scheduled events' },
+            { key: 'live', label: 'Live Tournaments', detail: 'In-progress competitions' },
+            { key: 'past', label: 'Past Tournaments', detail: 'Completed events and results' },
+          ].map((item) => (
+            <button type="button" key={item.key} className="cx-tournament-category-row" onClick={(event) => { event.stopPropagation(); navigate(`/tournaments?segment=${item.key}`) }}>
+              <strong>{item.label}</strong>
+              <span>{item.detail}</span>
+              <ChevronRight size={14} />
+            </button>
+          ))}
           <p className="cx-discovery-footnote">Tap a category to open the tournaments page. Illustrative entries only.</p>
         </section>
 
@@ -844,16 +846,19 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
             <div><span className="cx-overline">PLAYER STANDINGS</span><h2 id="cx-rankings-title">Live Chess Rankings</h2></div>
             <Crown size={21} />
           </div>
-          <div className="cx-ranking-category-list" ref={rankingCategoryRef} tabIndex={0} aria-label="Ranking formats" onClick={(event) => event.stopPropagation()}>
-            {['Bullet', 'Blitz', 'Rapid', 'Daily'].map((format) => (
-              <button type="button" key={format} className="cx-ranking-category-row" onClick={() => navigate(`/live-rankings?format=${format.toLowerCase()}`)}>
-                <strong>Live Chess Rankings</strong>
-                <span>{format}</span>
-                <ChevronRight size={14} />
-              </button>
+          <div className="cx-ranking-list cx-ranking-list--scroll" ref={rankingListRef} tabIndex={0} aria-label="Live chess rankings" onClick={(event) => event.stopPropagation()}>
+            {Array.from({ length: 12 }, (_, index) => (
+              <article key={index}>
+                <span>{index + 1}</span>
+                <div>
+                  <strong>Sample Player {String(index + 1).padStart(3, '0')}</strong>
+                  <small>Global leaderboard preview</small>
+                </div>
+                <b>{2200 - index * 12}</b>
+              </article>
             ))}
           </div>
-          <p className="cx-discovery-footnote">Tap a format to open the rankings page. Sample data only.</p>
+          <p className="cx-discovery-footnote">Tap the card to open the full rankings page. Sample data only.</p>
         </section>
 
         <section className="cx-discovery-card cx-highlights" aria-labelledby="cx-highlights-title">
@@ -861,10 +866,12 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
             <div><span className="cx-overline">GAME ANALYSIS & MOMENTS</span><h2 id="cx-highlights-title">Recent Chess Highlights</h2></div>
             <Sparkles size={21} />
           </div>
-          <div className="cx-highlight-list">
+          <div className="cx-highlight-list cx-highlight-list--scroll" ref={highlightsListRef} tabIndex={0} aria-label="Recent chess highlights">
             <article><span className="cx-highlight-number">01</span><div><strong>Decisive tactical combinations</strong><p>Key moments that changed the course of a game.</p></div></article>
             <article><span className="cx-highlight-number">02</span><div><strong>Endgame technique</strong><p>Precision and planning in critical positions.</p></div></article>
             <article><span className="cx-highlight-number">03</span><div><strong>Opening ideas in practice</strong><p>Practical ideas from high-level chess.</p></div></article>
+            <article><span className="cx-highlight-number">04</span><div><strong>Defensive resources</strong><p>Finding resilience in difficult positions.</p></div></article>
+            <article><span className="cx-highlight-number">05</span><div><strong>Time trouble decisions</strong><p>Practical choices under pressure.</p></div></article>
           </div>
           <p className="cx-discovery-footnote">Editorial preview cards · no video or external highlight feed.</p>
         </section>
@@ -939,8 +946,8 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
 </div>
 
 <div className="cx-rating-track" ref={homeRatingTrackRef} role="region" aria-label="Chess ratings" tabIndex={0} style={{ scrollBehavior: 'auto' }}>
-            {ratings.map((rating) => (
-              <article className="cx-rating-card" key={rating.name}>
+            {[...ratings, ...ratings].map((rating, index) => (
+              <article className="cx-rating-card" key={`${rating.name}-${index}`}>
                 <div className="cx-rating-icon">
                   <RatingIcon name={rating.name} />
                 </div>
