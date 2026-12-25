@@ -759,7 +759,13 @@ function ProfilePage() {
         <section className="cx-profile-identity">
           <div className="cx-profile-identity-top">
             <div className="cx-profile-avatar-column">
-              <div
+              {notes[0] && (
+              <div className="cx-profile-note-above-avatar" aria-live="polite">
+                <span>{notes[0].text}</span>
+                <small>{notes[0].time}</small>
+              </div>
+            )}
+            <div
                 className="cx-profile-photo"
                 data-border={profile.borders || 'Default Gold'}
               >

@@ -11,12 +11,15 @@
   height: 174px;
   transform: translate(-50%, -50%);
   pointer-events: none;
+  overflow: hidden;
+  background: transparent;
 }
 
 .cx-streak-flame-3d canvas {
   display: block;
   width: 158px;
   height: 174px;
+  background: transparent;
 }
 
 .cx-streak-flame-3d--fallback {

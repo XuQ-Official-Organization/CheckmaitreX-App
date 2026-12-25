@@ -811,24 +811,26 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
       </section>
 
       <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
-        <section className="cx-discovery-card cx-tournaments" ref={tournamentCardRef} aria-labelledby="cx-tournaments-title" role="button" tabIndex={0} onClick={() => navigate('/tournaments?segment=upcoming')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/tournaments?segment=upcoming') } }} style={{ maxHeight: 210, overflowY: 'auto', scrollBehavior: 'auto' }}>
-          <div className="cx-section-heading">
-            <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id="cx-tournaments-title">Upcoming Tournaments</h2></div>
-            <Trophy size={21} />
-          </div>
-          {[
-            { key: 'upcoming', label: 'Upcoming Tournaments', detail: 'Open registration and scheduled events' },
-            { key: 'live', label: 'Live Tournaments', detail: 'In-progress competitions' },
-            { key: 'past', label: 'Past Tournaments', detail: 'Completed events and results' },
-          ].map((item) => (
-            <button type="button" key={item.key} className="cx-tournament-category-row" onClick={(event) => { event.stopPropagation(); navigate(`/tournaments?segment=${item.key}`) }}>
-              <strong>{item.label}</strong>
-              <span>{item.detail}</span>
-              <ChevronRight size={14} />
-            </button>
-          ))}
-          <p className="cx-discovery-footnote">Tap a category to open the tournaments page. Illustrative entries only.</p>
-        </section>
+        {[
+          { key: 'upcoming', label: 'Upcoming Tournaments', detail: 'Open registration and scheduled events' },
+          { key: 'live', label: 'Live Tournaments', detail: 'In-progress competitions' },
+          { key: 'past', label: 'Past Tournaments', detail: 'Completed events and results' },
+        ].map((item) => (
+          <section key={item.key} className="cx-discovery-card cx-tournaments" aria-labelledby={`cx-tournaments-${item.key}`} role="button" tabIndex={0} onClick={() => navigate(`/tournaments?segment=${item.key}`)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate(`/tournaments?segment=${item.key}`) } }} style={{ maxHeight: 210, overflowY: 'auto', scrollBehavior: 'auto' }}>
+            <div className="cx-section-heading">
+              <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id={`cx-tournaments-${item.key}`}>{item.label}</h2></div>
+              <Trophy size={21} />
+            </div>
+            {Array.from({ length: 10 }, (_, i) => (
+              <button type="button" key={i} className="cx-tournament-category-row" onClick={(event) => { event.stopPropagation(); navigate(`/tournaments?segment=${item.key}`) }}>
+                <strong>{item.label} #{i + 1}</strong>
+                <span>{item.detail}</span>
+                <ChevronRight size={14} />
+              </button>
+            ))}
+            <p className="cx-discovery-footnote">Tap to open. Illustrative entries only.</p>
+          </section>
+        ))}
 
         <section className="cx-discovery-card cx-chess-calendar" aria-labelledby="cx-calendar-title" role="button" tabIndex={0} onClick={() => navigate('/chess-calendar')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/chess-calendar') } }}>
           <div className="cx-section-heading">
