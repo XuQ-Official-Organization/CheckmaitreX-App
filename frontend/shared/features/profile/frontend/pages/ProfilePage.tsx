@@ -37,6 +37,7 @@ import {
 import { playerProfile } from '../../../../data/playerProfile'
 import { alpha3 } from './ProfileSelectionPages'
 import StreakBadge from '../../../streak/frontend/components/StreakBadge'
+import NotesTray from '../../../notes/frontend/NotesTray'
 import '../styles/index.css'
 
 type ProfileData = {
@@ -682,7 +683,9 @@ function ProfilePage() {
   }
 
   return (
-    <main className="cx-profile-page">
+    <>
+      <NotesTray />
+      <main className="cx-profile-page">
       <div className="cx-profile-cover">
         {profile.coverPhoto ? (
           <img src={profile.coverPhoto} alt="Profile cover" />
@@ -1482,6 +1485,7 @@ function ProfilePage() {
       </div>
       {showQR && <QRPreview onClose={() => setShowQR(false)} />}
     </main>
+    </>
   )
 }
 type GameFilter = 'All' | 'Victory' | 'Defeat' | 'Draw'
