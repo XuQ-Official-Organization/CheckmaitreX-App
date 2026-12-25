@@ -468,11 +468,9 @@
   font-weight: 650;
 }
 
+/* Board action row hidden — settings moved to side panel */
 .cx-game-board-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  margin-top: 8px;
+  display: none;
 }
 
 .cx-game-board-action {
@@ -582,8 +580,11 @@
 .cx-game-side {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
   padding: 18px;
+  border-radius: 14px;
+  background: var(--cx-surface);
+  border: 1px solid var(--cx-border);
 }
 
 .cx-game-side h2 {
@@ -718,10 +719,17 @@
 @media (max-width: 900px) {
   .cx-game-layout {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .cx-game-side {
     order: 2;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .cx-game-board-column {
+    gap: 8px;
   }
 }
 
