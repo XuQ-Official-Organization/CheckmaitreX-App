@@ -13,6 +13,7 @@ const PlayFriendPage = lazy(() => import('../../play/frontend/pages/PlayFriendPa
 const SendChallengeLinkPage = lazy(() => import('../../play/frontend/pages/SendChallengeLinkPage'))
 const PlayCoachPage = lazy(() => import('../../play/frontend/pages/PlayCoachPage'))
 const PlayTournamentsPage = lazy(() => import('../../play/frontend/pages/PlayTournamentsPage'))
+const ChessLabPage = lazy(() => import('../../play/frontend/pages/ChessLabPage'))
 const TournamentDetailsPage = lazy(() => import('../../play/frontend/pages/TournamentDetailsPage'))
 const LocalGamePage = lazy(() => import('../../play/frontend/pages/LocalGamePage'))
 const ComputerGamePage = lazy(() => import('../../play/frontend/pages/ComputerGamePage'))
@@ -20,6 +21,7 @@ const AnalysisPage = lazy(() => import('../../play/frontend/pages/AnalysisPage')
 const OpeningsPage = lazy(() => import('../../play/frontend/pages/OpeningsPage'))
 const GameHistoryPage = lazy(() => import('../../play/frontend/pages/GameHistoryPage'))
 const LeaderboardPage = lazy(() => import('../../play/frontend/pages/LeaderboardPage'))
+const PlayFeaturesPage = lazy(() => import('../../play/frontend/pages/PlayFeaturesPage'))
 const TournamentsPage = lazy(() => import('../../play/frontend/pages/TournamentsPage'))
 const ChessCalendarPage = lazy(() => import('../../play/frontend/pages/ChessCalendarPage'))
 const LiveRankingsPage = lazy(() => import('../../play/frontend/pages/LiveRankingsPage'))
@@ -220,6 +222,16 @@ function AppRoutes() {
         <Route
           path="play/tournaments/:tournamentId"
           element={<TournamentDetailsPage />}
+        />
+
+        <Route
+          path="chess-lab"
+          element={<ChessLabPage />}
+        />
+
+        <Route
+          path="play-features"
+          element={<PlayFeaturesPage />}
         />
 
         <Route

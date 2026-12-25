@@ -21,6 +21,7 @@ import {
   List,
   SlidersHorizontal,
   Check,
+  FlaskConical,
 } from 'lucide-react'
 
 import type { LucideIcon } from 'lucide-react'
@@ -229,6 +230,12 @@ function PlayPage() {
       description: 'Join chess competitions',
       icon: Trophy,
       path: '/play/tournaments',
+    },
+    {
+      title: 'Chess Lab',
+      description: 'Experimental chess modes',
+      icon: FlaskConical,
+      path: '/chess-lab',
     },
   ]
 
@@ -610,6 +617,42 @@ function PlayPage() {
               </button>
             )
           })}
+        </section>
+
+        <section className="cx-play-options">
+          <div className="cx-play-section-heading">
+            <div>
+              <span className="cx-play-panel-overline">MORE PLAY FEATURES</span>
+              <h2>Explore More</h2>
+            </div>
+          </div>
+
+          {[
+            { title: 'Game Lobby', path: '/play-features?feature=lobby' },
+            { title: 'Spectator Mode', path: '/play-features?feature=spectator' },
+            { title: 'Challenge Center', path: '/play-features?feature=challenge' },
+            { title: 'Game Setup Studio', path: '/play-features?feature=setup' },
+            { title: 'Playing Goals', path: '/play-features?feature=goals' },
+            { title: 'Friends Playing', path: '/play-features?feature=friends' },
+            { title: 'Fair Play', path: '/play-features?feature=fairplay' },
+            { title: 'Play Statistics', path: '/play-features?feature=stats' },
+          ].map((item) => (
+            <button
+              type="button"
+              key={item.title}
+              className="cx-play-option"
+              onClick={() => navigate(item.path)}
+            >
+              <span className="cx-play-option-text">
+                <strong>{item.title}</strong>
+              </span>
+
+              <ChevronRight
+                className="cx-play-option-arrow"
+                size={19}
+              />
+            </button>
+          ))}
         </section>
 
         <footer className="cx-play-footer">
