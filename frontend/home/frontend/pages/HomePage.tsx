@@ -372,8 +372,8 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
   }, [])
   useAutoHorizontalScroll(featureTrackRef, 0.6)
   useAutoHorizontalScroll(homeRatingTrackRef, 0.6, true)
-  useAutoHorizontalScroll(homeFriendsTrackRef, 0.6)
-  useAutoHorizontalScroll(homeLiveShowcaseTrackRef, 0.6)
+  useAutoHorizontalScroll(homeFriendsTrackRef, 0.6, true)
+  useAutoHorizontalScroll(homeLiveShowcaseTrackRef, 0.6, true)
   const [featureIndex, setFeatureIndex] = useState(0)
   const [newsIndex, setNewsIndex] = useState(0)
   const [rankingFormat, setRankingFormat] = useState('Rapid')
@@ -1129,8 +1129,8 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
 </div>
 
 <div className="cx-friends-track" ref={homeFriendsTrackRef} role="region" aria-label="Friends list" tabIndex={0} style={{ scrollBehavior: 'auto' }}>
-            {visibleFriends.map((friend) => (
-              <article className="cx-friend-card" key={friend.username}>
+            {[...visibleFriends, ...visibleFriends].map((friend, idx) => (
+              <article className="cx-friend-card" key={`${friend.username}-${idx}`}>
                 <div className="cx-friend-avatar">
                   <CircleUserRound size={31} />
                   <span
@@ -1222,8 +1222,8 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
             tabIndex={0}
             style={{ scrollBehavior: 'auto' }}
           >
-            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'].map((name) => (
-              <article className="cx-live-board-card is-selectable" key={name}>
+            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily', 'Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'].map((name, idx) => (
+              <article className="cx-live-board-card is-selectable" key={`${name}-${idx}`}>
                 <div className="cx-live-board-preview" aria-hidden="true">
                   <div className="cx-live-board-pattern">
                     {Array.from({ length: 64 }, (_, index) => (
