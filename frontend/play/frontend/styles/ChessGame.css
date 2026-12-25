@@ -162,7 +162,8 @@
 
 .cx-game-start-board {
   position: relative;
-  width: min(55vw, 300px);
+  width: 100%;
+  max-width: 640px;
   aspect-ratio: 1;
   border-radius: 14px;
   overflow: hidden;
@@ -372,7 +373,8 @@
     opacity: 0;
   }
   to {
-    width: min(60vw, 300px);
+    width: 100%;
+    max-width: 640px;
     opacity: 1;
   }
 }
