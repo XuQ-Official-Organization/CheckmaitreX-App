@@ -16,6 +16,13 @@
   margin: 17px 0 8px;
 }
 
+/* The wrapper that hosts the large-badge switch needs the starter palette
+   too; the base badge rule is not an ancestor of the switch. */
+.cx-shared-streak-starter {
+  --badge-color: #d9b45b;
+  --badge-glow: rgba(217, 180, 91, 0.35);
+}
+
 .cx-shared-streak-badge--compact {
   width: 38px;
   height: 38px;
@@ -338,6 +345,64 @@
 
 .cx-shared-streak-badge--compact .cx-shared-streak-flame-icon {
   animation: none;
+}
+
+/* 2D / 3D SWITCH (LARGE BADGE ONLY) */
+
+.cx-shared-streak-badge-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+}
+
+.cx-shared-streak-flame-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: -2px 0 10px;
+  padding: 3px;
+  border: 1px solid var(--cx-border);
+  border-radius: 999px;
+  background: var(--cx-surface);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.cx-shared-streak-flame-switch button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 11px;
+  color: var(--cx-muted);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.cx-shared-streak-flame-switch button:hover {
+  color: var(--cx-text);
+}
+
+.cx-shared-streak-flame-switch button[aria-pressed='true'] {
+  color: #17110a;
+  background: var(--badge-color);
+  box-shadow: 0 0 12px var(--badge-glow);
+}
+
+.cx-shared-streak-flame-switch button:focus-visible {
+  outline: 2px solid var(--cx-gold-light);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-shared-streak-flame-switch button {
+    transition: none;
+  }
 }
 
 /* ANIMATIONS */

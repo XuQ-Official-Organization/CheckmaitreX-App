@@ -114,6 +114,7 @@ function StreakPage() {
           <StreakBadge
             days={currentStreak}
             size="large"
+            showModeSwitch
           />
 
           <div className="cx-streak-count">
@@ -293,7 +294,7 @@ function StreakPage() {
             onClick={() => navigate('/streak-flame-lab')}
           >
             <Flame size={13} />
-            Prototype: 3D flame
+            Flame lab: 2D / 3D
           </button>
         </footer>
       </main>

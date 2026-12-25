@@ -182,7 +182,7 @@ function StreakFlameLabPage() {
 
         <div>
           <span className="cx-flame-lab-eyebrow">
-            PROTOTYPE · APPEARANCE ONLY
+            FLAME LAB · APPEARANCE ONLY
           </span>
           <h1>3D Streak Flame Lab</h1>
         </div>
@@ -193,9 +193,11 @@ function StreakFlameLabPage() {
       </header>
 
       <p className="cx-flame-lab-intro">
-        Isolated prototype for the streak flame. Everything except the flame
-        appearance is preserved from the existing streak badge. This page does
-        not modify <code>StreakBadge</code>, streak data, or the backend.
+        Isolated flame lab for the streak badge. The production
+        /streak badge now switches between the original CSS 2D flame
+        and a high-quality 3D flame. This page compares every tier and
+        can force the CSS fallback. Streak data and the backend are
+        unchanged.
       </p>
 
       <div className="cx-flame-lab-layout">
@@ -223,7 +225,7 @@ function StreakFlameLabPage() {
               <div className="cx-flame-lab-compare">
                 <div className="cx-flame-lab-compare-item">
                   <span className="cx-flame-lab-compare-label">
-                    CSS 2D · current
+                    CSS 2D
                   </span>
                   <BadgeStage
                     days={days}
@@ -237,7 +239,7 @@ function StreakFlameLabPage() {
 
                 <div className="cx-flame-lab-compare-item">
                   <span className="cx-flame-lab-compare-label">
-                    {forceFallback ? 'CSS fallback · forced' : '3D · prototype'}
+                    {forceFallback ? 'CSS fallback · forced' : '3D · high quality'}
                   </span>
                   <BadgeStage
                     days={days}

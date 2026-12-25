@@ -186,6 +186,7 @@ type StreakFlame3DProps = {
   paused?: boolean
   reducedMotion?: boolean
   onMetrics?: (metrics: FlameMetrics) => void
+  onFallback?: () => void
 }
 
 function disposeMaterial(material: THREE.Material | THREE.Material[]) {
@@ -291,12 +292,14 @@ function StreakFlame3D({
   paused = false,
   reducedMotion = false,
   onMetrics,
+  onFallback,
 }: StreakFlame3DProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [fallback, setFallback] = useState(false)
 
   const onMetricsRef = useRef(onMetrics)
+  const onFallbackRef = useRef(onFallback)
   const daysRef = useRef(days)
   const pausedRef = useRef(paused)
   const reducedMotionRef = useRef(reducedMotion)
@@ -310,6 +313,10 @@ function StreakFlame3D({
   useEffect(() => {
     onMetricsRef.current = onMetrics
   }, [onMetrics])
+
+  useEffect(() => {
+    onFallbackRef.current = onFallback
+  }, [onFallback])
 
   useEffect(() => {
     daysRef.current = days
@@ -327,6 +334,7 @@ function StreakFlame3D({
     const canvas = canvasRef.current
     if (!canvas) {
       setFallback(true)
+      onFallbackRef.current?.()
       return
     }
 
@@ -341,6 +349,7 @@ function StreakFlame3D({
       })
     } catch {
       setFallback(true)
+      onFallbackRef.current?.()
       return
     }
 

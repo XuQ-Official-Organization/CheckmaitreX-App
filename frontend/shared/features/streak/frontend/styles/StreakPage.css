@@ -517,6 +517,21 @@
   outline-offset: 2px;
 }
 
+:root[data-theme='light'] .cx-streak-flame-lab-link {
+  border-color: rgba(122, 84, 24, 0.3);
+  background: rgba(122, 84, 24, 0.08);
+  color: #7a5418;
+}
+
+:root[data-theme='light'] .cx-streak-flame-lab-link:hover {
+  border-color: rgba(122, 84, 24, 0.45);
+  background: rgba(122, 84, 24, 0.12);
+}
+
+:root[data-theme='light'] .cx-streak-count strong {
+  color: #7a5418;
+}
+
 @keyframes cx-streak-aura-pulse {
   0%, 100% {
     transform: scale(0.88);
