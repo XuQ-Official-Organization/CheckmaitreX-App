@@ -505,7 +505,7 @@ function ProfilePage() {
   const insightsTrackRef = useRef<HTMLDivElement>(null)
   const historyTrackRef = useRef<HTMLDivElement>(null)
 
-  useAutoHorizontalScroll(ratingTrackRef, 1.5)
+  useAutoHorizontalScroll(ratingTrackRef, 0.5)
   useAutoHorizontalScroll(insightsTrackRef, 1.5)
   useAutoHorizontalScroll(historyTrackRef, 1.5)
 
@@ -1171,7 +1171,7 @@ function ProfilePage() {
             <div className="cx-profile-section-heading"><h2>Friends</h2><button className="cx-profile-view-all" onClick={() => navigate('/profile/friends')} type="button">View All <ChevronRight size={15} /></button></div>
             <div className="cx-profile-friends-track" tabIndex={0} aria-label="Friends">
               {friends.map((friend) => (
-                <article className="cx-profile-friend-card" key={friend.username}>
+                <article className="cx-profile-friend-card" key={friend.username} style={{ cursor: 'pointer' }} onClick={() => navigate(`/player/${friend.username}`)}>
                   <div className="cx-profile-friend-avatar"><CircleUserRound size={29} /></div>
                   <strong>{friend.name}</strong>
                   <span className="cx-profile-friend-username">@{friend.username}</span>
