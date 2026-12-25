@@ -55,6 +55,50 @@
   font-weight: 650;
 }
 
+.cx-game-board-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.cx-game-board-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--cx-border);
+  border-radius: 9px;
+  color: var(--cx-text);
+  background: var(--cx-surface);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cx-game-board-action:hover {
+  border-color: rgba(217, 180, 91, 0.4);
+  background: var(--cx-surface-2);
+}
+
+.cx-game-board-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cx-game-board-action-resign {
+  color: rgba(225, 109, 109, 0.9);
+  border-color: rgba(225, 109, 109, 0.4);
+}
+
+.cx-game-board-action-resign:hover:not(:disabled) {
+  border-color: rgba(225, 109, 109, 0.7);
+  background: rgba(225, 109, 109, 0.1);
+}
+
 .cx-game-message {
   margin: 0;
   padding: 10px 14px;

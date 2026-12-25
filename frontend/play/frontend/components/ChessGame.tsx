@@ -8,6 +8,7 @@ import {
   Copy,
   Download,
   Flag,
+  Menu,
   Moon,
   RotateCcw,
   Scale,
@@ -580,6 +581,27 @@ function ChessGame({
               ? ' · computer is thinking…'
               : ''}
           </p>
+          <div className="cx-game-board-actions">
+            <button
+              type="button"
+              className="cx-game-board-action"
+              onClick={() => {}}
+              aria-label="Menu"
+            >
+              <Menu size={18} />
+            </button>
+            <button
+              type="button"
+              className="cx-game-board-action cx-game-board-action-resign"
+              onClick={() => {
+                setResignedBy(mode === 'computer' ? playerColor : liveGame.turn())
+              }}
+              disabled={isOver}
+              aria-label="Resign"
+            >
+              <Flag size={18} />
+            </button>
+          </div>
           {message && (
             <p className="cx-game-message" role="alert">
               {message}
