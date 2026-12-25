@@ -205,7 +205,7 @@ function PuzzlesPage() {
                     role="tab"
                     aria-selected={selectedRegionId === region.id}
                     key={region.id}
-                    className={`cx-puzzles-region-tab region-theme-${String(index + 1).padStart(2, '0')} ${selectedRegionId === region.id ? 'active' : ''}`}
+                    className={`cx-puzzles-region-tab region-theme-${String(index + 1).padStart(2, '0')} region-style-${['flat','card3d','isometric','glass','neon'][index % 5]} ${selectedRegionId === region.id ? 'active' : ''}`}
                     onClick={() => setSelectedRegionId(region.id)}
                   >
                     <span>REGION {String(index + 1).padStart(2, '0')}</span>
@@ -230,7 +230,7 @@ function PuzzlesPage() {
       <button
         type="button"
         key={area.id}
-        className={`cx-puzzles-area-card ${area.theme} region-theme-${String(puzzleRegions.findIndex((region) => region.id === area.regionId) + 1).padStart(2, '0')} area-stage-${String(((area.number - 1) % 20) + 1).padStart(2, '0')}`}
+        className={`cx-puzzles-area-card ${area.theme} region-theme-${String(puzzleRegions.findIndex((region) => region.id === area.regionId) + 1).padStart(2, '0')} region-style-${['flat','card3d','isometric','glass','neon'][puzzleRegions.findIndex((region) => region.id === area.regionId) % 5]} area-stage-${String(((area.number - 1) % 20) + 1).padStart(2, '0')}`}
         onClick={() => openArea(area)}
       >
         <div className="cx-puzzles-area-card-top">

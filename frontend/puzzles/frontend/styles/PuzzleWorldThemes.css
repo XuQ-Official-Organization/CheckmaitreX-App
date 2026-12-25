@@ -448,3 +448,39 @@
     transition: none;
   }
 }
+
+/* -----------------------------------------------------
+   REGION VISUAL STYLE VARIANTS (3D, 2D, isometric, glass, neon)
+----------------------------------------------------- */
+
+.region-style-flat .cx-puzzles-area-card {
+  transform: none;
+}
+
+.region-style-card3d .cx-puzzles-area-card {
+  transform: perspective(900px) rotateX(2deg);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.region-style-isometric .cx-puzzles-area-card {
+  transform: skewY(-2deg);
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.22);
+}
+
+.region-style-glass .cx-puzzles-area-card {
+  backdrop-filter: blur(8px);
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  border-color: rgba(255,255,255,0.18);
+}
+
+.region-style-neon .cx-puzzles-area-card {
+  box-shadow: 0 0 0 1px var(--region-accent), 0 0 18px var(--region-glow);
+  border-color: var(--region-accent);
+}
+
+.region-style-card3d .cx-puzzles-region-tab.active,
+.region-style-isometric .cx-puzzles-region-tab.active,
+.region-style-glass .cx-puzzles-region-tab.active,
+.region-style-neon .cx-puzzles-region-tab.active {
+  transform: translateY(-2px);
+}
