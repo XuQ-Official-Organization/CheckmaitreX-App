@@ -44,6 +44,7 @@
   flex-direction: column;
   gap: 10px;
   min-width: 0;
+  position: relative;
 }
 
 /* Player bars are rendered by GlassPlayerCard (glass-player-* classes). */
@@ -97,6 +98,64 @@
 .cx-game-board-action-resign:hover:not(:disabled) {
   border-color: rgba(225, 109, 109, 0.7);
   background: rgba(225, 109, 109, 0.1);
+}
+
+/* Board menu dropdown (3 lines menu) */
+
+.cx-game-board-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+  padding: 8px;
+  border: 1px solid var(--cx-border);
+  border-radius: 10px;
+  background: var(--cx-surface);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  animation: cx-game-menu-in 0.15s ease;
+}
+
+.cx-game-board-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--cx-text);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.15s ease;
+}
+
+.cx-game-board-menu-item:hover {
+  background: var(--cx-surface-2);
+  color: var(--cx-gold-light);
+}
+
+.cx-game-board-action.active {
+  border-color: var(--cx-gold);
+  background: var(--cx-surface-2);
+}
+
+@keyframes cx-game-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .cx-game-message {

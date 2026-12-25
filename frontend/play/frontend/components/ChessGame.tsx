@@ -9,6 +9,7 @@ import {
   Download,
   Flag,
   Menu,
+  MessageCircle,
   Moon,
   RotateCcw,
   Scale,
@@ -121,6 +122,8 @@ function ChessGame({
 }: Props) {
   const navigate = useNavigate()
   const gameRef = useRef<Chess>(createGame(initialFen))
+  const boardMenuRef = useRef<HTMLDivElement>(null)
+  const boardActionsRef = useRef<HTMLDivElement>(null)
   const [, setVersion] = useState(0)
   const bump = () => setVersion((v) => v + 1)
 
@@ -153,6 +156,7 @@ function ChessGame({
     }
   })
   const [showCoordinates, setShowCoordinates] = useState(true)
+  const [boardMenuOpen, setBoardMenuOpen] = useState(false)
   const [isLightTheme, setIsLightTheme] = useState(
     () =>
       typeof document !== 'undefined' &&
@@ -216,6 +220,22 @@ function ChessGame({
       cancelled = true
     }
   }, [])
+
+  // Close board menu when clicking outside.
+  useEffect(() => {
+    const handleClick = (event: MouseEvent) => {
+      if (!boardMenuOpen) return
+      const menuEl = boardMenuRef.current
+      const actionsEl = boardActionsRef.current
+      const insideMenu = menuEl && menuEl.contains(event.target as Node)
+      const insideActions = actionsEl && actionsEl.contains(event.target as Node)
+      if (!insideMenu && !insideActions) {
+        setBoardMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClick)
+    return () => document.removeEventListener('mousedown', handleClick)
+  }, [boardMenuOpen])
 
   const liveGame = gameRef.current
   const liveStatus = getStatus(liveGame)
@@ -581,12 +601,13 @@ function ChessGame({
               ? ' · computer is thinking…'
               : ''}
           </p>
-          <div className="cx-game-board-actions">
+          <div className="cx-game-board-actions" ref={boardActionsRef}>
             <button
               type="button"
-              className="cx-game-board-action"
-              onClick={() => {}}
+              className={`cx-game-board-action ${boardMenuOpen ? 'active' : ''}`}
+              onClick={() => setBoardMenuOpen((v) => !v)}
               aria-label="Menu"
+              aria-expanded={boardMenuOpen}
             >
               <Menu size={18} />
             </button>
@@ -594,6 +615,7 @@ function ChessGame({
               type="button"
               className="cx-game-board-action cx-game-board-action-resign"
               onClick={() => {
+                setBoardMenuOpen(false)
                 setResignedBy(mode === 'computer' ? playerColor : liveGame.turn())
               }}
               disabled={isOver}
@@ -601,7 +623,119 @@ function ChessGame({
             >
               <Flag size={18} />
             </button>
+            <button
+              type="button"
+              className="cx-game-board-action cx-game-board-action-chat"
+              onClick={() => setBoardMenuOpen(false)}
+              aria-label="Chat"
+            >
+              <MessageCircle size={18} />
+            </button>
+            <button
+              type="button"
+              className="cx-game-board-action cx-game-board-action-nav"
+              onClick={() => {
+                setBoardMenuOpen(false)
+                setViewIndex((v) => {
+                  const current = v ?? snapshots.length - 1
+                  return Math.max(0, current - 1)
+                })
+              }}
+              aria-label="Previous position"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              className="cx-game-board-action cx-game-board-action-nav"
+              onClick={() => {
+                setBoardMenuOpen(false)
+                setViewIndex((v) => {
+                  if (v === null) return null
+                  const next = v + 1
+                  return next >= snapshots.length - 1 ? null : next
+                })
+              }}
+              disabled={viewIndex === null}
+              aria-label="Next position"
+            >
+              <ChevronRight size={18} />
+            </button>
           </div>
+          {boardMenuOpen && (
+            <div className="cx-game-board-menu" ref={boardMenuRef}>
+              <button
+                type="button"
+                className="cx-game-board-menu-item"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  restart()
+                }}
+              >
+                New Game
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-menu-item"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  restart()
+                }}
+              >
+                Rematch
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-menu-item"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  setOrientation((c) => (c === 'w' ? 'b' : 'w'))
+                }}
+              >
+                Flip Board
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-menu-item"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  downloadPgn()
+                }}
+              >
+                Export PGN
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-menu-item"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  navigate('/analysis')
+                }}
+              >
+                Analysis
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-menu-item"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  copyFen()
+                }}
+              >
+                Share Game
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-menu-item"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  toggleTheme()
+                }}
+              >
+                Settings
+              </button>
+            </div>
+          )}
           {message && (
             <p className="cx-game-message" role="alert">
               {message}
