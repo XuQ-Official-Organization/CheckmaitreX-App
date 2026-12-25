@@ -917,7 +917,7 @@ function ProfilePage() {
 
         {(activeTab === 'Overview' || activeTab === 'Friends') && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-friends" aria-labelledby="cx-profile-tab-friends" tabIndex={0}>
-            <div className="cx-profile-section-heading"><h2>Friends</h2></div>
+            <div className="cx-profile-section-heading"><h2>Friends</h2><button className="cx-profile-view-all" onClick={() => navigate('/profile/friends')} type="button">View All <ChevronRight size={15} /></button></div>
             <div className="cx-profile-friends-track">
               {friends.map((friend) => (
                 <article className="cx-profile-friend-card" key={friend.username}>
@@ -937,7 +937,7 @@ function ProfilePage() {
 
         {(activeTab === 'Overview' || activeTab === 'Achievements') && (
           <section className="cx-profile-section" role="tabpanel" id="cx-profile-panel-achievements" aria-labelledby="cx-profile-tab-achievements" tabIndex={0}>
-            <div className="cx-profile-section-heading"><h2>Achievements</h2></div>
+            <div className="cx-profile-section-heading"><h2>Achievements</h2><button className="cx-profile-view-all" onClick={() => navigate('/profile/achievements')} type="button">View All <ChevronRight size={15} /></button></div>
             <AchievementCards items={achievements.filter((achievement) => achievement.achieved)} locked={false} rows={1} preview />
           </section>
         )}
