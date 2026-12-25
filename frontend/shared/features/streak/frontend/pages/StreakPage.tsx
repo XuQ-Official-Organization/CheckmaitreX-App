@@ -115,12 +115,8 @@ function StreakPage() {
             days={currentStreak}
             size="large"
             showModeSwitch
+            showCount
           />
-
-          <div className="cx-streak-count">
-            <strong>{currentStreak}</strong>
-            <span>XStreaks</span>
-          </div>
 
           <div className="cx-streak-rank">
             <Flame size={15} />

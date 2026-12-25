@@ -10,6 +10,7 @@ type StreakBadgeProps = {
   days: number
   size?: 'large' | 'compact'
   showModeSwitch?: boolean
+  showCount?: boolean
 }
 
 function getPrefersReducedMotion() {
@@ -47,6 +48,7 @@ function StreakBadge({
   days,
   size = 'large',
   showModeSwitch = false,
+  showCount = false,
 }: StreakBadgeProps) {
   const safeDays = Math.max(0, Math.floor(days))
   const tier = getBadgeTier(safeDays)
@@ -140,6 +142,15 @@ function StreakBadge({
           <Sparkles className="cx-shared-streak-spark spark-three" />
         </span>
       </span>
+
+      {showCount && (
+        <span className="cx-shared-streak-count" aria-hidden="true">
+          <span className="cx-shared-streak-count-inner">
+            <strong>{safeDays}</strong>
+            <span>XStreaks</span>
+          </span>
+        </span>
+      )}
     </span>
   )
 
