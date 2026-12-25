@@ -878,7 +878,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
             { key: 'live', label: 'Live Tournaments', detail: 'In-progress competitions' },
             { key: 'past', label: 'Past Tournaments', detail: 'Completed events and results' },
           ].map((item) => (
-            <section key={item.key} className="cx-discovery-card cx-tournaments" aria-labelledby={`cx-tournaments-${item.key}`} role="button" tabIndex={0} onClick={() => navigate(`/tournaments?segment=${item.key}`)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate(`/tournaments?segment=${item.key}`) } }} style={{ maxHeight: 160, overflowY: 'auto', flex: '0 0 260px', width: 260 }}>
+            <section key={item.key} className="cx-discovery-card cx-tournaments" aria-labelledby={`cx-tournaments-${item.key}`} role="button" tabIndex={0} onClick={() => navigate(`/tournaments?segment=${item.key}`)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate(`/tournaments?segment=${item.key}`) } }} style={{ maxHeight: 160, overflowY: 'auto', flex: '1 1 0', minWidth: 0 }}>
               <div className="cx-section-heading cx-tournaments-fixed-header">
                 <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id={`cx-tournaments-${item.key}`}>{item.label}</h2></div>
                 <Trophy size={21} />

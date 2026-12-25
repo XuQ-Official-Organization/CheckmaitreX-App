@@ -3469,7 +3469,7 @@
   }
 
   .cx-discovery-card.cx-tournaments {
-    flex: 0 0 260px !important;
-    width: 260px;
+    flex: 1 1 0 !important;
+    min-width: 0;
   }
 }
