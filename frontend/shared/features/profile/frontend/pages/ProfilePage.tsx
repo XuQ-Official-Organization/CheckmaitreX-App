@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -6,7 +6,6 @@ import {
   BookOpen,
   Users,
   BadgeCheck,
-  MessageSquare,
   CalendarDays,
   Camera,
   Check,
@@ -20,7 +19,6 @@ import {
   Settings,
   Pencil,
   QrCode,
-  Send,
   Share2,
   Sparkles,
   Trophy,
@@ -360,34 +358,6 @@ const activitySamples = [
   { id: 'community-1', category: 'Community', title: 'Connected with a chess player', detail: 'Community activity', time: 'Sample · Earlier', daysAgo: 12, sortOrder: 1 },
 ]
 
-type ProfileNote = {
-  id: number
-  author: 'me' | 'them'
-  text: string
-  time: string
-}
-
-const initialNotes: ProfileNote[] = [
-  { id: 1, author: 'them', text: 'Good luck with your next game!', time: '2m ago' },
-  { id: 2, author: 'them', text: 'Your tactics improved last week.', time: '1h ago' },
-]
-
-const blockedNoteTerms = ['bad', 'stupid', 'hate', 'spam', 'scam', 'attack']
-const NOTE_MAX_LENGTH = 60
-const NOTE_TIERS = [3, 6, 12, 18, 24, 60]
-
-function getNoteTier(length: number) {
-  if (length === 0) return 'empty'
-  if (length < 3) return 'short'
-  const tier = NOTE_TIERS.find((value) => length <= value)
-  return tier ? String(tier) : '24'
-}
-
-function isBlockedNote(text: string) {
-  const normalized = text.toLowerCase()
-  return blockedNoteTerms.some((term) => normalized.includes(term))
-}
-
 function useAutoHorizontalScroll<T extends HTMLElement>(ref: RefObject<T | null>, speed = 1.5) {
   useEffect(() => {
     const element = ref.current
@@ -527,36 +497,8 @@ function ProfilePage() {
   const [activeTab, setActiveTab] = useState('Overview')
   const [showQR, setShowQR] = useState(false)
   const [showProfileSettings, setShowProfileSettings] = useState(false)
-  const [showNotes, setShowNotes] = useState(false)
-  const [noteDraft, setNoteDraft] = useState('')
-  const [noteError, setNoteError] = useState('')
-  const [notes, setNotes] = useState<ProfileNote[]>(initialNotes)
   const [settingsPosition, setSettingsPosition] = useState({ top: 60, right: 12 })
 
-  const noteTier = getNoteTier(noteDraft.length)
-  const noteBlocked = noteDraft.trim().length > 0 && isBlockedNote(noteDraft)
-
-  function submitNote(event: FormEvent) {
-    event.preventDefault()
-    const text = noteDraft.trim()
-
-    if (!text) {
-      setNoteError('Write a note first.')
-      return
-    }
-
-    if (isBlockedNote(text)) {
-      setNoteError('This note can’t be shown. Please try different wording.')
-      return
-    }
-
-    setNotes((current) => [
-      { id: Date.now(), author: 'me', text, time: 'Just now' },
-      ...current,
-    ])
-    setNoteDraft('')
-    setNoteError('')
-  }
   const profileSettingsRef = useRef<HTMLDivElement>(null)
   const profileSettingsButtonRef = useRef<HTMLButtonElement>(null)
   const ratingTrackRef = useRef<HTMLDivElement>(null)
@@ -759,12 +701,6 @@ function ProfilePage() {
         <section className="cx-profile-identity">
           <div className="cx-profile-identity-top">
             <div className="cx-profile-avatar-column">
-              {notes[0] && (
-              <div className="cx-profile-note-above-avatar" aria-live="polite">
-                <span>{notes[0].text}</span>
-                <small>{notes[0].time}</small>
-              </div>
-            )}
             <div
                 className="cx-profile-photo"
                 data-border={profile.borders || 'Default Gold'}
@@ -775,93 +711,6 @@ function ProfilePage() {
                   <CircleUserRound size={54} />
                 )}
               </div>
-              <button
-                type="button"
-                aria-label="Open my notes"
-                aria-expanded={showNotes}
-                onClick={() => setShowNotes((open) => !open)}
-                style={{
-                  position: 'absolute',
-                  top: 4,
-                  right: 4,
-                  display: 'grid',
-                  placeItems: 'center',
-                  width: 26,
-                  height: 26,
-                  padding: 0,
-                  border: '1px solid var(--cx-border)',
-                  borderRadius: '50%',
-                  color: 'var(--cx-gold)',
-                  background: 'var(--cx-surface)',
-                  cursor: 'pointer',
-                }}
-              >
-                <MessageSquare size={14} />
-              </button>
-              {showNotes && (
-                <div className="cx-profile-notes-panel" role="dialog" aria-label="My notes">
-                  <div className="cx-profile-notes-header">
-                    <strong>Notes</strong>
-                    <button
-                      type="button"
-                      aria-label="Close notes"
-                      onClick={() => setShowNotes(false)}
-                    >
-                      <X size={16} />
-                    </button>
-                  </div>
-
-                  <div className="cx-profile-notes-list">
-                    {notes.map((note) => (
-                      <div
-                        key={note.id}
-                        className={`cx-profile-note-bubble ${note.author === 'me' ? 'mine' : ''}`}
-                      >
-                        <span>{note.text}</span>
-                        <small>{note.time}</small>
-                      </div>
-                    ))}
-                  </div>
-
-                  <form className="cx-profile-notes-composer" onSubmit={submitNote}>
-                    <input
-                      value={noteDraft}
-                      onChange={(event) => {
-                        setNoteDraft(event.target.value)
-                        if (noteError) setNoteError('')
-                      }}
-                      maxLength={NOTE_MAX_LENGTH}
-                      placeholder="Write a note..."
-                      aria-label="Write a note"
-                    />
-                    <button
-                      type="submit"
-                      aria-label="Send note"
-                      disabled={!noteDraft.trim()}
-                    >
-                      <Send size={15} />
-                    </button>
-                  </form>
-
-                  <div className="cx-profile-notes-footer">
-                    <span>{noteDraft.length}/{NOTE_MAX_LENGTH}</span>
-                    <span className={`cx-note-tier tier-${noteTier}`}>
-                      {noteDraft.length > 0 ? `Tier ${noteTier}` : 'Short note'}
-                    </span>
-                  </div>
-
-                  {noteBlocked && (
-                    <p className="cx-note-error" role="alert">
-                      This note can’t be shown. Please try different wording.
-                    </p>
-                  )}
-                  {noteError && !noteBlocked && (
-                    <p className="cx-note-error" role="alert">
-                      {noteError}
-                    </p>
-                  )}
-                </div>
-              )}
             </div>
 
             <div className="cx-profile-name-area">
