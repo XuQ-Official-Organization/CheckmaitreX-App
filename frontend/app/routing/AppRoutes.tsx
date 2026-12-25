@@ -21,6 +21,7 @@ const AnalysisPage = lazy(() => import('../../play/frontend/pages/AnalysisPage')
 const OpeningsPage = lazy(() => import('../../play/frontend/pages/OpeningsPage'))
 const GameHistoryPage = lazy(() => import('../../play/frontend/pages/GameHistoryPage'))
 const LeaderboardPage = lazy(() => import('../../play/frontend/pages/LeaderboardPage'))
+const DailyChessDiscoveryPage = lazy(() => import('../../home/frontend/pages/DailyChessDiscoveryPage'))
 const PlayFeaturesPage = lazy(() => import('../../play/frontend/pages/PlayFeaturesPage'))
 const TournamentsPage = lazy(() => import('../../play/frontend/pages/TournamentsPage'))
 const ChessCalendarPage = lazy(() => import('../../play/frontend/pages/ChessCalendarPage'))
@@ -227,6 +228,11 @@ function AppRoutes() {
         <Route
           path="chess-lab"
           element={<ChessLabPage />}
+        />
+
+        <Route
+          path="daily-chess-discovery"
+          element={<DailyChessDiscoveryPage />}
         />
 
         <Route
