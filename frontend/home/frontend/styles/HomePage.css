@@ -3464,11 +3464,12 @@
   }
 
   .cx-tournaments-row {
-    flex-direction: column;
+    flex-direction: row;
+    overflow-x: auto;
   }
 
   .cx-discovery-card.cx-tournaments {
-    flex: 1 1 auto !important;
-    width: 100%;
+    flex: 0 0 260px !important;
+    width: 260px;
   }
 }
