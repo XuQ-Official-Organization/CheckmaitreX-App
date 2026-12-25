@@ -2,192 +2,44 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Bell,
-  Swords,
-  Users,
-  Trophy,
-  Medal,
-  Puzzle,
-  GraduationCap,
-  PlayCircle,
-  ShieldCheck,
-  ShoppingBag,
-  Building2,
-  LifeBuoy,
   X,
   CheckCheck,
   ChevronRight,
   Clock3,
-  type LucideIcon,
 } from 'lucide-react'
 import '../styles/NotificationsPage.css'
-
-type NotificationItem = {
-  id: number
-  category: string
-  title: string
-  message: string
-  time: string
-  date: 'Today' | 'Yesterday' | 'Earlier'
-  icon: LucideIcon
-  destination: string
-  read: boolean
-}
-
-const initialNotifications: NotificationItem[] = [
-  {
-    id: 1,
-    category: 'Chess & Gameplay',
-    title: 'Chess Challenge',
-    message: 'A player has challenged you to a chess game. Open the Play section to view your available game options.',
-    time: '2 minutes ago',
-    date: 'Today',
-    icon: Swords,
-    destination: '/play',
-    read: false,
-  },
-  {
-    id: 2,
-    category: 'Friends & Community',
-    title: 'New Friend Request',
-    message: 'You received a new friend request. Visit your profile area to view this sample notification.',
-    time: '15 minutes ago',
-    date: 'Today',
-    icon: Users,
-    destination: '/profile',
-    read: false,
-  },
-  {
-    id: 3,
-    category: 'Tournaments & Competitions',
-    title: 'Tournament Registration Confirmed',
-    message: 'Your tournament registration has been confirmed. Visit the tournament section to view the event.',
-    time: '1 hour ago',
-    date: 'Today',
-    icon: Trophy,
-    destination: '/play/tournaments',
-    read: false,
-  },
-  {
-    id: 4,
-    category: 'Ratings & Achievements',
-    title: 'Achievement Unlocked',
-    message: 'You have reached a new chess milestone. Visit your profile to view your achievements.',
-    time: '3 hours ago',
-    date: 'Today',
-    icon: Medal,
-    destination: '/profile',
-    read: false,
-  },
-  {
-    id: 5,
-    category: 'Puzzles & Training',
-    title: 'Daily Puzzle Available',
-    message: 'A new daily chess puzzle is available. Test your tactical skills in the Puzzles section.',
-    time: '5 hours ago',
-    date: 'Today',
-    icon: Puzzle,
-    destination: '/puzzles',
-    read: true,
-  },
-  {
-    id: 6,
-    category: 'Learn & Education',
-    title: 'New Chess Lesson',
-    message: 'A new learning activity is available. Visit Learn to explore the lesson catalog.',
-    time: 'Yesterday',
-    date: 'Yesterday',
-    icon: GraduationCap,
-    destination: '/learn',
-    read: true,
-  },
-  {
-    id: 7,
-    category: 'Watch, Events & News',
-    title: 'New CCC Video',
-    message: 'New chess video content has been added. Visit Watch to explore the video catalog.',
-    time: 'Yesterday',
-    date: 'Yesterday',
-    icon: PlayCircle,
-    destination: '/watch',
-    read: true,
-  },
-  {
-    id: 8,
-    category: 'Membership & Account',
-    title: 'Account Notice',
-    message: 'There is an account information notice for you. Visit your profile to review your account details.',
-    time: 'Yesterday',
-    date: 'Yesterday',
-    icon: ShieldCheck,
-    destination: '/profile',
-    read: true,
-  },
-  {
-    id: 9,
-    category: 'Official Store & Orders',
-    title: 'Order Update',
-    message: 'There is an update about your store order. Visit the More section to explore available store options.',
-    time: 'Yesterday',
-    date: 'Yesterday',
-    icon: ShoppingBag,
-    destination: '/more',
-    read: true,
-  },
-  {
-    id: 10,
-    category: 'Company & Platform Announcements',
-    title: 'Platform Announcement',
-    message: 'There is a new platform announcement. Visit the Company section to view the information.',
-    time: 'Yesterday',
-    date: 'Yesterday',
-    icon: Building2,
-    destination: '/corporate',
-    read: true,
-  },
-  {
-    id: 11,
-    category: 'Support & Help Center',
-    title: 'Support Update',
-    message: 'There is an update related to your support request. Visit More to access the available support area.',
-    time: 'Yesterday',
-    date: 'Yesterday',
-    icon: LifeBuoy,
-    destination: '/more',
-    read: true,
-  },
-]
+import {
+  initialNotifications,
+  type NotificationItem,
+  DATA_MODE,
+  isPrototypeData,
+  getUnreadCount,
+  markNotificationRead,
+  markAllNotificationsRead,
+  partitionNotifications,
+} from '../data/notificationsRepository'
 
 function NotificationsPage() {
   const navigate = useNavigate()
   const [notifications, setNotifications] = useState(initialNotifications)
   const [selected, setSelected] = useState<NotificationItem | null>(null)
 
-  const unreadCount = notifications.filter((item) => !item.read).length
+  const unreadCount = getUnreadCount(notifications)
 
   const openNotification = (item: NotificationItem) => {
-    setNotifications((current) =>
-      current.map((notification) =>
-        notification.id === item.id
-          ? { ...notification, read: true }
-          : notification,
-      ),
-    )
-
+    setNotifications((current) => markNotificationRead(current, item.id))
     setSelected({ ...item, read: true })
   }
 
   const markAllAsRead = () => {
-    setNotifications((current) =>
-      current.map((item) => ({ ...item, read: true })),
-    )
+    setNotifications((current) => markAllNotificationsRead(current))
   }
-    const todayNotifications = notifications.filter(
-    (item) => item.date === 'Today',
-  )
 
-  const yesterdayNotifications = notifications.filter(
-    (item) => item.date === 'Yesterday',
-  )
+  const {
+    today: todayNotifications,
+    yesterday: yesterdayNotifications,
+    earlier: earlierNotifications,
+  } = partitionNotifications(notifications)
 
   const renderNotification = (item: NotificationItem) => {
     const Icon = item.icon
@@ -225,6 +77,23 @@ function NotificationsPage() {
     )
   }
 
+  if (DATA_MODE === 'unavailable') {
+    return (
+      <div className="cx-notifications-page">
+        <main className="cx-notifications-content">
+          <div className="cx-notifications-unavailable">
+            <Bell size={30} />
+            <h2>Notifications will be available soon</h2>
+            <p>
+              The notifications backend is not connected yet. This prototype
+              will be enabled after the backend integration.
+            </p>
+          </div>
+        </main>
+      </div>
+    )
+  }
+
   return (
     <div className="cx-notifications-page">
       <header className="cx-notifications-header">
@@ -253,6 +122,9 @@ function NotificationsPage() {
                 ? `${unreadCount} unread notifications`
                 : 'You are all caught up'}
             </p>
+          {isPrototypeData && (
+              <span className="cx-notifications-prototype">Prototype data</span>
+            )}
           </div>
 
           {unreadCount > 0 && (
@@ -297,24 +169,17 @@ function NotificationsPage() {
               </section>
             )}
 
-            <section className="cx-notification-group">
-              <h2>Earlier · 30-day history</h2>
-              <div className="cx-notification-list">
-                {renderNotification({
-                  ...initialNotifications[0],
-                  id: 99,
-                  date: 'Earlier',
-                  time: '3 weeks ago',
-                  read: true,
-                })}
-              </div>
-              <p
-                className="cx-notification-retention"
-                style={{ margin: '10px 2px 0', color: 'var(--cx-muted)', fontSize: 11 }}
-              >
-                History is retained for 30 days in this preview.
-              </p>
-            </section>
+            {earlierNotifications.length > 0 && (
+              <section className="cx-notification-group">
+                <h2>Earlier · 30-day history</h2>
+                <div className="cx-notification-list">
+                  {earlierNotifications.map(renderNotification)}
+                </div>
+                <p className="cx-notification-retention">
+                  History is retained for 30 days in this preview.
+                </p>
+              </section>
+            )}
           </>
         )}
       </main>
