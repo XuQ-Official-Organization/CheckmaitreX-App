@@ -505,7 +505,7 @@ function ProfilePage() {
   const insightsTrackRef = useRef<HTMLDivElement>(null)
   const historyTrackRef = useRef<HTMLDivElement>(null)
 
-  useAutoHorizontalScroll(ratingTrackRef, 0.3)
+  useAutoHorizontalScroll(ratingTrackRef, 0.2)
   useAutoHorizontalScroll(insightsTrackRef, 1.5)
   useAutoHorizontalScroll(historyTrackRef, 1.5)
 
@@ -1081,15 +1081,9 @@ function ProfilePage() {
                   <div className="cx-profile-insight-placeholder"><span>Highest rating</span><strong>{highestSampleRating}</strong><span>Milestones reached</span><strong>{reachedMilestones.length}/{ratingMilestones.length}</strong></div>
                   <small>Sample rating history · No live data</small>
                 </article>
-              </div>
-              <div className="cx-profile-history-card">
-                <div className="cx-profile-history-card-heading">
-                  <div><History size={18} /><h3>Rating History <span>(Sample)</span></h3><p>Sample rating history by format. Not live data.</p></div>
-                  <span className="cx-prototype-label">Prototype data</span>
-                </div>
-                <div className="cx-profile-history-track" ref={historyTrackRef} tabIndex={0} role="region" aria-label="Sample rating history">
-                  <article className="cx-profile-chart-card cx-profile-history-card">
-                    <div className="cx-profile-history-table-wrap" tabIndex={0} role="region" aria-label="Sample rating history table">
+                <article className="cx-profile-chart-card cx-profile-insight-card">
+                  <div><History size={18} /><strong>Rating History</strong></div>
+                  <div className="cx-profile-history-table-wrap" tabIndex={0} role="region" aria-label="Sample rating history table">
                       <table className="cx-profile-history-table">
                         <caption className="sr-only">Sample rating history by format.</caption>
                         <thead>
@@ -1116,7 +1110,6 @@ function ProfilePage() {
                     <small>Highest sample: {highestSampleRating} ({highestSampleFormat}). {reachedMilestones.length}/{ratingMilestones.length} milestones reached; next: {nextRatingMilestone ?? 'all'}.</small>
                   </article>
                 </div>
-              </div>
             </section>
           </div>
         )}
