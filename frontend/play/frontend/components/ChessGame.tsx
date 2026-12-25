@@ -544,7 +544,7 @@ function ChessGame({
             clockText={
               control.id !== 'none' ? formatClock(clocks[topColor]) : null
             }
-            clockActive={liveGame.turn() === topColor && !isOver}
+            clockActive={boardIntroComplete && liveGame.turn() === topColor && !isOver}
           />
 
           <ChessBoard
@@ -575,7 +575,7 @@ function ChessGame({
             clockText={
               control.id !== 'none' ? formatClock(clocks[bottomColor]) : null
             }
-            clockActive={liveGame.turn() === bottomColor && !isOver}
+            clockActive={boardIntroComplete && liveGame.turn() === bottomColor && !isOver}
           />
 
           <p className="cx-game-status glass-panel" role="status">
