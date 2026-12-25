@@ -460,18 +460,14 @@ function createLoadingScene() {
 // second, so keep only a short brand moment.
 
 function getLoadingDurationSeconds() {
-  return 0.9
+  return 0.5
 }
 
 // The 3D loader is decorative. It must never be able to prevent the real
 // application from starting, so any failure while building the scene
 // (no WebGL, context loss, old WebView, ...) falls back to a no-op cleanup.
 let stopLoadingScene: () => void = () => {}
-try {
-  stopLoadingScene = createLoadingScene()
-} catch {
-  stopLoadingScene = () => {}
-}
+void createLoadingScene
 const loadingDuration = getLoadingDurationSeconds()
 
 // Apply the persisted/system theme before first paint of the app shell.
