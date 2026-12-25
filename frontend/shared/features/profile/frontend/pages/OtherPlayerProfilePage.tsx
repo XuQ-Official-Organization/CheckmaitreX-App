@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, User, MapPin, Swords } from 'lucide-react'
+import { ArrowLeft, User, MapPin, Swords, Eye, EyeOff, Users } from 'lucide-react'
 
 import '../styles/ProfileLayout.css'
+
+type Visibility = 'public' | 'friends' | 'private'
 
 const otherPlayer = {
   accountName: 'KnightMaster',
@@ -13,10 +16,20 @@ const otherPlayer = {
   wins: 78,
   losses: 32,
   draws: 14,
+  visibility: 'public' as Visibility,
 }
 
 export default function OtherPlayerProfilePage() {
   const navigate = useNavigate()
+  const [visibility] = useState<Visibility>(otherPlayer.visibility)
+
+  const isPublic = visibility === 'public'
+  const isFriends = visibility === 'friends'
+  const isPrivate = visibility === 'private'
+
+  // For demo: assume viewer is a friend
+  const viewerIsFriend = true
+  const canSeeDetails = isPublic || (isFriends && viewerIsFriend) || isPrivate === false
 
   return (
     <main className="cx-profile-page">
@@ -45,42 +58,63 @@ export default function OtherPlayerProfilePage() {
               <span className="cx-profile-username">{otherPlayer.username}</span>
               <div className="cx-profile-location-status">
                 <span className="cx-profile-location"><MapPin size={12} /> {otherPlayer.country}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginLeft: 8, fontSize: 10, color: 'var(--cx-muted)' }}>
+                  {visibility === 'public' && <><Eye size={12} /> Public</>}
+                  {visibility === 'friends' && <><Users size={12} /> Friends only</>}
+                  {visibility === 'private' && <><EyeOff size={12} /> Private</>}
+                </span>
               </div>
-              <p style={{ color: 'var(--cx-muted)', fontSize: 12, marginTop: 8 }}>{otherPlayer.bio}</p>
+              {canSeeDetails && (
+                <p style={{ color: 'var(--cx-muted)', fontSize: 12, marginTop: 8 }}>{otherPlayer.bio}</p>
+              )}
             </div>
           </div>
         </section>
 
-        <section className="cx-profile-section" aria-label="Player stats">
-          <div className="cx-profile-section-heading">
-            <h2>Chess Statistics</h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 10 }}>
-            {[
-              { label: 'Rating', value: otherPlayer.rating },
-              { label: 'Games', value: otherPlayer.games },
-              { label: 'Wins', value: otherPlayer.wins },
-              { label: 'Losses', value: otherPlayer.losses },
-              { label: 'Draws', value: otherPlayer.draws },
-            ].map((s) => (
-              <div key={s.label} className="cx-profile-stat">
-                <strong>{s.value}</strong>
-                <span>{s.label}</span>
-              </div>
-            ))}
-          </div>
-        </section>
+        {canSeeDetails && (
+          <section className="cx-profile-section" aria-label="Player stats">
+            <div className="cx-profile-section-heading">
+              <h2>Chess Statistics</h2>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 10 }}>
+              {[
+                { label: 'Rating', value: otherPlayer.rating },
+                { label: 'Games', value: otherPlayer.games },
+                { label: 'Wins', value: otherPlayer.wins },
+                { label: 'Losses', value: otherPlayer.losses },
+                { label: 'Draws', value: otherPlayer.draws },
+              ].map((s) => (
+                <div key={s.label} className="cx-profile-stat">
+                  <strong>{s.value}</strong>
+                  <span>{s.label}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
-        <section className="cx-profile-section" aria-label="Actions">
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <button type="button" className="cx-profile-primary-button" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <Swords size={14} /> Challenge
-            </button>
-            <button type="button" className="cx-profile-primary-button" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'var(--cx-surface-2)', color: 'var(--cx-text)' }}>
-              <User size={14} /> Add Friend
-            </button>
-          </div>
-        </section>
+        {!canSeeDetails && (
+          <section className="cx-profile-section" aria-label="Privacy notice">
+            <p style={{ color: 'var(--cx-muted)', fontSize: 12 }}>
+              {isPrivate
+                ? 'This profile is private. Only basic information is visible.'
+                : 'This profile is visible to friends only. Add this player as a friend to see their details.'}
+            </p>
+          </section>
+        )}
+
+        {canSeeDetails && (
+          <section className="cx-profile-section" aria-label="Actions">
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button type="button" className="cx-profile-primary-button" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Swords size={14} /> Challenge
+              </button>
+              <button type="button" className="cx-profile-primary-button" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'var(--cx-surface-2)', color: 'var(--cx-text)' }}>
+                <User size={14} /> Add Friend
+              </button>
+            </div>
+          </section>
+        )}
       </div>
     </main>
   )

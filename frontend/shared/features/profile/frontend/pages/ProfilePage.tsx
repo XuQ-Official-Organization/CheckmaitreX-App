@@ -505,7 +505,7 @@ function ProfilePage() {
   const insightsTrackRef = useRef<HTMLDivElement>(null)
   const historyTrackRef = useRef<HTMLDivElement>(null)
 
-  useAutoHorizontalScroll(ratingTrackRef, 0.5)
+  useAutoHorizontalScroll(ratingTrackRef, 0.3)
   useAutoHorizontalScroll(insightsTrackRef, 1.5)
   useAutoHorizontalScroll(historyTrackRef, 1.5)
 
