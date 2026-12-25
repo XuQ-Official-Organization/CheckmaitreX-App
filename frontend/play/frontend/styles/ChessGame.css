@@ -468,9 +468,15 @@
   font-weight: 650;
 }
 
-/* Board action row hidden — settings moved to side panel */
+/* Board action row: visible on mobile, hidden on desktop */
 .cx-game-board-actions {
   display: none;
+}
+
+@media (max-width: 900px) {
+  .cx-game-board-actions {
+    display: flex;
+  }
 }
 
 .cx-game-board-action {
@@ -722,10 +728,9 @@
     gap: 12px;
   }
 
+  /* Hide side panel on mobile — use board action row instead */
   .cx-game-side {
-    order: 2;
-    padding: 14px;
-    gap: 12px;
+    display: none;
   }
 
   .cx-game-board-column {
