@@ -720,9 +720,9 @@ function ChessGame({
               type="button"
               className="cx-game-board-action cx-game-board-action-chat"
               onClick={() => setBoardMenuOpen(false)}
-              aria-label={mode === 'computer' ? 'Hint' : 'Chat'}
+              aria-label="Chat"
             >
-              {mode === 'computer' ? <Zap size={18} /> : <MessageCircle size={18} />}
+              <MessageCircle size={18} />
             </button>
             <button
               type="button"

@@ -47,12 +47,13 @@
   height: 36px;
   display: grid;
   place-items: center;
+  background: transparent;
   animation: cx-game-logo-spin 8s linear infinite;
 }
 
 .cx-game-logo-spinner img {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
 }
 
