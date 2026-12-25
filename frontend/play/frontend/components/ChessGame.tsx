@@ -10,18 +10,17 @@ import {
   Flag,
   Menu,
   MessageCircle,
-  Moon,
   RotateCcw,
   Scale,
   Share2,
   Star,
-  Sun,
   Undo2,
   X,
   Zap,
 } from 'lucide-react'
 
 import ChessBoard from '../../../shared/components/chess/ChessBoard'
+import checkmaitrexLogo from '../../../shared/assets/logos/CheckmaitreX-App-Logo.png'
 import type { BoardTheme } from '../../../shared/components/chess/ChessBoard'
 import {
   capturedPieces,
@@ -41,7 +40,7 @@ import {
   loadRustWasm,
 } from '../../../shared/chess/wasmAdapter'
 import GlassButton from '../../../shared/components/glass/GlassButton'
-import GlassIconButton from '../../../shared/components/glass/GlassIconButton'
+
 import GlassModal from '../../../shared/components/glass/GlassModal'
 import GlassPlayerCard from '../../../shared/components/glass/GlassPlayerCard'
 import GlassToggle from '../../../shared/components/glass/GlassToggle'
@@ -114,7 +113,6 @@ function appendStoredGame(record: StoredGame) {
 
 function ChessGame({
   mode,
-  title,
   initialFen,
   playerColor = 'w',
   difficulty = 2,
@@ -558,16 +556,28 @@ function ChessGame({
   return (
     <main className="cx-game-page">
       <header className="cx-game-header">
-        <GlassButton onClick={() => navigate(backPath)} aria-label={backLabel}>
-          <ArrowLeft size={17} /> {backLabel}
+        <GlassButton onClick={() => navigate(backPath)} aria-label={backLabel} className="cx-game-back-btn">
+          <ArrowLeft size={17} />
         </GlassButton>
-        <h1>{title}</h1>
-        <GlassIconButton
-          onClick={toggleTheme}
-          aria-label={isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'}
-        >
-          {isLightTheme ? <Moon size={17} /> : <Sun size={17} />}
-        </GlassIconButton>
+        <h1 className="cx-game-header-title">
+          {(() => {
+            const id = timeControlId
+            const format =
+              id === 'none'
+                ? 'Daily'
+                : id.startsWith('1') || id.startsWith('2')
+                  ? 'Bullet'
+                  : id.startsWith('3') || id.startsWith('5')
+                    ? 'Blitz'
+                    : id.startsWith('10') || id.startsWith('15')
+                      ? 'Rapid'
+                      : 'Classical'
+            return `${format} | ${id.replace('+', ' + ')}`
+          })()}
+        </h1>
+        <div className="cx-game-logo-spinner">
+          <img src={checkmaitrexLogo} alt="CheckmaîtréX" />
+        </div>
       </header>
 
       {variantNotice && (

@@ -24,6 +24,43 @@
   text-align: center;
 }
 
+.cx-game-back-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.cx-game-header-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  flex: 1;
+}
+
+.cx-game-logo-spinner {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  animation: cx-game-logo-spin 8s linear infinite;
+}
+
+.cx-game-logo-spinner img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+@keyframes cx-game-logo-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 .cx-game-notice {
   padding: 10px 14px;
   border: 1px solid var(--glass-border);
@@ -735,6 +772,18 @@
 
   .cx-game-board-column {
     gap: 8px;
+  }
+
+  /* Board action row occupies full width on mobile */
+  .cx-game-board-actions {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .cx-game-board-action {
+    flex: 1;
   }
 }
 
