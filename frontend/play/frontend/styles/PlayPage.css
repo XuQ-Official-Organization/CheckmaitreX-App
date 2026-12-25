@@ -834,3 +834,36 @@
     -webkit-backdrop-filter: blur(20px) saturate(1.45);
   }
 }
+
+.cx-play-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  border: 0;
+  background: rgba(0, 0, 0, 0.58);
+  cursor: pointer;
+}
+
+.cx-play-selection-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 901;
+  width: min(92vw, 760px);
+  max-height: 82vh;
+  margin-top: 0;
+  overflow: auto;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+  animation: cx-play-popup-in 0.18s ease;
+}
+
+@keyframes cx-play-popup-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}

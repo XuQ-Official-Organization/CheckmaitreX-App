@@ -340,6 +340,15 @@ function PlayPage() {
             </button>
           </div>
 
+          {activePanel && (
+            <button
+              type="button"
+              className="cx-play-popup-backdrop"
+              aria-label="Close selection panel"
+              onClick={() => setActivePanel(null)}
+            />
+          )}
+
           {activePanel === 'time' && (
             <section className="cx-play-selection-panel">
               <div className="cx-play-panel-heading">

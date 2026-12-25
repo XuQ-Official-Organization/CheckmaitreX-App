@@ -13,6 +13,7 @@ import {
   ChevronRight,
   CircleUserRound,
   Crown,
+  ShieldCheck,
   Gamepad2,
   Gem, 
   MapPin,
@@ -972,7 +973,7 @@ function ProfilePage() {
 </section>
 
 <div className="cx-profile-stat-groups">
-  <div className="cx-profile-stat-group">
+  <div className="cx-profile-stat-group" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => setActiveTab('Friends')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setActiveTab('Friends') } }}>
     <h2 style={{ fontSize: 12, lineHeight: 1.2, letterSpacing: '.08em' }}>Social Statistics</h2>
     <div className="cx-profile-stat-track" tabIndex={0} aria-label="Social statistics">
       {[
@@ -995,7 +996,7 @@ function ProfilePage() {
     </div>
   </div>
 
-  <div className="cx-profile-stat-group">
+  <div className="cx-profile-stat-group" role="button" tabIndex={0} style={{ cursor: 'pointer' }} onClick={() => setActiveTab('Ratings')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setActiveTab('Ratings') } }}>
     <h2 style={{ fontSize: 12, lineHeight: 1.2, letterSpacing: '.08em' }}>Chess Statistics</h2>
     <div className="cx-profile-stat-track" tabIndex={0} aria-label="Chess statistics">
       {[
@@ -1041,25 +1042,25 @@ function ProfilePage() {
             </div>
           </button>
 
-          <article className="cx-profile-highlight">
+          <button className="cx-profile-highlight" type="button" onClick={() => navigate('/settings/account')}>
             <div className="cx-profile-highlight-icon">
-              <Crown size={21} />
+              <ShieldCheck size={21} />
             </div>
             <div>
               <strong>CCC Member</strong>
               <span>Membership</span>
             </div>
-          </article>
+          </button>
 
-          <article className="cx-profile-highlight">
+          <button className="cx-profile-highlight" type="button" onClick={() => navigate('/settings')}>
             <div className="cx-profile-highlight-icon">
-              <Gem size={21} />
+              <Sparkles size={21} />
             </div>
             <div>
               <strong>{`CMX ${subscriptionTier}`}</strong>
               <span>Subscription</span>
             </div>
-          </article>
+          </button>
         </section>
 
         {profileCompletion < 100 && (

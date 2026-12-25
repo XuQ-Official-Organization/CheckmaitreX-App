@@ -732,7 +732,12 @@
 ------------------------- */
 
 .cx-home .cx-history-list {
-  overflow: hidden;
+  max-height: 320px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cx-gold) var(--cx-border);
 
   border: 1px solid var(--cx-border);
   border-radius: 15px;
@@ -3367,6 +3372,7 @@
 /* Vertical category lists */
 .cx-tournament-category-list,
 .cx-ranking-category-list {
+  scroll-behavior: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;

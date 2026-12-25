@@ -94,66 +94,19 @@ const friends = [
 ]
 
 const games = [
-  {
-    opponent: 'Opponent One',
-    result: 'Victory',
-    color: 'win',
-    mode: 'Blitz',
-    time: '5 + 0',
-    date: 'Today',
-    rating: '+12',
-  },
-  {
-    opponent: 'Opponent Two',
-    result: 'Defeat',
-    color: 'loss',
-    mode: 'Rapid',
-    time: '10 + 0',
-    date: 'Yesterday',
-    rating: '-8',
-  },
-  {
-    opponent: 'Opponent Three',
-    result: 'Draw',
-    color: 'draw',
-    mode: 'Bullet',
-    time: '1 + 0',
-    date: 'Yesterday',
-    rating: '0',
-  },
+  { opponent: 'Opponent One', result: 'Victory', color: 'win', mode: 'Blitz', time: '5 + 0', date: 'Today', rating: '+12' },
+  { opponent: 'Opponent Two', result: 'Defeat', color: 'loss', mode: 'Rapid', time: '10 + 0', date: 'Yesterday', rating: '-8' },
+  { opponent: 'Opponent Three', result: 'Draw', color: 'draw', mode: 'Bullet', time: '1 + 0', date: 'Yesterday', rating: '0' },
+  { opponent: 'Opponent Four', result: 'Victory', color: 'win', mode: 'Classical', time: '15 + 10', date: '2 days ago', rating: '+14' },
+  { opponent: 'Opponent Five', result: 'Victory', color: 'win', mode: 'Blitz', time: '3 + 2', date: '3 days ago', rating: '+9' },
+  { opponent: 'Opponent Six', result: 'Defeat', color: 'loss', mode: 'Rapid', time: '10 + 5', date: '4 days ago', rating: '-6' },
+  { opponent: 'Opponent Seven', result: 'Draw', color: 'draw', mode: 'Blitz', time: '5 + 3', date: '5 days ago', rating: '0' },
+  { opponent: 'Opponent Eight', result: 'Victory', color: 'win', mode: 'Bullet', time: '2 + 1', date: '6 days ago', rating: '+7' },
+  { opponent: 'Opponent Nine', result: 'Defeat', color: 'loss', mode: 'Classical', time: '30 + 0', date: '1 week ago', rating: '-11' },
+  { opponent: 'Opponent Ten', result: 'Victory', color: 'win', mode: 'Rapid', time: '10 + 0', date: '1 week ago', rating: '+10' },
+  { opponent: 'Opponent Eleven', result: 'Draw', color: 'draw', mode: 'Blitz', time: '3 + 0', date: '2 weeks ago', rating: '0' },
+  { opponent: 'Opponent Twelve', result: 'Victory', color: 'win', mode: 'Bullet', time: '1 + 0', date: '2 weeks ago', rating: '+5' },
 ]
-
-const homeVariantGroups = [
-  { title: 'CLASSIC & MAINSTREAM', items: [
-    ['Standard', true], ['Chess960', true], ['King of the Hill', true], ['Three-Check', true],
-    ['Crazyhouse', true], ['Anti-Chess', true], ['Atomic', true], ['Horde', true], ['Racing Kings', true],
-  ] },
-  { title: 'ADVANCED VARIANTS', items: [
-    ['Bughouse Chess', false], ['Fog of War Chess', false], ['Duck Chess', false], ['Four-Player Chess', false],
-    ['Blindfold Chess', false], ['Seirawan Chess', false], ['No Castling Chess', false], ['Torpedo Chess', false],
-    ['Capture Anything Chess', false], ['Chaturanga', false], ['Spell Chess', false],
-  ] },
-  { title: 'MULTIPLAYER & ALTERNATIVE BOARDS', items: [
-    ['Three-Player Chess', false], ['Five-Player Chess', false], ['Circular Chess', false], ['Cylinder Chess', false],
-    ['Alice Chess', false], ['Capablanca Chess', false], ['Grand Chess', false], ['Embassy Chess', false],
-  ] },
-  { title: 'INTERNATIONAL CHESS GAMES', items: [
-    ['Xiangqi (Chinese Chess)', false], ['Shogi (Japanese Chess)', false], ['Makruk (Thai Chess)', false],
-    ['Janggi (Korean Chess)', false], ['Sittuyin (Burmese Chess)', false], ['Shatranj', false],
-    ['Ouk Chatrang (Cambodian Chess)', false],
-  ] },
-  { title: 'EXPERIMENTAL & COMMUNITY', items: [
-    ['Gothic Chess', false], ['Omega Chess', false], ['Gothic Random Chess', false], ['Monster Chess', false],
-    ['Extinction Chess', false], ['Benedict Chess', false], ['Knightmate Chess', false],
-    ['Maharajah and the Sepoys', false], ['Double Chess', false], ['Progressive Chess', false],
-  ] },
-].flatMap((group) => group.items.map(([name, selectable]) => ({
-  name: String(name),
-  group: group.title,
-  selectable: Boolean(selectable),
-})))
-
-
 
 function RatingIcon({ name }: { name: string }) {
   const common = {
@@ -307,17 +260,94 @@ function useAutoVerticalScroll(ref: React.RefObject<HTMLDivElement | null>, spee
   }, [ref, speed])
 }
 
+
+function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, speed = 0.6) {
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    let idle: ReturnType<typeof setTimeout> | undefined
+    let paused = false
+
+    const tick = () => {
+      if (!paused) {
+        const max = element.scrollWidth - element.clientWidth
+        if (max > 1) {
+          if (element.scrollLeft >= max - 1) element.scrollLeft = 0
+          else element.scrollLeft += speed
+        }
+      }
+      frame = requestAnimationFrame(tick)
+    }
+
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(tick)
+    }
+
+    const pause = () => {
+      paused = true
+      if (idle) {
+        clearTimeout(idle)
+        idle = undefined
+      }
+    }
+
+    const resume = () => {
+      paused = false
+      start()
+    }
+
+    const pauseTemporarily = () => {
+      pause()
+      if (idle) clearTimeout(idle)
+      idle = setTimeout(() => {
+        idle = undefined
+        resume()
+      }, 2500)
+    }
+
+    element.addEventListener('mouseenter', pause)
+    element.addEventListener('focusin', pause)
+    element.addEventListener('pointermove', pauseTemporarily)
+    element.addEventListener('touchstart', pauseTemporarily, { passive: true })
+    element.addEventListener('mouseleave', resume)
+    element.addEventListener('focusout', resume)
+
+    start()
+
+    return () => {
+      cancelAnimationFrame(frame)
+      if (idle) clearTimeout(idle)
+      element.removeEventListener('mouseenter', pause)
+      element.removeEventListener('focusin', pause)
+      element.removeEventListener('pointermove', pauseTemporarily)
+      element.removeEventListener('touchstart', pauseTemporarily)
+      element.removeEventListener('mouseleave', resume)
+      element.removeEventListener('focusout', resume)
+    }
+  }, [ref, speed])
+}
+
   function HomePage() {
   const navigate = useNavigate() 
   const featureTrackRef = useRef<HTMLDivElement>(null)
   const newsTrackRef = useRef<HTMLDivElement>(null)
   const newsAutoScrollPauseUntilRef = useRef(0)
+  const homeRatingTrackRef = useRef<HTMLDivElement>(null)
+  const homeFriendsTrackRef = useRef<HTMLDivElement>(null)
+  const homeLiveShowcaseTrackRef = useRef<HTMLDivElement>(null)
   const tournamentCategoryRef = useRef<HTMLDivElement>(null)
   const rankingCategoryRef = useRef<HTMLDivElement>(null)
   const chessCornerTrackRef = useRef<HTMLDivElement>(null)
   const autoScrollPauseUntilRef = useRef(0)
   useAutoVerticalScroll(tournamentCategoryRef, 0.5)
   useAutoVerticalScroll(rankingCategoryRef, 0.5)
+  useAutoHorizontalScroll(featureTrackRef, 0.6)
+  useAutoHorizontalScroll(homeRatingTrackRef, 0.6)
+  useAutoHorizontalScroll(homeFriendsTrackRef, 0.6)
+  useAutoHorizontalScroll(homeLiveShowcaseTrackRef, 0.6)
   const [featureIndex, setFeatureIndex] = useState(0)
   const [newsIndex, setNewsIndex] = useState(0)
   const [chessCornerIndex, setChessCornerIndex] = useState(0)
@@ -846,6 +876,7 @@ function useAutoVerticalScroll(ref: React.RefObject<HTMLDivElement | null>, spee
 <div
   className="cx-feature-track glass-edge-fade-x"
   ref={featureTrackRef}
+  style={{ scrollBehavior: 'auto' }}
   onScroll={updateFeatureIndex}
   role="region"
   aria-label="Home training and play shortcuts"
@@ -907,7 +938,7 @@ function useAutoVerticalScroll(ref: React.RefObject<HTMLDivElement | null>, spee
 </button>
 </div>
 
-<div className="cx-rating-track" role="region" aria-label="Chess ratings" tabIndex={0}>
+<div className="cx-rating-track" ref={homeRatingTrackRef} role="region" aria-label="Chess ratings" tabIndex={0} style={{ scrollBehavior: 'auto' }}>
             {ratings.map((rating) => (
               <article className="cx-rating-card" key={rating.name}>
                 <div className="cx-rating-icon">
@@ -937,7 +968,7 @@ function useAutoVerticalScroll(ref: React.RefObject<HTMLDivElement | null>, spee
 </button>
 </div>
 
-<div className="cx-friends-track" role="region" aria-label="Friends list" tabIndex={0}>
+<div className="cx-friends-track" ref={homeFriendsTrackRef} role="region" aria-label="Friends list" tabIndex={0} style={{ scrollBehavior: 'auto' }}>
             {visibleFriends.map((friend) => (
               <article className="cx-friend-card" key={friend.username}>
                 <div className="cx-friend-avatar">
@@ -1015,22 +1046,24 @@ function useAutoVerticalScroll(ref: React.RefObject<HTMLDivElement | null>, spee
         <section className="cx-section cx-live-showcase-section" aria-labelledby="cx-live-showcase-title">
           <div className="cx-section-heading cx-live-showcase-heading">
             <div>
-              <span className="cx-overline">45 CHESS VARIANTS</span>
+              <span className="cx-overline">LIVE FORMATS</span>
               <h2 id="cx-live-showcase-title">Featured Live Games</h2>
-              <p className="cx-live-showcase-subtitle">Currently Playing Across All Variants</p>
+              <p className="cx-live-showcase-subtitle">Currently Playing Across Time Controls</p>
             </div>
             <span className="cx-live-showcase-hint">Swipe to Explore</span>
           </div>
 
           <div
             className="cx-live-showcase-track"
+            ref={homeLiveShowcaseTrackRef}
             role="region"
-            aria-label="All 45 chess variant board previews"
+            aria-label="Live chess time control board previews"
             aria-roledescription="carousel"
             tabIndex={0}
+            style={{ scrollBehavior: 'auto' }}
           >
-            {homeVariantGroups.map((variant) => (
-              <article className={`cx-live-board-card ${variant.selectable ? 'is-selectable' : 'is-planned'}`} key={variant.name}>
+            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'].map((name) => (
+              <article className="cx-live-board-card is-selectable" key={name}>
                 <div className="cx-live-board-preview" aria-hidden="true">
                   <div className="cx-live-board-pattern">
                     {Array.from({ length: 64 }, (_, index) => (
@@ -1043,13 +1076,13 @@ function useAutoVerticalScroll(ref: React.RefObject<HTMLDivElement | null>, spee
                   <span className="cx-live-board-knight">♞</span>
                 </div>
                 <div className="cx-live-board-meta">
-                  <span className="cx-live-board-kicker">{variant.selectable ? 'AVAILABLE IN MENU' : 'PLANNED'} · {variant.group}</span>
-                  <h3>{variant.name}</h3>
+                  <span className="cx-live-board-kicker">LIVE FORMAT · TIME CONTROL</span>
+                  <h3>{name}</h3>
                 </div>
               </article>
             ))}
           </div>
-          <p className="cx-live-showcase-note">45 visual previews · 9 currently selectable · 36 planned. Concept boards only; no live games or external feeds.</p>
+          <p className="cx-live-showcase-note">Concept boards for Bullet, Blitz, Rapid, Classical, and Daily. No live games or external feeds.</p>
         </section>
 
         <section className="cx-section cx-chess-corner-section" aria-label="The Chess Corner">
