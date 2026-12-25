@@ -601,8 +601,7 @@ function ChessGame({
               ? ' · computer is thinking…'
               : ''}
           </p>
-          {isOver && (
-            <div className="cx-game-board-actions" ref={boardActionsRef}>
+          <div className="cx-game-board-actions" ref={boardActionsRef}>
               <button
                 type="button"
                 className={`cx-game-board-action ${boardMenuOpen ? 'active' : ''}`}
@@ -662,81 +661,118 @@ function ChessGame({
                 <ChevronRight size={18} />
               </button>
             </div>
-          )}
-          {boardMenuOpen && (
-            <div className="cx-game-board-menu" ref={boardMenuRef}>
-              <button
-                type="button"
-                className="cx-game-board-menu-item"
-                onClick={() => {
-                  setBoardMenuOpen(false)
-                  restart()
-                }}
-              >
-                New Game
-              </button>
-              <button
-                type="button"
-                className="cx-game-board-menu-item"
-                onClick={() => {
-                  setBoardMenuOpen(false)
-                  restart()
-                }}
-              >
-                Rematch
-              </button>
-              <button
-                type="button"
-                className="cx-game-board-menu-item"
-                onClick={() => {
-                  setBoardMenuOpen(false)
-                  setOrientation((c) => (c === 'w' ? 'b' : 'w'))
-                }}
-              >
-                Flip Board
-              </button>
-              <button
-                type="button"
-                className="cx-game-board-menu-item"
-                onClick={() => {
-                  setBoardMenuOpen(false)
-                  downloadPgn()
-                }}
-              >
-                Export PGN
-              </button>
-              <button
-                type="button"
-                className="cx-game-board-menu-item"
-                onClick={() => {
-                  setBoardMenuOpen(false)
-                  navigate('/analysis')
-                }}
-              >
-                Analysis
-              </button>
-              <button
-                type="button"
-                className="cx-game-board-menu-item"
-                onClick={() => {
-                  setBoardMenuOpen(false)
-                  copyFen()
-                }}
-              >
-                Share Game
-              </button>
-              <button
-                type="button"
-                className="cx-game-board-menu-item"
-                onClick={() => {
-                  setBoardMenuOpen(false)
-                  toggleTheme()
-                }}
-              >
-                Settings
-              </button>
-            </div>
-          )}
+
+            {boardMenuOpen && (
+              <div className="cx-game-board-menu" ref={boardMenuRef}>
+                {isOver ? (
+                  <>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        restart()
+                      }}
+                    >
+                      New Game
+                    </button>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        restart()
+                      }}
+                    >
+                      Rematch
+                    </button>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        setOrientation((c) => (c === 'w' ? 'b' : 'w'))
+                      }}
+                    >
+                      Flip Board
+                    </button>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        downloadPgn()
+                      }}
+                    >
+                      Export PGN
+                    </button>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        navigate('/analysis')
+                      }}
+                    >
+                      Analysis
+                    </button>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        copyFen()
+                      }}
+                    >
+                      Share Game
+                    </button>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        toggleTheme()
+                      }}
+                    >
+                      Settings
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        setOrientation((c) => (c === 'w' ? 'b' : 'w'))
+                      }}
+                    >
+                      Flip Board
+                    </button>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        setResignedBy(mode === 'computer' ? playerColor : liveGame.turn())
+                      }}
+                    >
+                      Resign / Abort
+                    </button>
+                    <button
+                      type="button"
+                      className="cx-game-board-menu-item"
+                      onClick={() => {
+                        setBoardMenuOpen(false)
+                        restart()
+                      }}
+                    >
+                      New Game
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
           {message && (
             <p className="cx-game-message" role="alert">
               {message}
