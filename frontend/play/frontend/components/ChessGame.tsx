@@ -124,6 +124,7 @@ function ChessGame({
   const bump = () => setVersion((v) => v + 1)
 
   const [selected, setSelected] = useState<string | null>(null)
+  const [boardIntroComplete, setBoardIntroComplete] = useState(false)
   const [orientation, setOrientation] = useState<Color>(playerColor)
   const [pendingPromotion, setPendingPromotion] = useState<{
     from: string
@@ -248,6 +249,7 @@ function ChessGame({
     selected && viewIndex === null ? legalMovesFrom(liveGame, selected) : []
 
   const canInteract =
+    boardIntroComplete &&
     viewIndex === null &&
     !isOver &&
     pendingPromotion === null &&
@@ -323,7 +325,7 @@ function ChessGame({
 
   // Computer reply (local heuristic search; clearly not a rated engine).
   useEffect(() => {
-    if (mode !== 'computer' || isOver || viewIndex !== null) return
+    if (!boardIntroComplete || mode !== 'computer' || isOver || viewIndex !== null) return
     if (liveGame.turn() === playerColor) return
     const fen = liveGame.fen()
     const timer = window.setTimeout(() => {
@@ -332,7 +334,7 @@ function ChessGame({
     }, 450)
     return () => window.clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, isOver, viewIndex, liveGame.fen(), playerColor, difficulty])
+  }, [mode, isOver, viewIndex, liveGame.fen(), playerColor, difficulty, boardIntroComplete])
 
   // Clock ticking. Interval-based (not animation-frame based).
   useEffect(() => {
@@ -554,6 +556,8 @@ function ChessGame({
             interactive={canInteract}
             showCoordinates={showCoordinates}
             boardTheme={boardTheme}
+            introActive={!boardIntroComplete}
+            onIntroComplete={() => setBoardIntroComplete(true)}
             onSquareClick={handleSquareClick}
             onDropMove={handleDrop}
           />

@@ -1,4 +1,5 @@
 import type { Chess, Color, Move, PieceSymbol } from 'chess.js'
+import ChessBoardIntro from './ChessBoardIntro'
 import './ChessBoard.css'
 
 export type BoardTheme = 'classic' | 'midnight' | 'forest'
@@ -14,6 +15,8 @@ type Props = {
   boardTheme?: BoardTheme
   onSquareClick: (square: string) => void
   onDropMove: (from: string, to: string) => void
+  introActive?: boolean
+  onIntroComplete?: () => void
 }
 
 const GLYPHS: Record<Color, Record<PieceSymbol, string>> = {
@@ -61,6 +64,8 @@ function ChessBoard({
   boardTheme = 'classic',
   onSquareClick,
   onDropMove,
+  introActive = false,
+  onIntroComplete,
 }: Props) {
   const { files, ranks } = displayOrder(orientation)
   const board = game.board()
@@ -113,6 +118,7 @@ function ChessBoard({
               <button
                 key={square}
                 type="button"
+                disabled={introActive}
                 className={classes}
                 data-square={square}
                 onClick={() => onSquareClick(square)}
@@ -155,6 +161,9 @@ function ChessBoard({
               </button>
             )
           }),
+        )}
+        {introActive && (
+          <ChessBoardIntro onComplete={onIntroComplete} />
         )}
       </div>
     </div>

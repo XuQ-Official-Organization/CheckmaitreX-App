@@ -25,6 +25,8 @@
 }
 
 .cx-board-grid {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   grid-template-rows: repeat(8, 1fr);
