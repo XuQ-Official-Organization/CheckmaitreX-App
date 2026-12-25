@@ -601,67 +601,68 @@ function ChessGame({
               ? ' · computer is thinking…'
               : ''}
           </p>
-          <div className="cx-game-board-actions" ref={boardActionsRef}>
-            <button
-              type="button"
-              className={`cx-game-board-action ${boardMenuOpen ? 'active' : ''}`}
-              onClick={() => setBoardMenuOpen((v) => !v)}
-              aria-label="Menu"
-              aria-expanded={boardMenuOpen}
-            >
-              <Menu size={18} />
-            </button>
-            <button
-              type="button"
-              className="cx-game-board-action cx-game-board-action-resign"
-              onClick={() => {
-                setBoardMenuOpen(false)
-                setResignedBy(mode === 'computer' ? playerColor : liveGame.turn())
-              }}
-              disabled={isOver}
-              aria-label="Resign"
-            >
-              <Flag size={18} />
-            </button>
-            <button
-              type="button"
-              className="cx-game-board-action cx-game-board-action-chat"
-              onClick={() => setBoardMenuOpen(false)}
-              aria-label="Chat"
-            >
-              <MessageCircle size={18} />
-            </button>
-            <button
-              type="button"
-              className="cx-game-board-action cx-game-board-action-nav"
-              onClick={() => {
-                setBoardMenuOpen(false)
-                setViewIndex((v) => {
-                  const current = v ?? snapshots.length - 1
-                  return Math.max(0, current - 1)
-                })
-              }}
-              aria-label="Previous position"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              className="cx-game-board-action cx-game-board-action-nav"
-              onClick={() => {
-                setBoardMenuOpen(false)
-                setViewIndex((v) => {
-                  if (v === null) return null
-                  const next = v + 1
-                  return next >= snapshots.length - 1 ? null : next
-                })
-              }}
-              disabled={viewIndex === null}
-              aria-label="Next position"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
+          {isOver && (
+            <div className="cx-game-board-actions" ref={boardActionsRef}>
+              <button
+                type="button"
+                className={`cx-game-board-action ${boardMenuOpen ? 'active' : ''}`}
+                onClick={() => setBoardMenuOpen((v) => !v)}
+                aria-label="Menu"
+                aria-expanded={boardMenuOpen}
+              >
+                <Menu size={18} />
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-action cx-game-board-action-resign"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  setResignedBy(mode === 'computer' ? playerColor : liveGame.turn())
+                }}
+                aria-label="Resign"
+              >
+                <Flag size={18} />
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-action cx-game-board-action-chat"
+                onClick={() => setBoardMenuOpen(false)}
+                aria-label="Chat"
+              >
+                <MessageCircle size={18} />
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-action cx-game-board-action-nav"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  setViewIndex((v) => {
+                    const current = v ?? snapshots.length - 1
+                    return Math.max(0, current - 1)
+                  })
+                }}
+                aria-label="Previous position"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                className="cx-game-board-action cx-game-board-action-nav"
+                onClick={() => {
+                  setBoardMenuOpen(false)
+                  setViewIndex((v) => {
+                    if (v === null) return null
+                    const next = v + 1
+                    return next >= snapshots.length - 1 ? null : next
+                  })
+                }}
+                disabled={viewIndex === null}
+                aria-label="Next position"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          )}
           {boardMenuOpen && (
             <div className="cx-game-board-menu" ref={boardMenuRef}>
               <button
