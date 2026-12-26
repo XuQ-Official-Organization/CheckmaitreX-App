@@ -8,6 +8,8 @@ export default defineConfig({
     tailwindcss(),
   ],
 
+  base: '/CheckmaitreX-App/',
+
   server: {
     host: '0.0.0.0',
   },
@@ -15,5 +17,8 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    rollupOptions: {
+      external: ['/wasm/chess-core/chess_core.js'],
+    },
   },
 })
