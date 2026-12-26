@@ -162,6 +162,12 @@ function ChessGame({
   const [boardMenuOpen, setBoardMenuOpen] = useState(false)
   const [showGameOverModal, setShowGameOverModal] = useState(false)
   const [showGameStartAnimation, setShowGameStartAnimation] = useState(true)
+  const [boardReady, setBoardReady] = useState(false)
+  const [boardDimensions, setBoardDimensions] = useState<{ width: number; height: number } | null>(null)
+  const boardColumnRef = useRef<HTMLElement>(null)
+  const minDurationTimerRef = useRef<number | null>(null)
+  const errorTimerRef = useRef<number | null>(null)
+  const mountTimeRef = useRef<number>(Date.now())
   const [isLightTheme, setIsLightTheme] = useState(
     () =>
       typeof document !== 'undefined' &&
@@ -272,13 +278,71 @@ function ChessGame({
     }
   }, [isOver, result])
 
-  // Hide game-start animation after 3.5s.
+  // Minimum animation duration (2.5s) + board readiness tracking
   useEffect(() => {
+    const MIN_DURATION = 2500
+    const ERROR_TIMEOUT = 8000
+
+    // Minimum duration timer
+    minDurationTimerRef.current = window.setTimeout(() => {
+      setBoardReady((prev) => {
+        // If board is already ready, hide animation
+        return prev
+      })
+    }, MIN_DURATION)
+
+    // Error fallback: never leave animation stuck
+    errorTimerRef.current = window.setTimeout(() => {
+      setShowGameStartAnimation(false)
+    }, ERROR_TIMEOUT)
+
+    return () => {
+      if (minDurationTimerRef.current) window.clearTimeout(minDurationTimerRef.current)
+      if (errorTimerRef.current) window.clearTimeout(errorTimerRef.current)
+    }
+  }, [])
+
+  // ResizeObserver to measure actual board dimensions
+  useEffect(() => {
+    const boardColumn = boardColumnRef.current
+    if (!boardColumn) return
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const { width, height } = entry.contentRect
+        if (width > 0 && height > 0) {
+          setBoardDimensions({ width, height })
+          // Board is ready when we have valid dimensions
+          setBoardReady(true)
+        }
+      }
+    })
+
+    observer.observe(boardColumn)
+
+    // Also check initial dimensions
+    const rect = boardColumn.getBoundingClientRect()
+    if (rect.width > 0 && rect.height > 0) {
+      setBoardDimensions({ width: rect.width, height: rect.height })
+      setBoardReady(true)
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
+  // Hide animation when board is ready AND minimum duration (2.5s) has passed
+  useEffect(() => {
+    if (!boardReady || !showGameStartAnimation) return
+
+    const elapsed = Date.now() - mountTimeRef.current
+    const remaining = Math.max(0, 2500 - elapsed)
+
     const timer = window.setTimeout(() => {
       setShowGameStartAnimation(false)
-    }, 3500)
+    }, remaining)
+
     return () => window.clearTimeout(timer)
-  }, [])
+  }, [boardReady, showGameStartAnimation])
 
   const displayGame = useMemo(
     () =>
@@ -587,8 +651,19 @@ function ChessGame({
         </p>
       )}
 
-      {showGameStartAnimation && (
-        <div className="cx-game-start-overlay" aria-hidden="true">
+      {showGameStartAnimation && boardDimensions && (
+        <div
+          className="cx-game-start-overlay"
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: boardDimensions.width,
+            height: boardDimensions.height,
+            zIndex: 10,
+          }}
+        >
           {/* Background radial glow layers */}
           <div className="cx-game-start-bg-glow" />
           <div className="cx-game-start-bg-glow cx-game-start-bg-glow-2" />
@@ -610,7 +685,14 @@ function ChessGame({
           </div>
 
           {/* Chess board with radial reveal */}
-          <div className="cx-game-start-board">
+          <div
+            className="cx-game-start-board"
+            style={
+              boardDimensions
+                ? { width: boardDimensions.width, height: boardDimensions.height }
+                : undefined
+            }
+          >
             <div className="cx-game-start-grid">
               {Array.from({ length: 64 }, (_, i) => (
                 <span
@@ -649,7 +731,7 @@ function ChessGame({
       )}
 
       <div className="cx-game-layout">
-        <section className="cx-game-board-column">
+        <section className="cx-game-board-column" ref={boardColumnRef}>
           <GlassPlayerCard
             name={nameFor(topColor)}
             avatarGlyph={GLYPHS[topColor].p}
