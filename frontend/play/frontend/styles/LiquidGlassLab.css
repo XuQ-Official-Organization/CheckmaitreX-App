@@ -53,12 +53,12 @@
   line-height: 1.35;
   /* Keep labels readable over bright glass and busy backgrounds. */
   color: #17171c;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(240, 212, 138, 0.06);
   border: 1px solid rgba(23, 23, 28, 0.28);
   box-shadow:
     0 5px 16px rgba(20, 24, 34, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    inset 0 1px 0 rgba(240, 212, 138, 0.06);
+  text-shadow: 0 1px 0 rgba(240, 212, 138, 0.06);
 }
 
 /* Darken the label glass on dark or saturated backgrounds so the

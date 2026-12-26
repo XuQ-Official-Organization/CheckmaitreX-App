@@ -3087,7 +3087,7 @@
 }
 .cx-home .cx-discovery-action {
   min-height: 42px;
-  border: 1px solid rgba(255, 255, 255, .12);
+  border: 1px solid rgba(240, 212, 138, 0.06);
   transition: transform 160ms ease, filter 160ms ease;
 }
 .cx-home .cx-discovery-action:hover {
