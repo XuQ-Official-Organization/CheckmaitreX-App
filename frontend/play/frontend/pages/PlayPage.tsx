@@ -131,9 +131,14 @@ const variants: {
     description: 'Race your king to the opposite side of the board.',
     icon: Zap,
   },
+  {
+    name: 'Bughouse',
+    description: 'Two-board team variant where captured pieces are passed to your partner.',
+    icon: Users,
+  },
 ]
 
-const gameModes = ['Casual', 'Unrated', 'Rated', 'CCC-Rated']
+const gameModes = ['Casual', 'Unrated', 'Rated']
 
 function PlayPage() {
   const navigate = useNavigate()
