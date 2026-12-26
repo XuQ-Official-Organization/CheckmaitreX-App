@@ -680,6 +680,20 @@ function ChessGame({
         </p>
       )}
 
+
+      <div className="cx-game-layout">
+        <section className="cx-game-board-column" ref={boardColumnRef}>
+          <GlassPlayerCard
+            name={nameFor(topColor)}
+            avatarGlyph={GLYPHS[topColor].p}
+            capturedGlyphs={capturedByTop.map((p) => GLYPHS[topColor][p])}
+            materialEdge={materialEdge > 0 ? `+${materialEdge.toFixed(1)}` : null}
+            clockText={
+              control.id !== 'none' ? formatClock(clocks[topColor]) : null
+            }
+            clockActive={liveGame.turn() === topColor && !isOver}
+          />
+
       {showGameStartAnimation && boardDimensions && (
         <div
           className="cx-game-start-overlay"
@@ -758,19 +772,6 @@ function ChessGame({
           <div className="cx-game-start-accent-line" />
         </div>
       )}
-
-      <div className="cx-game-layout">
-        <section className="cx-game-board-column" ref={boardColumnRef}>
-          <GlassPlayerCard
-            name={nameFor(topColor)}
-            avatarGlyph={GLYPHS[topColor].p}
-            capturedGlyphs={capturedByTop.map((p) => GLYPHS[topColor][p])}
-            materialEdge={materialEdge > 0 ? `+${materialEdge.toFixed(1)}` : null}
-            clockText={
-              control.id !== 'none' ? formatClock(clocks[topColor]) : null
-            }
-            clockActive={liveGame.turn() === topColor && !isOver}
-          />
 
           <ChessBoard
             game={displayGame}
