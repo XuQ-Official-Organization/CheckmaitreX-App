@@ -28,6 +28,7 @@
   width: 36px;
   height: 36px;
   min-width: 36px;
+  min-height: 36px;
   padding: 0;
   border-radius: 50%;
   display: grid;
@@ -43,8 +44,8 @@
 }
 
 .cx-game-logo-spinner {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   background: transparent;
@@ -52,8 +53,8 @@
 }
 
 .cx-game-logo-spinner img {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
 }
 
