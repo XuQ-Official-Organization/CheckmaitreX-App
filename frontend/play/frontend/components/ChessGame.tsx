@@ -100,6 +100,13 @@ function parseTimeControlId(id: string): TimeControl {
 }
 
 function formatClock(ms: number): string {
+  if (ms < 10000) {
+    const totalCs = Math.max(0, Math.floor(ms / 10))
+    const minutes = Math.floor(totalCs / 6000)
+    const seconds = Math.floor((totalCs % 6000) / 100)
+    const cs = totalCs % 100
+    return `${minutes}:${String(seconds).padStart(2, '0')}.${String(cs).padStart(2, '0')}`
+  }
   const totalSeconds = Math.max(0, Math.ceil(ms / 1000))
   const minutes = Math.floor(totalSeconds / 60)
   const seconds = totalSeconds % 60
