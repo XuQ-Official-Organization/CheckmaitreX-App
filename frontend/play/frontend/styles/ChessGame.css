@@ -279,7 +279,7 @@
 
 .cx-game-start-piece-b {
   color: #1a1a1f;
-  text-shadow: 0 0 2px rgba(255, 255, 255, 0.3), 0 0 8px rgba(217, 180, 91, 0.2);
+  text-shadow: 0 0 2px rgba(240, 212, 138, 0.3), 0 0 8px rgba(217, 180, 91, 0.2);
 }
 
 @keyframes cx-game-start-piece-in {
