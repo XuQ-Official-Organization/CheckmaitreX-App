@@ -2343,13 +2343,6 @@
   line-height: 1.45;
 }
 
-.cx-home .cx-corner-skeleton {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-height: 60px;
-}
-
 .cx-home .cx-corner-year {
   display: inline-block;
   margin-bottom: 8px;

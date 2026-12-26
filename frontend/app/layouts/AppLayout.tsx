@@ -2,7 +2,6 @@ import { Suspense, useEffect, useRef } from 'react'
 import { Outlet } from 'react-router-dom'
 import Sidebar from '../../shared/components/navigation/Sidebar'
 import GlassRefractionFilter from '../../shared/components/glass/GlassRefractionFilter'
-import GlassSkeleton from '../../shared/components/glass/GlassSkeleton'
 
 function AppLayout() {
   const shellRef = useRef<HTMLDivElement>(null)
@@ -28,30 +27,12 @@ function AppLayout() {
         <Suspense
           fallback={
             <div
-              className="glass-panel glass-skeleton-page"
+              className="glass-panel"
               role="status"
               aria-live="polite"
-              style={{ minHeight: '40vh', padding: 24 }}
+              style={{ minHeight: '40vh', display: 'grid', placeItems: 'center', padding: 24 }}
             >
-              <header className="glass-skeleton-header">
-                <GlassSkeleton variant="avatar-lg" />
-                <GlassSkeleton variant="text-medium" lines={2} />
-              </header>
-              <div className="glass-skeleton-section-title">
-                <GlassSkeleton variant="text-short" />
-              </div>
-              <div className="glass-skeleton-grid">
-                <GlassSkeleton variant="card-lg" />
-                <GlassSkeleton variant="card-lg" />
-                <GlassSkeleton variant="card-lg" />
-              </div>
-              <div className="glass-skeleton-section-title">
-                <GlassSkeleton variant="text-short" />
-              </div>
-              <div className="glass-skeleton-grid">
-                <GlassSkeleton variant="card-lg" />
-                <GlassSkeleton variant="card-lg" />
-              </div>
+              Loading page…
             </div>
           }
         >

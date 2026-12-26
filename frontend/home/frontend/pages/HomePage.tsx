@@ -4,7 +4,6 @@ import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
 import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
-import GlassSkeleton from '../../../shared/components/glass/GlassSkeleton'
 type DailyChessCornerContent = ReturnType<typeof import('../lib/chessCornerContent').getDailyChessCornerContent>
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
 import checkmaitrexLogo from '../../../shared/assets/logos/CheckmaitreX-App-Logo.png'
@@ -1295,13 +1294,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Fact</h3>
-                {chessCornerContent ? (
-                  <p>{chessCornerContent.fact.text}</p>
-                ) : (
-                  <div className="cx-corner-skeleton">
-                    <GlassSkeleton variant="text-medium" lines={2} />
-                  </div>
-                )}
+                <p>{chessCornerContent?.fact.text ?? 'Loading today’s chess fact…'}</p>
               </div>
               {chessCornerContent && <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>}
             </article>
@@ -1312,21 +1305,10 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
                 <CalendarDays size={22} aria-hidden="true" />
               </div>
               <div className="cx-corner-card-copy">
-                {chessCornerContent ? (
-                  <>
-                    <span className="cx-corner-year">{chessCornerContent.history.year}</span>
-                    <h3>Today in Chess</h3>
-                    <strong>{chessCornerContent.history.title}</strong>
-                    <p>{chessCornerContent.history.detail}</p>
-                  </>
-                ) : (
-                  <div className="cx-corner-skeleton">
-                    <GlassSkeleton variant="rank-pill" />
-                    <GlassSkeleton variant="text-medium" />
-                    <GlassSkeleton variant="text-medium" />
-                    <GlassSkeleton variant="text-short" lines={2} />
-                  </div>
-                )}
+                <span className="cx-corner-year">{chessCornerContent?.history.year ?? "—"}</span>
+                <h3>Today in Chess</h3>
+                <strong>{chessCornerContent?.history.title ?? "Loading chess history…"}</strong>
+                <p>{chessCornerContent?.history.detail ?? "Today’s chess archive is loading."}</p>
               </div>
               {chessCornerContent && <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>}
             </article>
@@ -1338,13 +1320,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Tip of the Day</h3>
-                {chessCornerContent ? (
-                  <p>{chessCornerContent.tip.text}</p>
-                ) : (
-                  <div className="cx-corner-skeleton">
-                    <GlassSkeleton variant="text-medium" lines={2} />
-                  </div>
-                )}
+                <p>{chessCornerContent?.tip.text ?? 'Loading today’s chess tip…'}</p>
               </div>
               <span className="cx-corner-card-footnote">Small habits. Stronger decisions.</span>
             </article>
