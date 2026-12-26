@@ -70,9 +70,9 @@
 
 :root[data-theme='light'] {
   --cx-bg: #eef0f4;
-  --cx-sidebar: rgba(240, 212, 138, 0.06);
-  --cx-surface: rgba(240, 212, 138, 0.06);
-  --cx-surface-2: rgba(240, 212, 138, 0.06);
+  --cx-sidebar: rgba(255, 255, 255, 0.82);
+  --cx-surface: rgba(255, 255, 255, 0.72);
+  --cx-surface-2: rgba(255, 255, 255, 0.88);
   --cx-surface-3: #ffffff;
   --cx-text: #17171c;
   --cx-muted: #5d5d66;
@@ -84,14 +84,14 @@
   --color-text-secondary: #34343c;
   --color-accent-active: rgba(146, 110, 38, 0.16);
 
-  --glass-bg: rgba(240, 212, 138, 0.06);
-  --glass-bg-strong: rgba(240, 212, 138, 0.06);
-  --glass-bg-elevated: rgba(240, 212, 138, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.66);
   --glass-bg-soft: rgba(23, 23, 28, 0.045);
   --glass-border: rgba(146, 110, 38, 0.22);
   --glass-border-strong: rgba(146, 110, 38, 0.45);
-  --glass-highlight: rgba(240, 212, 138, 0.06);
-  --glass-edge-light: rgba(240, 212, 138, 0.06);
+  --glass-highlight: rgba(255, 255, 255, 0.65);
+  --glass-edge-light: rgba(255, 255, 255, 0.85);
   --glass-shadow: 0 18px 44px rgba(31, 38, 58, 0.16);
   --glass-shadow-soft: 0 8px 24px rgba(31, 38, 58, 0.1);
   --glass-shadow-floating: 0 22px 54px rgba(31, 38, 58, 0.2);
@@ -198,7 +198,7 @@
 }
 
 :root[data-theme='light'] .glass-level-3 {
-  --lg-bg: rgba(240, 212, 138, 0.06);
+  --lg-bg: rgba(255, 255, 255, 0.72);
 }
 
 .glass-level-4 {
@@ -211,7 +211,7 @@
 }
 
 :root[data-theme='light'] .glass-level-4 {
-  --lg-bg: rgba(240, 212, 138, 0.06);
+  --lg-bg: rgba(255, 255, 255, 0.92);
 }
 
 /* Legacy alias: .glass-panel behaves as Level 1. */
@@ -272,11 +272,11 @@
 }
 
 :root[data-theme='light'] .glass-floating {
-  --lg-bg: rgba(240, 212, 138, 0.06);
+  --lg-bg: rgba(255, 255, 255, 0.72);
 }
 
 :root[data-theme='light'] .glass-modal {
-  --lg-bg: rgba(240, 212, 138, 0.06);
+  --lg-bg: rgba(255, 255, 255, 0.92);
 }
 
 @supports (backdrop-filter: blur(1px)) {
@@ -334,7 +334,7 @@
         var(--glass-highlight),
         transparent 30%
       ),
-      rgba(240, 212, 138, 0.06);
+      rgba(255, 255, 255, 0.72);
   }
 
   .mobile-bottom-nav.glass-nav {
@@ -390,7 +390,7 @@
   border-color: rgba(240, 212, 138, 0.55);
   color: #171203;
   background: linear-gradient(180deg, #f0d48a, #d9b45b);
-  box-shadow: 0 10px 24px rgba(217, 180, 91, 0.28), inset 0 1px 0 rgba(240, 212, 138, 0.06);
+  box-shadow: 0 10px 24px rgba(217, 180, 91, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .glass-button-primary:hover:not(:disabled) {
@@ -799,7 +799,7 @@
         var(--glass-highlight),
         transparent 30%
       ),
-      rgba(240, 212, 138, 0.06);
+      rgba(255, 255, 255, 0.88);
   }
 }
 

@@ -294,10 +294,10 @@
   background:
     linear-gradient(
       45deg,
-      rgba(240, 212, 138, 0.06) 25%,
+      rgba(255, 255, 255, .025) 25%,
       transparent 25%,
       transparent 75%,
-      rgba(240, 212, 138, 0.06) 75%
+      rgba(255, 255, 255, .025) 75%
     ),
     var(--cx-bg);
   background-size: 24px 24px;
@@ -475,7 +475,7 @@
   padding: 13px 8px;
   border: 1px solid var(--cx-border);
   border-radius: 9px;
-  background: rgba(240, 212, 138, 0.06);
+  background: rgba(255, 255, 255, .02);
 }
 
 .cx-xstreak-result-stats span {
