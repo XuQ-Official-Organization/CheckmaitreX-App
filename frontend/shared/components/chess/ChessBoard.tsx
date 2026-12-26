@@ -77,18 +77,21 @@ function ChessBoard({
     legalTargets.map((m) => [m.to, m]),
   )
 
+  const { files, ranks } = displayOrder(orientation)
+  const board = game.board()
+
   const gridRef = useRef<HTMLDivElement>(null)
   const touchFromRef = useRef<string | null>(null)
 
-  const handleTouchStart = (square: string) => (e: React.TouchEvent) => {
+  const handleTouchStart = (square: string) => (_e: React.TouchEvent) => {
     if (!interactive) return
     touchFromRef.current = square
     onSquareClick(square)
   }
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
+  const handleTouchEnd = (_e: React.TouchEvent) => {
     if (!interactive || !touchFromRef.current) return
-    const touch = e.changedTouches[0]
+    const touch = _e.changedTouches[0]
     const el = document.elementFromPoint(touch.clientX, touch.clientY)
     const squareEl = el?.closest('[data-square]') as HTMLElement | null
     const to = squareEl?.dataset.square
