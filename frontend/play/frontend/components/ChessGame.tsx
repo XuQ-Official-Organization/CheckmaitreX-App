@@ -307,27 +307,56 @@ function ChessGame({
     const boardColumn = boardColumnRef.current
     if (!boardColumn) return
 
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const { width, height } = entry.contentRect
-        if (width > 0 && height > 0) {
-          setBoardDimensions({ width, height })
-          // Board is ready when we have valid dimensions
-          setBoardReady(true)
+    // Find the actual board frame element
+    const findBoardFrame = () => boardColumn.querySelector('.cx-board-frame') as HTMLElement | null
+
+    const observeBoard = (boardFrame: HTMLElement) => {
+      const observer = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          const { width, height } = entry.contentRect
+          if (width > 0 && height > 0) {
+            setBoardDimensions({ width, height })
+            setBoardReady(true)
+          }
         }
+      })
+      observer.observe(boardFrame)
+
+      const rect = boardFrame.getBoundingClientRect()
+      if (rect.width > 0 && rect.height > 0) {
+        setBoardDimensions({ width: rect.width, height: rect.height })
+        setBoardReady(true)
       }
-    })
 
-    observer.observe(boardColumn)
-
-    // Also check initial dimensions
-    const rect = boardColumn.getBoundingClientRect()
-    if (rect.width > 0 && rect.height > 0) {
-      setBoardDimensions({ width: rect.width, height: rect.height })
-      setBoardReady(true)
+      return observer
     }
 
-    return () => observer.disconnect()
+    let observer: ResizeObserver | null = null
+
+    // Try immediately
+    const boardFrame = findBoardFrame()
+    if (boardFrame) {
+      observer = observeBoard(boardFrame)
+    } else {
+      // Wait for board to render
+      const pollTimer = window.setInterval(() => {
+        const bf = findBoardFrame()
+        if (bf) {
+          window.clearInterval(pollTimer)
+          observer = observeBoard(bf)
+        }
+      }, 50)
+      // Clean up poll timer on unmount
+      const cleanup = () => {
+        window.clearInterval(pollTimer)
+        if (observer) observer.disconnect()
+      }
+      return cleanup
+    }
+
+    return () => {
+      if (observer) observer.disconnect()
+    }
   }, [])
 
   // Hide animation when board is ready AND minimum duration (2.5s) has passed
