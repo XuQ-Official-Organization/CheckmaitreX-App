@@ -2,6 +2,7 @@
    glass effects are used around the board, never on it. */
 
 .cx-board-frame {
+  touch-action: none;
   --board-light: #eed9b7;
   --board-dark: #a9805a;
   width: 100%;
