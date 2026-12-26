@@ -164,7 +164,7 @@ function ChessGame({
   const [showGameStartAnimation, setShowGameStartAnimation] = useState(true)
   const [boardReady, setBoardReady] = useState(false)
   const [boardDimensions, setBoardDimensions] = useState<{ width: number; height: number } | null>(null)
-  const boardColumnRef = useRef<HTMLElement>(null)
+  const boardWrapperRef = useRef<HTMLDivElement>(null)
   const minDurationTimerRef = useRef<number | null>(null)
   const errorTimerRef = useRef<number | null>(null)
   const mountTimeRef = useRef<number>(Date.now())
@@ -304,11 +304,11 @@ function ChessGame({
 
   // ResizeObserver to measure actual board dimensions
   useEffect(() => {
-    const boardColumn = boardColumnRef.current
-    if (!boardColumn) return
+    const boardWrapper = boardWrapperRef.current
+    if (!boardWrapper) return
 
     // Find the actual board frame element
-    const findBoardFrame = () => boardColumn.querySelector('.cx-board-frame') as HTMLElement | null
+    const findBoardFrame = () => boardWrapper.querySelector('.cx-board-frame') as HTMLElement | null
 
     const observeBoard = (boardFrame: HTMLElement) => {
       const observer = new ResizeObserver((entries) => {
@@ -682,7 +682,7 @@ function ChessGame({
 
 
       <div className="cx-game-layout">
-        <section className="cx-game-board-column" ref={boardColumnRef}>
+        <section className="cx-game-board-column">
           <GlassPlayerCard
             name={nameFor(topColor)}
             avatarGlyph={GLYPHS[topColor].p}
@@ -694,7 +694,9 @@ function ChessGame({
             clockActive={liveGame.turn() === topColor && !isOver}
           />
 
-      {showGameStartAnimation && boardDimensions && (
+
+          <div ref={boardWrapperRef} style={{ position: 'relative' }}>
+{showGameStartAnimation && boardDimensions && (
         <div
           className="cx-game-start-overlay"
           aria-hidden="true"
@@ -772,9 +774,8 @@ function ChessGame({
           <div className="cx-game-start-accent-line" />
         </div>
       )}
-
-          <ChessBoard
-            game={displayGame}
+            <ChessBoard
+              game={displayGame}
             orientation={orientation}
             selectedSquare={viewIndex === null ? selected : null}
             legalTargets={viewIndex === null ? legalTargets : []}
@@ -785,6 +786,7 @@ function ChessGame({
             onSquareClick={handleSquareClick}
             onDropMove={handleDrop}
           />
+          </div>
 
           <GlassPlayerCard
             name={nameFor(bottomColor)}
