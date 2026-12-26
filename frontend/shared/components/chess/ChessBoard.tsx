@@ -1,4 +1,5 @@
 import type { Chess, Color, Move, PieceSymbol } from 'chess.js'
+import { useRef } from 'react'
 import './ChessBoard.css'
 
 export type BoardTheme = 'classic' | 'midnight' | 'forest'
@@ -62,9 +63,6 @@ function ChessBoard({
   onSquareClick,
   onDropMove,
 }: Props) {
-  const { files, ranks } = displayOrder(orientation)
-  const board = game.board()
-
   const pieceAt = (square: string) => {
     for (const row of board) {
       for (const cell of row) {
@@ -79,9 +77,30 @@ function ChessBoard({
     legalTargets.map((m) => [m.to, m]),
   )
 
+  const gridRef = useRef<HTMLDivElement>(null)
+  const touchFromRef = useRef<string | null>(null)
+
+  const handleTouchStart = (square: string) => (e: React.TouchEvent) => {
+    if (!interactive) return
+    touchFromRef.current = square
+    onSquareClick(square)
+  }
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (!interactive || !touchFromRef.current) return
+    const touch = e.changedTouches[0]
+    const el = document.elementFromPoint(touch.clientX, touch.clientY)
+    const squareEl = el?.closest('[data-square]') as HTMLElement | null
+    const to = squareEl?.dataset.square
+    const from = touchFromRef.current
+    touchFromRef.current = null
+    if (to && to !== from) onDropMove(from, to)
+  }
+
+
   return (
     <div className="cx-board-frame glass-refract" data-board-theme={boardTheme}>
-      <div className="cx-board-grid" aria-label="Chessboard">
+      <div className="cx-board-grid" ref={gridRef} aria-label="Chessboard" onTouchEnd={handleTouchEnd}>
         {ranks.map((rank, rowIndex) =>
           files.map((file, colIndex) => {
             const square = `${file}${rank}`
@@ -148,6 +167,7 @@ function ChessBoard({
                       event.dataTransfer.effectAllowed = 'move'
                       onSquareClick(square)
                     }}
+                    onTouchStart={handleTouchStart(square)}
                   >
                     {GLYPHS[piece.color][piece.type]}
                   </span>
