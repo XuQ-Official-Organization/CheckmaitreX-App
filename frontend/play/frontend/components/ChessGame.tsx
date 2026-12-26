@@ -702,10 +702,7 @@ function ChessGame({
           aria-hidden="true"
           style={{
             position: 'absolute',
-            top: 0,
-            left: 0,
-            width: boardDimensions.width,
-            height: boardDimensions.height,
+            inset: 0,
             zIndex: 10,
           }}
         >
@@ -732,11 +729,6 @@ function ChessGame({
           {/* Chess board with radial reveal */}
           <div
             className="cx-game-start-board"
-            style={
-              boardDimensions
-                ? { width: boardDimensions.width, height: boardDimensions.height }
-                : undefined
-            }
           >
             <div className="cx-game-start-grid">
               {Array.from({ length: 64 }, (_, i) => (
