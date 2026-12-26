@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: center;
   min-height: 76px;
-  border-bottom: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border-bottom: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
 }
 
 .cx-friend-header h1 {
@@ -37,7 +37,7 @@
   transform: translateY(-50%);
   color: var(--cx-text, #f3f1eb);
   background: var(--cx-surface, #141417);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 12px;
   transition: .2s ease;
 }
@@ -123,7 +123,7 @@
   color: var(--cx-text, #f3f1eb);
   text-align: left;
   background: var(--cx-surface, #141417);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 14px;
   transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
@@ -227,7 +227,7 @@
   flex-shrink: 0;
   color: var(--cx-muted, #929198);
   background: var(--cx-surface-2, #1b1b20);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 9px;
 }
 
@@ -257,7 +257,7 @@
   padding: 0 13px;
   color: var(--cx-muted, #929198);
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 10px;
 }
 
@@ -289,7 +289,7 @@
   padding: 0 12px;
   color: var(--cx-text, #f3f1eb);
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 9px;
   outline: none;
   font-size: 12px;
@@ -333,7 +333,7 @@
   min-height: 53px;
   padding: 7px 8px 7px 13px;
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 10px;
 }
 
@@ -376,7 +376,7 @@
   color: var(--cx-text, #f3f1eb);
   text-align: left;
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 11px;
   transition: border-color .2s ease, background .2s ease;
 }
@@ -440,7 +440,7 @@
   margin-top: 2px;
   padding: 13px;
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 11px;
   animation: cx-friend-enter .16s ease-out;
 }
@@ -477,7 +477,7 @@
   padding: 8px;
   color: #c7c4bc;
   background: var(--cx-surface, #141417);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 8px;
   font-size: 11px;
   font-weight: 650;
@@ -521,7 +521,7 @@
 .cx-friend-rating-field {
   padding: 14px;
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 11px;
 }
 
@@ -718,7 +718,7 @@
   padding: 12px;
   color: var(--cx-muted, #929198);
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 9px;
   font-size: 11px;
 }
@@ -794,7 +794,7 @@
   padding: 0 10px;
   color: var(--cx-muted, #929198);
   background: var(--cx-surface, #141417);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 8px;
   font-size: 10px;
   transition: .2s ease;
@@ -855,7 +855,7 @@
 .cx-friend-list {
   overflow: hidden;
   background: var(--cx-surface, #141417);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 13px;
 }
 
@@ -865,7 +865,7 @@
   gap: 12px;
   min-height: 79px;
   padding: 12px 15px;
-  border-bottom: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border-bottom: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   transition: background .18s ease;
 }
 
@@ -984,7 +984,7 @@
 .cx-friend-challenge:disabled {
   color: #66656c;
   background: rgba(255,255,255,.025);
-  border-color: rgba(255,255,255,.055);
+  border-color: rgba(240, 212, 138, .055);
   cursor: not-allowed;
   opacity: .75;
 }

@@ -190,7 +190,7 @@
 
 .cx-puzzles-region-tab[class*="region-theme-"],
 .cx-play-puzzles-region-tab[class*="region-theme-"] {
-  border-color: rgba(255,255,255,.10);
+  border-color: rgba(240, 212, 138, .10);
   background-image:
     var(--region-pattern),
     linear-gradient(145deg, var(--region-glow), #151519 82%);
@@ -470,7 +470,7 @@
 .region-style-glass .cx-puzzles-area-card {
   backdrop-filter: blur(8px);
   background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
-  border-color: rgba(255,255,255,0.18);
+  border-color: rgba(240, 212, 138, 0.18);
 }
 
 .region-style-neon .cx-puzzles-area-card {

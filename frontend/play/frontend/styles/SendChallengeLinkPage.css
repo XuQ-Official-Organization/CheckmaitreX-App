@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   min-height: 76px;
-  border-bottom: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border-bottom: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
 }
 
 .cx-challenge-link-header h1 {
@@ -35,7 +35,7 @@
   transform: translateY(-50%);
   color: var(--cx-text, #f3f1eb);
   background: var(--cx-surface, #141417);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 12px;
 }
 
@@ -107,7 +107,7 @@
   margin-top: 14px;
   padding: 20px;
   background: var(--cx-surface, #141417);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 14px;
 }
 
@@ -172,7 +172,7 @@
   padding: 0 12px;
   color: var(--cx-gold, #d9b45b);
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.09));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .09));
   border-radius: 9px;
 }
 
@@ -211,7 +211,7 @@
   color: var(--cx-text, #f3f1eb);
   text-align: left;
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.08));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .08));
   border-radius: 11px;
   transition: border-color .2s ease, background .2s ease;
 }
@@ -299,7 +299,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 9px 0;
-  border-top: 1px solid rgba(255,255,255,.055);
+  border-top: 1px solid rgba(240, 212, 138, .055);
 }
 
 .cx-challenge-link-summary-row span {
@@ -356,7 +356,7 @@
   min-height: 43px;
   color: var(--cx-muted, #929198);
   background: var(--cx-surface, #141417);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.075));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .075));
   border-radius: 9px;
   font-size: 11px;
   font-weight: 700;
@@ -479,7 +479,7 @@
   padding: 0 12px;
   color: var(--cx-text, #f3f1eb);
   background: var(--cx-bg, #0b0b0d);
-  border: 1px solid var(--cx-border, rgba(255,255,255,.09));
+  border: 1px solid var(--cx-border, rgba(240, 212, 138, .09));
   border-radius: 9px;
   text-align: left;
   font-size: 12px;

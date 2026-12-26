@@ -15,7 +15,7 @@
 .cx-level-progress-top { display: flex; justify-content: space-between; gap: 10px; }
 .cx-level-progress-top div { display: flex; flex-direction: column; gap: 5px; }
 .cx-level-progress-top strong { font-size: 12px; }
-.cx-level-progress-track { height: 6px; overflow: hidden; margin: 13px 0; border-radius: 10px; background: rgba(255,255,255,.08); }
+.cx-level-progress-track { height: 6px; overflow: hidden; margin: 13px 0; border-radius: 10px; background: rgba(240, 212, 138, .08); }
 .cx-level-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--cx-gold); transition: width .2s ease; }
 .cx-level-puzzle-dots { display: grid; grid-template-columns: repeat(10,1fr); gap: 5px; }
 .cx-level-puzzle-dots span { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid var(--cx-border); border-radius: 7px; color: var(--cx-muted); font-size: 9px; }
