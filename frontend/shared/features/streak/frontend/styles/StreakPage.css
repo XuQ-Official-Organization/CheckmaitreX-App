@@ -119,7 +119,7 @@
   inset: 12px;
   border-radius: 50%;
   background: var(--badge-glow);
-  filter: blur(25px);
+  filter: blur(1px);
   animation: cx-streak-aura-pulse 3s ease-in-out infinite;
 }
 

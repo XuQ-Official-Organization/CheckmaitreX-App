@@ -10,7 +10,7 @@
   --account-gold: #d9b45b;
   --account-text: #f3f1eb;
   --account-muted: #929198;
-  --account-border: rgba(240, 212, 138, 0.075);
+  --account-border: rgba(179, 135, 36, 0.075);
   --account-red: #d66b68;
 
   width: 100%;
@@ -459,7 +459,7 @@
   place-items: center;
   padding: 20px;
   background: rgba(0, 0, 0, 0.76);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(1px);
 }
 
 .cmx-account-dialog {

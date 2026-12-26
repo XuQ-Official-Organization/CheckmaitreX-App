@@ -33,7 +33,7 @@
 
   --cx-text: #f3f1eb;
   --cx-muted: #929198;
-  --cx-border: rgba(240, 212, 138, 0.16);
+  --cx-border: rgba(179, 135, 36, 0.16);
 
   --cx-green: #55bd83;
   --cx-red: #e16d6d;
@@ -397,7 +397,7 @@ svg {
     border-right: 0;
 
     background: rgba(16, 16, 19, 0.98);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(1px);
   }
 
   .sidebar-brand,
@@ -642,7 +642,7 @@ svg {
 
     background: rgba(16, 16, 19, 0.98);
     border-top: 1px solid var(--cx-border);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(1px);
   }
 
   .mobile-nav-link {
@@ -826,7 +826,7 @@ body {
   border-radius: 16px;
   background: var(--cx-sidebar);
   border: 1px solid var(--cx-border);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(1px);
   animation: mobile-nav-expanded-in 0.2s ease;
 }
 

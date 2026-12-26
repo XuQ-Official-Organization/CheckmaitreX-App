@@ -26,7 +26,7 @@
   padding: 10px 24px;
   border-bottom: 1px solid var(--cx-border);
   background: rgba(14, 14, 17, 0.96);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(1px);
 }
 
 .cx-search-header h1 {

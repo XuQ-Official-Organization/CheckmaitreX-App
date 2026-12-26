@@ -11,7 +11,7 @@
   --watch-gold-light: #f0d48a;
   --watch-text: #f3f1eb;
   --watch-muted: #929198;
-  --watch-border: rgba(240, 212, 138, 0.075);
+  --watch-border: rgba(179, 135, 36, 0.075);
 
   width: 100%;
   min-height: 100vh;
@@ -178,7 +178,7 @@
 .cx-watch-featured-art::after {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(240, 212, 138, 0.04);
+  border: 1px solid rgba(179, 135, 36, 0.04);
   content: "";
   pointer-events: none;
 }
@@ -330,7 +330,7 @@
   place-items: center;
   width: 65px;
   height: 65px;
-  border: 1px solid rgba(240, 212, 138, 0.75);
+  border: 1px solid rgba(179, 135, 36, 0.75);
   border-radius: 50%;
   color: #17130d;
   background: var(--watch-gold);
@@ -621,7 +621,7 @@
   place-items: center;
   width: 43px;
   height: 43px;
-  border: 1px solid rgba(240, 212, 138, 0.65);
+  border: 1px solid rgba(179, 135, 36, 0.65);
   border-radius: 50%;
   color: #17130d;
   background: rgba(217, 180, 91, 0.93);
@@ -753,7 +753,7 @@
   justify-content: center;
   min-height: 260px;
   padding: 30px 20px;
-  border: 1px dashed rgba(240, 212, 138, 0.13);
+  border: 1px dashed rgba(179, 135, 36, 0.13);
   border-radius: 15px;
   text-align: center;
 }
@@ -926,7 +926,7 @@
   padding: 20px;
   overflow-y: auto;
   background: rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(1px);
 }
 
 .cx-watch-modal {
@@ -1303,8 +1303,8 @@
 
 @supports (backdrop-filter: blur(1px)) {
   .cx-watch-header {
-    backdrop-filter: blur(20px) saturate(1.45);
-    -webkit-backdrop-filter: blur(20px) saturate(1.45);
+    backdrop-filter: blur(1px) saturate(1.45);
+    -webkit-backdrop-filter: blur(1px) saturate(1.45);
   }
 }
 

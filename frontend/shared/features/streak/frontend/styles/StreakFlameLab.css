@@ -33,7 +33,7 @@
 
 .cx-flame-lab-back:hover {
   color: var(--cx-text);
-  border-color: rgba(240, 212, 138, 0.16);
+  border-color: rgba(179, 135, 36, 0.16);
 }
 
 .cx-flame-lab-header > div {
@@ -383,7 +383,7 @@
   display: grid;
   gap: 4px;
   padding: 11px 12px;
-  border: 1px solid rgba(240, 212, 138, 0.055);
+  border: 1px solid rgba(179, 135, 36, 0.055);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
 }

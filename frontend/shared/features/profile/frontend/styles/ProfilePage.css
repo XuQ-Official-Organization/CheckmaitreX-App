@@ -14,7 +14,7 @@
   padding: 8px 16px;
   border-bottom: 1px solid var(--cx-border);
   background: rgba(11, 11, 13, 0.96);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(1px);
 }
 
 .cx-profile-page-header h1 {
@@ -680,7 +680,7 @@
   place-items: center;
   padding: 20px;
   background: rgba(0, 0, 0, 0.76);
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(1px);
 }
 
 .cx-profile-qr-modal,
@@ -1079,8 +1079,8 @@
 
 @supports (backdrop-filter: blur(1px)) {
   .cx-profile-page-header {
-    backdrop-filter: blur(20px) saturate(1.45);
-    -webkit-backdrop-filter: blur(20px) saturate(1.45);
+    backdrop-filter: blur(1px) saturate(1.45);
+    -webkit-backdrop-filter: blur(1px) saturate(1.45);
   }
 }
 

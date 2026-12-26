@@ -429,7 +429,7 @@
   box-shadow:
     0 0 18px var(--badge-glow),
     inset 0 0 12px color-mix(in srgb, #ffffff 10%, transparent);
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(1px);
   animation: cx-shared-streak-count-breathe 2.4s ease-in-out infinite;
 }
 
