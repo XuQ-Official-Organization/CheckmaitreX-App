@@ -38,17 +38,18 @@ class ErrorBoundary extends Component<Props, State> {
 
     return (
       <main className="glass-panel" style={{ margin: '48px auto', maxWidth: 560, padding: 28 }}>
-        <h1 style={{ marginTop: 0 }}>Something went wrong</h1>
+        <h1 style={{ marginTop: 0 }}>An unexpected error occurred</h1>
         <p>
-          The application failed to start correctly. Your saved local games and
-          preferences are untouched. Reloading usually resolves this.
+          The application could not be initialized. Your saved local games and
+          preferences remain intact. Reloading the page typically resolves this
+          issue.
         </p>
         <p style={{ opacity: 0.75, wordBreak: 'break-word' }}>{this.state.message}</p>
         <GlassButton
           variant="primary"
           onClick={() => window.location.reload()}
         >
-          Reload application
+          Reload page
         </GlassButton>
       </main>
     )
