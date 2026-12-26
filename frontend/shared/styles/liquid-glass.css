@@ -46,10 +46,10 @@
   --board-check: #e11d2e;
 
   /* Legacy glass tokens (kept for existing pages). */
-  --glass-bg: rgba(24, 24, 29, 0.62);
-  --glass-bg-strong: rgba(22, 22, 27, 0.8);
-  --glass-bg-elevated: rgba(32, 32, 39, 0.74);
-  --glass-bg-soft: rgba(255, 255, 255, 0.045);
+  --glass-bg: rgba(24, 24, 29, 0.05);
+  --glass-bg-strong: rgba(22, 22, 27, 0.05);
+  --glass-bg-elevated: rgba(32, 32, 39, 0.05);
+  --glass-bg-soft: rgba(255, 255, 255, 0.05);
   --glass-border: rgba(179, 135, 36, 0.16);
   --glass-border-strong: rgba(179, 135, 36, 0.38);
   --glass-highlight: rgba(255, 255, 255, 0.09);
@@ -84,10 +84,10 @@
   --color-text-secondary: #34343c;
   --color-accent-active: rgba(146, 110, 38, 0.16);
 
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-bg-strong: rgba(255, 255, 255, 0.72);
-  --glass-bg-elevated: rgba(255, 255, 255, 0.66);
-  --glass-bg-soft: rgba(23, 23, 28, 0.045);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-strong: rgba(255, 255, 255, 0.05);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.05);
+  --glass-bg-soft: rgba(23, 23, 28, 0.05);
   --glass-border: rgba(166, 124, 30, 0.22);
   --glass-border-strong: rgba(166, 124, 30, 0.45);
   --glass-highlight: rgba(255, 255, 255, 0.65);
@@ -167,7 +167,7 @@
     var(--glass-edge-light),
     transparent 34%
   );
-  opacity: 0.55;
+  opacity: 0.05;
 }
 
 .glass-level-1 {
