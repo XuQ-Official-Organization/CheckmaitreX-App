@@ -164,6 +164,8 @@
   position: relative;
   width: 100%;
   max-width: 640px;
+  flex: 0 0 auto;
+  max-height: none;
   border-radius: 14px;
   overflow: hidden;
   box-shadow:

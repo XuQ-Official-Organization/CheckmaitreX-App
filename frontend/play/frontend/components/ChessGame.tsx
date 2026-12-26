@@ -701,11 +701,6 @@ function ChessGame({
         <div
           className="cx-game-start-overlay"
           aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            zIndex: 10,
-          }}
         >
           {/* Background radial glow layers */}
           <div className="cx-game-start-bg-glow" />
