@@ -2849,7 +2849,7 @@
   background: radial-gradient(circle at 0 0, rgba(217,180,91,.12), transparent 48%), var(--cx-surface);
 }
 .cx-home .cx-puzzle-board {
-  display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: 100%;
+  display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: min(100%, 180px);
   overflow: hidden; border-radius: 9px; border: 1px solid rgba(0,0,0,.18);
 }
 .cx-home .cx-puzzle-board span {
@@ -2904,7 +2904,7 @@
 .cx-home .cx-highlight-list p { margin: 4px 0 0; color: var(--cx-muted); font-size: 10px; line-height: 1.45; }
 @media (max-width: 640px) {
   .cx-home .cx-puzzle-day-card { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 14px; }
-  .cx-home .cx-puzzle-board { width: min(100%, 280px); margin-inline: auto; }
+  .cx-home .cx-puzzle-board { width: min(100%, 220px); margin-inline: auto; }
   .cx-home .cx-discovery-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .cx-home .cx-discovery-card { padding: 15px; }
 }
