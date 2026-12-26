@@ -729,6 +729,11 @@ function ChessGame({
           {/* Chess board with radial reveal */}
           <div
             className="cx-game-start-board"
+            style={
+              boardDimensions
+                ? { width: boardDimensions.width, height: boardDimensions.height }
+                : undefined
+            }
           >
             <div className="cx-game-start-grid">
               {Array.from({ length: 64 }, (_, i) => (
