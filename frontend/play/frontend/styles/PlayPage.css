@@ -1024,3 +1024,52 @@
   background: rgba(0, 0, 0, 0.58);
   cursor: pointer;
 }
+
+/* Settings card popups */
+.cx-play-setting-card.is-open {
+  border-color: rgba(217, 180, 91, 0.55);
+  background: var(--cx-surface-2);
+}
+.cx-play-setting-popup {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 170px;
+  max-width: 240px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  background: var(--cx-surface);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  animation: cx-setting-pop-in 0.14s ease;
+}
+.cx-play-setting-popup button {
+  border: 0;
+  background: transparent;
+  color: var(--cx-text);
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cx-play-setting-popup button.is-active {
+  color: var(--cx-gold);
+}
+.cx-play-setting-popup button:hover {
+  background: var(--cx-surface-2);
+}
+@keyframes cx-setting-pop-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cx-play-settings-grid {
+  position: relative;
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -33,6 +33,27 @@ function PlayPage() {
 
   // Panel system removed: settings are now inline on the game board (ChessGame.tsx)
   const [showExploreMore, setShowExploreMore] = useState(false)
+  const [openSetting, setOpenSetting] = useState<string | null>(null)
+  const [settings, setSettings] = useState({
+    timeControl: DEFAULT_TIME_CONTROL,
+    variant: DEFAULT_VARIANT,
+    gameMode: DEFAULT_MODE,
+    ratingFilter: '-0 / +500',
+  })
+
+  const TIME_OPTIONS = ['5 min', '10 min', '15 min', '30 min', '1 + 0', '3 + 2']
+  const VARIANT_OPTIONS = ['Standard', 'Chess960', 'Atomic', 'Horde']
+  const MODE_OPTIONS = ['Rated', 'Casual']
+  const RATING_OPTIONS = ['-0 / +500', '-0 / +250', '-100 / +500', '+500 / +1000']
+
+  useEffect(() => {
+    if (!openSetting) return
+    const close = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement)?.closest?.('.cx-play-setting-card')) setOpenSetting(null)
+    }
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [openSetting])
 
   const destinations = [
     {
@@ -92,9 +113,9 @@ function PlayPage() {
           <div className="cx-play-settings-grid">
             <button
               type="button"
-              className={`cx-play-setting-card`}
-              onClick={() => {}}
-              aria-expanded={false}
+              className={`cx-play-setting-card ${openSetting === 'timeControl' ? 'is-open' : ''}`}
+              onClick={() => setOpenSetting((v) => (v === 'timeControl' ? null : 'timeControl'))}
+              aria-expanded={openSetting === 'timeControl'}
             >
               <span className="cx-play-setting-icon">
                 <svg
@@ -114,17 +135,25 @@ function PlayPage() {
 
               <span className="cx-play-setting-copy">
                 <small>TIME CONTROL</small>
-                <strong>{DEFAULT_TIME_CONTROL}</strong>
+                <strong>{settings.timeControl}</strong>
               </span>
 
               <ChevronDown size={17} />
             </button>
 
+            {openSetting === 'timeControl' && (
+              <div className="cx-play-setting-popup" role="menu">
+                {TIME_OPTIONS.map((v) => (
+                  <button key={v} type="button" role="menuitem" className={settings.timeControl === v ? 'is-active' : ''} onClick={() => { setSettings((s) => ({ ...s, timeControl: v })); setOpenSetting(null) }}>{v}</button>
+                ))}
+              </div>
+            )}
+
             <button
               type="button"
-              className={`cx-play-setting-card`}
-              onClick={() => {}}
-              aria-expanded={false}
+              className={`cx-play-setting-card ${openSetting === 'variant' ? 'is-open' : ''}`}
+              onClick={() => setOpenSetting((v) => (v === 'variant' ? null : 'variant'))}
+              aria-expanded={openSetting === 'variant'}
             >
               <span className="cx-play-setting-icon">
                 <Crown size={21} />
@@ -132,17 +161,25 @@ function PlayPage() {
 
               <span className="cx-play-setting-copy">
                 <small>VARIANT</small>
-                <strong>{DEFAULT_VARIANT}</strong>
+                <strong>{settings.variant}</strong>
               </span>
 
               <ChevronDown size={17} />
             </button>
 
+            {openSetting === 'variant' && (
+              <div className="cx-play-setting-popup" role="menu">
+                {VARIANT_OPTIONS.map((v) => (
+                  <button key={v} type="button" role="menuitem" className={settings.variant === v ? 'is-active' : ''} onClick={() => { setSettings((s) => ({ ...s, variant: v })); setOpenSetting(null) }}>{v}</button>
+                ))}
+              </div>
+            )}
+
             <button
               type="button"
-              className={`cx-play-setting-card`}
-              onClick={() => {}}
-              aria-expanded={false}
+              className={`cx-play-setting-card ${openSetting === 'gameMode' ? 'is-open' : ''}`}
+              onClick={() => setOpenSetting((v) => (v === 'gameMode' ? null : 'gameMode'))}
+              aria-expanded={openSetting === 'gameMode'}
             >
               <span className="cx-play-setting-icon">
                 <Swords size={21} />
@@ -150,17 +187,25 @@ function PlayPage() {
 
               <span className="cx-play-setting-copy">
                 <small>GAME MODE</small>
-                <strong>{DEFAULT_MODE}</strong>
+                <strong>{settings.gameMode}</strong>
               </span>
 
               <ChevronDown size={17} />
             </button>
 
+            {openSetting === 'gameMode' && (
+              <div className="cx-play-setting-popup" role="menu">
+                {MODE_OPTIONS.map((v) => (
+                  <button key={v} type="button" role="menuitem" className={settings.gameMode === v ? 'is-active' : ''} onClick={() => { setSettings((s) => ({ ...s, gameMode: v })); setOpenSetting(null) }}>{v}</button>
+                ))}
+              </div>
+            )}
+
             <button
               type="button"
-              className={`cx-play-setting-card`}
-              onClick={() => {}}
-              aria-expanded={false}
+              className={`cx-play-setting-card ${openSetting === 'rating' ? 'is-open' : ''}`}
+              onClick={() => setOpenSetting((v) => (v === 'rating' ? null : 'rating'))}
+              aria-expanded={openSetting === 'rating'}
             >
               <span className="cx-play-setting-icon">
                 <SlidersHorizontal size={21} />
@@ -168,11 +213,19 @@ function PlayPage() {
 
               <span className="cx-play-setting-copy">
                 <small>RATING FILTER</small>
-                <strong>-0 / +500</strong>
+                <strong>{settings.ratingFilter}</strong>
               </span>
 
               <ChevronDown size={17} />
             </button>
+
+            {openSetting === 'rating' && (
+              <div className="cx-play-setting-popup" role="menu">
+                {RATING_OPTIONS.map((v) => (
+                  <button key={v} type="button" role="menuitem" className={settings.ratingFilter === v ? 'is-active' : ''} onClick={() => { setSettings((s) => ({ ...s, ratingFilter: v })); setOpenSetting(null) }}>{v}</button>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
