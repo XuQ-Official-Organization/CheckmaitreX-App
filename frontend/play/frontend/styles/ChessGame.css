@@ -72,8 +72,8 @@
 
 .cx-game-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 348px;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
 }
 
@@ -764,6 +764,53 @@
   height: 64px;
   font-size: 34px;
   padding: 0;
+}
+
+@media (min-width: 901px) {
+  .cx-game-board-column {
+    align-items: center;
+  }
+
+  .cx-game-board-column > .glass-player-card,
+  .cx-game-board-column > .cx-game-status,
+  .cx-game-board-column > .cx-game-message {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .cx-game-board-wrapper,
+  .cx-game-page .cx-board-frame {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .cx-game-side > div:last-child {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    align-items: start;
+    align-self: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cx-game-page {
+    max-width: 1400px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .cx-game-start-board {
+    max-width: 720px;
+  }
+
+  .cx-game-board-column > .glass-player-card,
+  .cx-game-board-column > .cx-game-status,
+  .cx-game-board-column > .cx-game-message,
+  .cx-game-board-wrapper,
+  .cx-game-page .cx-board-frame {
+    max-width: 720px;
+  }
 }
 
 @media (max-width: 900px) {

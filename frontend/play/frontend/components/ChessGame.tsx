@@ -696,7 +696,7 @@ function ChessGame({
           />
 
 
-          <div ref={boardWrapperRef} style={{ position: 'relative' }}>
+          <div ref={boardWrapperRef} className="cx-game-board-wrapper" style={{ position: 'relative' }}>
 {showGameStartAnimation && boardDimensions && (
         <div
           className="cx-game-start-overlay"
