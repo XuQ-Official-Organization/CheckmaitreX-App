@@ -129,7 +129,7 @@
 .cx-achievement-list .cx-profile-achievement-card.locked
 .cx-profile-achievement-card-icon {
   color: var(--cx-muted);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(240, 212, 138, 0.05);
 }
 
 .cx-achievement-list.preview {

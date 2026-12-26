@@ -279,7 +279,7 @@
   margin-top: 20px;
   overflow: hidden;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(240, 212, 138, 0.08);
 }
 
 .cx-streak-progress-fill {
@@ -349,7 +349,7 @@
   border: 1px solid var(--cx-border);
   border-radius: 50%;
   color: var(--cx-muted);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(240, 212, 138, 0.025);
 }
 
 .cx-streak-day-check.completed {

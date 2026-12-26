@@ -10,7 +10,7 @@
   --account-gold: #d9b45b;
   --account-text: #f3f1eb;
   --account-muted: #929198;
-  --account-border: rgba(255, 255, 255, 0.075);
+  --account-border: rgba(240, 212, 138, 0.075);
   --account-red: #d66b68;
 
   width: 100%;
@@ -53,7 +53,7 @@
   border: 1px solid var(--account-border);
   border-radius: 7px;
   color: var(--account-muted);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(240, 212, 138, 0.025);
   font: inherit;
   font-size: 11px;
   font-weight: 650;
@@ -326,7 +326,7 @@
   border: 1px solid var(--account-border);
   border-radius: 8px;
   color: var(--account-gold);
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(240, 212, 138, 0.025);
 }
 
 .cmx-account-action-copy {
@@ -401,7 +401,7 @@
   padding: 12px 15px;
   border-top: 1px solid var(--account-border);
   color: var(--account-muted);
-  background: rgba(255, 255, 255, 0.015);
+  background: rgba(240, 212, 138, 0.015);
   font-size: 9px;
   line-height: 1.6;
 }

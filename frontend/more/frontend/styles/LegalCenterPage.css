@@ -3,8 +3,8 @@
   --legal-gold: #c6a15b;
   --legal-text: #f4f0e8;
   --legal-muted: #a6a19a;
-  --legal-border: rgba(255, 255, 255, 0.09);
-  --legal-panel: rgba(255, 255, 255, 0.025);
+  --legal-border: rgba(240, 212, 138, 0.09);
+  --legal-panel: rgba(240, 212, 138, 0.025);
 
   width: 100%;
   min-height: 100%;
@@ -181,7 +181,7 @@
   text-align: left;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  border-bottom: 1px solid rgba(240, 212, 138, 0.055);
   cursor: pointer;
   transition:
     background 0.2s ease,
