@@ -834,7 +834,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
               </div>
             </>
           ) : (
-            <div className="cx-puzzle-copy" style={{ padding: 16 }}>
+            <div className="cx-puzzle-copy">
               <span className="cx-puzzle-kicker">DAILY CHESS DISCOVERY</span>
               <h3>{dailyDiscoveryTitle}</h3>
               <p>Today's featured chess content. Tap to explore the full presentation.</p>
