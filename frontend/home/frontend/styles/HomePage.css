@@ -1925,7 +1925,7 @@
   border: 1px solid rgba(217, 180, 91, 0.34);
   border-radius: 12px;
   color: var(--cx-gold-light);
-  background: linear-gradient(145deg, rgba(217, 180, 91, 0.13), rgba(240, 212, 138, 0.025));
+  background: linear-gradient(145deg, rgba(217, 180, 91, 0.13), rgba(255, 255, 255, 0.025));
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.15px;
@@ -2027,10 +2027,10 @@
   min-width: 0;
   min-height: 54px;
   padding: 10px;
-  border: 1px solid rgba(240, 212, 138, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 11px;
   color: var(--cx-text);
-  background: rgba(240, 212, 138, 0.035);
+  background: rgba(255, 255, 255, 0.035);
   font: inherit;
   font-size: 11px;
   font-weight: 650;
@@ -2054,9 +2054,9 @@
 .cx-home .cx-command-item:disabled:hover {
   cursor: not-allowed;
   opacity: 0.68;
-  border-color: rgba(240, 212, 138, 0.07);
+  border-color: rgba(255, 255, 255, 0.07);
   color: var(--cx-text);
-  background: rgba(240, 212, 138, 0.035);
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .cx-home .cx-command-item:hover {
@@ -2402,7 +2402,7 @@
   padding: 0;
   border: 0;
   border-radius: 99px;
-  background: rgba(240, 212, 138, 0.22);
+  background: rgba(255, 255, 255, 0.22);
   cursor: pointer;
   transition: width 180ms ease, background-color 180ms ease;
 }
@@ -2730,8 +2730,8 @@
 }
 
 .cx-home .cx-live-board-card.is-planned {
-  border-color: rgba(240, 212, 138, 0.09);
-  background: rgba(240, 212, 138, 0.025);
+  border-color: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .cx-home .cx-live-board-card.is-planned .cx-live-board-preview {
@@ -3219,7 +3219,7 @@
 .cx-home .cx-welcome-card {
   color: #f3f1eb;
   border-color: rgba(240, 212, 138, 0.3);
-  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(240, 212, 138, 0.16);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 /* The welcome card keeps a dark brand gradient in both themes,
