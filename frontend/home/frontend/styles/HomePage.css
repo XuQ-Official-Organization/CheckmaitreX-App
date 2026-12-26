@@ -2866,10 +2866,10 @@
 .cx-home .cx-discovery-action { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 9px; padding: 10px 13px; background: var(--cx-gold); color: #171717; font-size: 11px; font-weight: 800; cursor: pointer; }
 .cx-home .cx-discovery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .cx-home .cx-discovery-card {
-  min-width: 0; padding: 18px; border: 1px solid var(--cx-border); border-radius: 16px;
+  min-width: 0; padding: 12px 18px 18px; border: 1px solid var(--cx-border); border-radius: 16px;
   background: var(--cx-surface);
 }
-.cx-home .cx-discovery-card > .cx-section-heading { align-items: flex-start; margin-bottom: 13px; }
+.cx-home .cx-discovery-card > .cx-section-heading { align-items: flex-start; margin-top: 0; margin-bottom: 13px; }
 .cx-home .cx-discovery-card > .cx-section-heading > svg { flex: 0 0 auto; color: var(--cx-gold); margin-top: 5px; }
 .cx-home .cx-discovery-card .cx-section-heading h2 { font-size: 17px; }
 .cx-home .cx-event-list { display: grid; gap: 2px; }

@@ -347,29 +347,6 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
   useAutoVerticalScroll(rankingListRef, 0.5)
   useAutoVerticalScroll(highlightsListRef, 0.5)
 
-  useEffect(() => {
-    const elements = Array.from(document.querySelectorAll('.cx-discovery-card.cx-tournaments')) as HTMLElement[]
-    if (!elements.length) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const frames: number[] = []
-    elements.forEach((el) => {
-      let frame = 0
-      const tick = () => {
-        const max = el.scrollHeight - el.clientHeight
-        if (max > 1) {
-          if (el.scrollTop >= max - 1) el.scrollTop = 0
-          else el.scrollTop += 0.2
-        }
-        frame = requestAnimationFrame(tick)
-        frames.push(frame)
-      }
-      frame = requestAnimationFrame(tick)
-      frames.push(frame)
-    })
-
-    return () => frames.forEach((f) => cancelAnimationFrame(f))
-  }, [])
   useAutoHorizontalScroll(featureTrackRef, 0.6)
   useAutoHorizontalScroll(homeRatingTrackRef, 0.6, true)
   useAutoHorizontalScroll(homeFriendsTrackRef, 0.6, true)
