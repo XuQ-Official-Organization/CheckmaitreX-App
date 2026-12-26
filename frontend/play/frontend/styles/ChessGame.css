@@ -553,13 +553,17 @@
 }
 
 .cx-game-board-action-resign {
+  /* default: match the row; turns red only when pressed */
+}
+
+.cx-game-board-action-resign:active:not(:disabled) {
   color: rgba(225, 109, 109, 0.9);
-  border-color: rgba(225, 109, 109, 0.4);
+  border-color: rgba(225, 109, 109, 0.7);
+  background: rgba(225, 109, 109, 0.1);
 }
 
 .cx-game-board-action-resign:hover:not(:disabled) {
-  border-color: rgba(225, 109, 109, 0.7);
-  background: rgba(225, 109, 109, 0.1);
+  border-color: rgba(225, 109, 109, 0.4);
 }
 
 /* Board menu dropdown (3 lines menu) */
