@@ -1,48 +1,38 @@
-import { useEffect, useState } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
-import { LiquidGlass } from 'simple-liquid-glass'
-import { LiquidGlassInteractive } from 'simple-liquid-glass/interactive'
+import type { CSSProperties, HTMLAttributes, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import GlassSurface from './GlassSurface'
-import { currentGlassQuality } from './glassQuality'
 
+/**
+ * Custom Liquid Glass surface.
+ *
+ * Replaces the external `simple-liquid-glass` dependency with an in-house
+ * CSS glass layer (same DOM structure and prop surface), so the app no
+ * longer relies on a third-party glass implementation. All existing
+ * objects, positions, presets and accessibility props are preserved.
+ */
 export type LiquidGlassPreset = 'hero' | 'card' | 'nav' | 'modal'
 
-type Props = {
+const PRESET_LEVEL: Record<LiquidGlassPreset, 1 | 2 | 3 | 4> = {
+  hero: 2,
+  card: 2,
+  nav: 3,
+  modal: 4,
+}
+
+type Props = Omit<HTMLAttributes<HTMLDivElement>, 'onPointerDown' | 'onPointerMove' | 'onPointerUp' | 'onPointerCancel' | 'onPointerLeave'> & {
   preset?: LiquidGlassPreset
   interactive?: boolean
   className?: string
   style?: CSSProperties
   children?: ReactNode
-  /** Accessible label forwarded to the underlying surface element. */
   'aria-label'?: string
   role?: string
-  onPointerDown?: (event: React.PointerEvent<HTMLDivElement>) => void
-  onPointerMove?: (event: React.PointerEvent<HTMLDivElement>) => void
-  onPointerUp?: (event: React.PointerEvent<HTMLDivElement>) => void
-  onPointerCancel?: (event: React.PointerEvent<HTMLDivElement>) => void
-  onPointerLeave?: (event: React.PointerEvent<HTMLDivElement>) => void
+  onPointerDown?: (event: ReactPointerEvent<HTMLDivElement>) => void
+  onPointerMove?: (event: ReactPointerEvent<HTMLDivElement>) => void
+  onPointerUp?: (event: ReactPointerEvent<HTMLDivElement>) => void
+  onPointerCancel?: (event: ReactPointerEvent<HTMLDivElement>) => void
+  onPointerLeave?: (event: ReactPointerEvent<HTMLDivElement>) => void
 }
 
-const PRESETS: Record<
-  LiquidGlassPreset,
-  { radius: number; displacementScale: number; level: 2 | 3 | 4 }
-> = {
-  hero: { radius: 28, displacementScale: 84, level: 2 },
-  card: { radius: 24, displacementScale: 30, level: 2 },
-  nav: { radius: 26, displacementScale: 64, level: 3 },
-  modal: { radius: 24, displacementScale: 48, level: 4 },
-}
-
-/**
- * App-wide liquid glass surface powered by simple-liquid-glass (MIT,
- * Copyright (c) 2025 lucaperullo — see docs/liquid-glass/LICENSE_AUDIT.md).
- *
- * Rendering is forced to the SVG displacement path on mobile via
- * `mobileFallback="svg"`: real background refraction in Chromium/Android
- * without spawning WebGL contexts. On low-end devices (quality tier
- * `low`: Save-Data, reduced motion, ≤2 cores / ≤1 GiB) it falls back to
- * the plain CSS glass surface so no filter work is done at all.
- */
 function LiquidGlassSurface({
   preset = 'card',
   interactive = false,
@@ -56,71 +46,12 @@ function LiquidGlassSurface({
   onPointerUp,
   onPointerCancel,
   onPointerLeave,
+  ...rest
 }: Props) {
-  const [quality] = useState(() => currentGlassQuality())
-  const [isDark, setIsDark] = useState(
-    () =>
-      typeof document !== 'undefined' &&
-      document.documentElement.dataset.theme !== 'light',
-  )
-
-  useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.dataset.theme !== 'light')
-    })
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    })
-    return () => observer.disconnect()
-  }, [])
-
-  const spec = PRESETS[preset]
-
-  if (quality === 'low') {
-    return (
-      <GlassSurface
-        level={spec.level}
-        interactive={interactive}
-        className={className}
-        style={style}
-        aria-label={ariaLabel}
-        role={role}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerCancel}
-        onPointerLeave={onPointerLeave}
-      >
-        {children}
-      </GlassSurface>
-    )
-  }
-
-  const Component = interactive ? LiquidGlassInteractive : LiquidGlass
-  const extraProps = interactive
-    ? ({ elasticity: 0.25 } as const)
-    : ({} as const)
-
   return (
-    <Component
-      {...extraProps}
-      renderer="auto"
-      mobileFallback="svg"
-      backdropSelector=".app-shell"
-      refraction="lens"
-      displacementScale={spec.displacementScale}
-      radius={spec.radius}
-      aberrationIntensity={1.6}
-      saturation={150}
-      frost={0.12}
-      border={0.06}
-      borderColor="rgba(240, 212, 138, 0.5)"
-      glassColor={
-        isDark ? 'rgba(28, 28, 38, 0.42)' : 'rgba(255, 255, 255, 0.34)'
-      }
-      quality={quality === 'high' ? 'high' : 'standard'}
-      reveal="immediate"
+    <GlassSurface
+      level={PRESET_LEVEL[preset]}
+      interactive={interactive}
       className={className}
       style={style}
       aria-label={ariaLabel}
@@ -130,9 +61,10 @@ function LiquidGlassSurface({
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerCancel}
       onPointerLeave={onPointerLeave}
+      {...rest}
     >
       {children}
-    </Component>
+    </GlassSurface>
   )
 }
 
