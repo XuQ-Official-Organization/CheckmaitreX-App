@@ -1,0 +1,1 @@
+import{j as s}from"./index-BZOSiibe.js";function o({checked:e,onChange:a,label:l,disabled:t=!1}){return s.jsxs("label",{className:"glass-toggle",children:[s.jsx("input",{type:"checkbox",className:"glass-toggle-input",checked:e,disabled:t,onChange:n=>a(n.target.checked)}),s.jsx("span",{children:l})]})}export{o as G};
