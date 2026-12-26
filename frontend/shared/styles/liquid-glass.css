@@ -1335,3 +1335,105 @@
 .glass-tabs-item.is-active {
   color: var(--cx-gold, #d9b45b);
 }
+
+/* -------------------------
+   SKELETON LOADING (accurate per-section)
+------------------------- */
+.glass-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg-soft);
+  border-radius: var(--glass-radius-sm);
+  color: transparent;
+}
+.glass-skeleton-line {
+  display: block;
+  height: 0.85rem;
+  margin: 0.35rem 0;
+  border-radius: 0.35rem;
+  background: var(--glass-bg-strong);
+  animation: glass-skeleton-shimmer 1.4s ease infinite;
+}
+.glass-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+  animation: glass-skeleton-shimmer 1.6s ease infinite;
+}
+@keyframes glass-skeleton-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* Variant sizes */
+.glass-skeleton-text-short { width: 40%; height: 0.85rem; border-radius: 0.35rem; }
+.glass-skeleton-text-medium { width: 70%; height: 0.85rem; border-radius: 0.35rem; }
+.glass-skeleton-text-long { width: 100%; height: 0.85rem; border-radius: 0.35rem; }
+.glass-skeleton-text-short .glass-skeleton-line { width: 40%; }
+.glass-skeleton-text-medium .glass-skeleton-line { width: 70%; }
+.glass-skeleton-text-long .glass-skeleton-line { width: 100%; }
+
+.glass-skeleton-avatar,
+.glass-skeleton-avatar-md,
+.glass-skeleton-avatar-lg {
+  width: 32px; height: 32px; border-radius: 50%;
+}
+.glass-skeleton-avatar-md { width: 40px; height: 40px; }
+.glass-skeleton-avatar-lg { width: 48px; height: 48px; }
+
+.glass-skeleton-button { width: 160px; height: 36px; border-radius: 9px; }
+.glass-skeleton-button-lg { width: 220px; height: 44px; border-radius: 10px; }
+
+.glass-skeleton-card { width: 100%; height: 120px; border-radius: 16px; }
+.glass-skeleton-card-lg { width: 100%; height: 180px; border-radius: 16px; }
+
+.glass-skeleton-image { width: 100%; height: 200px; border-radius: 12px; }
+
+.glass-skeleton-divider { width: 60%; height: 1px; border-radius: 0.5px; background: var(--glass-border); }
+
+.glass-skeleton-rank-pill { width: 70px; height: 24px; border-radius: 12px; }
+
+/* Page-level skeleton layouts */
+.glass-skeleton-page {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+}
+.glass-skeleton-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 72px;
+}
+.glass-skeleton-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  margin-bottom: 14px;
+}
+.glass-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.glass-skeleton-card-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 150px;
+  padding: 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--cx-surface);
+}
+.glass-skeleton-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.glass-skeleton-list-item:last-child { border-bottom: none; }
