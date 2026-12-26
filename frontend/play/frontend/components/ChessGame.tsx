@@ -706,7 +706,7 @@ function ChessGame({
                     : id.startsWith('10') || id.startsWith('15')
                       ? 'Rapid'
                       : 'Classical'
-            return `${format} | ${id.replace('+', ' + ')}`
+            return id === 'none' ? format : `${format} | ${id.replace('+', ' + ')}`
           })()}
         </h1>
         <div className="cx-game-logo-spinner">
