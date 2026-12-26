@@ -864,9 +864,10 @@
     padding: 24px 16px 28px;
   }
 
-  /* Hide settings grid on mobile — settings are inline on the game board */
+  /* Keep settings grid visible on mobile (settings live on the board too) */
   .cx-play-settings-grid {
-    display: none;
+    display: grid;
+    grid-template-columns: 1fr;
   }
 
   .cx-play-setting-card {
