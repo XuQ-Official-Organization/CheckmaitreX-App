@@ -167,6 +167,7 @@ function ChessGame({
   })
   const [showCoordinates, setShowCoordinates] = useState(true)
   const [boardMenuOpen, setBoardMenuOpen] = useState(false)
+  const [resignArmed, setResignArmed] = useState(false)
   const [showGameOverModal, setShowGameOverModal] = useState(false)
   const [showGameStartAnimation, setShowGameStartAnimation] = useState(true)
   const [boardReady, setBoardReady] = useState(false)
@@ -264,6 +265,24 @@ function ChessGame({
     }
   }, [])
 
+  // Auto-disarm resign after 3s.
+  useEffect(() => {
+    if (!resignArmed) return
+    const t = window.setTimeout(() => setResignArmed(false), 3000)
+    return () => window.clearTimeout(t)
+  }, [resignArmed])
+
+  // Disarm resign on outside click.
+  useEffect(() => {
+    if (!resignArmed) return
+    const handler = (e: MouseEvent) => {
+      const btn = document.querySelector('.cx-game-board-action-resign')
+      if (btn && btn.contains(e.target as Node)) return
+      setResignArmed(false)
+    }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [resignArmed])
   // Close board menu when clicking outside.
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
@@ -1020,9 +1039,14 @@ function ChessGame({
             </button>
             <button
               type="button"
-              className="cx-game-board-action cx-game-board-action-resign"
+              className={`cx-game-board-action cx-game-board-action-resign${resignArmed ? ' is-armed' : ''}`}
               onClick={() => {
                 setBoardMenuOpen(false)
+                if (!resignArmed) {
+                  setResignArmed(true)
+                  return
+                }
+                setResignArmed(false)
                 setResignedBy(mode === 'computer' ? playerColor : liveGame.turn())
               }}
               aria-label="Resign"
