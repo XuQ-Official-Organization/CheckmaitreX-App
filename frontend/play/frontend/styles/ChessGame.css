@@ -55,6 +55,7 @@
   width: 36px;
   height: 36px;
   object-fit: contain;
+  mix-blend-mode: screen;
 }
 
 @keyframes cx-game-logo-spin {
