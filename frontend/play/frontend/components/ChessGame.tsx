@@ -313,9 +313,10 @@ function ChessGame({
     const observeBoard = (boardFrame: HTMLElement) => {
       const observer = new ResizeObserver((entries) => {
         for (const entry of entries) {
-          const { width, height } = entry.contentRect
-          if (width > 0 && height > 0) {
-            setBoardDimensions({ width, height })
+          // Use getBoundingClientRect to include padding/border
+          const rect = entry.target.getBoundingClientRect()
+          if (rect.width > 0 && rect.height > 0) {
+            setBoardDimensions({ width: rect.width, height: rect.height })
             setBoardReady(true)
           }
         }
