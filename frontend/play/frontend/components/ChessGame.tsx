@@ -792,90 +792,6 @@ function ChessGame({
             onSquareClick={handleSquareClick}
             onDropMove={handleDrop}
           />
-          </div>
-
-          <GlassPlayerCard
-            name={nameFor(bottomColor)}
-            avatarGlyph={GLYPHS[bottomColor].p}
-            capturedGlyphs={(bottomColor === 'w'
-              ? captured.byBlack
-              : captured.byWhite
-            ).map((p) => GLYPHS[bottomColor][p])}
-            materialEdge={
-              materialEdge < 0 ? `+${Math.abs(materialEdge).toFixed(1)}` : null
-            }
-            clockText={
-              control.id !== 'none' ? formatClock(clocks[bottomColor]) : null
-            }
-            clockActive={liveGame.turn() === bottomColor && !isOver}
-          />
-
-          <p className="cx-game-status glass-panel" role="status">
-            {statusText}
-            {mode === 'computer' && !isOver && liveGame.turn() !== playerColor
-              ? ' · computer is thinking…'
-              : ''}
-          </p>
-          <div className="cx-game-board-actions" ref={boardActionsRef}>
-            <button
-              type="button"
-              className={`cx-game-board-action ${boardMenuOpen ? 'active' : ''}`}
-              onClick={() => setBoardMenuOpen((v) => !v)}
-              aria-label="Menu"
-              aria-expanded={boardMenuOpen}
-            >
-              <Menu size={18} />
-            </button>
-            <button
-              type="button"
-              className="cx-game-board-action cx-game-board-action-resign"
-              onClick={() => {
-                setBoardMenuOpen(false)
-                setResignedBy(mode === 'computer' ? playerColor : liveGame.turn())
-              }}
-              aria-label="Resign"
-            >
-              <Flag size={18} />
-            </button>
-            <button
-              type="button"
-              className="cx-game-board-action cx-game-board-action-chat"
-              onClick={() => setBoardMenuOpen(false)}
-              aria-label="Chat"
-            >
-              {mode === 'computer' ? <Lightbulb size={18} /> : <MessageCircle size={18} />}
-            </button>
-            <button
-              type="button"
-              className="cx-game-board-action cx-game-board-action-nav"
-              onClick={() => {
-                setBoardMenuOpen(false)
-                setViewIndex((v) => {
-                  const current = v ?? snapshots.length - 1
-                  return Math.max(0, current - 1)
-                })
-              }}
-              aria-label="Previous position"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              className="cx-game-board-action cx-game-board-action-nav"
-              onClick={() => {
-                setBoardMenuOpen(false)
-                setViewIndex((v) => {
-                  if (v === null) return null
-                  const next = v + 1
-                  return next >= snapshots.length - 1 ? null : next
-                })
-              }}
-              disabled={viewIndex === null}
-              aria-label="Next position"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
 
           {boardMenuOpen && (
             <div className="cx-game-board-menu" ref={boardMenuRef}>
@@ -1061,6 +977,91 @@ function ChessGame({
               )}
             </div>
           )}
+          </div>
+
+          <GlassPlayerCard
+            name={nameFor(bottomColor)}
+            avatarGlyph={GLYPHS[bottomColor].p}
+            capturedGlyphs={(bottomColor === 'w'
+              ? captured.byBlack
+              : captured.byWhite
+            ).map((p) => GLYPHS[bottomColor][p])}
+            materialEdge={
+              materialEdge < 0 ? `+${Math.abs(materialEdge).toFixed(1)}` : null
+            }
+            clockText={
+              control.id !== 'none' ? formatClock(clocks[bottomColor]) : null
+            }
+            clockActive={liveGame.turn() === bottomColor && !isOver}
+          />
+
+          <p className="cx-game-status glass-panel" role="status">
+            {statusText}
+            {mode === 'computer' && !isOver && liveGame.turn() !== playerColor
+              ? ' · computer is thinking…'
+              : ''}
+          </p>
+          <div className="cx-game-board-actions" ref={boardActionsRef}>
+            <button
+              type="button"
+              className={`cx-game-board-action ${boardMenuOpen ? 'active' : ''}`}
+              onClick={() => setBoardMenuOpen((v) => !v)}
+              aria-label="Menu"
+              aria-expanded={boardMenuOpen}
+            >
+              <Menu size={18} />
+            </button>
+            <button
+              type="button"
+              className="cx-game-board-action cx-game-board-action-resign"
+              onClick={() => {
+                setBoardMenuOpen(false)
+                setResignedBy(mode === 'computer' ? playerColor : liveGame.turn())
+              }}
+              aria-label="Resign"
+            >
+              <Flag size={18} />
+            </button>
+            <button
+              type="button"
+              className="cx-game-board-action cx-game-board-action-chat"
+              onClick={() => setBoardMenuOpen(false)}
+              aria-label="Chat"
+            >
+              {mode === 'computer' ? <Lightbulb size={18} /> : <MessageCircle size={18} />}
+            </button>
+            <button
+              type="button"
+              className="cx-game-board-action cx-game-board-action-nav"
+              onClick={() => {
+                setBoardMenuOpen(false)
+                setViewIndex((v) => {
+                  const current = v ?? snapshots.length - 1
+                  return Math.max(0, current - 1)
+                })
+              }}
+              aria-label="Previous position"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              className="cx-game-board-action cx-game-board-action-nav"
+              onClick={() => {
+                setBoardMenuOpen(false)
+                setViewIndex((v) => {
+                  if (v === null) return null
+                  const next = v + 1
+                  return next >= snapshots.length - 1 ? null : next
+                })
+              }}
+              disabled={viewIndex === null}
+              aria-label="Next position"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+
           {message && (
             <p className="cx-game-message" role="alert">
               {message}
