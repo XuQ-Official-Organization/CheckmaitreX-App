@@ -82,28 +82,43 @@ function ChessBoard({
 
   const gridRef = useRef<HTMLDivElement>(null)
   const touchFromRef = useRef<string | null>(null)
+  const touchStartPosRef = useRef<{ x: number; y: number } | null>(null)
+  const didDragRef = useRef(false)
 
   const handleTouchStart = (square: string) => (_e: React.TouchEvent) => {
     if (!interactive) return
+    const t = _e.touches[0]
     touchFromRef.current = square
-    onSquareClick(square)
+    touchStartPosRef.current = { x: t.clientX, y: t.clientY }
+    didDragRef.current = false
   }
 
-  const handleTouchEnd = (_e: React.TouchEvent) => {
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!touchStartPosRef.current) return
+    const t = e.touches[0]
+    const dx = t.clientX - touchStartPosRef.current.x
+    const dy = t.clientY - touchStartPosRef.current.y
+    if (Math.hypot(dx, dy) > 8) didDragRef.current = true
+    e.preventDefault()
+  }
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
     if (!interactive || !touchFromRef.current) return
-    const touch = _e.changedTouches[0]
+    const from = touchFromRef.current
+    touchFromRef.current = null
+    touchStartPosRef.current = null
+    if (!didDragRef.current) return // tap: let click handle it
+    const touch = e.changedTouches[0]
     const el = document.elementFromPoint(touch.clientX, touch.clientY)
     const squareEl = el?.closest('[data-square]') as HTMLElement | null
     const to = squareEl?.dataset.square
-    const from = touchFromRef.current
-    touchFromRef.current = null
     if (to && to !== from) onDropMove(from, to)
   }
 
 
   return (
     <div className="cx-board-frame glass-refract" data-board-theme={boardTheme}>
-      <div className="cx-board-grid" ref={gridRef} aria-label="Chessboard" onTouchEnd={handleTouchEnd}>
+      <div className="cx-board-grid" ref={gridRef} aria-label="Chessboard" onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
         {ranks.map((rank, rowIndex) =>
           files.map((file, colIndex) => {
             const square = `${file}${rank}`
