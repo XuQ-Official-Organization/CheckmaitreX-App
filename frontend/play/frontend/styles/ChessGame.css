@@ -163,8 +163,8 @@
 .cx-game-start-board {
   position: relative;
   width: 100%;
+  height: 100%;
   max-width: 640px;
-  aspect-ratio: 1;
   border-radius: 14px;
   overflow: hidden;
   box-shadow:
