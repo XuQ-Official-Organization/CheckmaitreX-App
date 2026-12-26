@@ -164,10 +164,35 @@ function ChessGame({
   const [showGameStartAnimation, setShowGameStartAnimation] = useState(true)
   const [boardReady, setBoardReady] = useState(false)
   const [boardDimensions, setBoardDimensions] = useState<{ width: number; height: number } | null>(null)
+  const [startAnimationTick, setStartAnimationTick] = useState(0)
   const boardWrapperRef = useRef<HTMLDivElement>(null)
-  const minDurationTimerRef = useRef<number | null>(null)
-  const errorTimerRef = useRef<number | null>(null)
-  const mountTimeRef = useRef<number>(Date.now())
+  const startAnimationStartedAtRef = useRef<number>(Date.now())
+  const startAnimationTimerRef = useRef<number | null>(null)
+
+  const clearStartAnimationTimer = () => {
+    if (startAnimationTimerRef.current !== null) {
+      window.clearTimeout(startAnimationTimerRef.current)
+      startAnimationTimerRef.current = null
+    }
+  }
+
+  const playStartAnimation = () => {
+    clearStartAnimationTimer()
+    startAnimationStartedAtRef.current = Date.now()
+    setStartAnimationTick((v) => v + 1)
+    setShowGameStartAnimation(true)
+  }
+
+  const interruptStartAnimation = () => {
+    if (!showGameStartAnimation) return
+    const elapsed = Date.now() - startAnimationStartedAtRef.current
+    const remaining = Math.max(0, 700 - elapsed)
+    clearStartAnimationTimer()
+    startAnimationTimerRef.current = window.setTimeout(() => {
+      startAnimationTimerRef.current = null
+      setShowGameStartAnimation(false)
+    }, remaining)
+  }
   const [isLightTheme, setIsLightTheme] = useState(
     () =>
       typeof document !== 'undefined' &&
@@ -278,28 +303,27 @@ function ChessGame({
     }
   }, [isOver, result])
 
-  // Minimum animation duration (2.5s) + board readiness tracking
+  // Game-start animation timing: hide once the board is ready and the
+  // 2.5s minimum has elapsed; 8s hard fallback if the board never reports.
   useEffect(() => {
-    const MIN_DURATION = 2500
-    const ERROR_TIMEOUT = 8000
-
-    // Minimum duration timer
-    minDurationTimerRef.current = window.setTimeout(() => {
-      setBoardReady((prev) => {
-        // If board is already ready, hide animation
-        return prev
-      })
-    }, MIN_DURATION)
-
-    // Error fallback: never leave animation stuck
-    errorTimerRef.current = window.setTimeout(() => {
+    if (!boardReady || !showGameStartAnimation) return
+    const elapsed = Date.now() - startAnimationStartedAtRef.current
+    const remaining = Math.max(0, 2500 - elapsed)
+    const timer = window.setTimeout(() => {
       setShowGameStartAnimation(false)
-    }, ERROR_TIMEOUT)
+    }, remaining)
+    return () => window.clearTimeout(timer)
+  }, [boardReady, showGameStartAnimation, startAnimationTick])
 
-    return () => {
-      if (minDurationTimerRef.current) window.clearTimeout(minDurationTimerRef.current)
-      if (errorTimerRef.current) window.clearTimeout(errorTimerRef.current)
-    }
+  useEffect(() => {
+    if (!showGameStartAnimation) return
+    const timer = window.setTimeout(() => setShowGameStartAnimation(false), 8000)
+    return () => window.clearTimeout(timer)
+  }, [showGameStartAnimation, startAnimationTick])
+
+  // Clear a pending user-interaction dismiss on unmount.
+  useEffect(() => {
+    return () => clearStartAnimationTimer()
   }, [])
 
   // ResizeObserver to measure actual board dimensions
@@ -360,20 +384,6 @@ function ChessGame({
     }
   }, [])
 
-  // Hide animation when board is ready AND minimum duration (2.5s) has passed
-  useEffect(() => {
-    if (!boardReady || !showGameStartAnimation) return
-
-    const elapsed = Date.now() - mountTimeRef.current
-    const remaining = Math.max(0, 2500 - elapsed)
-
-    const timer = window.setTimeout(() => {
-      setShowGameStartAnimation(false)
-    }, remaining)
-
-    return () => window.clearTimeout(timer)
-  }, [boardReady, showGameStartAnimation])
-
   const displayGame = useMemo(
     () =>
       viewIndex === null ? liveGame : createGame(snapshots[viewIndex]),
@@ -427,6 +437,7 @@ function ChessGame({
       return
     }
     if (!canInteract) return
+    interruptStartAnimation()
 
     if (selected) {
       const targets = legalMovesFrom(liveGame, selected)
@@ -451,6 +462,7 @@ function ChessGame({
 
   function handleDrop(from: string, to: string) {
     if (!canInteract || pendingPromotion) return
+    interruptStartAnimation()
     if (requiresPromotion(liveGame, from, to)) {
       setPendingPromotion({ from, to })
       return
@@ -522,6 +534,7 @@ function ChessGame({
     setMessage('')
     savedResultRef.current = null
     resetClocks(timeControlId)
+    playStartAnimation()
     bump()
   }
 
