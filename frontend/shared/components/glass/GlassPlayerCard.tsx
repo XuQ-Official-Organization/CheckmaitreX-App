@@ -1,3 +1,5 @@
+import { useTilt } from './useTilt'
+
 type Props = {
   name: string
   avatarGlyph: string
@@ -9,6 +11,7 @@ type Props = {
   capturedLabel?: string
 }
 
+
 /** Player bar used above/below the chessboard (name, captures, clock). */
 function GlassPlayerCard({
   name,
@@ -19,8 +22,9 @@ function GlassPlayerCard({
   clockActive = false,
   capturedLabel = 'Pieces captured by this player',
 }: Props) {
+  const tiltRef = useTilt<HTMLDivElement>({ max: 6, speed: 0.15 })
   return (
-    <div className="glass-panel glass-player-card">
+    <div className="glass-panel glass-player-card glass-tilt" ref={tiltRef}>
       <span className="glass-player-avatar" aria-hidden="true">
         {avatarGlyph}
       </span>
