@@ -864,10 +864,10 @@
     padding: 24px 16px 28px;
   }
 
-  /* Keep settings grid visible on mobile (settings live on the board too) */
+  /* Keep the 4 settings cards visible and tappable on mobile, same as desktop */
   .cx-play-settings-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cx-play-setting-card {
