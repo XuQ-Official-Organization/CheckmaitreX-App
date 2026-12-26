@@ -277,21 +277,21 @@ function ChessGame({
   const liveStatus = getStatus(liveGame)
   const historyVerbose = liveGame.history({ verbose: true })
 
-  const result = resignedBy
-    ? {
-        value: resignedBy === 'w' ? '0-1' : '1-0',
-        reason: 'Resignation',
-      }
-    : timeoutLoser
-      ? {
-          value: timeoutLoser === 'w' ? '0-1' : '1-0',
-          reason: 'Timeout',
-        }
-      : acceptedDraw
-        ? { value: '1/2-1/2', reason: 'Draw agreed' }
-        : liveStatus.result
-          ? { value: liveStatus.result, reason: liveStatus.resultReason ?? '' }
-          : null
+  const result = useMemo(() => {
+    if (resignedBy) {
+      return { value: resignedBy === 'w' ? '0-1' : '1-0', reason: 'Resignation' }
+    }
+    if (timeoutLoser) {
+      return { value: timeoutLoser === 'w' ? '0-1' : '1-0', reason: 'Timeout' }
+    }
+    if (acceptedDraw) {
+      return { value: '1/2-1/2', reason: 'Draw agreed' }
+    }
+    if (liveStatus.result) {
+      return { value: liveStatus.result, reason: liveStatus.resultReason ?? '' }
+    }
+    return null
+  }, [resignedBy, timeoutLoser, acceptedDraw, liveStatus.result, liveStatus.resultReason])
   const isOver = result !== null
 
   // Show game-over modal when game ends.
