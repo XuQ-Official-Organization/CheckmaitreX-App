@@ -1076,7 +1076,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
 </div>
 
 <div className="cx-rating-track" ref={homeRatingTrackRef} role="region" aria-label="Chess ratings" tabIndex={0} style={{ scrollBehavior: 'auto' }}>
-            {[...ratings, ...ratings].map((rating, index) => (
+            {ratings.map((rating, index) => (
               <article className="cx-rating-card" key={`${rating.name}-${index}`}>
                 <div className="cx-rating-icon">
                   <RatingIcon name={rating.name} />
@@ -1199,7 +1199,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
             tabIndex={0}
             style={{ scrollBehavior: 'auto' }}
           >
-            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily', 'Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'].map((name, idx) => (
+            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'].map((name, idx) => (
               <article className="cx-live-board-card is-selectable" key={`${name}-${idx}`}>
                 <div className="cx-live-board-preview" aria-hidden="true">
                   <div className="cx-live-board-pattern">
