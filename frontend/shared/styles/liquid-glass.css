@@ -1277,7 +1277,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(240,212,138,0.07), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
   animation: glass-skeleton-shimmer 1.6s ease infinite;
 }
 @keyframes glass-skeleton-shimmer {
