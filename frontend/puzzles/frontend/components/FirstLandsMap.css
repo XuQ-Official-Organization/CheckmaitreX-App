@@ -189,7 +189,7 @@
   opacity: .35;
   background-image:
     radial-gradient(circle, rgba(190,207,151,.23) 1px, transparent 1.5px),
-    linear-gradient(135deg, transparent 48%, rgba(255,255,255,.025) 49%, transparent 51%);
+    linear-gradient(135deg, transparent 48%, rgba(240,212,138,.025) 49%, transparent 51%);
   background-size: 28px 28px, 90px 90px;
   pointer-events: none;
 }
@@ -255,7 +255,7 @@
   min-height: 570px;
   padding: 14px 13px 15px;
   overflow: hidden;
-  border-right: 1px solid rgba(255,255,255,.09);
+  border-right: 1px solid rgba(240,212,138,.09);
   background:
     radial-gradient(ellipse at 50% 45%, rgba(115,159,93,.13), transparent 65%),
     linear-gradient(180deg, rgba(28,53,34,.9), rgba(17,29,21,.94));
@@ -270,7 +270,7 @@
   position: absolute;
   z-index: -1;
   inset: 105px 12px 65px;
-  border: 1px solid rgba(255,255,255,.045);
+  border: 1px solid rgba(240,212,138,.045);
   border-radius: 45%;
   content: "";
   transform: rotate(-9deg);
@@ -383,7 +383,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(255,255,255,.15);
+  border: 1px solid rgba(240,212,138,.15);
   border-radius: 50%;
   color: var(--fl-accent);
   background: rgba(0,0,0,.2);
@@ -409,7 +409,7 @@
   gap: 8px;
   padding: 7px;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.12);
+  border: 1px solid rgba(240,212,138,.12);
   border-radius: 11px;
   color: var(--fl-text);
   text-align: left;
@@ -462,10 +462,10 @@
   display: block;
   height: 142px;
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.07);
+  border: 1px solid rgba(240,212,138,.07);
   border-radius: 8px;
   background:
-    radial-gradient(ellipse at 50% 70%, rgba(255,255,255,.12), transparent 65%),
+    radial-gradient(ellipse at 50% 70%, rgba(240,212,138,.12), transparent 65%),
     linear-gradient(145deg, #36583b, #192b20);
   perspective: 500px;
   isolation: isolate;
@@ -510,9 +510,9 @@
   inset: 0;
   border: 1px solid rgba(225,239,194,.35);
   background:
-    linear-gradient(135deg, rgba(255,255,255,.12), transparent 48%),
+    linear-gradient(135deg, rgba(240,212,138,.12), transparent 48%),
     var(--scene-ground);
-  box-shadow: inset 0 0 0 5px rgba(255,255,255,.035);
+  box-shadow: inset 0 0 0 5px rgba(240,212,138,.035);
 }
 
 .cx-fl-terrain .terrain-left {
@@ -563,7 +563,7 @@
   height: 110%;
   opacity: 0;
   background:
-    repeating-linear-gradient(165deg, transparent 0 8px, rgba(255,255,255,.16) 9px 10px),
+    repeating-linear-gradient(165deg, transparent 0 8px, rgba(240,212,138,.16) 9px 10px),
     linear-gradient(180deg, #65b3c0, var(--scene-water));
   transform: rotate(22deg);
 }
@@ -604,7 +604,7 @@
   bottom: 0;
   left: 0;
   height: 29px;
-  border: 1px solid rgba(255,255,255,.2);
+  border: 1px solid rgba(240,212,138,.2);
   background: var(--scene-front);
   transform: skewY(-8deg);
 }
@@ -624,7 +624,7 @@
   left: -2px;
   width: 50px;
   height: 24px;
-  border: 1px solid rgba(255,255,255,.18);
+  border: 1px solid rgba(240,212,138,.18);
   background: var(--scene-roof);
   clip-path: polygon(50% 0, 100% 40%, 50% 100%, 0 40%);
 }
@@ -673,7 +673,7 @@
   left: 2px;
   width: 13px;
   height: 39px;
-  border: 1px solid rgba(255,255,255,.15);
+  border: 1px solid rgba(240,212,138,.15);
   background: linear-gradient(90deg, #a18d6c, #d1b68b 55%, #78644a);
 }
 
@@ -730,7 +730,7 @@
   left: 1px;
   width: 19px;
   height: 23px;
-  border: 1px solid rgba(255,255,255,.12);
+  border: 1px solid rgba(240,212,138,.12);
   border-radius: 45% 45% 35% 35%;
   background: linear-gradient(135deg, #8fbd70, #315b35 75%);
   box-shadow: 2px 4px 5px rgba(0,0,0,.28);
@@ -762,7 +762,7 @@
   z-index: 7;
   right: 7px;
   bottom: 6px;
-  color: rgba(255,255,255,.8);
+  color: rgba(240,212,138,.8);
   font-size: 7px;
   font-weight: 900;
   letter-spacing: .7px;
@@ -917,7 +917,7 @@
 .cx-fl-area-levels {
   display: block;
   padding-top: 6px;
-  border-top: 1px solid rgba(255,255,255,.08);
+  border-top: 1px solid rgba(240,212,138,.08);
   color: #9ca398;
   font-size: 7px;
   font-weight: 850;
@@ -1050,7 +1050,7 @@
   gap: 8px;
   margin-top: 12px;
   padding: 10px 2px 0;
-  border-top: 1px solid rgba(255,255,255,.08);
+  border-top: 1px solid rgba(240,212,138,.08);
   color: #858b81;
   font-size: 7px;
   font-weight: 850;

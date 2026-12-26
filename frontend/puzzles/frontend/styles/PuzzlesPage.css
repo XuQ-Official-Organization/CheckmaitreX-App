@@ -152,7 +152,7 @@
   height: 5px;
   overflow: hidden;
   border-radius: 10px;
-  background: rgba(255,255,255,.08);
+  background: rgba(240,212,138,.08);
   margin: 10px 0 7px;
 }
 
@@ -223,7 +223,7 @@
 .cx-puzzles-area-card.endgame { background: radial-gradient(circle at 100% 0%, rgba(151,112,185,.2), transparent 60%), #191520; }
 .cx-puzzles-area-card-top, .cx-puzzles-area-progress, .cx-puzzles-area-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .cx-puzzles-area-card-top { margin-bottom: 13px; }
-.cx-puzzles-area-symbol { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid rgba(255,255,255,.13); border-radius: 11px; font-size: 23px; }
+.cx-puzzles-area-symbol { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid rgba(240,212,138,.13); border-radius: 11px; font-size: 23px; }
 .opening .cx-puzzles-area-symbol { color: #8fc7a2; }
 .tactics .cx-puzzles-area-symbol { color: #e2bd67; }
 .middlegame .cx-puzzles-area-symbol { color: #8eb5e7; }
@@ -232,7 +232,7 @@
 .cx-puzzles-area-card h3 { margin: 0 0 5px; font-size: 14px; font-weight: 850; }
 .cx-puzzles-area-card > p { min-height: 24px; margin: 0 0 15px; color: var(--cx-muted); font-size: 8px; font-weight: 750; letter-spacing: .5px; line-height: 1.4; }
 .cx-puzzles-area-progress { margin-bottom: 7px; color: var(--cx-muted); font-size: 9px; }
-.cx-puzzles-area-track { height: 5px; overflow: hidden; border-radius: 10px; background: rgba(255,255,255,.09); }
+.cx-puzzles-area-track { height: 5px; overflow: hidden; border-radius: 10px; background: rgba(240,212,138,.09); }
 .cx-puzzles-area-track span { display: block; height: 100%; border-radius: inherit; background: var(--cx-gold); }
 .cx-puzzles-area-bottom { margin-top: 12px; color: var(--cx-gold); font-size: 9px; font-weight: 800; }
 
@@ -249,7 +249,7 @@
 .cx-area-title span, .cx-level-map-heading span { color: var(--cx-gold); font-size: 8px; font-weight: 850; letter-spacing: 1px; }
 .cx-area-title h2 { margin: 7px 0; font-size: 21px; }
 .cx-area-title p { max-width: 460px; margin: 0; color: var(--cx-muted); font-size: 10px; line-height: 1.6; }
-.cx-area-emblem { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border: 1px solid var(--cx-border); border-radius: 14px; color: var(--cx-gold); background: rgba(255,255,255,.04); font-size: 28px; }
+.cx-area-emblem { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border: 1px solid var(--cx-border); border-radius: 14px; color: var(--cx-gold); background: rgba(240,212,138,.04); font-size: 28px; }
 .cx-area-progress-summary { display: flex; justify-content: space-between; gap: 10px; padding: 15px 0 9px; margin-top: 17px; border-top: 1px solid var(--cx-border); }
 .cx-area-progress-summary div { display: flex; flex-direction: column; gap: 5px; }
 .cx-area-progress-summary span { color: var(--cx-muted); font-size: 8px; font-weight: 800; letter-spacing: .7px; }
@@ -270,7 +270,7 @@
 .cx-level-node:nth-of-type(even) { transform: translateY(8px); }
 .cx-level-node.available { border-color: var(--cx-gold); background: rgba(217,180,91,.08); }
 .cx-level-node.locked { opacity: .58; }
-.cx-level-node-circle { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; color: var(--cx-muted); background: #202025; font-size: 12px; font-weight: 900; }
+.cx-level-node-circle { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border: 1px solid rgba(240,212,138,.15); border-radius: 50%; color: var(--cx-muted); background: #202025; font-size: 12px; font-weight: 900; }
 .cx-level-node.available .cx-level-node-circle { border-color: var(--cx-gold); color: #17130d; background: var(--cx-gold); }
 .cx-level-node-name { min-width: 0; overflow: hidden; font-size: 10px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
 .cx-level-node small { display: none; }
