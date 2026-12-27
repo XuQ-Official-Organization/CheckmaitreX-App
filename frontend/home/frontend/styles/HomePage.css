@@ -2831,8 +2831,8 @@
 }
 .cx-home .cx-puzzle-day-card {
   display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 24px; align-items: center;
-  padding: clamp(20px, 2.4vw, 27px); border: 1px solid var(--cx-border); border-radius: 17px;
-  background: var(--cx-surface); width: clamp(310px, 42vw, 490px); height: 300px; min-height: 300px; overflow: hidden;
+  padding: clamp(20px, 3vw, 32px); border: 1px solid var(--cx-border); border-radius: 18px;
+  background: var(--cx-surface);
 }
 .cx-home .cx-puzzle-board {
   display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: 100%;
@@ -2852,7 +2852,7 @@
 .cx-home .cx-discovery-action { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 9px; padding: 10px 13px; background: var(--cx-gold); color: #171717; font-size: 11px; font-weight: 800; cursor: pointer; }
 .cx-home .cx-discovery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .cx-home .cx-discovery-card {
-  min-width: 0; padding: 18px; border: 1px solid var(--cx-border); border-radius: 16px;
+  min-width: 0; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--cx-border); border-radius: 18px;
   background: var(--cx-surface);
 }
 .cx-home .cx-discovery-card > .cx-section-heading { align-items: flex-start; margin-bottom: 13px; }
