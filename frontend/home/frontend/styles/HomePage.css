@@ -2832,7 +2832,7 @@
 .cx-home .cx-puzzle-day-card {
   display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 24px; align-items: center;
   padding: 18px; border: 1px solid var(--cx-border); border-radius: 16px;
-  background: var(--cx-surface); min-height: 300px;
+  background: var(--cx-surface);
 }
 .cx-home .cx-puzzle-board {
   display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: 100%;
