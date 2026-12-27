@@ -2104,6 +2104,7 @@ export function ProfileRatingsPage() {
 const standardFormats = ['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily']
 
 const variantFormats = [
+  { name: 'Standard', description: 'Traditional chess with the usual starting position and rules.' },
   { name: 'Chess960', description: 'A randomized starting position for a different opening challenge.' },
   { name: 'King of the Hill', description: 'Win by bringing your king to one of the four center squares.' },
   { name: 'Three-Check', description: 'The first player to give three checks wins.' },
@@ -2112,6 +2113,7 @@ const variantFormats = [
   { name: 'Atomic', description: 'Captures create explosions that affect nearby pieces.' },
   { name: 'Horde', description: 'One side starts with a large army of pawns.' },
   { name: 'Racing Kings', description: 'Race your king to the opposite side of the board.' },
+  { name: 'Bughouse', description: 'Two-board team variant where captured pieces are passed to your partner.' },
 ]
 
 const selectedVariant = variantFormats.find(
