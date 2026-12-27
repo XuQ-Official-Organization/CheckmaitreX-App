@@ -704,8 +704,7 @@ function RatingIcon({ name }: { name: string }) {
             <h2 id="cx-discovery-title">Chess Discovery</h2>
           </div>
         </div>
-        <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
-          <section className="cx-discovery-card cx-tournaments" aria-labelledby="cx-tournaments-title">
+          <section className="cx-discovery-card cx-tournaments cx-tournaments-feature" aria-labelledby="cx-tournaments-title">
           <div className="cx-section-heading">
             <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id="cx-tournaments-title">Upcoming Tournaments</h2></div>
             <Trophy size={21} />
@@ -717,7 +716,7 @@ function RatingIcon({ name }: { name: string }) {
           </div>
           <p className="cx-discovery-footnote">Illustrative entries only. Official event data is not connected.</p>
         </section>
-
+        <div className="cx-discovery-grid" role="region" aria-label="Live Chess Rankings, Chess Calendar, and Featured Chess Highlights." tabIndex={0}>
         <section className="cx-discovery-card cx-chess-calendar" aria-labelledby="cx-calendar-title">
           <div className="cx-section-heading">
             <div><span className="cx-overline">Tournament Schedule</span><h2 id="cx-calendar-title">Upcoming Chess Events</h2></div>
