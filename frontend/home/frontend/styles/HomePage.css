@@ -2267,7 +2267,7 @@
   padding: clamp(19px, 2.4vw, 27px);
 }
 
-.cx-home .cx-corner-card { display:flex;flex:0 0 clamp(310px,42vw,490px);flex-direction:column;justify-content:space-between;gap:20px;min-width:0;height:252px;min-height:252px;max-height:252px;padding:25px 27px;overflow:hidden;border:1px solid rgba(179,135,36,.22);border-radius:24px;background:radial-gradient(circle at 100% 0%,rgba(179,135,36,.12),transparent 42%),linear-gradient(145deg,#1b1a19,#111115 75%);box-shadow:0 8px 24px #00000029;scroll-snap-align:start }
+.cx-home .cx-corner-card { display:flex;flex:0 0 clamp(310px,42vw,490px);flex-direction:column;justify-content:space-between;gap:20px;min-width:0;height:252px;min-height:252px;max-height:252px;padding:25px 27px;overflow:visible;border:1px solid rgba(179,135,36,.22);border-radius:24px;background:radial-gradient(circle at 100% 0%,rgba(179,135,36,.12),transparent 42%),linear-gradient(145deg,#1b1a19,#111115 75%);box-shadow:0 8px 24px #00000029;scroll-snap-align:start }
 
 .cx-home .cx-corner-card-top {
   display: flex;
