@@ -3178,3 +3178,63 @@
     transition: none;
   }
 }
+
+
+/* CHESS DISCOVERY — three-card row; tournaments remain a separate card. */
+.cx-home .cx-tournaments-feature {
+  width: min(100%, 430px);
+  margin-bottom: 16px;
+}
+.cx-home .cx-discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  overflow: visible;
+  padding: 2px 2px 14px;
+  scroll-snap-type: none;
+}
+.cx-home .cx-discovery-grid > .cx-discovery-card {
+  flex: initial;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  scroll-snap-align: none;
+}
+@media (max-width: 900px) {
+  .cx-home .cx-discovery-grid {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 13px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+  }
+  .cx-home .cx-discovery-grid > .cx-discovery-card {
+    flex: 0 0 min(42%, 360px);
+    width: min(42%, 360px);
+    max-width: calc(100% - 4px);
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 640px) {
+  .cx-home .cx-tournaments-feature {
+    width: 100%;
+  }
+  .cx-home .cx-discovery-grid {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+  .cx-home .cx-discovery-grid > .cx-discovery-card {
+    flex-basis: min(86%, 360px);
+    width: min(86%, 360px);
+    padding: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .cx-home .cx-discovery-grid > .cx-discovery-card {
+    flex-basis: calc(100% - 8px);
+    width: calc(100% - 8px);
+  }
+}
