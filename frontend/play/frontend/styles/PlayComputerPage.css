@@ -539,19 +539,36 @@
   }
 
   .cx-computer-bot-row {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 2px 2px 9px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: #51452c transparent;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    overflow-x: visible;
+    padding: 2px;
+    scroll-snap-type: none;
   }
 
   .cx-computer-bot-card {
-    flex: 0 0 76px;
-    width: 76px;
-    scroll-snap-align: start;
+    flex: none;
+    width: 100%;
+    scroll-snap-align: none;
+    min-height: 80px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--cx-border);
+    background: var(--cx-surface);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .cx-computer-bot-card:hover,
+  .cx-computer-bot-card:active {
+    border-color: var(--cx-gold);
+    box-shadow: 0 0 0 1px var(--cx-gold), 0 4px 12px rgba(217,180,91,0.15);
+  }
+
+  .cx-computer-bot-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
   }
 
   .cx-computer-bot-avatar {
