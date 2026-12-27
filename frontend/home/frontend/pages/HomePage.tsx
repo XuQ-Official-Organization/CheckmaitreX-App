@@ -654,8 +654,15 @@ function RatingIcon({ name }: { name: string }) {
         </div>
       </section>
 
-      <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
-        <section className="cx-discovery-card cx-tournaments" aria-labelledby="cx-tournaments-title">
+      <div className="cx-discovery-grid-row">
+        <div className="cx-section-heading">
+          <div>
+            <span className="cx-overline">More to Explore</span>
+            <h2 id="cx-discovery-title">Chess Discovery</h2>
+          </div>
+        </div>
+        <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
+          <section className="cx-discovery-card cx-tournaments" aria-labelledby="cx-tournaments-title">
           <div className="cx-section-heading">
             <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id="cx-tournaments-title">Upcoming Tournaments</h2></div>
             <Trophy size={21} />
@@ -702,6 +709,7 @@ function RatingIcon({ name }: { name: string }) {
           </div>
           <p className="cx-discovery-footnote">Editorial preview cards · no video or external highlight feed.</p>
         </section>
+      </div>
       </div>
     </section>
 
