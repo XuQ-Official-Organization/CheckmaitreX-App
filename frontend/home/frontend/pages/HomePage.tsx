@@ -705,7 +705,7 @@ function RatingIcon({ name }: { name: string }) {
           </div>
         </div>
           <section className="cx-discovery-card cx-tournaments cx-tournaments-feature" aria-labelledby="cx-tournaments-title">
-          <div className="cx-section-heading">
+          <div className="cx-section-heading cx-tournaments-fixed-header">
             <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id="cx-tournaments-title">Upcoming Tournaments</h2></div>
             <Trophy size={21} />
           </div>
