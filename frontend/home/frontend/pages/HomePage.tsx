@@ -670,7 +670,7 @@ function RatingIcon({ name }: { name: string }) {
 
         <section className="cx-discovery-card cx-chess-calendar" aria-labelledby="cx-calendar-title">
           <div className="cx-section-heading">
-            <div><span className="cx-overline">EVENT SCHEDULE</span><h2 id="cx-calendar-title">Chess Calendar</h2></div>
+            <div><span className="cx-overline">Tournament Schedule</span><h2 id="cx-calendar-title">Upcoming Chess Events</h2></div>
             <CalendarDays size={21} />
           </div>
           <div className="cx-calendar-month"><strong>December 2026</strong><span>EVENT OVERVIEW</span></div>
@@ -692,7 +692,7 @@ function RatingIcon({ name }: { name: string }) {
 
         <section className="cx-discovery-card cx-highlights" aria-labelledby="cx-highlights-title">
           <div className="cx-section-heading">
-            <div><span className="cx-overline">GAME ANALYSIS & MOMENTS</span><h2 id="cx-highlights-title">Recent Chess Highlights</h2></div>
+            <div><span className="cx-overline">Game Moments & Analysis</span><h2 id="cx-highlights-title">Featured Chess Highlights</h2></div>
             <Sparkles size={21} />
           </div>
           <div className="cx-highlight-list">
