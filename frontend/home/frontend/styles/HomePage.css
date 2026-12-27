@@ -2856,6 +2856,7 @@
   background: var(--cx-surface);
 }
 .cx-home .cx-discovery-card > .cx-section-heading { align-items: flex-start; margin-bottom: 13px; }
+.cx-home .cx-discovery-card.cx-tournaments > .cx-section-heading.cx-tournaments-fixed-header { position: sticky; top: 0; z-index: 2; background: var(--cx-surface); padding-bottom: 6px; margin: 0; }
 .cx-home .cx-discovery-card > .cx-section-heading > svg { flex: 0 0 auto; color: var(--cx-gold); margin-top: 5px; }
 .cx-home .cx-discovery-card .cx-section-heading h2 { font-size: 17px; }
 .cx-home .cx-event-list { display: grid; gap: 2px; }
