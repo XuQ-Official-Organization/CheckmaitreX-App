@@ -241,6 +241,9 @@ function RatingIcon({ name }: { name: string }) {
   const newsTrackRef = useRef<HTMLDivElement>(null)
   const newsAutoScrollPauseUntilRef = useRef(0)
   const chessCornerTrackRef = useRef<HTMLDivElement>(null)
+  const liveShowcaseTrackRef = useRef<HTMLDivElement>(null)
+  const liveShowcaseAutoScrollPauseUntilRef = useRef(0)
+  const [liveShowcaseIndex, setLiveShowcaseIndex] = useState(0)
   const autoScrollPauseUntilRef = useRef(0)
   const [featureIndex, setFeatureIndex] = useState(0)
   const [newsIndex, setNewsIndex] = useState(0)
@@ -320,6 +323,46 @@ function RatingIcon({ name }: { name: string }) {
 
     return () => window.clearInterval(interval)
   }, [])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      const track = liveShowcaseTrackRef.current
+      if (
+        !track ||
+        document.visibilityState !== 'visible' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        Date.now() < liveShowcaseAutoScrollPauseUntilRef.current
+      ) return
+
+      const cards = Array.from(track.children) as HTMLElement[]
+      if (cards.length < 2) return
+
+      let activeIndex = 0
+      let nearestDistance = Number.POSITIVE_INFINITY
+
+      cards.forEach((card, index) => {
+        const distance = Math.abs(
+          card.offsetLeft - track.offsetLeft - track.scrollLeft
+        )
+        if (distance < nearestDistance) {
+          nearestDistance = distance
+          activeIndex = index
+        }
+      })
+
+      const nextIndex = (activeIndex + 1) % cards.length
+      const nextCard = cards[nextIndex]
+
+      track.scrollTo({
+        left: nextCard.offsetLeft - track.offsetLeft,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      })
+      setLiveShowcaseIndex(nextIndex)
+    }, 5000)
+
+    return () => window.clearInterval(interval)
+  }, [])
+
   const [savedProfile] = useState<{
     accountName?: string
     username?: string
@@ -895,8 +938,13 @@ function RatingIcon({ name }: { name: string }) {
           </div>
 
           <div
+            ref={liveShowcaseTrackRef}
             className="cx-live-showcase-track"
             role="region"
+            onPointerEnter={() => { liveShowcaseAutoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
+            onPointerLeave={() => { liveShowcaseAutoScrollPauseUntilRef.current = Date.now() + 2500 }}
+            onTouchStart={() => { liveShowcaseAutoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
+            onTouchEnd={() => { liveShowcaseAutoScrollPauseUntilRef.current = Date.now() + 2500 }}
             aria-label="All 45 chess variant board previews"
             aria-roledescription="carousel"
             tabIndex={0}
