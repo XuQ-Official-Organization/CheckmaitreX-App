@@ -8,7 +8,7 @@ export default defineConfig({
     tailwindcss(),
   ],
 
-  base: '/CheckmaitreX-App/',
+  base: '/',
 
   server: {
     host: '0.0.0.0',

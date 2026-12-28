@@ -4,7 +4,7 @@ import AppRoutes from './routing/AppRoutes'
 
 function App() {
   return (
-    <BrowserRouter basename="/CheckmaitreX-App/">
+    <BrowserRouter basename="/">
       <AppRoutes />
     </BrowserRouter>
   )
