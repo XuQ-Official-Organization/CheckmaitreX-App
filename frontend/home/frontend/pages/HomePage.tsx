@@ -243,7 +243,7 @@ function RatingIcon({ name }: { name: string }) {
   const chessCornerTrackRef = useRef<HTMLDivElement>(null)
   const liveShowcaseTrackRef = useRef<HTMLDivElement>(null)
   const liveShowcaseAutoScrollPauseUntilRef = useRef(0)
-  const [liveShowcaseIndex, setLiveShowcaseIndex] = useState(0)
+  const [, setLiveShowcaseIndex] = useState(0)
   const autoScrollPauseUntilRef = useRef(0)
   const [featureIndex, setFeatureIndex] = useState(0)
   const [newsIndex, setNewsIndex] = useState(0)
