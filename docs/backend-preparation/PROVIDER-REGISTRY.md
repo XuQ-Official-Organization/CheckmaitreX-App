@@ -1956,3 +1956,131 @@ The fallback names above are discovery candidates only. Ineligible, trial-only, 
 - [ ] Record provider terms, account/payment eligibility, quotas, overage behavior and service status at time of future selection.
 
 **Honest status:** D17 is provider discovery and published-plan comparison only. Candidate-level alternatives are recorded, but two qualified permanent-free production fallbacks are not proven in any category. No application architecture, schemas or implementation were changed; no accounts were created, providers connected, billing enabled, secrets changed, staging writes or production changes were made.
+
+---
+## Addendum D18 — PDF/document processing, OCR, malware scanning and backup/export providers
+**Audit date:** 30 December 2026  
+**Scope boundary:** Provider discovery and published free-plan qualification only. This addendum does not define application architecture, schemas, integrations or implementation.
+
+### D18.1 PDF generation, conversion and document processing APIs
+
+| Provider | Published free allowance | Card / duration | Important constraints | 1M-user assessment |
+|---|---|---|---|---|
+| Adobe Acrobat Services PDF Services API | 500 Document Transactions/month; includes 15+ PDF services such as extract, accessibility auto-tag and document generation | No card or commitment required; recurring monthly free tier | Transactions count per endpoint operation/document; e.g. combine then OCR consumes two transactions | Strong documented no-card API candidate, but 500 transactions/month is a small production quota |
+| PDFBolt | Free-plan page states 100 PDFs/month; FAQ also contains an older 50-doc statement; 2MB max PDF on Free | No card to start; $0 free plan | Overage is opt-in and billable; verify account dashboard's current quota before relying on 100/month | Small starter allowance; not a 1M-user production fallback |
+| PDFBEAR | 100 jobs/month; 60 requests/minute/key; 50MB input; up to 30 pages; OCR tools included | No card; free account | Free PDF outputs include a visible PDFBEAR badge; 30-day result-link lifetime; failed jobs may still count if job created | Useful testing candidate, not clean-output high-volume production |
+| PDFTrusted API | 50 jobs/month; files up to 25MB/50 pages; 10 jobs/minute; one concurrent job; test keys 100 sandbox jobs/day | No card; free forever | Tiny monthly job quota; paid plans are credit-based | Test/low-volume candidate only |
+| FilexFlow | 3 free conversions/day, 20 total without an account; up to 15MB | No account for limited free conversion | API key unlocks additional conversion/OCR/data extraction via paid credits; uploaded files deleted after about 30 minutes | Limited utility, not a durable production API fallback |
+| AWS Textract | New AWS customers: first 3 months; up to 1,000 Detect Document Text pages/month and smaller feature-specific allowances | Trial-period free tier; AWS billing account/payment eligibility must be checked | Time-limited, then pay per page | Not permanent-free; do not count as a forever-free fallback |
+
+Official sources:
+- Adobe Acrobat Services pricing: https://developer.adobe.com/document-services/pricing/main
+- Adobe transaction/licensing limits: https://developer.adobe.com/document-services/docs/overview/limits
+- PDFBolt pricing: https://pdfbolt.com/pricing
+- PDFBEAR developer pricing: https://pdfbear.com/developers
+- PDFTrusted pricing: https://developers.pdftrusted.com/pricing
+- FilexFlow API: https://filexflow.com/developers/
+- AWS Textract pricing: https://aws.amazon.com/textract/pricing/
+
+**Finding:** Adobe is the clearest recurring no-card PDF API free tier in this batch, at 500 transactions/month. Other providers offer small quotas, output watermarks, or one-time/no-account usage. AWS Textract's free allowance is explicitly three months and is not a permanent-free fallback.
+
+### D18.2 OCR providers
+
+| Provider | Published free allowance | Card / duration | Constraints | Classification |
+|---|---|---|---|---|
+| OCR.space | 500 requests/day per IP on Free API | Free key; duration and commercial-use terms should be rechecked before production | Shared per-IP rate cap; paid PRO plans advertise separate servers and uptime | Candidate for low-volume OCR; not qualified for 1M scale or SLA |
+| Foxit Developer API | 500 credits on Free Developer plan; successful OCR request uses 1 credit regardless of a 2-page or 40-page PDF in the documented example | Free developer account; sandbox mode is available; card requirement not explicitly confirmed in reviewed source | Finite credit pool, not shown as recurring monthly; verify production/commercial eligibility | Trial/developer-credit candidate, not recurring permanent-free quota |
+| OCRRouter | Advertises free OCR API up to 50,000 pages/month using Tesseract, no card | $0 Free tier; account/terms should be checked before commercial use | Free tier also shows 50 signup credits and 24-hour file links; reconcile these separate free allowances with the advertised 50K OCR pages and confirm fair-use/rate limits | Promising candidate, but not fully qualified until the 50K allowance and commercial terms are verified in account/official terms |
+| PicToText | 100 API calls at signup | No card; free account | Signup grant only; further use is prepaid or paid plan | One-time credits, not permanent-free monthly |
+| Google Cloud Vision OCR | Product-specific free usage allowance exists, but exact current OCR free quota and billing eligibility were not verified in this audit | Cloud billing/payment details may be required | Do not assume no-card eligibility | Unqualified pending official quota and billing review |
+| AWS Textract | First 3 months; up to 1,000 text-detection pages/month for new customers | Trial-period only | Paid after free period | Not permanent-free |
+
+Official sources:
+- OCR.space: https://ocr.space/ocrapi
+- Foxit developer OCR overview: https://developer-api.foxit.com/developer-blogs/api-guides-tutorials/pdf-ocr-apis-for-developers/
+- OCRRouter pricing: https://ocrrouter.ai/pricing
+- PicToText pricing: https://pictotext.io/pricing
+- AWS Textract pricing: https://aws.amazon.com/textract/pricing/
+
+**Finding:** OCR.space's 500 requests/day/IP is a recurring published free API allowance, but rate limiting, shared IP behavior and SLA need qualification. OCRRouter advertises 50K pages/month without a card, but the separate 50-credit signup allowance on the same page creates an ambiguity that must be resolved before treating the headline allowance as a reliable production entitlement. Foxit and PicToText are finite credits, not proven recurring tiers.
+
+### D18.3 File malware scanning and antivirus
+
+| Provider / option | Published free allowance | Card / duration | Commercial-use and operational limits | Classification |
+|---|---|---|---|---|
+| ClamAV | Open-source GPLv2 antivirus engine; no vendor API quota | No hosted API subscription; software itself is open source | Requires compute, memory, signature database updates, file isolation and operational maintenance; ClamAV says it is not a traditional full endpoint-security suite | Open-source scanning engine, not a free hosted provider |
+| VirusTotal Public API | 500 requests/day; 4 requests/minute | Free Community account/API key | Explicitly prohibited in commercial products/services and business workflows; no SLA; must not be used as the app's production upload scanner | Excluded from commercial production use |
+| attachmentAV | SaaS Virus/Malware Scan API; reviewed source confirms file upload endpoints support up to 25MB | Exact free quota, no-card status, recurring allowance and commercial entitlement not established in reviewed source | Do not qualify based only on file-size announcement | Research candidate; not qualified |
+| AWS GuardDuty Malware Protection for S3 | No permanent free allowance established in this audit | Usage-based AWS billing; account payment eligibility applies | Paid service; not a $0 provider | Paid-scale candidate only |
+
+Official sources:
+- ClamAV documentation and license: https://docs.clamav.net/
+- VirusTotal Public vs Premium API: https://docs.virustotal.com/reference/public-vs-premium-api
+- VirusTotal getting started and commercial restrictions: https://docs.virustotal.com/reference/getting-started
+- attachmentAV file scan API announcement: https://attachmentav.com/blog/scan-files-up-to-25-mb/
+- AWS GuardDuty pricing: https://aws.amazon.com/guardduty/pricing/
+
+**Finding:** Do not use VirusTotal Public API as a commercial app malware-scanning fallback: its own terms prohibit commercial products/services and cap it at 4 requests/minute and 500/day. ClamAV is the strongest $0 software candidate but is not a hosted service; infrastructure and operations remain necessary. No two qualified permanent-free hosted commercial malware-scanning providers were established.
+
+### D18.4 Backup, object storage and export destinations
+
+| Provider | Published free allowance | Card / duration | Constraints | Classification |
+|---|---|---|---|---|
+| Oracle Cloud Object Storage Always Free | Up to 20GB total across standard, infrequent and archive object storage; up to 50,000 Object Storage API requests/month | Oracle account eligibility and payment-card verification must be checked; not treated as no-card-qualified | Small storage and API request limits; region/account eligibility matters | Permanent-free allowance candidate, not yet qualified for no-card access |
+| Backblaze B2 | No general permanent-free storage quota established; pricing starts at $6.95/TB/month; free egress up to 3x average stored data and free transactions are listed | Signup says no card required; storage itself is paid | Free egress is not free storage; don't describe B2 as a free storage tier | Low-cost paid backup/storage provider |
+| TransferNow | Free transfer up to 5GB per transfer; files available 7 days | No signup; free forever | Temporary file transfer only; no durable backup storage, no API backup entitlement established | Sharing/transfer utility, not backup provider |
+| DBByte Object Storage | 5GB storage, 100GB bandwidth/month, 10K requests/month, one bucket, S3-compatible API | No card; $0 forever according to provider pricing page | New/small provider; independent reliability, durability, security/compliance, DPA and SLA evidence not established | Candidate only; do not qualify as production backup until due diligence |
+| Backblaze Computer Backup | Free trial advertised; paid plan $99/year in the reviewed pricing result | Trial only | Desktop backup product, not a free object-storage API | Not permanent-free |
+
+Official sources:
+- Oracle Cloud Free Tier: https://www.oracle.com/cloud/free/
+- Backblaze B2 pricing: https://www.backblaze.com/cloud-storage/pricing
+- Backblaze B2 signup: https://www.backblaze.com/sign-up/cloud-storage
+- TransferNow pricing: https://www.transfernow.net/en/prices
+- DBByte pricing: https://dbbyte.com/pricing
+- Backblaze Computer Backup pricing: https://www.backblaze.com/cloud-backup/pricing
+
+**Finding:** Oracle is the only clearly published Always Free object-storage allowance identified in this batch, but no-card eligibility remains unresolved. Backblaze B2 is low-cost paid storage, not free storage. TransferNow is ephemeral transfer, not backup. DBByte advertises a no-card free S3-compatible tier, but is not qualified for production backup without independent durability/security/SLA checks.
+
+### D18.5 Export, portability and recovery qualification
+
+- A provider that lets users download/export files is not automatically a backup provider. A backup must be retained, restorable, integrity-checked, access-controlled and independent enough to survive failure of the primary provider.
+- A temporary share/transfer link with seven-day expiry is not a durable recovery copy.
+- A storage quota alone does not establish a backup SLA, object-lock/immutability, versioning, lifecycle policy, cross-region durability, point-in-time recovery, or tested restore.
+- None of the providers in this addendum has been tested for restore, checksum validation, backup encryption, retention, or account-loss recovery.
+- No 1M-user backup capacity or recovery-time objective has been demonstrated.
+
+### D18.6 Provider fallback matrix
+
+| Category | Candidate 1 | Candidate 2 | Candidate 3 | Two qualified permanent-free commercial hosted fallbacks? |
+|---|---|---|---|---|
+| PDF/document processing | Adobe PDF Services API | PDFBolt | PDFBEAR / PDFTrusted | No |
+| OCR | OCR.space | OCRRouter (headline quota needs verification) | Foxit (finite credits) | No |
+| Malware scanning | ClamAV (self-managed engine) | attachmentAV (quota/terms unknown) | VirusTotal Public (commercial use prohibited) | No |
+| Backup/object storage | Oracle Object Storage Always Free | DBByte (unqualified provider assurance) | Backblaze B2 (paid storage) | No |
+
+Candidate lists are not qualified fallback pairs. Trial credits, software requiring self-hosted infrastructure, non-commercial services, temporary transfer links, and paid storage do not count as equivalent permanent-free hosted production fallbacks.
+
+### D18.7 One-million-user verdict
+
+- PDF generation: Adobe's 500 monthly transactions are useful for evaluation and light usage, not a million-user service.
+- OCR: OCR.space's 500 requests/day/IP and OCRRouter's unverified headline quota are not evidence of 1M-scale capacity.
+- Malware scanning: VirusTotal Public is expressly not permitted for commercial products; ClamAV is software that requires managed compute and security operations.
+- Backup: Oracle's 20GB/50K-request allowance is limited; Backblaze B2 is paid storage; temporary transfer services are not backups.
+- **No category in D18 has two qualified permanent-free commercial hosted production fallbacks. No 1M-user capacity, SLA, restore or recovery test is proven.**
+
+### D18.8 Remaining provider-only research tasks
+
+- [ ] Verify Adobe PDF Services API current account eligibility, production usage terms, concurrency and request limits beyond the 500-transaction free allowance.
+- [ ] Resolve PDFBolt's 50-vs-100 monthly free-document discrepancy from the current account/dashboard and terms.
+- [ ] Verify OCR.space commercial-use terms, file-size/page caps and actual per-IP quota behavior.
+- [ ] Resolve OCRRouter's 50K pages/month headline versus 50 signup credits and confirm whether 50K is a recurring monthly free API allowance.
+- [ ] Find at least one more hosted OCR API with a recurring no-card free quota and explicit commercial use.
+- [ ] Verify attachmentAV free allowance, pricing, retention, privacy and commercial terms; do not infer free availability from its 25MB upload limit.
+- [ ] Research another commercial malware scanning API with a documented permanent-free plan; exclude VirusTotal Public for commercial use.
+- [ ] Verify Oracle signup/card requirements and account/region availability for Always Free Object Storage.
+- [ ] Independently assess DBByte's company, durability, security, DPA, SLA, export and account-closure policy before any production consideration.
+- [ ] Identify a second established permanent-free object-storage provider with explicit no-card commercial terms, if one exists; do not pad with temporary transfer products.
+- [ ] Record retention, versioning, immutability, restore procedure, egress, API quotas and data residency for all backup candidates.
+
+**Honest status:** D18 records provider discovery and published-plan comparison only. No app architecture, schemas or implementation were changed; no accounts were created, providers connected, billing enabled, secrets changed, staging writes or production changes were made.
