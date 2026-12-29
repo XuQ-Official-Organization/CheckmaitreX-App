@@ -1,109 +1,85 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
-import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
-import '../styles/OpeningsPage.css'
+import {
+  ArrowLeft, Crown, Medal, Search, Trophy
+} from 'lucide-react'
+import '../../../play/frontend/styles/PlayFeaturesPage.css'
+import '../styles/LeaderboardPage.css'
 
-type SamplePlayer = {
-  name: string
-  rapid: number
-  blitz: number
-  bullet: number
-  games: number
-  wins: number
-  draws: number
-  losses: number
-}
+const tabs = ['Global','Friends','All','Bullet','Blitz','Rapid','Classical','Daily'] as const
+type Tab = typeof tabs[number]
 
-/**
- * SAMPLE DATA ONLY. There is no backend/global ranking in this frontend-only
- * phase, so these invented rows exist solely to preview the interface with
- * an unmistakable label. They must not be presented as real players.
- */
-const SAMPLE_PLAYERS: SamplePlayer[] = [
-  { name: 'Sample Player Alpha', rapid: 1842, blitz: 1790, bullet: 1715, games: 214, wins: 118, draws: 41, losses: 55 },
-  { name: 'Sample Player Bravo', rapid: 1760, blitz: 1811, bullet: 1688, games: 187, wins: 99, draws: 36, losses: 52 },
-  { name: 'Sample Player Charlie', rapid: 1695, blitz: 1654, bullet: 1740, games: 260, wins: 121, draws: 52, losses: 87 },
-  { name: 'Sample Player Delta', rapid: 1620, blitz: 1702, bullet: 1601, games: 143, wins: 70, draws: 29, losses: 44 },
-  { name: 'Sample Player Echo', rapid: 1588, blitz: 1540, bullet: 1675, games: 198, wins: 84, draws: 47, losses: 67 },
+const players = [
+  { rank: 1, name: 'GrandMaster_X', country: '🇺🇸', rating: 2850, change: +12, games: 1240, win: 68 },
+  { rank: 2, name: 'KnightRider', country: '🇩🇪', rating: 2720, change: -5, games: 980, win: 64 },
+  { rank: 3, name: 'BishopBoss', country: '🇷🇺', rating: 2680, change: +8, games: 1120, win: 62 },
+  { rank: 4, name: 'RookRoller', country: '🇮🇳', rating: 2610, change: +3, games: 870, win: 60 },
+  { rank: 5, name: 'PawnStorm', country: '🇧🇷', rating: 2540, change: -2, games: 760, win: 58 },
+  { rank: 6, name: 'You', country: '🇵🇭', rating: 1562, change: +27, games: 312, win: 54 },
+  { rank: 7, name: 'QueenSlayer', country: '🇨🇳', rating: 2490, change: +15, games: 650, win: 57 },
+  { rank: 8, name: 'KingMe', country: '🇫🇷', rating: 2420, change: -1, games: 540, win: 55 }
 ]
-
-type Category = 'rapid' | 'blitz' | 'bullet'
 
 function LeaderboardPage() {
   const navigate = useNavigate()
-  const [category, setCategory] = useState<Category>('rapid')
+  const [tab, setTab] = useState<Tab>('Global')
+  const [query, setQuery] = useState('')
 
-  const ranked = [...SAMPLE_PLAYERS].sort((a, b) => b[category] - a[category])
+  const filtered = players.filter(p => p.name.toLowerCase().includes(query.toLowerCase()))
 
   return (
-    <main className="cx-leaderboard-page">
-      <header className="cx-openings-header">
-        <button
-          type="button"
-          className="glass-button"
-          onClick={() => navigate('/')}
-          aria-label="Back to Home"
-        >
-          <ArrowLeft size={17} /> Home
-        </button>
-        <h1>Leaderboard</h1>
-        <span style={{ width: 92 }} />
+    <div className="cx-pf-page cx-leaderboard-page2">
+      <header className="cx-pf-header">
+        <button className="cx-pf-back" onClick={() => navigate('/more')} aria-label="Back"><ArrowLeft size={18}/></button>
+        <div className="cx-pf-title">
+          <span className="cx-pf-title-icon"><Trophy size={18}/></span>
+          <div><span className="cx-pf-eyebrow">RANKINGS</span><h1>Leaderboard</h1></div>
+        </div>
+        <button className="cx-pf-home-btn" onClick={() => navigate('/')}>Home</button>
       </header>
 
-      <LiquidGlassSurface preset="card" style={{ padding: 18 }}>
-        <p>
-          <span className="cx-sample-badge">SAMPLE DATA — NOT GLOBAL RANKINGS</span>
-        </p>
-        <p style={{ color: 'var(--cx-muted)' }}>
-          This frontend-only preview uses invented sample rows to show the
-          layout. No real players are connected and these are not verified
-          ratings. A future backend can replace this data source without
-          changing the interface.
-        </p>
+      <div className="cx-pf-hero">
+        <div className="cx-pf-hero-card"><span className="cx-pf-overline">YOUR RANK</span><strong className="cx-pf-hero-value">#6</strong><small>Global Rapid</small></div>
+        <div className="cx-pf-hero-card"><span className="cx-pf-overline">RATING</span><strong className="cx-pf-hero-value">1562</strong><small>+27 this month</small></div>
+        <div className="cx-pf-hero-card"><span className="cx-pf-overline">TOP PLAYER</span><strong className="cx-pf-hero-value">2850</strong><small>GrandMaster_X</small></div>
+      </div>
 
-        <label style={{ display: 'grid', gap: 6, maxWidth: 240, marginBottom: 14 }}>
-          <span style={{ fontSize: 12, fontWeight: 650, color: 'var(--cx-muted)' }}>
-            Category
-          </span>
-          <select
-            className="glass-select"
-            value={category}
-            onChange={(e) => setCategory(e.target.value as Category)}
-            aria-label="Rating category"
-          >
-            <option value="rapid">Rapid</option>
-            <option value="blitz">Blitz</option>
-            <option value="bullet">Bullet</option>
-          </select>
-        </label>
+      <div className="cx-pf-body">
+        <div className="cx-pf-chips" style={{marginBottom:12, flexWrap:'wrap'}}>
+          {tabs.map(t => (
+            <button key={t} className={`cx-pf-chip ${tab===t?'active':''}`} onClick={() => setTab(t)}>{t}</button>
+          ))}
+        </div>
 
-        <table className="cx-leaderboard-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Player (sample)</th>
-              <th>Rating</th>
-              <th>Games</th>
-              <th>W / D / L</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ranked.map((player, i) => (
-              <tr key={player.name}>
-                <td>{i + 1}</td>
-                <td>{player.name}</td>
-                <td>{player[category]}</td>
-                <td>{player.games}</td>
-                <td>
-                  {player.wins} / {player.draws} / {player.losses}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </LiquidGlassSurface>
-    </main>
+        <div className="cx-pf-search" style={{marginBottom:14}}>
+          <Search size={14}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search player…" aria-label="Search players"/>
+        </div>
+
+        <div className="cx-pf-grid">
+          <section className="cx-pf-panel" style={{gridColumn:'1 / -1'}}>
+            <div className="cx-pf-panel-head"><div><span className="cx-pf-overline">{tab.toUpperCase()}</span><h3>Top players</h3></div><Medal size={17}/></div>
+            <div className="cx-pf-list">
+              {filtered.map(p => (
+                <article className={`cx-pf-row ${p.name==='You'?'cx-pf-selected':''}`} key={p.name}>
+                  <span className="cx-pf-rank">#{p.rank}</span>
+                  <span className="cx-pf-country">{p.country}</span>
+                  <div className="cx-pf-row-info"><strong>{p.name}</strong><small>{p.games} games · {p.win}% win</small></div>
+                  <div className="cx-pf-row-tags">
+                    <span className="cx-pf-badge">{p.rating}</span>
+                    <span className={`cx-pf-badge subtle ${p.change>=0?'cx-positive':'cx-negative'}`}>{p.change>=0?'+':''}{p.change}</span>
+                  </div>
+                  {p.rank <= 3 && <Crown size={16} style={{color:'var(--cx-gold)'}}/>}
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <div className="cx-pf-panel" style={{marginTop:16,padding:'12px 16px'}}>
+          <p className="cx-pf-note" style={{margin:0}}>Sample data for preview. Real global rankings connect when backend is available.</p>
+        </div>
+      </div>
+    </div>
   )
 }
 
