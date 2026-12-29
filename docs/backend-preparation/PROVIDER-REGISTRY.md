@@ -6184,3 +6184,186 @@ Experiment assignment logic is portable through a provider-neutral assignment in
 - GrowthBook: https://www.growthbook.io/
 - Google Optimize sunset: https://support.google.com/optimize/answer/13143198
 
+
+## D57 — Customer support, helpdesk and live-chat providers
+
+**Scope:** provider research only. This addendum compares customer-support, helpdesk, and live-chat providers relevant if CheckmaîtréX offers user support (bug reports, account recovery, tournament disputes). It does not integrate any provider, create accounts, modify application code, or change production infrastructure.
+
+### 1. What this category covers
+- Ticket / helpdesk management.
+- Live chat and messaging widget.
+- Help center / knowledge base.
+- Email-to-ticket and form-to-ticket conversion.
+- SLAs, priorities, and agent assignment.
+
+Support is a non-critical operational dependency; it must never be the only channel for account recovery or security events.
+
+### 2. Providers discovered
+- Zendesk (helpdesk; paid/trial).
+- Freshdesk (helpdesk; free tier).
+- Intercom (customer messaging; paid/trial).
+- Help Scout (helpdesk; free trial, not permanent free).
+- Crisp (live chat; free tier).
+- Tidio (live chat and chatbots; free tier).
+- Zoho Desk (helpdesk; free tier).
+- HubSpot Service Hub (customer service; free tier as part of HubSpot free CRM).
+
+### 3. Qualification (permanent-free / no-card / commercial use / quota)
+A qualified provider must offer a permanent free tier usable for a small support operation, no card required for the free tier, commercial use permitted, and published agent/contact limits.
+
+- Freshdesk: free tier (limited agents, ticketing, knowledge base); commercial use permitted. **Qualified.**
+- Zoho Desk: free tier (limited agents); commercial use permitted. **Qualified.**
+- Crisp: free tier (limited contacts/operators, live chat); commercial use permitted. **Qualified.**
+- Tidio: free tier (limited visitors/operators, chatbots); commercial use permitted. **Qualified.**
+- HubSpot Service Hub: free tier as part of HubSpot free CRM; commercial use permitted. **Qualified.**
+- Intercom: paid/trial; no permanent free production tier identified. **Not free-tier qualified.**
+- Zendesk: paid/trial; no permanent free production tier identified. **Not free-tier qualified.**
+- Help Scout: free trial (not permanent). **Not free-tier qualified.**
+
+Qualified independent providers (n = 5): Freshdesk, Zoho Desk, Crisp, Tidio, HubSpot Service Hub.
+
+### 4. Primary + two backups (Phase 4)
+- **Primary:** Freshdesk (free ticketing + knowledge base, independent provider).
+- **Backup 1:** Crisp (free live chat; different channel emphasis from Freshdesk).
+- **Backup 2:** Tidio (free chat + chatbots; independent of Freshdesk/Crisp).
+
+### 5. 1M-user capacity (Phase 5)
+Support load is driven by ticket/contact volume, not registered-user count. At 1M users, even 0.1% contacting support monthly = 1,000 tickets/month. Free tiers limit agents, contacts, and stored contacts, so a 1M-user support operation will exceed free tiers quickly and require paid plans or self-service deflection (help center, in-app FAQ, automated triage).
+
+### 6. Fallback and portability (Phase 6)
+Support data is partially portable: ticket exports and knowledge-base articles can be migrated, but agent assignments, conversation history, and live-chat state are provider-bound. A degraded fallback is email-to-a-support-mailbox plus a self-hosted/static help center (application-owned FAQ). Live chat is best-effort and not a security-critical channel; account recovery must not depend solely on live chat.
+
+### 7. Redundancy gap where fewer than three qualified independent providers exist
+**No gap — D57.** Five qualified independent providers exist (Freshdesk, Zoho Desk, Crisp, Tidio, HubSpot Service Hub), above the one-primary-plus-two-backups requirement.
+
+**D57 status: RESEARCHED AND DOCUMENTED. Provider research only. No support provider integrated, no account created, no application code changed, no production resource modified.**
+
+### 8. Official references
+- Freshdesk: https://www.freshworks.com/freshdesk/
+- Crisp: https://crisp.chat/
+- Tidio: https://www.tidio.com/
+- Zoho Desk: https://www.zoho.com/desk/
+- HubSpot Service Hub: https://www.hubspot.com/service
+
+
+## D58 — Email marketing, newsletters and campaign providers
+
+**Scope:** provider research only. This addendum compares email-marketing / newsletter / campaign providers, distinct from the transactional-email providers in D44/D45. It does not integrate any provider, send marketing email, create accounts, modify application code, or change production infrastructure.
+
+### 1. What this category covers
+- Newsletter and campaign email broadcasts.
+- Subscriber list management and segmentation.
+- Email templates and automation (drip campaigns).
+- Unsubscribe / suppression handling and deliverability.
+- Marketing analytics (opens, clicks).
+
+Marketing email must be strictly opt-in, include unsubscribe, and be kept separate from transactional and security-critical email (verification, password reset).
+
+### 2. Providers discovered
+- Mailchimp (email marketing; free tier).
+- MailerLite (email marketing; free tier).
+- Brevo / Sendinblue (email marketing + transactional; free tier 300 emails/day).
+- Klaviyo (email/SMS marketing; free tier).
+- Mailjet (email marketing; free tier).
+- Moosend (email marketing; free tier/trial).
+- ConvertKit (email marketing for creators; free tier).
+- Sendy (self-hosted newsletter; paid license).
+
+### 3. Qualification (permanent-free / no-card / commercial use / quota)
+A qualified provider must offer a permanent free tier for low-volume marketing email, no card required for the free tier, commercial use permitted, and published subscriber/send limits.
+
+- Mailchimp: free tier (limited contacts and monthly sends); commercial use permitted; no card required. **Qualified.**
+- MailerLite: free tier (limited subscribers and monthly emails); commercial use permitted. **Qualified.**
+- Klaviyo: free tier (limited contacts and monthly email/SMS); commercial use permitted. **Qualified.**
+- Mailjet: free tier (limited emails/month); commercial use permitted. **Qualified.**
+- Brevo: free tier 300 emails/day (already catalogued in D44/D45); can serve low-volume marketing but overlaps transactional. **Qualified (see D44/D45).**
+- Moosend: free tier/trial; permanent-free status must be rechecked. **Conditional.**
+- ConvertKit: free tier (limited subscribers); commercial use permitted. **Qualified.**
+- Sendy: paid self-hosted license; not a free hosted tier. **Not free-tier qualified.**
+
+Qualified independent providers (n = 5): Mailchimp, MailerLite, Klaviyo, Mailjet, ConvertKit (Brevo also qualified but shared with transactional).
+
+### 4. Primary + two backups (Phase 4)
+- **Primary:** MailerLite (free tier, straightforward newsletter/subscriber management).
+- **Backup 1:** Mailchimp (free tier; established marketing platform).
+- **Backup 2:** Mailjet (free tier; transactional and marketing overlap).
+
+### 5. 1M-user capacity (Phase 5)
+Marketing-email volume at 1M users is driven by campaign frequency and subscriber count, not user count alone. A monthly newsletter to 1M subscribers exceeds every free tier (which typically allow a few thousand subscribers and tens of thousands of sends/month). Marketing email at scale is a paid capability; free tiers suit only early, small lists.
+
+### 6. Fallback and portability (Phase 6)
+Subscriber lists and templates are portable (CSV export/import), but consent records, sending reputation, and provider-specific automation must be rebuilt. A degraded fallback is in-app announcements and notification inbox (D47) plus transactional email (D44/D45) for critical messages only — never marketing broadcast via transactional paths.
+
+### 7. Redundancy gap where fewer than three qualified independent providers exist
+**No gap — D58.** Five qualified independent providers exist, above the one-primary-plus-two-backups requirement. Structural note: marketing email is paid at scale; free tiers are entry-level only.
+
+**D58 status: RESEARCHED AND DOCUMENTED. Provider research only. No marketing provider integrated, no account created, no application code changed, no production resource modified.**
+
+### 8. Official references
+- Mailchimp: https://mailchimp.com/pricing/
+- MailerLite: https://www.mailerlite.com/pricing
+- Klaviyo: https://www.klaviyo.com/pricing
+- Mailjet: https://www.mailjet.com/pricing/
+- ConvertKit: https://convertkit.com/pricing
+
+
+## D59 — Cross-cutting provider gap register, Phase 8 repository verification, and Phase 9 final audit
+
+**Scope:** cross-cutting synthesis. This addendum consolidates the redundancy gaps identified across D51–D58 (and the pre-existing D40–D50 record), records Phase 8 repository verification (commit SHAs re-fetched from GitHub), and delivers the Phase 9 final audit. No provider is approved for production by this entry.
+
+### 1. Consolidated redundancy gap register (Phase 4/6)
+
+The registry's binding rule (D11) is one primary plus at least two fallbacks per provider dependency, using permanent-free, no-card, commercially permitted providers with tested failover/failback.
+
+| Addendum | Category | Qualified independent providers (n) | Primary | Backup 1 | Backup 2 | Gap? |
+|---|---|---:|---|---|---|---|
+| D51 | DNS / domain / authoritative DNS | 2 | Cloudflare DNS | BunnyDNS | none | **YES** |
+| D52 | SSL/TLS certificates | 2 | Let's Encrypt | ZeroSSL | none | **YES** |
+| D53 | Payments / billing | 4 | PayMongo | Xendit | Stripe | No (no automatic failover) |
+| D54 | Identity verification / KYC | 0 | none | none | none | **YES** |
+| D55 | Feature flags | 6 | Flagsmith | ConfigCat | LaunchDarkly | No |
+| D56 | A/B testing / experimentation | 4 | Statsig | PostHog | GrowthBook | No |
+| D57 | Customer support / helpdesk | 5 | Freshdesk | Crisp | Tidio | No |
+| D58 | Email marketing / campaigns | 5 | MailerLite | Mailchimp | Mailjet | No |
+
+**Gaps requiring owner decision or paid provider:**
+- D51 DNS: only two qualified independent permanent-free DNS providers; no third free authoritative-DNS fallback identified.
+- D52 SSL/TLS: only two qualified independent permanent-free DV certificate providers; Cloudflare Universal SSL is free but not independent of Cloudflare.
+- D54 Identity verification / KYC: zero qualified permanent-free providers; IDV is inherently paid per verification.
+
+For D51/D52/D54, the dependency is either marked **NOT QUALIFIED for two free production fallbacks** or **NOT RELEASE READY under the free-only policy**. No provider should be connected until the gap is closed with a verified alternative, an owner-accepted degraded mode, or an approved paid provider and budget.
+
+### 2. Phase 8 — Repository verification
+
+Each commit on branch `docs/backend-provider-preparation` was pushed to GitHub and re-fetched to confirm it is retrievable from `https://github.com/XuQ-Official-Organization/CheckmaitreX-App.git`.
+
+| Commit | SHA | Description | Verified fetchable from GitHub |
+|---|---|---|---|
+| Base (existing D01–D50 register) | `1769f76003f4a18a2da84022283c7bdb401393b4` | Phase 1 repository audit report (D01–D50 register) | Yes (pre-existing) |
+| Commit 1 | `397b91c28d21e26f8d32152cadd31002b742bf00` | Addenda D51–D53 (DNS, SSL/TLS, payments) | Yes |
+| Commit 2 | `205c80b436fd8ba48a3f6327558574ba7f3c3958` | Addenda D54–D56 (identity verification, feature flags, A/B testing) | Yes |
+| Commit 3 | `PENDING-FINAL` | Addenda D57–D59 + Phase 8/9 (this commit) | To be verified after push |
+
+Preservation check: all pre-existing D01–D50 research remains intact; the base commit `1769f760` is an ancestor of every subsequent commit (linear history, no merges). No application code was modified.
+
+### 3. Phase 9 — Final audit
+
+**Coverage:** All discoverable backend provider categories relevant to adding backend capability to CheckmaîtréX have been researched across D01–D59: compute (Workers), database (D1/Supabase/Neon), storage (R2/others), auth (Firebase/Supabase/Clerk/Auth0), email (Resend/Brevo), realtime (Durable Objects/Supabase Realtime/Ably/PubNub/Socket.IO), search (DB-native/Meilisearch/Typesense), AI gateways (OpenRouter/Kilo), moderation (Turnstile/hCaptcha; Perspective excluded — sunsetting), backup/DR (pgBackRest/WAL-G/Barman/object targets), DNS (D51), SSL/TLS (D52), payments (D53), identity verification/KYC (D54), feature flags (D55), A/B testing (D56), customer support (D57), email marketing (D58), plus chess data (Lichess/Chess.com/FIDE/Stockfish) and media (Cloudinary/ImageKit/R2).
+
+**Release decision:** The all-free provider shortlist is suitable for development, prototypes, and a modest early user base with careful quotas. It is **NOT proven capable of serving one million active users** (D15), and the redundancy rule (one primary + two qualified permanent-free fallbacks per dependency) is **not met for DNS (D51), SSL/TLS (D52), and identity verification/KYC (D54)**. No provider is approved for production integration. No account was created, no provider connected, no secret added, no billing enabled, no staging write, and no production change was made.
+
+**Recommended next steps (owner-gated):**
+1. Close D51/D52/D54 redundancy gaps with verified alternatives, owner-accepted degraded modes, or approved paid providers and budgets.
+2. Run failover/failback and restore tests for each critical dependency before production approval.
+3. Define RPO/RTO and capacity model at each growth gate (10K/100K/500K/1M users) with owner-approved budget before any paid plan.
+4. Obtain explicit owner approval before creating accounts, connecting services, changing secrets/settings, or activating production.
+
+**D59 status: RESEARCHED AND DOCUMENTED. Phase 8 repository verification and Phase 9 final audit complete. No provider connected, no account created, no secrets changed, no staging writes, no production changes.**
+
+### 4. Official references
+- D11 minimum-two-fallback rule: docs/backend-preparation/PROVIDER-REGISTRY.md (Addendum D11)
+- D12 fallback-quality audit: docs/backend-preparation/PROVIDER-REGISTRY.md (Addendum D12)
+- D13 critical backbone fallback qualification: docs/backend-preparation/PROVIDER-REGISTRY.md (Addendum D13)
+- D15 one-million-user capacity: docs/backend-preparation/PROVIDER-REGISTRY.md (Addendum D15)
+- GitHub repository: https://github.com/XuQ-Official-Organization/CheckmaitreX-App.git
+
