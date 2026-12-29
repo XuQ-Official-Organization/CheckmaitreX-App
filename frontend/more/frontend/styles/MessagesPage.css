@@ -1,0 +1,17 @@
+.cx-messages-page .cx-messages-layout { display:grid; grid-template-columns: 320px 1fr; gap:16px; min-height:60vh; }
+.cx-messages-page .cx-messages-sidebar { display:flex; flex-direction:column; }
+.cx-messages-page .cx-messages-thread { display:flex; flex-direction:column; border:1px solid rgba(255,255,255,0.08); border-radius:12px; overflow:hidden; }
+.cx-messages-page .cx-messages-thread-head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.08); }
+.cx-messages-page .cx-messages-thread-head small { color:var(--cx-muted,#929198); font-size:11px; }
+.cx-messages-page .cx-messages-thread-actions { display:flex; gap:6px; }
+.cx-messages-page .cx-messages-messages { flex:1; padding:16px; display:flex; flex-direction:column; gap:10px; overflow-y:auto; max-height:420px; }
+.cx-messages-page .cx-message { display:flex; flex-direction:column; max-width:70%; }
+.cx-messages-page .cx-message.me { align-self:flex-end; align-items:flex-end; }
+.cx-messages-page .cx-message.them { align-self:flex-start; align-items:flex-start; }
+.cx-messages-page .cx-message-bubble { padding:8px 12px; border-radius:12px; font-size:13px; }
+.cx-messages-page .cx-message.me .cx-message-bubble { background:#d9b45b; color:#0b0b0d; }
+.cx-messages-page .cx-message.them .cx-message-bubble { background:rgba(255,255,255,0.08); }
+.cx-messages-page .cx-message-time { font-size:10px; color:var(--cx-muted,#929198); margin-top:2px; }
+.cx-messages-page .cx-messages-composer { display:flex; align-items:center; gap:8px; padding:10px 12px; border-top:1px solid rgba(255,255,255,0.08); }
+.cx-messages-page .cx-messages-composer input { flex:1; }
+@media (max-width:760px) { .cx-messages-page .cx-messages-layout { grid-template-columns:1fr; } }
