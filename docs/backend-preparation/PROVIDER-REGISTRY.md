@@ -2850,3 +2850,85 @@ Sources: https://developers.cloudflare.com/r2/pricing/ ; https://aws.amazon.com/
 
 **D30 status: BOT/CAPTCHA, FRAUD SIGNALS, CONSENT MANAGEMENT AND BACKUP PROVIDERS DOCUMENTED — PERMANENT-FREE VS TRIAL/PAID/SELF-HOSTED COSTS DISTINGUISHED — TWO FULLY QUALIFIED COMMERCIAL FREE FALLBACKS AND INDEPENDENT FREE DISASTER-RECOVERY STORAGE NOT PROVEN.**
 
+## D31 — Philippine-specific providers: SMS/OTP, telecom routing, identity verification and local payments
+
+**Research date: 2026-12-30. Scope: provider eligibility, pricing, Philippine operating rules and evidence gaps only. This addendum does not select an application architecture, create provider accounts, or activate integrations.**
+
+### SMS and OTP delivery in the Philippines
+
+| Provider | Philippine evidence and published terms | Cost / free-tier classification | Qualification |
+|---|---|---|---|
+| Semaphore | Philippine SMS API advertises Globe, Smart, Sun and DITO coverage. FAQ states ₱0.56 per 160-byte credit inclusive of VAT; first sender name is free, additional sender names cost 200 credits/month or 2,000 credits/year. Sender-name approval can take up to five business days. Dedicated OTP route costs 2 credits per 160-character SMS. | Paid per message; free account signup / first sender name is not free SMS delivery. | Strong local candidate for PH-first OTP testing. Ordinary messages may be delayed during high traffic; OTP route is separately priced and is not a delivery SLA. Validate throughput, DLR accuracy, route performance across carriers, sender-name approval and account eligibility. |
+| PhilSMS | Advertises rates starting at ₱0.35/SMS, no minimum top-up, two-way messaging and official routes through Smart, DITO and Globe. | Paid per message; no recurring free production quota established. | Local price/route candidate. Public claims do not establish independently measured delivery, OTP-specific routing, concurrency ceiling, contractual SLA or 1M-user capacity. Obtain written quote and run carrier-by-carrier tests. |
+| Globe Labs / Globe Business m360 | Globe Labs documentation describes SMS APIs for Globe/TM subscribers with subscriber-consent and access-token workflow. Globe Business lists m360 SMS API for branded messages, OTPs and notifications. | No permanent-free production SMS allowance or current public unit price verified. | Direct-network / enterprise candidate, not a confirmed free fallback. Confirm current API access, consent workflow, onboarding and price with Globe. |
+| Twilio | PH pricing page (November 2026) lists outbound SMS at US$0.241 per segment for mobile and alphanumeric sender ID; international customers may pay higher rates and carrier fees may apply. PH guidelines say unregistered sender IDs are blocked from 7 April 2025 and branded alphanumeric IDs must be registered. | No-card start is advertised, but SMS is usage-priced; not free production messaging. | International fallback candidate only after PH sender-ID registration, route availability, account eligibility and total delivered-message cost are confirmed. |
+| Sinch / Vonage / Telnyx | Sinch says PH alphanumeric sender-ID registration requires indemnity documentation, review up to one month and another 4–6 weeks for registration; its PH guidance limits short-code use cases. Vonage and Telnyx also document sender-ID pre-registration requirements and PH-specific restrictions. | No recurring free production SMS quota verified. | Additional commercial alternatives, but not automatically interchangeable: sender-ID rules, carrier routing and use-case restrictions differ. Obtain written confirmation for OTP traffic. |
+
+**PH SMS compliance and deliverability notes**
+- Treat branded alphanumeric sender-ID registration as a launch prerequisite. Twilio says unregistered sender IDs are blocked; Vonage and Telnyx also document pre-registration. Exact processes and evidence differ by provider and network.
+- Use an approved brand sender ID; do not assume generic labels such as “OTP”, “INFO” or “SMS” will be accepted. Avoid shortened URLs in authentication messages; Vonage reports carrier blocking of some URL shorteners.
+- Promotional/broadcast traffic requires prior opt-in and opt-out handling. Keep authentication OTP traffic distinct from marketing/broadcast messaging and follow each provider's current acceptable-use rules.
+- A provider's route claim is not a substitute for live delivery tests on Globe, Smart and DITO SIMs, including ported numbers, delayed delivery, retries, duplicate messages, expired codes and peak-hour conditions.
+- No vendor's published free-tier claim establishes a permanent-free commercial PH production SMS/OTP quota.
+
+### Philippine telecom network coverage and carrier dependencies
+
+- Relevant national mobile network operators include Globe, Smart and DITO. Semaphore advertises access to all three; PhilSMS advertises routes through Globe, Smart and DITO.
+- Globe Business lists m360 SMS API and voice API for business notifications and OTP use cases. Globe Labs developer documentation describes SMS integration subject to subscriber consent/access-token workflows.
+- DITO's public site provides an area-coverage checker, but a nationwide marketing claim is not evidence of reliable indoor or outdoor signal at a particular address.
+- **Local Aklan/Lezo qualification remains unknown:** no site survey, SIM-based signal test, carrier-specific delivery test or provider SLA verification was performed. Do not assume equivalent coverage or service quality across the networks.
+- Measure delivery success and latency separately by originating carrier, recipient carrier, region, ported-number status and time-of-day. A carrier outage is distinct from an SMS aggregator outage.
+
+### National ID / PhilSys identity verification
+
+- PhilSys National ID eVerify supports public viewing of information, but integration/authentication is not equivalent to unrestricted public API access.
+- eVerify Terms of Use distinguish general-public users from authorized representatives. Authorized representatives from private entities and other organizations can create accounts, submit organizational onboarding as a PhilSys relying party, manage subscriptions to authentication services and access relying-party functions.
+- PhilSys FAQ states government agencies and private-sector entities cannot store the National ID Number itself in their databases; they may store specific tokens that establish uniqueness and support authorized cross-checking, subject to consent or legal authority.
+- Treat PhilSys as a **restricted onboarding / relying-party candidate**, not a free public verification API. Eligibility, documentary requirements, approval, service subscription, technical access, data-processing terms and fees must be confirmed with PSA/eVerify.
+- Public sources identify private-sector relying-party contact channels, but this research does not establish that CheckmaîtréX is approved, eligible, onboarded or entitled to production integration.
+- Existing D23 commercial identity vendors (Veriff, Sumsub, Persona and Yoti) remain possible alternatives subject to Philippine document coverage, biometric/face-match performance, pricing, data residency, DPA obligations and vendor approval. Sandbox/trial allowances are not permanent-free production checks.
+
+### Local payment infrastructure and published fees
+
+| Provider / rail | Philippine capability and public price evidence | Cost / qualification |
+|---|---|---|
+| PayMongo | Current pricing lists QR Ph at 1.34% (2.23% with instant settlement on request), GCash 2.23%, Maya wallet 1.79%, cards 3.125% + ₱13.39 and other local rails. Standard access advertises no setup fee or monthly fee. | No monthly platform fee does not mean free processing. Transaction fees apply; merchant onboarding and approval required. |
+| Maya Business | Current pricing lists QR Ph and Maya QR from 1.0% MDR; GCash 2%; cards from 3.50% MDR + ₱10 for Checkout; other methods vary. Maya describes QR Ph acceptance through Checkout, plugins, invoices, payment links and in-store QR products. | Paid per transaction; no free processing. Confirm current product, contract rate, settlement terms and API eligibility. Older PayMaya Enterprise pages show historical rates and should not override current Maya Business pricing. |
+| Xendit | PH pricing lists QRPH at 1.50% (minimum ₱15) plus ₱11 Xendit processing fee; domestic cards at 3.50% plus ₱11; several local wallets, bank debits and over-the-counter methods are also listed. Its QRPH guide states dynamic QR only, PHP 1–50,000, 15-minute expiry and T+1 business-day settlement. | Paid per successful transaction / applicable API attempt. A separate Xendit fee article updated December 2026 describes a USD 50 monthly minimum fee in applicable billing circumstances, except the first transacting month; verify applicability in the actual PH contract before onboarding. |
+| GCash for Business | Current help page lists 3.2% MDR for cards and 1.0% for QRPH; no setup/monthly MDR fee unless the merchant contract says otherwise. | Merchant MDR applies to successful transactions. Confirm direct integration availability to the merchant account; a consumer GCash account does not establish gateway/API access. |
+| QR Ph | BSP-supervised interoperable QR standard allows payments from participating banks and e-wallets. PayMongo, Maya and Xendit publish QR Ph acceptance options. | QR Ph is a payment rail, not a free gateway or standalone provider fallback. Merchant acquirer/gateway fees and settlement rules still apply. |
+
+**Payment-provider findings**
+- PayMongo, Maya and Xendit provide meaningful local payment-method coverage, but all are paid transaction processors. No zero-fee commercial payment-processing provider or two permanent-free payment gateway fallbacks were verified.
+- No-monthly-fee does not mean free: MDR, fixed processing charges, payout fees, refund fees, chargebacks, VAT and settlement conditions can still apply.
+- A second gateway is not a complete payment failover until merchant approval, credentials, webhook verification, reconciliation, refund handling, idempotency and settlement have been independently tested. Do not assume a transaction can safely be retried on another gateway without checking the first gateway's final state.
+- QR Ph interoperability broadens customer payment choice but does not remove gateway concentration, bank/e-wallet outages or settlement dependencies.
+
+### D31 capacity, fallback and qualification assessment
+
+- **SMS/OTP:** Semaphore and PhilSMS are plausible PH-oriented candidates; Globe Business/m360, Twilio, Sinch, Vonage and Telnyx are additional commercial candidates. None is qualified here as a permanent-free commercial production service. A two-provider candidate shortlist exists, but independent route performance and failover have not been tested.
+- **Telecom coverage:** Multi-carrier routing is a provider claim, not proof of equal coverage or delivery. Local Lezo/Aklan coverage and end-to-end OTP performance remain unverified.
+- **Identity:** PhilSys eVerify is a controlled relying-party pathway, not an open free API. No free, unrestricted, production-grade Philippine government identity verification API was verified.
+- **Payments:** PayMongo, Maya and Xendit are local gateway candidates with transaction fees. GCash for Business and QR Ph are rails / merchant offerings, not zero-cost substitutes. No two free payment gateways exist in the verified evidence.
+- **One million users:** no public free allowance or vendor marketing statement demonstrates capacity for 1M registered users, 1M MAU, peak DAU, OTP bursts, payment concurrency or 1M simultaneous sessions. Obtain contractual throughput, TPS, queueing, rate limits, SLA, support escalation and volume pricing; conduct load and carrier tests before any scale claim.
+- No provider accounts were created, no API keys or payment methods were entered, no SMS was sent, no identity check or payment was processed, and no staging or production system was touched.
+
+**D31 status: PH SMS/OTP, TELCO, PHILSYS IDENTITY AND LOCAL PAYMENT PROVIDERS DOCUMENTED — FREE VS PAID DISTINCTIONS AND PH SENDER-ID / RELYING-PARTY REQUIREMENTS RECORDED — NO PERMANENT-FREE PRODUCTION SMS, IDENTITY OR PAYMENT FALLBACK PAIR VERIFIED — LOCAL COVERAGE, CONTRACTUAL SLA, PROVIDER FAILOVER AND 1M-USER CAPACITY NOT PROVEN.**
+
+**D31 primary references**
+- Semaphore pricing, sender-name rules and OTP API: https://semaphore.co/faq ; https://semaphore.co/ ; https://api.semaphore.co/docs
+- PhilSMS PH SMS API and pricing: https://www.philsms.com/
+- Globe Labs API documentation: https://github.com/globelabs/gl-docs
+- Globe Business m360 SMS API: https://www.globe.com.ph/business/business-applications/marketing-technology/api
+- Twilio PH SMS pricing and sender-ID rules: https://www.twilio.com/en-us/sms/pricing/ph ; https://www.twilio.com/en-us/guidelines/ph/sms
+- Sinch PH sending requirements: https://support.app.sinch.com/hc/en-us/articles/13995288504847-Philippines-Sending-requirements
+- Vonage PH SMS restrictions: https://api.support.vonage.com/hc/en-us/articles/204017413-Philippines-SMS-Features-and-Restrictions
+- Telnyx PH SMS guidelines: https://support-v2.telnyx.com/en/articles/6531682-philippines-sms-guidelines
+- PhilSys FAQ and eVerify terms: https://philsys.gov.ph/faq-frequently-asked-questions/ ; https://everify.gov.ph/terms-of-use
+- PayMongo pricing: https://www.paymongo.com/en/pricing
+- Maya Business pricing and QR Ph: https://www.maya.ph/business/pricing ; https://www.maya.ph/business/qr-ph
+- Xendit PH pricing and QRPH rules: https://www.xendit.co/en/pricing/ ; https://help.xendit.co/hc/en-us/articles/39906724319769-What-is-QRPH
+- Xendit fee application: https://docs.xendit.co/transaction-fees
+- GCash for Business MDR: https://help.gcash.com/hc/en-us/articles/55684605325593-Merchant-Discount-Rate-MDR
+- DITO public coverage checker: https://dito.ph/
+
