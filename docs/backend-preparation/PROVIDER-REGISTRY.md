@@ -989,3 +989,140 @@ Sources:
 - Define backup RPO/RTO and run restore drills independent of the primary provider.
 
 **No provider was connected, no account was created, no secrets were added, and no staging or production systems were changed. This addendum is research/documentation only.**
+
+
+---
+
+## Addendum D10 — Mandatory provider redundancy, fallback and independent recovery framework
+**Research date:** 30 December 2026  
+**Priority:** Architecture-wide requirement. This addendum applies to every provider category in this registry, not only newly researched providers.  
+**Budget constraint:** $0 recurring cost target; free tiers only. No card, paid trial, automatic paid overage or paid failover may be assumed acceptable.
+
+### D10.1 Non-negotiable redundancy rule
+
+Every provider dependency must have a documented continuity plan before it can be approved for production. The plan must identify:
+
+1. **Primary provider** — selected default service.
+2. **Secondary provider or alternate operating mode** — a genuinely usable fallback, not merely a name in a list.
+3. **Independent export/backup** — data or configuration remains recoverable outside the primary provider.
+4. **Failover trigger** — objective conditions for switching, including outage, quota exhaustion, account suspension, security incident, unacceptable latency or provider retirement.
+5. **Failover procedure** — tested steps, responsible owner, DNS/configuration/secret changes and rollback.
+6. **Data consistency method** — how records created or changed during an outage are reconciled.
+7. **Recovery verification** — restore/failback test and evidence.
+8. **Free-tier feasibility** — verify both primary and fallback can operate within their own free quotas at expected load, with no surprise paid usage.
+
+A fallback is not production-ready merely because a vendor advertises a free tier. It must pass account eligibility, API access, commercial-use, quota, data export, restore and test checks.
+
+### D10.2 Redundancy levels
+
+| Level | Meaning | Acceptability |
+|---|---|---|
+| R0 — No fallback | Single provider; no usable alternative. | **Not acceptable for critical production dependencies.** May be temporarily tolerated for non-critical optional features with graceful degradation and documented risk. |
+| R1 — Manual portability | Data/configuration can be exported and restored to an alternative, but failover is manual. | Acceptable for low-frequency or non-critical services when RTO is documented. |
+| R2 — Tested standby | A second provider or alternate mode has been tested, with runbook and data synchronization/export procedure. | Target for critical services under the free-tier constraint. Standby need not run continuously if it can be activated within the agreed RTO. |
+| R3 — Active-active | Multiple providers serve live traffic and data is synchronized continuously. | Not the default: costly in engineering, quotas and consistency risk. Use only where justified and demonstrably free. |
+
+**Important:** “two free accounts” does not automatically mean high availability. Free accounts may share a vendor control plane, region, identity provider, quota pool, network dependency or suspension policy. Record correlated failure risks.
+
+### D10.3 Service-by-service primary, fallback and recovery matrix
+
+The entries below are candidate patterns, not approved integrations. Provider choices remain subject to the registry's normal qualification checklist.
+
+| Service / provider family | Primary candidate | Fallback / alternate mode | Independent data/config backup | Failure behavior and caveats |
+|---|---|---|---|---|
+| Edge compute / API hosting (Workers) | Cloudflare Workers | Portable application adapter to another free-eligible edge/serverless host; static/read-only mode where possible | Version-controlled source, deployment artifacts, environment-variable inventory without values, route/DNS manifest | Keep business logic platform-neutral. A second host is only a candidate until free quotas, runtime compatibility and deployment are tested. |
+| D1 relational database | Cloudflare D1 | Export/import to a separately hosted SQLite-compatible or PostgreSQL datastore; application read-only mode during migration | Scheduled encrypted logical exports to an independent object store plus schema/migration files in Git | D1 Time Travel is useful provider-native recovery, but not independent vendor disaster recovery. Current docs state 7 days on Workers Free and 30 days on Workers Paid; verify database storage subsystem compatibility. |
+| PostgreSQL (Neon / Supabase / other) | One selected PostgreSQL provider only | A second portable PostgreSQL provider or a separately restorable local/offline PostgreSQL dump | Encrypted pg_dump/logical backups, schema migrations, role/permission inventory and restore tests stored independently | Neon Free includes up to 6 hours of instant-restore history and one manual snapshot; not a substitute for off-provider backups. Supabase Free does not provide automatic daily backups; manually export using its documented CLI workflow. |
+| Authentication (Clerk / Auth0 / Firebase / Appwrite / Supabase) | One authoritative identity provider | A pre-designed portable identity migration path; emergency recovery/admin access that does not depend solely on the same IdP | User ID mapping, verified email/phone status, provider subject IDs, role/permission exports where supported, recovery-code policy; never export password hashes unless legally and technically supported | Do not casually run two independent user stores or dual-write credentials. Preserve stable internal user IDs. Passwords/passkeys may not be portable; plan account linking and secure re-verification. |
+| Email delivery (Brevo / Resend / other) | One transactional email provider | Second SMTP/API adapter with verified sender domain; user-facing in-app notification fallback | Template source, sender/domain DNS records, suppression/bounce state, event IDs and delivery audit log | Queue and retry idempotently. Do not send duplicate password-reset or verification messages during provider switching. |
+| Push notifications (FCM / OneSignal) | FCM or selected push service | In-app notification inbox; alternate push adapter where device token/provider support allows | Canonical notification events and user preferences in app database; device token lifecycle metadata | Push delivery is best-effort. Never make push the only record of a security or account event. Device tokens are not necessarily portable between push providers. |
+| Realtime / Messenger (Durable Objects / Supabase Realtime / Ably / PubNub / Socket.IO) | One selected realtime transport | Polling or reconnect-based REST sync; alternate WebSocket adapter if separately tested | Persist messages, attachments metadata, read states and moderation actions in the canonical database; export attachment objects separately | Realtime is a delivery channel, not the message system of record. On outage, users must reconnect and fetch missed messages from durable storage. |
+| Object storage / media (R2 / Cloudinary / ImageKit / other) | One selected object store for originals | Secondary object store or user re-upload workflow for non-critical derivatives | Independent encrypted object export with manifest, checksum, MIME type, size, owner, visibility and retention metadata | Maintain provider-neutral object keys and metadata. Cloudinary/ImageKit transformations are not equivalent to original-file backups. Do not assume free egress/API quotas for bulk migration. |
+| Search (DB-native / Meilisearch / Typesense / Algolia) | Database-native search initially | Rebuildable DB query or local index; second search engine only if necessary | Canonical records remain in database; index schema and rebuild job in Git | Search indexes are derived data. Rebuild them from canonical records; do not treat the index as the only copy. |
+| AI gateway / model provider (OpenRouter / Kilo / direct APIs) | Configurable provider router | Another eligible free model/provider; deterministic non-AI workflow | Prompt templates, model/provider IDs, policy versions, structured outputs and evaluation fixtures in Git; no private user data in provider logs by default | AI is optional and non-critical. On quota/outage, queue or disable AI features and preserve core chess, accounts and data operations. Free-model availability and limits can change without notice. |
+| Chess engine / Stockfish | Client-side Stockfish WASM where supported | Existing deterministic rules engine plus user-visible analysis-unavailable state; alternative engine build only after license/performance review | Pin engine version, source commit, network/binary checksums, build instructions and license notices | Legal move validation must not depend on remote engine availability. Server analysis is optional and queueable. |
+| Chess public data (Lichess / Chess.com / FIDE files) | Source-specific adapter per dataset | Another authorized source where equivalent data and rights exist; otherwise mark source unavailable and retain last verified snapshot | Store raw source files/responses where terms allow, retrieval timestamp, source URL, parser version and normalized records | Never silently substitute one rating system for another. Respect each source's rate limits and redistribution terms. No unverified federation API. |
+| Analytics (PostHog / Umami / Matomo) | One selected analytics tool | First-party aggregate counters or disable analytics | Event schema, privacy settings, dashboards/configuration export and minimal aggregate data export | Analytics outage must not affect product operation. Do not duplicate sensitive events across vendors merely for redundancy. |
+| Error tracking (Sentry / Better Stack / alternatives) | One selected error tracker | Structured server logs and health endpoints; second tracker only if free quotas justify it | Application logs with redaction, release identifiers, stack traces without secrets and alert rules in version control | Monitoring and error-tracking vendor outage must not hide the app's own health endpoint or logs. |
+| Uptime / status / incident communication | One external monitor | Independent synthetic check or a second free monitor; static status page hosted separately | Status page source, incident templates, monitor inventory, escalation contacts and incident log | Avoid monitoring a provider solely from within that same provider. A status page must remain reachable during primary hosting failure. |
+| CI/CD and source control (GitHub Actions / alternatives) | GitHub Actions | Reproducible manual release workflow and portable build scripts; alternate CI only if free quotas are confirmed | Git repository, release artifacts, workflow files, dependency lockfiles, SBOM and signed checksums where supported | Keep builds reproducible. CI outage must not cause unreviewed or automatic production deployment. |
+| Security scanning (CodeQL / Semgrep / Gitleaks / Trivy / OSV) | Multiple independent scanners where practical | Local/open-source scanner workflow and manual security review | Scan configuration, suppression rationale, SBOM, findings and remediation history | One scanner is not a complete security control. Secret revocation and incident response remain independent of scanner availability. |
+| Translation (LibreTranslate / Argos / other) | Human-reviewed locale catalog | English/Filipino fallback strings; no external translation service | Source locale files, glossary, reviewed translations and version history | Never block core workflows on translation API uptime. Never transmit private messages for automatic translation by default. |
+| PDF/document generation (WeasyPrint / Gotenberg / browser print) | Portable HTML/CSS template pipeline | Browser print or alternate renderer | Templates, fonts/licenses, source data, output checksum and generation audit metadata | Preserve source data so documents can be regenerated. Renderer outage must not destroy official records. |
+| Maps/geocoding (MapLibre / Nominatim / alternate tile/geocoder) | Optional map adapter | Text address/venue and cached permitted coordinates | Venue records and provider attribution/license metadata | Do not make venue discovery or tournament registration depend on one free geocoder. Respect usage policies; public Nominatim is not a bulk production geocoding service. |
+| Backup/archive provider | One independent object-storage target | Second export destination or user-controlled encrypted download | Encrypted backup manifests, checksums, retention metadata and restore instructions | A backup stored only with the database vendor is not independent. Test restore from a different account/provider. |
+
+### D10.4 Verified recovery facts added to the decision process
+
+- **Cloudflare D1:** Time Travel is provider-native point-in-time recovery. Current official documentation says the Workers Free plan can restore within the last 7 days and Workers Paid within 30 days; it is always enabled and has no separate restore charge. Confirm the database uses the supported production storage subsystem. Source: https://developers.cloudflare.com/d1/reference/time-travel/
+- **Neon Free:** includes up to 6 hours of instant-restore history (limited to 1 GB of changes per project) and one manual snapshot. Free compute can suspend when monthly CU-hours or transfer limits are exhausted, which can also prevent exports until service resumes. Sources: https://neon.com/docs/introduction/plans and https://neon.com/docs/postgres/backup-restore/branch-restore
+- **Supabase Free:** does not automatically provide daily backups. Supabase recommends manual exports using its CLI for free projects. Database backups do not include objects in Supabase Storage; those objects require a separate backup. Sources: https://supabase.com/kb/faqs/platform/free-plan-backups and https://supabase.com/docs/guides/platform/backups
+- **Cloudflare Workers:** deployments can be rolled back to a previously deployed version, but rollback is not a replacement for data backups and asset compatibility must be checked. Source: https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/
+
+### D10.5 Canonical data ownership and provider portability
+
+To prevent lock-in and inconsistent fallback behavior:
+
+1. Every domain entity must have an application-owned stable ID, independent of provider IDs.
+2. Define canonical schemas for users, profiles, ratings, games, PGNs, tournaments, messages, notifications, media metadata, moderation records and audit events.
+3. Keep provider IDs in explicit mapping tables, never as the sole application primary key.
+4. Use provider adapters behind stable application interfaces; do not expose provider-specific SDK objects across domain boundaries.
+5. Use an outbox/event pattern for durable asynchronous work. Events need unique IDs, retry limits, idempotency keys, dead-letter handling and replay controls.
+6. Keep migrations and seed/reference data in Git. Never rely solely on a vendor dashboard's manually configured state.
+7. Keep a data export format and import validator for each system of record.
+8. Use UTC timestamps, explicit source/effective dates, versioned schemas and checksums.
+9. Store secrets only in approved server-side secret management; maintain a rotation runbook without committing secret values.
+10. Ensure data deletion, consent withdrawal and retention policies propagate to replicas, exports and downstream processors according to applicable law and policy.
+
+### D10.6 Free-tier redundancy strategy — avoid paying for idle standby
+
+The target is **recoverability and graceful degradation first**, not expensive active-active duplication.
+
+- Keep the secondary provider dormant where possible. Verify that an account and free tier remain eligible without requiring paid compute.
+- Automate encrypted exports only when a permitted, free execution environment and storage quota exist; otherwise document an owner-triggered export with a defined frequency and reminder.
+- Use portable open-source tools for dumps, checksums, migration validation and restore tests.
+- Maintain an emergency read-only mode for database or write-path incidents.
+- Cache only public, licensed data with a freshness timestamp and clear stale-data label.
+- Queue retryable email, notification and analysis jobs; do not queue security-sensitive operations indefinitely.
+- Apply hard application-level quotas and circuit breakers before vendor quotas are exhausted.
+- Disable non-critical analytics, AI, maps, media transformations and advanced analysis before core account/game functions are affected.
+- Never configure paid overage as the automatic fallback. If a free quota is exhausted, degrade safely and notify the owner.
+
+### D10.7 Required per-provider readiness record
+
+Every row in the provider registry must eventually have these fields:
+
+- Provider and exact product/plan
+- Category and business capability
+- Free tier: permanent vs trial; card requirement; commercial-use eligibility
+- Hard quotas, reset period, inactivity/suspension behavior and overage behavior
+- Primary/fallback/experimental status
+- Secondary provider or alternate mode
+- Canonical data source and provider-specific identifiers
+- Export/API availability and format
+- Backup location independent of provider
+- Encryption and access-control approach
+- Failover trigger and runbook
+- RPO and RTO target
+- Last failover test and last restore test
+- Known correlated failure risks
+- Data residency, privacy, retention and deletion constraints
+- Owner approval and production status
+
+Use the status **UNVERIFIED** if any critical field is unknown. Do not mark a provider "ready" based only on a pricing page.
+
+### D10.8 Release gates — no production approval without evidence
+
+- [ ] Inventory every direct and transitive external dependency, including DNS, OAuth, email domain, CDN, package registry and CI.
+- [ ] Assign a primary and fallback/alternate mode to every critical dependency.
+- [ ] Confirm fallback free tier is usable, not a trial, and has no required paid overage.
+- [ ] Export representative data from each system of record.
+- [ ] Restore data into an independent environment/provider and validate row counts, relationships, checksums and application behavior.
+- [ ] Test provider outage, quota exhaustion, API timeout, invalid credentials and account suspension.
+- [ ] Test failback and conflict reconciliation after writes occurred during degraded operation.
+- [ ] Verify authentication recovery without relying on the failed identity provider.
+- [ ] Verify status/incident communication remains available if primary hosting is down.
+- [ ] Document RPO/RTO and user-visible degraded behavior.
+- [ ] Obtain explicit owner approval before creating accounts, connecting services, staging writes, changing secrets/settings or production activation.
+
+**Current state:** This addendum defines the required architecture and qualification process. It does not claim that every provider already has a tested backup, that a secondary account exists, or that failover has been implemented. No provider was connected, no account was created, no secrets were added, and no staging or production systems were changed.
