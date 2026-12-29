@@ -2331,3 +2331,82 @@ Sources: PayMongo pricing https://www.paymongo.com/en/pricing ; Stripe Radar htt
 - No end-to-end payment, refund, chargeback, reconciliation, webhook replay, tax invoice, or settlement test has been performed.
 
 Status: PHILIPPINE PAYMENT CANDIDATES DOCUMENTED — PROCESSING IS PAID PER TRANSACTION — MO R OPTIONS ARE PAID OR SELF-HOSTED — BIR ACCREDITATION MUST BE VERIFIED — NO FREE PAYMENT FALLBACK CLAIMED.
+
+
+## D23 — Identity/KYC, age and document verification, e-signatures, account takeover and device intelligence
+
+Research date: 2026-12-30. Provider research only. No app architecture, identity data model, onboarding flow, risk rules, SDK integration, or implementation is included.
+
+### Identity verification / KYC / document verification
+
+| Provider | Published free allowance / pricing | Qualification |
+|---|---|---|
+| Veriff Self-Serve | 15-day Premium trial, no card; includes 50 live verifications and unlimited sandbox tests. Paid Essential starts at $0.80/verification with $49 monthly minimum; Plus $1.39 and Premium $1.89, with higher minimums. | Trial only; not permanent free. Vendor lists 230+ countries and 12,500+ documents. |
+| Sumsub | Sandbox is free and does not generate billing; up to 500 applicant profiles per 24 hours in sandbox. Production Basic starts at $1.35/verification with $149 minimum monthly commitment; Compliance $1.85 with $299 minimum. | Paid production, free sandbox only. |
+| Persona | 60-day no-card trial; sandbox supports simulated verification. Eligible trial accounts may request up to 50 live production verifications after business review. Essential starts at $250/month on annual contract, includes 500 services, then $1.50/service. | Trial/paid; production access and live-verification eligibility require review. |
+| Yoti | Free Identity Verification sandbox with mock documents and simulated outcomes; production keys/account require onboarding. | Sandbox candidate; no public permanent-free production allowance established. |
+
+Sources: Veriff https://www.veriff.com/pricing ; Sumsub https://sumsub.com/pricing/ and sandbox https://docs.sumsub.com/docs/test-in-sandbox ; Persona https://help.withpersona.com/articles/6oZbzp7jb7AWGClF5vpY3K/ and https://help.withpersona.com/articles/6I2kGhfPvSuUjYq4z6tpmB/ ; Yoti https://developers.yoti.com/identity-verification/sandbox and https://developers.yoti.com/identity-verification/production-keys .
+
+### Age verification and age estimation
+
+- Persona advertises both ID-based age verification and selfie-based age estimation. Production pricing is within its paid service model; its free trial is limited and not an unlimited production service.
+- Yoti provides age/identity verification sandbox tooling; production eligibility and pricing require commercial onboarding. Do not count sandbox simulations as real age checks.
+- ROC age estimation advertises 100 free production API credits, but only eligible US-based businesses can activate them, a credit card is required, and billing automatically begins on the $49/month Starter package after the initial credits unless cancelled. This is not a viable no-card Philippine free-tier option.
+- Age estimation is not equivalent to document-backed age verification. Accuracy, bias, legal acceptance, age thresholds, retention, and appeal process must be evaluated separately.
+
+Sources: Persona FAQ https://withpersona.com/persona-faq/ ; Yoti sandbox https://developers.yoti.com/identity-verification/sandbox ; ROC pricing https://roc.ai/age-estimation-api/ .
+
+### Electronic signatures and document signing
+
+| Provider | Published free allowance / pricing | Qualification |
+|---|---|---|
+| DocuSeal Cloud Basic | $0/user/month; 10 signature-request emails/month, indefinite document retention, multiple signers and audit log. API/embedding is not included in Cloud Basic; production API/embedding requires Pro at $20/user/month plus $0.20 per completed document. | Useful free manual signing candidate; not free embedded/API production. |
+| DocuSeal Open Source | Free self-hosted signing software; unlimited requests advertised for the open-source edition. User must provide hosting, storage, email delivery, backups, updates and security operations. | Free license, not free hosted infrastructure. |
+| SignWell | Free developer account: 3 documents/month and unlimited API test usage. API production: first 25 documents/month free only with a credit card on file; usage after that starts at $0.85/document. | Not no-card production API; limited free account and paid usage. |
+| Dropbox Sign | Free API test mode; paid API Essentials starts at $75/month billed annually and includes 50+ signature requests/month. | Sandbox/testing only; production API is paid. |
+
+Sources: DocuSeal https://www.docuseal.com/pricing and https://www.docuseal.com/on-premises ; SignWell https://www.signwell.com/api-pricing/ ; Dropbox Sign https://sign.dropbox.com/products/dropbox-sign-api .
+
+### Account takeover protection (ATO) and authentication abuse
+
+- Cloudflare Turnstile Free supports up to 20 widgets, 10 hostnames/widget and unlimited challenges/verification requests; its documented purpose is bot/challenge mitigation. It is not a complete account-takeover detection product, identity proof, MFA service, or credential-stuffing guarantee.
+- Veriff, Sumsub and Persona include identity/fraud signals within paid verification products, but KYC at account creation does not by itself prevent later credential theft, session hijacking, SIM swap, phishing, or malicious recovery.
+- No separately hosted, permanent-free ATO risk engine with a verified commercial 1M-user allowance was identified in this research batch.
+- hCaptcha/reCAPTCHA remain D14 candidates pending renewed commercial terms, quotas and no-card validation; do not count them as full ATO products.
+
+Sources: Cloudflare Turnstile plans https://developers.cloudflare.com/turnstile/plans/ ; Veriff https://www.veriff.com/pricing ; Sumsub https://sumsub.com/pricing/ ; Persona https://withpersona.com/persona-faq/ .
+
+### Device and session risk intelligence
+
+| Provider | Published free allowance / pricing | Qualification |
+|---|---|---|
+| Fingerprint (hosted) | Free plan: 1,000 monthly identification API requests for Web/iOS and 500,000 for Android; identification API rate limit 5 requests/second. Server API requests are free within account limits. | Useful Android-specific trial/candidate, but web/iOS quota is very small; 500K Android calls are not unlimited and must not be confused with 500K users. |
+| Fingerprint Pro Plus | Starts at $99/month; includes 20,000 Web/iOS requests and 500,000 Android requests. | Paid. |
+| FingerprintJS OSS | MIT-licensed, client-side browser fingerprinting library; lower accuracy, more collisions, no server-side processing or Smart Signals. | Free software, not equivalent to hosted device intelligence or reliable identity proof. |
+| Cloudflare Turnstile | Free bot challenge and ephemeral challenge signals; Enterprise offers advanced device fingerprinting/ephemeral IDs. | Complementary anti-bot tool, not a substitute for a device reputation/risk platform. |
+
+Sources: Fingerprint pricing https://fingerprint.com/pricing/ ; billing and quotas https://docs.fingerprint.com/docs/billing ; FingerprintJS comparison https://fingerprint.com/fingerprintjs/ ; Turnstile plans https://developers.cloudflare.com/turnstile/plans/ .
+
+### Privacy, data protection and Philippine eligibility gate
+
+- Government ID images, selfies, face templates/biometrics, age signals, device identifiers and fraud profiles can be highly sensitive personal data. Before production selection, review the Philippine Data Privacy Act, NPC issuances, lawful basis, transparency/consent where required, purpose limitation, retention/deletion, processor contracts, international transfers, access controls, breach response, and data-subject rights.
+- Do not collect/store raw ID or biometric material merely because a vendor API supports it. Confirm what the vendor stores, where it stores it, retention/deletion controls, subprocessors, encryption, and whether data is used for model training.
+- Check whether a provider can verify Philippine-issued identity documents and support the actual user population, not just a broad global-country marketing statement.
+- Age estimation must not be represented as conclusive identity verification. Provide appropriate fallback/manual review and appeal routes where required.
+- No provider's legal/compliance certification alone establishes compliance of the customer's use case.
+
+Reference: National Privacy Commission, Philippines https://privacy.gov.ph/ .
+
+### Million-user and fallback verdict
+
+- KYC/IDV, age checks and e-signatures are metered services. A small free trial or sandbox is not a permanent production fallback; cost must be modelled per completed verification/signature and per active user who actually triggers the check.
+- Veriff's 15-day trial/50 live checks, Persona's limited trial/production allowance, and Sumsub's sandbox are not permanent-free production plans.
+- Yoti has a sandbox but no permanent-free live production quota was established.
+- ROC's 100 free production credits are US-business-only, card-required and auto-convert to a paid monthly package; exclude for this project's no-card/Philippines preference.
+- DocuSeal's free Cloud Basic is not an API/embedding fallback; self-hosted open-source DocuSeal requires infrastructure and operations. SignWell production API free allowance requires a card. Dropbox Sign API is free only in test mode.
+- Fingerprint's Android free quota is 500K requests/month, while Web/iOS receive 1K; this does not qualify as 1M active-user coverage. FingerprintJS OSS is not an equivalent hosted risk service.
+- No two qualified permanent-free commercial hosted production fallbacks were established for KYC, age verification, e-signature API, ATO, or device intelligence.
+- No real Philippine ID verification, age decision, document signature, account-takeover simulation, device-risk load test, data deletion, vendor failover, or production security assessment has been performed.
+
+Status: SANDBOXES AND LIMITED FREE TIERS DOCUMENTED — PRODUCTION VERIFICATION IS PAID OR RESTRICTED — NO TWO VERIFIED PERMANENT-FREE PRODUCTION FALLBACKS PER CATEGORY — PRIVACY/PHILIPPINE ELIGIBILITY REVIEW REQUIRED.
