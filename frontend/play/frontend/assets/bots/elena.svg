@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Elena robot avatar">
+  <defs>
+    <radialGradient id="elena-bg" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#3a2760"/>
+      <stop offset="1" stop-color="#150f26"/>
+    </radialGradient>
+    <linearGradient id="elena-hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b86e6"/>
+      <stop offset="1" stop-color="#4d3b8c"/>
+    </linearGradient>
+    <linearGradient id="elena-skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2ecff"/>
+      <stop offset="1" stop-color="#c9bfe4"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" fill="url(#elena-bg)"/>
+  <circle cx="15" cy="22" r="1.8" fill="#c9b6ff" opacity=".65"/>
+  <circle cx="82" cy="18" r="1.4" fill="#c9b6ff" opacity=".6"/>
+  <circle cx="84" cy="64" r="2" fill="#c9b6ff" opacity=".45"/>
+  <path d="M20 96c2-17 13-26 28-26s26 9 28 26Z" fill="#3b2a66"/>
+  <path d="M24 54c0-20 10-36 24-36s24 16 24 36c0 13-4 21-8 27H32c-4-6-8-14-8-27Z" fill="url(#elena-hair)"/>
+  <ellipse cx="48" cy="50" rx="15" ry="18" fill="url(#elena-skin)"/>
+  <path d="M31 40c5-14 29-17 34 0-5-6-11-7-17-7s-12 1-17 7Z" fill="#6d5ac0"/>
+  <ellipse cx="42" cy="49" rx="2.6" ry="3" fill="#3b2a66"/>
+  <ellipse cx="54" cy="49" rx="2.6" ry="3" fill="#3b2a66"/>
+  <circle cx="42.8" cy="48" r=".9" fill="#b9f2ff"/>
+  <circle cx="54.8" cy="48" r=".9" fill="#b9f2ff"/>
+  <path d="M44 59c2.5 1.8 5.5 1.8 8 0" fill="none" stroke="#8d6b8f" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M38 34l4 2m16-2-4 2" stroke="#d9c9ff" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+</svg>

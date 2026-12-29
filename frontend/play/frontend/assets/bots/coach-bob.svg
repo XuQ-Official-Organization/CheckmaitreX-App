@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Coach Bob robot avatar">
+  <defs>
+    <radialGradient id="bob-bg" cx="50%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#1b4a5c"/>
+      <stop offset="1" stop-color="#0a1d26"/>
+    </radialGradient>
+    <linearGradient id="bob-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f6f0"/>
+      <stop offset="1" stop-color="#c3c8d2"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" fill="url(#bob-bg)"/>
+  <circle cx="14" cy="20" r="1.8" fill="#9fe3ef" opacity=".6"/>
+  <circle cx="82" cy="30" r="1.4" fill="#9fe3ef" opacity=".55"/>
+  <text x="16" y="86" font-size="30" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#d9b45b">&#9823;</text>
+  <circle cx="49" cy="13" r="4" fill="#d9b45b"/>
+  <rect x="47" y="14" width="4" height="11" rx="2" fill="#d9b45b"/>
+  <rect x="24" y="25" width="50" height="42" rx="14" fill="url(#bob-body)" stroke="#8d95a6" stroke-width="2"/>
+  <rect x="32" y="34" width="34" height="20" rx="9" fill="#10222b"/>
+  <circle cx="41" cy="44" r="4.6" fill="#7fe0ff"/>
+  <circle cx="57" cy="44" r="4.6" fill="#7fe0ff"/>
+  <circle cx="42.5" cy="42.5" r="1.6" fill="#ffffff"/>
+  <circle cx="58.5" cy="42.5" r="1.6" fill="#ffffff"/>
+  <path d="M43 52h12" stroke="#7fe0ff" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="32" y="69" width="34" height="24" rx="9" fill="url(#bob-body)" stroke="#8d95a6" stroke-width="2"/>
+  <path d="M49 72v14" stroke="#d9b45b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="49" cy="78" r="2.6" fill="#1b4a5c"/>
+</svg>
