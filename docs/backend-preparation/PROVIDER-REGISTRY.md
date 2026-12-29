@@ -1504,3 +1504,124 @@ Until these checks pass, it is a **candidate**, not a qualified backup. No live 
 - [ ] Obtain explicit owner approval before account creation, service connection, staging writes, secret/settings changes or production activation.
 
 **Honest status:** This addendum improves provider-by-provider chains and rechecks official free-tier limits, but it does not claim that the two-fallback requirement has passed. API hosting currently lacks two equivalent qualified free API fallbacks; database, authentication and object storage have candidate chains but remain unqualified pending eligibility, compatibility and restore evidence. No accounts were created, no providers connected, no secrets changed, no staging writes and no production changes were made.
+
+
+---
+
+## Addendum D14 — Security controls, secrets, observability and CI/CD fallback audit
+**Audit date:** 30 December 2026  
+**Scope:** Expand provider-specific fallback chains for anti-bot controls, edge/WAF protection, secrets management, application monitoring and CI/CD. This remains documentation-only research; no accounts, integrations, secrets or settings were changed.
+
+### D14.1 Qualification and independence rules
+
+A named alternative is not automatically a qualified fallback. Qualification still requires permanent-free eligibility, terms compatible with CheckmaîtréX, sufficient quota, independent failure domain, compatible interfaces, no accidental paid overage, and a successful failover/failback test. An open-source tool that requires a paid always-on host is not a zero-cost hosted fallback. Provider-native secrets, logs or build features are useful emergency controls but may share the same account/control-plane failure domain.
+
+### D14.2 CAPTCHA and automated abuse challenges
+
+| Primary | Fallback 1 | Fallback 2 | Role and limitation |
+|---|---|---|---|
+| Cloudflare Turnstile Free | hCaptcha Basic Free | Google reCAPTCHA Free/standard tier, subject to current terms and quota verification | Challenge/verification alternatives; integration adapters required. |
+| hCaptcha Basic Free | Cloudflare Turnstile Free | Google reCAPTCHA Free/standard tier, subject to current terms and quota verification | CAPTCHA alternatives; do not assume equal friction, privacy, accessibility or risk-scoring behavior. |
+| reCAPTCHA | Turnstile | hCaptcha Basic | Migration requires new site keys and server-side verification adapter. |
+
+**Official findings:**
+- Turnstile Free: up to 20 widgets/account, unlimited challenges/verification requests, up to 10 hostnames per widget, seven-day analytics lookback; Free is described as suitable for most production applications. It can be used independently of other Cloudflare services. Source: https://developers.cloudflare.com/turnstile/plans/
+- hCaptcha Basic is $0 and offers basic bot protection; Pro is paid ($139 monthly or $99/month annual billing in the current displayed pricing) and includes advanced passive mode/analytics. Do not mistake the Pro trial for the free plan. Source: https://www.hcaptcha.com/pricing
+- reCAPTCHA's exact current no-card, quota, commercial-use and product-transition conditions were not established in this pass; retain it as **UNVERIFIED**, not a qualified fallback.
+
+**Security design:** CAPTCHA is only one risk signal. Keep server-side verification, per-account/IP/device rate limits, email verification, abuse reporting, suspicious-activity audit events and human moderation. CAPTCHA must not be the only login or account-takeover defense. Provide accessible alternatives and avoid permanently locking out users when a provider is unavailable.
+
+**Status:** Turnstile and hCaptcha have official free-plan evidence, but two independent alternatives have not been exercised in CheckmaîtréX. Google reCAPTCHA is an unverified third candidate. **NOT QUALIFIED** until site-key provisioning, server verification, privacy review, accessibility and outage fallback tests pass.
+
+### D14.3 WAF, edge protection and application rate limiting
+
+| Primary | Fallback 1 | Fallback 2 | Assessment |
+|---|---|---|---|
+| Cloudflare Free WAF/security controls | AWS CloudFront flat-rate Free plan with included WAF features, subject to plan/region limits | Application-level middleware rate limiting and allow/deny rules | AWS is a separate provider; app middleware is degraded defense, not an equivalent managed WAF. |
+| AWS CloudFront flat-rate Free/WAF | Cloudflare Free security controls | Application-level middleware rate limiting | Requires DNS/CDN migration and rule translation; not a drop-in configuration backup. |
+| Provider-managed WAF | Second independent CDN/WAF provider | Application-level rate limits plus emergency feature lockdown | Do not treat a second product in the same provider account as an independent failure domain. |
+
+AWS states that there is no standalone AWS WAF Free tier. Its CloudFront flat-rate Free plan includes WAF for eligible traffic under the plan's limits (the cited AWS article specifies fewer than one million requests/month). Source: https://aws.amazon.com/blogs/security/introducing-aws-waf-simplified-pricing/
+
+**Decision:** AWS CloudFront Free is a conditional candidate, not yet a proven no-card production fallback for this project. Cloudflare's edge controls and AWS's managed WAF are not configuration-compatible. Application middleware is a C3 degraded fallback only and cannot replace volumetric DDoS protection. Define provider-neutral security policies (route, method, identity, rate window, action, audit reason) and compile them into provider-specific rules.
+
+**Required controls:** default-deny admin routes, strict authorization on every server endpoint, per-user and per-IP limits, login/OTP throttling, request body limits, origin protection, secure headers, CSRF protections where applicable, and an emergency read-only/registration-pause mode.
+
+### D14.4 Secrets and key management
+
+| Primary | Fallback 1 | Fallback 2 | Classification |
+|---|---|---|---|
+| Infisical Free | GitHub Actions encrypted repository/environment secrets | Cloudflare Worker encrypted secrets/bindings | GitHub and Cloudflare stores are deployment-scoped secret stores, not complete replacements for a centralized vault. |
+| GitHub Actions secrets | Infisical Free | Cloudflare Worker secrets | Requires workflow/runtime secret mapping and rotation procedure. |
+| Cloudflare Worker secrets | Infisical Free | GitHub Actions secrets | Cloudflare secrets protect runtime bindings; GitHub secrets protect CI workflows. Keep scopes separate. |
+
+**Official findings:**
+- Infisical Free is $0 forever and includes up to five identities, unlimited projects, 100+ integrations, secret sharing/references/imports/overrides and 2FA. Access controls, secret rotation, versioning, point-in-time recovery and audit-log retention are listed in paid plans, so do not assume those advanced governance controls are free. Source: https://infisical.com/pricing
+- GitHub Actions hosted-runner usage is free for public repositories; private repositories receive plan-dependent included minutes and storage. GitHub Free currently lists 2,000 minutes/month and 500 MB artifact storage for private-repo usage, subject to current billing policy. Source: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- Cloudflare Worker secrets are encrypted runtime bindings, but they are not a central vault with cross-provider identity governance. Source: https://developers.cloudflare.com/workers/configuration/secrets/
+
+**Decision:** Infisical Free is a viable small-team vault candidate, but its five-identity cap and missing paid-tier governance features must be considered. GitHub/Cloudflare secrets are independent scoped stores and emergency alternatives, not interchangeable vaults. Do not duplicate long-lived production secrets into all three systems. Prefer short-lived credentials where supported, least privilege, separate dev/staging/prod scopes, rotation on suspected exposure, and an owner-controlled break-glass procedure.
+
+**Status:** At least two storage mechanisms exist, but there are not yet two fully equivalent, independently governed free vault fallbacks. **NOT QUALIFIED** for a centralized secrets-vault redundancy requirement. Never put secrets in this registry, frontend bundles, issues, logs or test fixtures.
+
+### D14.5 Monitoring, uptime checks and error reporting
+
+| Primary | Fallback 1 | Fallback 2 | Classification |
+|---|---|---|---|
+| Grafana Cloud Free | Checkly Hobby | Sentry Developer | Overlapping but non-identical observability capabilities; combine carefully. |
+| Checkly Hobby | Grafana Cloud Free | Sentry Developer | Checkly is strong for synthetic API/browser checks; it is not a full log/metrics platform. |
+| Sentry Developer | Grafana Cloud Free | Checkly Hobby | Sentry is error monitoring; Grafana is metrics/logs/traces; Checkly is synthetic checks. No single substitute provides exact parity. |
+
+**Official findings:**
+- Grafana Cloud Free is always free, no credit card required, with usage limits and 14-day retention for metrics, logs, traces and profiles; free tier includes community support rather than an SLA. The Logs page currently lists 50 GB/month ingestion and 14-day retention. Sources: https://grafana.com/products/cloud/free-tier/ and https://grafana.com/products/cloud/logs/
+- Checkly Hobby is free forever and currently lists 10 uptime monitors, 1,000 browser checks, 10,000 API checks, six locations, two-minute frequency, one status page and email/Slack/webhook alerts. Source: https://www.checklyhq.com/pricing/
+- Sentry Developer is free for one user and includes error monitoring/tracing, email alerts and 10 custom dashboards. Its current included baseline lists 5,000 errors, 5 million spans, 5 GB logs, 50 session replays and one uptime monitor; overage is not allowed on the free Developer plan. Source: https://sentry.io/pricing/
+
+**Decision:** Use provider-neutral OpenTelemetry instrumentation where possible and keep application logs exportable. Grafana Cloud is the strongest broad observability candidate; Checkly supplies external synthetic checks; Sentry supplies developer-focused error diagnostics. These products are complementary rather than equivalent, so they must not be represented as three interchangeable monitoring vendors.
+
+**Minimum monitoring signals:** API availability/latency, error rates, database connectivity and quota, queue backlog/dead-letter counts, realtime connection health, auth failures, email delivery failures, object upload/checksum errors, scheduled-job freshness, and provider quota exhaustion. Avoid logging passwords, access tokens, private messages, full email bodies or sensitive user content.
+
+**Status:** Permanent-free evidence exists for all three, but no account, alert, synthetic test or export path is configured. **NOT QUALIFIED** until external checks are tested from outside the primary provider's network and alert delivery is verified.
+
+### D14.6 CI/CD and build-provider fallback
+
+| Primary | Fallback 1 | Fallback 2 | Classification |
+|---|---|---|---|
+| GitHub Actions | Cloudflare Workers Git integration/builds | Netlify Git-based build/deploy | These are build/deploy paths, not interchangeable test runners; pipeline portability required. |
+| Cloudflare Workers Builds | GitHub Actions | Netlify build/deploy | Netlify is conditional on monthly credit quota; GitHub Actions is primary source-control-native CI. |
+| Netlify build/deploy | GitHub Actions | Cloudflare Workers Builds | Build command, environment variable and artifact/deploy steps need provider-specific adapters. |
+
+**Official findings:**
+- GitHub Actions standard hosted runners are free in public repositories; private repository included minutes and storage depend on plan. GitHub Free lists 2,000 minutes/month and 500 MB artifact storage. Sources: https://docs.github.com/en/actions/concepts/billing-and-usage and https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- Cloudflare Workers Git integration can connect GitHub/GitLab and trigger builds/deployments on pushes. Source: https://developers.cloudflare.com/workers/ci-cd/builds/
+- Netlify Free has a monthly credit allowance and hard limits; treat it as a quota-constrained deploy target, not unlimited CI capacity. Source: https://www.netlify.com/pricing/
+
+**Decision:** Keep GitHub as source of truth. CI must run tests and produce a portable build artifact independently of the deployment provider. Deployment workflows should be separate, approval-gated jobs. Do not create automatic production deploys from every push. Require protected branches, review, test evidence, dependency/security checks, artifact provenance, environment separation and an explicit release approval.
+
+**Status:** Multiple CI/build candidates exist, but there is no tested portable workflow or deployment parity. **NOT QUALIFIED** as redundant production release infrastructure.
+
+### D14.7 Security-provider dependency matrix
+
+| Capability | Candidate primary | Two named alternatives | Two qualified permanent-free fallbacks proven? | Current status |
+|---|---|---|---:|---|
+| CAPTCHA / bot challenge | Turnstile | hCaptcha Basic; reCAPTCHA (unverified) | No | Candidate only |
+| Managed WAF | Cloudflare security controls | AWS CloudFront/WAF Free plan; application middleware (degraded) | No | REDUNDANCY GAP |
+| Secrets vault | Infisical Free | GitHub Actions secrets; Cloudflare Worker secrets | No, not equivalent vaults | REDUNDANCY GAP |
+| Observability | Grafana Cloud Free | Checkly Hobby; Sentry Developer | No, complementary products | NOT QUALIFIED |
+| CI/CD | GitHub Actions | Cloudflare Builds; Netlify | No, pipeline portability untested | NOT QUALIFIED |
+
+### D14.8 Required implementation and evidence gates
+
+- [ ] Build a provider-neutral CAPTCHA verification interface and test Turnstile/hCaptcha with server-side token verification, replay protection and outage behavior.
+- [ ] Document rate-limit policies centrally and test their enforcement on every API route, including login, registration, search, messaging, uploads and admin operations.
+- [ ] Verify WAF provider terms, no-card eligibility, free-plan limits, origin protection and emergency DNS/CDN migration.
+- [ ] Define secret inventory, owner, scope, rotation cadence, access policy, exposure response and break-glass process; verify the actual free-tier feature set.
+- [ ] Ensure secret stores are not confused with application configuration, and never expose secrets to the browser.
+- [ ] Add OpenTelemetry-compatible instrumentation and test export to a second monitoring destination.
+- [ ] Configure external synthetic checks and confirm alert delivery to a channel independent of the monitored provider.
+- [ ] Set hard quotas and ensure paid overage/automatic upgrade are disabled wherever the provider supports that setting.
+- [ ] Make build/test jobs portable; prove the same commit can be built and tested without relying on a single deployment provider.
+- [ ] Require explicit approval for deployment jobs and preserve immutable release artifacts and test evidence.
+- [ ] Conduct security review for privacy, retention, data residency, accessibility, terms and incident response before activating any third-party service.
+
+**Honest status:** D14 adds official free-tier evidence and fallback candidates for security controls, secrets, monitoring and CI/CD. It does not prove two equivalent production-ready fallbacks in any of these categories. WAF, secrets-vault and monitoring redundancy remain gaps or non-equivalent complementary tools. No accounts were created, no providers connected, no secrets changed, no staging writes and no production changes were made.
