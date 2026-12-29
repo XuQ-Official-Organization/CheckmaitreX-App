@@ -2410,3 +2410,81 @@ Reference: National Privacy Commission, Philippines https://privacy.gov.ph/ .
 - No real Philippine ID verification, age decision, document signature, account-takeover simulation, device-risk load test, data deletion, vendor failover, or production security assessment has been performed.
 
 Status: SANDBOXES AND LIMITED FREE TIERS DOCUMENTED — PRODUCTION VERIFICATION IS PAID OR RESTRICTED — NO TWO VERIFIED PERMANENT-FREE PRODUCTION FALLBACKS PER CATEGORY — PRIVACY/PHILIPPINE ELIGIBILITY REVIEW REQUIRED.
+
+
+## D24 — Search/indexing, chess and sports data, news feeds, geolocation, and public datasets
+
+Research date: 2026-12-30. Scope remains provider research and documentation only. A free API key or open dataset is not automatically a free commercial production service. Each source must be reviewed for attribution, redistribution, caching, image rights, rate limits, privacy, uptime, and app-store distribution.
+
+### Search engines and indexing
+
+| Provider | Free offer / access | Production and commercial qualification | Fallback assessment |
+|---|---|---|---|
+| Algolia | Free plan advertises 10,000 search requests/month, 50,000 records, 5,000 recommendation requests and 5,000 crawls; no card required. | Hosted managed search, but quotas are far below a high-traffic 1M-user product unless usage is tightly bounded or paid capacity is approved. Confirm current plan and overage behavior before enabling billing. | Candidate hosted provider; not a 1M-user free capacity guarantee. |
+| Typesense | Open-source search engine can be self-hosted without a software license fee. | Compute, storage, backups, operations, and high availability are not free. Managed Typesense Cloud is a separate paid service. | Technically independent fallback only if infrastructure is funded and operated; not a free hosted fallback. |
+| Meilisearch | Open-source search engine can be self-hosted without a software license fee. | Infrastructure, monitoring, backups, replicas and operations remain costs; hosted cloud is separately priced. | Alternative engine, not a free managed production fallback. |
+
+Algolia free plan source: https://www.algolia.com/pricing/
+
+### Chess game, player, and tournament data
+
+| Provider | Free access | Commercial / operational conditions | Fallback assessment |
+|---|---|---|---|
+| Lichess API | Public API and open documentation; access to player, game, tournament, puzzle and evaluation data. | Respect API guidance: one request at a time; after HTTP 429 wait a full minute. Limits are dynamic and not a guaranteed quota/SLA. Lichess API specification is AGPL-3.0-or-later; review code/license implications separately from API data use. | Strong free public-data candidate, but not a guaranteed high-volume production feed or SLA. |
+| Chess.com PubAPI | Read-only public JSON-LD data for public player, game, club and tournament information. | Chess.com states public API use may be commercial, subject to anti-abuse and IP rules; clearly state the app is not affiliated. Do not copy Chess.com product UI, branding, or protected assets. No numeric public quota or SLA established in this research. | Useful independent source for public chess data; operational limits and permission for specific data uses need confirmation. |
+
+Sources: https://lichess-org.github.io/api/ ; https://lichess.org/page/api-tips ; https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it
+
+### Sports and tournament data beyond chess
+
+| Provider | Free access | Production / app-store conditions | Fallback assessment |
+|---|---|---|---|
+| football-data.org | Free Forever plan: 12 competitions, delayed scores/schedules, fixtures and tables; 10 calls/minute. | Live scores and deeper data are paid. Free tier is a constrained data source; coverage and data fields are limited. | Viable limited free candidate for supported football competitions, not live-score production coverage. |
+| TheSportsDB | Free API for development and testing. | Terms state app-store publication using the API requires Premium or Business subscription. Third-party image/logo rights remain separate. | Not a free production fallback for a published mobile app. |
+| Sportradar | 30-day free trials; trial keys typically default to 1 QPS and 1,000 requests per rolling 30 days. | B2B commercial service; production access and limits require a contract. | Trial/sandbox only; not a permanent-free fallback. |
+
+Sources: https://www.football-data.org/pricing ; https://docs.football-data.org/general/v4/policies.html ; https://www.thesportsdb.com/docs_terms_of_use.php ; https://sportradar.com/media-tech/data-content/sports-data-api/ ; https://developer.sportradar.com/getting-started/docs/bp-rate-limits-and-quotas
+
+### News, headlines, and content feeds
+
+| Provider | Free access | Production / commercial conditions | Fallback assessment |
+|---|---|---|---|
+| GDELT Project | Open news/event datasets and free cloud-based analysis/query services. | Open data does not guarantee a managed application SLA, fixed request quota, or rights to republish every underlying article/image. Preserve source links and respect publisher copyright. Validate query endpoint limits before production. | Strong open-data research/feed candidate; not a turnkey licensed news-content provider. |
+| NewsAPI | Developer plan is $0, 100 requests/day, 24-hour article delay, and search limited to articles up to one month old. | Explicitly development/testing only; cannot be used in staging or production, including internal production use. Business starts at $449/month on the current pricing page. | Not eligible for production free tier. |
+| Publisher RSS / official feeds | Many publishers provide public RSS feeds without API keys. | Each publisher's terms, copyright, attribution, caching, excerpt, image, and commercial reuse permissions differ. RSS availability does not grant a republication license. | Potential source-diverse fallback only after per-publisher rights review; not a uniform provider or SLA. |
+
+Sources: https://gdeltproject.org/data.html ; https://newsapi.org/pricing
+
+### Geolocation, geocoding, and regional data
+
+| Provider | Free access | Production / commercial conditions | Fallback assessment |
+|---|---|---|---|
+| GeoNames | Geographic database and web services under a Creative Commons attribution license; free services support prototyping and small applications. | Provider recommends commercial services for professional/mission-critical use, with higher availability and SLA. Verify current service quotas and attribution before relying on it. | Useful open-data/geocoding candidate; free service not established as mission-critical. |
+| OpenStreetMap Nominatim public service | Public geocoding endpoint available without a paid key. | Absolute maximum 1 request/second; identify app with User-Agent/Referer, attribute OSM, cache results, avoid autocomplete/bulk/systematic use, and be able to switch providers. ODbL obligations apply. | Low-volume user-triggered lookup only; not a scalable primary geocoder for a large app. |
+| ip-api.com | Free endpoint requires no key and allows 45 requests/minute per IP. | Free tier is HTTP-only and non-commercial; commercial use and HTTPS require Pro (from €13.3/month on the current page). | Exclude from commercial production. |
+| IPstack | Free tier: 100 requests/month, no card; location module and SSL included. | Commercial use is not included in free tier. Paid Basic starts at $12.99/month for 50,000 requests. | Development-only / very limited test fallback, not commercial production. |
+
+Sources: https://www.geonames.org/services.html ; https://operations.osmfoundation.org/policies/nominatim/ ; https://ip-api.com/ ; https://ipstack.com/pricing/
+
+### Philippine public datasets and official statistics
+
+| Source | Access / license | Appropriate use and caveats |
+|---|---|---|
+| Open Data Philippines (data.gov.ph) | Portal terms say datasets are free and unrestricted unless a dataset specifies another license; credit the publishing government agency. | Dataset-specific metadata/license controls. The portal does not guarantee third-party agency dataset quality, freshness, or uptime. |
+| Philippine Statistics Authority (PSA) OpenSTAT | Official statistical tables, indicators, classifications and time series; PSA describes the data as freely accessible and reusable. PSA website material is under CC-BY, requiring attribution and indication of changes. | Good for regional/statistical context and public-interest dashboards; not a substitute for real-time commercial geocoding or licensed user data. |
+| PSA Data Archive (PSADA) | Public-use microdata and survey documentation are accessible through the PSA archive. | Review dataset-specific access, privacy, disclosure-control, and license conditions before importing or exposing records. |
+
+Sources: https://www.data.gov.ph/index/terms-of-use ; https://openstat.psa.gov.ph/API-Documentation ; https://psa.gov.ph/terms-of-use ; https://psa.gov.ph/content/psa-philippines-ranks-3rd-asean-15th-globally-open-data
+
+### D24 capacity, redundancy, and release assessment
+
+- Search/indexing: Algolia has a genuine no-card hosted free allowance, but it is only 10K searches/month and 50K records. Typesense and Meilisearch are software alternatives, not free hosted fallbacks; infrastructure and operations still cost money.
+- Chess data: Lichess and Chess.com provide independent public-data routes. Neither has a documented numeric capacity/SLA in the sources reviewed that proves safe operation at 1M registered users or peak concurrency. Respect each service's usage and IP rules; cache server-side and design a provider switch.
+- Other sports: football-data.org's free tier is delayed and limited to 12 competitions. TheSportsDB requires paid subscription for app-store publication. Sportradar is a 30-day trial, not permanent free.
+- News: GDELT is the strongest open-data candidate, but it is not a blanket content republication license. NewsAPI's free Developer plan is prohibited in staging and production. Publisher RSS feeds require source-by-source rights review.
+- Geolocation: GeoNames and Nominatim are limited-use/open-data candidates with attribution and usage constraints. ip-api and IPstack free tiers are non-commercial and must not be used for a commercial CheckmaîtréX deployment.
+- Philippine datasets: data.gov.ph and PSA provide valuable official public data, but the license and metadata of each dataset must be checked individually; do not assume all portal-linked data share one license.
+- Fallbacks are not interchangeable: an alternate API may have different data coverage, latency, freshness, identifiers, attribution, and licensing. Provider failover must not silently substitute a dataset with incompatible rights or semantics.
+- No 1M-user load test, quota burn test, sustained concurrency test, failover test, content-rights review, geocoding accuracy test, or provider SLA validation was performed in this documentation phase.
+
+**D24 status: PROVIDER OPTIONS DOCUMENTED — SEVERAL PERMANENT-FREE OR OPEN-DATA SOURCES IDENTIFIED — IMPORTANT FREE-TIER AND LICENSE RESTRICTIONS RECORDED — TWO QUALIFIED PERMANENT-FREE PRODUCTION FALLBACKS NOT PROVEN FOR EVERY CATEGORY — 1M-USER CAPACITY NOT PROVEN.**
