@@ -5411,3 +5411,197 @@ Before selecting a scheduler, verify:
 - Temporal monthly credit announcement: https://temporal.io/blog/temporal-cloud-monthly-usage-credit
 - n8n pricing: https://n8n.io/pricing/
 - n8n Community Edition: https://github.com/n8n-io/n8n
+
+
+## D49 — Database migrations, schema versioning, branching, zero-downtime change and rollback providers
+
+**Scope:** provider research only. This addendum evaluates migration engines, schema-as-code tools, database branching/preview services and managed migration assistance. It does not authorize any schema change, database connection, staging write, production migration or deployment.
+
+### 1. Separate the migration lifecycle capabilities
+
+These are distinct capabilities and should not be conflated:
+
+- **Schema migration engine:** tracks ordered schema/data changes, checksums, execution history and migration status.
+- **Schema-as-code / diff tool:** compares desired schema with a live or shadow database and generates a migration plan.
+- **Database branching / preview database:** creates an isolated database copy or copy-on-write branch for testing.
+- **Zero-downtime rollout pattern:** changes schema and application behavior in compatible phases; no vendor can guarantee zero downtime merely by offering migrations.
+- **Backup / point-in-time recovery:** restores data after failure, but is not a substitute for a tested reverse migration or application rollback.
+- **Migration orchestration / CI:** ensures one controlled migration runner, approvals, environment ordering, locking and evidence. A CI pipeline is not itself a database migration engine.
+
+### 2. Migration and schema-as-code tools
+
+**Supabase CLI migrations**
+- Supabase CLI is available across plans and supports versioned SQL migrations, schema diffing, declarative schemas, local reset/testing and CI/CD deployment.
+- Official guidance says remote schema changes should not be made directly in the Dashboard after adopting migrations; capture changes in migration files and apply them in a coordinated order. Concurrent pushes can create conflicts.
+- Supabase Branching for PR preview environments requires Pro; GitHub integration and CLI-based deployment work on all plans.
+- The CLI is a tool, not a hosted migration service. Local Docker/CLI execution or CI runner, database access, backups and deployment permissions remain separate.
+- Sources: https://supabase.com/docs/guides/deployment/database-migrations ; https://supabase.com/docs/guides/deployment ; https://supabase.com/docs/reference/cli/introduction
+
+**Prisma ORM / Prisma Migrate**
+- Prisma ORM is open source; Prisma Migrate generates and tracks SQL migration files and supports customized SQL for database-specific changes.
+- The Prisma Postgres Free hosted database offer is separate from the migration tool: current Free includes 200,000 SQL operations/month, 2GB storage and up to 50 databases, no card, no daily backups and 12-hour PITR. At the monthly operation cap, reads/writes stop until reset or plan change. Do not treat this small database allowance as a 1M-user production database.
+- Prisma Postgres paid tiers start at $10/month Starter and $49/month Pro; storage, operation and compute limits differ. Prisma Compute has separate request/CPU/memory/bandwidth quotas.
+- Prisma Migrate does not magically guarantee reversible SQL. Review generated SQL, especially destructive operations, extensions, indexes and long-running table rewrites.
+- Sources: https://www.prisma.io/pricing ; https://www.prisma.io/docs/orm/prisma-migrate ; https://www.prisma.io/docs/postgres/import-from-existing-database
+
+**Neon database branching**
+- Neon provides copy-on-write branches from current or historical database state, suitable for isolated development, test and preview workflows.
+- Free currently includes up to 100 projects, 10 branches/project, 100 CU-hours/project/month, autoscaling up to 2 CU, 1GB storage/project (20GB aggregate), 5GB egress/project/month, 6-hour instant restore history and one manual snapshot. Compute scales to zero after 5 minutes; Free has no uptime SLA and is positioned for prototypes/small teams.
+- Paid Launch/Scale add metered capacity; extra branches are $1.50/branch-month. Scale adds protected branches, private networking, compliance options and SLA.
+- Branching is a preview/testing capability, not a replacement for versioned migration files, backup retention or production HA. Branches copy current sequence/identity state; IDs can overlap between parent and child.
+- Sources: https://neon.com/docs/introduction/branching ; https://neon.com/docs/introduction/plans
+
+**Atlas (Ariga)**
+- Atlas supports declarative and versioned schema migrations, database inspection/diffing and migration planning.
+- Atlas Community Edition is Apache 2.0 and provides core inspection, diffing, migration planning/execution and versioned/declarative migration capabilities.
+- Atlas Pro is $9/developer/month plus usage-based pricing; the 30-day free trial unlocks proprietary capabilities such as migration linting, tests, CI/CD integration, drift detection and rollout features. Do not count the trial as permanent free.
+- The standard distribution and Community Edition have different feature sets and license terms; select the exact distribution and review the MSA before commercial use.
+- Sources: https://atlasgo.io/pricing ; https://atlasgo.io/community-edition ; https://atlasgo.io/features
+
+**Flyway (Redgate)**
+- Flyway versioned and repeatable migrations can be SQL or Java/script-based; its schema-history table tracks applied versions, checksums and success/failure state.
+- Flyway Community is a candidate for basic migration workflows; advanced capabilities and undo migrations are edition-gated. Official docs identify undo migrations as Teams functionality. Never assume every edition provides automatic rollback.
+- A migration history table is evidence of what ran, not proof the application remains compatible or that a failed data migration can be reversed.
+- Sources: https://documentation.red-gate.com/flyway/flyway-concepts/migrations ; https://documentation.red-gate.com/flyway/flyway-concepts/migrations/flyway-schema-history-table ; https://documentation.red-gate.com/flyway/flyway-concepts/migrations/undo-migrations
+
+**Liquibase Community**
+- Liquibase Community provides changelog-based migration and rollback workflows; rollback must be defined/available for the particular changeset and format. Formatted SQL does not automatically supply rollback SQL.
+- From Liquibase 5.0, Community uses Functional Source License (FSL): it remains free for developers and production use, but restricts third-party commercialization in competing ways; each applicable version reverts to Apache 2.0 after two years.
+- Liquibase Secure adds enterprise policy checks, drift detection, audit and change-intelligence features; these are not all included in Community.
+- Sources: https://www.liquibase.com/blog/liquibase-community-for-the-future-fsl ; https://docs.liquibase.com/community/user-guide-5-0/what-is-a-rollback ; https://www.liquibase.com/resources/guides/cost-of-liquibase-community
+
+**Other candidates**
+- **Drizzle Kit**: schema generation/diff/migration workflows for Drizzle ORM; migration runtime is generally application/CI operated. Confirm dialect-specific capabilities and generated SQL.
+- **Django migrations / Rails Active Record migrations / Alembic**: mature framework-specific migration histories; tied to the application framework and database driver.
+- **dbmate / golang-migrate / goose**: lightweight versioned SQL migration tools; OSS tools, no managed production database or SLA.
+- **Sqitch**: database change management with dependency-aware deploy/revert/verify scripts; operator-managed.
+- These are candidate tools, not separate managed database providers. Their runtime, locking, migration execution and audit controls need to be supplied by the application/CI environment.
+
+### 3. Managed database branching and preview alternatives
+
+- **Neon** — verified free branching quota above; 10 branches/project on Free, no SLA and small compute/storage limits.
+- **Supabase Branching** — preview database branches are a paid Pro capability; branches may be temporary or persistent and should be costed as additional projects/compute.
+- **PlanetScale** — database branching and managed high-availability database offerings; no free plan identified in current pricing comparison. Postgres starts at $5/month single node and $15/month for HA (primary plus two replicas); Vitess cluster entry price differs. Paid candidate, not a free fallback.
+- **Prisma Postgres** — free hosted DB with limited operations/storage and no daily backups; preview branches are listed as free, but capacity remains limited by the workspace quota.
+- **AWS RDS Blue/Green Deployments** — managed blue/green database rollout for supported RDS/Aurora engines; underlying database instances, storage and I/O are billable. Not a free migration provider.
+- **AWS Database Migration Service (DMS)** — managed data replication/migration candidate; instance/storage/transfer charges and engine/region support apply. Do not assume free continuous replication.
+- **Google Cloud Database Migration Service** — managed migration workflow for supported source/target pairs; destination database, networking and other cloud resources are separately billed.
+- **Azure Database Migration Service** — managed migration candidate; tier, region, source/target compatibility and compute charges must be verified.
+- **PlanetScale migration service** — migration specialists and discovery/assessment tooling; pricing is workload-specific, with complimentary assistance only for selected eligible startups/YC companies, not a universal free migration tier.
+- Managed migration services move data; they do not automatically solve schema compatibility, application cutover, dual writes, data reconciliation or rollback.
+
+### 4. Zero-downtime migration patterns and rollback reality
+
+A provider's migration feature is not a zero-downtime guarantee. For high-availability production systems, evaluate the following pattern:
+
+1. **Expand:** add nullable columns/tables/indexes or compatible structures without removing old fields; use concurrent/nonblocking index creation where the database supports it.
+2. **Deploy compatible code:** application versions must tolerate both old and new schema states; avoid requiring all instances to update simultaneously.
+3. **Backfill:** copy/transform historical data in bounded, resumable batches with checkpoints, throttling and idempotency.
+4. **Dual-read/dual-write only when justified:** define conflict resolution and consistency rules; dual writes can introduce data divergence and should not be added casually.
+5. **Validate:** compare counts, checksums, null rates, uniqueness, foreign keys, query plans and application behavior.
+6. **Switch reads/writes:** feature-flag or controlled cutover after validation; monitor latency, errors, locks, replication lag and business invariants.
+7. **Contract:** only after old application versions are retired and rollback window closes, remove obsolete columns/tables in a later migration.
+
+Rollback distinctions:
+- **Application rollback:** restore prior application version; only safe if the schema remains backward-compatible.
+- **Schema rollback:** execute a tested reverse migration; destructive data changes may not be reversible.
+- **Data recovery:** restore backup/PITR or replay from a log; may lose writes after recovery point or require reconciliation.
+- **Forward fix:** often safer than attempting a reverse migration after new-format data has been written.
+- **Blue/green cutover:** old environment remains available for controlled switchback, but data written after cutover can make switchback unsafe without replication/reconciliation.
+
+Never describe a migration as “reversible” unless both schema and affected data semantics are demonstrably recoverable.
+
+### 5. Provider comparison and fallback qualification
+
+| Provider/tool | Free availability | Branching / migration capability | Important restriction | Qualification |
+|---|---|---|---|---|
+| Supabase CLI | Tool available across plans | Versioned SQL, diff, declarative schemas, CI | Hosted PR branching requires Pro; CLI itself needs runner and DB | Good migration tooling candidate |
+| Prisma Migrate | Open-source ORM tool | Versioned migrations and customized SQL | Hosting/backup capacity is separate | Good tooling candidate |
+| Neon | Permanent Free plan | Copy-on-write database branches | 10 branches/project; 1GB/project; no Free SLA | Good low-cost preview candidate, not 1M production DB |
+| Prisma Postgres | No-card Free | Preview branches and managed Postgres | 200k operations/month, 2GB; no daily backups | Small development/test candidate |
+| Atlas Community | Apache 2.0 | Declarative/versioned migration and diff | Advanced lint/test/CI/drift features are Pro | Good OSS tooling candidate |
+| Flyway Community | Free Community edition | Versioned/repeatable migration history | Undo migration feature is edition-gated | Good migration tooling candidate |
+| Liquibase Community | Free Community, FSL v5+ | Changelog, rollback workflows | FSL commercial restrictions; rollback format-specific | Good candidate after license review |
+| PlanetScale | Paid | Branching, HA and migration assistance | No free tier identified | Paid managed candidate |
+| Supabase Branching | Pro paid feature | PR preview DB environments | Not in Free plan | Paid managed candidate |
+| AWS RDS Blue/Green / DMS | Infrastructure billed | Managed rollout / data migration | DB, instance, storage and transfer costs | Paid enterprise candidate |
+| Google Cloud DMS / Azure DMS | Infrastructure billed | Managed migration | Source-target and region compatibility; destination costs | Paid enterprise candidates |
+
+**Fallback qualification:** There are several independent free/open-source migration tools, but they are tools, not independent hosted database providers. There is no evidence that a pair of free migration engines alone can guarantee 1M-user production capacity, database HA, backup retention or zero downtime. Keep migration tooling and database-provider fallback qualification separate.
+
+### 6. 1M-user scale and migration workload
+
+Registered user count does not determine migration complexity. Required inputs include:
+- total database size and largest tables/indexes;
+- write throughput and peak transaction rate during migration;
+- schema change type (metadata-only vs table rewrite vs data backfill);
+- lock duration and lock timeout;
+- index build method and temporary disk requirements;
+- replication lag and CDC throughput for cross-provider migration;
+- long-running transactions and connection-pool saturation;
+- foreign-key validation and constraint enforcement;
+- application-version overlap and deployment topology;
+- backup/PITR recovery time and recovery point objectives;
+- cutover window, DNS/connection endpoint changes and rollback feasibility.
+
+Illustrative example: backfilling 500 million rows at a sustained 5,000 rows/sec requires about 27.8 hours in ideal arithmetic, excluding query overhead, throttling, retries, validation and competing application traffic. At 500 rows/sec it requires about 11.6 days. A “quick migration” claim is meaningless without data volume and measured throughput.
+
+For a 1M-user application, use production-sized synthetic or sanitized test data and measure p50/p95/p99 query latency, lock waits, replication lag, write amplification, storage headroom, rollback time and recovery time. Do not run a destructive migration on production to discover capacity.
+
+### 7. Safety, security and operational controls
+
+- Keep migration files immutable after application; checksum drift must be investigated, not silently repaired.
+- One authorized migration runner per target database at a time; use advisory locks or provider-supported serialization.
+- Require peer review and explicit approval for destructive DDL, data deletion, column narrowing, table rewrites and extension changes.
+- Run migration validation against an isolated disposable branch or staging database first; never use a production copy containing sensitive data without masking and access controls.
+- Take and verify a backup/PITR recovery point before high-risk changes; test restore, not merely backup creation.
+- Use least-privilege migration credentials distinct from application runtime credentials.
+- Protect migration artifacts and connection strings; do not expose secrets in CI logs, PR comments or mobile clients.
+- Apply statement timeouts, lock timeouts, bounded batch sizes, throttling and observability.
+- Record migration ID, commit, checksum, actor, target, start/end, result, duration and validation evidence.
+- Define recovery owner, rollback/forward-fix decision, incident communication and stop conditions before execution.
+- Never mark a migration complete from a successful CLI exit alone; verify schema state, data invariants, app health and rollback readiness.
+
+### 8. Philippines and region considerations
+
+- Verify database region, branch region, migration runner region and application region independently. A database provider's global control plane does not imply a nearby database execution region.
+- Keep migration runners near the target database to reduce transfer latency and egress; cross-region migration may incur network costs and increase replication lag.
+- Philippine data protection obligations remain relevant when production data is copied into preview branches, third-party migration tools or overseas CI runners. Mask or synthesize user data for previews where possible.
+- Do not assume a Manila CDN/edge location means the database is stored in the Philippines.
+- Validate provider region availability, billing eligibility, data processing terms, support and SLA before selection.
+
+### 9. Research gaps and qualification checklist
+
+Before adopting a tool/provider, verify:
+1. Exact version, license, commercial-use restrictions and edition-specific features.
+2. Supported database engines, extensions, DDL types and cross-version compatibility.
+3. Migration locking, transaction behavior, online DDL and concurrent index support.
+4. Branch isolation, data masking, branch quotas, expiry, compute/storage billing and branch deletion behavior.
+5. Backups, PITR, restore verification, replication and failover behavior.
+6. Migration runner identity, audit trail, approval gates, concurrency locks and CI integration.
+7. Cutover method, data reconciliation, rollback/forward-fix and maximum tolerable downtime.
+8. PH/Asia database region, cross-border data processing, network cost and provider SLA.
+9. Production-sized rehearsal using representative data, workload and failure injection.
+
+**D49 status: RESEARCHED AND DOCUMENTED. Provider research only. No database was connected, branched, migrated, modified or restored. No staging write, production change, application code change, paid service activation or deployment occurred.**
+
+### 10. Official references
+
+- Supabase database migrations: https://supabase.com/docs/guides/deployment/database-migrations
+- Supabase deployment and branching: https://supabase.com/docs/guides/deployment
+- Supabase CLI: https://supabase.com/docs/reference/cli/introduction
+- Prisma pricing: https://www.prisma.io/pricing
+- Prisma Migrate: https://www.prisma.io/docs/orm/prisma-migrate
+- Neon branching: https://neon.com/docs/introduction/branching
+- Neon plans: https://neon.com/docs/introduction/plans
+- Atlas pricing: https://atlasgo.io/pricing
+- Atlas Community Edition: https://atlasgo.io/community-edition
+- Atlas feature compatibility: https://atlasgo.io/features
+- Flyway migrations: https://documentation.red-gate.com/flyway/flyway-concepts/migrations
+- Flyway schema history: https://documentation.red-gate.com/flyway/flyway-concepts/migrations/flyway-schema-history-table
+- Flyway undo migrations: https://documentation.red-gate.com/flyway/flyway-concepts/migrations/undo-migrations
+- Liquibase Community FSL announcement: https://www.liquibase.com/blog/liquibase-community-for-the-future-fsl
+- Liquibase rollback: https://docs.liquibase.com/community/user-guide-5-0/what-is-a-rollback
+- PlanetScale Postgres: https://planetscale.com/postgres
+- PlanetScale migration service: https://planetscale.com/migrate
+
