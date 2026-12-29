@@ -1625,3 +1625,116 @@ AWS states that there is no standalone AWS WAF Free tier. Its CloudFront flat-ra
 - [ ] Conduct security review for privacy, retention, data residency, accessibility, terms and incident response before activating any third-party service.
 
 **Honest status:** D14 adds official free-tier evidence and fallback candidates for security controls, secrets, monitoring and CI/CD. It does not prove two equivalent production-ready fallbacks in any of these categories. WAF, secrets-vault and monitoring redundancy remain gaps or non-equivalent complementary tools. No accounts were created, no providers connected, no secrets changed, no staging writes and no production changes were made.
+
+---
+## Addendum D15 — One-million-user capacity, free-tier ceilings and scale economics
+**Audit date:** 30 December 2026
+**Scope:** Assess whether the current free-provider shortlist can serve one million users. This is a quota assessment, not a load-test result or a production-capacity guarantee.
+
+### D15.1 “One million users” is not a workload specification
+
+Measure these separately:
+- Registered accounts: total accounts ever created.
+- Monthly active users (MAU): unique users active/authenticated during a month.
+- Daily active users (DAU): unique users active during a day.
+- Peak concurrent users: users connected or making requests at the same time.
+- Workload intensity: API calls, DB reads/writes, game moves, messages, uploads, emails, push notifications and background jobs.
+
+One million registered accounts with 1% DAU is not equivalent to one million DAU or one million concurrent users. Provider quotas are measured in requests, rows, compute, bytes, operations or active identities—not registered-account count alone.
+
+Planning formulas:
+- Daily API requests = DAU × average API requests per DAU per day.
+- Peak requests/second = peak-hour requests ÷ 3,600 × burst factor.
+- Daily DB writes = DAU × average durable writes per DAU per day.
+- Monthly egress = active users × average bytes downloaded per user × sessions per month.
+
+Use measured p50/p95/p99 behavior and realistic burst factors; averages hide login, tournament and notification spikes.
+
+### D15.2 Free-tier ceilings that matter at one-million scale
+
+| Dependency | Published free allowance found in this audit | Meaning at scale | Assessment |
+|---|---|---|---|
+| Cloudflare Workers | 100,000 requests/day across account scripts; 10 ms CPU/request | At 1M DAU, even 1 API call/user/day is 10x the quota; at 1M registered with 1% DAU and 10 calls/DAU, the quota is reached | Not a 1M-DAU free API plan |
+| Cloudflare D1 | 5M rows read/day; 100K rows written/day; 5 GB total storage; up to 10 DBs | Writes/storage can become first ceiling; one user action may touch many rows | Low-intensity early workload only; not proven at 1M scale |
+| Cloudflare Durable Objects | 100K requests/day free allocation; relevant HTTP/RPC/WebSocket/alarm operations count | Realtime game/session coordination can consume quota quickly | Not proven for 1M active realtime users |
+| Cloudflare Queues | 10K operations/day Free; each consumed message typically uses write, read and delete operations; 24-hour Free retention | Only a few thousand fully processed messages/day in common cases | Severe free-tier ceiling |
+| Neon Free PostgreSQL | 100 CU-hours/project/month; 1 GB DB/project (up to 20 GB total across projects); 5 GB egress/project/month; scale-to-zero after 5 minutes | Compute and egress are restrictive; Free is positioned for prototypes/small teams | Not a 1M-scale production DB tier |
+| Supabase Free | 50K MAU; 500 MB DB; 5 GB egress; 1 GB file storage; pauses after 1 week inactivity | 1M MAU exceeds included MAU by 20x; storage and egress are also small | Cannot serve 1M MAU on Free |
+| Firebase Auth (base Spark) | Most sign-in methods listed as no-cost, but creation/email rate limits apply; Identity Platform upgrade has 3K DAU Spark limit | No-cost product does not mean unlimited onboarding throughput or every identity feature | Large registered-account counts may be possible in some configurations; not a 1M-DAU guarantee |
+| Firebase Cloud Messaging | Listed as a no-cost Firebase product, including at several-million-user scale | Push transport may remain $0; backend, token storage, fan-out and analytics have separate limits/costs | Promising free push transport, not a free whole notification system |
+| Cloudflare R2 | 10 GB-month storage, 1M Class A operations/month, 10M Class B operations/month; free internet egress | Media storage and frequent reads can exceed quotas quickly | Small asset store, not a 1M-user media budget |
+| Resend Free | 3,000 emails/month and 100/day | Broad account verification, recovery and security email can exceed quota | Not sufficient for broad 1M-user transactional email |
+| Grafana Cloud Free | Always-free with usage limits and 14-day telemetry retention | High-cardinality telemetry may exceed ingestion limits | Useful early monitoring, not unlimited |
+
+Official sources:
+- Cloudflare Workers: https://www.cloudflare.com/plans/developer-platform-pricing/
+- D1: https://developers.cloudflare.com/d1/platform/pricing/
+- Durable Objects: https://developers.cloudflare.com/durable-objects/platform/pricing/
+- Queues: https://developers.cloudflare.com/queues/platform/pricing/ and https://developers.cloudflare.com/queues/platform/limits/
+- Neon: https://neon.com/docs/introduction/plans
+- Supabase: https://supabase.com/pricing and https://supabase.com/docs/guides/platform/manage-your-usage/monthly-active-users
+- Firebase Spark: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+- Firebase Auth limits: https://firebase.google.com/docs/auth/limits and https://firebase.google.com/docs/auth/
+- R2: https://developers.cloudflare.com/r2/pricing/
+- Resend: https://resend.com/pricing
+- Grafana Cloud: https://grafana.com/products/cloud/
+
+### D15.3 Firebase distinction: account count, active users and rate limits
+
+Firebase's official pricing documentation lists Authentication (most methods) and Firebase Cloud Messaging among products that remain no-cost even in production apps with several million users. However:
+- This is product-specific; it does not make Firestore, Storage, Hosting, Functions, database egress or all Firebase services free.
+- Current base Spark Auth limits include 100 new account creations/hour per IP address, 1,000 address-verification emails/day, 150 password-reset emails/day and 5 email-link sign-in emails/day.
+- The optional Firebase Authentication with Identity Platform upgrade changes the model: Spark projects have a 3,000 DAU limit for most providers; Blaze has a 50,000 MAU no-cost tier then usage pricing for supported providers.
+- Do not enable Identity Platform or switch billing plans without explicit owner approval and a cost model.
+
+Decision: Firebase Auth/FCM may be useful for a large account base, but onboarding bursts, email verification, password recovery, token storage, backend authorization and other Firebase services still require capacity design and tests.
+
+### D15.4 Illustrative workload scenarios (not forecasts)
+
+| Scenario | Registered | DAU | API calls per DAU/day | Approx. API calls/day | Interpretation |
+|---|---:|---:|---:|---:|---|
+| Early niche community | 10,000 | 1,000 | 20 | 20,000 | Some free quotas may fit if DB writes, storage and background work stay low |
+| Growing community | 100,000 | 10,000 | 30 | 300,000 | Exceeds Workers Free 100K/day |
+| Large community | 1,000,000 | 100,000 | 30 | 3,000,000 | Workers Free quota short by about 30x |
+| 1M MAU | 1,000,000 | Variable | 30 | Depends on DAU | MAU alone cannot size capacity; Supabase Free MAU quota is exceeded |
+| 1M DAU | 1,000,000 | 1,000,000 | 30 | 30,000,000 | Not realistic on the current free backend tiers |
+| 1M concurrent | 1,000,000 | Up to 1,000,000 at once | Workload-specific | Potentially extreme | Requires dedicated capacity, load testing and an approved operating budget |
+
+A 1M-registered-user app with 5% DAU has 50K DAU. At 10 API calls/DAU/day it produces 500K API calls/day, 5x Workers Free. A 1M-registered-user app with 1% DAU and 5 calls/DAU/day produces 50K calls/day, which may fit the request quota, but says nothing about CPU, DB rows, queues, egress, storage, auth/email rate limits or bursts.
+
+### D15.5 Architecture direction for a one-million-user target
+
+Design for scale from the beginning, but do not pay for capacity before there is evidence of demand.
+
+1. Stateless API handlers, horizontally replaceable and provider-neutral; cache public/read-heavy content and avoid one request per tiny UI element.
+2. Canonical data schemas, indexes, pagination, read/write patterns, idempotency and transaction boundaries. Keep authoritative game results, ratings and account state in durable transactional storage.
+3. Separate realtime chess transport from durable game history. Use room/session sharding, bounded fan-out, reconnect/resume, backpressure and server-authoritative validation. Never broadcast every event to every user.
+4. Queue email, push fan-out, image processing and analytics; add idempotent consumers, retry limits, dead-letter handling and backlog alerts. Current Free queue allowance is not a million-user capacity plan.
+5. CDN caching, image resizing, upload size limits, lifecycle policies and object deduplication; model GB-month and read operations.
+6. Stable internal user IDs, provider-subject mappings, abuse throttles and recovery paths; model sign-up spikes and email quotas, not only MAU.
+7. Sample high-volume traces, avoid high-cardinality telemetry, retain security/audit events separately and set quota alarms.
+8. Use multi-provider/multi-region only where consistency and failover are tested. Multiple free signups are not capacity redundancy.
+9. No automatic paid overage, silent plan upgrades, payment method or production activation without explicit owner approval. On quota exhaustion, queue, degrade or reject safely.
+
+### D15.6 Required capacity model and load-test gates
+
+- [ ] Define registered users, MAU, DAU, peak concurrent connections and geographic distribution.
+- [ ] Measure average and p95/p99 API calls per active user, peak requests/second and burst factor.
+- [ ] Measure DB reads/writes per request, row fan-out, storage growth/month, indexes and backup growth.
+- [ ] Measure realtime WebSocket connections, messages/second, room sizes, reconnect storms and tournament peak load.
+- [ ] Estimate email volume by verification, recovery, security and product notification category.
+- [ ] Estimate push notifications per user/day and campaign fan-out rate.
+- [ ] Estimate uploads per user/month, average/max file size, object reads and CDN cache-hit ratio.
+- [ ] Estimate queue messages/day, operation multiplier, maximum backlog and processing deadline.
+- [ ] Produce cost estimates at 10K, 100K, 500K and 1M users using published rates and measured traffic.
+- [ ] Load-test expected peak plus a defined safety margin; record p95/p99 latency, errors, saturation and recovery.
+- [ ] Test quota exhaustion, provider outage, database restore, queue backlog and failover/failback.
+- [ ] Obtain owner-approved budget and operating threshold before any paid plan, billing instrument or production scale-up.
+
+### D15.7 Release decision
+
+Direct answer: the current all-free provider shortlist is suitable for development, prototypes and potentially a modest early user base with careful quotas and low-intensity workloads. It is **not proven capable of serving one million active users**, and explicit free limits (Workers requests, Queues operations, Supabase MAU/storage, Neon compute/egress, Resend email, R2 storage/operations) make a blanket $0 guarantee untenable.
+
+Product strategy: keep the architecture scalable and provider-portable. Use free tiers while measured demand fits. At each growth gate, present actual usage, quota headroom, performance evidence and lowest-cost options for owner decision. Never silently switch to paid plans or imply that one million registered users equals one million concurrent users.
+
+Honest status: no one-million-user load test has been run. No provider has been approved as capable of serving one million active or concurrent users on a permanent $0 tier. Capacity remains **NOT PROVEN — NOT RELEASE READY FOR 1M SCALE**. No accounts were created, no providers connected, no billing enabled, no secrets changed, no staging writes and no production changes were made.
