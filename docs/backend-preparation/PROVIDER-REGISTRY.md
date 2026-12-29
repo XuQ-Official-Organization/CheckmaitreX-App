@@ -2661,3 +2661,54 @@ Sources: https://developers.cloudflare.com/r2/pricing/ ; https://www.storj.io/pr
 - No API keys were created, paid billing enabled, provider accounts activated, or staging/production resources modified.
 
 **D27 status: COMMUNICATIONS AND STORAGE FREE TIERS REFRESHED — FCM IDENTIFIED AS A NO-COST PUSH TRANSPORT WITH QUOTA/DELIVERY CAVEATS — EMAIL FREE QUOTAS NOT SUFFICIENT FOR 1M USERS — STORAGE FREE ALLOWANCES LIMITED — TWO QUALIFIED PERMANENT-FREE PRODUCTION FALLBACKS NOT PROVEN FOR EMAIL OR OBJECT STORAGE.**
+
+
+## D28 — Uptime monitoring, observability, error tracking, and deployment platforms
+
+Research date: 2026-12-30. Provider-only research. Current public vendor pricing was reviewed; no provider account, integration, credentials, billing, or deployment was changed. Free-for-personal plans are not automatically eligible for a commercial app.
+
+### Uptime monitoring and external health checks
+
+| Provider | Free allowance | Commercial / production qualification | Fallback assessment |
+|---|---|---|---|
+| UptimeRobot | Free $0 plan; no credit card; 50 monitors, 5-minute intervals, HTTP/port/ping/keyword/API/UDP/DNS/SSL/domain-expiry checks, basic status pages; commercial projects allowed. | Free tier has no login seats, no notification seats and only 5 integrations. A 5-minute check interval is not sufficient for rapid incident detection. | Strong permanent-free commercial candidate for basic independent uptime checks. |
+| Better Stack | Free observability for personal projects: 10 monitors, 10 heartbeats, 1 status page; 3-minute checks, no card. | Pricing page labels observability free for personal use. Do not assume commercial production eligibility without written confirmation. Incident/on-call SMS and advanced uptime features are paid. | Useful personal/testing candidate; not yet qualified as commercial production fallback. |
+| HetrixTools | Free plan includes a limited number of uptime monitors and monitoring frequency; current plan terms and commercial use need confirmation. | This research did not verify a complete current primary-source quota/terms record adequate for a production qualification. | Unqualified candidate pending direct terms/limits verification. |
+
+Sources: https://uptimerobot.com/pricing/ ; https://betterstack.com/pricing ; https://betterstack.com/docs/uptime/monitoring-start/ ; https://hetrixtools.com/
+
+### Error monitoring and application observability
+
+| Provider | Free allowance | Commercial / production qualification | Fallback assessment |
+|---|---|---|---|
+| Sentry Developer | Free plan, one user; 5,000 errors, 5M spans, 50 session replays, 5 GB logs, 1 GB attachments; unlimited projects. | 14-day trial automatically moves to Developer unless upgraded. Developer has no extra usage beyond included volume and lacks third-party integrations; not a team operations plan. | Permanent-free individual developer option; strict quotas and single-user limit. |
+| Better Stack Observability | Free for personal use: 100,000 exceptions/month, 5,000 session replays, 3 GB logs retained 3 days, 3 GB traces retained 3 days, 30 GB metrics and 3 GB web events retained 3 days. | Personal-use wording is a commercial eligibility restriction unless provider confirms otherwise. | High free quota for personal testing; not qualified for commercial CheckmaîtréX production. |
+| Datadog Error Tracking | Public pricing lists 50K errors at $25/month (annual) or $36 on demand; free trial is offered. | No permanent-free error-tracking allowance established in the current public pricing result. | Paid/trial only for this use; not a free fallback. |
+| OpenTelemetry | Open-source instrumentation and standard; no license fee for SDKs/collector. | A telemetry standard is not a hosted storage, alerting or incident-response service. Backend collector, retention, dashboards and operations need infrastructure. | Vendor-neutral portability layer, not a hosted provider or independent operational fallback. |
+
+Sources: https://sentry.io/pricing/ ; https://betterstack.com/pricing ; https://www.datadoghq.com/pricing/ ; https://opentelemetry.io/
+
+### Deployment and edge application hosting
+
+| Provider | Free allowance | Commercial / production qualification | Fallback assessment |
+|---|---|---|---|
+| Cloudflare Workers Free | 100,000 requests/day across all Worker scripts, 10 ms CPU/request, up to 100 Worker scripts; 100K KV reads/day, 1K KV writes/deletes/lists/day, 1 GB KV storage. | Workers Free requests are shared at account level. Paid Workers starts at $5/month and includes 10M requests/month. Free daily quota is not a 1M-user capacity guarantee. | Strong no-card developer/low-volume deployment candidate; enforce quotas and degrade safely. |
+| Vercel Hobby | $0/month, automatic CI/CD, CDN, WAF, DDoS mitigation, traffic/performance insights and deployments. | Hobby is for personal/non-commercial use under Vercel's fair-use and plan terms; commercial production should use an eligible paid plan. | Exclude as a free commercial production host; useful personal preview only. |
+| GitHub Pages | Static site hosting for public repositories, with published usage limits and no server-side runtime. | Not a backend/API host. Terms restrict use as free hosting for online business/e-commerce/SaaS and prohibit certain high-bandwidth/abusive use. | Static documentation/demo hosting only; not a backend production fallback. |
+| Render | Free web services may spin down after inactivity and have monthly free instance-hour limits; free databases are temporary and not backed up for production. | Free services are for exploration/hobby use, not production workloads; verify current account-specific quota before use. | Not qualified as a reliable commercial production backend fallback. |
+
+Sources: https://www.cloudflare.com/plans/developer-platform-pricing/ ; https://vercel.com/pricing ; https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages ; https://render.com/docs/free
+
+### D28 capacity, redundancy, and release assessment
+
+- Uptime checks: UptimeRobot currently has a no-card free plan with 50 monitors and commercial-project eligibility. Its 5-minute interval and lack of login/notify seats limit incident operations. Better Stack offers a richer personal free plan, but commercial use is not established by its pricing page; do not count it as an approved commercial fallback.
+- Error monitoring: Sentry Developer has a permanent-free individual tier, but only one user and limited included volume. Better Stack's free observability is explicitly for personal projects. Neither supports a claim of production team operations at 1M users. Datadog is paid for error tracking at the public listed entry price.
+- Deployment: Cloudflare Workers Free is a real no-card recurring allowance but shared 100K requests/day and 10 ms CPU/request are restrictive. Vercel Hobby and Render Free must not be counted as free commercial production capacity; GitHub Pages is static hosting only.
+- OpenTelemetry can reduce vendor lock-in by standardizing instrumentation and export, but it does not provide storage, retention, dashboards, alerting, or an SLA.
+- A true independent uptime monitor should be outside the primary hosting provider and account. Monitor externally reachable health endpoints from at least two regions; avoid exposing sensitive internal health details.
+- Error telemetry must redact passwords, auth tokens, email/phone, private messages, chess game private data, and identity documents. Apply sampling, retention, access controls, and deletion procedures before sending production events.
+- Deployment fallback is not just a second host: build reproducibility, DNS/TLS control, secrets portability, database compatibility, data migration/replication, rollback, and tested recovery objectives are required.
+- No production endpoints were monitored, no load or outage simulation was performed, no commercial-use approvals obtained, no deployment or failover was tested, and no 1M-user capacity was proven.
+- No provider accounts were created, credentials added, paid billing enabled, or staging/production resources modified.
+
+**D28 status: UPTIME AND OBSERVABILITY FREE TIERS DOCUMENTED — COMMERCIAL ELIGIBILITY DISTINGUISHED FROM PERSONAL-USE TIERS — CLOUDFLARE WORKERS AND VERCEL/RENDER RESTRICTIONS RECORDED — 1M-USER CAPACITY AND TWO QUALIFIED PERMANENT-FREE COMMERCIAL FALLBACKS PER SUBCATEGORY NOT PROVEN.**
