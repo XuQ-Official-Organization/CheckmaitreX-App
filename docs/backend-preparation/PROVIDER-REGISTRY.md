@@ -716,3 +716,147 @@ Official references:
 7. **Privacy operations:** build a processor inventory, user data export/deletion workflow, retention schedule, and backup-expiry process before launch.
 
 **No service in this addendum has been connected, activated, or approved for production.** The update is documentation-only.
+
+
+## Addendum D — Identity, realtime/chat, search, AI gateways, moderation, and disaster recovery
+**Research date:** 30 December 2026  
+**Scope:** Provider comparison and architecture guardrails. This is documentation only; no accounts, keys, integrations, staging writes, or production changes are authorized by this entry.
+
+### D1. Authentication and identity alternatives
+
+| Provider | Free offer | Important constraints | Registry status |
+|---|---|---|---|
+| Auth0 Free | Up to 25,000 monthly active users; no card required to sign up | Custom domain requires card verification; some enterprise/production features and higher limits require paid plans. Confirm exact current feature matrix before choosing | Strong secondary identity candidate |
+| Clerk Hobby | Up to 50,000 monthly retained users per app; no card required | MRU is not the same metric as MAU; branding, MFA and other advanced features have plan limits. Exceeding free allowance requires paid plan | Existing strong candidate; compare MRU semantics |
+| Firebase Authentication Spark | No-cost authentication tier | Email/password and social sign-in have different limits; email-link sign-in is only 5/day on Spark according to current limits; some phone/SMS and Identity Platform features require billing | Primary if Firebase ecosystem selected; verify each auth method |
+| Appwrite Cloud | Free plan includes 75K MAU | Project inactivity pause and platform quota limits apply; validate auth providers, email/SMS delivery and export paths | Secondary integrated BaaS candidate |
+| Supabase Auth | Included in Supabase Free | Free project pause/inactivity and project-level quota constraints apply; validate provider configuration, SMTP and recovery behavior | Secondary if Supabase database selected |
+| Self-managed standards-based auth (OIDC/OAuth 2.1 libraries) | Open-source libraries can be used without provider subscription | The app becomes responsible for account lifecycle, secure sessions, MFA, recovery, abuse protection, key rotation and incident response | Not recommended as a shortcut; only with security review |
+
+**Identity recommendation:** select one identity source of truth. Keep internal user IDs independent of vendor IDs, store external identity mappings, and design a tested migration/export path. Use authorization roles and permissions in the application backend; do not treat frontend claims or provider organization metadata as sufficient authorization. Avoid maintaining multiple active login providers without an explicit account-linking and recovery design.
+
+Official references:
+- Auth0 pricing and free-plan FAQ: https://auth0.com/pricing and https://auth0.com/faq
+- Clerk pricing: https://clerk.com/pricing
+- Firebase Authentication limits: https://firebase.google.com/docs/auth/limits
+- Appwrite pricing: https://appwrite.io/pricing
+- Supabase pricing: https://supabase.com/pricing
+
+### D2. Realtime, presence, chat transport, and live updates
+
+| Provider | Free offer | Important constraints | Registry status |
+|---|---|---|---|
+| Supabase Realtime | Included in Supabase Free; documented quota of 2 million messages and 200 peak connections | Realtime quota is shared by project; message fan-out can consume quota quickly. Persistent chat history still belongs in a database with authorization rules | Primary if Supabase is selected |
+| Ably Free | 500 monthly active users; no credit card and no time limit | Free package is intended for hobby/POC workloads; check message/connection limits and data residency before production | Secondary managed realtime candidate |
+| PubNub Free | 200 MAU or 1 million transactions/month (whichever is reached first), 1 GB storage with 7-day retention, up to 10 keysets; no card | Function deployments stop after 7 days; short message retention; MAU/transaction ceiling is restrictive | Secondary/experimental fallback |
+| Socket.IO | Open source | Requires a continuously available server, scaling adapter, sticky-session/transport planning and operational monitoring | Portable self-managed option |
+| Cloudflare Durable Objects + WebSockets | Platform free-tier allowances may apply under Workers; see Cloudflare pricing and existing registry | Compute, requests, storage, duration and network limits apply; architecture requires Durable Object ownership and lifecycle design | Strong candidate for Cloudflare-native realtime |
+| Pusher Channels | Free Sandbox exists for development | Free sandbox is not treated as an assumed production allowance; verify current message and connection limits | Development-only until requalified |
+
+**Realtime design:** distinguish ephemeral presence/typing/game clock events from durable chat messages, invitations, moderation actions and game records. Persist durable messages in the canonical database. Apply server-side membership authorization on every channel, message size caps, per-user rate limits, replay protection, reconnect/backoff, idempotency and moderation/reporting. Never trust a client-supplied room ID or user ID.
+
+Official references:
+- Supabase Realtime pricing: https://supabase.com/docs/guides/realtime/pricing
+- Ably Free package: https://ably.com/docs/platform/pricing/free
+- PubNub pricing: https://www.pubnub.com/pricing/
+- Socket.IO: https://socket.io/
+- Cloudflare Durable Objects: https://developers.cloudflare.com/durable-objects/
+- Pusher pricing: https://pusher.com/channels/pricing/
+
+### D3. Search engine options
+
+| Provider | Free availability | Limits / constraints | Registry status |
+|---|---|---|---|
+| Meilisearch Community Edition | Open-source MIT engine; commercial use permitted | Managed Meilisearch Cloud is paid, starts around $20/month and offers a 14-day trial; Enterprise Edition has separate commercial licensing | Primary self-managed search candidate |
+| Typesense Cloud | New account free cluster: 0.5 GB memory, 2 vCPU burst, one node; no payment method for free-tier cluster | First 720 cluster-hours and 10 GB bandwidth are lifetime one-time allowances, not monthly recurring free. Beyond free requires payment method/prepaid credit and incurs hourly cost | Experimental one-time trial-like cloud allowance |
+| Typesense open source | Open-source server available | Hosting, compute, storage, patching and backups are operator responsibility | Secondary self-managed candidate |
+| Database-native search | Often included with the selected database (e.g., SQL full-text indexes) | Relevance, typo tolerance, faceting and indexing capabilities may be less advanced; evaluate actual use cases before adding a search service | Preferred initial architecture to avoid extra service |
+| Algolia hosted search | Free build/test allowance may be available depending on current plan | Production free-tier eligibility and quota were not established in this research; do not rely on old Build plan references | Unverified until current terms confirmed |
+
+**Search recommendation:** begin with database-native search for user, event and game metadata. Add a dedicated engine only when search quality, indexing volume or latency benchmarks justify it. Keep search indexes rebuildable from canonical database records; never make the search index the system of record.
+
+Official references:
+- Meilisearch licensing and engine: https://github.com/meilisearch/meilisearch
+- Meilisearch Cloud pricing: https://www.meilisearch.com/pricing
+- Typesense Cloud free-tier rules: https://cloud-help.typesense.org/article/how-does-the-free-tier-work
+- Typesense Cloud pricing: https://cloud.typesense.org/pricing/calculator
+- Algolia pricing: https://www.algolia.com/pricing/
+
+### D4. AI model gateways and free inference
+
+| Provider | Free availability | Important constraints | Registry status |
+|---|---|---|---|
+| OpenRouter Free | Access to 25+ free models and 4 free providers; no platform fee; 5 workspaces | Free models are capped at 20 requests/minute and 50/day when less than $10 lifetime credits have been purchased; no budget controls on Free. Free endpoints may have data collection policies unsuitable for private code or personal data | Experimental fallback/model discovery, not a guaranteed production inference layer |
+| Kilo Gateway | Free models are available, including anonymous access for free models; paid inference is pass-through provider pricing | Paid models require credits/provider billing. Free-model requests are rate-limited per IP; Kilo documents 200 requests/hour/IP. Provider-specific data policies and availability vary | Secondary AI gateway; qualify models individually |
+| Direct provider free tiers | Some model providers publish free quotas | Quotas, availability, geography, data use and model access can change; a free quota is not an SLA or uptime commitment | Provider-by-provider fallback pool |
+| Local/open-weight inference | Model weights and runtimes may be open source | Requires suitable hardware, memory, storage, power and ongoing maintenance; phone/low-resource hosting is not assumed | Optional offline/controlled fallback, not default architecture |
+| Vercel AI Gateway | Gateway may offer model routing and provider integrations | Do not assume permanent free inference; provider inference costs remain and account plan limits apply | Unverified for zero-budget production |
+
+**AI policy:** never route private messages, account data, private games, secrets, source code or personally identifiable data to a free model provider unless the provider's data handling, retention and training policy is explicitly reviewed and approved. Maintain an allowlist of models/providers, task-specific permissions, redaction, token ceilings, timeouts, retries, per-user quotas and audit logs. Free model availability is volatile and must not be a hard dependency for core app functionality.
+
+Official references:
+- OpenRouter pricing and free limits: https://openrouter.ai/pricing
+- OpenRouter API limits: https://openrouter.ai/docs/api_reference/limits
+- Kilo Gateway authentication: https://kilo.ai/docs/gateway/authentication
+- Kilo Gateway usage and billing: https://kilo.ai/docs/gateway/usage-and-billing
+- Vercel AI Gateway: https://vercel.com/ai-gateway
+
+### D5. Content moderation and community safety
+
+| Provider/tool | Free availability | Scope / constraints | Registry status |
+|---|---|---|---|
+| Perspective API | Historically free; service scheduled to end after 2026 | Official support notice says API will no longer be in service after 2026; do not integrate into a new system | Retiring; exclude from new architecture |
+| Lasso Moderation API | Free workspace: 1,000 content items/week; API docs state 1,000 pieces/week for free workspaces | Paid Lite starts at $99/month; external vendor processes content; verify data processing, retention, languages, false positives and export before use | Experimental small-volume trial/fallback, not permanent production assumption |
+| OWASP moderation workflow + human review | No vendor cost for the workflow itself | Requires staff time, reporting queues, escalation, evidence handling, appeals and policy enforcement | Mandatory internal baseline |
+| Custom deterministic filters | No provider fee | Can catch spam patterns, prohibited URLs, flood/rate abuse and known slurs, but cannot reliably understand context or replace human review | Complementary only |
+| Open-source moderation models | Some model weights/tools are open source | Compute and maintenance costs remain; language, bias, false-positive and adversarial testing required | Experimental self-managed option |
+
+**Important correction to legacy references:** Perspective API is not a viable new dependency. Its official support notice says it will no longer operate after 2026. Remove it from any future shortlist or migration plan. Lasso's API free workspace quota is 1,000 items/week, but its commercial pricing page lists paid Lite at $99/month; classify its free workspace as a limited evaluation option rather than a permanent no-cost guarantee.
+
+**Moderation workflow required for CheckmaîtréX:** user report submission; report evidence and audit trail; severity-based triage; moderator roles and separation of duties; content hide/restore; account warnings, temporary restrictions and bans; appeals; abuse-rate controls; retention and deletion; and moderator action logs. Automated scores should suggest review, not silently make irreversible decisions without a defined policy.
+
+Official references:
+- Perspective API sunset notice: https://support.perspectiveapi.com/s/?language=en_US
+- Lasso free workspace API limits: https://api-reference.lassomoderation.com/
+- Lasso pricing: https://www.lassomoderation.com/pricing/
+- OWASP: https://owasp.org/
+
+### D6. Database backup and disaster-recovery tooling
+
+| Tool | Free availability | What it provides | Constraints / status |
+|---|---|---|---|
+| pgBackRest | Free open-source MIT license; commercial use permitted | PostgreSQL full/differential/incremental backups, parallel restore, compression, remote repositories, retention, and integration with S3/Azure/GCS-compatible storage | Primary PostgreSQL backup tooling candidate where operator controls PostgreSQL |
+| Databasus | Free open-source, self-hosted | Scheduled PostgreSQL backups, encryption, health checks and multiple storage destinations | Secondary operator-friendly PostgreSQL backup candidate; verify version maturity and restore behavior |
+| WAL-G | Open-source backup/recovery tool | PostgreSQL WAL archiving and backup to object storage | Secondary technical candidate; operational expertise required |
+| SQLite backup/export | SQLite's native backup API and online backup mechanisms are available without a hosted provider | Consistent database snapshots and exports | Relevant only if SQLite/libSQL/Turso is selected; design snapshots and restore tests |
+| Cloudflare D1 export / platform backup capabilities | Platform-specific export/backup options | Database export and migration tooling; validate exact retention and point-in-time recovery guarantees | Candidate, not a substitute for an independently stored backup |
+| Managed database provider backups | Included/available depending on plan | Convenience and provider-side recovery | Free-tier backup frequency, retention and PITR may be limited; independently export data |
+
+**Disaster-recovery policy:** backups must be encrypted, automated, monitored, stored separately from the primary database/provider, and periodically restored into an isolated environment. Record RPO/RTO objectives, backup age, retention, key recovery, restore logs and data integrity checks. A successful backup job is not proof of recoverability. Keep at least one export path that does not depend on the primary vendor's control plane.
+
+Official references:
+- pgBackRest: https://pgbackrest.org/
+- Databasus: https://databasus.com/
+- WAL-G: https://github.com/wal-g/wal-g
+- SQLite backup API: https://www.sqlite.org/backup.html
+- Cloudflare D1: https://developers.cloudflare.com/d1/
+
+### D7. Consolidated decision implications
+
+1. **Authentication:** compare Auth0 Free, Clerk Hobby, Firebase Auth and Appwrite against actual required login methods, custom domain needs, MFA, account export and no-card constraints. Select one identity provider only after feature-by-feature verification.
+2. **Realtime:** if the chosen database is Supabase, start by benchmarking Supabase Realtime's free quota. If the backend remains Cloudflare-native, evaluate Durable Objects/WebSockets before adding Ably or PubNub.
+3. **Search:** database-native search first. Meilisearch CE is a portable open-source expansion; Typesense Cloud free hours are one-time, not recurring.
+4. **AI:** free gateway models are best-effort and rate-limited. They must never be a critical dependency for chess gameplay, account security, moderation enforcement or other deterministic app features.
+5. **Moderation:** Perspective API must be excluded from new integrations due to its announced shutdown. Build the report/review/appeal workflow internally and treat external AI moderation as optional assistance.
+6. **Recovery:** PostgreSQL backup tools do not automatically solve D1 backups. The selected database must have a documented independent export, encryption and restore plan.
+
+### D8. Open qualification items
+
+- Confirm exact auth features needed: email/password, Google/Apple sign-in, passkeys, email verification, MFA, account recovery, organization roles, and age/privacy requirements.
+- Decide whether Messenger requires presence, typing indicators, read receipts, attachments, voice/video, group chat, moderation, and message retention.
+- Define search requirements: global player search, fuzzy name matching, FIDE ID lookup, event facets, game PGN search, multilingual support and index refresh.
+- Define AI use cases and data classes before selecting gateway/model. Public chess commentary is not equivalent to private account or messaging data.
+- Select moderation policy and escalation/appeal process before choosing any third-party scoring provider.
+- Define RPO/RTO and conduct restore drills for each datastore and object store.
+
+**No provider in this addendum has been connected, activated, or approved for production.** This update changes documentation only.
