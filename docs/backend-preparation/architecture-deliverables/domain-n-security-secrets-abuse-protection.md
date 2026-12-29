@@ -1,0 +1,94 @@
+# Domain N — Security, Secrets Management and Abuse Protection
+
+**Repository:** `XuQ-Official-Organization/CheckmaîtreX-App`  
+**Branch:** `docs/backend-provider-preparation`  
+**Deliverable:** Domain N of 25 (architecture domains A–Y)  
+**Status:** Proposed — architecture documentation only, no application code changes  
+**Provider research source:** `docs/backend-preparation/PROVIDER-REGISTRY.md` (D01–D59) — reused by reference, not duplicated
+
+## 1. Domain purpose and scope
+
+Domain N defines the security architecture for CheckmaîtréX: bot/abuse entry protection, WAF/edge protection, rate limiting, secrets and key management, supply-chain scanning, CI/CD security, and monitoring. It covers security design and candidate providers without introducing any application code or secrets.
+
+This domain is preparation only. Production security is not certified (per IMPLEMENTATION-COVERAGE.md).
+
+## 2. Current verified production state
+
+- Security not certified by the production inventory (AuthN/AuthZ, input validation, abuse controls, privacy, secrets, dependency review)
+- No secrets stored in the application (no runtime backend)
+- GitHub Actions CI runs `npm run build` on PRs
+- No bot protection, WAF, or rate limiting beyond the hosting platform's defaults
+
+## 3. Proposed security direction
+
+Candidates (from provider registry §4.2, D14, D15, D18, D20, D29, D33):
+
+- **Bot / abuse entry protection:** Cloudflare Turnstile — preferred free candidate for registration, login abuse controls, and sensitive public forms; up to 20 widgets and unlimited challenges/verification requests on Free; not authentication, fraud detection, spam-content moderation, or authorization; server-side token verification mandatory
+- **WAF / edge protection:** provider-managed WAF candidate; do not treat a second product in the same provider account as an independent failure domain; application-level rate limits plus emergency feature lockdown as fallback
+- **Secrets and key management:** provider-native secrets useful as emergency controls but may share the same account/control-plane failure domain; secrets stored only in approved GitHub/Cloudflare secret stores, never in docs/frontend/Git
+- **Supply-chain scanning:** D1 (document OCR/malware/backup catalog) and D29 (developer security) referenced for SAST/SCA context
+
+No security provider is selected.
+
+## 4. Security design (documentation only)
+
+- **Bot protection:** Turnstile on registration, login abuse controls, and sensitive public forms; server-side verification of Turnstile tokens; not used for authorization or content moderation
+- **Rate limiting:** application-level rate limits at the backend edge (Workers) to protect quotas and prevent abuse; emergency feature lockdown available
+- **Secrets management:** provider credentials, API keys, and signing keys stored only in approved GitHub/Cloudflare secret stores; never committed to Git, never in documentation examples, never in frontend code or public build artifacts
+- **No secrets in documentation:** this and all architecture deliverables contain no provider credentials or secrets
+- **Input validation:** all backend input validated and sanitized at the edge before reaching business logic or providers
+- **Dependency review:** SAST/SCA and dependency checks in CI (Domain P); supply-chain scanning considered
+- **WAF / edge protection:** evaluated per provider; a second product in the same account is not an independent failure domain
+
+No Turnstile site keys, WAF rules, secret values, or security scanning code are included in this deliverable.
+
+## 5. Provider registry references (reuse D01–D59)
+
+- D14 — Security controls, secrets, observability and CI/CD fallback audit
+- D15 — One-million-user capacity, free-tier ceilings and scale economics (illustrative)
+- D18 — Document OCR, malware and backup provider catalog
+- D20 — Support and community provider research
+- D29 — Developer security provider research
+- D33 — API gateway and traffic routing research
+- Registry §4.2 — Cloudflare Turnstile
+- Registry §5.3 — GitHub Actions and repository security
+
+No provider research is duplicated here; provider names, allowances, and sources live in the registry.
+
+## 6. Free-tier constraints and limits
+
+| Concern | Constraint | Architectural consequence |
+|---|---|---|
+| Turnstile Free | Up to 20 widgets; unlimited challenges/verification requests; hostname and analytics restrictions | Widget count bounded; hostname must match deployment |
+| WAF free tier | Provider-specific rule/request limits | Rate limits and basic protection within free allowance; advanced WAF features deferred |
+| Secrets | No free/paid distinction; must not be committed | Secret store usage is operational, not quota-bound; rotation procedure required |
+| Supply-chain scanning | GitHub Actions hosted minutes | CI scanning bounded by Actions allowance for repository visibility/account plan |
+
+## 7. Fallback and redundancy
+
+- At least one fallback sought for critical security dependencies where feasible (D10–D13)
+- Provider-native secrets/logs/build features are useful emergency controls but may share the same account/control-plane failure domain; not counted as independent fallbacks
+- Emergency feature lockdown is application-level, provider-independent
+
+## 8. Release gate / verification requirements
+
+Before security controls protect production:
+
+- Turnstile configured and server-side verification tested on registration/login forms
+- Rate limits tested (genuine users not blocked; abuse throttled)
+- Secret store configured; rotation procedure documented; no secrets in repo/docs/frontend
+- CI dependency check (SAST/SCA) enabled and passing on PRs
+- WAF/edge protection evaluated; independence of any second product confirmed
+
+## 9. Relation to other domains
+
+- Depends on Domain A (principles: no secrets in docs/Git/frontend; server-side adapters)
+- Consumed by Domain B (edge rate limiting), Domain H (login abuse controls), Domain J (abuse-controlled messaging), Domain P (CI/CD security)
+- Turnstile is bot protection, not authentication (Domain H) or authorization (Domain I)
+
+## 10. Status
+
+Proposed. Architecture documentation only. No application code changes. Committed on `docs/backend-provider-preparation` only.
+
+---
+*End of Domain N deliverable.*
