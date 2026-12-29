@@ -5605,3 +5605,221 @@ Before adopting a tool/provider, verify:
 - PlanetScale Postgres: https://planetscale.com/postgres
 - PlanetScale migration service: https://planetscale.com/migrate
 
+
+
+## D50 — Database backup, point-in-time recovery, disaster recovery, cross-region replication and restoration providers
+
+**Scope:** provider research only. This addendum compares managed database backup services, object-storage destinations and open-source backup tooling. It does not connect to any database, enable backup settings, copy data, create snapshots, change retention, perform a restore, write to staging or modify production.
+
+### 1. Backup and recovery capabilities are different
+
+- **Automated snapshots:** periodic database/storage snapshots. Recovery point is usually the last completed snapshot, not the exact time of an incident.
+- **Continuous WAL/binlog archiving and PITR:** combines a base backup with transaction logs to restore to a selected point within the retention window.
+- **Cross-region backup copy:** places recovery data in a different region; it is not necessarily a live replica and may require provisioning a new database during disaster recovery.
+- **Cross-account / separate-provider copy:** protects against compromise or loss of the source account/provider, provided credentials and deletion permissions are isolated.
+- **Synchronous/asynchronous database replication:** can provide a failover copy, but replication may also copy accidental deletion or corruption. It is not a historical backup.
+- **Immutable/offline backup:** retention lock or separate credentials prevent an attacker from deleting or rewriting all recovery points.
+- **Restore testing:** verifies that backups are decryptable, complete, compatible and can meet the recovery time objective. A successful backup job alone does not prove recoverability.
+
+Define **RPO** (maximum acceptable data loss) and **RTO** (maximum acceptable service restoration time) before choosing a provider. A low RPO usually requires continuous log archiving or replication; a low RTO requires warm standby/automation and tested cutover, not just a backup file.
+
+### 2. Managed database backup and PITR providers
+
+**Amazon RDS automated backups and PITR**
+- RDS automated backups support point-in-time restore within the configured retention period; DB instance retention can be set from 0 to 35 days. Default is commonly 7 days through Console and 1 day when created through API/CLI if not specified.
+- RDS snapshots are incremental after the first snapshot. Automated backup storage and manual snapshots are subject to regional backup-storage billing/allowance rules; copied backups in another Region increase destination-region storage.
+- Restoring to a point in time creates a new DB instance; it does not rewind the original in place. The application must be deliberately switched to the restored endpoint after verification.
+- AWS Backup supports continuous backups/PITR for supported RDS and Aurora deployments, with documented exceptions such as RDS Multi-AZ DB clusters.
+- AWS Backup has no minimum/setup charge; storage, cross-region transfer, restores and evaluations are metered. No permanent free full-production backup service is established here.
+- Cross-region automated backup replication is engine/region dependent; verify exact source/destination pair rather than assuming all Asia-Pacific Regions support it.
+- Sources: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html ; https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html ; https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html ; https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html ; https://aws.amazon.com/backup/pricing/
+
+**Google Cloud SQL backups and Backup and DR**
+- Cloud SQL offers automated backups and transaction-log-based PITR for supported engines/configurations. Backup and DR enhanced backup vaults support cross-region backup storage; restore/PITR restrictions apply, including cross-region PITR restoring to a new instance in the source region in the documented flow.
+- Cross-region backups add backup storage/management and inter-region transfer costs. Backup and DR is consumption billed; it is not a permanent free disaster-recovery service.
+- Confirm database engine, source region, backup vault region, CMEK/key availability, retention, restore path and target capacity. A cross-region backup encrypted with a key unavailable during a regional outage may be unusable.
+- Sources: https://cloud.google.com/sql/docs/postgres/backup-recovery/backup-options ; https://cloud.google.com/backup-disaster-recovery/pricing
+
+**Supabase managed backups and PITR**
+- Free projects do not receive automatic database backups; manual logical exports can be made with Supabase CLI/pg_dump. Free projects can pause after inactivity, so export scheduling and independent offsite storage must be planned.
+- Pro, Team and Enterprise projects receive daily backups. Current published retention: Pro 7 days, Team 14 days, Enterprise up to 30 days.
+- PITR is a paid add-on for eligible paid plans. Published pricing is $0.137/hour for 7-day retention (~$100/month), $0.274/hour for 14 days (~$200/month), and $0.55/hour for 28 days (~$400/month). It is billed by the hour and is not covered by the default spend cap.
+- Supabase says deleting a project permanently removes associated data, including backups stored for that project. Therefore, keep independent exports if the requirement includes provider/account-loss recovery.
+- Sources: https://supabase.com/docs/guides/platform/backups ; https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery ; https://supabase.com/kb/faqs/platform/free-plan-backups
+
+**Neon instant restore and history**
+- Neon instant restore can restore a branch to a point in its retained history, including to millisecond-level points within the history window. It creates a backup branch of the pre-restore state, but the selected branch's current data is overwritten and connections are temporarily interrupted.
+- Current published history defaults: Free 6 hours, paid plans 1 day; Launch can configure up to 7 days and Scale up to 30 days. Longer history increases storage costs; Launch/Scale history storage is billed per GB-month.
+- This is useful for fast logical recovery and preview branch workflows, but history is held within the Neon project. It is not an independent cross-provider/offline backup. Free plan's short history and no uptime SLA are not sufficient evidence for production DR.
+- Sources: https://neon.com/docs/postgres/backup-restore/branch-restore ; https://neon.com/docs/introduction/branching ; https://neon.com/docs/introduction/plans
+
+**PlanetScale backups**
+- PlanetScale documents scheduled backups and restore for production and development branches. Base includes automated backups every 12 hours; manual backups incur charges.
+- Backups are stored encrypted in the same cloud provider and region as the branch and cannot be exported directly to external object storage or copied across regions through the documented backup feature.
+- This is useful for same-region operational recovery but does not by itself satisfy independent cross-region/provider DR.
+- PlanetScale Postgres published entry pricing: single node from $5/month; HA from $15/month with one primary and two replicas across three availability zones. Storage, compute, topology, backups and network usage affect actual cost.
+- Sources: https://planetscale.com/docs/vitess/backups ; https://planetscale.com/pricing
+
+**Other managed database candidates**
+- **Azure Database for PostgreSQL / Azure SQL:** automated backups and PITR with geo-redundant backup options depending on SKU/region. Retention, geo-restore and long-term retention features are plan/configuration dependent and billable.
+- **MongoDB Atlas:** managed snapshots and continuous cloud backup/PITR are tier/cluster/region dependent; do not assume Free shared clusters have production-grade continuous backup or cross-region DR.
+- **Aiven:** managed database backups and restore features vary by service/plan; storage, retention and region replication must be priced from the selected service.
+- **CockroachDB Cloud:** managed backup/restore and changefeed capabilities vary by plan; backup retention and regional replication are not equivalent to a second independent provider.
+- These are candidates only; exact free allowances, PH region support, retention and cross-region recovery were not sufficiently verified here to count them as free fallbacks.
+
+### 3. Independent object-storage backup destinations
+
+**Backblaze B2**
+- Current published storage starts at $6.95/TB/month; free egress up to 3x average monthly stored data, then published additional egress rate applies. This is paid storage, not a permanent free backup vault.
+- B2 supports S3-compatible storage and Object Lock, which prevents objects from being changed/deleted until the configured retention date. Object Lock must be configured deliberately; enabling it on a bucket cannot simply be undone.
+- It can serve as an independent offsite destination for encrypted database dumps/WAL archives where the database backup tool supports B2/S3-compatible storage. It does not provide PostgreSQL PITR by itself.
+- Sources: https://www.backblaze.com/cloud-storage/pricing ; https://www.backblaze.com/docs/cloud-storage-object-lock ; https://www.backblaze.com/docs/cloud-storage-about-backblaze-b2-cloud-storage
+
+**Cloudflare R2**
+- Standard storage includes a small free monthly allowance (10GB-month, 1M Class A operations, 10M Class B operations in the published offer); beyond free, storage and operation pricing apply. Egress is advertised without an egress fee, but reads/operations and backup software still incur costs.
+- R2 is object storage, not a managed database backup/PITR product. A PostgreSQL-aware backup tool must generate a consistent base backup and WAL chain before uploading artifacts.
+- Do not treat an R2 bucket in the same Cloudflare account as protection from account compromise. Use separate credentials, account controls, immutable/versioned retention where supported and a second destination.
+- Source: https://developers.cloudflare.com/r2/pricing/
+
+**Amazon S3**
+- S3 provides durable object storage, versioning, lifecycle policies, replication and Object Lock options depending on bucket configuration.
+- AWS Backup/RDS backup charges, S3 storage, requests, replication, retrieval and cross-region transfer are separate billing dimensions. S3 is a storage target, not a PostgreSQL-aware PITR engine by itself.
+- S3 Object Lock and cross-account backup vault controls can improve ransomware resistance when configured with separate administrative permissions.
+- Sources: https://aws.amazon.com/s3/pricing/ ; https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+
+**Other candidate storage targets**
+- Wasabi, Google Cloud Storage, Azure Blob Storage and other S3-compatible stores can host backup archives, but storage minimums, retention locks, API compatibility, egress, retrieval and cross-region charges vary. Verify the selected plan before using as a DR target.
+- Free object-storage allowances are too small to infer that a production database backup is free. Backup size, WAL churn, number of versions, retention and restore egress dominate cost.
+
+### 4. Open-source database backup and recovery tools
+
+- **pgBackRest** — PostgreSQL backup/restore tool supporting full, differential and incremental backups, parallelism, multiple repositories, WAL archiving and PITR. Supports multiple repositories so a fast local/primary repository and an independent offsite repository can be used. Tool is open source; storage, compute and operations are not free. https://pgbackrest.org/
+- **WAL-G** — encrypted/compressed PostgreSQL backup and WAL archiving to remote object storage, with restore/PITR workflows; supports multiple storage backends. It is a tool, not a hosted backup service. https://github.com/wal-g/wal-g
+- **Barman** — PostgreSQL backup and recovery management, including WAL archiving and PITR; requires operated storage and database access. https://github.com/EnterpriseDB/barman
+- **pg_dump / pg_restore** — PostgreSQL logical export/import, useful for portable offsite snapshots and selected object/table recovery, but not a substitute for continuous physical WAL-based PITR on large busy databases. https://www.postgresql.org/docs/current/app-pgdump.html
+- **Percona XtraBackup** — open-source physical backup for supported MySQL-family configurations; engine/version/edition support must be verified. https://docs.percona.com/percona-xtrabackup/
+- **restic** — encrypted deduplicated backup tool supporting multiple backends, snapshots, retention and restore verification; database consistency requires quiescing or database-native dump/WAL integration. https://restic.net/
+- **Kopia** — encrypted, deduplicated snapshot backups to local/cloud object storage with retention policies; application/database consistency still needs a database-aware pre/post hook or native dump. https://kopia.io/
+- **BorgBackup** — deduplicated encrypted backups, primarily file/system backup; remote repository and database-consistent export are operator responsibilities. https://www.borgbackup.org/
+- OSS software license does not provide hosted HA, object storage, key escrow, support, backup monitoring or restore operations.
+
+### 5. Replication and disaster-recovery alternatives
+
+- **PostgreSQL streaming replication** — native physical replication to standby nodes; synchronous mode can reduce acknowledged-transaction loss but increases write latency and depends on network/standby availability. Asynchronous mode can lose recent acknowledged writes during failover. Replication is not a historical backup.
+- **PostgreSQL logical replication** — selective table/database replication and migration; DDL, sequence state, large objects and schema compatibility require separate handling. Replicated deletes/corruption can propagate.
+- **Cloud database read replicas** — managed replicas may improve read capacity and provide a promotion path, but region support, replication lag, failover semantics and costs vary. A read replica is not an immutable backup.
+- **AWS RDS Multi-AZ / cross-region replicas and automated backup replication** — separate HA, read scaling and DR capabilities; each has distinct latency, failover and billing semantics.
+- **Google Cloud SQL HA/read replicas and cross-region backup vaults** — regional HA, read replica and backup-vault capabilities must be designed separately.
+- **Azure geo-redundant backups / replicas** — verify zone/region pair, failover method, RPO/RTO and SKU-specific availability.
+- **Patroni + etcd/Consul, repmgr, pg_auto_failover** — PostgreSQL HA orchestration candidates for self-managed infrastructure; they require multiple nodes, consensus/coordination, fencing, monitoring and practiced failover.
+- **Vitess, Citus and CockroachDB** — distributed database architectures with their own replication/recovery mechanisms; not a generic backup substitute. Operational model, supported features and backup export path differ.
+
+### 6. Provider comparison and fallback qualification
+
+| Provider/tool | Published free availability | Backup/DR role | Important gap |
+|---|---|---|---|
+| Supabase Free | $0; manual export only | Logical export via CLI/pg_dump | No automatic backups; no PITR |
+| Supabase Pro | Paid, daily backup 7 days | Managed daily backups | PITR is separate paid add-on; deletion removes associated backups |
+| Neon Free | 6-hour history window | Fast in-project PITR/branch restore | Not independent offsite backup; no Free SLA |
+| AWS RDS | Paid database; backup storage allowance/charges depend on configuration | Automated snapshots/PITR | Cross-region, storage and restore costs |
+| Google Cloud SQL | Paid database and backup service | Automated backups, PITR, cross-region vault | Backup management and inter-region transfer costs |
+| PlanetScale Base | Paid | Automated backup every 12h | Same cloud provider/region; no direct external/cross-region copy |
+| Backblaze B2 | Paid from published storage price | Independent object archive, Object Lock | Needs database-aware backup software |
+| Cloudflare R2 | Limited free allowance then paid | Independent object archive | Not a database backup engine; account isolation still required |
+| AWS S3 | Limited offer/usage-based | Object backup target, versioning/Object Lock | Storage/requests/replication/restore charges |
+| pgBackRest / WAL-G / Barman | Open-source tools | PostgreSQL physical/WAL backup and PITR | Need storage, compute, monitoring and tested operations |
+| restic / Kopia / Borg | Open-source tools | Encrypted file/object backup | Need database-consistent export and restore plan |
+
+**Fallback qualification:** There are multiple independent object-storage vendors and open-source backup tools, but they are not equivalent to two managed database providers with proven cross-region PITR and failover. No pair of permanent-free managed database backup/DR providers is qualified for a 1M-user production workload. A sensible resilience evaluation must include (a) native provider backup/PITR and (b) independently credentialed offsite exports/WAL archives, with restore drills.
+
+### 7. 1M-user scale, backup volume and recovery calculations
+
+Registered users do not determine backup size. Required inputs:
+- allocated and used database bytes, table/index bloat and growth rate;
+- daily changed data and WAL/binlog generation;
+- write throughput, peak write rate and retention days;
+- snapshot frequency, incremental deduplication and compression ratio;
+- object count, backup chunk size, API request costs and lifecycle transitions;
+- cross-region transfer throughput, bandwidth cost and restore egress;
+- backup encryption/key recovery and separate-account access;
+- restore target compute, storage provisioning and index rebuild time;
+- replication lag and traffic needed to catch up after promotion.
+
+Illustrative calculations (decimal units, before compression and overhead):
+- 500GB database full backup stored once at $6.95/TB-month B2 rate would be about $3.48/month storage; real cost rises with retained versions, WAL, API/transaction charges, region differences and additional copies.
+- 1TB full backup uploaded across a 100Mbps effective link has an ideal transfer floor of about 22.2 hours; at 1Gbps about 2.2 hours. Protocol overhead, source reads, throttling and verification extend the time.
+- A database generating 20GB WAL/day with 14-day retention needs approximately 280GB of WAL before compression, plus base backup(s) and safety margin.
+- A 1M-user system with 100GB/day changed data and 30-day retained daily logical exports could create up to 3TB of uncompressed daily export artifacts if each is full; incremental physical backup/WAL design can reduce duplicate data but requires tested restore chains.
+
+These are examples, not provider performance promises. Capacity must be tested using actual database size, WAL churn, network path and recovery target.
+
+### 8. Security, retention and recovery controls
+
+- Maintain at least one backup outside the primary database account/provider with separate credentials and administrative ownership.
+- Use immutable retention/Object Lock where appropriate; protect retention configuration and keys from the same administrator who can delete the source database.
+- Encrypt in transit and at rest; store encryption keys and recovery material separately with tested escrow and rotation.
+- Apply least privilege: backup writer cannot delete retention-locked backups; restore operator is separate from routine application credentials.
+- Set retention tiers: short-term PITR, daily snapshots, longer-term monthly/quarterly archives and legal retention only where required.
+- Monitor backup freshness, WAL/archive gaps, failed jobs, repository capacity, object lock state, checksum errors and storage cost.
+- Run scheduled restore drills to an isolated environment; verify row counts, constraints, application login, critical workflows and data integrity.
+- Define RPO/RTO per service tier and document restore runbooks, DNS/connection switch, secrets, encryption keys, queue replay and user communication.
+- Test ransomware/account-compromise scenarios: attacker with production credentials must not be able to erase every backup.
+- Test region outage and provider outage separately. A cross-region backup does not prove a secondary region can accept production traffic.
+- Treat personal data in backup archives as retained personal data; define deletion/retention handling, access audit, residency and cross-border processing.
+
+### 9. Philippines and region considerations
+
+- Confirm the exact database and backup region. A Philippine CDN edge or Manila network PoP is not proof of Philippine database residency.
+- Verify that the selected service supports the chosen Asia-Pacific source/destination region pair, including cross-region backup replication and restore.
+- For cross-region DR, measure actual backup throughput from the source region and the secondary region's ability to provision the required database size.
+- Consider data-transfer charges, encryption key region dependencies and network availability during a regional outage.
+- Backups and preview/restoration copies still contain personal data; apply the Philippine Data Privacy Act obligations and vendor data-processing terms.
+- No claim is made that the providers listed offer a Philippine database region or a zero-cost PH-region disaster-recovery target.
+
+### 10. Qualification checklist and research gaps
+
+Before any future selection or configuration, verify:
+1. Native backup type: logical, physical, snapshot, incremental, full and WAL/binlog coverage.
+2. PITR granularity, retention period, archive gap detection and restore-to-new-instance behavior.
+3. Cross-region/cross-account support for the exact selected regions and engine versions.
+4. Independent provider/account copy and immutable retention, including who can delete or shorten retention.
+5. Backup and restore costs: storage, API operations, WAL, transfer, retrieval, compute, support and key management.
+6. Encryption algorithm, customer-managed keys, key-region failure mode, rotation and recovery escrow.
+7. RPO/RTO under real load, restore throughput, index rebuild, DNS switch and queue/event replay.
+8. Provider outage, region outage, account compromise, ransomware and accidental logical deletion scenarios.
+9. Restore test evidence, checksums, consistency validation and documented ownership.
+10. PH data-processing/residency implications and contractual retention/deletion obligations.
+
+**D50 status: RESEARCHED AND DOCUMENTED. Provider research only. No database connected, backup enabled, export/snapshot created, retention changed, data copied, restore executed, staging write, production change, paid service activation or deployment occurred.**
+
+### 11. Official references
+
+- AWS RDS automated backups: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html
+- AWS RDS backup retention: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html
+- AWS RDS point-in-time restore: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html
+- AWS Backup PITR: https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html
+- AWS Backup pricing: https://aws.amazon.com/backup/pricing/
+- Google Cloud SQL backup options: https://cloud.google.com/sql/docs/postgres/backup-recovery/backup-options
+- Google Cloud Backup and DR pricing: https://cloud.google.com/backup-disaster-recovery/pricing
+- Supabase backups: https://supabase.com/docs/guides/platform/backups
+- Supabase PITR pricing: https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery
+- Supabase Free backups FAQ: https://supabase.com/kb/faqs/platform/free-plan-backups
+- Neon instant restore: https://neon.com/docs/postgres/backup-restore/branch-restore
+- Neon branching/history: https://neon.com/docs/introduction/branching
+- Neon plans/history pricing: https://neon.com/docs/introduction/plans
+- PlanetScale backups: https://planetscale.com/docs/vitess/backups
+- PlanetScale pricing: https://planetscale.com/pricing
+- Backblaze B2 pricing: https://www.backblaze.com/cloud-storage/pricing
+- Backblaze B2 Object Lock: https://www.backblaze.com/docs/cloud-storage-object-lock
+- Cloudflare R2 pricing: https://developers.cloudflare.com/r2/pricing/
+- Amazon S3 pricing: https://aws.amazon.com/s3/pricing/
+- Amazon S3 Object Lock: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+- pgBackRest: https://pgbackrest.org/
+- WAL-G PostgreSQL: https://github.com/wal-g/wal-g/blob/master/docs/PostgreSQL.md
+- Barman: https://github.com/EnterpriseDB/barman
+- PostgreSQL pg_dump: https://www.postgresql.org/docs/current/app-pgdump.html
+- Percona XtraBackup: https://docs.percona.com/percona-xtrabackup/
+- restic: https://restic.net/
+- Kopia: https://kopia.io/
+- BorgBackup: https://www.borgbackup.org/
+
