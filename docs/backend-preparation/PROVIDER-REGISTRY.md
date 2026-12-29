@@ -4517,3 +4517,178 @@ A 1M registered-user service does not need to send 1M OTPs every day. Conversely
 - Agora Voice Calling pricing: https://www.agora.io/en/pricing/voice-calling/
 
 **D43 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, application code, staging, production resource or deployment changed.**
+
+
+## D44 — Transactional email, account verification, deliverability and domain authentication providers
+
+**Scope:** provider research only. This addendum evaluates transactional email APIs/SMTP relays, email verification and domain authentication, bounce/complaint processing, and high-volume deliverability. It does not authorize provider signup, billing, DNS changes or integration.
+
+### 1. Email service categories and separation
+
+- **Transactional delivery:** password reset, login verification, security alerts, account changes, receipts and operational notices. These are user-triggered and should use a dedicated transactional stream/domain.
+- **Marketing/broadcast delivery:** newsletters and promotions to consented subscribers. Keep separate from transactional traffic, reputation, templates and suppression policy.
+- **Inbound email:** receiving mail, parsing inbound messages, support replies and signed webhook processing. Incoming messages may count against quotas.
+- **Email validation:** syntax/domain/MX/disposable/risk checks. Validation is probabilistic and does not prove mailbox ownership; send a verification link/code to prove control.
+- **Domain authentication:** SPF authorizes senders, DKIM cryptographically signs messages, and DMARC aligns/authenticates the From domain and supplies policy/reporting. Configure all three for each sending domain/subdomain.
+- **Deliverability is not an API uptime metric:** accepted by provider, accepted by recipient MX, inbox placement, opened and verified are separate outcomes.
+
+### 2. Transactional email provider candidates
+
+**Resend**
+- Official free tier: 3,000 transactional emails/month, capped at 100/day; 3 verified domains and 3 inboxes. Inbound and outbound emails both count against the quota. Free tier is free forever; no trial-only expiration is listed.
+- All accounts start at 10 API requests/second per team. All keys/services in the team share that rate; batch API supports up to 100 emails per request. A high-volume sender must request a higher rate limit in advance.
+- Free account bounce rate must remain below 4% and spam complaint rate below 0.08%; account sending may be paused if thresholds are exceeded. Pro is $20/month for 50,000 emails, then $0.90 per 1,000 extra emails; Scale is $90/month for 100,000, then $0.90 per 1,000.
+- **Assessment:** developer-friendly permanent-free low-volume candidate, but 100/day and 10 req/s are not production-scale fallback capacity for a large user base.
+- Official sources: https://resend.com/pricing ; https://resend.com/docs/knowledge-base/account-quotas-and-limits
+
+**Brevo**
+- Official Free plan is permanent and provides 300 email sends/day and up to 100,000 stored contacts. Unused daily quota does not roll over. After the daily limit, up to 1,000 transactional emails may be held in a retry queue; messages beyond that are not delivered.
+- Free sends include Brevo branding/sticker; remove-branding options require a paid tier/add-on. The 100,000 contact allowance is a contact-storage limit, not 100,000 daily transactional messages.
+- **Assessment:** useful free secondary sender for small volumes and contact campaigns; daily 300-message cap makes it unsuitable as a 1M-user transactional delivery plan.
+- Official source: https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan
+
+**Mailgun**
+- Official Free tier: 100 messages/day, one custom sending domain, API/SMTP, one inbound route, webhooks/analytics, one-day log retention and no credit card. Current pricing page advertises 3,000 emails/month and Basic from $15/month for 10,000 emails; additional email pricing begins around $1.80 per 1,000 on Basic.
+- Mailgun's Free plan can be used for evaluation and low-volume transactional traffic; higher plans add retention, validation, domains and dedicated IP capabilities.
+- **Assessment:** viable free low-volume candidate and commercial paid option. No free tier throughput/SLA guarantee for 1M users is established.
+- Official sources: https://www.mailgun.com/pricing/ ; https://help.mailgun.com/hc/en-us/articles/203068914-What-does-the-Free-plan-offer
+
+**SMTP2GO**
+- Official support documentation says Free includes 1,000 emails/month and 200/day, with a 25/hour limit until a sender domain is verified; 5-day reporting and sending stops/rejects further messages after monthly quota. No card required.
+- **Important pricing-page inconsistency:** SMTP2GO's pricing page says free is available and no card is required, but a footnote says the free plan is limited to 14 days; its support FAQ describes a no-time-limit free plan. Treat ongoing eligibility as **unresolved** until SMTP2GO confirms in writing for the account/region.
+- Starter is shown at $10/month for 10,000 emails, overage $1/1,000. Professional $75/month for 100,000 emails, overage $0.85/1,000. Billing is in USD.
+- **Assessment:** strong SMTP relay candidate to test, but do not classify its Free offer as permanent until the 14-day conflict is resolved.
+- Official sources: https://www.smtp2go.com/pricing/ ; https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan ; https://www.smtp2go.com/faq/
+
+**Postmark**
+- Permanent Developer free plan includes 100 emails/month, with no expiry and no overages. Basic starts at $15/month for 10,000 emails; Pro $16.50 and Platform $18 on displayed pricing. Additional email rates depend on tier, and high-volume plans require sales contact.
+- Free tier is explicitly positioned for integration testing and side projects; it is not a high-volume production fallback.
+- Postmark separates transactional and broadcast streams/infrastructure, which is a useful operational model even if another provider is selected.
+- **Assessment:** quality-focused transactional candidate for paid production, tiny permanent-free test tier only.
+- Official source: https://postmarkapp.com/pricing
+
+**Amazon Simple Email Service (SES)**
+- Usage-based: outbound email $0.10 per 1,000; incoming email $0.10 per 1,000; attachments/data, dedicated IPs and optional features add cost. No mandatory monthly subscription.
+- New AWS Free Tier offer: up to 3,000 message charges/month for the first 12 months after SES use starts. This is time-limited, and messages/receiving/Virtual Deliverability Manager can consume message charges; it is not a permanent free tier.
+- SES is a low-cost high-volume candidate, but the account must be moved out of sandbox and request production sending access. Reputation, bounce/complaint handling, quotas, dedicated IP warmup, suppression and operational monitoring remain the customer's responsibility.
+- **Assessment:** strongest low unit-cost commercial-scale candidate in this set, but not a permanent-free provider and not automatically production-enabled.
+- Official sources: https://aws.amazon.com/ses/pricing/ ; https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html
+
+**Telnyx Email API**
+- Official pricing starts at $0.30 per 1,000 outbound emails, falling to $0.15 at higher volumes; inbound email is listed as free. No free sending tier; sandbox simulates delivery events without sending real mail. Domain setup requires ownership verification, SPF, DKIM, MX and DMARC records.
+- **Assessment:** additional paid API candidate; sandbox is not production delivery and no permanent-free sending quota is published.
+- Official source: https://telnyx.com/products/email-api
+
+### 3. Other candidates and qualification gaps
+
+- **SendGrid:** do not count a free trial as a permanent-free fallback. Current self-serve permanent free transactional allowance was not verified from a current official pricing source in this research; obtain current terms before shortlisting.
+- **MailerSend:** candidate for transactional API/SMTP, but current official free quota, card requirement, region availability and production terms require a separate verification pass before qualification.
+- **Google Workspace/Gmail SMTP:** mailbox products are not a transactional bulk-mail relay. Personal Gmail sending limits and abuse controls make it unsuitable as the app's notification delivery backend.
+- **Cloudflare Email Routing:** useful for inbound forwarding/receiving to configured destinations, not a general outbound transactional SMTP/API provider.
+- **Self-hosted Postfix/Postal:** software may be open source, but outbound delivery still depends on IP reputation, reverse DNS, abuse handling, blocklist remediation, TLS, monitoring and upstream network/provider fees. Do not classify self-hosted SMTP as zero-cost reliable delivery.
+- **Provider redundancy:** two API brands do not guarantee independent deliverability; providers may share underlying mailbox routes, IP reputation pools or upstream infrastructure. Ask for route/IP/region architecture and validate recipient-domain performance.
+
+### 4. Email verification, deliverability and sender reputation
+
+1. Verify ownership of the sending domain before enabling production mail. Use a dedicated subdomain for transactional traffic (for example, a notification subdomain) so reputation and DNS policies can be managed separately from the primary website domain.
+2. Publish one consolidated SPF record per domain; do not create multiple SPF TXT records. Include every legitimate sender and monitor DNS lookup limits.
+3. Enable DKIM with 2048-bit keys where supported. Rotate selectors safely and keep old selectors during transition.
+4. Publish DMARC initially with reporting and a cautious policy; review aggregate reports and alignment before moving toward quarantine/reject. Ensure visible From domain aligns with authenticated SPF or DKIM identity.
+5. Configure custom Return-Path/bounce domain, TLS, provider domain verification and feedback loops where supported.
+6. Process bounce, complaint, delivery, deferred, unsubscribe and suppression webhooks idempotently. Verify webhook signatures and protect replay.
+7. Immediately suppress hard bounces, spam complaints and invalid addresses. Retry only temporary deferrals with exponential backoff and jitter; never repeatedly retry permanent failures.
+8. Separate transactional and marketing streams/domains and never send marketing to users who have not consented. Transactional messages should not become promotional content.
+9. For marketing/subscribed mail to personal Gmail at more than 5,000 messages/day, meet Google's bulk-sender requirements, including SPF, DKIM, DMARC alignment and one-click unsubscribe. Maintain low spam rates and valid consent.
+10. Monitor provider acceptance, recipient MX acceptance, bounce, complaint, deferral, inbox placement, latency and verification completion separately. Open tracking is not proof of inbox delivery or user engagement.
+11. Warm new domains/IPs gradually using real expected traffic; never suddenly send a million messages from a new domain or shared pool.
+12. Avoid disposable/role-address overblocking; use verification and risk signals with recovery paths. Email validation is not a substitute for confirmation link/code.
+
+Official authentication references:
+- Google sender guidelines: https://support.google.com/mail/answer/81126
+- Gmail bulk sender FAQ: https://support.google.com/a/answer/14229414
+- Resend quotas and rate limits: https://resend.com/docs/knowledge-base/account-quotas-and-limits
+
+### 5. 1M-user email volume and cost model
+
+A million registered accounts does not mean one million emails every day. Model each email event by user cohort and business event:
+- registration and address verification;
+- login, password reset, MFA and recovery;
+- security alerts and account changes;
+- game invitations, friend requests, tournament notices and receipts;
+- moderation/support workflows and service notices;
+- opt-in newsletters and marketing (separate stream);
+- bounce retries, duplicate prevention, inbound mail and webhook volume.
+
+Illustrative scenarios:
+- 1M emails/month at SES's $0.10/1,000 outbound rate = about $100/month for base message charges, excluding attachments, data, optional features and other AWS costs.
+- 10M emails/month = about $1,000/month at the same base rate.
+- Resend Free's 3,000/month covers 0.3% of a 1M-email/month workload; its 100/day cap is more restrictive during spikes.
+- Brevo Free's 300/day covers only 9,000 sends in a 30-day month, assuming every day's quota is used.
+- Postmark's 100/month free tier is for testing, not real-user volume.
+- SMTP2GO Free's 1,000/month covers 0.1% of a 1M-email/month workload, subject to the unresolved duration conflict.
+
+At 1M users, provider selection depends on peak emails/sec, recipient-domain distribution, daily caps, sending reputation, regional route, bounce/complaint rates, API rate limit, concurrency, queue depth, support SLA and ability to increase limits. A price-per-1,000 comparison alone is insufficient.
+
+### 6. Provider comparison and fallback qualification
+
+| Provider | Published free offer | Production interpretation |
+|---|---|---|
+| Resend | 3,000/month, 100/day, permanent | Free low-volume; 10 req/s team cap |
+| Brevo | 300/day, 100k contacts, permanent | Free low-volume; branding and daily cap |
+| Mailgun | 100/day, no card | Free low-volume; paid from $15/month |
+| SMTP2GO | 1,000/month, 200/day, no card | Free duration conflict (pricing says 14 days; support says ongoing) |
+| Postmark | 100/month, permanent | Integration testing/side project tier |
+| Amazon SES | 3,000 message charges/month for first 12 months | Low-cost paid scale after time-limited free tier |
+| Telnyx Email API | Sandbox only; no free sending tier | Paid API from $0.30/1k |
+
+**Fallback conclusion:** There are several free low-volume providers, but none of the published free quotas above can be treated as a verified 1M-user production email capacity. Potential paid commercial alternatives include SES, Resend Pro/Scale, Mailgun Basic/Scale, SMTP2GO paid tiers, Postmark paid/high-volume and Telnyx. A production failover pair must be independently approved, have separately authenticated sending domains/streams, validated deliverability, sufficient quotas and rate limits, and a tested suppression/event reconciliation design. Do not automatically fail over all mail on provider errors: this can create duplicates, amplify incidents or damage reputation.
+
+### 7. Reliability, security and operational acceptance
+
+- Use a durable outbound queue and transactional outbox pattern; never send email directly inside a user-facing request transaction.
+- Generate a unique event/message ID and idempotency key. Track provider submission ID, recipient, template version, attempt count and terminal state.
+- Apply priority classes: security/account recovery first, transactional notices second, nonurgent activity notifications third, marketing last.
+- Use per-provider concurrency/rate limits, backpressure, bounded retries, dead-letter queue and operator replay with duplicate protection.
+- Fail over only on provider-specific outage/quota/rate-limit signals, not invalid recipient, policy rejection or hard bounce.
+- Keep provider API keys server-side in secret storage; restrict send domains, rotate keys and isolate production/staging credentials.
+- Templates must escape untrusted user data, avoid secrets/OTP in URLs or logs, and use short-lived signed verification links/tokens.
+- Protect inbound webhooks with signature verification, replay windows, idempotency and strict event-schema validation.
+- Maintain suppression and unsubscribe state centrally so a provider switch cannot re-send to complained/unsubscribed recipients.
+- Alert on provider quota exhaustion, API 429/5xx, queue age, deferred messages, bounce/complaint spikes, domain reputation, DNS/authentication failures and delivery latency.
+- Establish hard monthly spend ceilings and owner-approved upgrade/overage behavior. No automatic paid fallback without explicit approval.
+
+### 8. Philippines and Aklan validation
+
+- Email providers generally deliver to recipient mailbox domains rather than mobile carriers; Philippine ISP location does not guarantee a specific inbox-placement or delivery-latency result.
+- Test real consumer mailboxes commonly used in the Philippines, including Gmail, Yahoo, Outlook and locally used corporate/education domains, with consented test accounts.
+- Measure first delivery, spam/promotions placement, delayed/deferred delivery, bounce and verification completion from multiple Philippine ISPs/mobile data connections.
+- Verify that DNS hosting and sending provider support required TXT/CNAME records and that DNS propagation/TTL is suitable for key rotation and incident response.
+- Data residency, data-processing terms and cross-border transfer obligations must be reviewed separately; a provider's global sending edge does not prove that message content or event logs are stored in the Philippines.
+- No PH-only permanent-free high-volume transactional email provider was established by this research.
+
+### 9. D44 assessment
+
+- **Free low-volume candidates:** Resend, Brevo and Mailgun; SMTP2GO remains conditional pending clarification of the 14-day wording. Postmark's 100/month tier is mainly for testing.
+- **Low-cost commercial scale candidate:** Amazon SES, subject to production-access approval and deliverability operations.
+- **Other paid candidates:** Resend, Mailgun, SMTP2GO, Postmark and Telnyx.
+- **Free-tier reality:** quotas are measured in sends/day and sends/month, not registered users or MAU. They cannot provide a credible 1M-user production commitment.
+- **1M-user readiness:** NOT VERIFIED. Requires workload model, approved quotas, throughput/load testing, inbox placement tests, sender-domain warmup, event processing and cost controls.
+
+### 10. Official references
+
+- Resend pricing: https://resend.com/pricing
+- Resend quotas/rate limits: https://resend.com/docs/knowledge-base/account-quotas-and-limits
+- Brevo Free plan limits: https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan
+- Mailgun pricing: https://www.mailgun.com/pricing/
+- Mailgun Free plan: https://help.mailgun.com/hc/en-us/articles/203068914-What-does-the-Free-plan-offer
+- SMTP2GO pricing: https://www.smtp2go.com/pricing/
+- SMTP2GO Free plan: https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan
+- SMTP2GO FAQ: https://www.smtp2go.com/faq/
+- Postmark pricing: https://postmarkapp.com/pricing
+- Amazon SES pricing: https://aws.amazon.com/ses/pricing/
+- Amazon SES production access: https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html
+- Telnyx Email API: https://telnyx.com/products/email-api
+- Google sender guidelines: https://support.google.com/mail/answer/81126
+- Gmail bulk sender FAQ: https://support.google.com/a/answer/14229414
+
+**D44 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, DNS record, application code, staging, production resource or deployment changed.**
