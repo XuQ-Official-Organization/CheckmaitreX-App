@@ -5823,3 +5823,180 @@ Before any future selection or configuration, verify:
 - Kopia: https://kopia.io/
 - BorgBackup: https://www.borgbackup.org/
 
+
+## D51 — DNS, domain registration, and authoritative DNS hosting providers
+
+**Scope:** provider research only. This addendum compares DNS hosting, authoritative DNS, and domain-registration providers relevant to CheckmaîtréX. It does not change DNS records, register domains, change nameservers, modify application code, create accounts, or modify production infrastructure.
+
+### 1. What this category covers
+- Authoritative DNS hosting for the CheckmaîtréX domain (apex and subdomains).
+- DNS record management (A, AAAA, CNAME, TXT, MX, SPF, DKIM, DMARC, CAA).
+- Domain registration and renewal for the registered domain name.
+- Secondary DNS / backup DNS for resolver redundancy.
+- DNSSEC support where offered.
+
+DNS is a control-plane dependency: if DNS is unavailable or misconfigured, the application, email, and identity provider endpoints are unreachable even if every backend service is healthy.
+
+### 2. Providers discovered
+- Cloudflare DNS (authoritative DNS on the Free plan).
+- Amazon Route 53 (authoritative DNS, per-zone and per-query fees).
+- Google Cloud DNS (per-zone and per-query fees).
+- Azure DNS (per-zone and per-query fees).
+- BunnyDNS (Free plan documented; per-query fees beyond allowance).
+- DNSimple (paid DNS and domain registration).
+- Namecheap (domain registration + DNS, paid).
+- GoDaddy (domain registration + DNS, paid).
+- Google Domains (registration; note domain registration business transition).
+
+### 3. Qualification (permanent-free / no-card / commercial use / quota)
+A qualified DNS provider must offer a permanent free authoritative-DNS tier, permit commercial use, not require a card merely to host DNS, and publish query/zone limits.
+
+- Cloudflare DNS: Free plan hosts DNS with unlimited queries (documented); no card required for DNS-only use; commercial use permitted. **Qualified.**
+- BunnyDNS: Free tier documented with a monthly query allowance; no-card signup advertised; commercial use permitted subject to terms. **Qualified (conditional on current free allowance).**
+- Route 53 / Google Cloud DNS / Azure DNS: charge per hosted zone and per million queries; no permanent free tier at production scale. **Not free-tier qualified** (paid usage).
+- Namecheap / GoDaddy: domain registration and DNS are paid services; registration fees are recurring. **Not free-tier qualified** for ongoing DNS service.
+- Google Domains: registration service transitioned; not counted as a current free DNS provider.
+
+Qualified independent providers (n = 2): Cloudflare DNS, BunnyDNS.
+
+### 4. Primary + two backups (Phase 4)
+- **Primary:** Cloudflare DNS (unlimited queries on Free, no card, commercial use permitted, DNSSEC supported, already aligned with the Cloudflare-centered backend direction).
+- **Backup 1:** BunnyDNS (free query allowance; independent provider).
+- **Backup 2:** None qualified under the strict permanent-free/no-card rule. A second qualified independent free DNS provider is not available in this research batch.
+
+### 5. 1M-user capacity (Phase 5)
+DNS query volume at 1M users is dominated by initial page loads, API calls, email/SPF/DKIM/DMARC lookups, and identity-provider callbacks. Cloudflare's Free DNS has no published query cap, so query volume alone does not exhaust the free tier. However, a 1M-user application also needs reliable DNS failover, health-check-based traffic steering (often a paid feature), and DDoS absorption at the edge — capabilities that exceed the free tier on most providers. DNS itself is not the 1M-user bottleneck; application capacity is.
+
+### 6. Fallback and portability (Phase 6)
+DNS is portable by changing the domain's authoritative nameserver records at the registrar. This is a registrar-level operation, not an application-code change. A secondary DNS provider can serve the same zone via AXFR/secondary DNS or by repointing nameservers, with TTL planning to bound cutover time. DNSSEC keys must be re-established at the new provider.
+
+### 7. Redundancy gap where fewer than three qualified independent providers exist
+**REDUNDANCY GAP — D51.** Only two qualified independent permanent-free DNS providers exist (Cloudflare DNS, BunnyDNS). The requirement is one primary plus at least two fallbacks. No third qualified independent free authoritative-DNS provider was identified. The registrar's basic DNS (where the domain is registered) is a possible degraded operating mode but is typically paid or registrar-tied and is not counted as a qualified independent fallback. Mark DNS as **NOT QUALIFIED for two free production fallbacks** until a third eligible provider is verified or the owner accepts a degraded secondary-DNS mode.
+
+**D51 status: RESEARCHED AND DOCUMENTED. Provider research only. No DNS records changed, no domain registered, no nameserver modified, no account created, no application code changed, no production resource modified.**
+
+### 8. Official references
+- Cloudflare DNS plans: https://www.cloudflare.com/dns/
+- Cloudflare DNS security/DNSSEC: https://developers.cloudflare.com/dns/
+- BunnyDNS pricing: https://bunny.net/dns/
+- Route 53 pricing: https://aws.amazon.com/route53/pricing/
+- Google Cloud DNS pricing: https://cloud.google.com/dns/pricing
+- Azure DNS pricing: https://azure.microsoft.com/en-us/pricing/details/dns/
+- DNSSEC: https://www.icann.org/dnssec
+
+
+## D52 — SSL/TLS certificate management and public certificate authority providers
+
+**Scope:** provider research only. This addendum compares public certificate authorities and certificate-management options for serving CheckmaîtréX over HTTPS. It does not request, install, or configure certificates, modify application code, create accounts, or modify production infrastructure.
+
+### 1. What this category covers
+- Public TLS/SSL certificates (DV, OV, EV) for the application domain.
+- Automated certificate issuance and renewal (ACME protocol).
+- Certificate lifecycle: issuance, renewal, revocation, and expiry monitoring.
+- Wildcard and multi-domain (SAN) certificates.
+- Certificate transparency logging and CAA record support.
+
+HTTPS is a baseline requirement; certificate expiration or CA outage makes the application inaccessible and breaks email/identity provider callbacks that require verified TLS endpoints.
+
+### 2. Providers discovered
+- Let's Encrypt (public CA, free DV certificates via ACME).
+- ZeroSSL (free and paid DV certificates; ACME and web issuance).
+- Cloudflare Universal SSL (free SSL for Cloudflare-proxied domains; managed by Cloudflare).
+- DigiCert (paid OV/EV certificates).
+- Sectigo (paid DV/OV/EV certificates).
+- Google Trust Services (public CA; issues via partners and for Google services).
+- Apple / Mozilla trust store policy (governs which CA roots are trusted).
+
+### 3. Qualification (permanent-free / no-card / commercial use / quota)
+A qualified certificate provider must offer permanently free DV certificates suitable for production commercial use, with automated renewal (ACME) and no payment card required for the free tier.
+
+- Let's Encrypt: free DV certificates, no card, automated issuance/renewal via ACME, commercial use permitted, rate limits (e.g., 50 certificates per registered domain per week, duplicate certificate limits). **Qualified.**
+- ZeroSSL: free DV certificates available; some plans/validation methods require an account and may have issuance limits; card not required for the basic free tier. **Qualified (conditional on current free issuance limits).**
+- Cloudflare Universal SSL: free SSL for domains proxied through Cloudflare; certificates are provisioned and managed by Cloudflare, not exportable to a non-Cloudflare origin in all modes. Tied to the Cloudflare control plane — counts as part of the Cloudflare DNS/hosting failure domain rather than an independent CA fallback. **Qualified but not independent of Cloudflare.**
+- DigiCert / Sectigo: paid OV/EV; no permanent free production DV tier counted here. **Not free-tier qualified.**
+
+Qualified independent providers (n = 2): Let's Encrypt, ZeroSSL.
+
+### 4. Primary + two backups (Phase 4)
+- **Primary:** Let's Encrypt (free DV, ACME automation, widely supported, no card, commercial use permitted).
+- **Backup 1:** ZeroSSL (free DV alternative; independent CA).
+- **Backup 2:** None qualified under the strict independent-free rule. Cloudflare Universal SSL is free but bound to the Cloudflare control plane (same failure domain as D51 primary/DNS and likely the edge host), so it is not an independent backup.
+
+### 5. 1M-user capacity (Phase 5)
+Certificate issuance volume is not the constraint at 1M users — one certificate covers the domain regardless of user count. The constraint is automated renewal and ACME rate limits during initial rollout or certificate rekeying, plus the need for reliable DNS-01 or HTTP-01 challenge validation. Let's Encrypt rate limits are per-domain and must be respected during rollout; a 1M-user application should stage certificate issuance and maintain overlap between old and new certificates.
+
+### 6. Fallback and portability (Phase 6)
+TLS certificates are portable across any provider that can terminate HTTPS (Cloudflare, Netlify, Vercel, AWS ALB, a self-managed server). ACME accounts and certificate private keys can be exported from Let's Encrypt and ZeroSSL. Moving CAs requires reissuing the certificate and installing it on the new endpoint; DNS-01 challenges depend on the DNS provider (D51), so DNS portability and certificate portability are linked.
+
+### 7. Redundancy gap where fewer than three qualified independent providers exist
+**REDUNDANCY GAP — D52.** Only two qualified independent permanent-free DV certificate providers exist (Let's Encrypt, ZeroSSL). The requirement is one primary plus at least two fallbacks. Cloudflare Universal SSL is free but not independent of Cloudflare. Mark TLS certificates as **NOT QUALIFIED for two independent free fallbacks** until a third eligible independent CA is verified or the owner accepts Cloudflare Universal SSL as a control-plane-coupled fallback.
+
+**D52 status: RESEARCHED AND DOCUMENTED. Provider research only. No certificate requested or installed, no account created, no application code changed, no production resource modified.**
+
+### 8. Official references
+- Let's Encrypt: https://letsencrypt.org/
+- Let's Encrypt rate limits: https://letsencrypt.org/docs/rate-limits/
+- ZeroSSL: https://zerossl.com/
+- Cloudflare Universal SSL: https://developers.cloudflare.com/ssl/
+- ACME protocol: https://datatracker.ietf.org/doc/html/rfc8555
+
+
+## D53 — Payments, billing, invoicing and tax compliance providers
+
+**Scope:** provider research only. This addendum compares payment-gateway, billing, invoicing, and tax-compliance providers relevant if CheckmaîtréX introduces paid plans, tournament entry fees, or premium features. It does not integrate any payment provider, create merchant accounts, store card data, modify application code, or change production infrastructure.
+
+### 1. What this category covers
+- Online payment acceptance (cards, digital wallets, bank transfers).
+- Local payment methods relevant to the Philippines (GCash, Maya, QR Ph, over-the-counter).
+- Recurring billing/subscriptions and invoicing.
+- Sales tax / VAT computation and remittance support.
+- Payouts to merchants and refund handling.
+- PCI DSS scope reduction (hosted payment fields / payment elements).
+
+Payments are a regulated, money-movement dependency; free-tier availability does not remove compliance, KYC, or chargeback obligations.
+
+### 2. Providers discovered
+- Stripe (global; cards, wallets, subscriptions, invoicing; Philippines support limited).
+- PayPal (global; cards, PayPal wallet, subscriptions).
+- PayMongo (Philippines-focused; GCash, Maya, GrabPay, card, over-the-counter; no monthly fees advertised).
+- Xendit (Southeast Asia; cards, e-wallets, bank transfers, payouts).
+- Maya (Philippines; wallet, QR, card; business payments).
+- Adyen (global enterprise; cards, local methods).
+- Braintree (PayPal service; cards, wallets).
+- Square (primarily US/limited regions).
+- Tax computation: Avalara, TaxJar (paid tax compliance).
+
+### 3. Qualification (permanent-free / no-card / commercial use / quota)
+Payment providers do not offer a "free tier" in the hosting sense; they charge per-transaction fees (percentage + fixed). Qualification here means: published transparent per-transaction pricing, no mandatory monthly fee to start, supports the intended region/payment methods, permits commercial use, and provides a documented integration path. No payment provider is "$0" — transaction volume directly drives cost.
+
+- PayMongo: no monthly fees advertised; per-transaction pricing; supports GCash, Maya, cards, over-the-counter; Philippines-focused. **Qualified candidate (Philippines).**
+- Xendit: per-transaction pricing; supports cards, e-wallets, bank transfers, payouts across Southeast Asia including the Philippines. **Qualified candidate.**
+- Stripe: per-transaction pricing (2.9% + $0.30 style for US cards; international cards higher); Philippines support limited (payout settlement constraints). **Qualified candidate (global; verify Philippines payout eligibility).**
+- PayPal: per-transaction pricing; widely accepted; Philippines personal/business accounts exist with local withdrawal constraints. **Qualified candidate.**
+- Stripe Tax / Avalara / TaxJar: tax compliance is paid (not a free-tier provider). **Not free-tier qualified.**
+
+Qualified independent providers (n = 4): PayMongo, Xendit, Stripe, PayPal.
+
+### 4. Primary + two backups (Phase 4)
+- **Primary:** PayMongo (Philippines-focused, no monthly fees, supports GCash/Maya/cards/over-the-counter, aligned with the Philippine context noted elsewhere in this registry).
+- **Backup 1:** Xendit (Southeast Asia coverage, cards/e-wallets/bank transfers/payouts, independent of PayMongo).
+- **Backup 2:** Stripe (global card acceptance, subscriptions/invoicing; verify Philippines payout eligibility before production use).
+
+### 5. 1M-user capacity (Phase 5)
+Payment capacity is not limited by user count but by transaction volume, checkout concurrency, fraud/3D Secure latency, payout settlement timing, and per-transaction fees. At 1M users, even a small conversion rate (e.g., 1% paying) yields 10,000 paying customers; transaction fees become a significant operating cost and must be modeled. No payment provider is free at scale — pricing is per-transaction regardless of user tier. Capacity planning must use projected payment volume, not registered-user count.
+
+### 6. Fallback and portability (Phase 6)
+Payment providers are NOT directly portable: card data is tokenized by the provider (PCI scope reduction), customer IDs and payment-method IDs are provider-specific, recurring subscriptions live on the provider, and payout settlement accounts are provider-bound. Migration requires re-collecting payment instruments (new checkout flow) or a supported data port/token migration where offered. There is no true "hot failover" between payment providers without user re-authentication of payment methods. Design a provider-neutral checkout abstraction, keep one active provider, and treat the second provider as a planned migration target, not an automatic failover.
+
+### 7. Redundancy gap where fewer than three qualified independent providers exist
+**No gap — D53.** Four qualified independent providers exist (PayMongo, Xendit, Stripe, PayPal), exceeding the one-primary-plus-two-backups requirement. However, note the structural limitation: payments cannot fail over automatically between providers, so the "two backups" are migration/alternative targets rather than live standby failovers. Mark payments as **QUALIFIED for provider choice but NOT capable of automatic free failover**.
+
+**D53 status: RESEARCHED AND DOCUMENTED. Provider research only. No payment provider integrated, no merchant account created, no card data stored, no application code changed, no production resource modified.**
+
+### 8. Official references
+- PayMongo pricing: https://paymongo.com/pricing
+- Xendit pricing: https://xendit.co/pricing/
+- Stripe pricing: https://stripe.com/pricing
+- PayPal fees: https://www.paypal.com/ph/webapps/mpp/fees
+- Stripe Atlas Philippines / payouts: https://stripe.com/docs/payouts
+
