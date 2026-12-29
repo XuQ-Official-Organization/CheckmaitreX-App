@@ -6342,7 +6342,7 @@ Each commit on branch `docs/backend-provider-preparation` was pushed to GitHub a
 | Base (existing D01–D50 register) | `1769f76003f4a18a2da84022283c7bdb401393b4` | Phase 1 repository audit report (D01–D50 register) | Yes (pre-existing) |
 | Commit 1 | `397b91c28d21e26f8d32152cadd31002b742bf00` | Addenda D51–D53 (DNS, SSL/TLS, payments) | Yes |
 | Commit 2 | `205c80b436fd8ba48a3f6327558574ba7f3c3958` | Addenda D54–D56 (identity verification, feature flags, A/B testing) | Yes |
-| Commit 3 | `PENDING-FINAL` | Addenda D57–D59 + Phase 8/9 (this commit) | To be verified after push |
+| Commit 3 | `adb7093ccdb0af7a9220ee77e28750fe1f3ec7cb` | Addenda D57–D59 + Phase 8/9 (this commit) | Yes |
 
 Preservation check: all pre-existing D01–D50 research remains intact; the base commit `1769f760` is an ancestor of every subsequent commit (linear history, no merges). No application code was modified.
 
