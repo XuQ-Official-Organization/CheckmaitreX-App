@@ -860,3 +860,132 @@ Official references:
 - Define RPO/RTO and conduct restore drills for each datastore and object store.
 
 **No provider in this addendum has been connected, activated, or approved for production.** This update changes documentation only.
+
+
+---
+
+## Addendum D9 — Chess engine, PGN, federation data, translation, documents and archival
+**Research date:** 30 December 2026  
+**Scope:** Specialist capabilities needed for chess analysis, player/rating data, PGN workflows, multilingual support, email delivery, document generation and object archival. This is provider research only; it does not authorize integration.
+
+### D9.1 Chess engine and analysis
+
+| Candidate | Free model / capability | Constraints and decision |
+|---|---|---|
+| Stockfish | Free, open-source UCI chess engine; supports local/native execution and can be compiled for different targets. | **Strong technical candidate, license review required.** Stockfish is GPL-3.0. Distribution of binaries requires the corresponding source and license compliance; modifications must be made available under GPL-3.0. Do not assume it can be bundled into a differently licensed proprietary app without legal review. |
+| Lichess Stockfish NNUE WASM | Open-source WebAssembly port used for client-side analysis on Lichess. | **Strong browser-side candidate, license and build review required.** Validate browser memory, worker lifecycle, mobile battery/thermal impact, engine version, NNUE network packaging and GPL obligations. |
+| Server-hosted Stockfish | Self-managed engine worker behind a job queue. | **Experimental/compute-dependent.** No permanent free hosting guarantee identified. Use only if asynchronous server analysis is required; enforce queue limits, timeouts, concurrency caps and per-user quotas. |
+
+Sources:
+- Stockfish repository and GPL-3.0 license: https://github.com/official-stockfish/Stockfish
+- Stockfish terms of use: https://github.com/official-stockfish/Stockfish/blob/master/README.md
+- Lichess Stockfish NNUE WASM: https://github.com/lichess-org/stockfish-nnue.wasm
+
+**Architecture note:** Prefer client-side analysis for ordinary interactive analysis where device capability allows. Server-side analysis should be a separate queued workload, not part of the critical move-validation path. The deterministic chess rules engine remains authoritative for legal moves and game state.
+
+### D9.2 PGN and chess-data processing
+
+| Candidate | Capability | Classification |
+|---|---|---|
+| python-chess | PGN read/write, move generation and validation, UCI/XBoard engine communication, Polyglot books and Syzygy tablebase probing. | **Strong open-source candidate; GPL-3.0 review required.** Best suited to a Python backend worker or data pipeline, not automatically a browser dependency. |
+| Existing TypeScript chess libraries | PGN parsing and game representation can remain in the app's TypeScript ecosystem. | **Preferred for frontend portability**, subject to the exact library's license, parser robustness and test coverage. |
+| Custom PGN import/export adapter | Normalize tags, variations, comments, clocks, NAGs and malformed input into a stable internal representation. | **Required application capability**, not a third-party provider. |
+
+Source: https://github.com/niklasf/python-chess
+
+**Required validation:** round-trip PGN tests; nested variations; comments and annotations; Unicode player/event names; clock annotations; malformed and oversized input; duplicate games; encoding detection; import/export compatibility; safe parsing limits. Treat uploaded PGN as untrusted input.
+
+### D9.3 Official rating lists and federation data
+
+| Source | What is verifiable | Classification / limitation |
+|---|---|---|
+| FIDE Rating List downloads | Official downloadable TXT and XML lists for Standard, Rapid and Blitz, including combined files and player identifiers, federation and rating fields. | **Primary source for periodic FIDE rating snapshots.** This is a downloadable dataset, not evidence of a supported unrestricted real-time API. Store source date and import provenance. |
+| Philippine chess federation / national tournament feeds | No verified, stable, documented public API was established in this research batch. | **Unverified.** Do not scrape or claim official integration. Obtain federation permission, data format, update cadence, redistribution rights and correction process first. |
+| Tournament organizers | Event-specific pairings, standings and results may be published through organizer-selected platforms. | **Per-event integration only.** Verify terms and organizer authority before ingestion or republication. |
+
+Official FIDE download page: https://ratings.fide.com/download_lists.phtml
+
+**Data governance:** Preserve source and effective date; distinguish FIDE-verified identifiers/ratings from user-entered or organizer-supplied values; handle inactive status and rating periods; provide correction and dispute workflows. A FIDE rating import must never silently overwrite a user's app-specific rating.
+
+### D9.4 Translation and localization
+
+| Candidate | Free model | Classification / decision |
+|---|---|---|
+| LibreTranslate | Open-source machine-translation API powered by Argos Translate; can be self-hosted. | **Open-source fallback, not a free managed API guarantee.** Hosted API keys are paid; self-hosting still consumes compute and requires language-model maintenance. |
+| Argos Translate | Open-source translation library/engine used by LibreTranslate. | **Experimental/offline candidate.** Evaluate supported language pairs and translation quality, especially Filipino/English chess terminology. |
+| Human-reviewed localization | Maintained application string catalogs with review and glossary. | **Preferred source of truth.** Machine translation may propose drafts but must not overwrite reviewed product copy. |
+
+Sources:
+- LibreTranslate docs: https://docs.libretranslate.com/
+- LibreTranslate API-key guidance: https://docs.libretranslate.com/guides/manage_api_keys/
+
+**Implementation guardrail:** Use stable message keys, pluralization, locale fallback, date/number formatting and a chess-specific glossary. Do not send private messages, profile data or private game records to third-party translation services by default.
+
+### D9.5 Transactional email and deliverability
+
+| Provider | Verified free allowance | Classification / limitations |
+|---|---|---|
+| Brevo | Free plan is time-unlimited and includes 300 email sends/day. Transactional email beyond the daily allowance can be queued up to a stated 1,000-message retry queue; excess messages are not delivered. | **Strong candidate for low-volume transactional email**, subject to sender/domain verification, deliverability monitoring and account eligibility. |
+| Resend | Previously catalogued free allowance: 3,000 emails/month, 100/day. | **Candidate; re-check current plan and sender/domain restrictions before selection.** |
+| SMTP from a personal mailbox | Not a dependable application email service. | **Not recommended** for production verification, password recovery or notification delivery. |
+
+Sources:
+- Brevo free-plan limits: https://help.brevo.com/hc/en-us/articles/208580669-FAQs-What-are-the-limits-of-the-Free-plan
+- Brevo transactional retry queue: https://help.brevo.com/hc/en-us/articles/8292912279954-Add-or-remove-emails-from-your-plan
+
+**Required controls:** SPF, DKIM and DMARC; verified sending domain; bounce/complaint handling; suppression list; idempotent event delivery; rate limits; template versioning; no secrets or sensitive data in email URLs; separate security-critical messages from marketing preferences.
+
+### D9.6 Document and PDF generation
+
+| Candidate | Capability | Classification / limitations |
+|---|---|---|
+| WeasyPrint | HTML/CSS to PDF; BSD-licensed free software. | **Strong candidate for server-side reports and printable certificates.** Requires a compatible runtime and careful font/layout testing. |
+| Gotenberg | Docker-based HTTP API for HTML/web pages and office documents to PDF; can merge, split, stamp, sign, encrypt, redact and produce PDF/A or PDF/UA workflows. MIT-licensed project. | **Strong technical candidate, infrastructure-dependent.** It is software, not a free hosted service; hosting, memory and runtime costs remain. |
+| Browser print / client-side PDF | Browser-generated print output for simple user-owned exports. | **Low-infrastructure fallback.** Test Android and desktop pagination, fonts, page breaks and accessibility. |
+
+Sources:
+- WeasyPrint documentation and BSD license: https://doc.courtbouillon.org/weasyprint/stable/
+- Gotenberg documentation: https://gotenberg.dev/docs/getting-started/introduction/
+- Gotenberg project/license: https://github.com/gotenberg/gotenberg
+
+**Document integrity requirements:** server-authoritative identifiers and timestamps for official records; template version; audit trail; predictable pagination; accessible text; font embedding where permitted; PDF metadata hygiene; signed/verified documents only where a real signing process exists. Do not label a generated certificate as FIDE- or federation-issued unless that authority actually issued it.
+
+### D9.7 Object storage and archival
+
+| Candidate | Verified free allowance | Classification / limitation |
+|---|---|---|
+| Cloudflare R2 Standard | 10 GB-month storage, 1 million Class A operations/month, 10 million Class B operations/month; internet egress is free. Infrequent Access is excluded from the free tier and has retrieval charges. | **Strong primary object-storage candidate**, already catalogued; enforce budget alerts/quotas and confirm account billing setup before activation. |
+| Oracle Cloud Object Storage Always Free | Previously catalogued allowance: 20 GB combined object/archive storage and 50,000 API requests/month after trial expiry. | **Secondary candidate; account/region eligibility and card requirements must be revalidated.** |
+| Personal cloud-drive providers | Consumer storage quotas vary and may include inactivity deletion, device limits or restricted automation. | **Personal/manual export only** until commercial use, API access, encryption, durability, deletion and automated restore are verified. |
+
+Sources:
+- Cloudflare R2 pricing: https://developers.cloudflare.com/r2/pricing/
+- Cloudflare R2 product pricing: https://www.cloudflare.com/products/r2/
+
+**Archive design:** separate hot user media from cold exports and backups; use opaque object keys; private-by-default buckets; short-lived signed URLs; checksum verification; encryption; lifecycle policy; retention/legal-hold rules; deletion propagation; independent restore tests. R2 is object storage, not a database backup strategy by itself.
+
+### D9.8 Updated provider selection guidance
+
+1. **Chess analysis:** evaluate client-side Stockfish WASM first, subject to GPL-3.0 compliance and Android performance tests. Keep server analysis optional and queued.
+2. **PGN:** retain a typed internal PGN contract and add parser/round-trip/fuzz tests. python-chess is a useful backend option but its GPL-3.0 license needs review.
+3. **Ratings:** use official FIDE monthly files for periodic FIDE snapshots. Do not claim a Philippine federation API until an authorized, documented feed is confirmed.
+4. **Localization:** reviewed string catalogs are authoritative; LibreTranslate/Argos may assist drafts but are not assumed to be free hosted services.
+5. **Email:** Brevo's 300/day free allowance is a candidate for low-volume transactional mail, but deliverability and sender verification are release gates.
+6. **PDF:** WeasyPrint or Gotenberg are open-source software choices, not free hosted compute. Choose based on runtime and output requirements.
+7. **Storage:** R2 remains the leading app-object-storage candidate within its free allowance; it does not replace independent encrypted database backups.
+
+### D9.9 Open questions and release gates
+
+- Confirm the app's distribution license before bundling Stockfish or GPL-licensed chess libraries.
+- Test Stockfish WASM on target Android devices for CPU, memory, battery, worker termination and offline behavior.
+- Decide whether analysis is local-only, asynchronous server-side, or both.
+- Define canonical PGN schema and supported PGN feature set.
+- Confirm FIDE data import cadence, attribution and redistribution rights.
+- Obtain an authorized Philippine federation source or keep federation-specific data marked unavailable/unverified.
+- Approve language list and human review workflow.
+- Verify email domain ownership and authentication records before sending.
+- Compare PDF output quality and accessibility on Android and desktop.
+- Verify storage account billing behavior, quotas and restore path before any production use.
+- Define backup RPO/RTO and run restore drills independent of the primary provider.
+
+**No provider was connected, no account was created, no secrets were added, and no staging or production systems were changed. This addendum is research/documentation only.**
