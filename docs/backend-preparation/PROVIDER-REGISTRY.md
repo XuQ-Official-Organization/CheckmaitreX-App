@@ -4692,3 +4692,183 @@ At 1M users, provider selection depends on peak emails/sec, recipient-domain dis
 - Gmail bulk sender FAQ: https://support.google.com/a/answer/14229414
 
 **D44 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, DNS record, application code, staging, production resource or deployment changed.**
+
+
+## D45 — Email address validation, anti-abuse, domain reputation and inbox-placement monitoring providers
+
+**Scope:** provider research only. This addendum covers email syntax/deliverability validation, disposable/risky address detection, sender/domain reputation, blocklists, inbox placement and DMARC monitoring. It does not authorize account signup, paid usage, DNS edits or integration.
+
+### 1. Important distinctions
+
+- **Address validation** checks syntax, DNS/MX, disposable domains, role accounts, catch-all behavior and sometimes mailbox-level signals. It is probabilistic; SMTP probing can be blocked or inconclusive.
+- **Ownership verification** requires a link/code delivered to the mailbox. A validation score is not proof that the user controls the mailbox.
+- **Disposable-address detection** is a risk signal, not an automatic reason to deny a legitimate user. Temporary mail services and catch-all domains evolve continuously.
+- **Inbox placement testing** seeds test mailboxes at mailbox providers and estimates Inbox/Spam/Promotions placement. A seed test is not a guarantee for every recipient.
+- **Sender reputation** depends on sending IP/domain, authentication, complaint rates, bounce rates, engagement, traffic patterns and recipient-provider policy. A provider's dashboard cannot override a mailbox provider's filtering.
+- **Blocklist monitoring** checks known DNSBL/URI reputation lists. A listing does not always mean all mail is blocked; confirm the exact list, listing reason and delisting process.
+- **DMARC monitoring** aggregates authentication reports and identifies authorized/unknown sending sources. It does not itself deliver email or validate individual recipients.
+
+### 2. Email validation providers
+
+**ZeroBounce**
+- Official pricing currently advertises 100 free monthly validation credits for eligible signup/business-premium domains, plus one inbox test, one email-server test and one blacklist monitor. Credits refill monthly; the free tier does not include DMARC monitoring or warmup.
+- Pay-as-you-go starts at $39 for 2,000 validation credits; a subscription is listed at $99/month. One validation generally consumes one credit; unknown results and duplicate removal are not charged. Credits/expiry depend on subscription/account terms.
+- API supports real-time and bulk verification; API keys are sensitive and must remain server-side.
+- **Assessment:** useful free monthly validation/diagnostic candidate, but not a free unlimited signup gate or a 1M-user entitlement. Verify whether the account/domain meets the free signup eligibility rules.
+- Official source: https://www.zerobounce.net/pricing
+
+**NeverBounce**
+- Official API supports single-address validation for user-driven signup actions and bulk list validation for existing databases. API credentials must not be exposed in client-side code.
+- Official usage guidance permits up to 10 concurrent bulk jobs and 50 runs/day; it recommends submitting large lists in consolidated jobs, and describes chunking multi-million-address lists into 1M-address jobs. Excessive small-job submission can trigger account lock/API disablement.
+- The single endpoint charges one credit per verification, including duplicate requests and bad syntax. Bulk billing is based on unique syntactically valid addresses.
+- Public third-party pricing comparisons are not treated as authoritative here; obtain current official quote/credit pack and expiry terms before procurement.
+- **Assessment:** candidate for bulk list hygiene and real-time checks; not a proven permanent-free production service.
+- Official sources: https://developers.neverbounce.com/docs/verifying-an-email ; https://developers.neverbounce.com/reference/usage-guidelines ; https://developers.neverbounce.com/v4.0/reference/single
+
+**Kickbox**
+- Candidate email validation API with real-time and bulk verification workflows. Current official free allowance, card requirement, per-check price and credits/expiry were not confirmed from an accessible official pricing source in this pass.
+- **Assessment:** keep as an unqualified candidate only; do not count as a fallback or assume any commonly advertised free credits remain available.
+- Official website: https://kickbox.com/
+
+**Email validation policy**
+- Use syntax/domain checks locally at no marginal API cost; call a paid validation provider only when risk/benefit justifies it.
+- For signups, prefer asynchronous risk scoring plus a confirmation email over hard-blocking every catch-all, role or unknown address.
+- Do not repeatedly revalidate the same address. Cache results with a provider/version timestamp and recheck only after a sensible expiry or material domain change.
+- Do not send password reset or sensitive content to an address merely because a validator returned "valid"; require verified ownership.
+- Do not upload the entire user database to a validation vendor without a documented purpose, minimization, DPA, retention policy and user-data transfer review.
+
+### 3. Inbox placement, sender reputation and mailbox-provider telemetry
+
+**Google Postmaster Tools v2**
+- Google provides dashboards for outgoing mail to personal Gmail accounts, including spam rate, domain reputation, authentication and delivery errors, plus compliance/deliverability analysis.
+- Data is not real-time. Google says some changes can take up to seven days to appear; "no data" can mean insufficient qualifying volume, not necessarily a healthy sender.
+- The new v2 interface is the successor to legacy Postmaster Tools; Google has postponed deprecation of the old interface and encourages senders to transition to v2.
+- **Assessment:** essential free first-party Gmail telemetry, but only covers Gmail recipient ecosystem and is not a universal inbox-placement monitor.
+- Official sources: https://support.google.com/mail/answer/14668346 ; https://support.google.com/mail/answer/16594218
+
+**Microsoft Outlook.com Smart Network Data Services (SNDS)**
+- Microsoft SNDS gives IP owners access to Outlook.com reputation/traffic data and its Junk Email Reporting Program. Access requires a Microsoft Account and authorization for IP addresses the sender is responsible for.
+- SNDS is most useful when the sender controls its own sending IPs; shared provider IP pools may not be accessible or attributable to the customer.
+- Microsoft notes that sender reputation remains the sender's responsibility. The new SNDS portal announced in 2026 replaces the older portal; old automated access URLs were scheduled for deprecation.
+- **Assessment:** free first-party Microsoft telemetry for authorized IP owners, not a general-purpose shared-IP monitor.
+- Official source: https://substrate.office.com/ip-domain-management-snds/snds
+
+**GlockApps**
+- Inbox placement and spam testing candidate for seed-based diagnostics across mailbox providers. Current exact permanent-free quota, account/card requirements and production API terms were not confirmed in this research.
+- **Assessment:** candidate only until current official pricing and seed mailbox coverage are checked.
+- Official website: https://glockapps.com/
+
+**Mail-Tester**
+- Useful one-off message/spam configuration diagnostic; a test score is not a deliverability SLA and cannot represent every recipient domain or mailbox.
+- Do not treat free one-off test access as a permanent monitoring service or API fallback.
+- Official website: https://www.mail-tester.com/
+
+### 4. DMARC, SPF, DKIM and authentication monitoring providers
+
+**Valimail Monitor**
+- Official website advertises a free Monitor tier with unlimited domain visibility, DMARC reporting and sender/source visibility, plus spoofing/phishing signals.
+- Free Monitor is monitoring/visibility, not equivalent to the paid automation/enforcement platform. Confirm exact retention, user limits, alerting and support entitlements in the current signup terms.
+- **Assessment:** promising free DMARC visibility candidate; not a mail sender or a deliverability guarantee.
+- Official source: https://www.valimail.com/
+
+**dmarcian**
+- Official pricing distinguishes a $0 Personal plan for non-business personal use from commercial Basic ($24/month when billed monthly; annual equivalent shown lower), Plus and Enterprise.
+- Personal free tier supports up to two active domains and 1,250 DMARC-capable messages/month, but is explicitly non-commercial. It must not be represented as a free commercial tier for the application.
+- Basic supports commercial/nonprofit use, up to two domains and 100,000 DMARC-capable messages/month; Plus up to eight domains and 1M messages/month; Enterprise up to 15 domains and 5M messages/month, per displayed pricing.
+- **Assessment:** good commercial DMARC monitoring option, but its free personal tier is not eligible for a commercial app.
+- Official source: https://dmarcian.com/pricing/
+
+**EasyDMARC**
+- Free online SPF, DKIM, DMARC and domain-scanner tools are available; the managed DMARC reporting platform advertises a 14-day no-card trial.
+- Its current product page distinguishes paid monitoring/enforcement and advanced reporting; do not classify a no-card trial as permanent free production monitoring.
+- A support article describes a free reporting tier capped at 1,000 emails/month; current plan eligibility/availability should be confirmed because product/pricing pages may change.
+- **Assessment:** useful diagnostics and trial candidate; permanent commercial free monitoring is not established.
+- Official sources: https://easydmarc.com/platform/dmarc/dmarc-reporting-monitoring ; https://easydmarc.com/Tools ; https://easydmarc.com/blog/uks-ncsc-mail-check-changes-in-2025/
+
+**Cloudflare DNS and record diagnostics**
+- Cloudflare DNS can host TXT/CNAME records required for SPF/DKIM/DMARC when the domain is managed there; DNS hosting is not a DMARC analytics service.
+- Free record-checker tools can diagnose public DNS, but they do not automatically establish that all legitimate senders are aligned or that mail reaches inboxes.
+- No DNS provider should be treated as a substitute for mailbox-provider telemetry and aggregate DMARC report processing.
+
+### 5. Blocklists and domain/IP reputation
+
+- **Spamhaus:** authoritative DNSBL/DBL ecosystem for IP/domain reputation; review the specific list and listing criteria. Query/usage terms differ by product and traffic volume. Do not assume commercial high-volume DNSBL use is free or permitted under public lookup terms. https://www.spamhaus.org/
+- **Cisco Talos Intelligence:** public reputation lookup for IP/domain/email/web reputation, useful as one signal; a lookup result is not a universal mailbox-provider verdict. https://talosintelligence.com/reputation_center/
+- **MXToolbox:** DNS, MX, SPF, DKIM, DMARC and blacklist diagnostic tools, plus paid monitoring products. Free one-off lookups are not equivalent to continuous monitoring or guaranteed delisting. https://mxtoolbox.com/
+- **EasyDMARC Reputation Checker:** domain/IP blacklist and reputation diagnostic tools; advanced monitoring/alerts are plan-dependent. https://easydmarc.com/Tools
+- **ZeroBounce Blacklist Monitor:** free account includes a blacklist monitor with daily scanning; paid ZeroBounce One pricing page advertises more frequent scanning. It is a supplementary signal, not a replacement for checking the exact list.
+- **Assessment:** combine multiple signals and investigate false positives. Do not automatically block user registration or stop all sending based on a single third-party blacklist.
+
+### 6. Provider comparison and free-tier qualification
+
+| Provider/tool | Published free offer or access | Commercial production qualification |
+|---|---|---|
+| ZeroBounce | 100 validations/month for eligible signup, 1 inbox test, 1 server test, 1 blacklist monitor | Limited free diagnostics; not high-volume |
+| NeverBounce | No permanent free production quota verified | Paid candidate; current official quote required |
+| Kickbox | Current official free quota not verified | Unqualified candidate |
+| Google Postmaster Tools v2 | Free first-party Gmail telemetry | Useful commercial sender telemetry; Gmail only |
+| Microsoft SNDS | Free for authorized IP owners | Useful only for IPs sender can authorize/control |
+| Valimail Monitor | Free Monitor advertised, unlimited domain visibility | Free DMARC visibility; verify operational limits |
+| dmarcian Personal | Free, 2 domains / 1,250 DMARC messages per month | Personal/non-commercial only; not app production |
+| EasyDMARC | Free tools; 14-day no-card trial; article mentions 1k-message free reporting tier | Commercial permanent-free tier not confirmed |
+| GlockApps | Exact current free allowance not verified | Candidate only |
+| Mail-Tester | Limited one-off testing | Diagnostic only, not continuous monitoring |
+| MXToolbox / Talos / Spamhaus | Public lookup tools and separate paid/terms-controlled services | Diagnostic signals; not an independent delivery provider |
+
+**Fallback conclusion:** Validation and reputation tools are not email-delivery providers. They cannot replace Resend/Brevo/Mailgun/SES/Postmark delivery paths from D44. The strongest zero-cost monitoring baseline is first-party Google Postmaster Tools plus Microsoft SNDS where IP authorization is available, combined with local DNS/authentication checks and aggregate DMARC reporting. For commercial DMARC aggregation, Valimail Monitor is a candidate to verify; dmarcian's free Personal tier is explicitly non-commercial. No two independent permanent-free commercial email-validation APIs with proven high-volume capacity were qualified.
+
+### 7. 1M-user scale, privacy and cost model
+
+- Do not run a paid mailbox validation API on every login or every outbound message. Validate once at registration/risk points, then rely on ownership verification and bounce/complaint feedback.
+- 1M registered accounts with 5% new/changed email addresses per month means 50,000 validations/month; 10% means 100,000/month. These are workload examples, not a user forecast.
+- ZeroBounce's 100 free validations/month would cover 0.2% of 50,000 and 0.1% of 100,000 validations.
+- NeverBounce bulk verification supports 1M-sized chunks in its documented workflow, but that is job sizing, not proof of free usage, throughput SLA or low-cost entitlement.
+- Track validator latency, unknown/catch-all share, false positive reports, provider disagreement, cost/check, and subsequent hard-bounce rate. Do not compare vendors using claimed accuracy percentages alone; run a labeled sample test and inspect error classes.
+- Minimize PII shared with validators. Hashing the address generally prevents the vendor from performing mailbox/domain validation, so use secure transport, contractual data-processing terms, purpose limitation and retention controls rather than assuming hashing preserves utility.
+- Do not store full validator payloads indefinitely; retain normalized risk category, vendor/version, timestamp and reason code only as needed.
+- At 1M users, cost is driven by the percentage of addresses validated and revalidated, not by registered user count alone.
+
+### 8. Acceptance requirements
+
+1. Confirm user ownership through a single-use, short-lived verification link/code; do not rely solely on validation score.
+2. Normalize email addresses carefully; preserve local-part semantics and do not invent provider-specific transformations for arbitrary domains.
+3. Rate-limit verification/resend per account, address, IP and device; prevent account enumeration and email bombing.
+4. Detect disposable, role, typo, invalid MX, catch-all and unknown categories separately; use risk-based friction instead of blanket denial.
+5. Use validator APIs only from trusted backend services; never expose secret keys in browser/mobile apps.
+6. Cache results and deduplicate requests; use bulk endpoints for list hygiene and single endpoints only for user-triggered real-time checks.
+7. Monitor Gmail Postmaster, Microsoft SNDS where eligible, DMARC reports, provider bounce/complaint events and independent reputation lists.
+8. Alert on SPF/DKIM/DMARC regression, unauthorized senders, new blocklist listings, complaint spikes and inbox-placement decline.
+9. Start DMARC at monitoring policy, inventory all legitimate senders, fix alignment, then move to quarantine/reject gradually with rollback plan.
+10. Keep DMARC aggregate reports and raw message data under a documented retention/access policy; do not publish personal data in reporting endpoints.
+11. Verify vendor data processing, sub-processors, region, deletion windows, breach notification, and cross-border transfer terms before sending user email data.
+12. Test deliverability across Gmail, Outlook, Yahoo and representative Philippine corporate/education domains. Aklan ISP tests measure access to inboxes and links, not the recipient provider's server-side filtering.
+
+### 9. D45 assessment
+
+- **Best free first-party telemetry:** Google Postmaster Tools v2 and Microsoft SNDS (if authorized IP ownership exists).
+- **Free validation candidate:** ZeroBounce 100/month, subject to eligibility; insufficient for large signup volume.
+- **Commercial validation candidates:** NeverBounce, ZeroBounce and Kickbox, pending current price/contract checks.
+- **DMARC monitoring candidate:** Valimail Monitor free offer; EasyDMARC trial/tools; dmarcian Personal is non-commercial only.
+- **Blocklist diagnostics:** Spamhaus, Talos and MXToolbox, with product/usage terms checked before automated high-volume use.
+- **1M-user readiness:** NOT VERIFIED. This category is primarily monitoring/validation; it does not add email delivery throughput. Scale requires sampling strategy, cost controls, privacy controls, mailbox-provider telemetry and a tested deliverability incident process.
+
+### 10. Official references
+
+- ZeroBounce pricing/free tier: https://www.zerobounce.net/pricing
+- NeverBounce single verification API: https://developers.neverbounce.com/docs/verifying-an-email
+- NeverBounce usage guidelines: https://developers.neverbounce.com/reference/usage-guidelines
+- NeverBounce single billing: https://developers.neverbounce.com/v4.0/reference/single
+- Kickbox: https://kickbox.com/
+- Google Postmaster Tools v2 dashboards: https://support.google.com/mail/answer/14668346
+- Google Postmaster Tools legacy deprecation update: https://support.google.com/mail/answer/16594218
+- Microsoft SNDS: https://substrate.office.com/ip-domain-management-snds/snds
+- Valimail Monitor: https://www.valimail.com/
+- dmarcian pricing and plan limitations: https://dmarcian.com/pricing/
+- EasyDMARC DMARC monitoring: https://easydmarc.com/platform/dmarc/dmarc-reporting-monitoring
+- EasyDMARC tools: https://easydmarc.com/Tools
+- EasyDMARC free reporting-tier article: https://easydmarc.com/blog/uks-ncsc-mail-check-changes-in-2025/
+- Spamhaus: https://www.spamhaus.org/
+- Cisco Talos Reputation Center: https://talosintelligence.com/reputation_center/
+- MXToolbox: https://mxtoolbox.com/
+
+**D45 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, DNS record, application code, staging, production resource or deployment changed.**
