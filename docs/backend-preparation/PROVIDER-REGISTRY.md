@@ -1844,3 +1844,115 @@ Sources:
 - [ ] For each provider, keep separate figures for MAU, registered contacts, devices/tokens, concurrent connections, messages/day, operations/day, retention and data egress.
 
 **Honest status:** D16 is a provider catalog and public-plan comparison only. It does not select or integrate a provider. The two-fallback naming requirement is met at candidate level for each category, but two qualified permanent-free production fallbacks are not proven. No application architecture or schema was changed; no accounts were created, providers connected, billing enabled, secrets changed, staging writes or production changes were made.
+
+---
+## Addendum D17 — Media delivery, search, maps/geocoding and translation provider catalog
+**Audit date:** 30 December 2026  
+**Scope boundary:** Provider discovery and published free-plan qualification only. This addendum does not define application architecture, schemas, integrations or implementation.
+
+### D17.1 Image/video media processing and CDN delivery
+
+| Provider | Published free allowance | Card / duration | Overage behavior | 1M-user assessment |
+|---|---|---|---|---|
+| Cloudinary | 25 monthly credits; 1 credit represents 1,000 transformations OR 1 GB storage OR 1 GB image bandwidth; free plan also lists upload, transformation, video and CDN delivery | No card; free forever | Free allowance is limited; billing docs describe credit-based usage and upgrade paths | Useful for low-volume assets, not a 1M-user media budget |
+| ImageKit | 20 GB bandwidth/month; 3 GB DAM storage; 500 video units/month; 650 extension units/month; 2 users; 500 purge requests/month | Forever Free; current plan page labels $0; no-card not explicitly confirmed in the reviewed pricing extract | Free-plan media delivery/video/AI operations stop at quota; storage stops accepting uploads when full; paid plans can allow overage | Useful low-traffic tier; 20GB/month is small for 1M users |
+| Cloudflare R2 | 10 GB-month; 1M Class A operations/month; 10M Class B operations/month; free internet egress | Free allowance; confirm account/payment eligibility separately | Usage beyond free allowance can incur charges on billable plans; no automatic free capacity expansion | Storage/operation ceiling is too small for broad 1M-user media |
+| Oracle Object Storage Always Free | 20 GB combined storage and 50K API requests/month as previously recorded in D13 | Account/card/region eligibility still unresolved | Additional usage may be billable; do not assume free after Always Free quota | Candidate only; 50K requests/month is restrictive |
+| Imgix | Trial/credit-based offer, not a permanent free plan established in this audit | Trial; not counted | Paid usage | Exclude from permanent-free fallback count |
+
+Official sources:
+- Cloudinary pricing: https://cloudinary.com/pricing
+- Cloudinary free-plan FAQ: https://cloudinary.com/documentation/developer_onboarding_faq_free_plan
+- Cloudinary billing: https://cloudinary.com/documentation/billing_and_plans
+- ImageKit pricing: https://imagekit.io/plans/
+- ImageKit free-plan limit behavior: https://imagekit.io/imagekit-answers/
+- R2 pricing: https://developers.cloudflare.com/r2/pricing/
+
+**Finding:** Cloudinary and ImageKit have meaningful permanent-free entry plans, but their bandwidth/storage/credit quotas are not close to a million-user media service. A large user base does not necessarily require storing media for every user, but the quota must be calculated from actual average asset size, delivery bandwidth and transformations. Do not count trial-only Imgix as a permanent free fallback.
+
+### D17.2 Search and discovery providers
+
+| Provider | Published free allowance | Card / duration | 1M-user assessment | Classification |
+|---|---|---|---|---|
+| Algolia Free | 10K search requests/month; 50K records; 5K recommendation requests/month; 5K crawls/month | No card stated on official pricing page; free plan available | 10K requests/month is far below a busy 1M-user app; record count is not request capacity | Permanent-free entry candidate, not 1M scale |
+| Typesense Cloud | Selected configurations receive first 720 hours and 10GB bandwidth once per account lifetime | One-time free trial/credit, not recurring monthly free | Not a permanent free tier; cluster can start incurring charges after free allowance | Exclude from permanent-free fallback count |
+| Self-hosted Typesense Community Edition | Open-source software; infrastructure is not included | No hosted provider quota; hardware/hosting costs remain | Software may be used without a managed SaaS free quota, but does not create free hosted capacity | Software option only, not a free cloud provider |
+| Meilisearch Cloud | Free plan not established in this audit; managed cloud and self-hosted product must be distinguished | Unverified | Do not count as free fallback until official quota/card/terms are checked | Research candidate only |
+
+Official sources:
+- Algolia: https://www.algolia.com/pricing
+- Typesense Cloud free tier: https://cloud-help.typesense.org/article/how-does-the-free-tier-work
+- Typesense Cloud plans: https://cloud.typesense.org/pricing
+- Meilisearch Cloud: https://www.meilisearch.com/pricing
+
+**Finding:** Algolia's 10K requests/month and 50K records are starter allowances, not a million-user search service. Typesense Cloud's 720-hour/10GB offer is explicitly one-time, not a forever-free monthly tier. Self-hosted search software is not counted as a hosted free provider because compute, storage, backups and operations still need funding.
+
+### D17.3 Maps, map tiles, geocoding and routing
+
+| Provider | Published free allowance | Card / commercial terms | 1M-user assessment | Classification |
+|---|---|---|---|---|
+| Geoapify | 3,000 credits/day; up to 5 requests/second on Free | No card; commercial websites/apps permitted within quota with required Geoapify and data-source attribution | 3K credits/day and 5 rps are low for large interactive-map traffic; one map view may consume multiple credits/tiles | Best documented commercial no-card map candidate in this batch, but not 1M scale |
+| MapTiler Cloud Free | 5K map sessions/month; 1K search sessions/month; 100K API requests/month; 5GB/one-file storage; 100 uploads/month | No card; Free explicitly for testing, PoC, prototyping, personal or non-commercial use | Not eligible as commercial production fallback; quotas also small | Exclude from commercial production fallback count |
+| OpenStreetMap standard raster tiles | No fixed published monthly allowance; service has limited donated capacity and best-effort availability | Data is open; tile servers are not a free unlimited commercial CDN; attribution and usage policy mandatory | Heavy use may be blocked without notice; no SLA; not a 1M-user tile service | Data source, not guaranteed free hosting provider |
+| OpenStreetMap Nominatim public API | Maximum 1 request/second; moderate end-user-triggered use only; bulk/periodic geocoding discouraged | Attribution and valid app User-Agent/Referer required; service is donation-funded | Aggregate traffic from all users must stay within policy; cannot be treated as a 1M-user geocoding backend | Recovery/low-volume candidate only, not production scale |
+| Google Maps Platform | Product-specific free monthly usage thresholds/credits; current full eligibility and card/billing requirement not qualified in this audit | Billing account/payment details may be required for production; do not count as no-card | Could scale with paid billing, but not a strict no-card $0 fallback | Conditional paid-scale candidate; not permanent-free count |
+
+Official sources:
+- Geoapify pricing: https://www.geoapify.com/pricing/
+- Geoapify commercial-use and no-card FAQ: https://www.geoapify.com/
+- MapTiler Cloud pricing: https://www.maptiler.com/cloud/pricing/
+- OSM tile usage policy: https://operations.osmfoundation.org/policies/tiles/
+- Nominatim usage policy: https://operations.osmfoundation.org/policies/nominatim/
+- Google Maps Platform pricing: https://mapsplatform.google.com/pricing/
+
+**Finding:** Geoapify is a useful no-card, commercial-use candidate inside its daily quota. MapTiler Free is not a commercial production fallback. OpenStreetMap data is free but public tile/geocoding infrastructure has strict usage policies and must not be confused with an unlimited free hosted service. Google Maps may be a paid-scale option, not a strict no-card free option.
+
+### D17.4 Translation providers
+
+| Provider | Published free allowance | Card / duration | 1M-user assessment | Classification |
+|---|---|---|---|---|
+| Google Cloud Translation NMT | First 500,000 characters/month free; then published per-million-character charges | Google Cloud billing/account requirements and cardless eligibility were not established in this audit | Free text allowance is small relative to broad user-generated content translation at 1M scale | Free quota candidate, not qualified no-card |
+| DeepL API Free | Legacy plan allowed 500,000 characters/month; official help now states the API Free plan can no longer be purchased | Existing subscribers may have legacy plan; not available to new signups | Not a new-project fallback; do not plan around legacy eligibility | Exclude for new deployments |
+| DeepL API Developer | One-time total 1M characters; does not reset; official help says Developer plan is a free tryout | One-time, not recurring; current plan availability/eligibility must be checked | Not a permanent monthly free plan | Trial/one-time allowance only |
+| LibreTranslate hosted API | Public libretranslate.com production use requires a paid API key; testing/personal/infrequent use only | Self-hosted software can be run without API key, but infrastructure is not free | No permanent free hosted production API verified | Software option, not hosted free provider |
+| LibreTranslate self-hosted | Open-source AGPLv3 software; no vendor API quota | Compute, RAM, storage, model hosting and operations still cost resources | Can avoid per-character vendor fees, but not zero-cost hosting at scale | Not counted as a hosted free tier |
+
+Official sources:
+- Google Cloud Translation pricing: https://cloud.google.com/translate/pricing
+- DeepL API plans: https://support.deepl.com/hc/en-us/articles/360021200939-DeepL-API-plans
+- DeepL usage and billing: https://support.deepl.com/hc/en-us/articles/360020685720-Usage-count-and-billing-in-DeepL-API
+- LibreTranslate FAQ: https://docs.libretranslate.com/guides/faq/
+- LibreTranslate documentation: https://docs.libretranslate.com/
+
+**Finding:** Translation providers do not offer a verified, unlimited, permanent-free hosted API suitable for 1M active users. Google's monthly 500K-character allowance and DeepL's legacy/free trial allowances are small. LibreTranslate is open-source, but the public hosted production API is not free; self-hosting transfers the cost to infrastructure.
+
+### D17.5 Provider fallback matrix and qualification status
+
+| Category | Candidate primary | Fallback candidate 1 | Fallback candidate 2 | Two qualified permanent-free production fallbacks? |
+|---|---|---|---|---|
+| Image/video processing and delivery | Cloudinary | ImageKit | R2 + provider-independent processing (storage only; not equivalent image CDN) | No |
+| Search | Algolia | Typesense Cloud (one-time trial only) | Meilisearch Cloud (unverified) | No |
+| Maps/geocoding | Geoapify | MapTiler Free (non-commercial only) | OSM public services (strict low-volume policy) | No |
+| Translation | Google Cloud Translation | DeepL legacy Free (not available to new signups) | LibreTranslate hosted API (paid for production) | No |
+
+The fallback names above are discovery candidates only. Ineligible, trial-only, non-commercial or self-hosted-software entries do not count as qualified permanent-free production fallbacks.
+
+### D17.6 One-million-user provider verdict
+
+- **Media:** Cloudinary and ImageKit are useful free entry plans but bandwidth and storage are far below what a high-activity million-user service may consume. R2 also has explicit storage/operation ceilings.
+- **Search:** Algolia Free has only 10K requests/month. Typesense Cloud's free allowance is one-time and should not be mistaken for a recurring tier.
+- **Maps:** Geoapify Free has 3K credits/day and 5 requests/second; MapTiler Free is non-commercial; OSM public tile/geocoding servers are not an unlimited free CDN/API.
+- **Translation:** Google Cloud's 500K free characters/month is a small allowance; DeepL's Free plan is no longer available for new purchase; LibreTranslate hosted production API requires payment.
+- **No provider in these categories is qualified for 1M active users on a permanent $0 hosted tier.**
+
+### D17.7 Remaining provider-only research tasks
+
+- [ ] Verify exact no-card and commercial-use eligibility for Cloudinary, ImageKit, Algolia and any newly discovered search/media provider.
+- [ ] Identify at least two additional permanent-free commercial image delivery providers with meaningful bandwidth limits; do not pad with trials or open-source software.
+- [ ] Research additional hosted search providers with recurring free quotas and verify whether commercial use is allowed.
+- [ ] Research commercial map providers with no-card recurring free tiers and compare daily credits, map sessions, tile requests and attribution.
+- [ ] Verify Google Cloud billing/card requirements and any account-level billing constraints before calling the Translation free allowance usable.
+- [ ] Find translation providers with a recurring permanent-free API plan for new signups; distinguish hosted API from self-hosted software.
+- [ ] Record provider terms, account/payment eligibility, quotas, overage behavior and service status at time of future selection.
+
+**Honest status:** D17 is provider discovery and published-plan comparison only. Candidate-level alternatives are recorded, but two qualified permanent-free production fallbacks are not proven in any category. No application architecture, schemas or implementation were changed; no accounts were created, providers connected, billing enabled, secrets changed, staging writes or production changes were made.
