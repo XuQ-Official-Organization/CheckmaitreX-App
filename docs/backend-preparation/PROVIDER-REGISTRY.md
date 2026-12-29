@@ -4145,3 +4145,196 @@ A 1M registered-user product with 1% peak concurrency means 10,000 live connecti
 - mediasoup documentation: https://mediasoup.org/documentation/
 
 **D41 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, credentials, billing, external execution, staging, production resources or deployment changed.**
+
+
+## D42 — Voice, video calls, live streaming, recording and media delivery providers
+
+**Scope:** provider research only. This addendum distinguishes interactive calls, WebRTC relay/SFU, one-to-many live streaming, video-on-demand, recording and playback. A provider's free SDK or free account does not mean free media transport at scale.
+
+### 1. Workload categories
+
+- **Voice/video calling:** two-way interactive media. Costs usually scale with participant minutes, media egress, TURN relay and recording.
+- **SFU (Selective Forwarding Unit):** receives one or more publisher tracks and forwards selected tracks to subscribers. Required for practical group calls and interactive multi-viewer sessions; it is not the same as a CDN.
+- **TURN:** relays peer-to-peer traffic when NAT/firewall traversal fails. TURN egress is a material cost and should be measured by relay ratio.
+- **One-to-many live streaming:** a small number of broadcasters reach large audiences. HLS/LL-HLS is usually more economical at large audiences than a separate WebRTC connection per viewer; latency is higher.
+- **Interactive low-latency streaming:** WebRTC-based broadcast supports sub-second interaction but typically has higher per-viewer transport cost.
+- **Video-on-demand (VOD):** upload, encode/transcode, store, package and deliver recorded content. Storage and delivered viewing minutes are separate cost drivers.
+- **Recording/transcription:** server-side recording, composition, captions and transcription create additional compute/storage and sometimes per-participant-minute costs.
+
+### 2. Managed interactive media and WebRTC providers
+
+**LiveKit Cloud**
+- Build plan includes 5,000 WebRTC participant minutes/month and 50 GB downstream data transfer, plus 60 transcode minutes and 60 track-egress minutes. The included allowances are hard caps on Build; requests fail when an allowance is exhausted.
+- Enterprise can be configured with custom limits and annual commitments. LiveKit Cloud metering includes participant minutes, downstream GB, transcoding and egress; do not model the free plan as unlimited simply because the SDK is open source.
+- **Assessment:** strong developer candidate for interactive calls and programmable SFU workflows. Free allowance is a small pilot budget, not a 1M-user fallback. Confirm signup/payment requirements and current plan terms in the account before treating it as no-card.
+- Official quotas: https://docs.livekit.io/deploy/admin/quotas-and-limits/
+
+**Jitsi as a Service (JaaS)**
+- JaaS advertises free service for unlimited minutes with up to 25 endpoints. This is a hosted Jitsi embedding service, not a promise of unlimited endpoints or a 1M-user capacity tier.
+- Jitsi's own page says embedding meetings in a commercial app should use JaaS; the old approach of embedding meet.jit.si is no longer offered as the same supported integration path.
+- **Assessment:** useful small-room hosted fallback candidate; 25 endpoint cap makes it unsuitable for large group calls or mass audience broadcast. Verify commercial terms, recording limits, account conditions and exact definition of endpoint before adoption.
+- Official page: https://jitsi.org/jaas/
+
+**Agora Video Calling / Streaming SDK**
+- Pricing page advertises 10,000 free minutes. Minutes are per participant, not per room; one 10-person call lasting 60 minutes consumes 600 participant minutes.
+- Published standard rates: audio-only $0.99/1,000 minutes; HD video $3.99/1,000 participant minutes; Full HD $8.99/1,000; 2K $15.99/1,000; 2K+ $35.99/1,000. Prepaid bundle pricing begins at $45.99/month for 50,000 minutes. Free-plan overuse policy is service suspension.
+- **Assessment:** capable commercial SDK candidate and potentially predictable paid usage; 10k free minutes are only a trial-scale allowance. Whether payment card is required for signup is not established by the pricing page and must be checked.
+- Official pricing: https://www.agora.io/en/pricing/video-calling/
+
+**Twilio Video**
+- Usage-based pricing starts at $0.004 per participant-minute for a Group Room, up to 50 participants. TURN relay is listed as unlimited within the product, but the media usage remains billable.
+- Recording costs $0.004 per participant-minute; composition $0.01 per composed minute; first 10 GB media storage free then $0.00167/GB/day. Transcription is separately priced at $0.027 per room-minute.
+- Initial trial credit is promotional credit, not a permanent free tier.
+- **Assessment:** mature commercial candidate with participant-minute cost clarity; not a permanent-free fallback. Include recording, composition, transcription and storage in cost model.
+- Official pricing: https://www.twilio.com/en-us/video/pricing
+
+**Cloudflare Realtime SFU and TURN**
+- SFU and TURN egress share a 1,000 GB/month free allowance. Beyond that, published egress is $0.05/GB. Ingress into SFU is free; TURN billing is measured on traffic sent from Cloudflare to the TURN client. STUN is free.
+- TURN and SFU solve different topologies: TURN relays peer-to-peer paths through NAT/firewalls; SFU forwards media for group calls or one-to-many fan-out. The provider recommends selecting based on topology, not assuming TURN replaces SFU.
+- TURN runs on Cloudflare's global network with anycast routing; nearest edge selection is not a guarantee of Aklan-to-peer latency or a local media compute region.
+- Workers, Durable Objects and other components have separate quotas/billing.
+- **Assessment:** strong candidate for media relay and SFU evaluation, but 1 TB egress free is a limited allowance, not 1M-user capacity. Metered egress requires explicit owner approval and hard cost controls.
+- Official pricing: https://developers.cloudflare.com/realtime/sfu/platform/pricing/
+- TURN FAQ: https://developers.cloudflare.com/realtime/turn/faq/
+
+### 3. Managed live streaming and VOD providers
+
+**Cloudflare Stream**
+- Ingress and encoding are free. Storage is prepaid in $5 increments per 1,000 minutes of stored video. Delivery is post-paid at $1 per 1,000 minutes delivered; bandwidth is included in delivered-minute pricing.
+- On-demand and live video use the same delivery-minute model. A viewer watching 30 minutes consumes 30 delivered minutes; 1,000 viewers watching 30 minutes consume 30,000 delivered minutes ($30 at the published rate).
+- Stream Live WebRTC delivery billing began October 15, 2026; WebRTC WHEP playback is counted as delivered minutes. RTMP/SRT live and VOD playback are also delivered-minute metered.
+- WebRTC broadcasts currently cannot be recorded according to the pricing documentation; RTMP/SRT live recordings consume storage.
+- **Assessment:** straightforward hosted VOD and live delivery candidate, but not free. The per-viewer-minute model is critical for large audience events.
+- Official pricing: https://developers.cloudflare.com/stream/pricing/
+
+**Mux**
+- Free plan: no credit card to start, 100,000 monthly delivery minutes, 10 stored videos, and on-demand videos only. It does not include live video on the Free plan.
+- Pay-as-you-go includes 100,000 delivery minutes before usage charges, $20 monthly usage credit, and supports live plus VOD. Basic video delivery after the included allowance starts at $0.0008/minute; storage starts at $0.0024 per stored minute/month for up to 720p. Live input quality tiers can have separate charges.
+- **Assessment:** useful VOD development candidate with a meaningful free allowance; do not count the VOD-only Free plan as a live-streaming fallback. Paid live capability is metered.
+- Official pricing: https://www.mux.com/pricing
+
+**Amazon Interactive Video Service (IVS)**
+- New AWS accounts receive a time-limited first-12-month Free Tier: 5 hours basic live input, 100 hours SD output/month, 20 participant hours, 5 hours server-side composition, 13,500 messages sent and 270,000 delivered per month. This is not a permanent-free offer.
+- Low-Latency Streaming bills input and viewer output separately; Real-Time Streaming bills participant hours; chat bills messages sent and delivered. Published basic input is $0.20/hour, standard $2/hour, advanced SD $0.50/hour, advanced HD $0.85/hour; viewer output varies by resolution and billing region.
+- AWS explicitly includes the Philippines in its South East Asia video-output and participant-hour billing region. That identifies a pricing region, not a guarantee of a Manila media edge or low latency for every ISP.
+- **Assessment:** credible commercial broadcast provider with regional pricing, but free offer is time-limited and small. Estimate both input and output before selecting.
+- Official pricing: https://aws.amazon.com/ivs/pricing/
+
+**YouTube Live**
+- YouTube provides a public live platform and embed playback, with API management subject to YouTube Data API quota. Default project quota includes 10,000 units/day for most endpoints; search.list and videos.insert have separate 100/day buckets. Live API methods consume the applicable quota.
+- YouTube live broadcasts support normal, low and ultra-low latency settings, with feature/quality tradeoffs. Availability, live eligibility, copyright rules, platform policies and channel restrictions apply.
+- **Assessment:** practical external broadcast/embedding option for public events when YouTube is the publisher/platform. It is not a private in-app WebRTC room, not a white-label media backend, and does not provide control over platform ads, recommendation or viewer identity. API quota is not a video delivery concurrency guarantee.
+- Official quota calculator: https://developers.google.com/youtube/data/determine_quota_cost
+- Live broadcast API: https://developers.google.com/youtube/v3/live/docs
+
+### 4. Open-source and self-hosted alternatives
+
+- **LiveKit Server:** Apache-2.0 open-source WebRTC SFU stack. Self-hosting avoids LiveKit Cloud participant-minute billing, but requires compute, public UDP/TCP networking, TURN, bandwidth, autoscaling, monitoring, recording storage and on-call operations. Cloud plan quotas do not describe self-hosted capacity.
+- **Jitsi Meet:** open-source video conferencing stack; can be self-hosted. Production deployment needs Jitsi Videobridge capacity, signaling, authentication, TURN, monitoring and horizontal scaling.
+- **mediasoup:** open-source Node.js WebRTC SFU library; highly programmable but requires implementing signaling, room orchestration, recording and operational controls.
+- **Janus WebRTC Server:** open-source general-purpose WebRTC server with plugins; requires plugin/security/cluster operations and capacity validation.
+- **OvenMediaEngine:** open-source media server supporting WebRTC, LL-HLS and RTMP workflows; candidate for self-managed live streaming, with compute and outbound bandwidth costs.
+- **SRS (Simple Realtime Server):** open-source media server supporting RTMP, WebRTC, HLS and related streaming protocols; self-hosted capacity depends on network and transcoding configuration.
+- **OBS Studio:** free/open-source broadcaster software for creators; it is an encoder/production tool, not a hosted media delivery provider.
+- **FFmpeg:** open-source media processing tool; encoding/transcoding is CPU/GPU intensive and requires compute.
+- Open-source license cost is not infrastructure cost. A self-hosted SFU/media stack is not $0 unless a suitable free host and sufficient bandwidth are separately proven.
+
+### 5. Provider comparison and fallback qualification
+
+| Provider | Free offer | Main limitation | Production fallback status |
+|---|---|---|---|
+| LiveKit Cloud Build | 5,000 participant minutes, 50 GB downstream | Hard caps; signup card terms unverified | Small pilot only |
+| JaaS | Unlimited minutes up to 25 endpoints | Endpoint cap | Small meeting fallback candidate |
+| Agora | 10,000 participant minutes | Per-participant usage; suspension after free quota | Development/low-volume only |
+| Twilio Video | Trial credit | Paid from $0.004 participant-minute | Not permanent free |
+| Cloudflare Realtime SFU/TURN | 1 TB shared egress/month | $0.05/GB beyond allowance | Conditional; metered and no 1M proof |
+| Cloudflare Stream | No free delivery allowance identified | $1/1,000 delivered minutes + storage | Paid candidate |
+| Mux | 100k delivery minutes, 10 VOD videos | Free plan VOD-only; no live | VOD development candidate |
+| Amazon IVS | First 12 months, small monthly allowance | Time-limited, input/output metered | Paid broadcast candidate |
+| YouTube Live | Public platform/embed | Platform rules, API quotas, not private app media | External public-broadcast fallback |
+| LiveKit/Jitsi/mediasoup/Janus/SRS/OvenMediaEngine | Free software | Infrastructure, egress and operations not free | Portable self-host option, capacity unverified |
+
+**Fallback conclusion:** At least two independent managed providers exist for paid media workloads, but two independent permanent-free managed providers qualified for commercial production and 1M-user scale are **not verified**. JaaS's 25-endpoint offer, LiveKit Build, Agora's 10k minutes and Cloudflare's 1TB egress are useful evaluation allowances, not a 1M-user guarantee.
+
+### 6. 1M-user capacity and cost model
+
+A million registered accounts says little about media load. Track separately:
+- MAU, DAU, peak concurrent users and simultaneous active publishers;
+- average call duration, participant count per room, camera-on ratio and audio-only ratio;
+- WebRTC subscriber fan-out, SFU egress, TURN relay percentage and packet retransmission;
+- live broadcast audience, bitrate, resolution mix, watch duration and CDN cache efficiency;
+- video uploads/minute, stored minutes, retention, encoding ladder, playback minutes and downloads;
+- recording percentage, composition, transcription, captions and export retention;
+- geographic/ISP distribution, peak events, reconnect storms and failover headroom.
+
+Illustrative WebRTC egress:
+- At 1 Mbps average delivered media for one hour, one viewer receives about 450 MB (decimal units).
+- 1,000 simultaneous viewers for one hour ≈ 450 GB outbound.
+- 100,000 viewers for one hour ≈ 45 TB outbound.
+- 1,000,000 viewers for one hour ≈ 450 TB outbound.
+- At Cloudflare's published $0.05/GB beyond the shared 1,000 GB allowance, the 1M-viewer illustration is roughly $22,450 for that hour, assuming all 450,000 GB is billable egress and excluding any other services. Actual codecs, bitrate, retransmissions, audio/video mix and billing measurement change the result.
+
+Illustrative video delivery:
+- 1,000,000 viewers × 30 minutes each = 30 million delivered minutes.
+- Cloudflare Stream's published $1 per 1,000 delivered minutes implies $30,000 before stored-video capacity.
+- Mux's free 100k monthly delivery minutes would cover only 0.33% of that example; its free tier is VOD-only.
+- These are arithmetic scenarios, not forecasts or provider capacity guarantees.
+
+**Architecture implication for later design (not an architecture decision here):** public large-audience streams should be evaluated separately from interactive rooms. A CDN/HLS broadcast is usually a different cost and scaling problem from WebRTC multi-party sessions. Do not send a million viewers through a million independent interactive WebRTC sessions unless the product truly requires that interactivity and the budget is approved.
+
+### 7. Philippines and Aklan validation
+
+- Amazon IVS explicitly groups the Philippines in its South East Asia pricing region. This is useful for cost estimation, but not a route/latency SLA.
+- Cloudflare Realtime TURN uses anycast to connect to a nearby available Cloudflare edge. This does not guarantee the other peer, SFU or origin is equally close.
+- Public pricing/marketing pages for Agora, LiveKit, JaaS, Mux and Twilio do not by themselves establish the exact media POP or optimal route for a user in Lezo, Aklan.
+- Test on at least two fixed-line and two mobile networks in the Philippines. Record ICE candidate type, direct-vs-relayed ratio, TURN region, SFU region, RTT, jitter, packet loss, bitrate adaptation, call setup time and reconnect success.
+- For video playback, measure startup time, rebuffer ratio, rendition changes, CDN cache hit, throughput and mobile-data consumption.
+- Confirm data processing locations, recording storage region, retention, subprocessors and DPA before any personal video/audio is processed.
+
+### 8. Security, privacy and acceptance requirements
+
+1. Use short-lived signed room tokens; never expose provider API secrets in mobile/web clients.
+2. Enforce room admission, participant roles, host privileges, recording consent and tenant boundaries server-side.
+3. Use TURN credentials with short expiration; rotate them and prevent public relay abuse.
+4. Set maximum room size, bitrate, resolution, recording duration and upload size.
+5. Protect live ingest endpoints with stream keys or signed ingest credentials; rotate and revoke compromised keys.
+6. Obtain explicit consent before recording/transcribing; define retention, deletion, export and access audit.
+7. Moderate live chat and user-generated media separately from transport security; provide report/block/ban and incident response.
+8. Validate end-to-end encryption requirements and understand when SFU forwarding, server-side recording, transcription or moderation requires server access to media.
+9. Load test peak audience, hot rooms, regional outage, TURN failure, SFU restart, mobile network change, slow clients and reconnect storms.
+10. Set hard billing caps/alerts and verify whether quota exhaustion suspends, rejects or bills. Never enable automatic paid overage without explicit owner approval.
+
+### 9. D42 assessment
+
+- **Interactive WebRTC candidates:** LiveKit Cloud, JaaS, Agora, Twilio Video and Cloudflare Realtime SFU/TURN, with materially different pricing units and limits.
+- **Best small free meeting candidate:** JaaS advertises unlimited minutes up to 25 endpoints; it is not a large-audience service.
+- **Best free VOD evaluation candidate:** Mux Free provides 100k delivery minutes and 10 stored videos, but VOD only.
+- **Best public broadcast fallback:** YouTube Live embed for public publisher streams, subject to platform eligibility and API quotas; not private/white-label media.
+- **Commercial broadcast candidates:** Amazon IVS and Cloudflare Stream; model input and viewer delivery separately.
+- **Open-source route:** LiveKit Server, Jitsi, mediasoup, Janus, SRS and OvenMediaEngine; none is infrastructure-free.
+- **Two permanent-free managed commercial providers for 1M users:** NOT VERIFIED.
+- **1M-user media capacity:** NOT VERIFIED; must be proven with audience/bitrate/duration model, egress budget, regional tests and load/failover evidence.
+
+### 10. Official references
+
+- LiveKit Cloud quotas: https://docs.livekit.io/deploy/admin/quotas-and-limits/
+- Jitsi as a Service: https://jitsi.org/jaas/
+- Agora Video Calling pricing: https://www.agora.io/en/pricing/video-calling/
+- Twilio Video pricing: https://www.twilio.com/en-us/video/pricing
+- Cloudflare Realtime SFU pricing: https://developers.cloudflare.com/realtime/sfu/platform/pricing/
+- Cloudflare TURN FAQ: https://developers.cloudflare.com/realtime/turn/faq/
+- Cloudflare Stream pricing: https://developers.cloudflare.com/stream/pricing/
+- Mux pricing: https://www.mux.com/pricing
+- Amazon IVS pricing: https://aws.amazon.com/ivs/pricing/
+- Amazon IVS features: https://aws.amazon.com/ivs/features/
+- YouTube Data API quota calculator: https://developers.google.com/youtube/data/determine_quota_cost
+- YouTube Live Streaming API: https://developers.google.com/youtube/v3/live/docs
+- LiveKit Server: https://github.com/livekit/livekit
+- Jitsi Meet: https://github.com/jitsi/jitsi-meet
+- mediasoup: https://mediasoup.org/
+- Janus: https://janus.conf.meetecho.com/
+- OvenMediaEngine: https://github.com/AirenSoft/OvenMediaEngine
+- SRS: https://github.com/ossrs/srs
+- OBS Studio: https://obsproject.com/
+
+**D42 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, credentials, billing, external execution, staging, production resources or deployment changed.**
