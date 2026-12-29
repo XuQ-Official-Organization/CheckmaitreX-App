@@ -2559,3 +2559,56 @@ Source: https://www.abstractapi.com/pricing
 - No 1M-user capacity, peak concurrency, media egress, DB failover, restore, moderation false-positive/negative, multilingual moderation, or provider-switch test was performed.
 
 **D25 status: FREE AND OPEN-SOURCE OPTIONS DOCUMENTED — FREE QUOTAS AND COMMERCIAL LIMITATIONS RECORDED — NO 1M-USER CAPACITY PROVEN — TWO QUALIFIED PERMANENT-FREE HOSTED PRODUCTION FALLBACKS NOT ESTABLISHED FOR THESE CATEGORIES.**
+
+
+## D26 — Hosted AI inference, speech APIs, and embedding services
+
+Research date: 2026-12-30. Providers-only research. Free quotas are account-level shared limits, not per-end-user entitlements. They can change by model, region, account age, and provider policy. A signup credit or trial is not a permanent-free production fallback.
+
+### Hosted LLM and general AI inference
+
+| Provider | Free access / allowance | Commercial and production qualification | Fallback assessment |
+|---|---|---|---|
+| Cloudflare Workers AI | Workers Free includes 10,000 Neurons/day across AI inference; daily reset at 00:00 UTC. More usage requires Workers Paid and is billed at $0.011 per 1,000 Neurons above the free allocation. | Generally Available, with model-specific rate limits and some models requiring paid billing. Exceeding the free allowance on Workers Free causes requests to fail rather than transparently continue. | Strong no-card hosted free candidate for bounded workloads; quota is not enough to claim 1M-user capacity. |
+| GroqCloud | Free tier has per-model RPM/RPD/TPM/TPD and audio limits. Exact limits vary by model and organization and must be read from the live account Limits page. | Developer tier raises limits but requires a valid payment method and usage billing. Free tier is subject to throttling and capacity restrictions; do not treat model availability as an SLA. | Useful free inference fallback for low-volume tasks; cannot promise continuous capacity at large scale. |
+| Hugging Face Inference Providers | Current pricing documentation says Free users receive no monthly inference credits; users must purchase credits or upgrade to PRO. | Routed requests are pay-as-you-go after credits; custom provider keys bill directly to the underlying provider. | Not a free hosted fallback under current pricing documentation. |
+| Model self-hosting (open weights) | Some models have permissive commercial licenses and no per-token API fee. | GPU/CPU compute, storage, power, monitoring, scaling, and operations are still paid costs. Model licenses vary; research/non-commercial models must not be deployed commercially without permission. | Potential technical independence only with funded infrastructure; not zero-cost hosted inference. |
+
+Sources: https://developers.cloudflare.com/workers-ai/platform/pricing/ ; https://developers.cloudflare.com/workers-ai/platform/limits/ ; https://console.groq.com/docs/rate-limits ; https://console.groq.com/docs/billing-faqs ; https://huggingface.co/docs/inference-providers/pricing
+
+### Speech-to-text (STT), text-to-speech (TTS), and voice APIs
+
+| Provider | Free allowance / entry offer | Commercial and production qualification | Fallback assessment |
+|---|---|---|---|
+| Azure AI Speech | F0: 5 audio hours/month for real-time speech-to-text (shared Standard/Custom; batch excluded); 0.5 million neural TTS characters/month; 5 audio hours/month speech translation. | Quotas and concurrency are capped by F0; verify region/model availability and current account eligibility. Not a 1M-user voice-service commitment. | Genuine recurring free allowance; useful constrained fallback if regional and commercial terms are satisfied. |
+| Google Cloud Text-to-Speech | First 1M WaveNet characters/month and 4M Standard characters/month are free; other voice families may have different/no free allowance. | Cloud billing account and quota policies apply. New-customer credits are temporary and must not be counted as recurring free allowance. | Recurring quota for specified voice types; no equivalent free STT allowance established by this source. |
+| Amazon Polly | Standard voices: 5M characters/month; Neural: 1M/month for first 12 months; Long-Form: 500K and Generative: 100K for first 12 months. | AWS free-tier eligibility and account age matter; paid per-character rates apply after allowance. Do not assume every voice family remains free indefinitely. | Standard TTS allowance is a useful candidate; other voice tiers are time-limited. |
+| Deepgram | Pay-as-you-go signup includes $200 credit, no card and no stated expiration; credit covers approximately 43,000 minutes of Nova-3 transcription at listed promo pricing. | It is a finite credit balance, not a monthly free quota. After depletion, usage is billed. Published streaming concurrency is capped (up to 150 on pay-as-you-go); no enterprise SLA is included in the free credit offer. | Excellent no-card evaluation credit; not a permanent-free production fallback. |
+| Cartesia | Free plan lists 20,000 monthly credits across STT/TTS; concurrency is limited. | Free plan is for testing; commercial license starts on a paid plan. | Exclude from commercial production on free plan. |
+| 60db | Free plan: 3,000 credits/month, no card. | Explicitly testing/personal use only; generated audio cannot be monetized or used commercially. | Exclude from commercial production on free plan. |
+
+Sources: https://azure.microsoft.com/en-us/pricing/details/speech/ ; https://cloud.google.com/text-to-speech/pricing ; https://aws.amazon.com/polly/pricing/ ; https://deepgram.com/pricing ; https://www.cartesia.ai/learn/free-text-to-speech-api ; https://60db.ai/pricing
+
+### Text and multimodal embedding APIs
+
+| Provider | Free access / limits | License and production qualification | Fallback assessment |
+|---|---|---|---|
+| Cloudflare Workers AI embeddings | Workers Free daily allowance is shared across Workers AI; text-embedding task type has documented request-rate limits. | Daily neuron quota is shared with all other Workers AI workloads. Model-specific throughput and commercial license should be checked. | Hosted no-card candidate, but not an independent unlimited embeddings service. |
+| Jina AI Embeddings API | Free API keys: 100 requests/minute and 100K tokens/minute, subject to HTTP 429 and backoff. | Important model distinction: jina-embeddings-v4 uses Qwen Research License and is explicitly not suitable for production/commercial use. Commercial use through hosted API is covered for the commercially licensed model families under service terms; v5 commercial licensing differs from self-hosted model weights. | Free API quota exists, but do not use the free v4 model commercially. Confirm exact model and hosted-service license before production. |
+| Hugging Face Inference Providers | Current Free-user credit allowance is $0; inference requires purchased credits or a paid plan. | Hosted inference becomes pay-as-you-go; model license still applies to self-hosted weights. | Not a free hosted fallback. |
+| pgvector / local embedding model | Software/model options may have no license fee when the chosen model is commercially permissive. | Compute and database costs remain. Model weights and tokenizer licenses must be reviewed independently; some popular embedding models have non-commercial terms. | Infrastructure-dependent alternative, not free managed API capacity. |
+
+Sources: https://developers.cloudflare.com/workers-ai/platform/pricing/ ; https://developers.cloudflare.com/workers-ai/platform/limits/ ; https://jina.ai/embeddings ; https://huggingface.co/docs/inference-providers/pricing ; https://github.com/pgvector/pgvector
+
+### D26 capacity, redundancy, and release assessment
+
+- Hosted LLM inference: Cloudflare Workers AI has a recurring 10K-Neuron daily free allocation; Groq has model-specific free limits. Both can be used as low-volume or degraded-mode candidates, but their quotas are shared at account/organization level and neither proves 1M-user capacity or guaranteed availability. Keep provider routing, timeouts, retries, and per-provider budgets separate.
+- Do not treat Hugging Face Inference Providers as free for Free accounts under its current pricing page: the current documentation lists no Free-user monthly credits.
+- STT/TTS: Azure Speech and Google Cloud TTS have recurring monthly allowances for specified features. AWS Polly includes time-limited allowances for some voice families. Deepgram's $200 is a finite no-card credit, not a permanent-free tier. Cartesia and 60db free plans have non-commercial restrictions.
+- Embeddings: Cloudflare and Jina have free API access under limits, but Jina model licensing must be checked by exact model. Specifically, do not use Jina Embeddings v4 commercially; its research license is non-commercial and the provider says it is not suitable for production.
+- Free quotas are not additive across end users; they are shared by the service account or organization. A multi-key strategy must comply with provider terms and must not be used to evade rate limits, account limits, or billing.
+- A fallback is only qualified if it supports the same modality, language, structured output needs, context size, latency envelope, privacy requirements, and commercial license. A different LLM can change outputs; never silently fail over on high-impact decisions without validation.
+- No 1M-user request-volume model, prompt/token cost forecast, concurrency benchmark, regional latency test from the Philippines, STT accent/language benchmark, TTS quality evaluation, model-license legal review, data-retention review, or failover test was performed.
+- No API keys or provider accounts were created, and no paid billing or AI service was activated.
+
+**D26 status: HOSTED AI AND VOICE PROVIDERS DOCUMENTED — PERMANENT-FREE QUOTAS DISTINGUISHED FROM TRIAL CREDITS — MODEL LICENSE AND COMMERCIAL-USE RESTRICTIONS RECORDED — 1M-USER CAPACITY AND TWO QUALIFIED PRODUCTION FALLBACKS PER SUBCATEGORY NOT PROVEN.**
