@@ -2084,3 +2084,47 @@ Candidate lists are not qualified fallback pairs. Trial credits, software requir
 - [ ] Record retention, versioning, immutability, restore procedure, egress, API quotas and data residency for all backup candidates.
 
 **Honest status:** D18 records provider discovery and published-plan comparison only. No app architecture, schemas or implementation were changed; no accounts were created, providers connected, billing enabled, secrets changed, staging writes or production changes were made.
+
+
+## D19 — Analytics, telemetry, error tracking, feature flags and feedback providers
+
+Research date: 2026-12-30. This is a provider catalog addendum only. It does not prescribe application architecture, event schemas, SDK integration, or implementation.
+
+### Product analytics and telemetry
+
+| Provider | Published free allowance | Qualification |
+|---|---|---|
+| PostHog Cloud | 1M analytics events/month; 5K session recordings/month; 1M feature-flag requests/month; 1,500 survey responses/month; 100K error exceptions/month. Free tier is no-card and recurring. | Broad product bundle. Free plan stops/drops usage at limits; not a 1M-active-user capacity guarantee. |
+| Amplitude | 2M events/month; 10K session replays/month; 2,000 AI feedback records; unlimited seats and feature flags listed on Free. No card and no time limit. | Strong independent analytics candidate, but event cap remains finite. |
+| Mixpanel | 1M events/month; 10K session replays/month; up to 10 active feature flags on Free. No card and free forever per pricing page. | Additional analytics alternative; volume insufficient to certify million-user free operation. |
+
+Sources: PostHog official pricing https://posthog.com/pricing ; Amplitude official pricing https://amplitude.com/pricing ; Mixpanel official pricing https://mixpanel.com/pricing/ . Public pricing pages checked 2026-12-30.
+
+### Error tracking
+
+| Provider | Published free allowance | Qualification |
+|---|---|---|
+| PostHog Error Tracking | 100K exceptions/month within its free allowance. | Broad suite option; exception allowance shared with its product limits. |
+| Rollbar | 5K occurrences/month and 1K session replays on Free. | Separate error-monitoring candidate; free plan is limited. |
+| Sentry | Previously catalogued in D14 as Developer/free candidate; exact current quota and no-card/commercial terms were not revalidated in this batch. | Retain as an unverified candidate, not a qualified fallback. |
+
+Sources: https://posthog.com/pricing ; https://rollbar.com/pricing . Sentry status carried forward from D14; revalidation required.
+
+### Feature flags and feedback
+
+- PostHog lists 1M feature-flag requests/month and 1,500 survey responses/month on its free tier.
+- Amplitude lists unlimited feature flags on Free, plus 2,000 AI feedback records/month; its overall event and replay quotas remain separate constraints.
+- Mixpanel lists up to 10 active feature flags on Free.
+- These products are not equivalent: feature-flag count, flag evaluations/requests, survey responses, AI feedback records, and analytics events are different units and must not be compared as interchangeable capacity.
+
+### Million-user and fallback assessment
+
+- One million registered accounts does not imply one million monthly active users or a specific event volume. Capacity depends on active-user rate, events per active user, replay sampling, exception frequency, flag evaluations, retention, and export needs.
+- At 1M monthly analytics events, a provider allowance can be exhausted by only a small fraction of a million-user population if each active user emits multiple events.
+- A provider's free plan is not an unlimited service-level commitment. PostHog states that excess free-plan events are dropped; this is a data completeness risk.
+- PostHog, Amplitude, and Mixpanel are alternatives in product analytics, but none is proven to provide two independent, permanent-free, commercial hosted fallbacks capable of serving 1M active users.
+- Rollbar is an error-tracking candidate, not an equivalent substitute for analytics. Sentry's current free limits and eligibility remain unverified here.
+- No production load test, data export/restore test, alert-delivery test, or vendor failover test has been performed.
+
+Status: CANDIDATES DOCUMENTED — NOT QUALIFIED FOR 1M ACTIVE USERS — NO TWO VERIFIED PERMANENT-FREE PRODUCTION FALLBACKS.
+
