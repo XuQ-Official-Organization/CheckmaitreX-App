@@ -2488,3 +2488,74 @@ Sources: https://www.data.gov.ph/index/terms-of-use ; https://openstat.psa.gov.p
 - No 1M-user load test, quota burn test, sustained concurrency test, failover test, content-rights review, geocoding accuracy test, or provider SLA validation was performed in this documentation phase.
 
 **D24 status: PROVIDER OPTIONS DOCUMENTED — SEVERAL PERMANENT-FREE OR OPEN-DATA SOURCES IDENTIFIED — IMPORTANT FREE-TIER AND LICENSE RESTRICTIONS RECORDED — TWO QUALIFIED PERMANENT-FREE PRODUCTION FALLBACKS NOT PROVEN FOR EVERY CATEGORY — 1M-USER CAPACITY NOT PROVEN.**
+
+
+## D25 — Video/media delivery, database and vector stores, moderation, and contact-data validation
+
+Research date: 2026-12-30. Provider research only. No service was connected, provisioned, or activated. Free allowances are not evidence of 1M-user readiness; capacity depends on workload, request patterns, data size, concurrent users, retention, and regional performance.
+
+### Video hosting, encoding, and streaming
+
+| Provider | Free allowance / pricing | Production qualification | Fallback assessment |
+|---|---|---|---|
+| Mux | Free plan: no credit card; 100,000 monthly delivery minutes, 100,000 Mux Robots units, up to 10 stored videos, on-demand only. | Free plan is constrained by asset count and on-demand-only capability. Live video and larger storage require usage-based paid plan. First 100K delivery minutes are free in pay-as-you-go too, but storage/delivery are metered. | Strong no-card trial-to-production candidate for a small on-demand library, not an unlimited free streaming backend. |
+| Cloudflare Stream | No permanent free tier established. Current pricing: $5/month per 1,000 minutes stored; delivery $1 per 1,000 minutes. Ingress and encoding free. | Predictable usage-based service; delivery costs scale with watch time. Live and on-demand delivery are billed. | Commercial alternative, but paid; not a free fallback. |
+| YouTube Data/Embed platform | Public video embeds and YouTube API have separate policies and quotas; API quota is not equivalent to a licensed white-label video hosting service. | Embedded playback remains under YouTube terms, branding/player rules, content moderation, ads/availability, and creator rights. Do not assume a free API quota means unrestricted in-app hosting or downloading. | Possible external embed option only where content and UX requirements permit; not an equivalent Mux/Stream replacement. |
+
+Sources: https://www.mux.com/pricing ; https://www.mux.com/docs/pricing/overview ; https://developers.cloudflare.com/stream/pricing/
+
+### General-purpose database providers
+
+| Provider | Free allowance / limits | Production qualification | Fallback assessment |
+|---|---|---|---|
+| MongoDB Atlas Free | Free forever; 512 MB storage; shared RAM/CPU. Current docs cap free cluster throughput at 100 operations/second, data transfer at 10 GB in and 10 GB out per rolling seven days, and storage at 0.5 GB. | Explicitly limited shared free cluster; throttles when limits are exceeded. No production SLA or 1M-user capacity proof. | Useful development/secondary read-only experiment, not a qualified primary production database. |
+| Supabase Free | Free plan is limited and projects can be paused after inactivity; quotas and limits are subject to the current plan. | A production system needs deliberate compute, backup, recovery, connection, and availability planning; do not count a free project as a disaster-recovery guarantee. | Potential development/low-volume candidate; paid capacity may be required for reliable production. |
+| Neon Free | Free serverless Postgres plan with constrained compute/storage and scale-to-zero behavior. | Verify current compute-hour, storage, branch, and egress limits before use; scale-to-zero can add cold-start latency. No 1M-user SLA on the free tier. | Useful Postgres-compatible development/low-volume option, not an established production failover target. |
+
+Sources: https://www.mongodb.com/pricing ; https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/ ; https://supabase.com/pricing ; https://neon.com/pricing
+
+### Vector databases and semantic retrieval
+
+| Provider | Free allowance / license | Production qualification | Fallback assessment |
+|---|---|---|---|
+| Pinecone Starter | Free hosted plan: up to 2 GB storage, 2M write units/month, 1M read units/month, and 1 GB/month egress; AWS us-east-1 only. Usage beyond included limits is blocked until reset or upgrade. | Free Starter is suitable for experiments and small workloads, not an unrestricted production guarantee. Standard starts at $50/month minimum; Enterprise at $500/month minimum and offers 99.95% SLA with annual commitment. | Hosted free candidate, but region and quota limits make it unsuitable as the only 1M-user retrieval layer. |
+| Weaviate Free | Free forever, no card; 1 database, 100,000 objects, 1 GB memory, 10 GB disk; embeddings 2,000 requests/day and Query Agent 1,000/month. | Flex begins at $45/month; Premium is dedicated/shared paid. Free is a limited managed database, not an SLA-backed large-scale production tier. | Hosted free candidate for small corpus; not a high-volume permanent production fallback. |
+| Milvus | Apache 2.0 open-source vector database; software license permits commercial use. | Self-hosting requires paid compute/storage, backups, monitoring, upgrades, and operations. Managed Zilliz Cloud is a separate service with its own pricing. | Strong technical engine alternative, but not a free hosted service. |
+| pgvector | Open-source Postgres extension; no separate license fee. | Infrastructure and operational cost are inherited from the underlying PostgreSQL provider. Capacity depends on index size, memory, query pattern, and database plan. | Avoids a separate vector vendor; not an independent database failure domain if hosted in the same Postgres cluster. |
+
+Sources: https://www.pinecone.io/pricing/ ; https://www.pinecone.io/pinecone-answers/ ; https://weaviate.io/pricing ; https://milvus.io/solutions/open-source-vector-database ; https://github.com/pgvector/pgvector
+
+### Content moderation and safety classification
+
+| Provider | Free allowance | Production qualification | Fallback assessment |
+|---|---|---|---|
+| OpenAI Moderation API | Official moderation endpoint is described as free to use; current omni-moderation-latest accepts text and images up to 20 MB. | Not a complete trust-and-safety program: it does not classify audio, does not replace human review, policy enforcement, abuse reporting, or child-safety workflows. Do not submit known or suspected CSAM to the general moderation endpoint. API availability and throughput limits must be verified before relying on it. | Strong no-charge hosted moderation candidate, but single-provider dependency and category limitations remain. |
+| Stream Moderation | Pricing page advertises $100 free credits each month; text, images, video, and audio support; paid usage rates thereafter. | Credit allowance is a subsidy, not proof of unlimited permanent-free usage. At published rates, 1M text checks alone would cost $2,000 before credits; image/video/audio checks add costs. | Useful multimodal alternative, but free-credit status is not a durable free-tier guarantee. |
+| Perspective API | Historically offered free text toxicity scoring. | Availability, access, and support status must be checked before new dependency; do not assume ongoing service or an SLA. | Not qualified until current access and lifecycle are confirmed. |
+| Self-hosted moderation models / rules | Open-source models and deterministic keyword/rule engines may have no software license fee. | Compute, model hosting, tuning, multilingual coverage, adversarial testing, human review, and ongoing safety operations are not free. A keyword list alone is not an adequate moderation system. | Possible independent fallback after evaluation; not a turnkey hosted provider. |
+
+Sources: https://developers.openai.com/api/docs/guides/moderation ; https://getstream.io/moderation/pricing/
+
+### Email and phone data validation
+
+| Provider | Free allowance | Commercial / production qualification | Fallback assessment |
+|---|---|---|---|
+| Abstract API | Pricing page advertises 100 email validation requests at signup without a card; phone validation free tier includes 100 requests and 3 requests/second. | Free quotas are tiny relative to account registration or recurring validation at scale. Commercial-license terms and exact feature coverage must be checked for the chosen plan; do not infer a production license from a test quota. | Development and integration-test candidate, not production-scale free validation. |
+| ZeroBounce | Pricing comparison on Abstract's page lists 100 free email credits/month. | Verify directly with ZeroBounce current official pricing and terms before adoption; free credits are not equivalent to a permanent high-volume free plan. | Candidate only; direct vendor confirmation required. |
+| Bouncer | Pricing comparison lists 100 one-time credits. | One-time credits are a test allowance, not a monthly production tier. | Testing-only candidate. |
+| Carrier/operator lookup | Mobile network operator portability and number allocation can make prefix-only carrier inference inaccurate. | Avoid treating number validation or carrier lookup as proof of identity, ownership, or deliverability. OTP/SMS delivery is a separate paid telecom service. | No free validation provider can replace OTP delivery or verified ownership. |
+
+Source: https://www.abstractapi.com/pricing
+
+### D25 capacity, redundancy, and release assessment
+
+- Video: Mux has a no-card free tier, but the 10-video cap and on-demand-only scope constrain it. Cloudflare Stream is usage-priced, not a permanent free alternative. YouTube embedding has distinct platform and content rules and is not equivalent to managed private media hosting.
+- Database: MongoDB Atlas Free is explicitly constrained to 0.5 GB and 100 operations/second, with transfer throttling. It cannot be treated as a 1M-user primary database or hot standby. Supabase/Neon free tiers also require workload and availability qualification.
+- Vector search: Pinecone and Weaviate offer hosted free allowances, but strict quotas and limited service commitments. Milvus and pgvector are software-license-free, not infrastructure-free.
+- Moderation: OpenAI's moderation endpoint is currently described as free, but it does not support audio and is not a full moderation operations system. Stream's monthly credits are finite relative to published per-unit rates. A second independent permanent-free hosted provider is not established.
+- Email/phone validation: available free allowances are only tens or hundreds of requests, not enough for a large production registration base. Phone validation is not identity verification or OTP delivery.
+- Do not count one provider's separate products as independent fallbacks if they share the same account, billing, region, infrastructure, or failure domain.
+- No provider accounts were created, API keys obtained, service integrations performed, billing enabled, or external requests load-tested.
+- No 1M-user capacity, peak concurrency, media egress, DB failover, restore, moderation false-positive/negative, multilingual moderation, or provider-switch test was performed.
+
+**D25 status: FREE AND OPEN-SOURCE OPTIONS DOCUMENTED — FREE QUOTAS AND COMMERCIAL LIMITATIONS RECORDED — NO 1M-USER CAPACITY PROVEN — TWO QUALIFIED PERMANENT-FREE HOSTED PRODUCTION FALLBACKS NOT ESTABLISHED FOR THESE CATEGORIES.**
