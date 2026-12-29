@@ -3238,3 +3238,89 @@ Sources: https://developers.cloudflare.com/r2/pricing/ ; https://aws.amazon.com/
 - Amazon S3 pricing: https://aws.amazon.com/s3/pricing/
 
 **D35 status: RESEARCHED AND DOCUMENTED. No application code, accounts, credentials, billing, staging or production resources changed.**
+
+
+## D36 — Background jobs, task queues, scheduled jobs, workflow engines and event streaming
+
+**Scope:** Provider research only. This addendum separates simple asynchronous message delivery, durable background execution, scheduled triggers, multi-step workflow orchestration and high-volume event streaming. These are related but not interchangeable categories. No application code, queue, account, billing, staging or production resource is changed.
+
+### Managed message queues and asynchronous delivery
+
+- **Cloudflare Queues** — Workers Free currently includes 10,000 queue operations/day, 10,000 queues/account and 24-hour message retention. Paid Workers includes 1 million operations/month, then $0.40 per additional million; default retention is 4 days and can be configured up to 14 days. A normal message lifecycle generally costs three operations (write, read, delete); retries add reads, and dead-letter writes add operations. Message size is 128 KB, max retry count 100, max consumer batch 100, max per-queue throughput 5,000 messages/second, max backlog 25 GB and up to 250 concurrent push consumer invocations. These technical ceilings do not mean the free allowance covers sustained production load. A message can expire and be deleted when retention is reached; free retention is particularly short.
+- **Upstash QStash** — Managed HTTP message delivery, schedules, retries, topics and DLQ. Free plan lists 1,000 messages/day, 50 GB/month bandwidth, 1 MB max message, 10 active schedules, 10 queues and max parallelism 10. Each delivery attempt is billed as a message, so retries and topic fan-out multiply consumption. Free maximum delay is 7 days and DLQ retention is 3 days. PAYG is $1/100K messages, has unlimited daily message quota, up to 1-year delay and 7-day DLQ retention, but this is paid usage—not a permanent-free scale tier. QStash accepts requests and smooths delivery using parallelism; downstream delivery can be delayed rather than immediately executed.
+- **Amazon SQS** — Commercial managed queue with Standard and FIFO semantics, visibility timeout, redrive/DLQ and retention configurable up to 14 days. AWS Free Tier eligibility and allowances are account/offer/time dependent; do not treat SQS as a permanent-free no-card service. Standard queues provide at-least-once delivery and may deliver duplicates or out of order; FIFO queues add ordering/deduplication constraints and throughput/pricing considerations. Consumers must still be idempotent.
+- **Google Cloud Pub/Sub** — Managed messaging/event delivery with subscription models and at-least-once delivery by default; exactly-once delivery is an optional feature with regional/operational constraints, not a general guarantee for arbitrary downstream side effects. Free usage/credits and billing-account requirements are subject to current Google Cloud terms; not qualified here as a permanent no-card production queue.
+- **RabbitMQ** — Self-managed broker software, core server licensed MPL-2.0 (with some components under other licenses). Supports work queues, acknowledgements, routing exchanges, dead-letter exchanges, TTL, priorities and quorum queues. No hosted provider quota is implied by the software license; compute, disk, replication, monitoring and operations are paid/managed separately.
+- **NATS JetStream** — Self-managed event/messaging system; NATS server is Apache 2.0. JetStream adds persistence, replay, consumer acknowledgements, retention policies and replication. Core NATS pub/sub and JetStream persistence are distinct behaviors. A single-node setup is not HA; clustered replicas need independent nodes and durable storage.
+
+### Managed durable background-job and workflow platforms
+
+- **Inngest Cloud Free** — No credit card required; currently 50,000 executions/month, 500,000 events/month, 5 concurrent steps, queue depth 100,000, maximum event size 256 KiB, up to 3 workers and 24-hour trace/log history. A function run plus each step counts as an execution; multi-step workflows therefore consume more than one execution per run. Free maximum run length is 30 days including sleeps/waits. Free tier is a useful starting allowance, but five concurrent steps and 50k executions/month are not a 1M-user workload qualification.
+- **Trigger.dev Cloud Free** — No credit card required; $5/month free compute credits, 20 concurrent runs, up to 10 schedules, unlimited task definitions, five team members, development and production environments, and one-day log/query retention. Execution is charged by compute time and run invocation; when the $5 credit is exhausted, Free tasks stop until upgrade. API limit is 1,500 requests/minute across plans in current pricing docs. The platform is Apache 2.0 open source and can be self-hosted, but self-hosting transfers infrastructure, database, queue, deployment, observability and on-call costs to the operator.
+- **Upstash Workflow** — Durable serverless workflows built on QStash. Free plan currently includes 1,000 steps/day, max 10 concurrent steps, 1 MB max message, 50 GB monthly bandwidth, up to 7-day sleep and 3-day DLQ retention. Each executed step counts; retries and parallel steps can increase consumption. When the daily limit is reached, step execution errors/retries may occur and runs can ultimately fail into DLQ. It is not equivalent to a high-throughput general-purpose queue.
+- **Cloudflare Workflows** — Available on Workers Free and Paid, with billing for steps and storage applying from August 10, 2026. Free plan lists 3,000 steps/day, 1 GB-month workflow state storage, 100,000 requests/day shared with Workers and 10 ms CPU per invocation; default state retention is 3 days. Paid includes 500,000 steps/month then $0.80 per additional 100,000, 1 GB-month storage included then $0.20/GB-month, and 10 million requests/month shared with Workers. Steps can wait without consuming CPU while idle, but state storage, invocations, CPU and steps are separate dimensions. Free state storage exhaustion causes new state writes to fail.
+- **Temporal Cloud** — Durable workflow orchestration with workflow history, worker management and SLA options. Current offer advertises $150 credits for 90 days plus $5 usage credit monthly; this is a time-limited initial credit, not a permanent free tier. PAYG starts at $50 per million actions, plus active/retained storage charges. Self-hosted Temporal Server is a separate open-source software option; operators must supply persistent database, visibility store, workers, upgrades, HA and monitoring.
+- **AWS Step Functions** — Managed state-machine orchestration with Standard and Express workflow classes. Paid usage model (state transitions or request/duration depending on workflow type); AWS free allowances are eligibility/offer-specific. It is a commercial candidate, not a permanent-free fallback. Standard and Express differ in execution duration, history and delivery semantics; validate workflow class against audit/history requirements.
+
+### Scheduled jobs and cron-style providers
+
+- **Cloudflare Cron Triggers** — Scheduler for Workers. Free Workers invocations are subject to the shared 100,000 requests/day allowance and cron invocation wall time up to 15 minutes. Schedules trigger an event; they are not a durable queue or workflow engine. If a job must survive a long process, use a durable queue/workflow or persist a run record and make the handler resumable.
+- **Upstash QStash schedules** — Free plan includes up to 10 active schedules, and scheduled triggers count as messages/delivery attempts. Free schedule quota and daily message quota are separate constraints; retries and repeated schedules consume message allowance.
+- **Upstash Workflow schedules** — Free plan includes up to 1,000 active schedules and 1,000 steps/day; schedule triggers still produce workflow work and do not remove step limits.
+- **Trigger.dev schedules** — Free plan includes 10 schedules and $5 monthly compute credits; schedule count does not represent unlimited free execution.
+- **Inngest cron/event triggers** — Scheduling consumes function executions and concurrency/queue capacity under the selected plan. Evaluate executions/month and event ingestion, not only the number of cron expressions.
+- **Self-managed cron** — Linux cron/systemd timers and application scheduler libraries have no SaaS quota, but a single host scheduler is not HA. Add persistent run state, distributed locking/leases, missed-run recovery, timezone/DST policy, jitter, overlap prevention and alerting. Never assume an ephemeral web instance will remain alive to execute a schedule.
+
+### Event streaming and durable log candidates
+
+- **Apache Kafka** — Apache 2.0 licensed distributed event streaming platform. Topics, partitions, consumer groups, offsets and retention provide replayable ordered logs within a partition. Requires broker storage, replication, controller quorum, capacity planning, monitoring, upgrades and operational expertise. Kafka is not a simple task queue replacement: consumer lag, partition ordering, retention and replay semantics need explicit design.
+- **Redpanda Community Edition** — Current Community Edition is free for internal business use, including production, up to 50 aggregate cores across all clusters/environments/regions in the legal entity. It is governed by Redpanda Community Edition License, not OSI-approved open source; it prohibits offering Redpanda as a competing commercial streaming/queuing service and has no support/SLA. Enterprise features and >50 cores require paid subscription or trial. Do not confuse historical BSL documentation with the current license terms.
+- **Confluent Cloud** — Managed Kafka service. New signup credits are time-limited and should be treated as trial/introductory credits, not permanent free. Apache Kafka remains Apache 2.0, but some Confluent Platform components use the source-available Confluent Community License and enterprise terms. Review each component's license before embedding it in a commercial SaaS.
+- **NATS JetStream** — Lightweight alternative for persistent streams and messaging where its retention, consumer and replication model fits. Apache 2.0 server; self-managed infrastructure and HA operations still required.
+- **Amazon Kinesis Data Streams** — Managed event-stream service with shard-based capacity and retention/pricing. Treat as paid commercial infrastructure; AWS free-tier availability is offer-dependent and does not establish a permanent free event-stream service.
+- **Redpanda Cloud / managed Kafka providers** — Managed operations reduce broker administration but are paid or credit/trial-based. Free trial capacity must not be recorded as permanent-free fallback.
+
+### Delivery guarantees, retries and failure controls
+
+- **At-least-once is the safe default assumption.** A worker may complete a side effect and crash before acknowledging the message, causing redelivery. Every job handler must be idempotent, use a stable job/event ID, and protect side effects with unique constraints or idempotency keys.
+- **Exactly-once claims are bounded.** Broker-level deduplication or transactional processing does not automatically make external HTTP calls, email sends, payment actions or database writes exactly once. Define the transactional boundary and reconcile external side effects.
+- **Visibility timeout / acknowledgement:** queue visibility or lease duration must exceed normal processing duration or be renewed. Acknowledgement happens only after durable side effects; poison messages move to DLQ after bounded retries.
+- **Retry policy:** exponential backoff with jitter, max attempts, retryable/non-retryable classification, circuit breaking and a DLQ replay procedure. Do not create infinite retry storms.
+- **Ordering:** Standard queues and parallel consumers may reorder work. FIFO/partition ordering reduces parallelism and requires partition/group-key design. Ordering is usually scoped to a group/partition, not global.
+- **Backpressure:** define max concurrency, batch size, queue depth alerts, producer throttling and downstream DB/API budgets. Queue throughput is not the same as completed business transactions per second.
+- **Durability:** verify message persistence, replication factor, acknowledgement mode, retention, backup/export and restore. In-memory queues alone are not durable job ledgers.
+- **Scheduling correctness:** define timezone, DST behavior, duplicate/missed run handling, overlap prevention, late execution tolerance and recovery after scheduler outage.
+- **Observability:** measure queue age, oldest message, enqueue/dequeue rates, retry/DLQ count, worker saturation, processing duration p50/p95/p99, execution failures, schedule lag and event consumer lag. Keep correlation IDs across event, job, workflow and user request.
+
+### D36 fallback, commercial-use and 1M-user assessment
+
+- **Managed queue candidates:** Cloudflare Queues and Upstash QStash offer permanent-free entry tiers with published daily limits; AWS SQS and Google Pub/Sub are mature paid candidates with account/offer-specific no-cost allowances. No two free managed queues here are qualified as independent production fallbacks for sustained 1M-user load. A provider fallback also requires compatible message formats, replay state, DLQ handling, idempotency and tested failover—not simply a second account.
+- **Workflow candidates:** Inngest and Trigger.dev provide no-card free entry tiers with low concurrency/credits; Upstash Workflow and Cloudflare Workflows have daily step/state limits. Temporal Cloud credits are time-limited. Self-hosted Temporal and Trigger.dev are software choices but not zero-cost hosted operations.
+- **Streaming candidates:** Apache Kafka and NATS JetStream are Apache-licensed software; Redpanda Community Edition has a 50-core cap and use restrictions. Managed Confluent/AWS services are commercial candidates. Software license-free does not mean free compute, durable disks, network, backups or 24/7 operations.
+- **1M-user workload model:** users are not queue messages. Model events/user/day, jobs/user/day, steps/job, fan-out endpoints, retries, average/p95 payload bytes, peak enqueue rate, worker service time, concurrency, max backlog, retention, DLQ volume, schedule count, stream partition count, retention GB/day and consumer groups. A single user action can create multiple jobs, steps and events.
+- **Capacity conclusion:** free allowances are suitable for prototypes, low-volume auxiliary tasks and bounded experiments. They are not evidence that a 1M-user production system can operate free. Qualification requires burst and sustained load tests, queue backlog drain tests, provider outage/failover drills, DLQ replay, duplicate delivery tests, schedule recovery tests, regional latency measurements and a paid-cost model. 1M-user readiness remains **UNVERIFIED**.
+
+**D36 primary references**
+- Cloudflare Queues pricing: https://developers.cloudflare.com/queues/platform/pricing/
+- Cloudflare Queues limits: https://developers.cloudflare.com/queues/platform/limits/
+- Cloudflare Workflows pricing: https://developers.cloudflare.com/workflows/reference/pricing/
+- Cloudflare Cron Triggers: https://developers.cloudflare.com/workers/configuration/cron-triggers/
+- Upstash QStash pricing: https://upstash.com/pricing/qstash
+- Upstash Workflow pricing: https://upstash.com/pricing/workflow
+- Upstash Workflow semantics: https://upstash.com/workflow
+- Inngest pricing: https://www.inngest.com/pricing
+- Inngest durable execution limits: https://www.inngest.com/docs/durable-execution/limits
+- Trigger.dev pricing: https://trigger.dev/pricing/
+- Temporal Cloud pricing: https://temporal.io/pricing
+- Temporal open-source server: https://github.com/temporalio/temporal
+- Amazon SQS pricing: https://aws.amazon.com/sqs/pricing/
+- Google Cloud Pub/Sub pricing: https://cloud.google.com/pubsub/pricing
+- RabbitMQ license: https://github.com/rabbitmq/rabbitmq-server/blob/main/LICENSE
+- NATS server dependencies/licenses: https://github.com/nats-io/nats-server/blob/main/DEPENDENCIES.md
+- Apache Kafka license: https://github.com/apache/kafka/blob/trunk/LICENSE
+- Redpanda Community Edition license and limits: https://docs.redpanda.com/streaming/current/get-started/licensing/overview/
+- Redpanda Community Edition license terms: https://docs.redpanda.com/streaming/current/get-started/licensing/redpanda-community-edition-license/
+- Confluent Community License FAQ: https://www.confluent.io/confluent-community-license-faq/
+- Amazon Kinesis Data Streams pricing: https://aws.amazon.com/kinesis/data-streams/pricing/
+
+**D36 status: RESEARCHED AND DOCUMENTED. No application code, accounts, credentials, billing, staging or production resources changed.**
