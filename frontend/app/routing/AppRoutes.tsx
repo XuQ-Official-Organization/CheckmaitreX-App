@@ -5,6 +5,7 @@ import AppLayout from '../layouts/AppLayout'
 // Route-level lazy imports keep the initial mobile shell smaller.
 const MaitronXPage = lazy(() => import('../../shared/features/assistant/frontend/pages/MaitronXPage'))
 const HomePage = lazy(() => import('../../home/frontend/pages/HomePage'))
+const GlobalChatPage = lazy(() => import('../../home/frontend/pages/GlobalChatPage'))
 
 const PlayPage = lazy(() => import('../../play/frontend/pages/PlayPage'))
 const PlayDestinationPage = lazy(() => import('../../play/frontend/pages/PlayDestinationPage'))
@@ -32,6 +33,7 @@ const LiquidGlassLabPage = lazy(() => import('../../play/frontend/pages/LiquidGl
 const PuzzlesPage = lazy(() => import('../../puzzles/frontend/pages/PuzzlesPage'))
 const PuzzleDestinationPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleDestinationPage'))
 const PlayPuzzlesPage = lazy(() => import('../../puzzles/frontend/pages/PlayPuzzlesPage'))
+const DailyPuzzlePage = lazy(() => import('../../puzzles/frontend/pages/DailyPuzzlePage'))
 const PuzzleLevelPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleLevelPage'))
 const PuzzleThemesPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemesPage'))
 const PuzzleThemeCategoryPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeCategoryPage'))
@@ -53,6 +55,19 @@ const MorePage = lazy(() => import('../../more/frontend/pages/MorePage'))
 const SettingsPage = lazy(() => import('../../more/frontend/pages/SettingsPage'))
 const AccountSettingsPage = lazy(() => import('../../more/frontend/pages/AccountSettingsPage'))
 const LegalCenterPage = lazy(() => import('../../more/frontend/pages/LegalCenterPage'))
+const MessagesPage = lazy(() => import('../../more/frontend/pages/MessagesPage'))
+const ForumsPage = lazy(() => import('../../more/frontend/pages/ForumsPage'))
+const ClubsPage = lazy(() => import('../../more/frontend/pages/ClubsPage'))
+const ArticlesPage = lazy(() => import('../../more/frontend/pages/ArticlesPage'))
+const NewsPage = lazy(() => import('../../more/frontend/pages/NewsPage'))
+const HelpCenterPage = lazy(() => import('../../more/frontend/pages/HelpCenterPage'))
+const SupportPage = lazy(() => import('../../more/frontend/pages/SupportPage'))
+const ExplorerPage = lazy(() => import('../../more/frontend/pages/ExplorerPage'))
+const PracticePage = lazy(() => import('../../more/frontend/pages/PracticePage'))
+const InsightsPage = lazy(() => import('../../more/frontend/pages/InsightsPage'))
+const VisionPage = lazy(() => import('../../more/frontend/pages/VisionPage'))
+const SoloChessPage = lazy(() => import('../../more/frontend/pages/SoloChessPage'))
+const EventsPage = lazy(() => import('../../more/frontend/pages/EventsPage'))
 
 const ProfileModule = () => import('../../shared/features/profile/frontend/pages/ProfilePage')
 const ProfilePage = lazy(() => ProfileModule().then((module) => ({ default: module.default })))
@@ -166,6 +181,11 @@ function AppRoutes() {
             path="maitronx"
            element={<MaitronXPage />}
         />
+
+        <Route
+          path="global-chat"
+          element={<GlobalChatPage />}
+        />
         {/* PLAY */}
 
         <Route
@@ -274,6 +294,11 @@ function AppRoutes() {
         />
 
         <Route
+          path="puzzles/daily"
+          element={<DailyPuzzlePage />}
+        />
+
+        <Route
             path="puzzles/dashboard"
            element={<PuzzleDashboardPage />}
          />
@@ -370,6 +395,20 @@ function AppRoutes() {
   path="more"
   element={<MorePage />}
 />
+
+<Route path="explorer" element={<ExplorerPage />} />
+<Route path="practice" element={<PracticePage />} />
+<Route path="insights" element={<InsightsPage />} />
+<Route path="vision" element={<VisionPage />} />
+<Route path="solo-chess" element={<SoloChessPage />} />
+<Route path="events" element={<EventsPage />} />
+<Route path="messages" element={<MessagesPage />} />
+<Route path="forums" element={<ForumsPage />} />
+<Route path="clubs" element={<ClubsPage />} />
+<Route path="articles" element={<ArticlesPage />} />
+<Route path="news" element={<NewsPage />} />
+<Route path="help" element={<HelpCenterPage />} />
+<Route path="support" element={<SupportPage />} />
 
 <Route
   path="settings"
