@@ -1738,3 +1738,109 @@ Direct answer: the current all-free provider shortlist is suitable for developme
 Product strategy: keep the architecture scalable and provider-portable. Use free tiers while measured demand fits. At each growth gate, present actual usage, quota headroom, performance evidence and lowest-cost options for owner decision. Never silently switch to paid plans or imply that one million registered users equals one million concurrent users.
 
 Honest status: no one-million-user load test has been run. No provider has been approved as capable of serving one million active or concurrent users on a permanent $0 tier. Capacity remains **NOT PROVEN — NOT RELEASE READY FOR 1M SCALE**. No accounts were created, no providers connected, no billing enabled, no secrets changed, no staging writes and no production changes were made.
+
+---
+## Addendum D16 — Messaging, push, realtime and job-provider catalog (provider research only)
+**Audit date:** 30 December 2026  
+**Scope boundary:** Provider discovery and free-plan qualification only. This addendum does not define CheckmaîtréX application architecture, schemas, integration design or implementation tasks.
+
+### D16.1 Realtime messaging providers
+
+| Provider | Published free tier | No-card / duration | One-million-user relevance | Classification |
+|---|---|---|---|---|
+| Ably | 500 MAU/month; 6M messages/month; 500 concurrent connections; 500 concurrent channels | No card; no time limit | 500 MAU is far below 1M MAU; concurrency capped at 500 | Permanent free; prototype/low-volume only |
+| PubNub | 200 MAU or 1M transactions/month (whichever comes first); 1 GB storage with 7-day retention | No card; $0 forever | 200 MAU ceiling makes it unsuitable for 1M MAU | Permanent free; prototype only |
+| Pusher Channels | 200K messages/day; 100 concurrent connections | Free Sandbox; card and duration details not clearly stated on the pricing page reviewed | 100 concurrent connections is far below large-community realtime demand | Free Sandbox candidate; eligibility details unverified |
+| Firebase Cloud Messaging | Firebase lists FCM among no-cost products even for production apps with several million users | Spark can start without payment information | This is push delivery, not a general-purpose realtime chat/pub-sub service; project quotas and throttling still apply | Strong push candidate, not a realtime chat replacement |
+
+Official sources:
+- Ably pricing and Free limits: https://ably.com/pricing and https://ably.com/docs/platform/pricing/free
+- PubNub pricing: https://www.pubnub.com/pricing/
+- Pusher Channels pricing: https://pusher.com/channels/pricing/
+- Firebase no-cost products: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+
+**Finding:** Ably, PubNub and Pusher each have small free limits, particularly MAU/concurrency. Their existence does not create a free million-user realtime tier. FCM's no-cost status is materially different but it is a push transport product, not a bidirectional realtime application messaging service.
+
+### D16.2 Push notification providers
+
+| Provider | Published free tier / evidence | No-card / duration | 1M users | Classification |
+|---|---|---|---|---|
+| Firebase Cloud Messaging (FCM) | Listed as a no-cost Firebase product, including production apps with several million users; HTTP v1 default quota is 600,000 downstream messages/minute/project | Firebase Spark does not require payment information for most no-cost products | Most promising no-cost push transport candidate; quota throttling and client platform delivery conditions still apply | Preferred research candidate |
+| OneSignal | Free plan exists for basic messaging needs; pricing page shows mobile/web push channels, but current free subscriber cap and exact eligibility were not established in this audit | Not fully verified from the current pricing page | Cannot claim 1M subscriber coverage without exact plan limit confirmation | Conditional / unverified |
+| Brevo Web Push | Free plan does not include web push; web push appears in paid Starter plan, with unlimited total subscribers and 1,000 targeted subscribers per campaign send | Free plan is permanent and no-card, but web push is not included | Not a free push fallback | Exclude from free push fallback count |
+| AWS SNS mobile push | AWS pricing/eligibility not verified in this pass; AWS account billing requirements and free usage conditions need confirmation | Unverified | Do not count as free or 1M-capable | Research candidate only |
+
+Official sources:
+- FCM quotas: https://firebase.google.com/docs/cloud-messaging/throttling-and-quotas
+- FCM product: https://firebase.google.com/docs/cloud-messaging
+- Firebase free products: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+- OneSignal pricing: https://onesignal.com/pricing/
+- Brevo free-plan feature comparison: https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans
+
+**Finding:** FCM is the strongest current permanent no-cost push candidate for very large user bases. OneSignal remains a possible alternative but must not be counted until its exact free subscriber allowance and no-card terms are verified. Brevo's free plan should not be presented as a free web-push provider.
+
+### D16.3 Background jobs, queues and scheduled delivery providers
+
+| Provider | Published free tier | No-card / duration | 1M-user relevance | Classification |
+|---|---|---|---|---|
+| Cloudflare Queues | 10,000 operations/day; 24-hour retention; a typical consumed message uses write, read and delete operations | Workers Free; no automatic paid overage implied by Free quota | Roughly only a few thousand fully processed messages/day in a simple one-write/one-read/one-delete flow | Permanent free; low-volume only |
+| Upstash QStash | 1,000 messages/day; free delay up to 7 days; retries count as deliveries/messages | Free entry is advertised; card requirement/duration to be confirmed before qualification | Far below high-volume fan-out for 1M active users | Free candidate; low-volume only |
+| Inngest Cloud | 50,000 executions/month; 500K events ingested/month; 5 concurrent steps; 3 workers; 100K queue depth | $0/month; no card required | A high-volume product can exceed executions/events rapidly; concurrency of 5 is restrictive | Permanent free; development/low-volume only |
+| Trigger.dev Cloud | $5/month free credits; 20 concurrent runs; unlimited tasks; 10 schedules; 1-day logs; 10 realtime connections | Free tier displayed; whether credit is recurring and no-card status must be verified before counting as permanent free | Credit-limited compute and 20 concurrent runs are not a million-user job guarantee | Conditional free credit; do not count as permanent free until verified |
+| GitHub Actions scheduled workflows | Included minutes depend on repository visibility and account plan; public repository standard hosted runners may be free | Depends on GitHub plan and workflow configuration | Not a general application job queue; schedule frequency, workflow concurrency and runner limits make it unsuitable as a high-volume user-job provider | CI automation only; exclude from app queue fallback count |
+
+Official sources:
+- Cloudflare Queues: https://developers.cloudflare.com/queues/platform/pricing/
+- Upstash QStash: https://upstash.com/qstash
+- Inngest pricing: https://www.inngest.com/pricing
+- Trigger.dev pricing: https://trigger.dev/pricing/
+- GitHub Actions billing: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+**Finding:** None of these free queue/job tiers should be represented as capable of processing million-user workloads without measured event volume. Trigger.dev's free credit must not be mistaken for an unlimited or necessarily permanent free allowance. GitHub Actions is not a substitute for an application queue.
+
+### D16.4 Transactional email provider comparison (capacity correction)
+
+| Provider | Published free allowance | No-card / duration evidence | 1M-user suitability |
+|---|---|---|---|
+| Brevo | 300 emails/day; up to 100,000 contacts stored | $0 forever, no card, no time limit | Storage of 100K contacts does not mean sending to 1M users; 300/day is the controlling send limit |
+| Resend | 3,000 emails/month; 100/day | Free plan; confirm signup requirements on account | Not suitable for high-volume account lifecycle messaging |
+| SMTP2GO | 1,000 emails/month; 200/day | No card and never expires stated by provider | Not suitable for mass email |
+| Mailjet | Candidate previously identified with a free send allowance; current official limits and signup terms not revalidated in this pass | Unverified | Do not count as qualified fallback until official plan recheck |
+
+Sources:
+- Brevo free limits: https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans
+- Resend: https://resend.com/pricing
+- SMTP2GO provider-published plan details: https://www.smtp2go.com/pricing/
+
+**Finding:** Contact-list size is not a sending quota. A provider storing 100K contacts does not mean it can send to 100K recipients per day. At 1M registered users, even account verification, recovery and security alerts can exceed free email quotas during onboarding bursts.
+
+### D16.5 Provider fallback matrix and qualification status
+
+| Category | Primary candidate | Fallback candidate 1 | Fallback candidate 2 | Two qualified free production fallbacks? |
+|---|---|---|---|---|
+| Realtime pub/sub | Ably | PubNub | Pusher Channels | No; Ably/PubNub MAU caps are tiny, Pusher concurrency is 100 and eligibility details need confirmation |
+| Push notifications | Firebase Cloud Messaging | OneSignal Free | AWS SNS mobile push | No; OneSignal free cap and AWS eligibility not verified |
+| Background queue | Cloudflare Queues | Upstash QStash | Inngest Cloud | No; free operation/execution quotas are low |
+| Durable jobs/workflows | Inngest Cloud | Trigger.dev Cloud | QStash | No; Trigger free credit status and all scale limits require verification |
+| Transactional email | Brevo | Resend | SMTP2GO | No; daily/monthly quotas are too small for 1M-scale messaging |
+
+### D16.6 One-million-user capacity verdict for this provider group
+
+- **Realtime:** No named permanent-free realtime provider in this pass has a free tier suitable for 1M MAU or high concurrent chess/chat sessions. Ably's 500 MAU/500 concurrent connections and PubNub's 200 MAU free limits are explicit blockers; Pusher's free 100 concurrent connections is also too small.
+- **Push:** FCM is the strongest no-cost provider candidate, with a published default HTTP v1 quota of 600K downstream messages/minute/project. Quota can return HTTP 429 during spikes and is subject to change. This is not a guarantee of delivery to one million devices at once; rate shaping, token health and platform delivery behavior remain relevant.
+- **Jobs:** Cloudflare Queues, QStash and Inngest have explicit free limits far below high-volume 1M-user fan-out. They are useful free candidates for early-stage workloads, not a scale guarantee.
+- **Email:** Current free send limits from Brevo, Resend and SMTP2GO are too low for broad 1M-user transactional email.
+- **No provider in this group is marked production-qualified for 1M active users on a permanent $0 plan.**
+
+### D16.7 Remaining provider research tasks (provider-only)
+
+- [ ] Verify OneSignal's exact current free push subscriber limit, supported channels, commercial-use terms and no-card requirement from official docs.
+- [ ] Verify AWS SNS mobile push pricing, account payment requirement and any permanent free allowance; do not assume the AWS Free Tier is permanent.
+- [ ] Verify Mailjet current official free plan limits and card requirement.
+- [ ] Verify Trigger.dev free-credit recurrence, card requirement and account suspension behavior at credit exhaustion.
+- [ ] Recheck Ably, PubNub and Pusher plan terms and quotas immediately before any future provider selection.
+- [ ] Identify at least two additional realtime providers with permanent no-card free tiers and meaningful MAU/concurrency limits; if none exist, record the market gap rather than padding the list with paid/trial products.
+- [ ] Identify push providers that can independently support large subscriber bases without converting to a paid tier; distinguish transport services from marketing campaign platforms.
+- [ ] For each provider, keep separate figures for MAU, registered contacts, devices/tokens, concurrent connections, messages/day, operations/day, retention and data egress.
+
+**Honest status:** D16 is a provider catalog and public-plan comparison only. It does not select or integrate a provider. The two-fallback naming requirement is met at candidate level for each category, but two qualified permanent-free production fallbacks are not proven. No application architecture or schema was changed; no accounts were created, providers connected, billing enabled, secrets changed, staging writes or production changes were made.
