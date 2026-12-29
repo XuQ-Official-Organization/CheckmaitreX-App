@@ -2712,3 +2712,74 @@ Sources: https://www.cloudflare.com/plans/developer-platform-pricing/ ; https://
 - No provider accounts were created, credentials added, paid billing enabled, or staging/production resources modified.
 
 **D28 status: UPTIME AND OBSERVABILITY FREE TIERS DOCUMENTED — COMMERCIAL ELIGIBILITY DISTINGUISHED FROM PERSONAL-USE TIERS — CLOUDFLARE WORKERS AND VERCEL/RENDER RESTRICTIONS RECORDED — 1M-USER CAPACITY AND TWO QUALIFIED PERMANENT-FREE COMMERCIAL FALLBACKS PER SUBCATEGORY NOT PROVEN.**
+
+
+## D29 — Source-code security, dependency scanning, secrets detection, SBOM, and vulnerability intelligence
+
+Research date: 2026-12-30. Providers/tools-only research. This addendum distinguishes free open-source software and public-repository benefits from hosted commercial services. No repository settings, security features, credentials, workflows, or integrations were changed.
+
+### Static application security testing (SAST)
+
+| Provider/tool | Free allowance / licensing | Commercial and operational qualification | Fallback assessment |
+|---|---|---|---|
+| Semgrep Community Edition | Open-source engine under LGPL-2.1; local/CI scanning and community rules. | CE has narrower analysis than the hosted platform. Semgrep Free Edition separately advertises up to 10 repositories and 10 contributors; paid tiers apply beyond/for additional platform features. Review rule licenses individually. | Good no-license-fee local scanner; hosted free plan is capped and not a second unlimited service. |
+| GitHub CodeQL / code scanning | GitHub documents code scanning as free for public repositories. | Private/internal repositories require eligible paid GitHub Code Security licensing for the advanced features. Public-repository free eligibility must not be generalized to private repos. | Strong candidate when repository visibility and current plan qualify; otherwise licensing gap. |
+| Trivy | Apache-2.0 open-source scanner for vulnerabilities and misconfigurations across repositories, artifacts, images, and Kubernetes. | Scanner is software, not a hosted scanning service. Execution requires CI/compute and vulnerability database updates. | Strong self-run complementary scanner; not an independent hosted fallback. |
+
+Sources: https://semgrep.dev/pricing/ ; https://docs.semgrep.dev/semgrep-pro-vs-oss ; https://docs.semgrep.dev/licensing ; https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security ; https://trivy.dev/
+
+### Software composition analysis (SCA) and dependency vulnerability scanning
+
+| Provider/tool | Free allowance / licensing | Commercial and operational qualification | Fallback assessment |
+|---|---|---|---|
+| OSV-Scanner / OSV.dev | OSV-Scanner is Apache-2.0; OSV.dev publishes an open vulnerability database and API. | Scanner/API are not a managed remediation or SLA service. Package names, versions, ecosystems, and hashes may be queried; offline database mode is available. | Strong free scanner/database candidate; availability and freshness still need monitoring. |
+| Trivy | Apache-2.0; scans dependencies, OS packages, containers, and other artifacts. | Local/CI execution and database refresh are operator responsibilities. | Strong complementary scanner; same underlying ecosystem data may overlap with OSV. |
+| GitHub Dependabot alerts/updates | Dependency graph and Dependabot alerts/security updates are included on GitHub plans; some Advanced Security capabilities are separately licensed. | Exact private-repository feature eligibility depends on current GitHub plan and repository visibility. Do not assume all premium dependency review/auto-triage is free. | Useful native baseline; not a fully independent vulnerability database. |
+| Semgrep Supply Chain | Semgrep Free Edition advertises Supply Chain at $0 with limits of 10 repositories and 10 contributors. | Larger usage and additional capabilities require paid plans; hosted platform is a distinct service from open-source Semgrep CE. | Limited hosted free candidate, not qualified for unrestricted organization-wide production coverage. |
+
+Sources: https://github.com/google/osv-scanner ; https://google.github.io/osv.dev/faq/ ; https://trivy.dev/ ; https://github.com/security/plans ; https://semgrep.dev/pricing/
+
+### Secrets detection and repository leak prevention
+
+| Provider/tool | Free allowance / licensing | Commercial and operational qualification | Fallback assessment |
+|---|---|---|---|
+| GitHub secret scanning | Automatically available free for public repositories; user secret-scanning alerts can be enabled for public repositories. | Organization-owned private/internal repositories require GitHub Secret Protection on eligible Team/Enterprise plans for full secret scanning. Push protection and advanced controls have plan/feature qualifications. | Strong native option for eligible public repositories; not a guaranteed free private-org solution. |
+| Gitleaks | Open-source secret scanner for Git repositories, files, and directories. Official Gitleaks Action says personal-account repositories need no license key; organization repositories require a free organization license request. | Organization license is free but requires request/approval. Current project notice says Gitleaks is feature-complete and future releases are security patches only, with development focus moving to Betterleaks. | Good free scanner subject to organization-license process and maintenance roadmap; do not rely on it as the only control. |
+| TruffleHog | Open-source secret-scanning tool is a candidate for local/CI use; product and hosted platform features must be distinguished. | This addendum does not qualify any hosted TruffleHog service or commercial entitlement as permanent-free. Verify exact license and current feature terms before adoption. | Candidate for further review only; not counted as a qualified hosted fallback. |
+
+Sources: https://docs.github.com/en/code-security/how-tos/secure-your-secrets/detect-secret-leaks/enable-secret-scanning ; https://github.com/security/plans ; https://gitleaks.io/ ; https://github.com/gitleaks/gitleaks
+
+### SBOM generation, container/image scanning, and supply-chain inventory
+
+| Provider/tool | Free allowance / licensing | Commercial and operational qualification | Fallback assessment |
+|---|---|---|---|
+| Syft | Open-source SBOM generation tool; supports common package ecosystems and container images. | Local/CI software, not hosted inventory or continuous monitoring. Review current repository license and release integrity when adopting. | Candidate for no-license-fee SBOM generation; not a managed service. |
+| Grype | Open-source vulnerability scanner for container images and filesystems; can consume SBOMs. | Local/CI execution; database freshness and scan scheduling remain operator responsibilities. | Complementary scanner; overlaps with Trivy and OSV data. |
+| Trivy | Generates/scans SBOMs and scans images, filesystems, and repositories under Apache-2.0. | One tool can cover multiple stages, but a single scanner is not independent verification. | Broad free scanner candidate; pair with a second tool and review discrepancies. |
+| OWASP Dependency-Track | Open-source component-analysis platform for consuming SBOMs and tracking component risk. | Self-hosting requires compute, database, upgrades, backups, and operations; no free hosted production capacity is established here. | Software-license-free option, but infrastructure is not free. |
+
+### Vulnerability intelligence and advisory databases
+
+| Provider | Free access / data | Commercial and operational qualification | Fallback assessment |
+|---|---|---|---|
+| OSV.dev | Open vulnerability database/API with downloadable database; OSV format supports machine-readable affected-version ranges. | API/data service is open; consumers must manage rate, freshness, and offline synchronization. | Primary open data candidate for open-source package ecosystems. |
+| NIST National Vulnerability Database (NVD) | Public CVE vulnerability database and API; API key affects rate limits. | API availability and rate limits can change; use incremental synchronization and respect current NVD API guidance. | Independent government vulnerability-data source; complementary rather than complete replacement for OSV. |
+| GitHub Advisory Database | Publicly accessible security advisories and dependency alert ecosystem. | GitHub-native integrations/features have repository-plan restrictions; database access does not make all Advanced Security features free. | Useful additional advisory source; not a substitute for independent scanning. |
+
+Sources: https://google.github.io/osv.dev/faq/ ; https://www.nist.gov/itl/nvd ; https://docs.github.com/en/code-security/getting-started/github-security-features ; https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security
+
+### D29 capacity, redundancy, and release assessment
+
+- These are primarily developer/CI security tools, not user-facing runtime providers. Their capacity is measured in repositories, commits, dependency manifests, images, scan frequency, CI minutes, and advisory-feed freshness—not registered app users or MAU.
+- Open-source tools such as Trivy, OSV-Scanner, Semgrep CE, Syft, and Grype have no per-scan hosted-service quota when run locally, but they still consume compute, CI minutes, storage, and maintenance effort. “Free software” does not mean zero operational cost.
+- GitHub's public-repository free security features do not automatically apply to private/internal organization repositories. Confirm repository visibility and plan eligibility before relying on them.
+- Semgrep Free Edition is capped at 10 repositories and 10 contributors. Do not interpret it as unlimited free organization-wide coverage.
+- Gitleaks organization use requires a free organization license request; its project also states that it is feature-complete and future releases are security patches only.
+- OSV.dev, NVD, and GitHub Advisory Database overlap but are not identical datasets. Build a multi-source advisory process with deduplication, source attribution, affected-version validation, and update monitoring; do not assume two feeds are fully independent.
+- A scanner result is not proof of security. Required controls include lockfile coverage, transitive dependency resolution, pinned action versions, protected CI permissions, SBOM retention, secret rotation/revocation, false-positive triage, and documented remediation SLAs.
+- No scan was run against the repository in this addendum; no vulnerabilities were asserted as present or absent. No SBOM was generated, no GitHub security setting or workflow was enabled, and no CI minutes were consumed.
+- No API keys, provider accounts, paid plans, or staging/production resources were created or changed.
+- No 1M-user capacity benchmark applies to these tools; no repository-scale benchmark or end-to-end security pipeline validation was performed.
+
+**D29 status: DEVELOPER SECURITY PROVIDERS AND OPEN-SOURCE TOOLS DOCUMENTED — PUBLIC VS PRIVATE REPOSITORY ENTITLEMENTS DISTINGUISHED — FREE SOFTWARE SEPARATED FROM FREE HOSTED SERVICES — SECURITY SCANNING, REPOSITORY-SCALE CAPACITY, AND TWO QUALIFIED HOSTED FALLBACKS PER SUBCATEGORY NOT PROVEN.**
+
