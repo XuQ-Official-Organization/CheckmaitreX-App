@@ -4338,3 +4338,182 @@ Illustrative video delivery:
 - OBS Studio: https://obsproject.com/
 
 **D42 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, credentials, billing, external execution, staging, production resources or deployment changed.**
+
+
+## D43 — SMS, OTP, phone verification, sender IDs and automated voice-call providers
+
+**Scope:** provider research only. This addendum evaluates SMS transport, managed OTP verification, sender-ID compliance, voice-call fallback and phone verification. It does not authorize account creation, provider onboarding, paid usage or integration.
+
+### 1. Core distinctions
+
+- **SMS gateway:** submits messages to carrier routes and returns delivery receipts. It does not necessarily generate or validate OTPs.
+- **Managed Verify API:** generates or validates codes, applies attempt limits and may orchestrate SMS/voice/WhatsApp fallback. It charges a verification fee plus channel delivery in many cases.
+- **Sender ID:** the brand/name shown to a recipient. Philippine A2P alphanumeric sender IDs require pre-registration on networks; generic OTP/INFO labels may be rejected.
+- **Phone number validation/intelligence:** checks format, carrier/type or reachability. It does not prove the person owns the number; ownership requires a challenge.
+- **Voice OTP:** automated call/text-to-speech fallback when SMS delivery fails or a user cannot receive SMS. PSTN call cost is usually materially higher than SMS.
+- **Delivery receipt:** a carrier/provider status is not proof that a user read or successfully received the OTP. Track submitted, accepted, delivered, expired and verified as separate states.
+
+### 2. Philippine domestic SMS gateway candidates
+
+**Semaphore (Philippines)**
+- Official site advertises outbound SMS at ₱0.56/text excluding VAT; FAQ lists ₱0.56 per credit inclusive of VAT for a standard 160-byte message. Long messages are segmented and consume multiple credits.
+- Its dedicated OTP endpoint routes through a dedicated OTP traffic route and costs 2 credits per 160-character SMS. At the FAQ's ₱0.56/credit figure, that is approximately ₱1.12 per OTP SMS before any other account-specific terms; verify current dashboard pricing and tax treatment before procurement.
+- FAQ says sender names are up to 11 alphanumeric characters, require approval (up to 5 business days), first sender name free and additional names charged. Its website lists Globe, Smart, Sun and DITO reach; confirm current carrier route coverage and delivery performance in an actual test.
+- **Assessment:** strongest local OTP/SMS candidate to evaluate first because it documents a dedicated OTP route and domestic carrier coverage. It is paid per credit, not a free production provider.
+- Official sources: https://www.semaphore.co/ ; https://api.semaphore.co/faq ; https://api.semaphore.co/docs
+
+**PhilSMS**
+- Official website advertises starting rates from ₱0.35/SMS with no minimum top-up, and states it uses official routes to Smart, DITO and Globe.
+- Website states the public pricing table is visible after account creation; SMS credits are valid for one year and validity refreshes with each top-up. Free trial is 5 SMS credits, which is trial credit, not a permanent-free tier.
+- Sender ID can be registered without charge according to the FAQ; registration may take 2–3 days for telco approval. The stated 11-character limit and registration rules remain subject to telco/provider approval.
+- Website says service currently supports Philippine numbers only. The exact API throughput, delivery SLA, peak capacity, route-specific carrier success rate and commercial-use contract should be obtained in writing.
+- **Assessment:** useful local cost-comparison and potential backup candidate. Five trial SMS are not a production fallback; verify its routes and independent carrier connectivity before counting it as a failover.
+- Official sources: https://www.philsms.com/ ; https://www.philsms.com/index.php
+
+**m360**
+- Published packages start at ₱299/month with up to ₱450 consumable credit and one Sender ID; Medium starts at ₱4,999/month with up to ₱7,500 credit and six Sender IDs; Enterprise starts at ₱50,000/month with up to ₱75,000 credit and 14 Sender IDs.
+- m360 provides SMS, WhatsApp, email and other messaging through a unified platform. API access requires an active account and approved App Key/App Secret. Only Sender IDs provisioned and approved by m360 are accepted; sandbox access is available on request.
+- Documentation supports delivery receipts via webhook/email/report and inbound messages through passthrough webhooks. Its STOP/ON opt-out flow and opt-out list must be respected.
+- **Assessment:** credible local commercial aggregator candidate and useful backup to evaluate. Published package credits are not free usage; confirm the effective per-SMS rate, network route diversity, SLA, OTP-specific route and burst throughput.
+- Official sources: https://www.m360.com.ph/pricing ; https://developers.m360.com.ph/faqs
+
+### 3. International SMS and managed verification providers
+
+**Twilio Programmable Messaging / Verify**
+- Twilio's Philippines SMS page (pricing marked current as of November 2026) lists outbound SMS at $0.241 per segment for mobile numbers and alphanumeric sender IDs; additional carrier fees may apply and international customers may pay higher prices. Messages are charged per segment, not per API request.
+- Twilio Verify lists $0.05 per successful verification plus channel delivery fees. Failed, expired or incomplete verification does not incur the $0.05 base verification fee, but underlying channel delivery attempts can still be billed.
+- Twilio states its trial starts without a credit card; trial credit is not a permanent-free production allowance. Sender ID registration documents for the Philippines include brand/company evidence and LOAs for Smart, Globe and DITO.
+- Programmable Voice Philippines page lists outbound local calls $0.2066/min and mobile calls $0.2938/min; browser/app SDK voice is $0.004/min. Local number rental and other call legs/features add cost.
+- **Assessment:** mature global option with detailed pricing and Verify workflow, but Philippine outbound SMS is expensive relative to local gateways. Use as a commercial benchmark or independent route candidate only after route/carrier tests.
+- Official sources: https://www.twilio.com/en-us/sms/pricing/ph ; https://www.twilio.com/en-us/verify/pricing ; https://www.twilio.com/en-us/guidelines/ph/sms ; https://help.twilio.com/articles/360046676193-Documents-Required-and-Instructions-to-Register-Your-Alphanumeric-Sender-ID-in-Philippines ; https://www.twilio.com/en-us/voice/pricing/ph
+
+**Vonage Messages / Verify / Voice**
+- Vonage Verify supports OTP generation, bring-your-own-code, sender-ID management, workflows and channel failover across SMS, voice, WhatsApp, email and other supported methods. Its Verify Conversion public page lists $0.06084 per successful verification plus messaging/voice rates; Verify Success is sales/volume-based.
+- Messages API charges by channel and delivered message; Vonage states platform fees are additional to carrier/provider fees. Native channel failover has no extra orchestration fee, but the channel messages themselves remain billable.
+- Philippine guidance (April 2026) requires preregistered alphanumeric sender IDs on all networks; generic IDs such as OTP, Info and Notify are not generally supported. Globe blocks A2P SMS from long codes/virtual numbers; use approved alphanumeric IDs. Smart blocks certain shortened URLs, including bit.ly, across Smart/Sun/DITO and some ported numbers.
+- Vonage Voice API is usage-based per second; public regional pages advertise free trial credit without a card, not a permanent-free service. Confirm Philippines-specific route rates in the dashboard/quote.
+- **Assessment:** useful managed verification/failover candidate; commercial pricing and PH sender onboarding apply. Do not assume Verify's global channel list means every channel is supported for every Philippine carrier.
+- Official sources: https://www.vonage.com.ph/communications-apis/verify/pricing/ ; https://www.vonage.com.ph/communications-apis/messages/pricing/ ; https://api.support.vonage.com/hc/en-us/articles/204017413-Philippines-SMS-Features-and-Restrictions ; https://www.vonage.com.ph/communications-apis/voice/
+
+**Telnyx Messaging / Verify**
+- Verify API supports SMS, voice, WhatsApp and flash-call workflows. Published base fee starts at $0.03 per successful verification plus the channel's own delivery charges.
+- Telnyx's general SMS pricing advertises a $0.004 per message-part starting rate in its displayed rate table, with carrier pass-through fees and destination-specific rates. That headline is not a verified Philippine delivered price; obtain the current PH route quote.
+- Philippine guidance requires pre-registered alphanumeric sender IDs and may require a Letter of Authorization for financial institutions. Generic sender IDs such as Verify, OTP and InfoSMS are not allowed; carriers may overwrite sender IDs even after registration.
+- **Assessment:** technically useful multichannel Verify candidate with spend/destination controls, but exact PH price, carrier routes and sender-ID acceptance must be confirmed. Do not use US headline rates as Philippine pricing.
+- Official sources: https://telnyx.com/pricing/verify-api ; https://telnyx.com/pricing/messaging ; https://support-v2.telnyx.com/en/articles/6531682-philippines-sms-guidelines
+
+**Sinch**
+- Philippines sending requirements state alphanumeric sender ID pre-registration is required; registration requires an indemnity form and may take up to one month for review plus 4–6 weeks for carrier registration.
+- Long numbers are inbound-only for the Philippines; outbound messaging from long numbers is not supported. Short codes are available only to local Philippine businesses and are not permitted for OTP, marketing or broadcast according to the published guide.
+- **Assessment:** enterprise route candidate, but long registration lead time and country-specific restrictions make it unsuitable as an instant failover. Obtain current PH rate card, SLA, OTP policy and exact carrier routing.
+- Official source: https://support.app.sinch.com/hc/en-us/articles/13995288504847-Philippines-Sending-requirements
+
+**Infobip**
+- Infobip's Philippines LOA guidance documents carrier-specific sender-ID requirements. Globe registration may require brand/business documentation, signed LOAs and partner/brand-owner authorization; LOA validity may be one year. DITO's requirements include message sample, entity name and traffic type.
+- **Assessment:** enterprise aggregator candidate for multi-carrier A2P and sender registration. Public evidence reviewed here does not establish a permanent-free tier or a universal Philippine OTP rate; obtain quote, route matrix, SLA and escalation terms.
+- Official source: https://www.infobip.com/docs/essentials/asia-registration/philippines-letter-of-authorization-loa-guidelines
+
+### 4. Philippine sender-ID and carrier compliance findings
+
+- Twilio's PH guideline states that from April 7, 2025, messages with unregistered sender IDs are blocked; a registered alphanumeric sender ID is required. Its brand registration checklist includes company registration evidence and network-specific LOAs.
+- Vonage's April 2026 country guide likewise says alphanumeric sender-ID preregistration is mandatory for all networks. It says generic OTP/INFO/Notify-style names are not supported in general and Globe blocks A2P SMS from long codes/virtual numbers.
+- Telnyx guidance says generic sender IDs such as Verify, OTP and InfoSMS are not allowed and sender IDs must be pre-registered.
+- Sinch states registration may take 4–6 weeks after review; do not leave registration until launch week.
+- Provider guides are operational requirements, not a substitute for legal advice or direct carrier confirmation. Do not claim one sender ID registration automatically covers every aggregator/network route.
+- Avoid shortened URLs in OTP messages; prefer a plain branded domain or no link. Use only the approved brand sender name, approved templates and opt-in traffic. Maintain STOP/opt-out controls for promotional traffic and separate transactional OTP consent/purpose.
+- No provider can promise all-network delivery in every situation; test Smart, Globe, DITO and ported-number cases, and retain a non-SMS alternative such as TOTP/passkeys/recovery codes.
+
+### 5. Voice-call OTP and non-SMS verification alternatives
+
+- **Twilio Voice:** PH outbound local PSTN calls listed at $0.2066/min and mobile calls $0.2938/min; browser/app SDK voice $0.004/min. Per-leg billing, number rental and call features may add costs.
+- **Vonage Voice:** per-second Voice API, with Philippines-specific rates requiring dashboard lookup or quote. Vonage Verify can orchestrate voice fallback but the channel is separately billable.
+- **Telnyx Verify:** voice-call verification starts at $0.03 per successful verification plus the applicable destination voice rate.
+- **Agora Voice:** RTC SDK provides 10,000 free participant minutes in its published free tier, then audio-only list price $0.99 per 1,000 participant minutes. This is in-app internet audio, not PSTN voice OTP to a mobile number.
+- **TOTP authenticator apps, passkeys/WebAuthn and recovery codes:** do not depend on SMS carrier delivery and should be evaluated as the primary or preferred step-up methods where product/security requirements allow. They still require secure enrollment, recovery and account-takeover protection.
+- **Assessment:** voice OTP is a fallback channel, not a free channel. Prefer passkeys/TOTP for routine MFA; use SMS/voice only where phone ownership or reachability is a real product requirement.
+
+### 6. Provider comparison and fallback qualification
+
+| Provider | Free offer | PH-specific evidence | Qualification |
+|---|---|---|---|
+| Semaphore | No permanent free production tier verified; API OTP is paid at 2 credits/160-char SMS | Advertises Globe/Smart/Sun/DITO routes; sender-name approval | Local primary candidate to test |
+| PhilSMS | 5 SMS trial credits only | Advertises official routes to Smart/DITO/Globe; PH numbers only | Local cost/fallback candidate; trial is not free tier |
+| m360 | No permanent free production tier verified; paid plans from ₱299/month | Approved SenderIDs, DLR webhooks, sandbox | Local enterprise/backup candidate |
+| Twilio | Trial/no-card signup; no permanent free SMS | PH rate published; carrier-specific sender registration | Global commercial candidate; high listed PH SMS cost |
+| Vonage | Trial credit/no card; no permanent free production quota verified | Detailed PH carrier restrictions and Verify workflow | Global commercial candidate |
+| Telnyx | Free signup; no PH permanent free allowance verified | PH sender registration and generic SID restrictions | Global commercial candidate; PH rate to quote |
+| Sinch | No permanent free PH SMS allowance verified | PH sender registration and route restrictions | Enterprise candidate; long onboarding |
+| Infobip | No permanent free PH production allowance verified | PH carrier LOA documentation | Enterprise aggregator candidate |
+
+**Fallback conclusion:** There are multiple local and international paid providers to evaluate, but there are **zero verified permanent-free, commercial production SMS/OTP providers** in this research. Do not count trial credits as a fallback. A meaningful SMS failover pair must use independent carrier routes/aggregators, support the approved brand sender ID, have separate credentials and spend limits, and be tested against the same Philippine carriers. A second brand/API account using the same underlying carrier route is not independent failover.
+
+### 7. 1M-user OTP capacity and cost model
+
+Model:
+- registered accounts, MAU/DAU and percentage requiring phone verification;
+- new registrations/day, login challenges/day, recovery attempts/day and MFA prompts/day;
+- OTP resend rate, delivery retries, SMS segments per message, fraud/bot traffic and country mix;
+- peak requests/second, provider throughput and carrier TPS limits;
+- per-carrier delivered/failed/filtered rates, time-to-delivery p50/p95/p99 and support escalation;
+- sender-ID registration scope, template approval, route diversity and fallback delay;
+- cost per submitted segment, successful verification, voice minute, carrier surcharge and fraud attempt.
+
+Illustrative arithmetic only:
+- 1,000,000 SMS segments at Semaphore's published ₱0.56/credit = ₱560,000 at one credit per segment.
+- Semaphore's OTP endpoint is 2 credits per 160-character SMS, so 1,000,000 such OTP messages would be approximately ₱1,120,000 using the same credit price, before any changes in tax/account pricing.
+- At PhilSMS's advertised starting ₱0.35/SMS, 1,000,000 one-segment messages would start at ₱350,000, but exact account pricing, segmentation and route fees must be verified.
+- Twilio's published $0.241 per outbound PH mobile SMS segment would imply $241,000 for one million segments before carrier fees and any Verify fee; this is a direct illustration of why country-specific rate cards matter.
+- These are not forecasts. Actual spend depends on how many users need OTP, how many retries occur, message segmentation, fraud and channel mix.
+
+A 1M registered-user service does not need to send 1M OTPs every day. Conversely, a credential-stuffing or SMS-pumping attack can create large bills without genuine users. Apply strict per-account, per-phone, per-IP, per-device and per-destination controls; cooldowns; velocity limits; CAPTCHA/Turnstile; anomaly detection; and global daily spend caps.
+
+### 8. Security, privacy and reliability acceptance requirements
+
+1. Generate cryptographically secure, short-lived OTPs; bind each code to a purpose, user, phone and challenge ID.
+2. Store only a salted/hashed OTP verifier where feasible; never log OTP plaintext or expose it in analytics.
+3. Enforce maximum attempts, expiry, resend cooldown, single-use invalidation and replay prevention.
+4. Apply account, device, IP, phone-number, ASN and destination velocity controls; detect SIM farms, number ranges and SMS pumping.
+5. Do not reveal whether a phone number is registered in account-recovery responses.
+6. Validate webhook signatures/authentication, timestamp/replay protection and idempotency; never trust a client-supplied delivery status.
+7. Keep provider API keys server-side, separate by environment, rotate credentials and limit provider-account permissions.
+8. Register the official brand sender ID before production and maintain current LOAs, company records, sample templates and approval evidence.
+9. Provide TOTP/passkey/recovery-code alternatives and a safe support path for users who change/lost phone numbers.
+10. Test delivery on Smart, Globe, DITO, ported numbers and major Philippine mobile/fixed networks; measure actual delivery latency and success rate.
+11. Test provider outage, carrier filtering, throttling, delayed delivery, duplicate callbacks, queue backlog and failover without sending duplicate valid OTPs.
+12. Set hard spending limits and alerts. Never allow automatic paid fallback or unlimited retries without explicit owner approval.
+
+### 9. D43 assessment
+
+- **Local first candidates:** Semaphore and PhilSMS for domestic OTP/SMS cost and carrier testing; m360 as a separate local aggregator candidate.
+- **Global managed verification candidates:** Twilio Verify, Vonage Verify and Telnyx Verify; Sinch and Infobip as enterprise alternatives.
+- **Voice fallback:** Twilio, Vonage and Telnyx PSTN voice are paid; Agora RTC is in-app audio, not a mobile PSTN OTP call.
+- **Compliance gate:** brand sender ID registration and carrier-specific LOAs are mandatory operational prerequisites. Plan several weeks for some providers.
+- **Free-tier status:** no permanent-free production SMS/OTP provider pair verified. Trials/credits are not fallback capacity.
+- **1M-user readiness:** NOT VERIFIED. Must prove TPS, carrier throughput, PH delivery latency, route independence, sender-ID approval and budget under normal and attack traffic.
+
+### 10. Official references
+
+- Semaphore SMS gateway: https://www.semaphore.co/
+- Semaphore FAQ and per-credit pricing: https://api.semaphore.co/faq
+- Semaphore API and OTP endpoint: https://api.semaphore.co/docs
+- PhilSMS gateway and pricing: https://www.philsms.com/
+- PhilSMS FAQ: https://www.philsms.com/index.php
+- m360 packages: https://www.m360.com.ph/pricing
+- m360 developer FAQ: https://developers.m360.com.ph/faqs
+- Twilio Philippines SMS pricing: https://www.twilio.com/en-us/sms/pricing/ph
+- Twilio Verify pricing: https://www.twilio.com/en-us/verify/pricing
+- Twilio Philippines SMS guidelines: https://www.twilio.com/en-us/guidelines/ph/sms
+- Twilio PH Sender ID registration documents: https://help.twilio.com/articles/360046676193-Documents-Required-and-Instructions-to-Register-Your-Alphanumeric-Sender-ID-in-Philippines
+- Twilio Philippines Voice pricing: https://www.twilio.com/en-us/voice/pricing/ph
+- Vonage PH Verify pricing: https://www.vonage.com.ph/communications-apis/verify/pricing/
+- Vonage PH Messages pricing: https://www.vonage.com.ph/communications-apis/messages/pricing/
+- Vonage PH SMS restrictions (April 2026): https://api.support.vonage.com/hc/en-us/articles/204017413-Philippines-SMS-Features-and-Restrictions
+- Vonage Voice API: https://www.vonage.com.ph/communications-apis/voice/
+- Telnyx Verify pricing: https://telnyx.com/pricing/verify-api
+- Telnyx SMS pricing: https://telnyx.com/pricing/messaging
+- Telnyx Philippines SMS guidelines: https://support-v2.telnyx.com/en/articles/6531682-philippines-sms-guidelines
+- Sinch Philippines sending requirements: https://support.app.sinch.com/hc/en-us/articles/13995288504847-Philippines-Sending-requirements
+- Infobip Philippines LOA guidelines: https://www.infobip.com/docs/essentials/asia-registration/philippines-letter-of-authorization-loa-guidelines
+- Agora Voice Calling pricing: https://www.agora.io/en/pricing/voice-calling/
+
+**D43 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, application code, staging, production resource or deployment changed.**
