@@ -1,0 +1,300 @@
+# CheckmaîtréX Backend Preparation — Provider Registry
+
+**Repository:** `XuQ-Official-Organization/CheckmaitreX-App`  
+**Preparation branch:** `docs/backend-provider-preparation`  
+**Baseline frontend branch:** `feat/next-generation-chess-frontend`  
+**Policy:** Best-in-class providers, free-tier only  
+**Status:** Research and selection preparation; no provider is yet approved for production integration.
+
+> This document is a decision register, not proof of integration. A provider is not considered connected, tested, or production-ready until its account, API access, quotas, security settings, and application behavior have been verified.
+
+## 1. Non-negotiable provider policy
+
+CheckmaîtréX will use the strongest practical provider for each responsibility, but only where the required capability is available on a permanent $0 plan.
+
+1. Prefer permanent free plans over time-limited trials, promotional credits, or temporary startup grants.
+2. Prefer providers that do not require a payment card. If card requirements are unclear, mark them **unverified** and do not connect the provider.
+3. Never enable a paid plan, paid add-on, pay-as-you-go billing, or automatic overage.
+4. Configure hard limits, quota alerts, request throttling, and graceful degradation wherever the provider supports them.
+5. If a free quota is exhausted, the affected non-critical feature must stop, queue, or degrade safely. It must not silently incur charges.
+6. Do not put provider secrets in frontend code, Git history, documentation examples, or public build artifacts.
+7. Use server-side adapters for external APIs, with timeouts, caching, rate limits, schema validation, and provider-independent interfaces.
+8. Prefer open standards and portable data formats. Avoid making a provider's proprietary user ID or data model the application's only identity.
+9. Verify terms of service, licensing, privacy, retention, attribution, and commercial-use permissions before integration.
+10. A fallback is not automatically a second production dependency. It must be separately tested and must also satisfy the free-only policy.
+
+### Status vocabulary
+
+- **Research-backed candidate:** official provider documentation supports the stated feature or free allowance.
+- **Conditional candidate:** potentially useful, but a restriction, operational cost, card requirement, or production suitability remains unresolved.
+- **Not selected:** fails the permanent-free requirement or has no current product requirement.
+- **Not verified:** no account-level or end-to-end proof exists yet.
+
+## 2. Recommended provider direction
+
+| Responsibility | Primary direction | Alternative / fallback | Current status |
+|---|---|---|---|
+| Source control and review | GitHub | GitLab | Existing repository provider; integration scope to verify |
+| Backend compute | Cloudflare Workers Free | None selected | Research-backed candidate; CPU/request limits apply |
+| Relational database | Cloudflare D1 | Supabase PostgreSQL Free | D1 preferred for a Cloudflare-centered stack; Supabase has inactivity pausing |
+| Object/file storage | Cloudflare R2 | Supabase Storage Free | Conditional; storage/operation quotas and backup separation need review |
+| Edge cache / small key-value data | Cloudflare KV | D1 for durable relational data | Candidate; do not use KV as the primary relational store |
+| Realtime coordination | Cloudflare Durable Objects | Supabase Realtime | Candidate; confirm exact free allowance and WebSocket architecture |
+| Background jobs | Cloudflare Queues | Cron-triggered Workers for light schedules | Candidate; queue limits and retry/dead-letter design to verify |
+| Authentication | Firebase Authentication (no-cost methods) | Supabase Auth | Conditional; select only the needed auth methods and verify provider limits |
+| Bot / abuse entry protection | Cloudflare Turnstile | None selected | Research-backed free candidate; not a content-moderation service |
+| Transactional email | Resend Free | Brevo Free | Conditional; verify no-card onboarding, domain requirements, and free quota |
+| Product analytics | PostHog Free | Cloudflare Web Analytics for basic web metrics | Research-backed candidate; ensure hard-stop/free-plan configuration |
+| Error tracking | Sentry Free or Firebase Crashlytics where supported | Cloudflare logs | Not verified; confirm free quota and card/billing requirements |
+| Chess public data | Lichess API | Chess.com PubAPI | Research-backed APIs; obey each API's rate and usage rules |
+| Chess engine | Stockfish | None required | Open-source candidate; comply with GPL-3.0 distribution obligations |
+| Search | Database-native full-text search first | Self-hosted Meilisearch Community | Avoid paid hosted search; no separate search service required until scale proves it |
+| Maps | MapLibre + an approved free tile source | No map integration until a feature requires it | Conditional; tile hosting and geocoding are separate services |
+| Image/video asset management | Cloudflare R2 for app-owned files | Cloudinary Free for limited transformations | Conditional; Cloudinary free credits are shared across usage types |
+| Video publishing/playback | YouTube embeds for external publisher content | App-owned media in R2 only if needed | Conditional; use official embeds/APIs and respect platform terms |
+| Translation/localization | Static locale dictionaries in the app | LibreTranslate only after hosting and quota review | No runtime translation provider selected |
+| Backups | Automated encrypted database exports plus independent storage target | To be researched | No independent permanent-free backup provider verified |
+| Content moderation | Application moderation workflow + human review | Provider to be evaluated only if needed | No third-party moderation provider selected |
+| Consent/privacy | First-party consent and retention records | None selected | Prefer application-owned controls; legal review still required |
+
+## 3. Infrastructure and data providers
+
+### 3.1 Cloudflare Workers — preferred backend compute candidate
+
+**Use:** API entry points, server-side provider adapters, authorization enforcement, request validation, and lightweight business logic.
+
+Official Free-plan documentation currently lists:
+- 100,000 Worker requests per day.
+- 10 ms CPU time per invocation.
+- 128 MB memory.
+- 50 subrequests per invocation.
+- Free-plan request and CPU limits can constrain workloads; paid-plan capabilities must not be enabled.
+
+**Assessment:** Preferred candidate for an edge-oriented backend, but not a promise that every CheckmaîtréX workload fits the Free plan. Long-running analysis, CPU-heavy chess processing, and large synchronous tasks must be moved to an appropriate client-side engine or evaluated separately.
+
+Source: [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [Workers limits](https://developers.cloudflare.com/workers/platform/limits/).
+
+### 3.2 Cloudflare D1 — preferred relational database candidate
+
+Official Free-plan documentation currently lists:
+- 5 million rows read per day.
+- 100,000 rows written per day.
+- 5 GB total storage.
+- Up to 10 databases.
+- Daily read/write limits stop queries after the quota is reached rather than automatically converting the Free plan into paid usage.
+
+**Assessment:** Strong fit for a Cloudflare Workers-centered application if schema design, indexes, query patterns, transaction needs, and write volume fit D1. Use migrations and a repository/data-access layer so the application is not tightly coupled to provider-specific SQL behavior.
+
+Source: [Cloudflare D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/).
+
+### 3.3 Supabase — alternative PostgreSQL candidate
+
+The current Free plan lists 500 MB database size, 50,000 monthly active users, 1 GB file storage, 5 GB egress, and up to two active projects. Free projects pause after one week of inactivity.
+
+**Assessment:** Excellent PostgreSQL capabilities, but inactivity pausing makes it a weaker choice for an always-available production core. Keep it as an alternative or development/staging candidate unless the pause behavior is acceptable and explicitly tested.
+
+Source: [Supabase pricing](https://supabase.com/pricing/) and [database-only Free-plan notes](https://supabase.com/kb/faqs/platform/database-only-cost).
+
+### 3.4 Cloudflare R2 — object storage candidate
+
+**Use:** User-uploaded profile images, approved media assets, exports, and application files. Do not store relational records or authorization state in object storage.
+
+**Assessment:** Candidate, subject to a separate quota review of storage, Class A/B operations, lifecycle rules, egress, and upload constraints. R2 in the same Cloudflare account is not an independent disaster-recovery copy. A backup plan must include an independently controlled destination.
+
+Sources: [R2 pricing](https://developers.cloudflare.com/r2/pricing/) and [R2 limits](https://developers.cloudflare.com/r2/platform/limits/).
+
+### 3.5 Cloudflare KV, Durable Objects, and Queues
+
+- **KV:** suitable for cache-like, eventually consistent key-value data; not the source of truth for balances, ratings, game results, or transactional records.
+- **Durable Objects:** candidate for per-game/session coordination, matchmaking state, WebSocket coordination, and other stateful realtime workloads.
+- **Queues:** candidate for email dispatch, notification fan-out, media processing requests, and other asynchronous work. Define retry limits, idempotency keys, dead-letter handling, and operator visibility.
+
+**Assessment:** Conditional until each service's Free-plan quotas and workload behavior are confirmed. Do not assume Workers' free quota also describes Durable Objects or Queues.
+
+Sources: [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/) and [Queues pricing](https://developers.cloudflare.com/queues/platform/pricing/).
+
+## 4. Identity, security, and communications
+
+### 4.1 Firebase Authentication and Firebase Cloud Messaging
+
+Firebase documents a no-cost Spark plan that does not require payment information for no-cost Firebase products. Most Authentication methods and Firebase Cloud Messaging are listed as no-cost products. Phone authentication and certain other services have different billing treatment.
+
+**Assessment:** Candidate for social sign-in and push delivery. Select only required sign-in methods. Do not assume every Firebase product is free: Firestore, Storage, Realtime Database, Hosting, and other metered products have separate quotas and billing behavior. Spark quota exhaustion can shut off the affected service for the remainder of the billing period.
+
+Source: [Firebase pricing plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans).
+
+### 4.2 Cloudflare Turnstile
+
+The Free plan currently lists up to 20 widgets and unlimited challenges/verification requests, with hostname and analytics restrictions.
+
+**Assessment:** Preferred bot/challenge protection candidate for registration, login abuse controls, and sensitive public forms. Turnstile is not user authentication, fraud detection, spam-content moderation, or authorization. Server-side token verification is mandatory.
+
+Source: [Turnstile plans](https://developers.cloudflare.com/turnstile/plans/).
+
+### 4.3 Transactional email: Resend / Brevo
+
+Resend's published Free plan currently lists 3,000 emails per month and 100 emails per day.
+
+**Assessment:** Resend is the first candidate to test for account verification, security alerts, and transactional notices. Before selection, verify no-card signup, domain verification, sender policies, deliverability, bounce handling, suppression lists, and whether the account remains strictly on a non-billable plan. Brevo remains an alternative pending the same checks.
+
+Source: [Resend pricing](https://resend.com/pricing/).
+
+## 5. Analytics, monitoring, and CI
+
+### 5.1 PostHog
+
+The published Free allowance currently lists 1 million analytics events per month and 5,000 session recordings, with other products carrying separate allowances. PostHog distinguishes its free tier from pay-as-you-go billing.
+
+**Assessment:** Candidate for privacy-conscious product analytics after event minimization, consent decisions, retention rules, and data-region review. Do not enable pay-as-you-go. Do not send message contents, private game chat, passwords, tokens, or unnecessary personal data.
+
+Source: [PostHog pricing](https://posthog.com/pricing).
+
+### 5.2 Sentry and Cloudflare observability
+
+**Assessment:** Sentry remains a candidate, not yet verified for the no-card/permanent-free requirement. Cloudflare's built-in logs and analytics should be evaluated first for infrastructure visibility. Monitoring must cover API errors, database failures, queue backlog, realtime disconnects, provider rate limits, and quota exhaustion.
+
+### 5.3 GitHub Actions and repository security
+
+GitHub is the existing source-control system. Use CI for build, type checks, unit/integration tests, dependency checks, and security analysis. Confirm the current Actions allowance for this repository's visibility and account plan before adding workflows that consume hosted minutes. Keep secrets in approved GitHub/Cloudflare secret stores; never commit them.
+
+## 6. Chess data and engine providers
+
+### 6.1 Lichess API
+
+Lichess provides documented APIs for player/game data and chess workflows. Its guidance says to make only one request at a time and to wait a full minute after receiving HTTP 429 before resuming.
+
+**Assessment:** Preferred first external chess-data candidate for supported public data and integrations. Use a server-side adapter, cache responses, identify the application appropriately, and do not scrape pages or exceed published usage guidance.
+
+Source: [Lichess API tips](https://lichess.org/page/api-tips) and [Lichess API documentation](https://lichess.org/api).
+
+### 6.2 Chess.com PubAPI
+
+Chess.com's Published-Data API is read-only and exposes public player, game, club, and tournament data. It does not send game moves or commands. Its guidance says endpoints refresh at most every 12 hours; parallel requests may trigger HTTP 429, so serial access and caching are recommended.
+
+**Assessment:** Secondary public-data integration, not a live-game server or a replacement for CheckmaîtréX's own game services. Clearly identify CheckmaîtréX as independent and not affiliated with Chess.com; respect brand and intellectual-property restrictions.
+
+Source: [Chess.com PubAPI help article](https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it).
+
+### 6.3 FIDE ratings and federation data
+
+Do not label third-party ratings, scraped pages, or another platform's rating as an official FIDE rating. No FIDE API integration is approved in this register. Verify an official data source, access permission, update schedule, attribution, and reuse terms before building the integration.
+
+### 6.4 Stockfish
+
+Stockfish is the preferred open-source chess-engine candidate for analysis where the target runtime and performance allow it. Review the exact version and its GPL-3.0 obligations before distributing binaries, WASM builds, modified code, or linked components. Keep engine computation separate from authoritative server-side game/rating records.
+
+Source: [Stockfish official site](https://stockfishchess.org/) and [Stockfish source repository](https://github.com/official-stockfish/Stockfish).
+
+## 7. Search, maps, media, and localization
+
+### 7.1 Search
+
+**Default direction:** start with database-native full-text search for users, games, articles, and learning content. Introduce a separate search engine only after measured needs justify it.
+
+Meilisearch Community Edition is open source under MIT and can be self-hosted, but self-hosting still requires compute and operations. Meilisearch Cloud is a paid managed service after its trial; it does not satisfy the permanent-free-only rule.
+
+**Decision:** Do not select Meilisearch Cloud. Revisit self-hosted Community Edition only if an eligible free compute host and operational plan are verified.
+
+Sources: [Meilisearch Community Edition](https://www.meilisearch.com/docs/resources/self_hosting/enterprise_edition) and [Meilisearch pricing](https://www.meilisearch.com/pricing).
+
+### 7.2 Maps and geocoding
+
+MapLibre is a free/open-source map-rendering library; map tiles and geocoding are separate services and must be assessed independently. OpenFreeMap is a candidate tile source, subject to its current terms and availability.
+
+The public OpenStreetMap Nominatim endpoint has strict rules: maximum one request per second across the application, valid identifying User-Agent/Referer, attribution, caching, no client-side autocomplete, and no systematic/bulk querying. Apps must be able to switch geocoding providers without requiring a client update.
+
+**Decision:** Maps are optional until a real CheckmaîtréX feature needs them. Do not use public Nominatim as a generic autocomplete/place-search backend.
+
+Sources: [MapLibre overview](https://maplibre.org/) and [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/).
+
+### 7.3 Image and video media
+
+Cloudinary Free is advertised as free forever with no credit card and includes image/video APIs, transformations, and CDN delivery. Its published plan currently lists 25 monthly credits; credits are shared across usage such as transformations, storage, and bandwidth.
+
+**Assessment:** Conditional for small image transformation needs, not a default repository for all user files. R2 remains the storage candidate; Cloudinary should be used only if its free credits and media terms are sufficient. For externally published chess videos, use official YouTube embeds rather than copying or scraping content.
+
+Sources: [Cloudinary pricing](https://cloudinary.com/pricing) and [Cloudinary Free-plan FAQ](https://cloudinary.com/documentation/developer_onboarding_faq_free_plan).
+
+### 7.4 Localization and translation
+
+**Default direction:** maintain reviewed locale dictionaries in the frontend/backend and use a standard i18n library. Do not make runtime machine translation a core dependency.
+
+LibreTranslate is open-source software, but a hosted managed endpoint may charge and self-hosting requires compute. Therefore, it is not a confirmed no-cost hosted provider.
+
+Source: [LibreTranslate documentation](https://docs.libretranslate.com/).
+
+## 8. Backup, moderation, privacy, and compliance gaps
+
+These areas are deliberately **not marked solved**.
+
+### Backups and disaster recovery
+- Code backup in GitHub does not back up user accounts, games, messages, uploads, or database state.
+- A second bucket in the same provider/account is not independent disaster recovery.
+- Define encrypted, scheduled database exports, retention windows, restore tests, and a separately controlled destination.
+- No permanent-free, no-card independent production backup provider has been verified yet. Do not promise zero-cost disaster recovery until one is proven.
+
+### Content moderation and abuse response
+- Turnstile only helps with automated abuse/challenges; it does not moderate messages, profile notes, user images, tournament reports, or user-generated content.
+- Design report/block/mute workflows, rate limits, moderation queues, evidence retention, appeal handling, and admin audit trails.
+- Do not add a paid moderation API. Evaluate open-source or human-review workflows only after the exact content types and safety requirements are known.
+
+### Privacy and consent
+- Define data inventory, lawful purpose, retention/deletion, export, account closure, consent, and access logging before selecting analytics or media providers.
+- Avoid sending private messages, game chat, personal profile fields, or authentication identifiers to analytics by default.
+- Review applicable Philippine privacy requirements and any cross-border processing before production integration.
+
+## 9. Integration guardrails
+
+Every provider adapter must include:
+
+- Server-side credentials only; least-privilege keys and environment separation.
+- Explicit timeouts, bounded retries with backoff, idempotency where writes are possible, and circuit breakers.
+- Per-user and global rate limits.
+- Response schema validation and safe error mapping.
+- Cache policy and freshness metadata.
+- Quota monitoring and hard-stop behavior.
+- Data minimization, retention, and deletion behavior.
+- Provider outage/fallback behavior that does not corrupt authoritative records.
+- Unit tests with mocked provider responses and integration tests against approved test/sandbox accounts.
+- An operator runbook and documented steps to rotate/revoke credentials.
+
+Never let a third-party chess-data provider overwrite CheckmaîtréX's authoritative game history, ratings, tournament outcomes, or identity records without an explicit verified import workflow.
+
+## 10. Provider selection checklist
+
+A provider may move from **Candidate** to **Approved for implementation** only when all applicable checks pass:
+
+- [ ] Official pricing/free-plan documentation reviewed and linked.
+- [ ] Permanent free tier confirmed; not a time-limited trial.
+- [ ] No-card signup requirement verified at account creation.
+- [ ] Paid billing and automatic overage disabled or unavailable.
+- [ ] Exact quotas, reset windows, and quota-exhaustion behavior recorded.
+- [ ] API availability, rate limits, terms, and commercial use confirmed.
+- [ ] Privacy, retention, data location, and deletion requirements reviewed.
+- [ ] Security model and server-side secret handling documented.
+- [ ] Primary/fallback responsibilities and failure behavior defined.
+- [ ] Test account or sandbox proof obtained.
+- [ ] Integration tests and operational monitoring pass.
+- [ ] Owner approval obtained before production connection or activation.
+
+## 11. Next provider research batches
+
+1. Verify exact Cloudflare R2, KV, Durable Objects, and Queues free limits and account-level billing controls.
+2. Compare authentication providers and determine the minimum viable identity surface without reducing product scope.
+3. Verify no-card requirements and quotas for email, push, and error monitoring.
+4. Research independent encrypted backup destinations that meet permanent-free/no-card requirements.
+5. Research chess federation/tournament data licensing and official sources.
+6. Complete privacy, moderation, and anti-abuse provider review.
+7. Map each approved provider to the actual frontend modules and API contracts.
+
+## 12. Current decision summary
+
+- **Preferred infrastructure direction:** Cloudflare Workers + D1, with R2 and other Cloudflare services only where their separate free quotas fit.
+- **Database alternative:** Supabase Free, with inactivity pausing explicitly recognized.
+- **Identity/push candidate:** Firebase Authentication (no-cost methods) + FCM, pending exact flow and account verification.
+- **Chess data:** Lichess first; Chess.com PubAPI as a separate read-only source.
+- **Search:** database-native first; no paid managed search.
+- **Maps:** optional; MapLibre and approved tile sources only if needed; public Nominatim restrictions must be respected.
+- **Media:** R2 candidate for owned files; Cloudinary only for limited free transformations; YouTube embeds for publisher-hosted video.
+- **Unresolved critical gap:** independent backup and restore strategy.
+- **Production status:** no provider integration or production approval is implied by this document.
