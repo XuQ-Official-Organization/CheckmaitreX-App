@@ -5041,3 +5041,192 @@ At 1M users, provider selection depends on peak emails/sec, recipient-domain dis
 - Braze: https://www.braze.com/
 
 **D46 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, app configuration, certificate, DNS record, application code, staging, production resource or deployment changed.**
+
+
+## D47 — In-app notification inbox, real-time feeds, unread counters, preferences, digests and analytics
+
+**Scope:** provider research only. This addendum evaluates in-app notification feeds/inboxes, real-time delivery, preference management, digest scheduling, unread/read state, analytics and notification orchestration. It does not authorize signup, paid usage, integration, database changes or deployment.
+
+### 1. Foundational design distinction
+
+- **Durable notification record:** authoritative server-side record of the event, recipient, category, payload reference, creation time, expiry, read/seen/archive state and deduplication key. It must survive device offline periods, push loss, browser closure and provider outage.
+- **In-app inbox/feed:** authenticated query and mutation interface over those durable records, with cursor pagination, filtering, unread count, mark-read, mark-all-read, archive and optional delete.
+- **Real-time update:** low-latency hint that a new record or count changed. It should not be the only copy of the notification. On reconnect, clients fetch from durable storage using a cursor/sync watermark.
+- **Push notification:** external OS/browser surface that prompts the user to open the app. It is not a guaranteed inbox record or read receipt.
+- **Preferences:** user-controlled category/channel/workflow policy, quiet hours, digest mode and critical security exceptions. Preferences must be enforced server-side before fanout.
+- **Digest:** aggregation of multiple low-priority events over a time window; a digest must not delay urgent account-security or time-sensitive events.
+- **Analytics:** distinguish generated, eligible, queued, delivered-to-provider, rendered, opened, clicked, read, dismissed, muted and unsubscribed. Provider acceptance is not user display or engagement.
+
+### 2. Managed notification inbox and workflow providers
+
+**Novu Cloud / Inbox**
+- Novu provides an in-app Inbox component with a bell, feed, unread counts, preferences, filtering, localization, snoozing and customizable/headless UI. Subscriber authentication uses a backend-generated signed subscriber token; never embed a server API key in the client.
+- Its workflow engine supports channel routing, conditions, delays, batching and throttling. Digest workflows can summarize activity and schedule follow-up channels.
+- Current pricing: Free $0, 10,000 workflow runs/month, 5 workflows, 2 environments, unlimited subscribers, 60 events/second and 24-hour activity-feed retention; no credit card required. Pro $30/month includes 30,000 runs and 240 events/second; Team $250/month includes 250,000 runs and 600 events/second. Additional Pro/Team runs listed at $1.20 per 1,000.
+- A workflow run that sends in-app, email and push counts once. Novu Cloud lists US/EU on all plans; APAC regions are Enterprise-level. Free SLA is 99%; Pro/Team 99.9%.
+- **Assessment:** strong vendor-neutral inbox/workflow candidate. Free quota is useful for evaluation but not 1M-user traffic. Self-hosted Community Edition is open-source software, but database, queue, compute, storage, monitoring, backups, HA and operations are not free.
+- Official sources: https://www.novu.co/pricing/ ; https://docs.novu.co/platform/inbox ; https://docs.novu.co/platform/workflow
+
+**Knock**
+- Knock Feeds API supports per-user notification inboxes and feeds. It returns pre-generated messages in reverse chronological order and provides aggregate unread/read/seen counts. Messages can be filtered by status and custom properties.
+- Its preference model supports categories, channels, channel types and workflows, including commercial subscription controls. In-app feed supports prebuilt components or custom UI and updates message state such as seen, read, interacted and archived.
+- Current public pricing: Free $0 with up to 10,000 messages/month, 500 guide recipients and 500 agent credits; Starter $250/month includes 50,000 messages and $0.005/additional message; Enterprise custom. A message means one delivery to one user on one channel.
+- **Assessment:** capable managed inbox/preferences provider, but Free volume is low. The paid Starter is materially more expensive than the entry tiers of some alternatives; model per-recipient-per-channel sends before selecting.
+- Official sources: https://knock.app/pricing ; https://docs.knock.app/in-app-ui/feeds/overview?type=workflows ; https://docs.knock.app/preferences/overview ; https://docs.knock.app/integrations/in-app/feeds
+
+**Courier**
+- Courier provides a unified notification API and in-app inbox alongside email, SMS, push and chat channels. Users bring their own delivery provider accounts (for example, SES/Postmark, Twilio or FCM); Courier adds routing, failover, templates, preferences and analytics, and bills separately per send.
+- Public docs list Developer Free up to 10,000 sends/month and Business pay-as-you-go at $0.005 per send. Confirm current plan terms, message counting, inbox retention and overage controls before production use.
+- **Assessment:** useful channel-agnostic orchestration candidate. It does not remove underlying channel-provider costs and does not replace the application's durable notification source of truth.
+- Official source: https://www.courier.com/docs/overview
+
+**OneSignal**
+- OneSignal includes in-app messaging and mobile/web push orchestration, but its in-app feature and push MAU pricing/limits must be read separately. D46 documents its current Free mobile push limit of 1,000 mobile MAU and web push 10,000 subscribers per send; do not interpret those as a universal in-app inbox quota.
+- **Assessment:** candidate for engagement and campaign-oriented experiences; verify in-app impression/MAU/seat/retention entitlements and pricing separately. Not qualified as a free 1M-user durable notification database.
+- Official source: https://onesignal.com/pricing/
+
+### 3. Real-time delivery transports for inbox updates
+
+**Supabase Realtime**
+- Current limits page lists Free: 200 concurrent connections, 100 messages/second and 100 channel joins/second; Pro/Team: 10,000 concurrent connections and 2,500 messages/second; Enterprise custom/higher by arrangement.
+- Realtime usage pricing lists 2M messages and 200 peak concurrent connections on Free; Pro/Team include 5M messages and 500 peak connections, with overages $2.50 per million messages and $10 per 1,000 peak connections.
+- Free projects may pause after inactivity and database/Realtime quotas are separate. The Realtime transport does not automatically create a durable notification feed or authoritative unread state.
+- **Assessment:** convenient for Postgres-backed applications, but Free's 200 peak connections and 100 messages/sec are not 1M-user realtime capacity. Paid limits still require explicit capacity planning and load tests.
+- Official sources: https://supabase.com/docs/guides/realtime/limits ; https://supabase.com/docs/guides/realtime/pricing
+
+**Ably**
+- Free package is no-card and has no time limit, but is explicitly positioned for experiments, proof of concept and hobby projects. Published quotas: 500 MAUs, 6M messages/month, 500 concurrent connections and 500 concurrent channels. Exceeding limits restricts service; connections/channels over quota are rejected and message rate is reduced.
+- Pro starts at $29/month for 1K MAU billed annually; Business $349/month at 1K MAU billed annually. Pricing is based on MAUs, and every distinct device client ID can count as a user unless the same user ID is consistently reused across devices.
+- **Assessment:** strong managed realtime transport and useful low-volume free testing, but 500 MAU/500 connections is not a free production scale plan. Do not count it as a durable notification store.
+- Official sources: https://ably.com/docs/platform/pricing/free ; https://ably.com/pricing ; https://ably.com/docs/platform/pricing
+
+**Pusher Channels**
+- Free Sandbox lists 200,000 messages/day and 100 concurrent connections. Startup is $49/month for 1M messages/day and 500 concurrent connections; Pro is $99/month for 4M messages/day and 2,000 concurrent connections.
+- Message fanout matters: one publish delivered to many subscribers can count as multiple messages, and the 100-connection free limit remains the key constraint for an interactive feed.
+- **Assessment:** useful managed WebSocket transport for prototypes/small deployments; free concurrent connection allowance is far too small for large-scale user-facing inbox delivery.
+- Official source: https://pusher.com/channels/pricing/
+
+**Firebase Cloud Firestore listeners**
+- Firestore Free quota: one free database/project, 1GiB stored data, 50,000 document reads/day, 20,000 writes/day, 20,000 deletes/day and 10GiB outbound transfer/month. TTL deletes, PITR, backups, restore and clone do not have free usage.
+- Real-time listeners bill document reads as documents are added/updated and may incur additional reads on reconnect depending on listener behavior and offline persistence. A naive listener per user/feed item can multiply read costs.
+- **Assessment:** Firestore can power a durable feed and real-time listener, but the free daily read/write quotas are not a 1M-user production offer. Model reads per notification, listener reconnects, fanout and retention deletes.
+- Official source: https://firebase.google.com/docs/firestore/pricing
+
+### 4. Open-source and self-managed alternatives
+
+- **Novu Community Edition:** self-hostable notification infrastructure/workflows and Inbox; verify current license and edition boundary. Compute, database, Redis/queue, object storage, backups, observability, HA, upgrades and on-call are separate costs.
+- **Courier/Knock/OneSignal alternatives:** no equivalent free self-hosted full managed service should be assumed; use provider APIs only if commercial terms meet requirements.
+- **PostgreSQL:** can store durable notification records, indexed by (recipient_id, created_at, id), and support unread queries with suitable partial indexes. It is not itself a push transport.
+- **Postgres LISTEN/NOTIFY:** lightweight wake-up hint only; payloads are not a durable queue, and notifications are delivered only to currently listening sessions. Persist first, then publish a wake-up event.
+- **Redis Streams / NATS JetStream / RabbitMQ / Kafka:** can transport notification events and support consumer groups/retries; free software does not make the managed compute, storage or operations free. Do not make the broker the only long-term user notification history.
+- **Centrifugo / Socket.IO:** open-source realtime transport options; require backend authorization, scaling, durable source-of-truth and infrastructure.
+- **Assessment:** a first-party database plus a replaceable realtime transport is the most portable design. Open-source avoids vendor per-message fees but creates infrastructure and operational responsibilities.
+
+### 5. Provider comparison and fallback qualification
+
+| Provider | Free offer / limit | Role | Scale qualification |
+|---|---|---|---|
+| Novu Cloud | 10k workflow runs/month, 60 events/sec, 24h feed retention | Inbox + workflow + preferences | Free not qualified for 1M users |
+| Knock | 10k messages/month | Inbox + feeds + preferences | Free not qualified |
+| Courier | 10k sends/month | Multi-channel orchestration + inbox | Free not qualified |
+| OneSignal | D46 mobile/web free caps; in-app terms separate | Engagement + push/in-app | Not qualified as durable 1M inbox |
+| Supabase Realtime | 200 concurrent Free connections; 100 msg/sec | Realtime transport | Free not qualified |
+| Ably | 500 MAU; 500 connections; 6M msgs/month | Realtime transport | Free not qualified |
+| Pusher Channels | 100 concurrent connections; 200k messages/day | Realtime transport | Free not qualified |
+| Firestore | 50k reads/day; 20k writes/day; 1GiB | Database + realtime listeners | Free not qualified |
+| PostgreSQL + open-source transport | Software may be free | Durable feed + event transport | Infrastructure/HA cost remains |
+
+**Fallback conclusion:** no two permanent-free managed inbox/orchestration services have been qualified for 1M-user production. The strongest vendor-independent baseline is a first-party durable notification table and event/outbox system, with a pluggable realtime transport (Supabase Realtime, Ably, Pusher or self-managed WebSocket/broker) and optional workflow SaaS (Novu, Knock or Courier). Do not count two workflow vendors as independent data stores or assume a transport fallback automatically preserves inbox history.
+
+### 6. 1M-user capacity, fanout and cost model
+
+A 1M-user application must not create a permanent live socket for every registered account without modeling actual online concurrency.
+
+Model:
+- registered users, MAU/DAU, active sessions and simultaneous connections;
+- notifications generated per user/day by event category;
+- recipient fanout per event (direct, group, tournament, announcement);
+- peak event creation/sec and peak recipient deliveries/sec;
+- average/p95/p99 feed page size, unread count query frequency and reconnect rate;
+- notification retention, archive/delete policy and read-state write amplification;
+- digest grouping window, per-user quiet hours and channel preferences;
+- online/offline split, WebSocket connection duration and regional distribution.
+
+Illustrative arithmetic:
+- If 1M MAU each receives 10 notifications/month, that is 10M recipient-notification records/month before multi-channel sends or retries.
+- If every user opens the inbox 5 times/day and each view reads 20 rows, that is 100M row/document reads/day before unread-count queries, reconnects and pagination.
+- A 100-recipient group event creates 100 recipient deliveries even if it originates as one event. One global event to 1M users can create 1M inbox records; avoid a synchronous request doing all fanout.
+- A million notifications queued in one hour requires average fanout throughput of about 278 recipient deliveries/second; a ten-minute burst requires about 1,667/sec, before retries and peak amplification.
+- These examples are arithmetic illustrations, not capacity guarantees or traffic forecasts.
+
+Use batched/asynchronous fanout, idempotent event IDs, per-recipient unique constraints, cursor pagination, unread-count materialization where justified, partitioning/retention, and a backpressure strategy. For large broadcasts, consider campaign/event references or lazy fanout only if authorization and stable unread semantics can be preserved.
+
+### 7. Durable data model, consistency and user experience requirements
+
+1. Keep a durable server-side notification record with recipient/user ID, event ID, category, template/version, created_at, expires_at, read_at, seen_at, archived_at, source reference and minimal safe payload.
+2. Use a transactional outbox: commit business event and notification intent atomically; workers publish/fan out asynchronously.
+3. Enforce unique (recipient_id, event_id, channel/purpose) or an equivalent idempotency key to prevent duplicates on retries.
+4. Use opaque cursor pagination ordered by stable (created_at, id); avoid offset pagination for large, frequently changing feeds.
+5. Keep read, seen, archived and deleted as distinct states. "Seen" can mean rendered/opened in the inbox; "read" means user action or explicit policy, not push delivery.
+6. Maintain unread counts as a derived/materialized value only if justified; reconcile periodically against source records to repair drift.
+7. Support mark-one-read, mark-all-read, archive, mute category, notification preference and retention expiry with authorization checks on every mutation.
+8. For real-time updates, send only event/notification IDs or minimal metadata. Client fetches the authorized record; do not broadcast private content on a shared channel.
+9. On reconnect or missed event, client fetches from durable cursor and reconciles unread count. Realtime transport is an optimization, not correctness boundary.
+10. Apply server-side per-category/channel preferences and quiet hours. Security-critical account alerts may have explicit mandatory policy, clearly disclosed to users.
+11. Digest low-priority activity (likes, routine updates, summaries) by time window and deduplicate; never delay urgent security, account recovery or time-sensitive invitations.
+12. Localize templates, dates and time zones; support accessible unread indicators and keyboard/screen-reader semantics.
+13. Protect notification action URLs against open redirects and ensure destination authorization on click.
+14. Avoid placing secrets, private messages, sensitive profile data or private group details in push payloads or analytics event properties.
+15. Apply retention/deletion rules and honor user data access/deletion requests without losing mandatory security audit records where lawful.
+
+### 8. Security, privacy, analytics and observability
+
+- Authenticate inbox requests and bind every query to the server-derived user/tenant identity; never accept recipient_id as an authorization source from the client.
+- Prevent IDOR across notification IDs, action URLs, group/tournament IDs and multi-tenant feed filters.
+- Sign short-lived client subscriber tokens for SaaS inbox components; scope to the authenticated subscriber and expire/rotate them.
+- Verify workflow/webhook signatures, timestamp windows, idempotency and replay protection.
+- Enforce rate limits for notification creation, broadcast, mark-all-read, preference mutation and token registration to prevent spam/notification bombing.
+- Record immutable event IDs and trace correlation across business event, outbox, workflow, channel send and inbox row.
+- Track created, eligible, suppressed-by-preference, queued, fanned-out, realtime-published, feed-fetched, opened, read, archived, expired and failed states.
+- Separate operational delivery analytics from user-engagement analytics; do not infer read/open from provider accepted or socket published.
+- Avoid cross-user analytics leakage; aggregate metrics and apply access control/retention.
+- Alert on outbox lag, fanout backlog, realtime disconnects, unread-count drift, duplicate rate, query latency, provider quota errors and notification spam reports.
+- Establish hard spend ceilings for SaaS workflow runs and channel sends; paid overages or failover require owner-approved policy.
+
+### 9. Philippines and mobile/web validation
+
+- Test realtime and inbox behavior on Android mobile data and Wi-Fi in representative Philippine networks, including Globe, Smart and DITO; latency is route- and ISP-dependent.
+- Test Android OEM background behavior, browser tab suspension, reconnect after network handoff, battery saver, permission denial and app force-stop.
+- Test web notifications in current Chrome/Android, desktop Chromium, Firefox and Safari support matrix; inbox itself must remain usable if web push is disabled.
+- Validate timezone and digest boundaries using Asia/Manila, including daylight/time formatting and scheduled quiet hours.
+- Measure p50/p95/p99 event-to-inbox visibility, unread counter convergence, feed pagination latency, reconnect catch-up time and duplicate/missing notifications.
+- Do not infer data residency from realtime edge location; review region, subprocessors, retention and DPA for any hosted inbox/workflow provider.
+
+### 10. D47 assessment
+
+- **Preferred baseline:** durable first-party notification records + transactional outbox + asynchronous fanout + authenticated feed API. This is the authoritative source for history, unread/read state and user preferences.
+- **Realtime candidates:** Supabase Realtime, Ably and Pusher for managed transport; PostgreSQL LISTEN/NOTIFY, Centrifugo, Socket.IO, NATS or Redis Streams as alternatives subject to operations and scale.
+- **Inbox/workflow candidates:** Novu, Knock and Courier; compare run/send pricing, feed retention, preference model, region, overage behavior and data export before adoption.
+- **Free tier reality:** Novu 10k runs/month, Knock 10k messages/month, Courier 10k sends/month, Supabase 200 concurrent connections, Ably 500 MAU/500 connections and Pusher 100 concurrent connections are development/low-volume allowances, not a verified 1M-user production plan.
+- **1M-user readiness:** NOT VERIFIED. Requires measured active concurrency, fanout volume, query/write amplification, queue throughput, reconnect tests, cost model and failover tests.
+- **Provider independence:** workflow SaaS, realtime transport, push transport and durable database are separate failure domains. Redundancy must be designed and tested across those boundaries.
+
+### 11. Official references
+
+- Novu pricing: https://www.novu.co/pricing/
+- Novu Inbox: https://docs.novu.co/platform/inbox
+- Novu workflows: https://docs.novu.co/platform/workflow
+- Knock pricing: https://knock.app/pricing
+- Knock feed API: https://docs.knock.app/in-app-ui/feeds/overview?type=workflows
+- Knock preferences: https://docs.knock.app/preferences/overview
+- Knock in-app feeds: https://docs.knock.app/integrations/in-app/feeds
+- Courier docs and pricing FAQ: https://www.courier.com/docs/overview
+- OneSignal pricing: https://onesignal.com/pricing/
+- Supabase Realtime limits: https://supabase.com/docs/guides/realtime/limits
+- Supabase Realtime pricing: https://supabase.com/docs/guides/realtime/pricing
+- Ably Free package: https://ably.com/docs/platform/pricing/free
+- Ably pricing: https://ably.com/pricing
+- Pusher Channels pricing: https://pusher.com/channels/pricing/
+- Firestore pricing: https://firebase.google.com/docs/firestore/pricing
+
+**D47 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, database, app configuration, application code, staging, production resource or deployment changed.**
