@@ -1,10 +1,16 @@
 import { Suspense, useEffect, useRef } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from '../../shared/components/navigation/Sidebar'
 import GlassRefractionFilter from '../../shared/components/glass/GlassRefractionFilter'
 
 function AppLayout() {
   const shellRef = useRef<HTMLDivElement>(null)
+  const location = useLocation()
+
+  // New page = fresh scroll position (SPA has no native restoration).
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [location.pathname])
 
   // Scroll-aware glass: floating navigation gains elevation after scrolling.
   useEffect(() => {

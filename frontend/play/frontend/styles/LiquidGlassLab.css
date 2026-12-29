@@ -51,24 +51,10 @@
   font-size: 12px;
   font-weight: 750;
   line-height: 1.35;
-  /* Keep labels readable over bright glass and busy backgrounds. */
-  color: #17171c;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(23, 23, 28, 0.28);
-  box-shadow:
-    0 5px 16px rgba(20, 24, 34, 0.16),
-    inset 0 1px 0 rgba(240, 212, 138, 0.28);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-
-/* Darken the label glass on dark or saturated backgrounds so the
-   foreground/background contrast stays strong in every lab sample. */
-.cx-lab-bg-dark .cx-lab-tile-puck,
-.cx-lab-bg-color .cx-lab-tile-puck,
-.cx-lab-bg-texture .cx-lab-tile-puck {
+  /* Dark label glass: readable over every (dark) lab backdrop. */
   color: #ffffff;
   background: rgba(20, 21, 28, 0.9);
-  border-color: rgba(179, 135, 36, 0.32);
+  border: 1px solid rgba(179, 135, 36, 0.32);
   box-shadow:
     0 5px 16px rgba(0, 0, 0, 0.28),
     inset 0 1px 0 rgba(240, 212, 138, 0.28);
@@ -77,11 +63,6 @@
 
 .cx-lab-tile-puck::before {
   opacity: 0.18;
-}
-
-.cx-lab-bg-light {
-  background: linear-gradient(145deg, #fdfdf8, #d9dee6);
-  color: #17171c;
 }
 
 .cx-lab-bg-dark {
@@ -104,21 +85,6 @@
   color: #ffffff;
 }
 
-.cx-lab-bg-animated {
-  background: linear-gradient(120deg, #d9b45b, #7fb2e5, #e58fb1, #8fd0a5);
-  background-size: 240% 240%;
-  animation: cx-lab-gradient-slide 9s ease-in-out infinite alternate;
-  color: #171203;
-}
-
-@keyframes cx-lab-gradient-slide {
-  from {
-    background-position: 0% 40%;
-  }
-  to {
-    background-position: 100% 60%;
-  }
-}
 
 .cx-lab-touch-area {
   display: grid;

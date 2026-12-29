@@ -107,6 +107,27 @@ describe('Liquid Glass design tokens', () => {
     expect(css).toContain('--board-check:')
   })
 
+  test('dark-only directive: no light-theme selectors remain in shared CSS', () => {
+    expect(css).not.toContain("[data-theme='light']")
+    expect(css).not.toContain('[data-theme="light"]')
+    const globalCss = readFileSync(
+      new URL('../frontend/shared/styles/global.css', import.meta.url),
+      'utf8',
+    )
+    expect(globalCss).toContain('color-scheme: dark')
+    expect(globalCss).toContain('--cx-bg: #101214')
+  })
+
+  test('dark-only directive: boot forces dark and migrates stored light/system prefs', () => {
+    const main = readFileSync(
+      new URL('../frontend/app/main.tsx', import.meta.url),
+      'utf8',
+    )
+    expect(main).toContain("document.documentElement.dataset.theme = 'dark'")
+    expect(main).not.toContain('prefers-color-scheme: light')
+    expect(main).toContain("localStorage.setItem('cx-theme', 'dark')")
+  })
+
   test('fallbacks exist for forced-colors and reduced motion', () => {
     expect(css).toContain('@media (forced-colors: active)')
     expect(css).toContain("@media (prefers-reduced-motion: reduce)")

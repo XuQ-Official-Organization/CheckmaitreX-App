@@ -28,16 +28,6 @@ import GlassToggle from '../../../shared/components/glass/GlassToggle'
 import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
 import '../styles/SettingsPage.css'
 
-type ThemeChoice = 'dark' | 'light' | 'system'
-
-function initialThemeChoice(): ThemeChoice {
-  try {
-    const saved = window.localStorage.getItem('cx-theme')
-    if (saved === 'dark' || saved === 'light') return saved
-  } catch {}
-  return 'system'
-}
-
 function initialBoardTheme(): string {
   try {
     return window.localStorage.getItem('cx-board-theme') ?? 'classic'
@@ -49,6 +39,14 @@ function initialBoardTheme(): string {
 function initialReduceMotion(): boolean {
   try {
     return window.localStorage.getItem('cx-motion') === 'reduced'
+  } catch {
+    return false
+  }
+}
+
+function initialContrast(): boolean {
+  try {
+    return window.localStorage.getItem('cx-contrast') === 'high'
   } catch {
     return false
   }
@@ -86,30 +84,14 @@ const categories = [
 function SettingsPage() {
   const navigate = useNavigate()
   const [openSection, setOpenSection] = useState<string | null>('Appearance')
-  const [themeChoice, setThemeChoice] = useState<ThemeChoice>(initialThemeChoice)
   const [boardTheme, setBoardTheme] = useState(initialBoardTheme)
   const [reduceMotion, setReduceMotion] = useState(initialReduceMotion)
   const [soundEnabled, setSoundEnabled] = useState(initialSound)
+  const [highContrast, setHighContrast] = useState(initialContrast)
   const [feedback, setFeedback] = useState('')
   const [glassQuality] = useState(
     () => document.documentElement.dataset.glassQuality ?? 'medium',
   )
-
-  const applyTheme = (choice: ThemeChoice) => {
-    setThemeChoice(choice)
-    const resolved =
-      choice === 'system'
-        ? window.matchMedia('(prefers-color-scheme: light)').matches
-          ? 'light'
-          : 'dark'
-        : choice
-    document.documentElement.dataset.theme = resolved
-    try {
-      if (choice === 'system') window.localStorage.removeItem('cx-theme')
-      else window.localStorage.setItem('cx-theme', choice)
-    } catch {}
-    setFeedback(`Theme set to ${resolved}.`)
-  }
 
   const applyBoardTheme = (value: string) => {
     setBoardTheme(value)
@@ -123,6 +105,14 @@ function SettingsPage() {
     else delete document.documentElement.dataset.motion
     try { window.localStorage.setItem('cx-motion', enabled ? 'reduced' : 'full') } catch {}
     setFeedback(enabled ? 'Reduced motion on.' : 'Full motion on.')
+  }
+
+  const applyContrast = (enabled: boolean) => {
+    setHighContrast(enabled)
+    if (enabled) document.documentElement.dataset.contrast = 'high'
+    else delete document.documentElement.dataset.contrast
+    try { window.localStorage.setItem('cx-contrast', enabled ? 'high' : 'off') } catch {}
+    setFeedback(enabled ? 'High contrast on.' : 'High contrast off.')
   }
 
   const applySound = (enabled: boolean) => {
@@ -158,6 +148,24 @@ function SettingsPage() {
     setFeedback('Local games, progress, and Watch Later cleared.')
   }
 
+  const resetPreferences = () => {
+    if (!window.confirm('Reset theme, motion, sound, contrast, and board preferences to defaults? Your saved games and profile stay untouched.')) return
+    try {
+      for (const key of ['cx-motion', 'cx-sound', 'cx-contrast', 'cx-board-theme']) {
+        window.localStorage.removeItem(key)
+      }
+      window.localStorage.setItem('cx-theme', 'dark')
+    } catch {}
+    delete document.documentElement.dataset.contrast
+    delete document.documentElement.dataset.motion
+    document.documentElement.dataset.theme = 'dark'
+    setBoardTheme('classic')
+    setReduceMotion(false)
+    setSoundEnabled(true)
+    setHighContrast(false)
+    setFeedback('Preferences reset to defaults.')
+  }
+
   const toggleSection = (title: string) =>
     setOpenSection((current) => (current === title ? null : title))
 
@@ -177,7 +185,7 @@ function SettingsPage() {
       <section className="settings-page-content">
         <div className="settings-section-intro">
           <h2>Preferences</h2>
-          <p>Select a category to manage its settings.</p>
+          <p>Select a category to manage its settings. Controls shown unavailable need an account backend, which is not connected in this build — your data stays in this browser.</p>
         </div>
 
         <div className="settings-categories">
@@ -202,14 +210,9 @@ function SettingsPage() {
 
                 {section.panel === 'appearance' && isOpen && (
                   <LiquidGlassSurface preset="card" className="cx-settings-appearance" style={{ padding: 16, margin: '10px 0 14px' }}>
-                    <label style={{ display: 'grid', gap: 6 }}>
-                      <span>Theme</span>
-                      <select className="glass-select" value={themeChoice} onChange={(e) => applyTheme(e.target.value as ThemeChoice)}>
-                        <option value="dark">Dark</option>
-                        <option value="light">Light</option>
-                        <option value="system">System preference</option>
-                      </select>
-                    </label>
+                    <p style={{ margin: 0, color: 'var(--cx-muted)', fontSize: 13 }}>
+                      Theme: <strong style={{ color: 'var(--cx-text)' }}>Dark</strong> — CheckmaîtréX uses a single dark theme on every device.
+                    </p>
                     <label style={{ display: 'grid', gap: 6 }}>
                       <span>Chessboard theme</span>
                       <select className="glass-select" value={boardTheme} onChange={(e) => applyBoardTheme(e.target.value)}>
@@ -228,16 +231,16 @@ function SettingsPage() {
                 {section.panel === 'accessibility' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
                     <GlassToggle checked={reduceMotion} onChange={applyReduceMotion} label="Reduce motion (disable decorative animation)" />
-                    <GlassToggle checked={true} onChange={() => {}} label="High contrast mode" />
-                    <GlassToggle checked={false} onChange={() => {}} label="Larger text" />
+                    <GlassToggle checked={highContrast} onChange={applyContrast} label="High contrast mode" />
+                    <GlassToggle checked={false} onChange={() => {}} disabled label="Larger text" />
                   </div>
                 )}
 
                 {section.panel === 'account' && isOpen && (
                   <LiquidGlassSurface preset="card" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
                     <p style={{ margin: 0, color: 'var(--cx-muted)', fontSize: 13 }}>Profile settings: name, avatar and bio.</p>
-                    <label style={{ display: 'grid', gap: 6 }}><span>Display name</span><input className="glass-input" defaultValue="Player" aria-label="Display name" /></label>
-                    <label style={{ display: 'grid', gap: 6 }}><span>Bio</span><textarea className="glass-textarea" defaultValue="" placeholder="Tell others about yourself…" aria-label="Bio" style={{ minHeight: 80 }} /></label>
+                    <label style={{ display: 'grid', gap: 6 }}><span>Display name</span><input className="glass-input" defaultValue="Player" aria-label="Display name" disabled /></label>
+                    <label style={{ display: 'grid', gap: 6 }}><span>Bio</span><textarea className="glass-textarea" defaultValue="" placeholder="Tell others about yourself…" aria-label="Bio" style={{ minHeight: 80 }} disabled /></label>
                     <GlassButton onClick={() => navigate('/profile/edit')}>Edit full profile</GlassButton>
                   </LiquidGlassSurface>
                 )}
@@ -245,9 +248,9 @@ function SettingsPage() {
                 {section.panel === 'gameplay' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
                     <GlassToggle checked={soundEnabled} onChange={applySound} label="Sound effects" />
-                    <GlassToggle checked={true} onChange={() => {}} label="Show legal move hints" />
-                    <GlassToggle checked={true} onChange={() => {}} label="Auto-promote to Queen" />
-                    <GlassToggle checked={false} onChange={() => {}} label="Confirm moves before sending" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Show legal move hints" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Auto-promote to Queen" />
+                    <GlassToggle checked={false} onChange={() => {}} disabled label="Confirm moves before sending" />
                   </div>
                 )}
 
@@ -261,9 +264,9 @@ function SettingsPage() {
                         <option value="forest">Forest</option>
                       </select>
                     </label>
-                    <GlassToggle checked={true} onChange={() => {}} label="Show coordinates on board" />
-                    <GlassToggle checked={true} onChange={() => {}} label="Highlight last move" />
-                    <GlassToggle checked={false} onChange={() => {}} label="Flip board for Black" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Show coordinates on board" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Highlight last move" />
+                    <GlassToggle checked={false} onChange={() => {}} disabled label="Flip board for Black" />
                   </div>
                 )}
 
@@ -289,7 +292,7 @@ function SettingsPage() {
                         <article className="cx-pf-row" key={p}>
                           <span className="cx-pf-room-icon"><Plug size={15} /></span>
                           <div className="cx-pf-row-info"><strong>{p}</strong><small>Not connected</small></div>
-                          <GlassButton onClick={() => setFeedback(`Connected ${p} (sample).`)}>Connect</GlassButton>
+                          <GlassButton onClick={() => setFeedback(`Connecting ${p} needs an account backend — not available in this build.`)}>Connect</GlassButton>
                         </article>
                       ))}
                     </div>
@@ -305,34 +308,34 @@ function SettingsPage() {
 
                 {section.panel === 'notifications' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
-                    <GlassToggle checked={true} onChange={() => {}} label="Game invites" />
-                    <GlassToggle checked={true} onChange={() => {}} label="Tournament reminders" />
-                    <GlassToggle checked={false} onChange={() => {}} label="Marketing emails" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Game invites" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Tournament reminders" />
+                    <GlassToggle checked={false} onChange={() => {}} disabled label="Marketing emails" />
                   </div>
                 )}
 
                 {section.panel === 'privacy' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
-                    <GlassToggle checked={false} onChange={() => {}} label="Show online status" />
-                    <GlassToggle checked={true} onChange={() => {}} label="Allow friend requests" />
-                    <GlassToggle checked={false} onChange={() => {}} label="Share game history" />
+                    <GlassToggle checked={false} onChange={() => {}} disabled label="Show online status" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Allow friend requests" />
+                    <GlassToggle checked={false} onChange={() => {}} disabled label="Share game history" />
                   </div>
                 )}
 
                 {section.panel === 'security' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
-                    <GlassButton onClick={() => setFeedback('Password change (sample).')}>Change password</GlassButton>
-                    <GlassButton onClick={() => setFeedback('Two-factor auth (sample).')}>Enable two-factor auth</GlassButton>
+                    <GlassButton onClick={() => setFeedback('Password changes need an account backend — not available in this build.')}>Change password</GlassButton>
+                    <GlassButton onClick={() => setFeedback('Two-factor auth needs an account backend — not available in this build.')}>Enable two-factor auth</GlassButton>
                   </div>
                 )}
 
                 {section.panel === 'language' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
                     <label style={{ display: 'grid', gap: 6 }}><span>Language</span>
-                      <select className="glass-select" defaultValue="en"><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option></select>
+                      <select className="glass-select" defaultValue="en" disabled aria-label="Language (unavailable without an account backend)"><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option></select>
                     </label>
                     <label style={{ display: 'grid', gap: 6 }}><span>Timezone</span>
-                      <select className="glass-select" defaultValue="utc"><option value="utc">UTC</option><option value="est">EST</option><option value="pst">PST</option></select>
+                      <select className="glass-select" defaultValue="utc" disabled aria-label="Timezone (unavailable without an account backend)"><option value="utc">UTC</option><option value="est">EST</option><option value="pst">PST</option></select>
                     </label>
                   </div>
                 )}
@@ -340,43 +343,43 @@ function SettingsPage() {
                 {section.panel === 'membership' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 6 }}>
                     <p style={{ margin: 0 }}>Current plan: Free</p>
-                    <GlassButton onClick={() => setFeedback('Upgrade (sample).')}>Upgrade to Premium</GlassButton>
+                    <GlassButton onClick={() => setFeedback('Membership upgrades need an account backend — not available in this build.')}>Upgrade to Premium</GlassButton>
                   </div>
                 )}
 
                 {section.panel === 'communication' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
-                    <GlassToggle checked={true} onChange={() => {}} label="Allow messages from friends" />
-                    <GlassToggle checked={false} onChange={() => {}} label="Allow messages from everyone" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Allow messages from friends" />
+                    <GlassToggle checked={false} onChange={() => {}} disabled label="Allow messages from everyone" />
                   </div>
                 )}
 
                 {section.panel === 'content' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
-                    <GlassToggle checked={true} onChange={() => {}} label="Show adult content filter" />
-                    <GlassToggle checked={true} onChange={() => {}} label="Personalized feed" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Show adult content filter" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Personalized feed" />
                   </div>
                 )}
 
                 {section.panel === 'parental' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
-                    <GlassToggle checked={false} onChange={() => {}} label="Enable parental controls" />
-                    <GlassButton onClick={() => setFeedback('Parental PIN set (sample).')}>Set parental PIN</GlassButton>
+                    <GlassToggle checked={false} onChange={() => {}} disabled label="Enable parental controls" />
+                    <GlassButton onClick={() => setFeedback('Parental PIN needs an account backend — not available in this build.')}>Set parental PIN</GlassButton>
                   </div>
                 )}
 
                 {section.panel === 'advanced' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
                     <GlassButton onClick={() => navigate('/liquid-glass-lab')}>Liquid Glass lab</GlassButton>
-                    <GlassButton onClick={() => setFeedback('Cache cleared (sample).')}>Clear cache</GlassButton>
-                    <GlassButton variant="danger" onClick={() => setFeedback('Reset (sample).')}>Reset all settings</GlassButton>
+                    <GlassButton onClick={() => setFeedback('Browser cache is managed by your browser; this page cannot clear it.')}>Clear cache</GlassButton>
+                    <GlassButton variant="danger" onClick={() => resetPreferences()}>Reset all settings</GlassButton>
                   </div>
                 )}
 
                 {section.panel === 'general' && isOpen && (
                   <div className="glass-panel" style={{ padding: 16, margin: '10px 0 14px', display: 'grid', gap: 10 }}>
-                    <GlassToggle checked={true} onChange={() => {}} label="Auto-save games" />
-                    <GlassToggle checked={true} onChange={() => {}} label="Show hints" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Auto-save games" />
+                    <GlassToggle checked={true} onChange={() => {}} disabled label="Show hints" />
                   </div>
                 )}
               </div>

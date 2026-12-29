@@ -146,12 +146,22 @@ function ChessBoard({
               ? `${square}, ${piece.color === 'w' ? 'white' : 'black'} ${PIECE_NAMES[piece.type]}`
               : square
 
+            const stateSuffix = [
+              selectedSquare === square ? 'selected' : '',
+              target !== undefined ? 'legal move' : '',
+              checkSquare === square ? 'king in check' : '',
+            ]
+              .filter(Boolean)
+              .join(', ')
+
             return (
               <button
                 key={square}
                 type="button"
                 className={classes}
                 data-square={square}
+                aria-label={stateSuffix ? `${srLabel}, ${stateSuffix}` : srLabel}
+                aria-pressed={selectedSquare === square || undefined}
                 onClick={() => onSquareClick(square)}
                 onDragOver={(event) => {
                   if (interactive) event.preventDefault()

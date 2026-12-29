@@ -467,11 +467,6 @@
   font-size: 9px;
 }
 
-
-:root[data-theme='light'] .cx-streak-count strong {
-  color: #7a5418;
-}
-
 @keyframes cx-streak-aura-pulse {
   0%, 100% {
     transform: scale(0.88);

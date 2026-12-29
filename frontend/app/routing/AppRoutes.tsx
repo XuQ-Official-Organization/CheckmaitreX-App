@@ -1,6 +1,33 @@
 import { lazy } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout'
+
+function NotFoundPage() {
+  return (
+    <main
+      className="glass-panel"
+      style={{
+        minHeight: '60vh',
+        display: 'grid',
+        placeItems: 'center',
+        padding: 24,
+        margin: 16,
+        textAlign: 'center',
+      }}
+    >
+      <div>
+        <p className="glass-badge" data-tone="gold">404</p>
+        <h1 style={{ margin: '14px 0 8px' }}>This square is off the board</h1>
+        <p style={{ color: 'var(--color-text-secondary)', margin: '0 0 20px' }}>
+          The page you asked for does not exist in CheckmaîtréX.
+        </p>
+        <Link to="/" className="glass-button glass-button-primary">
+          Back to Home
+        </Link>
+      </div>
+    </main>
+  )
+}
 
 // Route-level lazy imports keep the initial mobile shell smaller.
 const MaitronXPage = lazy(() => import('../../shared/features/assistant/frontend/pages/MaitronXPage'))
@@ -486,6 +513,8 @@ function AppRoutes() {
   path="corporate"
   element={<Navigate to="/more" replace />}
 />
+
+        <Route path="*" element={<NotFoundPage />} />
 
       </Route>
     </Routes>

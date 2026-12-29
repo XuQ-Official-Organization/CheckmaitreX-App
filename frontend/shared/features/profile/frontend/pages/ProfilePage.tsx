@@ -435,16 +435,7 @@ function ActivityTimeline() {
     return <Users size={16} />
   }
   const toneFor = (category: string) => {
-    // Category tones must pass contrast in both themes: the light
-    // palette is darkened (axe-verified), the dark palette stays vivid.
-    const isLight =
-      typeof document !== 'undefined' &&
-      document.documentElement.dataset.theme === 'light'
-    if (isLight) {
-      if (category === 'Games' || category === 'Achievements') return '#8a6420'
-      if (category === 'Learning') return '#2f5fb3'
-      return '#177245'
-    }
+    // Dark-only palette (vivid tones verified for contrast on dark surfaces).
     if (category === 'Games' || category === 'Achievements') return '#d6ad55'
     if (category === 'Learning') return '#78a9dc'
     return '#75b995'

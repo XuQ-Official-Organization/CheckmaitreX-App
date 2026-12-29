@@ -7,6 +7,8 @@ on:
   push:
     branches:
       - feat/next-generation-chess-frontend
+      - feat/learn-watch-more-overhaul
+      - feat/liquid-glass-complete-redesign
 
 permissions:
   contents: read

@@ -20,6 +20,7 @@
    forced-colors fallback for high-contrast modes.
    ===================================================== */
 
+/* -------------------------
    1. SEMANTIC COLOR TOKENS
 ------------------------- */
 
@@ -45,11 +46,13 @@
   --board-legal-dot: rgba(23, 18, 3, 0.34);
   --board-check: #e11d2e;
 
-  /* Legacy glass tokens (kept for existing pages). */
-  --glass-bg: rgba(24, 24, 29, 0.05);
-  --glass-bg-strong: rgba(22, 22, 27, 0.05);
-  --glass-bg-elevated: rgba(32, 32, 39, 0.05);
-  --glass-bg-soft: rgba(255, 255, 255, 0.05);
+  /* Legacy glass tokens (kept for existing pages). Alphas are high enough
+     that text stays readable on the aurora even where backdrop-filter is
+     unavailable; --glass-bg-strong is the near-opaque fallback surface. */
+  --glass-bg: rgba(22, 22, 27, 0.55);
+  --glass-bg-strong: rgba(18, 18, 22, 0.92);
+  --glass-bg-elevated: rgba(30, 30, 37, 0.64);
+  --glass-bg-soft: rgba(255, 255, 255, 0.06);
   --glass-border: rgba(179, 135, 36, 0.16);
   --glass-border-strong: rgba(179, 135, 36, 0.38);
   --glass-highlight: rgba(255, 255, 255, 0.09);
@@ -57,7 +60,7 @@
   --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
   --glass-shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.28);
   --glass-shadow-floating: 0 22px 54px rgba(0, 0, 0, 0.5);
-  --glass-blur: blur(1px) saturate(1.35);
+  --glass-blur: blur(14px) saturate(1.3);
   --glass-radius: 18px;
   --glass-radius-sm: 12px;
   --glass-radius-pill: 999px;
@@ -66,35 +69,6 @@
   --spring-enter: cubic-bezier(0.34, 1.45, 0.64, 1);
   --spring-exit: cubic-bezier(0.55, 0, 0.68, 0.19);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-:root[data-theme='light'] {
-  --cx-bg: #eef0f4;
-  --cx-sidebar: rgba(255, 255, 255, 0.82);
-  --cx-surface: rgba(255, 255, 255, 0.72);
-  --cx-surface-2: rgba(255, 255, 255, 0.88);
-  --cx-surface-3: #ffffff;
-  --cx-text: #17171c;
-  --cx-muted: #5d5d66;
-  --cx-border: rgba(23, 23, 28, 0.12);
-  /* NOTE: --cx-gold itself is NOT darkened here — it is also used as a
-     button background with dark text. Text-sized gold is darkened
-     per-class in section 17 (light theme only) instead. */
-
-  --color-text-secondary: #34343c;
-  --color-accent-active: rgba(146, 110, 38, 0.16);
-
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-bg-strong: rgba(255, 255, 255, 0.05);
-  --glass-bg-elevated: rgba(255, 255, 255, 0.05);
-  --glass-bg-soft: rgba(23, 23, 28, 0.05);
-  --glass-border: rgba(166, 124, 30, 0.22);
-  --glass-border-strong: rgba(166, 124, 30, 0.45);
-  --glass-highlight: rgba(255, 255, 255, 0.65);
-  --glass-edge-light: rgba(179, 135, 36, 0.28);
-  --glass-shadow: 0 18px 44px rgba(31, 38, 58, 0.16);
-  --glass-shadow-soft: 0 8px 24px rgba(31, 38, 58, 0.1);
-  --glass-shadow-floating: 0 22px 54px rgba(31, 38, 58, 0.2);
 }
 
 /* -------------------------
@@ -109,29 +83,14 @@
   background:
     repeating-conic-gradient(
       from -18deg at 88% -8%,
-      rgba(240, 196, 100, 0.1) 0deg 3deg,
+      rgba(240, 196, 100, 0.055) 0deg 3deg,
       transparent 3deg 15deg
     ),
     radial-gradient(980px 560px at 10% -12%, rgba(230, 178, 80, 0.38), transparent 58%),
     radial-gradient(860px 640px at 108% 8%, rgba(96, 84, 196, 0.34), transparent 58%),
     radial-gradient(760px 560px at 88% 112%, rgba(20, 140, 150, 0.3), transparent 60%),
     radial-gradient(700px 480px at 18% 108%, rgba(160, 32, 48, 0.24), transparent 60%),
-    #0a0a10;
-}
-
-:root[data-theme='light'] .app-shell {
-  /* Pearl aurora with hard-edged sun rays on pearl white. */
-  background:
-    repeating-conic-gradient(
-      from -18deg at 88% -8%,
-      rgba(242, 178, 84, 0.14) 0deg 3deg,
-      transparent 3deg 15deg
-    ),
-    radial-gradient(900px 540px at 12% -10%, rgba(246, 196, 120, 0.62), transparent 58%),
-    radial-gradient(880px 600px at 95% 4%, rgba(172, 160, 245, 0.56), transparent 58%),
-    radial-gradient(820px 620px at 78% 108%, rgba(128, 216, 184, 0.5), transparent 60%),
-    radial-gradient(760px 520px at 4% 96%, rgba(140, 184, 245, 0.48), transparent 60%),
-    #f4f2f8;
+    #101214;
 }
 
 .app-main {
@@ -173,7 +132,7 @@
 .glass-level-1 {
   --lg-bg: var(--glass-bg);
   --lg-bg-fallback: var(--glass-bg-strong);
-  --lg-blur: blur(1px) saturate(1.3);
+  --lg-blur: blur(14px) saturate(1.3);
   --lg-border: var(--glass-border);
   --lg-radius: var(--glass-radius);
   --lg-shadow: var(--glass-shadow-soft);
@@ -182,36 +141,28 @@
 .glass-level-2 {
   --lg-bg: var(--glass-bg-elevated);
   --lg-bg-fallback: var(--glass-bg-elevated);
-  --lg-blur: blur(1px) saturate(1.45);
+  --lg-blur: blur(18px) saturate(1.45);
   --lg-border: rgba(179, 135, 36, 0.24);
   --lg-radius: var(--glass-radius);
   --lg-shadow: var(--glass-shadow);
 }
 
 .glass-level-3 {
-  --lg-bg: rgba(26, 26, 32, 0.68);
+  --lg-bg: rgba(26, 26, 32, 0.72);
   --lg-bg-fallback: var(--glass-bg-strong);
-  --lg-blur: blur(1px) saturate(1.55);
+  --lg-blur: blur(22px) saturate(1.55);
   --lg-border: var(--glass-border-strong);
   --lg-radius: 22px;
   --lg-shadow: var(--glass-shadow-floating);
 }
 
-:root[data-theme='light'] .glass-level-3 {
-  --lg-bg: rgba(255, 255, 255, 0.72);
-}
-
 .glass-level-4 {
-  --lg-bg: rgba(24, 24, 29, 0.9);
+  --lg-bg: rgba(24, 24, 29, 0.92);
   --lg-bg-fallback: var(--glass-bg-strong);
-  --lg-blur: blur(1px) saturate(1.25);
+  --lg-blur: blur(12px) saturate(1.25);
   --lg-border: var(--glass-border-strong);
   --lg-radius: 24px;
   --lg-shadow: var(--glass-shadow-floating);
-}
-
-:root[data-theme='light'] .glass-level-4 {
-  --lg-bg: rgba(255, 255, 255, 0.92);
 }
 
 /* Legacy alias: .glass-panel behaves as Level 1. */
@@ -228,7 +179,7 @@
 .glass-card {
   --lg-bg: var(--glass-bg-elevated);
   --lg-bg-fallback: var(--glass-bg-elevated);
-  --lg-blur: blur(1px) saturate(1.45);
+  --lg-blur: blur(18px) saturate(1.45);
   --lg-border: rgba(179, 135, 36, 0.24);
   --lg-radius: var(--glass-radius);
   --lg-shadow: var(--glass-shadow);
@@ -240,9 +191,9 @@
 }
 
 .glass-floating {
-  --lg-bg: rgba(26, 26, 32, 0.68);
+  --lg-bg: rgba(26, 26, 32, 0.72);
   --lg-bg-fallback: var(--glass-bg-strong);
-  --lg-blur: blur(1px) saturate(1.55);
+  --lg-blur: blur(22px) saturate(1.55);
   --lg-border: var(--glass-border-strong);
   --lg-radius: 22px;
   --lg-shadow: var(--glass-shadow-floating);
@@ -254,9 +205,9 @@
 }
 
 .glass-modal {
-  --lg-bg: rgba(24, 24, 29, 0.9);
+  --lg-bg: rgba(24, 24, 29, 0.92);
   --lg-bg-fallback: var(--glass-bg-strong);
-  --lg-blur: blur(1px) saturate(1.25);
+  --lg-blur: blur(12px) saturate(1.25);
   --lg-border: var(--glass-border-strong);
   --lg-radius: 24px;
   --lg-shadow: var(--glass-shadow-floating);
@@ -265,18 +216,6 @@
   border-radius: var(--lg-radius);
   background: var(--lg-bg-fallback);
   box-shadow: var(--lg-shadow), inset 0 1px 0 var(--glass-edge-light);
-}
-
-:root[data-theme='light'] .glass-card {
-  --lg-border: rgba(166, 124, 30, 0.3);
-}
-
-:root[data-theme='light'] .glass-floating {
-  --lg-bg: rgba(255, 255, 255, 0.72);
-}
-
-:root[data-theme='light'] .glass-modal {
-  --lg-bg: rgba(255, 255, 255, 0.92);
 }
 
 @supports (backdrop-filter: blur(1px)) {
@@ -324,17 +263,8 @@
         transparent 30%
       ),
       rgba(26, 26, 32, 0.68);
-    backdrop-filter: blur(1px) saturate(1.55);
-    -webkit-backdrop-filter: blur(1px) saturate(1.55);
-  }
-
-  :root[data-theme='light'] .glass-nav {
-    background: linear-gradient(
-        180deg,
-        var(--glass-highlight),
-        transparent 30%
-      ),
-      rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(22px) saturate(1.55);
+    -webkit-backdrop-filter: blur(22px) saturate(1.55);
   }
 
   .mobile-bottom-nav.glass-nav {
@@ -400,11 +330,6 @@
 .glass-button-danger {
   border-color: rgba(225, 109, 109, 0.45);
   color: #ffb4b4;
-  background: rgba(225, 109, 109, 0.12);
-}
-
-:root[data-theme='light'] .glass-button-danger {
-  color: #9c2424;
   background: rgba(225, 109, 109, 0.12);
 }
 
@@ -644,8 +569,8 @@
 
 @supports (backdrop-filter: blur(1px)) {
   .glass-modal-backdrop {
-    backdrop-filter: blur(1px) saturate(1.2);
-    -webkit-backdrop-filter: blur(1px) saturate(1.2);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
   }
 }
 
@@ -752,13 +677,18 @@
 :root[data-glass-quality='high'] .glass-card,
 :root[data-glass-quality='high'] .glass-floating,
 :root[data-glass-quality='high'] .glass-surface {
-  backdrop-filter: blur(1px) saturate(1.5) url(#cx-glass-refraction);
-  -webkit-backdrop-filter: blur(1px) saturate(1.5);
+  backdrop-filter: var(--lg-blur, blur(18px) saturate(1.5)) url(#cx-glass-refraction);
+  -webkit-backdrop-filter: var(--lg-blur, blur(18px) saturate(1.5));
 }
 
-:root[data-glass-quality='medium'] .glass-refract {
-  backdrop-filter: blur(1px) saturate(1.3);
-  -webkit-backdrop-filter: blur(1px) saturate(1.3);
+:root[data-glass-quality='medium'] .glass-refract,
+:root[data-glass-quality='medium'] .glass-panel,
+:root[data-glass-quality='medium'] .glass-card,
+:root[data-glass-quality='medium'] .glass-floating,
+:root[data-glass-quality='medium'] .glass-surface,
+:root[data-glass-quality='medium'] .glass-nav {
+  backdrop-filter: blur(8px) saturate(1.3);
+  -webkit-backdrop-filter: blur(8px) saturate(1.3);
 }
 
 :root[data-glass-quality='low'] .glass-surface,
@@ -791,15 +721,6 @@
         transparent 30%
       ),
       rgba(22, 22, 27, 0.84);
-  }
-
-  :root[data-theme='light'] .app-shell.is-scrolled .glass-nav {
-    background: linear-gradient(
-        180deg,
-        var(--glass-highlight),
-        transparent 30%
-      ),
-      rgba(255, 255, 255, 0.88);
   }
 }
 
@@ -949,73 +870,10 @@
   color: #f3f1eb;
 }
 
-:root[data-theme='light'] .app-main .cmx-account-eyebrow,
-:root[data-theme='light'] .app-main .cmx-legal-eyebrow,
-:root[data-theme='light'] .app-main .cx-battle-eyebrow,
-:root[data-theme='light'] .app-main .cx-challenge-link-eyebrow,
-:root[data-theme='light'] .app-main .cx-coach-eyebrow,
-:root[data-theme='light'] .app-main .cx-fl-eyebrow,
-:root[data-theme='light'] .app-main .cx-friend-eyebrow,
-:root[data-theme='light'] .app-main .cx-notifications-overline,
-:root[data-theme='light'] .app-main .cx-overline,
-:root[data-theme='light'] .app-main .cx-play-panel-overline,
-:root[data-theme='light'] .app-main .cx-profile-country-eyebrow,
-:root[data-theme='light'] .app-main .cx-puzzles-eyebrow,
-:root[data-theme='light'] .app-main .cx-ratings-overline,
-:root[data-theme='light'] .app-main .cx-rush-eyebrow,
-:root[data-theme='light'] .app-main .cx-search-overline,
-:root[data-theme='light'] .app-main .cx-storm-eyebrow,
-:root[data-theme='light'] .app-main .cx-streak-overline,
-:root[data-theme='light'] .app-main .cx-tournaments-overline,
-:root[data-theme='light'] .app-main .cx-turbo-eyebrow,
-:root[data-theme='light'] .app-main .cx-watch-eyebrow,
-:root[data-theme='light'] .app-main .cx-watch-overline,
-:root[data-theme='light'] .app-main .cx-xstreak-eyebrow,
-:root[data-theme='light'] .app-main .learn-eyebrow,
-:root[data-theme='light'] .app-main .more-page-eyebrow,
-:root[data-theme='light'] .app-main .puzzle-themes-eyebrow,
-:root[data-theme='light'] .app-main .settings-page-eyebrow {
-  color: #85661f;
-}
-
-:root[data-theme='light'] .app-main .cx-profile-presence-online {
-  color: #177245;
-}
-
-:root[data-theme='light'] .app-main .cx-achievement-categories .active {
-  color: #85661f;
-}
-
-:root[data-theme='light'] .app-main .cx-achievement-list small {
-  color: var(--color-text-secondary);
-}
-
 /* =====================================================
    17. LEGACY CONTRAST PASS 2 (axe samples)
-   Small gold/muted/green/red text on light surfaces,
-   plus light text that must stay light on dark bars.
+   Dark-theme-only rules retained from the former light pass.
    ===================================================== */
-
-:root[data-theme='light'] .app-main .cx-fl-heading-copy p,
-:root[data-theme='light'] .app-main .cx-friend-details small,
-:root[data-theme='light'] .app-main .cx-notification-time,
-:root[data-theme='light'] .app-main .cx-play-footer {
-  color: #5d5d66;
-}
-
-:root[data-theme='light'] .app-main .cx-profile-bio {
-  color: var(--color-text-secondary);
-}
-
-:root[data-theme='light'] .app-main .cx-friend-status-text.online,
-:root[data-theme='light'] .app-main .cx-profile-game-rating.victory {
-  color: #177245;
-}
-
-:root[data-theme='light'] .app-main .cx-profile-game-rating.defeat,
-:root[data-theme='light'] .app-main .cx-tournaments-live-label {
-  color: #b13a32;
-}
 
 /* Coach heading sits on the dark coach header; tournament tabs sit on a
    dark tab bar — their text must stay light in both themes. */
@@ -1025,25 +883,6 @@
 
 .app-main .cx-tournaments-tabs button {
   color: #c9c7c2;
-}
-
-:root[data-theme='light'] .app-main .cx-streak-header h1 {
-  color: var(--color-text-primary);
-}
-
-:root[data-theme='light'] .app-main .cx-puzzles-section-heading > div > span,
-:root[data-theme='light'] .app-main .cx-dashboard-section-heading > div > span,
-:root[data-theme='light'] .app-main .cx-history-section-heading > div > span,
-:root[data-theme='light'] .app-main .cx-computer-category-heading > span,
-:root[data-theme='light'] .app-main .cx-rush-section-heading > span,
-:root[data-theme='light'] .app-main .cx-search-trending-number,
-:root[data-theme='light'] .app-main .puzzle-theme-card-number,
-:root[data-theme='light'] .app-main .puzzle-theme-status.is-ready,
-:root[data-theme='light'] .app-main .cx-coach-type,
-:root[data-theme='light'] .app-main .cx-coach-style,
-:root[data-theme='light'] .app-main .cx-friend-total,
-:root[data-theme='light'] .app-main .cx-fl-total strong {
-  color: #85661f;
 }
 
 .cx-sr-only {
@@ -1058,40 +897,6 @@
   border: 0;
 }
 
-/* -------- Section 17b: residual axe contrast samples -------- */
-
-:root[data-theme='light'] .app-main .cx-friend-total,
-:root[data-theme='light'] .app-main .cx-friend-page .selected,
-:root[data-theme='light'] .app-main .cx-streak-rank,
-:root[data-theme='light'] .app-main .cx-profile-section-heading > strong,
-:root[data-theme='light'] .app-main .cx-profile-completion > button,
-:root[data-theme='light'] .app-main #cx-profile-tab-overview,
-:root[data-theme='light'] .app-main .cx-mark-all-read,
-:root[data-theme='light'] .app-main .cx-challenge-link-summary-row strong,
-:root[data-theme='light'] .app-main .cx-play-destination section button {
-  color: #75551a;
-}
-
-:root[data-theme='light'] .app-main .cx-coach-setting-label > strong,
-:root[data-theme='light'] .app-main .cx-coach-rating-scale > span {
-  color: #6e5218;
-}
-
-:root[data-theme='light'] .app-main .cx-fl-total > div > span,
-:root[data-theme='light'] .app-main .cx-fl-map-guide > span,
-:root[data-theme='light'] .app-main .cx-profile-rating-card small,
-:root[data-theme='light'] .app-main .cx-challenge-link-field-label {
-  color: #5d5d66;
-}
-
-:root[data-theme='light'] .app-main .cx-friend-status-text.playing {
-  color: #2f5fb3;
-}
-
-:root[data-theme='light'] .app-main .cx-friend-status-text.queue {
-  color: #75551a;
-}
-
 /* Invite/PlayDestination header uses the shared play header inside a
    different root class; scope the glass-header treatment generically. */
 .app-main .cx-play-header {
@@ -1101,42 +906,6 @@
 
 .app-main .cx-play-header h1 {
   color: var(--color-text-primary);
-}
-
-/* -------- Section 17c: residual gold-text samples -------- */
-
-:root[data-theme='light'] .app-main .cx-play-footer > span,
-:root[data-theme='light'] .app-main .cx-friend-challenge,
-:root[data-theme='light'] .app-main .cx-challenge-link-step,
-:root[data-theme='light'] .app-main .cx-coach-collapse,
-:root[data-theme='light'] .app-main .cx-coach-summary > span,
-:root[data-theme='light'] .app-main .cx-coach-style,
-:root[data-theme='light'] .app-main .cx-tournament-view-tabs .active,
-:root[data-theme='light'] .app-main .cx-tournaments-empty button,
-:root[data-theme='light'] .app-main .cx-notification-category,
-:root[data-theme='light'] .app-main .cx-streak-progress-footer > strong,
-:root[data-theme='light'] .app-main .cx-streak-grace-status > strong,
-:root[data-theme='light'] .app-main .cx-streak-grace-note,
-:root[data-theme='light'] .app-main .cx-streak-personal-record > strong,
-:root[data-theme='light'] .app-main .cx-profile-upload-button,
-:root[data-theme='light'] .app-main .cx-edit-row-value,
-:root[data-theme='light'] .app-main .cx-profile-detail-friend > span:nth-child(3) {
-  color: #75551a;
-}
-
-:root[data-theme='light'] .app-main .cx-fl-footer {
-  color: #5d5d66;
-}
-
-:root[data-theme='light'] .app-main .cx-dashboard-hero > span,
-:root[data-theme='light'] .app-main .cx-history-hero > span,
-:root[data-theme='light'] .app-main .cx-rush-mode-card span,
-:root[data-theme='light'] .app-main .cx-profile-view-all,
-:root[data-theme='light'] .app-main .cx-profile-secondary-button,
-:root[data-theme='light'] .app-main .cx-profile-reset-button,
-:root[data-theme='light'] .app-main .cx-achievement-categories .active,
-:root[data-theme='light'] .app-main .cx-streak-footer > span {
-  color: #75551a;
 }
 
 /* Turbo mode cards are dark in both themes; small text stays light. */
@@ -1313,6 +1082,7 @@
 .glass-skeleton-rank-pill { width: 70px; height: 24px; border-radius: 12px; }
 
 
+/* -------------------------
    VELOCITY TILT (hover)
 ------------------------- */
 .glass-tilt {
@@ -1369,6 +1139,55 @@
 }
 .glass-tabs-item.is-active {
   color: var(--cx-gold, #d9b45b);
+}
+
+/* =====================================================
+   18. REDESIGN PASS (v4) — mobile blur budget, high
+   contrast, light-theme coherence, sheet width fix.
+   Parent-scoped selectors beat legacy page stylesheets
+   regardless of bundle order (same pattern as §16).
+   ===================================================== */
+
+/* Android-first: reduce backdrop blur cost on small screens.
+   Surfaces keep their translucency; only the filter radius drops. */
+@media (max-width: 600px) {
+  .glass-level-1 { --lg-blur: blur(8px) saturate(1.3); }
+  .glass-level-2,
+  .glass-card { --lg-blur: blur(10px) saturate(1.4); }
+  .glass-level-3,
+  .glass-floating { --lg-blur: blur(14px) saturate(1.5); }
+  .glass-level-4,
+  .glass-modal { --lg-blur: blur(10px) saturate(1.25); }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .glass-nav {
+      backdrop-filter: blur(14px) saturate(1.5);
+      -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    }
+  }
+}
+
+/* Manual high-contrast setting (Settings → Accessibility).
+   Strengthens borders and secondary text; never removes glass. */
+:root[data-contrast='high'] {
+  --glass-border: rgba(179, 135, 36, 0.45);
+  --glass-border-strong: rgba(179, 135, 36, 0.75);
+  --cx-muted: #b9b7bd;
+  --color-text-muted: #b9b7bd;
+}
+
+/* Learn/Watch sheets: width:auto so the 14px sheet margin can never
+   push the page past the viewport (was +10px overflow on Watch). */
+.app-shell .learn-page,
+.app-shell .cx-watch-page {
+  width: auto;
+}
+
+/* Disabled settings toggles (backend-pending controls) read as
+   unavailable, not as broken switches. */
+.glass-toggle:has(.glass-toggle-input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 

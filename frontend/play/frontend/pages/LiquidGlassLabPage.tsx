@@ -19,11 +19,9 @@ import { createGame } from '../../../shared/chess/engine'
 import '../styles/LiquidGlassLab.css'
 
 const TILE_BACKGROUNDS = [
-  { id: 'light', className: 'cx-lab-bg-light', label: 'Light background' },
   { id: 'dark', className: 'cx-lab-bg-dark', label: 'Dark background' },
   { id: 'color', className: 'cx-lab-bg-color', label: 'Colourful background' },
   { id: 'texture', className: 'cx-lab-bg-texture', label: 'Chess-check texture' },
-  { id: 'animated', className: 'cx-lab-bg-animated', label: 'Animated gradient' },
 ]
 
 function LiquidGlassLabPage() {
