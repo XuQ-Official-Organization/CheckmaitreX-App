@@ -3773,3 +3773,206 @@ Required load tests:
 - Vespa documentation: https://docs.vespa.ai/
 
 **D39 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, credentials, billing, staging, production resources or external execution changed.**
+
+
+---
+
+## D40 — CDN, edge delivery, global traffic distribution, caching and DDoS protection providers
+
+**Scope:** provider research only. This addendum compares content delivery networks, edge compute, global traffic management, caching and DDoS/WAF protection. It does not choose or implement the final application architecture, create accounts, configure DNS, change traffic routing, or activate paid services.
+
+### 1. Separate the provider functions
+
+These capabilities overlap but are not interchangeable:
+- **CDN:** caches and serves eligible content near users, reducing origin bandwidth and latency.
+- **Edge compute:** executes request/response logic near users. It has its own CPU, memory, runtime, request and invocation quotas; it is not unlimited CDN bandwidth.
+- **DNS / global traffic management (GTM):** resolves names and routes users to origins/regions/providers. DNS failover is affected by TTL, resolver caching and health-check behavior.
+- **Load balancing:** distributes requests across origins or services. CDN caching does not automatically balance uncached API traffic.
+- **DDoS mitigation:** absorbs or filters volumetric/network and application-layer attacks. DDoS protection does not replace authentication, authorization, rate limits, WAF rules or secure origin configuration.
+- **WAF / bot management:** evaluates HTTP requests and automated behavior. Advanced managed rules, bot scoring, API protection and enterprise response support are commonly paid.
+- **Origin shielding / cache hierarchy:** reduces repeated cache misses reaching the origin; it does not replace origin capacity planning.
+
+A high CDN cache-hit ratio can protect the application origin, but authenticated, personalized, rapidly changing API responses often cannot be shared-cacheable. Cache keys and bypass rules must prevent private data from crossing user or tenant boundaries.
+
+### 2. Cloudflare
+
+**Plans and core CDN**
+- Cloudflare Free is $0/month and includes global CDN, static content caching, DNS, SSL and DDoS mitigation. The plan page describes it as intended for personal or hobby sites that are not business-critical.
+- The application-services plan comparison lists 340 data centers globally and a Free minimum cache TTL of 2 hours. The marketing overview elsewhere refers to 200+ locations; use the detailed current product page and actual network map for the precise current footprint.
+- Pro is listed at $20/month billed annually or $25/month billed monthly on the main plans page; other application-services landing pages may display different billing context. Verify checkout price and product bundle before procurement.
+- Business and Contract tiers provide higher support/security capabilities; Business/Contract advertise uptime SLAs while Free does not. Do not infer a production SLA from DDoS protection.
+- Cloudflare Free/Pro/Business all include unmetered DDoS protection as shown on the plans comparison, but feature scope, WAF rules, bot controls, support and SLA differ by plan.
+
+**Edge compute**
+- Cloudflare Workers Free includes 100,000 requests/day and 10 ms CPU per invocation. Paid Workers starts at $5/month with a 10 million requests/month allowance and usage-based overages; CPU, subrequests and other products may add charges.
+- Workers Free limits are not the same as CDN request limits. A cache hit served by the CDN should not be modeled as a Worker invocation unless the request actually invokes Worker logic.
+- Cloudflare KV, Queues, Durable Objects, R2, Workers and Load Balancing have separate product quotas and pricing; do not assume one Free plan includes unlimited use of the others.
+- Load Balancing, advanced API Shield, advanced bot management and some security products are separately paid/add-on or plan restricted.
+
+**Assessment**
+- Strong permanent-free edge/CDN and baseline DDoS candidate for non-business-critical or early production experiments, but not a qualified business-critical SLA provider on Free.
+- Free plan should not be assumed to provide advanced bot defense, enterprise WAF, origin failover, dedicated support or unlimited edge compute.
+- Validate origin protection: restrict direct origin access to trusted CDN egress where practical, use authenticated origin pulls or equivalent, and ensure DNS does not expose a bypass path.
+
+### 3. Amazon CloudFront / AWS edge network
+
+**New flat-rate plans**
+- Current CloudFront pricing page now lists a $0/month Free flat-rate plan with 1 million requests/month, 100 GB data transfer/month and 5 GB included S3 storage.
+- Pro is listed at $15/month with 10 million requests and 50 TB transfer; Business $200/month with 125 million requests and 50 TB transfer; Premium $1,000/month with 500 million requests (configurable up to 6 billion) and 50 TB transfer (configurable up to 600 TB). Contract/custom tiers are available.
+- Flat-rate plans bundle CloudFront CDN, AWS WAF, DDoS protection, bot management, analytics, Route 53 DNS, CloudWatch Logs ingestion, TLS certificate, serverless edge compute and S3 storage credits. Feature availability differs by plan; Free excludes logging and uptime SLA, while origin failover is listed for Premium and above.
+- Flat-rate pricing states no overage charges; traffic beyond plan allowances can lead to traffic-delivery adjustment if excess is sustained. The FAQ says an initial spike up to 3x monthly allowance is accommodated for the month. This is not unlimited free service and must not be interpreted as a throughput guarantee.
+
+**Separate pay-as-you-go Free Tier**
+- AWS also documents a distinct always-free CloudFront pay-as-you-go allowance of 1 TB data transfer out and 10 million HTTP/HTTPS requests/month.
+- This is different from the new flat-rate Free plan. The pay-as-you-go Free Tier applies to CloudFront usage only; exceeding the free allowance incurs standard metered charges, and other services such as WAF, DNS and DDoS-related services can be billed separately.
+- Never add the 1 TB/10M allowance and the 100 GB/1M flat-rate allowance together. They are separate pricing models, not cumulative entitlements.
+
+**Philippines and network**
+- AWS lists Manila, Philippines as a CloudFront edge point of presence. This is useful for local viewer latency, but the CDN edge location is not an AWS compute Region and does not mean application data is stored in Manila.
+- CloudFront can serve static and dynamic content, APIs and media; dynamic requests still reach the configured origin unless edge logic or caching changes that path.
+- CloudFront integrates with AWS Shield, AWS WAF, Route 53, CloudFront Functions and Lambda@Edge. The exact included features depend on pricing mode and plan.
+
+**Assessment**
+- Strong candidate for Philippine edge coverage and predictable flat-rate plans.
+- Flat-rate Free has a materially smaller allowance than the separate pay-as-you-go Free Tier; choose pricing mode deliberately.
+- Free flat-rate plan has no uptime SLA. Premium is the listed tier that adds origin failover; do not treat CloudFront as automatic multi-origin failover on every plan.
+
+### 4. Fastly
+
+- Fastly pricing describes a free tier for developers to build, test and deploy on its edge cloud platform, using usage-based pricing as workloads grow. The public page does not provide a stable numeric permanent-free CDN bandwidth/request quota in the retrieved pricing information.
+- Usage-based pricing and enterprise packages are available; volume discounts may apply. Exact CDN bandwidth, requests, TLS, WAF, support and contract prices depend on service/region and must be quoted or confirmed in the current account.
+- Fastly's network map lists Manila as a network location and publishes global capacity metrics; POP count alone is not a substitute for route-specific latency testing.
+- Fastly offers CDN, programmable edge, image optimization and security products; do not assume advanced Next-Gen WAF, bot mitigation or support is included in the free developer tier.
+- Treat Fastly Free as a developer/evaluation entry point, not a verified permanent-free production fallback for 1M users.
+
+### 5. Bunny.net CDN
+
+- Standard Network pricing lists 119 PoPs with regional bandwidth pricing: Europe/North America $0.01/GB, South America $0.045/GB, Asia/Oceania $0.03/GB, Middle East/Africa $0.06/GB.
+- Volume Network has 10 PoPs and lists $0.005/GB for the first 500 TB, then $0.004/GB from 500 TB to 1 PB and $0.002/GB from 1 PB to 2 PB; larger use requires contacting sales.
+- Bunny CDN advertises a $1 monthly minimum, no request fees and bandwidth limits/overcharge protection. It is low-cost paid usage, not a permanent-free service.
+- Bunny advertises a 14-day free trial without a credit card. The trial is time-limited, not a free production tier.
+- Standard network is the broader coverage choice; Volume is optimized for low-cost high-bandwidth delivery with far fewer PoPs. Do not choose Volume solely on price for latency-sensitive Philippine traffic.
+- Confirm the current network map for actual Philippines/nearby PoP presence and test with local ISPs. A region label of Asia/Oceania does not prove a Manila PoP.
+
+### 6. Akamai, CDN77 and other commercial candidates
+
+**Akamai**
+- Global enterprise CDN, edge security, DDoS mitigation and application delivery provider.
+- Pricing is generally sales/contract oriented; no permanent-free, no-card CDN production plan was qualified in this research.
+- Candidate for high-volume/enterprise requirements, but not a zero-budget fallback. Require written price, regional coverage, traffic commitment, support/SLA, security scope and minimum term.
+
+**CDN77**
+- Commercial CDN with traffic-based pricing and enterprise options. Public comparison material suggests pay-per-GB models, but exact current rates, minimum commitments and Philippine routing should be confirmed directly.
+- No permanent-free production allowance qualified.
+- Candidate for commercial price comparison, not a free fallback.
+
+**Google Cloud CDN / Media CDN**
+- Managed Google Cloud delivery services with usage-based pricing and Google Cloud billing requirements. No general permanent-free production CDN allowance qualified here.
+- Cloud CDN and Media CDN serve different workloads and should not be treated as interchangeable. Media CDN targets large-scale media delivery.
+- Consider only after estimating cache egress, request volume, origin egress, invalidations, logging and security charges.
+
+### 7. Provider comparison and fallback status
+
+| Provider | Free offer | Commercial / scale path | Main caveat |
+|---|---|---|---|
+| Cloudflare | Free CDN, DNS, SSL, DDoS protection | Pro/Business/Contract; Workers and add-ons separately priced | Free is not business-critical SLA; edge compute and advanced security are quota/plan restricted |
+| Amazon CloudFront flat-rate | $0 plan: 1M requests/month, 100 GB/month, 5 GB S3 | $15 Pro, $200 Business, $1,000 Premium; custom | Different from AWS pay-as-you-go Free Tier; no Free-plan SLA |
+| Amazon CloudFront pay-as-you-go | 1 TB DTO + 10M requests/month always-free allowance | Standard usage billing after allowance | WAF/DNS/other services separate; overage billed |
+| Fastly | Developer free tier; numeric permanent CDN allowance not confirmed | Usage-based and enterprise packages | Do not assume free production quota or included advanced security |
+| Bunny CDN | 14-day no-card trial | $1 monthly minimum; Asia/Oceania $0.03/GB Standard | Paid after trial; Volume has only 10 PoPs |
+| Akamai | No permanent-free production tier qualified | Enterprise/custom quote | Contract and minimum commitment to verify |
+| CDN77 | No permanent-free tier qualified | Paid traffic-based service | Current quote/region coverage to verify |
+| Google Cloud CDN / Media CDN | No general permanent-free production tier qualified | Usage-based cloud billing | Multiple billable components and origin egress |
+
+**Fallback conclusion:** Cloudflare Free and CloudFront Free flat-rate are two independent free entry-level edge/CDN offers, but neither is proven as an unlimited or business-critical 1M-user solution. CloudFront pay-as-you-go Free Tier is another offer, but it is a separate pricing model with billable overages. Fastly and Bunny are additional candidate vendors, but their free offers are evaluation/developer trials rather than permanent-free production fallbacks.
+
+A real multi-CDN fallback requires DNS/GTM steering, health probes, cache-compatible behavior, certificate management, origin access rules, purge propagation, cache-key parity, security policy parity and tested cutover. A second CDN account alone does not provide failover.
+
+### 8. Philippine network and performance assessment
+
+- AWS CloudFront and Fastly currently list Manila as a network location. This is direct evidence of local edge presence for those two networks.
+- Cloudflare has a large global network; the exact currently serving PoP for a given Philippine ISP must be checked with real requests and network diagnostics. Do not assume every ISP routes to the same city.
+- Bunny's published Standard network is 119 PoPs, but the retrieved pricing page does not establish a Manila PoP. Confirm its current location map and test before assuming local presence.
+- An edge PoP is not a regional database or application compute region. CDN caching at Manila does not establish Philippine data residency.
+- Test from multiple Philippine ISPs and mobile networks (including cellular networks) at different times. Measure DNS, TLS, TTFB, cache HIT/MISS, download throughput, packet loss and origin fetch latency.
+- Lezo/Aklan users may route differently from Metro Manila. A Manila PoP on the provider map does not guarantee the last-mile path from Aklan is fast or stable.
+
+### 9. 1M-user capacity and traffic model
+
+A million registered users is not a CDN capacity metric. Required variables:
+- MAU/DAU, peak concurrent users and requests per user;
+- peak HTTP requests/second and peak data transfer/second;
+- average and p95 response size, static/dynamic ratio and cacheability;
+- cache-hit ratio by asset/API, TTL and purge frequency;
+- geographic traffic split, ISP/ASN distribution and TLS connection reuse;
+- origin request rate after cache misses, origin bandwidth and connection limits;
+- upload/download mix, WebSocket/API traffic and personalized response share;
+- attack traffic assumptions, WAF inspection volume, bot traffic and rate-limit policy;
+- availability target, failover RTO/RPO and provider quota/contract.
+
+Illustrative bandwidth:
+- 1,000,000 users × 100 MB of monthly CDN-served content = 100 TB/month.
+- At 500 MB/user/month, the same registered-user count would require 500 TB/month.
+- At 100 TB/month, Bunny Standard Asia/Oceania's published $0.03/GB rate would imply roughly $3,000/month of bandwidth before any minimums, storage or other service charges (using decimal GB and assuming all traffic is in that region). Volume network's $0.005/GB rate would be much lower but has only 10 PoPs and different performance characteristics.
+- These are examples, not usage forecasts. Cache hit ratio changes origin egress and load, but CDN delivery bandwidth still has a cost unless included in a plan allowance.
+
+Required validation:
+1. Measure realistic static and dynamic cacheability separately; never cache private authenticated responses by default.
+2. Load test normal and burst traffic at 2x/5x/10x expected peak RPS and throughput.
+3. Test cold-cache events, mass invalidation, deployment asset version changes and origin failure.
+4. Test direct-origin bypass, origin shielding and rate limiting under hostile traffic.
+5. Measure Philippine ISP-specific DNS/TTFB/throughput and compare at least two networks.
+6. Validate CDN quotas, plan-specific DDoS/WAF coverage, support response and SLA in writing.
+7. Estimate cost at normal and 10x traffic, including cache misses, logs, Workers/edge functions, WAF, bot management, DNS, origin egress and backups.
+8. Run failover exercises and measure DNS propagation, cache warm-up and origin overload risk.
+9. Do not claim 1M-user capacity from a CDN's global POP count or a marketing statement such as unlimited scalability.
+
+### 10. Security, caching and origin protection controls
+
+- Do not cache authenticated or tenant-specific API responses in a shared cache unless the cache key and authorization model have been explicitly reviewed and tested.
+- Set explicit Cache-Control, surrogate cache policies and versioned immutable asset URLs. Use short TTL or no-store for sensitive and frequently changing responses.
+- Avoid cache poisoning: normalize and validate host, path, query, headers and content negotiation inputs used in cache keys.
+- Purge only the affected objects where possible; full-zone purges can create a cold-cache thundering herd.
+- Protect origins from direct public access using provider origin-authentication mechanisms, private connectivity or strict allowlists where practical. Rotate origin secrets.
+- Ensure origin rate limits remain effective even when CDN cache is bypassed.
+- Configure TLS end-to-end and validate certificate renewal, origin certificate verification and supported TLS versions.
+- Use WAF managed rules with monitored exceptions; overly broad allowlists or skipped rules can create bypasses.
+- Distinguish DDoS protection from bot management and account abuse controls. Add application-level rate limits and abuse detection.
+- Preserve request IDs and trustworthy client IP handling; only trust forwarded-IP headers from known proxy networks.
+- Keep cache logs, security events and access logs protected; minimize personal data and define retention.
+- Do not serve stale private or revoked content during origin failure. Stale-if-error may be appropriate only for explicitly public, non-sensitive assets.
+- Define CDN outage behavior, emergency DNS changes, certificate failover and rollback ownership.
+
+### 11. D40 assessment for provider registry
+
+- **Best permanent-free edge candidates:** Cloudflare Free and Amazon CloudFront flat-rate Free, with significant plan limits and no general business-critical SLA on the Free plans.
+- **Separate CloudFront allowance:** pay-as-you-go Free Tier has 1 TB data transfer and 10M requests/month, but overages are billed and other AWS services may cost extra. Do not confuse it with flat-rate Free.
+- **Philippine PoP evidence:** CloudFront and Fastly list Manila. Other providers require current map and route verification.
+- **Low-cost paid candidate:** Bunny CDN, especially for predictable bandwidth pricing; it is not free.
+- **Enterprise candidates:** Akamai, Fastly, CloudFront higher plans, Cloudflare Business/Contract and Google Cloud CDN/Media CDN, all requiring cost and SLA validation.
+- **Fallback status:** multiple independent CDNs exist; two no-card/free entry-level offers are available, but two permanent-free, business-critical, 1M-user managed providers are NOT verified.
+- **1M-user capacity:** NOT VERIFIED. Must be based on traffic, request rate, cacheability, origin capacity, plan allowance, security limits and tested failover.
+
+### 12. Official references
+
+- Cloudflare plans and pricing: https://www.cloudflare.com/plans/
+- Cloudflare application services plan comparison: https://www.cloudflare.com/plans/application-services/
+- Cloudflare CDN and Free plan overview: https://www.cloudflare.com/lp/pg-all-plans-cdn/
+- Cloudflare Workers pricing: https://developers.cloudflare.com/workers/platform/pricing/
+- Cloudflare network map: https://www.cloudflare.com/network/
+- Amazon CloudFront flat-rate and pay-as-you-go pricing: https://aws.amazon.com/cloudfront/pricing/
+- Amazon CloudFront Free Tier distinction: https://aws.amazon.com/cloudfront/faqs/
+- AWS networking Free Tier: https://aws.amazon.com/free/networking/
+- CloudFront edge locations, including Manila: https://aws.amazon.com/cloudfront/features/
+- AWS CloudFront network and edge documentation: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+- Fastly pricing and free tier: https://www.fastly.com/pricing
+- Fastly network map, including Manila: https://www.fastly.com/network-map
+- Fastly CDN product: https://www.fastly.com/products/cdn
+- Bunny CDN pricing: https://bunny.net/pricing/cdn/
+- Bunny CDN network map: https://bunny.net/cdn/
+- Akamai content delivery: https://www.akamai.com/solutions/content-delivery
+- Google Cloud CDN pricing: https://cloud.google.com/cdn/pricing
+- Google Media CDN pricing: https://cloud.google.com/media-cdn/pricing
+- CDN77 pricing: https://www.cdn77.com/pricing
+
+**D40 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, DNS, traffic routing, credentials, billing, staging, production resources or external execution changed.**
