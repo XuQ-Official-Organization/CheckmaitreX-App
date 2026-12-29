@@ -3582,3 +3582,194 @@ Scale requirements:
 - Permify/FusionAuth company announcement: https://permify.co/company/about/
 
 **D38 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, credentials, billing, staging, production resources or external execution changed.**
+
+
+---
+
+## D39 — Full-text search, vector databases, hybrid retrieval and search providers
+
+**Scope:** provider research only. This addendum compares hosted search services, open-source search engines, vector databases, PostgreSQL vector extensions and hybrid retrieval options. It does not select a final app architecture, create indexes, ingest user data, connect accounts or implement search.
+
+### 1. Search workload categories
+
+- **Full-text / lexical search:** tokenization, stemming, typo tolerance, phrase matching, filters, facets, exact identifiers and ranking. Useful for player names, FIDE IDs, game IDs, tournaments, events and news.
+- **Vector / semantic search:** approximate nearest-neighbor retrieval over embeddings. Useful for meaning-based document discovery and recommendation candidate generation.
+- **Hybrid search:** combines lexical relevance and vector similarity, often with rank fusion or reranking. It adds embedding, index, latency and compute costs.
+- **Database-native search:** PostgreSQL full-text search and pgvector, MongoDB Search/Vector Search, or OpenSearch can reduce duplicated data systems, but index resources can compete with OLTP workloads.
+- Public web search APIs are a separate category from search over the application's own content.
+
+Exact identifiers, dates, rating ranges and structured filters should normally use indexed relational/lexical queries. Semantic retrieval is useful only where meaning-based discovery adds value; it should not be used for every lookup.
+
+### 2. Hosted full-text search providers
+
+**Algolia**
+- Current public pricing lists a no-credit-card Free plan with 10,000 search requests/month, 50,000 records, 5,000 recommendation requests/month and 5,000 crawls/month.
+- Grow pay-as-you-go lists 10,000 search requests/month and 100,000 records included, then $0.50 per additional 1,000 search requests and $0.40 per additional 1,000 records. Grow Plus adds AI/ranking features and has different request pricing.
+- Free allowance is a small developer/startup allowance, not a 1M-user production entitlement. Even modest search adoption can exhaust 10k requests/month.
+- Grow hosting locations listed are US, UK and EU. Do not assume Philippine or Southeast Asian data residency. Confirm exact region, SLA, indexing throughput and contractual terms.
+
+**Meilisearch Cloud**
+- Managed Cloud starts around $20/month for an XS instance (0.5 vCPU, 1 GB RAM) with 32 GiB minimum disk in the example US East region. Hourly instance billing, storage and outbound bandwidth are additional.
+- Cloud offers a 14-day free trial without a credit card. This is a trial, not permanent-free production hosting.
+- Community Edition is MIT/OpenLDAP licensed and supports self-hosted full-text, semantic and hybrid search with commercial usage. Enterprise Edition features such as sharding and S3-streaming snapshots are separately licensed; the project states Enterprise Edition is not permitted in production without a commercial agreement.
+- Cloud lists nine regions including Asia Pacific; confirm the actual available region and data location at deployment time.
+
+**Typesense Cloud**
+- Pricing calculator lists a cluster at $0.03/hour (about $21.60/month), with the first 720 hours and 10 GB outbound bandwidth free once over the lifetime of an account.
+- Official help states the free allowance is one-time and does not replenish monthly. Production users are advised to add a payment method to avoid interruption after it is exhausted.
+- This is a one-time introductory allowance, not permanent free hosting.
+- Self-hosting is possible; review the server license and obligations for the exact version before commercial deployment.
+
+**Other hosted candidates**
+- Elastic Cloud / Elasticsearch: commercial managed service with trial/evaluation offers; no permanent-free hosted production quota qualified here.
+- Amazon OpenSearch Service / Serverless: paid metered AWS service; no general permanent-free production allowance qualified. Serverless bills compute and storage; classic collection modes have minimum capacity requirements.
+- MongoDB Atlas Search / Vector Search: managed Atlas features with paid production compute and storage. Atlas Free is advertised as a 512 MB shared cluster for learning/exploration, not 1M-user search capacity. Search compute is separately priced.
+
+### 3. Hosted vector database providers
+
+**Pinecone**
+- Starter is advertised as free with up to 2 GB storage, 2 million write units and 1 million read units/month. Official FAQ states Starter indexes are in AWS us-east-1.
+- Starter is intended for trying out and small applications. Usage beyond monthly limits is blocked until reset or upgrade.
+- Builder is listed at $20/month flat. Standard has a $50/month minimum and a three-week trial with $300 credits; Enterprise has a $500/month minimum and an advertised 99.95% uptime SLA with annual commitment. Standard has no uptime SLA.
+- Costs depend on storage, read/write units, embedding/reranking and region. Free Starter is not a 1M-user capacity guarantee.
+
+**Qdrant Cloud**
+- Free tier: one single-node cluster, 0.5 vCPU, 1 GB RAM and 4 GB disk. Vendor estimates roughly one million 768-dimensional vectors can fit.
+- A credit card is required on the billing-details screen.
+- Free cluster suspends after one week of inactivity and is deleted after four weeks; no HA or multi-node redundancy.
+- Not suitable as a no-card, continuously available production dependency. Useful for evaluation and small prototypes.
+- Qdrant open-source server is Apache-2.0 and can be self-hosted, with infrastructure and operations costs.
+
+**Weaviate Cloud**
+- Pricing page lists an Always Free shared deployment with a 100,000-object limit, one collection, hybrid search and multi-tenancy.
+- Free excludes backups and HA/replication; cloud availability is limited to two regions.
+- Flex starts at $45/month and is shared/pay-as-you-go; paid tiers add backups and other capabilities.
+- Free tier is bounded development/evaluation, not a verified 1M-user production service.
+
+**Other vector candidates**
+- Chroma Cloud: managed offering; current usage and pricing terms need verification before selection. Chroma open-source can be self-hosted.
+- Milvus / Zilliz Cloud: Milvus is open-source; Zilliz is its managed cloud service. Assess the two separately. No permanent-free managed 1M-user allowance established here.
+- LanceDB: embedded/open-source and cloud options; assess hosted pricing separately.
+- Vespa: open-source search and vector retrieval platform with advanced ranking; managed Vespa Cloud is commercial.
+- pgvector: PostgreSQL extension for vector similarity search, not a separate hosted provider when installed in an existing Postgres database.
+
+### 4. Database-native and open-source search
+
+**PostgreSQL full-text search + pgvector**
+- PostgreSQL includes full-text search; pgvector adds vector types, exact and approximate nearest-neighbor indexes and distance operators.
+- pgvector is open source under the PostgreSQL license. The extension has no per-query service fee; database compute, disk, backups, replicas and operations still cost money.
+- Supabase Free lists 500 MB database size, 5 GB egress, 1 GB file storage, 50,000 MAU and shared compute (500 MB RAM). Free projects pause after one week inactive and are limited to two active projects. The 500 MB database cap is shared by application data, search indexes and vectors.
+- Supabase Pro starts at $25/month and lists 8 GB database size and 250 GB egress included, with overages. Paid production starting point, not free.
+- Neon provides managed Postgres with a free tier and scale-to-zero behavior; verify exact current compute, storage and egress quotas before sizing. A free project that sleeps or reaches quota is not a production HA fallback.
+- Database-native search can simplify consistency, but large vector indexes compete with OLTP for CPU, memory, disk and cache. Benchmark before combining them.
+
+**OpenSearch**
+- OpenSearch is an open-source Apache-2.0 search and analytics suite supporting lexical and vector search.
+- Self-managed OpenSearch avoids a software license fee, not infrastructure, replication, snapshot, monitoring, security and on-call costs.
+- Amazon OpenSearch Service and Serverless are paid managed offerings. Serverless compute and storage are separately metered; classic collections have minimum capacity requirements, and vector collections may have separate capacity behavior.
+- Suitable for large-scale full-text + vector search where operational expertise and budget exist; no free managed production tier assumed.
+
+**Other open-source full-text engines**
+- Apache Lucene is a search library rather than a turnkey managed database.
+- Apache Solr is an open-source search platform with distributed capabilities.
+- Meilisearch Community Edition and Typesense offer developer-friendly APIs and typo tolerance; review exact license/edition terms for the deployed version.
+- Elasticsearch source/distribution licensing is not equivalent to Apache-2.0; review Elastic's current license and feature distribution before commercial self-hosting.
+
+### 5. Free-tier and fallback comparison
+
+| Provider | Free allowance | Card / trial / operational caveat | Classification |
+|---|---|---|---|
+| Algolia | 10k search requests/month, 50k records, 5k recommendation requests and crawls | No card listed; small monthly allowance | Permanent free, tightly capped |
+| Meilisearch Cloud | 14-day trial | No card; paid from about $20/month | Trial only |
+| Meilisearch Community Edition | Self-hosted software | Operator supplies compute, storage, backups and HA | Free software, paid operations |
+| Typesense Cloud | First 720 hours and 10 GB bandwidth once | One-time lifetime allowance; payment method recommended for production | One-time allowance |
+| Pinecone Starter | 2 GB storage, 2M write units and 1M read units/month | Over-quota blocked; AWS us-east-1 Starter location | Permanent free, capped |
+| Qdrant Cloud | 0.5 vCPU, 1 GB RAM, 4 GB disk | Card required; suspends after 1 week idle and deletes after 4 weeks | Permanent free, but not no-card/HA |
+| Weaviate Cloud Free | 100k objects, one collection | No backups or HA; limited regions | Permanent free, tightly capped |
+| Supabase Free + pgvector | Shared 500 MB database, 5 GB egress | Pauses after 1 week inactive; shared DB quota | Permanent free, not production HA |
+| Neon + pgvector | Free Postgres tier | Compute scales to zero; verify current quotas and availability | Permanent free, bounded |
+| OpenSearch self-managed | No software license fee | Infrastructure and SRE required | Free software, paid operations |
+| Amazon OpenSearch | No general free production allowance qualified | Metered managed service | Paid |
+| MongoDB Atlas Free | 512 MB shared cluster for learning/exploration | Not production sizing; Search capacity billed separately | Free exploration tier |
+
+**Fallback interpretation:** multiple independent search engines and vector databases can be self-hosted or used on bounded free plans. However, hosted free tiers have small quotas, card requirements, inactivity suspension, missing backups/HA or blocked overage. They are not two qualified permanent-free managed production fallbacks for a 1M-user application.
+
+A fallback must have compatible index schemas, synchronized source-of-truth data, reproducible embeddings/model version, tested reindexing, deletion propagation, query equivalence, health checks and traffic cutover. Two API keys or two providers without synchronized indexes do not create a usable fallback.
+
+### 6. 1M-user capacity and cost model
+
+Registered users do not determine search capacity. Required inputs:
+- MAU, DAU, peak concurrent users and peak search QPS;
+- searches per active user per day and burst factor;
+- indexed records, average document size, update/delete rate and retention;
+- searchable fields, filters, facets, sort combinations and language analyzers;
+- vector dimensions, vector count, metadata size, index type, recall target and query top-k;
+- hybrid lexical/vector blend, reranker calls, embedding model and token usage;
+- p50/p95/p99 latency target, availability/SLA, region and egress;
+- index rebuild time, snapshot/restore time, replication lag and disaster recovery target.
+
+Illustrative demand:
+- 100,000 DAU × 10 searches/day = 1,000,000 searches/day, or about 30 million/month.
+- At an average 10 searches/second during active periods, a 10x peak burst requires 100 requests/second. This is an example, not a forecast.
+- Algolia's 10,000 monthly free requests cover only a small fraction of that illustrative demand. Pinecone's 1M monthly read units and Weaviate's 100k-object cap are not 1M-user entitlements.
+- Qdrant's estimate that one million vectors fit its free cluster does not demonstrate adequate query throughput, HA or 1M-user capacity on 0.5 vCPU / 1 GB RAM.
+
+Required load tests:
+1. Generate representative lexical, vector and hybrid queries with realistic data distributions.
+2. Measure indexing throughput and query p50/p95/p99 under concurrent reads and writes.
+3. Include filter cardinality, tenant skew, cold-cache and high-fanout queries.
+4. Measure index memory, disk growth, compaction, CPU saturation, replication lag and egress.
+5. Test bulk reindexing, rolling upgrades, backup restore and provider/region outage.
+6. Test data deletion through derived indexes, caches and backups under retention policy.
+7. Calculate monthly cost for normal, 2x and 10x peak; include overages, replicas, backups, egress, embeddings and reranking.
+8. Define quota alerts and safe degradation. If semantic search is unavailable, exact lexical/database search may remain available; do not return stale or cross-tenant results.
+9. Do not claim 1M-user capacity until quotas, regional availability, load tests, recovery tests and cost projections are verified.
+
+### 7. Security, privacy and operational controls
+
+- Search endpoints must enforce the same tenant and object authorization as source APIs. Search indexes are not an authorization bypass.
+- Apply tenant/visibility filters server-side before returning results; vector retrieval must not leak snippets or metadata from unauthorized objects.
+- Treat indexed documents, extracted text, embeddings and metadata as derived copies of personal data. Define retention, deletion, export, residency and processor agreements.
+- Avoid embedding secrets, tokens, private notes or sensitive records without a documented purpose and protection model.
+- Restrict index admin, ingestion, query and snapshot permissions separately. Rotate API keys and keep them server-side.
+- Encrypt transport and storage; validate vendor encryption, key management, audit logs, backup controls and private networking for the selected plan.
+- Validate input length, query complexity, filter expressions and rate limits to prevent abuse and denial of service.
+- Prevent injection into query DSLs, filter syntax, ranking rules and ingestion pipelines with strict schemas and safe SDK/API inputs.
+- Maintain deterministic document IDs, idempotent upserts and a replayable source-of-truth ingestion stream.
+- Version embedding models, dimensions, preprocessing and index schema. Changes can require a new index and controlled migration.
+- Maintain relevance evaluation sets and regression tests; retrieval speed alone is not search quality.
+- Keep audit records for privileged index changes and bulk exports; minimize retention of raw queries that may contain personal data.
+
+### 8. D39 provider assessment
+
+- **Hosted lexical search:** Algolia, Meilisearch Cloud, Typesense Cloud, Elastic Cloud.
+- **Hosted vector:** Pinecone, Qdrant Cloud, Weaviate Cloud, Zilliz Cloud, Chroma Cloud.
+- **Database-native:** PostgreSQL full-text search + pgvector, including Supabase/Neon managed Postgres subject to their plan limits.
+- **Open-source self-managed:** OpenSearch, Solr, Meilisearch Community Edition, Typesense, Qdrant, Weaviate, Milvus, Vespa, pgvector.
+- **Permanent-free hosted options:** Algolia, Pinecone Starter, Weaviate Free, Qdrant Free, Supabase/Neon database tiers; each has material limits and some require a card or suspend/scale to zero.
+- **No-card production-grade free option:** none qualified from the reviewed offers.
+- **1M-user free capacity:** NOT VERIFIED. No free tier is demonstrated to provide sufficient throughput, index size, HA, SLA and recovery for one million users.
+- **Commercial-use note:** verify exact current license and edition for every self-hosted engine, especially enterprise features and dual-licensed components.
+
+### 9. Official references
+
+- Algolia pricing: https://www.algolia.com/pricing
+- Meilisearch Cloud pricing and trial: https://www.meilisearch.com/pricing
+- Meilisearch editions and licensing: https://github.com/meilisearch/meilisearch
+- Typesense Cloud pricing calculator: https://cloud.typesense.org/pricing/calculator
+- Typesense Cloud free-tier lifetime allowance: https://cloud-help.typesense.org/article/how-does-the-free-tier-work
+- Pinecone pricing: https://www.pinecone.io/pricing/
+- Pinecone Starter quotas and usage: https://www.pinecone.io/pinecone-answers/
+- Qdrant Cloud free tier and card requirement: https://qdrant.tech/cloud/
+- Qdrant source and license: https://github.com/qdrant/qdrant
+- Weaviate Cloud pricing and limits: https://weaviate.io/pricing
+- Supabase pricing and database quotas: https://supabase.com/pricing
+- Neon FAQ and free-plan behavior: https://neon.com/faqs
+- MongoDB Atlas pricing: https://www.mongodb.com/pricing
+- Amazon OpenSearch Service pricing: https://aws.amazon.com/opensearch-service/pricing/
+- pgvector source and license: https://github.com/pgvector/pgvector
+- OpenSearch project and license: https://opensearch.org/
+- Apache Solr: https://solr.apache.org/
+- Vespa documentation: https://docs.vespa.ai/
+
+**D39 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, credentials, billing, staging, production resources or external execution changed.**
