@@ -588,3 +588,131 @@ Before any provider is connected, record:
 8. Owner approval before account creation, connection, secrets, staging writes, or production changes.
 
 **No provider in this addendum has been connected, activated, or approved for production.** This update changes documentation only.
+
+
+## Addendum C — Chess data, media delivery, notifications, analytics, and privacy
+**Research date:** 30 December 2026  
+**Scope:** Additional application-level providers and public data sources. This is research/documentation only; no account, integration, or production approval is implied.
+
+### C1. Chess platforms, player ratings, and tournament data
+
+| Source | Public data / interface | Cost and access model | Constraints / recommended use | Registry status |
+|---|---|---|---|---|
+| Lichess API | Player profiles, games, studies, tournaments, broadcasts, puzzles, opening data, and other documented endpoints | Public API is available without a paid API subscription; OAuth is used for authenticated user access | Respect API guidance: one request at a time; on HTTP 429, wait a full minute before resuming. Cache public data and avoid parallel fan-out | Primary public chess-data integration candidate |
+| Chess.com PubAPI | Public player profiles, ratings, archives, games, clubs, and tournament-related data | Public read-only API; no paid API plan advertised | Endpoint cache may refresh only every 12 hours; serial requests are supported, parallel requests can trigger 429; include an identifying User-Agent; clearly state CheckmaîtréX is not affiliated with Chess.com and do not copy protected UI/IP | Secondary public data candidate |
+| FIDE official ratings download | Official standard, rapid, blitz rating lists in TXT/XML; player ID, name, federation, title, ratings and related fields | Public downloadable rating files; not a guaranteed real-time API | Treat as periodic batch import, retain source period/date and import provenance; confirm reuse terms and avoid scraping undocumented endpoints | Primary official rating snapshot source |
+| FIDE official website / calendar | Official federation information, top lists, event/calendar pages | Public website; no general public developer API confirmed in this research | Do not assume HTML pages are a supported API. Seek official data feed/permission for automated calendar imports | Reference source; API status unverified |
+| National federations / event organizers | Local ratings, event calendar, pairings and results may be available through organizer feeds | Varies by federation and event; no universal free API | Prefer signed data partnerships, downloadable official files, or organizer-provided exports. Record provenance, update cadence, attribution and permission | Partner-feed candidates; verify individually |
+| Tournament platforms and organizers | Event-specific pairings, standings, PGNs, results | Varies; often event-specific | Do not scrape Chess-Results or other sites without explicit documented permission/API terms; ingest only through permitted feeds or user/organizer uploads | Unverified until permission is confirmed |
+
+**Chess data architecture recommendation:**
+- Build provider adapters behind a normalized internal schema for players, ratings, events, rounds, pairings, standings, games and broadcasts.
+- Keep platform ratings separate from FIDE ratings; never merge rating systems into one unlabeled number.
+- Store source, external ID, retrieval timestamp, source period, last successful refresh and attribution/license metadata.
+- Cache public data and apply provider-specific request queues, backoff, conditional requests and stale-data indicators.
+- Treat FIDE monthly rating files as snapshots, not live ratings.
+- Never represent a public read-only API as a game-play or move-submission API.
+
+Official references:
+- Lichess API reference: https://lichess-org.github.io/api/
+- Lichess API usage/rate-limit guidance: https://lichess.org/page/api-tips
+- Lichess Terms of Service and commercial use: https://lichess.org/terms-of-service
+- Chess.com PubAPI overview, terms and rate-limit guidance: https://support.chess.com/en/articles/9650547-what-is-the-pubapi-and-how-do-i-use-it
+- FIDE rating-list downloads: https://ratings.fide.com/download_lists.phtml
+- FIDE official site: https://www.fide.com/
+
+### C2. Image, video, and media processing
+
+| Provider | Permanent free offer | Limits / qualification | Registry status |
+|---|---|---|---|
+| Cloudinary Programmable Media | Free forever; no credit card required; 25 monthly credits | One credit can represent 1,000 transformations OR 1 GB storage OR 1 GB image bandwidth; actual usage combines transformations, storage and delivery. Free plan also supports upload API/widget, image/video transformations, video transcoding and adaptive streaming | Primary managed-media candidate for low-volume use |
+| ImageKit Media Processing + DAM | Forever Free; $0/month | 20 GB bandwidth/month, 3 GB DAM storage, 500 video processing units/month, 650 extension units/month, two users and 500 cache purge requests/month. Limit exhaustion pauses the relevant capability until reset; paid plans allow usage-based overage | Strong secondary media candidate |
+| Self-hosted media processing (FFmpeg, ImageMagick, libvips) | Open-source tools; no license charge for core use | Compute, storage, bandwidth, patching and deployment are not free; FFmpeg license/build configuration and codec patents require review | Portable option if infrastructure is available |
+| Cloud object storage + CDN | Depends on storage/CDN provider | Separate storage, egress, transformation and cache costs must be measured | Architecture pattern, not a single provider |
+
+**Media guardrails:** use signed server-side upload policies, file-type and size validation, malware scanning where available, EXIF/location metadata stripping where appropriate, image dimension limits, video duration limits, and quotas per account. Never expose provider master/API secrets in the browser. Keep original assets separate from generated derivatives and define deletion/retention behavior.
+
+Official references:
+- Cloudinary pricing: https://cloudinary.com/pricing
+- Cloudinary billing and credits: https://cloudinary.com/documentation/billing_and_plans
+- ImageKit Forever Free plan: https://imagekit.io/plans/
+- FFmpeg: https://ffmpeg.org/
+- ImageMagick: https://imagemagick.org/
+
+### C3. Notifications and event delivery
+
+| Provider | Free offer | Limits / qualification | Registry status |
+|---|---|---|---|
+| Firebase Cloud Messaging (FCM) | No-cost cross-platform push transport | Requires a trusted server environment to send messages and client integration for Android/iOS/Web; FCM is delivery transport, not a complete notification preference/workflow system | Primary push transport candidate |
+| Novu Cloud | $0/month, no credit card required; 10,000 workflow runs/month | Free plan includes all channels, unlimited subscribers, five workflows, two environments, three team members and 24-hour activity feed. Overage may be billed on applicable paid plans; stay on free plan and verify spend controls before use | Primary notification orchestration candidate |
+| OneSignal Free | $0/month | Up to 1,000 monthly active users for unlimited mobile push and in-app messaging; web push up to 10,000 subscribers per send; email up to 10,000 sends/month | Secondary managed notification candidate |
+| Knock | Free plan advertised at 10,000 messages/month | A message is counted per recipient and channel; verify workflow features, retention and overage behavior for the chosen plan | Experimental alternative |
+| Email delivery services | See earlier Brevo and Resend entries | Email is not a substitute for push; maintain bounce, unsubscribe, suppression, sender-domain and abuse controls | Existing candidates; requalify before integration |
+
+**Notification architecture recommendation:** keep a provider-neutral notification domain service. Separate event generation, user preferences, templates, delivery channels, retries, deduplication, quiet hours, device tokens, unsubscribe/suppression, and delivery audit. A provider must never decide authorization or expose private content to an unauthorized recipient.
+
+Official references:
+- Firebase Cloud Messaging: https://firebase.google.com/docs/cloud-messaging
+- Novu pricing: https://www.novu.co/pricing/
+- OneSignal pricing: https://onesignal.com/pricing
+- Knock pricing: https://knock.app/pricing
+
+### C4. Product analytics and privacy-conscious measurement
+
+| Provider | Free offer | Limits / qualification | Registry status |
+|---|---|---|---|
+| PostHog Cloud | No-card free tier; recurring monthly allowances | 1M analytics events, 5K session replay recordings, 1M feature-flag requests, 100K error-tracking exceptions, 1,500 survey responses and other product-specific allowances. Usage above free allowance can be billed on pay-as-you-go; free-plan overages may be dropped. Configure billing limits and minimize personal data | Primary managed product analytics candidate |
+| Umami Cloud Hobby | $0/month | Up to 100K events/month, one website, six-month retention; data collection pauses after limit until next month or upgrade | Primary lightweight privacy-oriented analytics candidate |
+| Umami self-hosted | Open source, free software | Hosting, database, updates, backups and monitoring are the operator's responsibility | Portable self-hosted alternative |
+| Matomo On-Premise | Core software free and open source (GPL) | Requires PHP web server and MySQL/MariaDB; hosting and operations are not free; many advanced features are paid plugins | Secondary self-hosted analytics option |
+| Matomo Cloud | Paid hosted service | Not a free-tier candidate | Paid-only |
+
+**Analytics privacy guardrails:** establish an event taxonomy before adding tracking. Do not capture message bodies, private game chat, passwords, authentication tokens, raw FIDE ID documents, or sensitive profile fields. Use pseudonymous identifiers, short retention, access controls, opt-out/consent where required, and deletion workflows. Session replay should be disabled on authentication, payment, private messaging and other sensitive screens unless masking is proven.
+
+Official references:
+- PostHog pricing: https://posthog.com/pricing
+- Umami pricing: https://umami.is/pricing
+- Matomo free/on-premise software: https://matomo.org/free-software/
+- Matomo On-Premise FAQ: https://matomo.org/faq/log-analytics-tool/is-matomo-truly-free-to-use-what-are-the-costs-or-requirements/
+
+### C5. Privacy, consent, and web application firewall components
+
+| Tool | Free availability | Scope / limitations | Registry status |
+|---|---|---|---|
+| Osano Cookie Consent (open-source library) | Free open-source JavaScript consent notice library | A consent banner alone does not establish legal compliance; configure categories, prior consent where required, consent records, vendor inventory and withdrawal behavior | Primary lightweight consent UI candidate |
+| OWASP Core Rule Set (CRS) | Free, Apache 2.0 licensed | Generic attack-detection rules for ModSecurity and compatible WAF engines; requires compatible WAF deployment, tuning and operations | Primary open-source WAF rules candidate |
+| Cloudflare Turnstile / WAF | See B2 in this registry | Managed edge service; configure server-side token verification, rules and rate limits | Existing primary managed edge candidate |
+| Data export/deletion implementation | No vendor required | Must be built into the application and verified against every data store, analytics provider, media bucket, notification provider and backup retention policy | Mandatory internal capability |
+
+**Privacy implementation checklist:** maintain a data inventory and processing purpose for each module; map personal data and retention; publish accurate privacy/terms documents; provide account export and deletion paths; define legal hold and backup expiry behavior; document processors/sub-processors and data regions; and ensure consent state is respected by analytics and optional integrations. This registry is technical preparation, not legal advice or a compliance certification.
+
+Official references:
+- Osano Cookie Consent open-source project: https://github.com/osano/cookieconsent
+- OWASP CRS project and license: https://owasp.org/projects/crs
+- Cloudflare Turnstile: https://developers.cloudflare.com/turnstile/
+
+### C6. Updated provider-to-capability shortlist
+
+| CheckmaîtréX capability | Preferred candidate(s) | Fallback / alternate | Critical qualification |
+|---|---|---|---|
+| Player public profiles and games | Lichess API | Chess.com PubAPI | Rate limits, attribution, cache freshness, provider-specific IDs |
+| Official FIDE ratings | FIDE official downloadable TXT/XML snapshots | Federation-provided official data | Monthly snapshot freshness, permitted reuse and import provenance |
+| Tournament calendar and results | Organizer/federation feeds; documented Lichess endpoints where applicable | Chess.com public tournament data | No unsupported scraping; event coverage must be verified |
+| Media upload and processing | Cloudinary | ImageKit; self-hosted tools | Strict quotas, signed uploads, deletion, storage ownership |
+| Mobile/web push | FCM | OneSignal | User preferences, token lifecycle, privacy and delivery audit |
+| Notification workflows | Novu | OneSignal / Knock | Free workflow quota, overage prevention and channel portability |
+| Product analytics | PostHog or Umami | Matomo On-Premise | Data minimization, retention, consent and spend limits |
+| Consent UI | Osano Cookie Consent | Custom accessible consent UI | Consent management must match actual tracking behavior |
+| WAF rules | Cloudflare WAF | OWASP CRS with compatible engine | Rule tuning, false positives, maintenance and rate limiting |
+
+### C7. Newly identified gaps and decisions still open
+
+1. **FIDE and federation data rights:** obtain explicit reuse/redistribution guidance for bulk rating lists, player identity data, photos and event results before commercial display or redistribution.
+2. **Philippine chess coverage:** identify official national/regional federation feeds and event organizer contacts; do not assume a standardized API exists.
+3. **Tournament calendar:** decide the authoritative event ingestion model (partner feed, organizer submission, or documented public API) and moderation/verification process.
+4. **Media capacity:** estimate expected profile photos, tournament images, short clips, uploads/month, transformations, bandwidth and retention before choosing Cloudinary vs ImageKit.
+5. **Notification policy:** define transactional vs promotional notifications, channel opt-ins, quiet hours, per-category preferences, and unsubscribe behavior.
+6. **Analytics policy:** select only the minimum analytics provider/features required and establish event taxonomy, consent, retention and deletion.
+7. **Privacy operations:** build a processor inventory, user data export/deletion workflow, retention schedule, and backup-expiry process before launch.
+
+**No service in this addendum has been connected, activated, or approved for production.** The update is documentation-only.
