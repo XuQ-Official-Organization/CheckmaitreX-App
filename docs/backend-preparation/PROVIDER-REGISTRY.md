@@ -3170,3 +3170,71 @@ Sources: https://developers.cloudflare.com/r2/pricing/ ; https://aws.amazon.com/
 - Odyssey documentation: https://pg-odyssey.tech/
 
 **D34 status: RESEARCHED AND DOCUMENTED. No application code, accounts, credentials, billing, staging or production resources changed.**
+
+
+## D35 — Object storage, file uploads, image hosting and media delivery providers
+
+**Scope:** Provider research only. This addendum covers binary/object storage, application file storage, image/video transformation and delivery, and backup/archive candidates. It does not select a production vendor or modify application code, storage buckets, accounts, credentials, billing, staging or production.
+
+### S3-compatible and general-purpose object storage
+
+- **Cloudflare R2** — S3-compatible object storage with no internet egress charge. Current Standard free allowance: 10 GB-month storage, 1 million Class A operations and 10 million Class B operations monthly; deletes, bucket deletes and multipart aborts are listed as free operations. Standard paid pricing currently lists $0.015/GB-month through Dec 31, 2026 for existing/new subscriptions before the announced change; new subscriptions on/after Jan 1, 2027 use $0.0185/GB-month. Class A is $4.50/million and Class B $0.36/million; egress remains free. Infrequent Access has separate retrieval/minimum-duration charges and is not covered by the Standard free allowance. R2 is a strong free-quota candidate for low-volume object storage, but its free allowance is not 1M-user capacity proof. Confirm payment-method requirements for account activation and billing safeguards before treating it as a no-card option.
+- **Backblaze B2** — S3-compatible object storage. First 10 GB stored is always free; pay-as-you-go pricing starts at $6.95/TB/month. Egress up to 3x average monthly storage is free; beyond that, standard overage is $0.01/GB, while many CDN/compute partner paths may qualify for free egress. Class A/B/C API calls are free for PAYG; Class D has a small charge after the daily allowance. Useful second object-store candidate and backup target; it is not an unlimited free service. Region-specific prices and partner egress terms must be checked.
+- **Google Cloud Storage** — Always Free allowance is 5 GB-month Standard storage, 5,000 Class A operations and 50,000 Class B operations per month, plus 100 GB/month outbound transfer from selected North American regions only. The free storage allowance applies only to US-WEST1, US-CENTRAL1 and US-EAST1; it is not a Manila/Asia free-region allocation. Billing account and overage exposure make it unsuitable for a strict no-card requirement unless eligibility and billing controls are independently confirmed.
+- **Amazon S3** — Mature object-storage service with lifecycle tiers, versioning, replication and extensive integrations. Free-tier eligibility is time/offer-dependent for new customers and must not be treated as permanent free storage. Requests, retrieval, transfer, replication and minimum-duration rules vary by storage class. Keep as commercial production candidate, not a no-card permanent-free fallback.
+- **Bunny Storage** — Pay-as-you-go, not free: Standard HDD starts at $0.01/GB per region, with a $1 monthly minimum; traffic from storage to Bunny CDN and API egress are advertised free, but CDN public delivery bandwidth is charged separately. Replication to multiple regions multiplies storage cost. Candidate for predictable low-cost delivery, not free tier.
+- **Wasabi Hot Cloud Storage** — APAC published price is $7.99/TB/month, with no separate egress/API fees subject to policy. However, PAYG has a 1 TB monthly minimum and a 90-day minimum storage duration; deleted objects inside the retention period can still be billed. Not economical for tiny volumes and not a free fallback.
+
+### Application-integrated file storage and backend platforms
+
+- **Supabase Storage** — Free plan includes 1 GB object storage; global upload file-size limit on Free is capped at 50 MB. Pro/Team list 100 GB included storage, with overage at $0.0213/GB-month. Image transformations incur separate charges. Storage bandwidth/egress quotas are separate from stored GB and must be checked for the chosen plan. Useful integrated option for small files and authenticated app assets, but a 1 GB free quota is not a production media library for 1M users.
+- **Firebase Cloud Storage** — Important plan change: Firebase Storage requires the pay-as-you-go Blaze plan, including for newly created default buckets; no-cost GCS usage may still apply within eligible limits, but Spark projects cannot access Storage buckets. Therefore it does not satisfy a strict no-billing-profile/no-card requirement even when actual usage is within a no-cost allowance.
+- **Google Cloud Storage Always Free** — Can be used directly as object storage, but only the listed US regions receive the Always Free storage/operation allowance. It is a separate evaluation from Firebase Storage; Firebase's Blaze requirement still applies to Firebase Storage access.
+- **Supabase and Firebase are application-integrated storage products, not independent backup copies by default.** A provider outage, project suspension or account issue can affect both app APIs and file delivery if the same project is used for everything. Independent object-store backups and restore tests remain separate requirements.
+
+### Image transformation, video processing and media delivery
+
+- **ImageKit Forever Free** — Official plan lists 20 GB monthly bandwidth, 3 GB DAM storage, 500 video units/month, 650 extension units/month, two users and 500 cache purge requests/month. If a monthly allowance is exhausted, the related free functionality stops until reset; paid Lite starts at $9/month plus usage, with bandwidth/storage overage. Strong low-traffic image/media optimization candidate, but 20 GB bandwidth and 3 GB storage are far below a 1M-user guarantee.
+- **Cloudinary Free** — $0 forever, no credit card required; current pricing page lists 25 monthly credits, 3 users/one account, image and video APIs, transformations, transcoding/adaptive streaming and CDN delivery. One credit can be used as 1 GB managed storage, 1 GB image bandwidth or 1,000 transformations (video delivery has a different credit ratio). The monthly credit pool is shared across services, so it is not 25 GB of storage plus 25 GB bandwidth plus transformations. Appropriate for evaluation/small workloads, not a 1M-user media plan.
+- **Bunny CDN + Bunny Storage** — Paid usage-based combination; Storage-to-CDN origin traffic is advertised free, but end-user CDN bandwidth is billed by region. Standard Asia/Oceania CDN pricing is currently $0.03/GB and account monthly minimum is $1. Useful commercial candidate where delivery costs can be forecast.
+- **Cloudflare R2 + Cloudflare CDN/Workers** — R2 egress is free, but transformation/compute, cache behavior, Workers usage and image-processing features have separate plan/usage rules. R2 alone does not resize, transcode, moderate or optimize uploaded media; treat processing as a separate provider/workload.
+- **Cloudinary and ImageKit are media management/transformation platforms, not substitutes for a generic immutable backup service.** Confirm original-file retention, version history, export options, asset deletion recovery, transformation limits and delivery behavior before relying on them as the only copy.
+
+### Upload workflow, security and operational controls
+
+- Prefer direct-to-object-storage uploads using short-lived signed upload URLs or scoped upload tokens. Keep permanent service credentials server-side; never embed account-wide S3 keys in Android/web clients.
+- Validate authorization before issuing an upload token. Enforce per-user and per-tenant quotas, file count, byte size, MIME allowlists, extension/content-type consistency, and generated object keys. Do not trust client filenames or declared MIME types.
+- Use multipart/resumable uploads for large or unstable mobile connections; test pause/resume, duplicate completion, expired signatures, abandoned multipart cleanup and checksum verification.
+- Quarantine untrusted uploads until malware/content inspection completes. Use image decoding/re-encoding and metadata stripping where appropriate; reject malformed files and decompression bombs. Keep original files private until moderation and authorization are complete.
+- Separate public assets from private user documents. Private downloads should use authenticated access or short-lived signed URLs; test object-level authorization and cross-tenant isolation.
+- Configure lifecycle/retention policies, versioning or object lock where required, deletion policies, encryption, access logs, audit trails, key rotation, CORS and CDN cache invalidation. A lifecycle rule is not a backup.
+- Define recovery objectives: RPO/RTO, retention window, immutable/off-account backup, restore frequency, checksum verification and recovery ownership. Cross-provider copies should not share the same account credentials or deletion blast radius.
+- Confirm region, replication topology, data residency, contractual data-processing terms and cross-border transfer implications before storing personal documents or identity-related uploads.
+
+### D35 fallback, commercial-use and 1M-user assessment
+
+- **Object-storage candidates:** Cloudflare R2, Backblaze B2, Google Cloud Storage and Amazon S3 are credible object-storage services; Bunny Storage and Wasabi are additional low-cost commercial candidates. R2 and B2 each publish a small permanent/free allowance, but payment method, account eligibility, region and quota conditions must be verified. Google free storage is region-limited and S3 free offers are time-limited/eligibility-bound.
+- **Application file storage candidates:** Supabase Storage and Firebase Storage are integrated alternatives, but Supabase Free is only 1 GB and Firebase now requires Blaze billing. Neither proves a no-card 1M-user storage path.
+- **Media transformation candidates:** ImageKit and Cloudinary publish permanent free entry tiers, but their bandwidth/credit limits are low. Bunny is a paid delivery candidate. Do not count the same provider's storage and CDN bandwidth as separate free allowances unless the pricing explicitly says so.
+- **Fallback independence:** two brand names do not guarantee independent recovery. A primary and fallback should use separate credentials, separate account/project boundaries, documented object replication or backup jobs, checksum reconciliation, and a tested restore path. CDN cache is not a backup; cross-region replication within one provider is not a cross-provider backup.
+- **1M-user model:** registered users do not define storage demand. Model active uploaders/day, files/user, average and p95 file size, daily upload GB, retained GB, read/download GB, request count, image variants per upload, video minutes/transcodes, cache hit ratio, hot-object skew, geographic distribution, deletion/retention and backup multiplier. Calculate both monthly storage and delivery egress. A profile-avatar-heavy app and a video-heavy app have radically different costs.
+- **Capacity conclusion:** no provider free tier listed here is proven to cover production storage and delivery for 1M users. R2's egress-free model and B2's first-10-GB/free-3x-egress offer are useful low-cost candidates, not proof of unlimited throughput or free scale. 1M-user qualification remains **UNVERIFIED** until representative upload/download load tests, region/latency checks, backup/restore drills, quota-exhaustion tests and a monthly cost envelope are completed.
+
+**D35 primary references**
+- Cloudflare R2 pricing, free tier and announced 2027 price change: https://developers.cloudflare.com/r2/pricing/
+- Cloudflare R2 limits: https://developers.cloudflare.com/r2/platform/limits/
+- Backblaze B2 pricing, 10 GB free and 3x egress: https://www.backblaze.com/cloud-storage/pricing
+- Supabase Storage pricing: https://supabase.com/docs/guides/storage/pricing
+- Supabase upload limits: https://supabase.com/docs/guides/storage/uploads/file-limits
+- Supabase bandwidth and egress: https://supabase.com/docs/guides/storage/serving/bandwidth-and-storage
+- Google Cloud Storage pricing and Always Free regional limits: https://cloud.google.com/storage/pricing
+- Firebase Storage Blaze requirement: https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024
+- Bunny Storage pricing: https://bunny.net/pricing/storage/
+- Bunny CDN regional pricing: https://bunny.net/pricing/cdn/
+- Wasabi pricing and APAC minimums: https://wasabi.com/pricing/faq
+- ImageKit Forever Free limits and plans: https://imagekit.io/plans/
+- ImageKit free-plan quota exhaustion behavior: https://imagekit.io/docs/how-pricing-works
+- Cloudinary free plan and monthly credits: https://cloudinary.com/pricing
+- Amazon S3 pricing: https://aws.amazon.com/s3/pricing/
+
+**D35 status: RESEARCHED AND DOCUMENTED. No application code, accounts, credentials, billing, staging or production resources changed.**
