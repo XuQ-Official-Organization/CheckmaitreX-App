@@ -2192,3 +2192,72 @@ Sources: Atlassian Statuspage pricing https://www.atlassian.com/software/statusp
 
 Status: MULTIPLE CANDIDATES DOCUMENTED — NOT QUALIFIED FOR 1M ACTIVE USERS — NO TWO VERIFIED PERMANENT-FREE PRODUCTION FALLBACKS PER CATEGORY.
 
+
+
+## D21 — Domain/DNS, TLS certificates, email authentication, API protection and bot mitigation providers
+
+Research date: 2026-12-30. Provider research only. A domain name registration itself is normally a paid, renewable asset; free DNS hosting or free TLS does not make the registered domain free. No application architecture, integration design, or implementation is included.
+
+### Authoritative DNS and domain services
+
+| Provider | Published free allowance / terms | Qualification |
+|---|---|---|
+| Cloudflare DNS | Free authoritative DNS; no DNS-query cap and no query charge on Free, Pro, or Business plans. Free plan also lists Universal SSL, CDN, basic WAF, bot protection and DDoS protection. | Strong free DNS candidate. The domain registration remains separately paid unless a genuinely free domain is obtained; Free plan is described for personal/hobby projects and non-business-critical sites. |
+| deSEC | Free DNS hosting, DNSSEC always enabled, API/integration support; no fixed query allowance surfaced on its public page. Registration of .dedyn.io subdomains is currently suspended. | Candidate DNS alternative; need verify acceptable zone/domain eligibility, commercial terms, service limits and SLA before production qualification. |
+| ClouDNS Free DNS | 1 zone, 50 records, 500K DNS queries/month, 4 unicast servers, 1 mail forward, 1 dynamic DNS hostname; free forever. | Useful secondary DNS candidate for small workloads, but 500K monthly queries is a strict ceiling and Free has no advertised premium Anycast/failover. |
+| PTRDNS Free DNS | 1 zone, unlimited records, 200K DNS queries/month, DNSSEC and API; free plan is described for personal projects/labs/small projects. Credit card required by its billing platform. | Not eligible under no-card preference and not qualified for commercial scale. |
+
+Sources: Cloudflare DNS FAQ https://developers.cloudflare.com/dns/faq/ ; Cloudflare plan comparison https://www.cloudflare.com/plans/ ; deSEC https://desec.io/ ; ClouDNS https://www.cloudns.net/managed-dns/ ; PTRDNS https://www.ptrdns.net/freedns .
+
+### TLS/SSL certificate authorities
+
+| Provider | Published free allowance / terms | Qualification |
+|---|---|---|
+| Let's Encrypt | Publicly trusted certificates at no charge; published limits include 300 new orders/account/3 hours and 50 certificates per registered domain/7 days. ARI-supported renewals are exempt from rate limits. | Strong permanent-free automated TLS candidate; issuance limits and renewal automation still apply. |
+| Google Trust Services Public CA | ACME certificates available at no charge to users with a Google Cloud account; ACME operations are subject to quotas. | Additional CA candidate, but Google Cloud account eligibility and quotas apply; account setup may involve billing identity even when issuance itself is free. |
+| ZeroSSL Free | No card; 3 lifetime certificates in the free plan (not a recurring 3-per-month allowance); ACME/API listed. | Limited testing/small project option, not a scalable renewal fallback. |
+
+Sources: Let's Encrypt rate limits https://letsencrypt.org/docs/rate-limits/ ; Google Trust Services announcement https://security.googleblog.com/2023/05/google-trust-services-acme-api_0503894189.html and Public CA docs https://docs.cloud.google.com/certificate-manager/docs/public-ca-tutorial ; ZeroSSL pricing https://zerossl.com/pricing .
+
+### Email domain authentication and DMARC monitoring
+
+| Provider / method | Published free allowance / terms | Qualification |
+|---|---|---|
+| DNS-hosted SPF, DKIM and DMARC records | DNS TXT records are part of domain DNS hosting; no separate paid authentication service is required to publish standards-based records. | Core protocol configuration, not a hosted monitoring provider. SPF must be a single record and is subject to the 10-DNS-lookup limit. |
+| DMARCTrust | Free monitoring for 1 domain; 50 aggregate reports/month in full detail; 7-day history; no card. | Good lightweight monitoring candidate; limited report volume/history. |
+| CertaDNS | Free, no-card, no-expiry tier: 1 domain, 1 user, 14-day history, hosted DMARC/BIMI and aggregate/forensic report processing as listed. | Additional DMARC monitoring candidate; verify report-volume and operational terms before large-scale qualification. |
+| DMARCeye | Provider announced a free plan for monitoring one email-sending domain without a card. | Candidate; precise report quota, retention, export and service terms need validation. |
+
+Sources: DNSimple SPF/DKIM/DMARC guidance https://support.dnsimple.com/articles/email-authentication/ ; DMARCTrust https://www.dmarctrust.com/ ; CertaDNS https://certadns.com/email-authentication ; DMARCeye announcement https://dmarceye.com/insights/dmarceyes-new-free-plan-lowering-the-barrier-to-dmarc-management .
+
+### API rate limiting, WAF and bot mitigation
+
+| Provider | Published free allowance / terms | Qualification |
+|---|---|---|
+| Cloudflare Free security | Free plan includes basic WAF protections, Bot Fight Mode, unmetered DDoS protection and Turnstile. Turnstile Free supports up to 20 widgets and unlimited challenges/verification requests, with 10 hostnames per widget. | Strong free baseline for bot challenges and common threats. Advanced Bot Management is Enterprise; granular Rate Limiting is a paid add-on starting at $5/month according to Cloudflare's plan/use-case pages. |
+| hCaptcha Basic | Previously catalogued in D14 as a free CAPTCHA candidate; current no-card, commercial eligibility, quotas and terms require revalidation before it is treated as a production fallback. | Candidate only; not qualified in this batch. |
+| reCAPTCHA | Previously catalogued in D14; current pricing/thresholds and billing eligibility require revalidation. | Candidate only; not qualified in this batch. |
+
+Sources: Cloudflare Turnstile plans https://developers.cloudflare.com/turnstile/plans/ ; bot solutions https://developers.cloudflare.com/bots/ ; Cloudflare personal/free plan https://www.cloudflare.com/personal/ ; rate limiting https://www.cloudflare.com/products/rate-limiting/ .
+
+### Important technical and commercial qualifications
+
+- Cloudflare's authoritative DNS query allowance is not the same thing as an API request allowance, Worker request quota, or protection against application-layer abuse.
+- Turnstile unlimited verification requests do not mean unlimited backend compute, unlimited WAF rules, unlimited analytics retention, or an SLA for every workload.
+- Cloudflare Free Bot Fight Mode is baseline automated-traffic mitigation, not enterprise bot scoring or full fraud prevention.
+- Cloudflare's product pages describe Free for personal/hobby or non-business-critical use in some contexts. Commercial/business-critical eligibility and contractual guarantees must be checked against the applicable current terms and product-specific documentation.
+- Let's Encrypt and Google Trust Services issue certificates; they do not replace DNS hosting, domain registration, secure private-key storage, renewal monitoring, or origin security.
+- TLS certificate limits should be respected; use ACME renewal information (ARI) where supported and avoid repeated fresh issuance during routine renewals.
+- SPF, DKIM and DMARC records must be maintained for every legitimate sender. Multiple SPF TXT records at the same domain can cause SPF evaluation failure; SPF also has a 10-DNS-lookup limit. DMARC monitoring services are complementary, not substitutes for correct DNS records.
+- A free DNS service's query ceiling must be compared with actual recursive resolver traffic and TTL behavior, not registered-user count alone.
+
+### Million-user and fallback verdict
+
+- Cloudflare DNS has no published DNS query cap on Free plans, making it a strong candidate for DNS hosting, but this does not imply that every Cloudflare security/API product is unlimited or free.
+- ClouDNS Free's 500K monthly DNS query allowance and PTRDNS Free's 200K allowance are not sufficient evidence for a million-user production service; PTRDNS additionally requires a card and targets personal/small projects.
+- Let's Encrypt is a strong no-cost TLS issuer, but certificate issuance limits apply. ZeroSSL Free's 3 lifetime certificates are not a viable equivalent production fallback.
+- DMARCTrust, CertaDNS and DMARCeye provide monitoring alternatives, but quotas, retention and export differ. No two have passed operational verification or failover testing.
+- hCaptcha and reCAPTCHA remain unqualified until current commercial eligibility, no-card status, quotas and terms are confirmed.
+- No DNS failover, registrar transfer, certificate renewal, key-rotation, WAF/rate-limit, bot-bypass, or incident recovery test has been performed.
+
+Status: PROVIDER CANDIDATES DOCUMENTED — PARTIAL NO-COST OPTIONS EXIST — NOT QUALIFIED FOR 1M ACTIVE USERS — NO TWO VERIFIED PERMANENT-FREE PRODUCTION FALLBACKS PER CATEGORY.
