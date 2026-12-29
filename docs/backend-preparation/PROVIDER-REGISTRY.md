@@ -3404,3 +3404,181 @@ Sources: https://developers.cloudflare.com/r2/pricing/ ; https://aws.amazon.com/
 - OAuth 2.0 Security Best Current Practice: https://www.rfc-editor.org/rfc/rfc9700
 
 **D37 status: RESEARCHED AND DOCUMENTED. No application code, accounts, credentials, billing, staging or production resources changed.**
+
+
+---
+
+## D38 — Authorization, permissions, roles, policy engines, ReBAC and fine-grained access providers
+
+**Scope:** provider research only. This addendum compares authorization engines, policy languages, managed authorization services and open-source alternatives. It does not design or implement the application architecture, create policies, connect providers, or authorize deployment.
+
+### 1. Authentication versus authorization
+
+Authentication (AuthN) establishes the identity of a human or service. Authorization (AuthZ) decides whether that principal may perform a particular action on a particular resource under current policy and context. An identity provider such as those assessed in D37 is not automatically a complete fine-grained authorization system.
+
+Core models:
+- **ACL:** explicit permissions attached to a resource or subject.
+- **RBAC:** permissions derived from assigned roles; supports role hierarchy and tenant/domain-scoped roles in suitable engines.
+- **ABAC:** decisions depend on attributes of the principal, resource, action and environment (for example, ownership, account status, classification, time or risk).
+- **ReBAC:** decisions derive from relationships among principals and resources (for example, user is member of organization, organization owns project, project contains document).
+- **PBAC:** policy rules evaluate contextual facts and produce allow/deny decisions. This is an umbrella approach rather than one universally standardized data model.
+- **Zanzibar-style authorization:** relationship tuples and a model define how permissions propagate through a graph of users, groups, organizations and objects.
+
+A production request must be enforced server-side. Hiding a button in the client, trusting a role label supplied by the browser, or checking only that a JWT is valid is not sufficient object-level authorization.
+
+### 2. Fine-grained relationship authorization systems
+
+**OpenFGA**
+- Open-source, Apache-2.0 project; CNCF incubating project. Inspired by Google Zanzibar.
+- Supports relationship-based authorization and can express common RBAC patterns and some ABAC scenarios through contextual and conditional relationship tuples.
+- Provides HTTP/gRPC APIs, SDKs, model tests, CLI, OpenTelemetry integration and production datastore options including PostgreSQL and MySQL; in-memory datastore is for non-production use.
+- Self-hosted software has no per-check license charge, but the operator pays for compute, database, networking, backups, monitoring, upgrades and HA.
+- Do not assume a free managed OpenFGA cloud quota or SLA: managed-provider availability, regional placement, current pricing, card requirements and contractual limits need separate verification before selection.
+- Best fit candidate when permissions are inherently graph-shaped: organization/project/resource membership, sharing, inherited access and delegated roles.
+
+**SpiceDB / AuthZed**
+- SpiceDB is the open-source authorization database from AuthZed; AuthZed lists its open-source edition as free, self-hosted and Apache-2.0.
+- AuthZed Cloud is a separately managed service with resource-based, pay-as-you-grow pricing. Its pricing page advertises deployment from $2/hour; treat this as a paid starting point, not a permanent free tier.
+- Dedicated cloud and enterprise/self-managed support are commercial offerings; multi-region and private dedicated infrastructure are plan/contract dependent.
+- Candidate for complex Zanzibar-style relationships and centralized permission checks. Validate datastore topology, consistency mode, tuple-write throughput, query complexity, availability, backup/restore and regional latency with workload tests.
+
+**Permify**
+- Open-source Zanzibar-inspired authorization service with RBAC, ReBAC, ABAC and policy modeling, using its own authorization API and configurable datastore.
+- Permify announced it joined FusionAuth in November 2025. Treat it as an acquired product/project within the FusionAuth ecosystem, not an independent vendor with assumed unchanged roadmap or commercial terms.
+- Open-source software can be evaluated as a self-managed candidate; no current permanent-free managed production quota is established by this research.
+- Before adoption, verify current maintenance cadence, license, support ownership, compatibility, migration/export path and roadmap under FusionAuth.
+
+### 3. Policy decision engines and policy-as-code
+
+**Open Policy Agent (OPA)**
+- CNCF graduated, open-source general-purpose policy engine; Apache-2.0.
+- Uses Rego and evaluates structured input against policy and data. It is a Policy Decision Point (PDP); the application/API/service remains the Policy Enforcement Point (PEP).
+- Designed for distributed deployments close to enforcement points. Policy/data can be distributed using bundles; bundle distribution is eventually consistent. OPA does not itself provide a complete hosted control plane by default.
+- OPA's documentation notes in-memory data, CPU/memory sensitivity and single-threaded policy evaluation per evaluation; server deployments can process concurrent requests. Raw JSON loaded into memory can use materially more RAM than serialized source data. Use representative benchmarks rather than extrapolating generic throughput.
+- Good fit for contextual rules, platform/API policy, infrastructure and cross-service policy-as-code. It is not by itself a Zanzibar relationship graph or hosted identity system.
+
+**Cedar**
+- Open-source policy language and evaluation engine, Apache-2.0.
+- Supports fine-grained RBAC and ABAC-style policies, with schema validation and a design focused on analyzability and bounded-latency evaluation.
+- Amazon Verified Permissions is a managed service that stores and evaluates Cedar policies. Cedar itself is not the managed service and does not imply free cloud execution.
+- Consider Cedar where policy correctness, validation and a well-defined principal/action/resource model matter; separately assess managed-service lock-in, policy administration and audit requirements.
+
+**Amazon Verified Permissions**
+- Managed fine-grained authorization service using Cedar; pay-per-request, no upfront or minimum request fee.
+- Published single authorization request price: $0.000005 per API request (approximately $5 per one million single-check API calls at that listed rate).
+- Published batch authorization pricing: first 40 million batch API requests/month at $0.00015 per API request, next 60 million at $0.000075, and above 100 million at $0.00004. The unit is the batch API request, not each individual authorization inside that batch; batch size and application call pattern therefore materially affect effective cost.
+- The pricing page states the same listed request pricing across Regions. This is not a free tier. Additional AWS networking, logging, data transfer and surrounding service charges may apply.
+- Before use, verify supported region, service quotas, request size, policy/store limits, token integration, throughput quota, availability/SLA and data residency. Pricing alone is not a capacity guarantee.
+
+### 4. Contextual RBAC/PBAC engines and libraries
+
+**Cerbos PDP / Cerbos Hub**
+- Cerbos PDP is an open-source Apache-2.0 policy decision point. It uses human-readable YAML policies, supports RBAC/ABAC/PBAC patterns, is stateless, and can run self-hosted, as a sidecar or in serverless environments.
+- Cerbos states its open-source PDP is free forever with no limit on checks or environments; infrastructure, policy distribution, testing and audit operations still need to be operated or separately paid for.
+- Cerbos Hub pricing currently lists:
+  - Open source: free forever, self-managed PDP and community support.
+  - Proof of Concept: $0/month, up to 100 monthly active principals, one workspace, two developers, two simultaneous PDPs, up to five custom tenants and limited audit retention/features.
+  - Development: from $25/month, first 100 monthly active principals included; published page lists a three-month free trial.
+  - Production: from $933/month, first 5,000 monthly active principals included, with higher operational limits and SLA.
+- The PoC tier is not a production fallback and the three-month trial is not permanent free. The open-source PDP can still serve as a self-managed option, but does not include the managed control-plane experience.
+- The vendor describes sub-millisecond policy evaluation for its stateless PDP; this is a product claim, not a guaranteed end-to-end authorization latency under our workload. Independently benchmark full request path, data enrichment and policy distribution.
+
+**Apache Casbin**
+- Open-source authorization library with multiple language implementations and model-driven enforcement.
+- Supports ACL, RBAC, domain/tenant-scoped RBAC, ABAC, PBAC and relationship patterns. Policies can be stored in memory, files or external database adapters.
+- Casbin is a library, not a hosted authorization service: it does not authenticate users and does not automatically maintain the complete user/role directory. Application code and storage adapters remain the operator's responsibility.
+- Strong candidate for application-local or service-local policy evaluation when a graph authorization database is unnecessary. Assess adapter consistency, policy reload, distributed cache invalidation and concurrency behavior.
+
+### 5. Provider classification and fallback reality
+
+| Candidate | Type | Permanent free path | Hosted/managed cost status | Role |
+|---|---|---|---|---|
+| OpenFGA | ReBAC authorization service | Open-source self-hosted | Managed pricing/quota not qualified here | Relationship graph |
+| SpiceDB | ReBAC authorization database | Open-source self-hosted | AuthZed Cloud paid usage-based; published from $2/hour | Relationship graph |
+| Permify | ReBAC authorization service | Open-source self-hosted candidate | Current managed terms not qualified | Relationship graph |
+| OPA | General policy engine | Open-source self-hosted | No default hosted control plane | ABAC/PBAC and platform policy |
+| Cedar | Policy language/evaluation engine | Open-source library | Managed AWS Verified Permissions is paid | RBAC/ABAC policy evaluation |
+| Cerbos PDP | Contextual policy engine | Open-source self-hosted, free forever | Hub production plan paid; PoC has 100 active-principal cap | RBAC/ABAC/PBAC |
+| Casbin | Authorization library | Open-source library | No hosted service implied | In-process RBAC/ABAC/PBAC |
+
+**Fallback conclusion:** There are multiple viable open-source alternatives across both relationship authorization and policy evaluation. They are not drop-in interchangeable and do not constitute two independent permanent-free managed production providers. A self-hosted OpenFGA primary with SpiceDB as a direct failover, for example, would require model translation, data synchronization, tested consistency and migration procedures; merely having two products does not create safe automatic failover. Cerbos, OPA, Cedar and Casbin solve different policy shapes and cannot be treated as interchangeable ReBAC databases.
+
+No two independent permanent-free managed authorization providers with verified PH production availability, contractual SLA, no-card terms and 1M-user capacity were qualified in this research.
+
+### 6. 1M-user and high-scale capacity assessment
+
+One million registered accounts is not a sizing metric for authorization. The relevant workload is:
+- MAU/DAU and peak concurrent sessions;
+- authorization checks per API request and average/peak checks per second;
+- percentage of checks involving graph traversal, group membership, inheritance or contextual attributes;
+- number of relationship tuples, tuple churn/write rate, graph depth/fan-out and tenant distribution;
+- policy count/size, context size, batch-check size and data enrichment dependencies;
+- p50/p95/p99 latency budget, availability target, regional topology and consistency requirement;
+- cache hit ratio, invalidation delay, revocation propagation time and audit-log volume.
+
+A simplistic illustration: if 100,000 users are concurrently active and each generates one API request every 10 seconds, that is 10,000 application requests/second. If each request triggers three authorization checks, the system must sustain 30,000 checks/second before retries, background work or traffic spikes. This is an illustrative load model, not a forecast or a claim that any listed free tier supports that throughput.
+
+Scale requirements:
+1. Define explicit authorization models and tenant isolation before choosing the engine.
+2. Keep simple, stable decisions close to the enforcement point where safe; do not cache mutable permissions without bounded TTL and reliable invalidation/revocation behavior.
+3. For graph systems, test relationship lookup depth, fan-out, tuple cardinality, write contention and read-after-write consistency. Measure p95/p99 under realistic graph shapes, not only flat synthetic tests.
+4. For OPA/Cedar/Casbin/Cerbos, benchmark policy evaluation with realistic policy size, context, data and concurrency; measure policy reload/update spikes and memory pressure.
+5. Use batch checks only where semantics and response handling are correct; batch request billing and batch failure behavior must be included in cost models.
+6. Require fail-closed behavior for protected operations when the authorization decision cannot be obtained. Define narrowly scoped, explicitly safe degraded behavior for public/read-only endpoints only.
+7. Maintain versioned policy/model definitions, automated allow/deny regression tests, migration compatibility tests and staged rollout/rollback procedures.
+8. Log decision metadata and policy/model version while minimizing personal data. Protect logs from tampering and restrict access.
+9. Run multi-tenant isolation tests, cross-tenant IDOR tests, privilege-escalation tests, revoked-session/role tests, and race-condition tests.
+10. Do not advertise a 1M-user capacity claim until load tests, failover tests, quota confirmation and cost projections support it.
+
+### 7. Security and operational requirements
+
+- Every protected API operation must enforce authorization on the server; client UI controls are presentation only.
+- Default deny; explicitly define allow rules and precedence. Test conflicting allow/deny cases.
+- Bind principal identity to a verified authentication context. Never trust user ID, tenant ID, role, owner ID or resource scope supplied only by the client.
+- Check both tenant boundary and object-level permission on every resource access. Prevent insecure direct object references and cross-tenant lookups.
+- Separate platform-owner, organization-admin, project-admin, moderator, member, guest and service identities only where their privileges are explicitly modeled; avoid global administrator shortcuts.
+- Apply least privilege to service-to-service identities and machine principals.
+- Protect policy/model writes with privileged access, review, immutable version history and rollback. A policy author must not be able to silently bypass independent review for high-risk permission changes.
+- Define consistency expectations for role revocation, membership removal, account suspension and ownership transfer. Test propagation delay and stale-cache behavior.
+- Authorization outage should not silently become allow. Define timeout, circuit-breaker, retry, bulkhead and fail-closed behavior.
+- Keep policy decision logs, administrative change logs and data-access audit logs distinct; define retention, redaction and access controls.
+- Test policy changes against a representative corpus before distribution. Use canary rollout and rollback for incompatible model changes.
+- Avoid sending secrets, full personal records or unnecessary resource contents into policy context.
+
+### 8. D38 assessment for provider registry
+
+- **Best ReBAC candidates for further technical evaluation:** OpenFGA, SpiceDB, Permify.
+- **Best policy-as-code candidates:** OPA, Cedar, Cerbos PDP.
+- **Lightweight library candidate:** Casbin.
+- **Managed commercial candidate:** Amazon Verified Permissions; AuthZed Cloud and Cerbos Hub are additional paid managed/control-plane options.
+- **Permanent-free route:** open-source self-managed software is available, but the compute, database, HA, operations and audit stack are not free by virtue of the license.
+- **Free-tier route:** Cerbos Hub PoC is capped and non-production oriented; it is not a 1M-user free production plan.
+- **Fallback status:** multiple software alternatives exist, but no two independently managed, permanent-free, production-qualified fallback providers were verified.
+- **1M-user status:** NOT VERIFIED. No provider is marked capable of serving one million users from a free tier based on account count alone.
+
+### 9. Official references
+
+- OpenFGA overview, features and datastore options: https://openfga.dev/docs/fga
+- OpenFGA project status: https://openfga.dev/project
+- OpenFGA source and Apache-2.0 license: https://github.com/openfga/openfga
+- AuthZed pricing and self-hosted/Cloud distinction: https://authzed.com/pricing
+- SpiceDB overview: https://authzed.com/spicedb
+- OPA documentation and architecture: https://www.openpolicyagent.org/docs
+- OPA management APIs and distributed deployment: https://www.openpolicyagent.org/docs/management-introduction
+- OPA policy bundles and eventual consistency: https://www.openpolicyagent.org/docs/management-bundles
+- OPA policy performance and memory considerations: https://www.openpolicyagent.org/docs/policy-performance
+- OPA deployment and PDP/PEP responsibilities: https://www.openpolicyagent.org/docs/deploy
+- OPA source and Apache-2.0 license: https://github.com/open-policy-agent/opa
+- Cedar policy project and Apache-2.0 license: https://github.com/cedar-policy
+- Amazon Verified Permissions overview: https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html
+- Amazon Verified Permissions pricing: https://aws.amazon.com/verified-permissions/pricing/
+- Cerbos pricing: https://www.cerbos.dev/pricing
+- Cerbos PDP product details: https://www.cerbos.dev/product-cerbos-pdp
+- Cerbos Hub and open-source PDP distinction: https://docs.cerbos.dev/cerbos-hub/
+- Cerbos source: https://github.com/cerbos/cerbos
+- Apache Casbin overview and supported models: https://casbin.apache.org/docs/overview/
+- Casbin supported authorization models: https://casbin.apache.org/docs/supported-models/
+- Permify project and FusionAuth acquisition notice: https://github.com/Permify/permify
+- Permify/FusionAuth company announcement: https://permify.co/company/about/
+
+**D38 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, credentials, billing, staging, production resources or external execution changed.**
