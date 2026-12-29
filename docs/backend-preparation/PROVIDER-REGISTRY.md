@@ -2261,3 +2261,73 @@ Sources: Cloudflare Turnstile plans https://developers.cloudflare.com/turnstile/
 - No DNS failover, registrar transfer, certificate renewal, key-rotation, WAF/rate-limit, bot-bypass, or incident recovery test has been performed.
 
 Status: PROVIDER CANDIDATES DOCUMENTED — PARTIAL NO-COST OPTIONS EXIST — NOT QUALIFIED FOR 1M ACTIVE USERS — NO TWO VERIFIED PERMANENT-FREE PRODUCTION FALLBACKS PER CATEGORY.
+
+
+## D22 — Payment gateways, subscription billing, tax/e-invoicing, fraud and financial notifications
+
+Research date: 2026-12-30. Provider research only. Payment processing is not a free-tier service: most gateways have no setup/monthly fee but deduct transaction fees. No app architecture, payment-flow design, database design, or implementation is included.
+
+### Philippines payment gateways and payment acceptance
+
+| Provider | Published pricing / availability | Qualification |
+|---|---|---|
+| PayMongo | Free signup/setup; no monthly fee on standard payments. Published rates include local cards 3.125% + PHP 13.39, GCash 2.23%, Maya 1.79%, QRPh 1.34%, and other channel-specific fees; VAT applies to fees. API and hosted checkout available. | Strong Philippines-focused candidate; account/business KYC and activation approval apply. Not free processing. |
+| Xendit Philippines | No setup/monthly/maintenance fees stated for many channels; transaction pricing includes QRPh 1.5% (minimum PHP 15) + PHP 11 Xendit processing fee; Maya 2% + PHP 11; GCash 2.3% on its dedicated page. | Strong local alternative; channel eligibility, merchant underwriting, settlement and current fee schedule must be confirmed. |
+| Maya Business / PayMaya Enterprise | No setup cost and no monthly fees advertised; published Checkout rates include cards 3.5% + PHP 10, Maya QR/QRPh 1%, GCash 2%, WeChat Pay 1.75%, ShopeePay 1.85% (rates can vary by product/package). | Strong local alternative; merchant onboarding and approval required. |
+| HitPay | Philippines GCash page advertises 2.3% online GCash transaction fee with no setup or monthly fee. | Candidate for GCash acceptance; validate other payment methods, eligibility and API availability for the exact business. |
+| Stripe Payments | Stripe's supported-country list does not currently list the Philippines as a direct account country. A foreign Stripe account requires a genuine eligible-country legal entity, tax ID, physical location, phone, ID and bank account. | Do not assume a Philippine individual/business can open a domestic Stripe account. Do not use fabricated foreign address/entity details. |
+
+Sources: PayMongo pricing https://www.paymongo.com/en/pricing ; PayMongo API https://www.paymongo.com/products/accept-payments/payments-api ; Xendit pricing https://www.xendit.co/en/pricing/ ; Xendit GCash https://www.xendit.co/en/gcash-payment-method/ ; Maya pricing https://www.maya.ph/business/pricing ; Maya Enterprise https://enterprise.maya.ph/payment-gateway ; HitPay https://hitpayapp.com/ph/gcash ; Stripe global availability https://stripe.com/global ; Stripe foreign account requirements https://support.stripe.com/questions/requirements-to-open-a-stripe-account-in-another-country .
+
+### Subscription billing and Merchant of Record (MoR)
+
+| Provider | Published pricing / deployment | Qualification |
+|---|---|---|
+| Paddle | Merchant of Record pay-as-you-go: 5% + USD 0.50 per checkout transaction; no monthly fee advertised. Includes payments, subscription billing, tax/compliance, fraud/chargeback and buyer support. | Hosted commercial option; merchant approval and business/product eligibility apply. Transaction fees make it non-free. |
+| Kill Bill | Apache 2.0 open-source subscription billing platform; no license fee or transaction fee, but must be hosted and operated by the user. No included support or SLA in open-source edition. | Software is free, hosting/operations are not. Not a hosted free-tier service. |
+| UniBee | Free open-source billing engine; cloud offering is managed and commercial. | Software candidate only; self-hosting and maintenance costs apply. Cloud pricing/eligibility require direct confirmation. |
+| Lemon Squeezy | Wind-down announced; no new signups from 2026-11-16 and transaction processing ends 2027-03-31. | NOT a new-project provider. Existing stores must migrate; exclude from future provider shortlist. |
+| Stripe Managed Payments | Recommended by Lemon Squeezy as its successor MoR for software/digital goods. Eligibility and availability must be verified; Stripe direct account availability does not include the Philippines. | Research candidate only; do not assume local merchant eligibility. |
+
+Sources: Paddle pricing https://www.paddle.com/pricing ; Kill Bill https://www.killbill.io/ and https://github.com/killbill/killbill ; UniBee https://unibee.dev/ ; Lemon Squeezy migration https://docs.lemonsqueezy.com/migration ; Stripe global availability https://stripe.com/global .
+
+### Tax, invoicing and Philippine e-invoicing compliance
+
+- BIR Revenue Memorandum Circular No. 98-2026 states that electronic invoices must be generated by duly registered, approved, or accredited accounting/invoicing software or systems in a structured electronic format and electronically transmitted to the buyer. It distinguishes e-invoice obligations from electronic sales reporting.
+- BIR RMC No. 110-2026 sets an accreditation framework for Electronic Invoicing Service Providers (ESPs). The circular says an ESP may not commercially deploy/activate/provide e-invoicing or electronic sales reporting unless the specific solution has a valid BIR Electronic Invoicing Solutions Accreditation Certificate.
+- A professional tax update reported that, as of its publication, BIR had not yet published an official list of accredited ESPs. This must be checked directly with BIR before selecting a commercial provider.
+- Taxpayers may use an in-house or commercially acquired solution or an ESP, subject to applicable BIR rules. Do not assume a generic PDF invoice generator, payment gateway receipt, or foreign MoR invoice alone satisfies Philippine tax-invoice requirements.
+- Candidate accounting/invoicing products may be researched later, but no vendor is marked BIR-accredited based only on marketing claims. Verify the exact product/version/configuration against the BIR accreditation certificate and current rules.
+
+Sources: BIR RMC 98-2026 https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%2098-2026%20Digest.pdf ; BIR RMC 110-2026 https://bir-cdn.bir.gov.ph/BIR/pdf/RMC%20No.%20110-2026%20Digest.pdf ; Grant Thornton Philippines update https://www.grantthornton.com.ph/insights/articles-and-updates1/lets-talk-tax/e-invoicing-countdown-closing-the-readiness-gap-before-the-31-december-2026-deadline/ .
+
+### Fraud detection and payment security
+
+| Provider | Published pricing / capability | Qualification |
+|---|---|---|
+| PayMongo Protect | Published at PHP 120,000/month platform fee plus PHP 2.90–PHP 2.45 per screening (tiered). Covers cards, e-wallets, QRPh and banking. | Paid enterprise-scale option; not free. |
+| Stripe Radar | Radar Lite fraud alerts are included at no additional charge for businesses using Stripe standard payments; paid Radar tiers are separately priced. | Not a practical Philippine domestic account fallback unless a legitimate supported-country Stripe entity exists. |
+| Paddle fraud protection | Fraud protection and chargeback handling included in its MoR offering; transaction fee is 5% + USD 0.50. | Bundled paid service, not an independent free fraud API. |
+| PayMongo / Xendit / Maya | Payment platforms advertise built-in security, chargeback/fraud handling or regulated payment processing features; detailed risk-screening quotas are not equivalent or fully published in the pricing summaries. | Do not treat gateway security claims as a separately qualified fraud-detection fallback. |
+
+Sources: PayMongo pricing https://www.paymongo.com/en/pricing ; Stripe Radar https://stripe.com/radar and https://stripe.com/radar/pricing ; Paddle https://www.paddle.com/pricing .
+
+### Financial notifications and transaction alerts
+
+- PayMongo supports email notifications and webhook alerts for payment status; Xendit and Maya also expose transaction/payment APIs and dashboard notifications. These are gateway-specific event notifications, not a general-purpose financial notification provider.
+- SMS, email and push delivery are separately metered services; their provider quotas and costs remain in the corresponding D16 and D18 categories. Do not assume webhook delivery replaces durable event reconciliation or customer notifications.
+- Provider-specific webhook retry windows, delivery guarantees, signing-key rotation and event replay must be verified in a future technical review; no webhook reliability test was performed in this research batch.
+
+### Million-user, cost and fallback verdict
+
+- No payment gateway offers unlimited free payment processing. A no-setup/no-monthly-fee account still incurs per-transaction fees, settlement constraints, KYC, underwriting and chargeback exposure.
+- At high transaction volume, transaction fees dominate infrastructure costs. Obtain written volume pricing and settlement terms rather than extrapolating small-merchant rack rates.
+- PayMongo, Xendit and Maya are three Philippine-relevant payment gateway candidates, but they are not zero-cost backups; each requires merchant approval and fee acceptance. No live account, merchant onboarding, payment test or settlement test was performed.
+- Paddle is a paid MoR alternative; Kill Bill and UniBee are free-licensed software but require paid or otherwise provisioned hosting and operational ownership.
+- Lemon Squeezy is winding down and must not be selected for a new integration.
+- Stripe is not listed as directly available for Philippine domestic accounts; foreign-account requirements are substantive legal/business requirements, not a workaround.
+- Philippine e-invoicing provider qualification is a compliance gate. No vendor is marked BIR-accredited without checking the specific valid certificate.
+- No provider in this batch is qualified as a permanent-free payment-processing fallback. For payments, the realistic objective is multi-provider commercial continuity, not free-tier redundancy.
+- No end-to-end payment, refund, chargeback, reconciliation, webhook replay, tax invoice, or settlement test has been performed.
+
+Status: PHILIPPINE PAYMENT CANDIDATES DOCUMENTED — PROCESSING IS PAID PER TRANSACTION — MO R OPTIONS ARE PAID OR SELF-HOSTED — BIR ACCREDITATION MUST BE VERIFIED — NO FREE PAYMENT FALLBACK CLAIMED.
