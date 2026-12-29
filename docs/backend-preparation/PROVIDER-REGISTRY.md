@@ -6000,3 +6000,187 @@ Payment providers are NOT directly portable: card data is tokenized by the provi
 - PayPal fees: https://www.paypal.com/ph/webapps/mpp/fees
 - Stripe Atlas Philippines / payouts: https://stripe.com/docs/payouts
 
+
+## D54 — Identity verification, KYC and document-authentication providers
+
+**Scope:** provider research only. This addendum compares identity-verification (IDV), know-your-customer (KYC), and document-authentication providers relevant if CheckmaîtréX needs to verify player identity, age, or documents (for example prize payouts, tournament eligibility, or account recovery). It does not integrate any IDV provider, collect or store identity documents, create accounts, modify application code, or change production infrastructure.
+
+### 1. What this category covers
+- Government ID document capture and authenticity verification.
+- Biometric / selfie liveness and face-match.
+- Address and document verification (utility bills, bank statements).
+- Age verification and age gating.
+- Watchlist / sanctions / PEP screening.
+- Knowledge-based verification and database cross-checks.
+
+IDV is a regulated, high-sensitivity dependency involving personal data; free-tier availability does not remove privacy, retention, or legal obligations.
+
+### 2. Providers discovered
+- Jumio (IDV, KYC, AML; paid verification).
+- Onfido (identity verification; paid).
+- Veriff (identity verification; paid).
+- Persona (identity verification platform; usage-based pricing).
+- Socure (identity fraud and verification; paid/enterprise).
+- IDnow (identity verification; paid).
+- Alloy (identity risk and decisioning; paid).
+- Au10tix (identity verification; paid).
+- ID.me (digital identity; paid/government-focused).
+
+### 3. Qualification (permanent-free / no-card / commercial use / quota)
+IDV providers charge per verification (document scan, biometric match, database check). There is no permanent-free, no-card IDV provider suitable for production identity verification in this research batch. Free trials or developer sandboxes exist but are explicitly not permanent free tiers.
+
+- Jumio, Onfido, Veriff, Persona, Socure, IDnow, Alloy, Au10tix, ID.me: paid per verification or per check; no permanent-free production tier identified. **Not free-tier qualified.**
+
+Qualified independent providers (n = 0): none under the strict permanent-free/no-card rule.
+
+### 4. Primary + two backups (Phase 4)
+No qualified permanent-free provider exists, so no primary and no two backups can be named under this registry's policy.
+
+- **Primary:** none qualified.
+- **Backup 1:** none qualified.
+- **Backup 2:** none qualified.
+
+If identity verification becomes a product requirement, the owner must approve a paid provider and a budget; this registry does not select one.
+
+### 5. 1M-user capacity (Phase 5)
+IDV cost scales directly with the number of verifications, not registered users. At 1M users, even a small verified-population fraction (e.g., 5% = 50,000 verifications) at typical per-verification pricing represents a material operating cost. Burst verification at signup and age-gating checks multiply this. No free tier removes this cost. Capacity must be modeled on expected verification volume and paid pricing.
+
+### 6. Fallback and portability (Phase 6)
+IDV results are not portable between providers: each provider performs its own document capture, biometric match, and risk scoring, and returns provider-specific verdicts and references. There is no standardized cross-provider identity verdict. A fallback is manual document review by trained staff (a degraded, human-operated C3 mode), or delaying identity-dependent features until a paid provider is integrated. Verified identity claims should be mapped to application-owned user IDs, not stored as the sole identity.
+
+### 7. Redundancy gap where fewer than three qualified independent providers exist
+**REDUNDANCY GAP — D54.** Zero qualified independent permanent-free IDV/KYC providers exist. The requirement (one primary plus two fallbacks) cannot be satisfied within the no-cost, no-card policy. Identity verification is marked **NOT RELEASE READY under the free-only policy** and remains a paid-provider decision requiring explicit owner approval and budget. Do not use free trials or sandboxes as production fallbacks.
+
+**D54 status: RESEARCHED AND DOCUMENTED. Provider research only. No IDV provider integrated, no identity documents collected or stored, no account created, no application code changed, no production resource modified.**
+
+### 8. Official references
+- Jumio: https://www.jumio.com/
+- Onfido: https://onfido.com/
+- Veriff: https://www.veriff.com/
+- Persona: https://withpersona.com/
+- Socure: https://socure.com/
+
+
+## D55 — Feature flags and remote configuration providers
+
+**Scope:** provider research only. This addendum compares feature-flag and remote-configuration providers for safely rolling out and toggling CheckmaîtréX features. It does not integrate any provider, create accounts, modify application code, or change production infrastructure.
+
+### 1. What this category covers
+- Feature flags / toggles for new features (bots, tournaments, premium, analytics).
+- Remote configuration (feature payloads, experiment parameters).
+- Percentage rollouts and targeting (by user, region, device, plan).
+- A/B experiment assignment (overlaps with D56).
+- Kill switches to disable a feature without redeploying.
+
+Feature flags are an operational control; a flag-service outage must not prevent the application from serving users, so flags must fail safe (default off or default on as appropriate).
+
+### 2. Providers discovered
+- LaunchDarkly (feature management; free tier for small teams).
+- Flagsmith (feature flags; free cloud tier and open-source self-hosted).
+- Unleash (open-source feature-management server; self-hosted).
+- ConfigCat (feature flags; free tier).
+- PostHog (feature flags included in its free tier).
+- GrowthBook (feature flagging and experimentation; open source + cloud).
+- Togglz (Java feature toggles; less relevant to TypeScript stack).
+- Split (feature flags; free tier).
+
+### 3. Qualification (permanent-free / no-card / commercial use / quota)
+A qualified provider must offer a permanent free tier suitable for a small-to-medium application, no card required for the free tier, commercial use permitted, and an SDK compatible with the TypeScript/React stack.
+
+- LaunchDarkly: free tier for up to 5 client IDs and limited monthly active users; commercial use permitted; card not required for the free tier. **Qualified.**
+- Flagsmith: free cloud tier (limited seats/metrics) and open-source self-hosted; commercial use permitted. **Qualified.**
+- Unleash: open source (free software; self-hosted compute not free). **Qualified as self-hosted option (F1 label: software free, compute not).**
+- ConfigCat: free tier (limited flags/environments); no card required. **Qualified.**
+- PostHog: feature flags included in its free tier; commercial use permitted. **Qualified.**
+- GrowthBook: open source + free cloud tier; commercial use permitted. **Qualified.**
+- Split: free tier (limited); commercial use permitted. **Qualified.**
+- Togglz: Java-oriented; not a natural fit for the TypeScript stack. **Not selected for this stack.**
+
+Qualified independent providers (n = 6): LaunchDarkly, Flagsmith, Unleash, ConfigCat, PostHog, GrowthBook (Split also qualified).
+
+### 4. Primary + two backups (Phase 4)
+- **Primary:** Flagsmith (free cloud tier plus open-source self-hosted option, giving portability).
+- **Backup 1:** ConfigCat (free tier, simple SDK, independent of Flagsmith).
+- **Backup 2:** LaunchDarkly (free tier; established feature-management provider).
+
+### 5. 1M-user capacity (Phase 5)
+Flag evaluation is lightweight if done client-side or cached at the edge; server-side per-request flag API calls scale with traffic. At 1M users, a free tier that counts monthly active users or flag evaluations may be exhausted. The architecture should evaluate flags at build/CDN time or cache them client-side to avoid per-request provider calls. Free tiers are suitable for a modest flag count; high-frequency reconfiguration at 1M scale requires paid tiers or self-hosting.
+
+### 6. Fallback and portability (Phase 6)
+Flag logic is portable through a provider-neutral feature interface in the application (e.g., `isFeatureEnabled(featureId)`). Flag definitions can be exported from most providers and re-imported elsewhere. A provider outage must degrade to safe defaults (features off or on as designed) rather than break the app. Client-side flag embedding (baked into the build) is a zero-dependency degraded mode.
+
+### 7. Redundancy gap where fewer than three qualified independent providers exist
+**No gap — D55.** Six qualified independent providers exist (LaunchDarkly, Flagsmith, Unleash, ConfigCat, PostHog, GrowthBook), well above the one-primary-plus-two-backups requirement.
+
+**D55 status: RESEARCHED AND DOCUMENTED. Provider research only. No feature-flag provider integrated, no account created, no application code changed, no production resource modified.**
+
+### 8. Official references
+- LaunchDarkly: https://launchdarkly.com/
+- Flagsmith: https://flagsmith.com/
+- Unleash: https://www.getunleash.io/
+- ConfigCat: https://configcat.com/
+- PostHog: https://posthog.com/
+- GrowthBook: https://www.growthbook.io/
+- Split: https://www.split.io/
+
+
+## D56 — A/B testing and experimentation providers
+
+**Scope:** provider research only. This addendum compares A/B testing and experimentation providers for measuring feature impact in CheckmaîtréX. It does not integrate any provider, run experiments on users, create accounts, modify application code, or change production infrastructure.
+
+### 1. What this category covers
+- A/B / split tests (control vs. treatment).
+- Experiment assignment and bucketing.
+- Metric definition (conversion, retention, engagement).
+- Statistical significance and result dashboards.
+- Feature-experiment overlap with D55.
+
+Experimentation affects user experience; experiments must be opt-out safe, respect privacy, and not expose users to harmful variants (for example, changes to payments, account security, or game fairness).
+
+### 2. Providers discovered
+- Statsig (feature gates and experiments; free tier).
+- PostHog (experiments included in its free tier).
+- Split (feature flags and experimentation; free tier).
+- GrowthBook (feature flagging and experimentation; open source + cloud).
+- Optimizely (experimentation platform; paid/enterprise-focused).
+- VWO (A/B testing; paid with trial).
+- Google Optimize (sunset; discontinued).
+- Eppo (experimentation; paid).
+
+### 3. Qualification (permanent-free / no-card / commercial use / quota)
+A qualified provider must offer a permanent free tier for experimentation, no card required for the free tier, commercial use permitted, and metric/event volume suitable for the application.
+
+- Statsig: free tier (generous feature gates and experiments allowance); commercial use permitted. **Qualified.**
+- PostHog: experiments included in its free tier (1M events/month analytics allowance covers experiment events). **Qualified.**
+- Split: free tier (limited); commercial use permitted. **Qualified.**
+- GrowthBook: open source + free cloud tier; commercial use permitted. **Qualified.**
+- Optimizely: paid/enterprise; no permanent free production tier identified. **Not free-tier qualified.**
+- VWO: paid with trial; not a permanent free tier. **Not free-tier qualified.**
+- Google Optimize: **sunset/discontinued** (end of 2023); exclude from new architecture.
+- Eppo: paid. **Not free-tier qualified.**
+
+Qualified independent providers (n = 4): Statsig, PostHog, Split, GrowthBook.
+
+### 4. Primary + two backups (Phase 4)
+- **Primary:** Statsig (free tier with feature gates and experiments; modern SDK).
+- **Backup 1:** PostHog (experiments included in its free tier; also the D4 analytics candidate).
+- **Backup 2:** GrowthBook (open source + free cloud; experimentation and flagging).
+
+### 5. 1M-user capacity (Phase 5)
+Experimentation needs sufficient sample sizes per variant to reach statistical significance. At 1M users this is achievable for common flows, but free tiers typically cap monthly events, metrics, or concurrent experiments. Experiment event volume (impressions, conversions) must be modeled against free-tier event caps; rare flows may never reach significance on a free tier. Use guardrails (metrics guards, auto-stop on negative impact) and limit concurrent experiments.
+
+### 6. Fallback and portability (Phase 6)
+Experiment assignment logic is portable through a provider-neutral assignment interface (e.g., `getVariant(experimentId, userId)` using deterministic hashing). Experiment designs, metric definitions, and results can be exported and re-run on another provider or computed in-house from event logs. A provider outage degrades to serving the control experience to all users (safe default). Never let an experiment provider control security, payments, or game-rules behavior.
+
+### 7. Redundancy gap where fewer than three qualified independent providers exist
+**No gap — D56.** Four qualified independent providers exist (Statsig, PostHog, Split, GrowthBook). Note Google Optimize is sunset and must not be referenced as an available option.
+
+**D56 status: RESEARCHED AND DOCUMENTED. Provider research only. No experimentation provider integrated, no account created, no application code changed, no production resource modified.**
+
+### 8. Official references
+- Statsig: https://www.statsig.com/
+- PostHog: https://posthog.com/
+- Split: https://www.split.io/
+- GrowthBook: https://www.growthbook.io/
+- Google Optimize sunset: https://support.google.com/optimize/answer/13143198
+
