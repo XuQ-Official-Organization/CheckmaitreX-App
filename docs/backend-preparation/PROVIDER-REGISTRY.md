@@ -1393,3 +1393,114 @@ For every primary provider and every fallback:
 - [ ] If any of these fail, mark **REDUNDANCY GAP — NOT RELEASE READY**; do not claim two production-ready fallbacks.
 
 **Honest status:** D11 supplies at least two named candidates for each major dependency, but this audit disqualifies several candidates from production fallback count. Therefore, the project is not yet proven to have two qualified, permanent-free, production-capable fallbacks for every dependency. The next task is to close each REDUNDANCY GAP with evidence-backed alternatives, or document a safe degraded mode and explicit owner-approved risk. No accounts were created, no services connected, no secrets changed, no staging writes and no production changes were made.
+
+
+---
+
+## Addendum D13 — Critical backbone fallback qualification (hosting, database, identity and object storage)
+**Audit date:** 30 December 2026  
+**Scope:** Deepen the highest-risk dependency groups identified in D12. Each named primary must have at least two fallback candidates. This addendum distinguishes technical candidates from genuinely qualified free production alternatives.
+
+### D13.1 Qualification standard for this audit
+
+A candidate is counted as a **qualified fallback** only when all of these are true:
+- The service is available as a permanent $0 tier or a truly free open-source operating mode.
+- The terms permit the intended CheckmaîtréX use.
+- The capability can serve the same required role, or the limitation is explicitly accepted as degraded mode.
+- The data/API contract can be migrated or adapted.
+- The free quota is sufficient for the defined recovery workload.
+- Account, card and region eligibility are verified.
+- The fallback can be activated without paid overage.
+- A test proves restore/failover and subsequent failback.
+
+Until these checks pass, it is a **candidate**, not a qualified backup. No live account or signup test was performed in this documentation-only audit.
+
+### D13.2 Hosting / API runtime: provider-specific chains
+
+| Primary | Fallback 1 | Fallback 2 | Assessment |
+|---|---|---|---|
+| Cloudflare Workers Free | Netlify Functions Free | Portable static emergency client (GitHub Pages or equivalent) | Netlify is a conditional API-host candidate with a monthly credit cap; static mode cannot replace authenticated API writes. **REDUNDANCY GAP for two equivalent production API fallbacks.** |
+| Netlify Functions Free | Cloudflare Workers Free | Portable static emergency client | Cloudflare is a serverless API candidate; static mode is degraded operation only. **REDUNDANCY GAP for two equivalent API fallbacks.** |
+| Any static frontend host | GitHub Pages | Netlify static deploy | C1/C2 for static assets only; neither is a substitute for the backend API, authentication or database. |
+| GitHub Pages | Netlify static deploy | Cloudflare Pages static assets | C1/C2 for static assets only; check repository visibility, commercial terms and quotas. |
+
+**Plan facts:** Cloudflare Workers Free documents 100,000 requests/day and 10 ms CPU per invocation; over-quota operations fail rather than automatically expanding free capacity. Netlify Free documents a $0 plan with a 300-credit monthly limit; included credits cover production deploys, compute, forms, bandwidth and web requests, and hard limits apply. Sources:
+- https://developers.cloudflare.com/workers/platform/pricing/
+- https://www.netlify.com/pricing/
+
+**Decision:** Cloudflare Workers remains a leading API candidate, but do not describe Netlify plus static hosting as two equivalent API backups. If the app requires two independently hosted API failovers and the free-tier ecosystem cannot satisfy that, mark the hosting requirement as a release blocker or obtain explicit owner approval for a degraded mode. Do not silently introduce a paid host.
+
+### D13.3 Database provider-specific chains
+
+| Primary | Fallback 1 | Fallback 2 | Data/plan risks |
+|---|---|---|---|
+| Cloudflare D1 | Neon Free PostgreSQL | Supabase Free PostgreSQL | Both require schema/query adapters; PostgreSQL is not SQLite/D1 drop-in compatible. |
+| Neon Free PostgreSQL | Supabase Free PostgreSQL | Cloudflare D1 | Neon Free compute suspends after 5 minutes idle and has monthly CU-hour/egress/storage limits; Supabase pauses after a week of low activity. |
+| Supabase Free PostgreSQL | Neon Free PostgreSQL | Cloudflare D1 | Supabase Free projects pause after a week of low database activity; automatic daily backups and PITR are not included. Storage objects require separate backup. |
+| Aiven Free PostgreSQL | Neon Free PostgreSQL | Supabase Free PostgreSQL | Aiven Free has 1 CPU, 1 GB RAM, 1 GB storage, single-node and inactivity power-off; not recommended for high-traffic production. |
+| Turso/libSQL | Cloudflare D1 | Neon Free PostgreSQL | SQL/data model migration required; Turso/Supabase product relationship is a corporate/control-plane correlation risk. |
+
+**Official free-plan facts rechecked:**
+- Neon Free: 100 projects; 100 CU-hours per project/month; 1 GB PostgreSQL storage per project (up to 20 GB across projects); 5 GB egress/project; 6-hour instant-restore history (up to 1 GB changes); one manual snapshot; scale-to-zero after 5 minutes. Source: https://neon.com/docs/introduction/plans
+- Supabase Free: 2 active projects; 500 MB database per project; 50,000 MAU; 5 GB egress; 1 GB file storage; projects pause after one week of inactivity. Automatic backups and PITR are not included in Free. Source: https://supabase.com/pricing
+- Aiven Free PostgreSQL: 1 CPU, 1 GB RAM, 1 GB storage, single node, no card, automatic backups, service powers off after inactivity, not recommended for high-traffic production. Source: https://aiven.io/free-postgresql-database
+- D1 Workers Free quota and behavior: https://developers.cloudflare.com/d1/platform/pricing/
+
+**Decision:** There are at least two technically plausible migration destinations for each database family, but **no automatic failover is implied**. Before selection, define one canonical schema and implement provider adapters, export/import validation, transaction/idempotency behavior and restore drills. For the app's initial architecture, do not run two writable databases without a conflict-resolution design.
+
+### D13.4 Authentication provider-specific chains
+
+| Primary | Fallback 1 | Fallback 2 | Migration requirements |
+|---|---|---|---|
+| Clerk Hobby | Auth0 Free | Appwrite Auth | Stable app user IDs, verified email status, provider-subject mapping, sessions, MFA, organizations and account-linking flows. |
+| Auth0 Free | Clerk Hobby | Firebase Authentication | Re-verify identity where credential/passkey export is not supported; map social connections and claims. |
+| Firebase Authentication | Clerk Hobby | Appwrite Auth | Re-register provider identities and migrate internal IDs/claims; do not assume passwords or passkeys can be exported. |
+| Appwrite Auth | Firebase Authentication | Clerk Hobby | Migrate user IDs, email verification, MFA and OAuth links; reissue sessions and recovery methods. |
+| Supabase Auth | Firebase Authentication | Appwrite Auth | Replace Supabase-specific JWT claims, RLS integration and session behavior; map stable user IDs. |
+
+**Current plan evidence:**
+- Clerk Hobby currently says no credit card required, 50,000 monthly retained users per application, three dashboard seats and most authentication features. Source: https://clerk.com/pricing
+- Supabase Free currently lists 50,000 MAU as part of its Free plan. Source: https://supabase.com/pricing
+- Appwrite, Firebase and Auth0 exact free-tier limits, payment requirements and terms must be revalidated from their official current pricing pages before counting them as qualified fallbacks. Do not infer a no-card guarantee from an older comparison.
+- Do not use two providers as simultaneous credential authorities. One IdP is authoritative; alternatives are migration destinations, not active dual-login databases.
+
+**Decision:** The auth matrix has two or more technical alternatives per primary, but the two-fallback requirement remains **UNVERIFIED** until signup eligibility, required features and identity migration tests are complete. Authentication is a security-critical release gate.
+
+### D13.5 Object storage and media provider-specific chains
+
+| Primary | Fallback 1 | Fallback 2 | Assessment |
+|---|---|---|---|
+| Cloudflare R2 | Oracle Cloud Object Storage Always Free | Encrypted offline export to separately controlled storage | Oracle has a published Always Free allowance; account eligibility must be confirmed. Offline export is recovery-only (C4), not an online object-store endpoint. |
+| Oracle Cloud Object Storage | Cloudflare R2 | Encrypted offline export to separately controlled storage | R2 is an online object-store candidate; offline copy is C4. Confirm Oracle region and account eligibility. |
+| Cloudinary | ImageKit | Self-hosted sharp/libvips transformation pipeline using portable object storage | ImageKit is a transformation/media-delivery alternative; self-hosted mode requires compute and does not itself provide durable object storage. |
+| ImageKit | Cloudinary | Self-hosted sharp/libvips transformation pipeline using portable object storage | Same distinction; retain originals independently of transformation provider. |
+| Any primary object store | Second independent object-store account/provider | Encrypted offline archive with manifest/checksum and independently stored key | Offline archive is recovery-only; do not call it automatic failover. |
+
+**Current official facts:**
+- R2 Standard Free: 10 GB-month storage, 1 million Class A operations/month, 10 million Class B operations/month, free internet egress; Infrequent Access is excluded from the free tier. Source: https://developers.cloudflare.com/r2/pricing/
+- Oracle Always Free object storage: 20 GB combined Standard, Infrequent Access and Archive after trial expiry; 50,000 Object Storage API requests/month. Oracle allows one Free Tier account per person; do not create duplicate accounts to evade limits. Sources: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm and https://www.oracle.com/cloud/free/
+
+**Decision:** R2 + Oracle are two plausible online storage candidates, but Oracle account/card eligibility and region capacity must be confirmed before it is a qualified fallback. The third fallback is independent offline recovery only. The system must keep original user files and canonical metadata independent from Cloudinary/ImageKit transformations.
+
+### D13.6 Priority decision table
+
+| Critical capability | Candidate chain exists? | Two qualified permanent-free production fallbacks proven? | Current status |
+|---|---:|---:|---|
+| API hosting | Yes | No | **REDUNDANCY GAP** |
+| Relational database | Yes | No; migration candidates exist but restore/failover not tested | **NOT QUALIFIED** |
+| Authentication | Yes | No; feature parity and identity migration not tested | **NOT QUALIFIED** |
+| Object storage | Yes | No; Oracle eligibility and independent online fallback need verification | **NOT QUALIFIED** |
+| Media transformations | Yes | No; originals need separate storage and transformation parity tests | **NOT QUALIFIED** |
+
+### D13.7 Required evidence before these four areas can pass
+
+- [ ] Hosting: deploy the same API contract to primary and two eligible independent free targets; test auth, database access, scheduled jobs, WebSockets if required, secrets and domain routing.
+- [ ] Database: export representative production-shaped data; restore into both alternatives; compare row counts, constraints, indexes, relationships, binary/object references and application behavior.
+- [ ] Authentication: migrate a test cohort using supported flows; validate email verification, OAuth, MFA, account recovery, user IDs and session invalidation. Never copy credentials outside supported mechanisms.
+- [ ] Object storage: replicate a representative object set; compare checksums, metadata, visibility, signed URLs, CORS, lifecycle and deletion behavior.
+- [ ] Verify the primary and both fallback plans are genuinely permanent free, commercially permitted, no-card if required, and have no paid-overage path.
+- [ ] Run quota exhaustion and provider-unavailable simulations; record exact failover/failback evidence.
+- [ ] Set RPO/RTO based on user impact and prove them with timed restore tests.
+- [ ] Obtain explicit owner approval before account creation, service connection, staging writes, secret/settings changes or production activation.
+
+**Honest status:** This addendum improves provider-by-provider chains and rechecks official free-tier limits, but it does not claim that the two-fallback requirement has passed. API hosting currently lacks two equivalent qualified free API fallbacks; database, authentication and object storage have candidate chains but remain unqualified pending eligibility, compatibility and restore evidence. No accounts were created, no providers connected, no secrets changed, no staging writes and no production changes were made.
