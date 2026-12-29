@@ -2932,3 +2932,89 @@ Sources: https://developers.cloudflare.com/r2/pricing/ ; https://aws.amazon.com/
 - GCash for Business MDR: https://help.gcash.com/hc/en-us/articles/55684605325593-Merchant-Discount-Rate-MDR
 - DITO public coverage checker: https://dito.ph/
 
+## D32 — Philippine email, domain/DNS, hosting and data-residency providers
+
+**Research date: 2026-12-30. Scope: PH availability, regional infrastructure, recurring-free limits, local provider options and data-transfer obligations. Providers only; no app architecture or integration activation.**
+
+### Transactional email and domain email
+
+| Provider | Published free allowance / price | Philippine and production qualification |
+|---|---|---|
+| Brevo | Free forever, no card and no time limit according to its current plan help page; 300 emails/day, up to 100,000 stored contacts, transactional email included. | Strong free candidate for low-volume transactional email, but 300/day is a hard daily ceiling, not 100K-contact sending capacity. Free allowance is not enough for 1M users' verification, security or notification traffic. |
+| Resend | Free forever: 3,000 emails/month, 100/day, up to 3 sending domains and 10,000 automation runs. | Good developer API candidate for low-volume transactional messages. The 100/day cap is very small. Pricing page lists major credit cards as accepted payment methods but does not conclusively state whether a card is required to activate free use; verify at signup. |
+| SMTP2GO | Free plan: 1,000 emails/month and 200/day; no time limit. Free plan permits up to five verified sender domains/single senders. Unverified sender domain causes 25/hour limit. | Useful secondary candidate for small volumes. Once monthly quota is exhausted, new messages are rejected rather than queued for next month. Support, retention and webhook features are restricted. |
+| Mailjet | Free plan: 6,000 emails/month, 200/day, up to 1,000 stored contacts. Above daily limit queues temporarily; queued messages are retained up to three days. | Candidate for small-scale transactional and campaign email. 1,000-contact ceiling and daily/monthly limits make it unsuitable as a 1M-user delivery plan. |
+| Cloudflare Email Routing / Email Service | Email Routing: free inbound forwarding. Cloudflare Email Service pricing says sending to arbitrary recipients is unavailable on Workers Free; Workers Paid includes 3,000 outbound emails/month, then $0.35/1,000. Sending to verified destination addresses is free. | Do not classify free Email Routing as a general transactional outbound SMTP/API provider. Arbitrary-recipient sending requires a paid Workers plan. |
+
+**Email qualification**
+- Brevo, Resend, SMTP2GO and Mailjet provide more than one candidate for a low-volume free tier, but their quotas are not equivalent and do not establish independent failover. Keep at least two separate accounts/domains/providers only after sender verification, DNS authentication, reputation warm-up, bounce/complaint webhooks, suppression synchronization and delivery tests.
+- A 1M registered-user count does not mean 1M emails/month, but even a small fraction of users receiving OTP, password reset, security alerts and product notices can exceed the free daily caps. Model email demand from DAU, events/user/day, retries and peak bursts; do not extrapolate a free quota to 1M.
+- SPF, DKIM and DMARC alignment, reverse DNS where applicable, bounce handling, complaint monitoring, unsubscribe compliance for marketing and separate transactional vs promotional streams must be validated. DNS records alone do not guarantee inbox placement.
+- Free quotas may be adjusted, accounts reviewed or sending suspended for reputation/abuse. A second provider is not a failover until both sender identities are independently verified and tested.
+
+### Philippine domain registration and DNS
+
+| Provider | Public PH domain terms | Classification |
+|---|---|---|
+| dotPH | Official FAQ lists .PH registration/renewal at US$48 for one year, US$90 for two years, US$225 for five years and US$450 for ten years. Free web forwarding is included; private registration is listed at US$10/year. | Paid domain registration; no permanent-free .PH domain. Confirm renewal, tax, payment and registrant requirements at checkout. |
+| GoDaddy Philippines | Advertises .ph at ₱969 for the first year, but requires a two-year purchase and lists the second year at ₱5,829. | Introductory promotion, not a low recurring renewal rate. Compare total two-year cost and renewal before purchase. |
+| LYNT IT Solutions | Publishes .ph/.com.ph/.net.ph/.org.ph at ₱3,280/year VAT-inclusive; generic .com/.net/.org at ₱1,820/year. | Local paid registrar/hosting candidate; not free. |
+| Hanep Hosting | Publishes .ph/.com.ph at ₱1,890/year for domain forwarding and .com at ₱990/year. | Local paid candidate; confirm whether domain registration requires associated services and compare renewal terms. |
+
+- A domain name is not a hosting plan, email mailbox, DNS hosting guarantee or data-residency promise. Keep registrar account ownership, renewal billing, DNS control and hosting account access distinct and recoverable.
+- For generic DNS hosting, Cloudflare DNS is already covered in D21. DNS proxy/edge presence in Manila or Tarlac is not evidence that origin data, application databases, logs or backups are stored in the Philippines.
+- No permanent-free .PH registration provider was verified. Free DNS hosting does not make the domain itself free.
+
+### Philippine compute and data-center availability
+
+| Provider / location | Verified infrastructure evidence | Free / residency qualification |
+|---|---|---|
+| AWS Manila Local Zone | AWS lists Manila Local Zone 'ap-southeast-1-mnl-1a', attached to parent region Singapore ('ap-southeast-1'). AWS Local Zone services have location-specific pricing, including compute and data transfer. | This is a Local Zone, not a full independent AWS Region. It is paid infrastructure, not an always-free PH cloud region. Verify which exact AWS services are supported in the Manila Local Zone before relying on it for databases, backups or managed services. |
+| Cloudflare network | Cloudflare's official network/location pages list Manila and Tarlac City, Philippines; Cloudflare Status also lists Manila, Cebu, Cagayan de Oro and Clark/Tarlac network locations. | These are edge/network points of presence, not proof that Cloudflare Workers, databases, object storage, logs or customer data are pinned to a Philippine data center. Edge proximity must not be described as Philippine data residency. |
+| Google Cloud | Current official global-location directory lists 43 cloud regions; the directory must be checked for current regional product availability. No Philippine region is established in the retrieved official directory evidence; Singapore is a nearby regional option. | $300 introductory credits are time-limited credits, not permanent-free production compute. Do not claim Philippine data residency from Manila network edge connectivity. |
+| Microsoft Azure | Current official geography page lists regions and regional data-residency options, but the reviewed current region page did not establish a generally available Philippines Azure region. | Azure free trial is a limited trial, not permanent free compute. Verify actual region availability and service-specific residency before selection. |
+| Oracle Cloud Infrastructure | Official commercial-region directory lists Singapore ('ap-singapore-1' and 'ap-singapore-2') among nearby Asia-Pacific regions; no Manila commercial region appears in the retrieved region table. | OCI Always Free is not Philippine residency. Do not treat Singapore regions as in-country storage. |
+| Beeinfotech PH / The HIVE | Provider advertises a Manila/Pasig Tier III-designed data-center facility, 20 MW+ capacity and colocation/compute/connectivity services. | Local physical data-center candidate, not a free public cloud. Obtain a commercial quote, certification scope, SLA, physical security, connectivity, cross-connect, backup and disaster-recovery terms. |
+| CTO Cloud | Provider states its first in-country cloud launched in Clark, Pampanga in 2020 and describes a second Manila cloud as soon-to-open; its page describes separate Clark/Manila environments and optional DR/backup rather than automatic replication. | Local paid cloud candidate. Do not assume the Manila environment is already generally available or that data is replicated; confirm current status, actual facility, service catalogue, pricing and DR contract in writing. |
+| LYNT IT Solutions / Tigernethost | Local hosting vendors publish paid shared hosting/domain/email plans and Philippine market pricing. | Shared hosting is not equivalent to a managed high-availability application cloud. Verify exact data-center location, CPU/RAM limits, backups, database support, SLA, abuse policy and exit/export process. |
+
+**Data residency and Philippine privacy obligations**
+- Republic Act 10173 (Data Privacy Act) does not impose a blanket private-sector requirement that all personal data remain physically inside the Philippines. However, Section 21 makes the personal information controller accountable for personal data under its control/custody, including data transferred to third parties domestically or internationally; contractual or other reasonable safeguards must provide a comparable level of protection.
+- Section 20 requires reasonable and appropriate organizational, physical and technical safeguards. Vendor selection therefore requires due diligence on subprocessors, security controls, breach response, retention/deletion, access controls, encryption, audit evidence and data-subject rights.
+- A recently published NPC public-consultation draft on cross-border transfers describes comparable-protection safeguards and contractual mechanisms. It is a **draft for public consultation**, not a final binding circular; do not treat proposed text as effective law until NPC issues a final version.
+- Data residency is a contractual/technical property of each service and data class, not a country-level marketing label. Confirm separately where primary data, replicas, backups, logs, support tickets, telemetry, email metadata and subprocessors process/store data.
+- If strict in-country residency is later required by contract, regulator or risk decision, a Manila/Clark data-center provider may be a candidate, but the customer must verify actual deployment location, backup geography and service boundaries. A local colocation facility does not by itself provide a managed, redundant cloud platform.
+
+### D32 fallback and one-million-user assessment
+
+- **Transactional email:** Four free-tier candidates (Brevo, Resend, SMTP2GO, Mailjet) are documented. Brevo offers the largest daily allowance among the reviewed options (300/day); Mailjet and SMTP2GO each allow 200/day; Resend allows 100/day. None is a qualified 1M-user commercial email service or a guaranteed delivery fallback.
+- **Domain:** .PH domains are paid. dotPH, GoDaddy PH, LYNT and Hanep are registrar candidates, but renewal pricing and account recovery are more important than introductory discounts. No free permanent .PH registration was verified.
+- **DNS/CDN:** Cloudflare's Manila/Tarlac edge presence improves network proximity but does not prove data residency or replace an origin hosting provider. D21 remains the DNS provider registry.
+- **Hosting/data residency:** AWS Manila is a Local Zone under Singapore, not a full Manila Region. Cloudflare edge locations are not storage regions. Nearby full cloud regions include Singapore; local PH data-center/hosting candidates are commercial and require contract and service verification.
+- **1M users:** no free hosting, email, domain or edge allowance in this research demonstrates capacity for 1M registered users, MAU, DAU, peak concurrency or 1M simultaneous sessions. Require workload-specific capacity commitments, service quotas, SLA, regional failover, backup/restore proof and tested exit paths.
+- No domain was purchased, DNS record changed, mailbox or provider account created, email sent, hosting provisioned, data migrated or staging/production system touched.
+
+**D32 status: PH EMAIL, DOMAIN, DNS, HOSTING AND DATA-RESIDENCY PROVIDERS DOCUMENTED — FREE QUOTAS SEPARATED FROM TRIALS/PAID SERVICES — FOUR SMALL-VOLUME EMAIL FREE-TIER CANDIDATES IDENTIFIED — NO FREE PH DOMAIN OR PH CLOUD REGION VERIFIED — LOCAL DATA-CENTER OPTIONS ARE COMMERCIAL — 1M-USER CAPACITY AND PROVIDER FAILOVER NOT PROVEN.**
+
+**D32 primary references**
+- Brevo free plan and limits: https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans
+- SMTP2GO free plan and pricing: https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan ; https://www.smtp2go.com/pricing/
+- Resend pricing: https://resend.com/pricing
+- Mailjet free plan limits: https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits
+- Cloudflare Email Service pricing and routing: https://developers.cloudflare.com/email-service/platform/pricing/ ; https://www.cloudflare.com/products/email-routing/
+- dotPH FAQ/pricing: https://www.dot.ph/faqs
+- GoDaddy PH domain pricing: https://www.godaddy.com/en-ph/tlds/ph-domain
+- LYNT PH domains and hosting: https://lynt.ph/web-hosting/
+- Hanep Hosting domains: https://www.hanephosting.com/domains.php
+- Tigernethost hosting/domain pricing: https://tigernethost.com/hosting
+- AWS Manila Local Zone locations and pricing: https://aws.amazon.com/about-aws/global-infrastructure/localzones/locations/ ; https://aws.amazon.com/about-aws/global-infrastructure/localzones/pricing/
+- Cloudflare network and status locations: https://www.cloudflare.com/en-gb/network/ ; https://www.cloudflarestatus.com/locations
+- Google Cloud global locations: https://cloud.google.com/about/locations
+- Microsoft Azure geographies: https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies
+- Oracle OCI regions: https://docs.oracle.com/en-us/iaas/Content/General/Concepts/regions.htm
+- Beeinfotech PH data center: https://www.beeinfotech.ph/
+- CTO Cloud locations: https://www.cto.com.ph/locations
+- Philippine Data Privacy Act, NPC: https://privacy.gov.ph/data-privacy-act/
+- Official Gazette RA 10173: https://officialgazette.gov.ph/2012/15/republic-act-no-10173/
+- NPC cross-border transfer draft consultation (draft, not final law): https://privacy.gov.ph/wp-content/uploads/2026/12/For-Public-Consultation-Circular-Guidelines-on-Cross-Border-Transfers-of-Personal-Data-and-Recognized-Transfer-Mechnisms.pdf
+
