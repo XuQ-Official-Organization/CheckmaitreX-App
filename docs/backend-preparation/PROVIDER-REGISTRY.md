@@ -298,3 +298,132 @@ A provider may move from **Candidate** to **Approved for implementation** only w
 - **Media:** R2 candidate for owned files; Cloudinary only for limited free transformations; YouTube embeds for publisher-hosted video.
 - **Unresolved critical gap:** independent backup and restore strategy.
 - **Production status:** no provider integration or production approval is implied by this document.
+
+
+---
+
+# Addendum A — Expanded free-tier fallback catalogue
+
+**Research date:** 30 December 2026  
+**Owner clarification:** Any genuine free-tier offer may be recorded as a fallback, even when it is not the recommended primary provider. Clearly distinguish permanent free tiers from conditional/experimental offers. A listed fallback is not automatically approved for integration.
+
+## A1. Fallback status labels
+
+- **Primary candidate:** best current fit for the responsibility.
+- **Secondary fallback:** credible alternative with a usable free tier.
+- **Experimental / limited fallback:** free offer exists, but quotas, sleep, maturity, API access, or operational limitations need further proof.
+- **Personal-storage-only:** suitable for manual copies, not yet approved for automated application backups.
+- **Unverified:** account-level signup, card requirement, terms, or quota behavior still need confirmation.
+- **Free trial only:** not a free-tier fallback and must not be used as a production dependency.
+
+## A2. Additional backend, database, and BaaS providers
+
+| Provider | Published free offer | Potential use | Assessment |
+|---|---|---|---|
+| Appwrite Cloud | Free: 2 projects, 75K MAU, 500K DB reads, 250K writes, 2 GB storage, 5 GB bandwidth; projects pause after 1 week inactivity | Auth, database, storage, functions, hosted sites | Secondary/experimental fallback; shared quotas and sleep behavior |
+| Enzonic Databases | Free forever, no card; 10 databases, 3 GB each / 10 GB total, up to 0.25 vCPU / 512 MB; daily backups retained 1 day; scales to zero after 5 min idle | Hosted SQL, PocketBase or Supabase experimentation | Experimental fallback; low compute, sleep, short backup retention, vendor maturity needs diligence |
+| MongoDB Atlas | Free shared cluster: 512 MB storage, shared RAM and vCPU | Document-data experiments and non-authoritative catalog/cache use | Experimental fallback; not a relational replacement; verify current limits and backup/export |
+| Supabase Free | 500 MB database; projects pause after 1 week inactivity | PostgreSQL alternative and dev/staging | Secondary fallback; pause and resource limits apply |
+| Cloudflare D1 | Free quota published as 5 GB total storage, 5M rows read/day, 100K rows written/day | Relational database | Primary candidate for Cloudflare-centered backend |
+
+Sources: [Appwrite pricing](https://appwrite.io/pricing), [Enzonic](https://databases.enzonic.com/), [MongoDB Atlas pricing](https://www.mongodb.com/pricing), [Supabase pricing](https://supabase.com/pricing/), [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/).
+
+These providers are not interchangeable at schema/API level. They are alternatives, not assumed simultaneous replicas. Keep provider-neutral domain/data-access boundaries and explicit export/import mappings.
+
+## A3. Authentication alternatives
+
+| Provider | Published free offer | Potential use | Assessment |
+|---|---|---|---|
+| Clerk Hobby | Free, no card; up to 50,000 monthly retained users per app; sign-up/sign-in/profile UI and most auth features | Hosted identity alternative | Secondary fallback; MRU differs from MAU; advanced features may be paid |
+| Appwrite Auth | Included in Appwrite Free; 75K MAU listed | Identity with Appwrite backend | Experimental fallback; tied to project quotas and inactivity pause |
+| Firebase Authentication | Spark no-cost methods; FCM is no-cost | Social identity and push | Primary candidate for selected auth methods; phone auth and other Firebase products have separate billing |
+| Supabase Auth | Included in Supabase Free | PostgreSQL-coupled authentication | Secondary fallback; project pause and quotas apply |
+
+Sources: [Clerk](https://clerk.com/pricing), [Appwrite](https://appwrite.io/pricing), [Firebase plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans), [Supabase](https://supabase.com/pricing/).
+
+**Identity rule:** CheckmaîtréX owns its canonical user ID. External provider subject IDs are linked identities, not the only durable user key. Account linking, migration, deletion, recovery, and session revocation must be designed before production.
+
+## A4. Email and push notification alternatives
+
+| Provider | Published free offer | Potential use | Assessment |
+|---|---|---|---|
+| Brevo | Free forever, no card; 300 emails/day, up to 100,000 contacts; transactional email included | Transactional email fallback | Strong fallback; daily cap, sender/domain verification and anti-abuse rules apply |
+| Resend | Free: 3,000 emails/month, 100/day | Developer-focused transactional email | Strong candidate; verify account eligibility, domain and no-card signup |
+| OneSignal | Free plan; mobile push/in-app up to 1,000 MAU, web push up to 10,000 subscribers/send, email 10,000/month as listed | Push and in-app messaging alternative | Secondary fallback; 2026 free-plan MAU cap matters; recheck terms before onboarding |
+| Firebase Cloud Messaging | FCM listed as no-cost | Android/web push delivery | Primary push candidate; does not replace notification preferences, device-token lifecycle, or in-app notification storage |
+
+Sources: [Brevo plans](https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans), [Resend](https://resend.com/pricing/), [OneSignal pricing](https://onesignal.com/pricing), [OneSignal free-plan changes](https://onesignal.com/blog/whats-changing-on-onesignals-free-plan/), [Firebase plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans).
+
+Keep one active transactional email provider and controlled failover to avoid duplicate sends or abuse-triggered suspension. OneSignal is optional, not a mandatory dependency.
+
+## A5. Uptime, observability, and error monitoring
+
+| Provider | Published free offer | Potential use | Assessment |
+|---|---|---|---|
+| UptimeRobot | Free, no card; 50 monitors, 5-minute checks, email/mobile alerts, one status page, 3-month history | Independent checks for frontend/API/endpoints | Strong fallback; free checks originate in North America, not Asia |
+| Better Stack | Free for personal projects; 10 monitors/heartbeats, 1 status page, 100K exceptions/month, 5K session replays, 3 GB logs/traces with 3-day retention | Uptime and basic telemetry | Conditional; verify commercial eligibility and exact plan features |
+| Sentry | Free plan exists | Application exception tracking | Unverified in this batch; verify quotas, commercial eligibility, card and billing behavior |
+| Cloudflare observability | Product-specific observability included with Cloudflare services | Worker/infrastructure diagnostics | Primary infrastructure visibility; retention and quotas vary |
+
+Sources: [UptimeRobot Free](https://uptimerobot.com/free-uptime-monitoring/), [Better Stack](https://betterstack.com/pricing), [Sentry pricing](https://sentry.io/pricing/), [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/).
+
+Use at least one external uptime monitor independent of the hosting provider. A Cloudflare-hosted health endpoint cannot be the only monitor of Cloudflare availability.
+
+## A6. Additional storage and backup offers
+
+These are recorded as fallback offers because the owner wants all useful free tiers documented, even if they are not currently recommended for production application backups.
+
+| Provider | Published free offer | Potential use | Assessment |
+|---|---|---|---|
+| Everabyte EverSpark | 5 GB, 50 GB monthly bandwidth, free forever, no card; provider describes client-side zero-knowledge encryption | Manual encrypted copy of selected exports | Personal-storage/experimental; API, automation, maturity and recovery need verification |
+| Tresorit Basic | 3 GB, no card, end-to-end encrypted, 500 MB max file, sync up to 2 devices | Manual encrypted copy of critical small files | Personal-storage-only; personal plan, no team/admin controls |
+| Sync.com Free | 5 GB, up to 5 devices, 30-day version/deleted-file recovery | Manual secondary file copy | Personal-storage-only; automation/API and commercial terms need verification |
+| Ze Storage Free | 50 GB, 1 user, 30-day backup, up to 10 GB upload, no card advertised | Manual/limited archive | Experimental; encryption, API, region, retention and export need verification |
+| Felicloud Free | 10 GB encrypted storage, no card; inactive accounts may be deleted after 12 months with warnings | Manual encrypted archive | Personal-storage/experimental; verify maturity and recovery |
+| DBByte Free Object Storage | 5 GB, 100 GB monthly bandwidth, 10K requests/month, one S3-compatible bucket, no card; quota exhaustion returns 429 rather than overage | Small S3-compatible test bucket or secondary copy | Experimental application-storage fallback; vendor, durability, location, security and API need diligence |
+| Blomp Free | Advertises 40 GB base free storage, referral-based increases | Manual non-critical archive | Experimental personal-storage fallback; referral capacity not guaranteed; API/encryption/inactivity need verification |
+
+Sources: [Everabyte](https://everabyte.com/en/), [Tresorit Basic](https://tresorit.com/pricing/basic), [Sync Free](https://www.sync.com/free-cloud-storage/), [Ze Storage](https://ze.io/storage/), [Felicloud](https://felicloud.com/en/pricing/), [DBByte](https://dbbyte.com/pricing), [Blomp](https://www.blomp.com/).
+
+**Critical backup warning:** A consumer cloud drive is not automatically suitable for database backup. Before approving automated use, prove backend/API upload and download, encryption before upload with separately held keys, scheduled retention, integrity checks, clean-environment restore, account recovery/export, commercial-use permission, and inactivity/deletion behavior. No provider above is approved as production disaster-recovery destination yet.
+
+## A7. Updated fallback shortlist
+
+| Category | Preferred direction | Additional free-tier fallback pool |
+|---|---|---|
+| Backend/BaaS | Cloudflare Workers | Appwrite Cloud, Enzonic hosted PocketBase/Supabase |
+| Relational DB | Cloudflare D1 | Supabase, Enzonic hosted PostgreSQL |
+| Document DB | No current primary requirement | MongoDB Atlas Free |
+| Authentication | Firebase Auth selected methods | Clerk Hobby, Appwrite Auth, Supabase Auth |
+| Email | Resend candidate | Brevo |
+| Push/in-app | Firebase Cloud Messaging | OneSignal |
+| Uptime | Cloudflare diagnostics + independent check | UptimeRobot, Better Stack |
+| Error tracking | To verify | Sentry, Better Stack |
+| Object storage | Cloudflare R2 | DBByte (experimental), Appwrite Storage |
+| Manual encrypted backup | To verify | Everabyte, Tresorit, Sync.com, Ze Storage, Felicloud |
+| General file archive | Not a production dependency | Blomp (experimental) |
+
+## A8. Fallback qualification checklist
+
+- [ ] Permanent free tier vs limited offer vs free trial clearly classified.
+- [ ] Signup card requirement checked.
+- [ ] Commercial-use eligibility checked.
+- [ ] API/automation support verified, not inferred from consumer apps.
+- [ ] Exact quotas and reset windows recorded.
+- [ ] Quota exhaustion behavior recorded: hard stop, throttle, overage, or automatic billing.
+- [ ] Inactivity suspension/deletion behavior recorded.
+- [ ] Data export and account deletion route tested.
+- [ ] Security, encryption, retention, and data region reviewed.
+- [ ] Vendor maturity and service continuity assessed.
+- [ ] Integration and restore tests passed before production use.
+
+## A9. Next research batches
+
+1. Compare Neon, Turso, and other free hosted SQL offers; separate permanent free tiers from Railway-style credits/trials.
+2. Verify object-storage fallbacks and distinguish S3/API-compatible storage from consumer sync drives.
+3. Research free security scanning, dependency analysis, WAF/bot protection, and secret scanning.
+4. Verify free API testing, synthetic monitoring, load testing, and status-page providers.
+5. Research tournament, federation, and chess-data sources, including licensing and attribution.
+6. Map providers to actual frontend features after the frontend audit.
+
+**Production status:** candidates only. No external account created, no provider connected, no secret added, and no production resource modified.
