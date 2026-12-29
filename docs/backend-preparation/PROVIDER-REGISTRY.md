@@ -1126,3 +1126,163 @@ Use the status **UNVERIFIED** if any critical field is unknown. Do not mark a pr
 - [ ] Obtain explicit owner approval before creating accounts, connecting services, staging writes, changing secrets/settings or production activation.
 
 **Current state:** This addendum defines the required architecture and qualification process. It does not claim that every provider already has a tested backup, that a secondary account exists, or that failover has been implemented. No provider was connected, no account was created, no secrets were added, and no staging or production systems were changed.
+
+
+---
+
+## Addendum D11 — Minimum two fallbacks for every provider dependency
+**Research date:** 30 December 2026  
+**Owner requirement:** Every individual provider/product selected for the application must have at least TWO documented fallback options. A fallback may be another provider or a non-provider operating mode, but it must preserve the required capability safely.  
+**Budget:** Free tier only; no paid trial, paid overage, credit-card assumption or automatic upgrade.
+
+### D11.1 Binding rule
+
+The minimum is **1 primary + 2 fallbacks per provider dependency**. This is a minimum count, not a claim that all alternatives are equivalent or already production-ready.
+
+For every provider row in the registry:
+- Name the exact primary product and exact plan.
+- Name at least two distinct fallback providers/products or alternate modes.
+- State whether each fallback is **Direct-compatible**, **Adapter/migration required**, or **Graceful-degradation only**.
+- Record free-tier status separately: permanent free, conditional free, trial/credits only, self-hosted/open-source (infrastructure still needed), or unknown.
+- Record card requirement as verified / not verified / required.
+- Document API, export, import, commercial-use, quota, suspension, region and data-residency constraints.
+- Identify the authoritative data store and provider-neutral schema.
+- State whether fallback can accept writes, only reads, or only support recovery.
+- Never describe a candidate as ready until a successful failover and restore test has evidence.
+
+If fewer than two viable alternatives exist, mark the dependency **REDUNDANCY GAP — NOT RELEASE READY**. Do not pad the count with unrelated services, expired trials, products without API access, or alternatives that cannot legally/technically serve the same purpose.
+
+### D11.2 Compatibility labels
+
+| Label | Meaning |
+|---|---|
+| C1 — Direct-compatible | Same protocol/data contract or a well-supported standard adapter; still requires test. |
+| C2 — Adapter/migration | Can replace the function after schema, identity, object, event or API migration. |
+| C3 — Degraded mode | Keeps essential user operation available but does not reproduce the full service. |
+| C4 — Recovery-only | Can restore/export data but cannot serve live application traffic. |
+| U — Unverified | Candidate only; no confirmed API, free eligibility, terms or technical compatibility. |
+
+Free eligibility labels:
+- **F0:** permanently free tier documented by provider; quotas and card requirement still must be checked.
+- **F1:** open-source/self-hosted; software is free but compute, storage, domain, egress and maintenance may not be.
+- **F2:** free credits or time-limited trial; not acceptable as the required fallback.
+- **F3:** conditional free / commercial eligibility or card requirement unclear.
+- **F4:** paid-only or not eligible for this budget; exclude from the active free-tier shortlist.
+- **U:** not verified.
+
+### D11.3 Minimum fallback matrix — platform and data
+
+| Primary dependency | Fallback 1 | Fallback 2 | Compatibility / qualification |
+|---|---|---|---|
+| Cloudflare Workers API/edge runtime | Vercel Functions/Edge (where free allowance and runtime fit) | Netlify Functions/Edge (where free allowance and runtime fit) | C2; vendor-specific APIs, execution limits and commercial eligibility must be checked. Static read-only emergency mode is an additional C3 option, not counted as one of these two. |
+| Cloudflare D1 | Neon PostgreSQL | Turso/libSQL | C2; requires schema/query adapter and export/import. D1 is SQLite-derived; PostgreSQL is not drop-in compatible. Turso is now part of Supabase; treat account/product lifecycle as correlated with that ecosystem. |
+| Neon PostgreSQL | Supabase PostgreSQL | Aiven PostgreSQL Free (if new-service signup and current free plan remain available) | C2; PostgreSQL wire compatibility does not guarantee identical extensions, roles, auth, backup or quotas. Aiven candidate is small and inactivity policy must be checked. |
+| Supabase PostgreSQL | Neon PostgreSQL | Aiven PostgreSQL Free (eligibility must be verified) | C2; Supabase Auth, Storage, Realtime and Edge Functions are separate products and do not migrate automatically with PostgreSQL. |
+| Appwrite Database | Cloudflare D1 | Neon PostgreSQL | C2; Appwrite document/collection semantics require explicit relational or document mapping. Appwrite pause/deletion policy is a risk for a dormant standby. |
+| MongoDB Atlas | Appwrite Database | PostgreSQL JSONB on Neon/Supabase | C2; document query semantics, indexes, transactions and aggregation pipelines need migration. These are not MongoDB wire-compatible replacements. |
+| Turso/libSQL | Cloudflare D1 | Neon PostgreSQL | C2; SQLite-compatible SQL is closer to D1, while PostgreSQL needs schema/query migration. Verify Turso/Supabase product terms and quota changes. |
+| Database backup/export | Encrypted logical export to independent S3-compatible storage | Encrypted offline/user-controlled export with checksum and documented restore | C4; neither is a live database replacement. Keep at least two separate destinations/accounts where possible and test decryption/restore. |
+| Cloudflare R2 object storage | Backblaze B2 | Oracle Cloud Object Storage Always Free | C2; S3 API compatibility varies. Verify card/account eligibility, API quotas, egress, commercial use and region. Oracle free eligibility must not be assumed. |
+| Cloudinary image/media transformations | ImageKit | Self-hosted image processing (e.g. sharp/libvips) with originals in portable object storage | C2/C3; transformation URLs, signed delivery, DAM and metadata do not transfer automatically. Self-hosting has compute costs. |
+| ImageKit | Cloudinary | Self-hosted sharp/libvips pipeline | C2/C3; same portability caveats; verify free plan eligibility and current quotas before switching. |
+| Firebase Authentication | Appwrite Auth | Supabase Auth | C2; migrate stable internal user IDs and verified claims; passwords/passkeys/provider subject IDs may not be portable. |
+| Clerk | Auth0 Free | Appwrite Auth | C2; map organizations, sessions, MFA, social connections, metadata and user IDs. Verify each free tier's MAU and feature restrictions. |
+| Auth0 | Clerk | Firebase Authentication | C2; identity migration and re-verification are required; do not dual-write passwords. |
+| Appwrite Auth | Firebase Authentication | Supabase Auth | C2; migrate account identities and provider links; verify supported login methods and free MAU limits. |
+| Supabase Auth | Firebase Authentication | Appwrite Auth | C2; keep app-owned user ID and explicit identity mapping. Supabase-specific RLS claims and JWT behavior need redesign. |
+
+### D11.4 Minimum fallback matrix — communications and realtime
+
+| Primary dependency | Fallback 1 | Fallback 2 | Compatibility / qualification |
+|---|---|---|---|
+| Brevo transactional email | Resend | SMTP2GO free plan (current eligibility/limits must be verified) | C2; sender domain, SPF/DKIM/DMARC, suppression lists, templates and webhook event semantics need migration. |
+| Resend transactional email | Brevo | SMTP2GO free plan (verify current free allowance) | C2; provider quotas differ. Keep a provider-neutral email queue and idempotency key. |
+| Firebase Cloud Messaging push | OneSignal | In-app notification inbox + polling | C2/C3; OneSignal is a distinct push service; in-app inbox is not OS push. Preserve canonical notifications and preferences. |
+| OneSignal push | Firebase Cloud Messaging | In-app notification inbox + polling | C2/C3; device tokens must be re-registered; push delivery is best-effort. |
+| Cloudflare Durable Objects realtime | Supabase Realtime | Socket.IO on an independently eligible host | C2; Socket.IO hosting requires compute and WebSocket support. REST polling is a separate degraded mode. |
+| Supabase Realtime | Cloudflare Durable Objects | Ably free plan (if current eligibility and quotas fit) | C2; presence, broadcast, channel auth and ordering semantics need adapter and test. |
+| Ably | PubNub | Supabase Realtime | C2; verify MAU/message/connection limits and account eligibility. |
+| PubNub | Ably | Supabase Realtime | C2; provider quotas and SDK semantics differ. |
+| Messenger message persistence | Canonical relational database + REST sync | Encrypted message export/recovery store | C3/C4; not a substitute for a realtime transport, but preserves message history and user access during realtime outages. |
+| UptimeRobot monitoring | Better Stack | GitHub Actions-based Upptime checks | C2/C3; independent probe locations and free monitor/check limits must be verified. |
+| Better Stack monitoring | UptimeRobot | Upptime | C2/C3; verify free-plan eligibility, retention, incident/status-page limits. |
+| Status page hosting | Better Stack Status Page | Upptime on GitHub Pages | C2; host outside the primary application provider and keep static incident content available. |
+
+### D11.5 Minimum fallback matrix — search, AI, chess and data
+
+| Primary dependency | Fallback 1 | Fallback 2 | Compatibility / qualification |
+|---|---|---|---|
+| Meilisearch | Typesense open-source/self-hosted | Database-native search (PostgreSQL FTS or SQLite FTS5) | C2/C3; indexes are derived data and rebuilt from canonical records. Self-hosted compute is not free by itself. |
+| Typesense | Meilisearch | Database-native search | C2/C3; schema, ranking, synonyms and typo tolerance need migration. |
+| Algolia | Meilisearch | Database-native search | C2/C3; Algolia-specific indexing/ranking rules need replacement. |
+| OpenRouter AI gateway | Kilo Gateway | Direct provider adapter for an eligible free model (e.g. Gemini API free tier, subject to current region and quota eligibility) | C2; model IDs, rate limits, data policies and structured output vary. No gateway is guaranteed to keep the same free models available. |
+| Kilo Gateway | OpenRouter | Direct adapter for an eligible free model | C2; keys and provider routing remain server-side. Never assume free models are suitable for sensitive data. |
+| Vercel AI Gateway | OpenRouter | Kilo Gateway | C2; gateway-specific telemetry, model aliases and provider policies differ. |
+| Cloud AI model provider | Second independently operated model/provider | Deterministic non-AI rules, templates or queue/defer behavior | C2/C3; the deterministic mode is the true continuity option. Never make account security or legal chess rules depend on AI. |
+| Stockfish WASM client engine | Another pinned Stockfish WASM build/source mirror after license and checksum validation | Server-side Stockfish worker where free compute is available; otherwise show analysis unavailable | C1/C3; mirrors are not independent implementations; GPL-3.0 obligations remain. Alternative engines require separate license/performance review. |
+| Server-side Stockfish analysis | Client-side Stockfish WASM | Queue analysis for later or graceful analysis-unavailable state | C3; no free server compute guarantee. Legal move validation remains local/server deterministic rules, not engine analysis. |
+| Lichess public chess API | Chess.com PubAPI for fields it actually exposes | Cached last-verified public dataset / mark live data unavailable | C2/C3; not equivalent datasets; respect rate limits and terms. Never silently substitute ratings or game records. |
+| Chess.com PubAPI | Lichess API for equivalent public fields | Cached last-verified public dataset / unavailable state | C2/C3; field coverage differs. No scraping to bypass API limits. |
+| FIDE rating-list imports | Official prior FIDE snapshot with effective date | User/player correction workflow plus manual verified import from an authorized official file | C3/C4; there is no equivalent second authority for FIDE ratings. Do not label another platform's rating as FIDE. |
+| Philippine federation/tournament feed | Organizer-authorized event platform/feed | Manual verified event import and source-attributed event entry | C3; until official feed/permission exists, mark integration unverified. Do not invent an API or scrape restricted systems. |
+| PostHog analytics | Umami | First-party aggregate counters / disable analytics | C2/C3; event schema and consent settings need mapping. Analytics is non-critical. |
+| Umami analytics | PostHog | First-party aggregate counters / disable analytics | C2/C3; never block application flows on analytics. |
+| Sentry error tracking | Better Stack error/log monitoring | Structured redacted application logs and health checks | C2/C3; alerting and retention differ; logs must not contain secrets or sensitive payloads. |
+| Better Stack error/log monitoring | Sentry | Structured redacted application logs and health checks | C2/C3; verify free retention/volume limits. |
+| LibreTranslate | Argos Translate offline/local | Reviewed static locale catalogs / human translation | C2/C3; local model/runtime resources required; reviewed copy is authoritative. |
+| Argos Translate | LibreTranslate hosted/self-hosted | Reviewed static locale catalogs / human translation | C2/C3; hosted service may be paid or rate-limited; self-hosting consumes compute. |
+
+### D11.6 Minimum fallback matrix — build, security, documents, maps and archive
+
+| Primary dependency | Fallback 1 | Fallback 2 | Compatibility / qualification |
+|---|---|---|---|
+| GitHub Actions CI | GitLab CI Free | Local/reproducible build scripts + owner-triggered manual checks | C2/C3; free runner quotas and repository migration must be verified. Manual path is not equivalent to automated CI. |
+| GitLab CI | GitHub Actions | Reproducible manual build/test workflow | C2/C3; secrets and artifact handling need migration. |
+| CodeQL scanning | Semgrep CE | SonarQube Community Build/self-hosted | C2; language/rule coverage differs; self-hosted runtime is not free infrastructure. |
+| Semgrep CE | CodeQL | SonarQube Community Build | C2; compare supported languages and rule coverage. |
+| Gitleaks secret scanning | TruffleHog OSS | GitHub secret scanning/Push Protection where repository plan permits | C2; scanner results differ; rotate exposed secrets immediately, do not rely only on history cleanup. |
+| Trivy vulnerability/container scanning | Grype | OSV-Scanner (dependency-focused) | C2; coverage differs; use SBOM and lockfile scanning. |
+| WeasyPrint PDF renderer | Gotenberg | Browser print/PDF | C2/C3; fonts, pagination, accessibility and output checksums must be tested. |
+| Gotenberg document conversion | WeasyPrint | Browser print/PDF | C2/C3; office-document conversion parity may be lost with HTML-only fallback. |
+| MapLibre map rendering | Leaflet | Text-based venue list / external map link | C1/C3; MapLibre and Leaflet are renderers, not tile-data providers. |
+| Nominatim geocoding | Photon (where hosted instance and terms permit) | Manual venue address/coordinates with validation | C2/C3; public geocoding services have usage policies; no bulk or high-volume assumption. |
+| Cloudflare R2 backup destination | Backblaze B2 | Oracle Cloud Object Storage Always Free | C2/C4; verify free eligibility, card requirement, API access and restore cost. |
+| Backblaze B2 backup destination | Cloudflare R2 | Oracle Cloud Object Storage Always Free | C2/C4; R2 egress is free but included operations/storage are limited; B2 free allowance and egress rules need current verification. |
+| Oracle Cloud Object Storage | Cloudflare R2 | Backblaze B2 | C2/C4; Oracle Always Free eligibility, region capacity and account/card conditions must be verified. |
+| Independent backup archive | Second provider/account in a different failure domain | User-controlled encrypted offline export | C4; two destinations must not share the same credentials, account suspension risk or only copy of the decryption key. |
+
+### D11.7 Special rule: datasets with one authoritative source
+
+Some capabilities cannot honestly have two equivalent data suppliers:
+- FIDE ratings are authoritative only when sourced from FIDE. Other ratings are not substitutes.
+- A national federation's official tournament result must remain attributed to that federation/organizer.
+- User account identity is anchored in the chosen identity authority, even if an emergency migration path exists.
+- Audit history and user-generated content must be preserved from the canonical application database, not reconstructed from third-party analytics or notification vendors.
+
+For these cases, the two fallbacks are **continuity/recovery paths**, not alternative authorities. Display source, timestamp and degraded status clearly.
+
+### D11.8 Current verified pricing and free-tier caution
+
+The following official pricing pages were checked in this research pass:
+- Neon Free currently lists 100 projects, 100 CU-hours/project/month, 1 GB PostgreSQL storage/project (up to 20 GB total), 5 GB egress/project, 6-hour instant restore history and one manual snapshot. Free compute suspends on quota exhaustion; free scale-to-zero cannot be disabled. Source: https://neon.com/docs/introduction/plans
+- Cloudflare D1 Workers Free lists 5 million rows read/day, 100,000 rows written/day, 5 GB total storage and 10 databases. Exceeding daily quotas causes query errors until reset. Source: https://developers.cloudflare.com/d1/platform/pricing/
+- Supabase Free currently lists 2 active projects, 500 MB database per project, 50,000 MAU and project pause after one week of inactivity. Source: https://supabase.com/pricing
+- Cloudflare R2 Standard free allowance is 10 GB-month storage, 1 million Class A requests and 10 million Class B requests per month; Infrequent Access is not included in the free tier. Source: https://developers.cloudflare.com/r2/pricing/
+- Turso pricing page identifies Turso as part of Supabase; do not treat it as a wholly independent corporate failure domain from Supabase. Source: https://turso.tech/pricing
+
+All plan limits are mutable. Recheck the official plan page before account creation and before production approval. A free plan that requires payment details, allows paid overage or suspends service at quota exhaustion must be explicitly flagged.
+
+### D11.9 Redundancy completion checklist
+
+- [ ] Every provider/product row in the master registry has one primary plus at least two named fallbacks.
+- [ ] Each fallback has a compatibility label C1–C4 and free-tier label F0–F4/U.
+- [ ] No trial-only, paid-only or unverified candidate is counted as a confirmed free fallback.
+- [ ] Each system of record has two independent export/backup destinations or a documented REDUNDANCY GAP.
+- [ ] At least one fallback is outside the primary vendor's corporate/control-plane failure domain where feasible.
+- [ ] Provider IDs are mapped to stable application-owned IDs.
+- [ ] Adapter contract tests cover primary and both fallback implementations.
+- [ ] Failover, quota-exhaustion, account suspension, data reconciliation and failback tests pass.
+- [ ] RPO/RTO, backup frequency, retention and restore evidence are recorded.
+- [ ] Owner explicitly approves account creation, service connection, staging writes and production activation.
+
+**State after this addendum:** The registry now defines a minimum-two-fallback design for each major dependency and names candidate alternatives. These are not claims of verified free eligibility, existing backup accounts, compatible live failover or completed restore tests. Rows with conditional/unverified candidates remain open qualification work. No accounts were created, no services connected, no secrets changed, no staging writes and no production changes were made.
