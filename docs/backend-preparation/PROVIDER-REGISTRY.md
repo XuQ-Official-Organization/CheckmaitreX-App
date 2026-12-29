@@ -3976,3 +3976,172 @@ Required validation:
 - CDN77 pricing: https://www.cdn77.com/pricing
 
 **D40 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, DNS, traffic routing, credentials, billing, staging, production resources or external execution changed.**
+
+
+## D41 — Real-time communication, presence, collaboration, WebSocket and WebRTC providers
+
+**Scope:** provider research only. This addendum covers realtime transport and hosted messaging/collaboration options. It does not select an application architecture or authorize integration.
+
+### 1. Workload categories that must remain separate
+
+- **Ephemeral Pub/Sub:** live game events, spectator updates, activity indicators and transient UI events. Messages may be dropped or recovered from a snapshot where appropriate.
+- **Presence and typing:** online state, typing indicators, room membership and connection lifecycle. Presence is ephemeral and must not be the authoritative account/session record.
+- **Durable chat:** message persistence, history, moderation, delivery receipts, offline synchronization and retention. A WebSocket transport alone does not provide these guarantees.
+- **Collaborative state:** shared cursors, annotations, document/game-room state and conflict handling. CRDT/OT semantics and room limits are separate from basic Pub/Sub.
+- **WebRTC media:** audio/video streams, SFU forwarding and TURN relay. Its bandwidth/egress profile is fundamentally different from small realtime events.
+- **Push notifications:** offline wake-up/notification delivery is not a replacement for an active WebSocket connection and has separate platform/provider limits.
+
+### 2. Managed provider findings
+
+**Ably**
+- Permanent Free, no credit card and no time limit; explicitly positioned for development, proof-of-concept and hobby use.
+- Published Free limits: 500 MAUs/month, 6 million messages/month, 500 concurrent connections and 500 concurrent channels. Above-limit behavior restricts throughput/connections rather than providing unlimited free service.
+- Free includes Pub/Sub, Chat, Spaces, LiveObjects and LiveSync; WebSocket edge infrastructure lists 12 regions and 750+ edge locations. Best-effort support, not a production SLA.
+- Pro starts at $29/month for a 1,000-MAU annual bundle; Business starts at $349/month. Published paid plans include 99.999% SLO/SLA distinctions by tier.
+- **Assessment:** feature-rich managed candidate and useful development fallback, but 500 concurrent connections makes Free unsuitable for a large live audience.
+
+**Pusher Channels**
+- Sandbox Free: 200,000 messages/day and 100 concurrent connections.
+- Startup $49/month: 1 million messages/day and 500 concurrent connections; Pro $99/month: 4 million messages/day and 2,000 connections.
+- Fan-out is charged as messages: one publish to 50 subscribers counts as 51 messages. Connection limits are hard caps; enterprise can quote much larger scale.
+- **Assessment:** straightforward hosted WebSocket Pub/Sub, but Free is a small development tier. Message fan-out can become a major cost driver for spectator or broadcast features.
+
+**PubNub**
+- Free: 200 MAUs or 1 million transactions/month, whichever limit is reached first; 1 GB message persistence with 7-day history; no credit card.
+- Connections and channels are listed as unlimited across plans, but that does not mean unlimited messages, transactions, storage or throughput.
+- Paid Intro is $25/month for 500 MAUs and 1.5 million transactions; Growth $98/month for 1,000 MAUs and 3 million transactions. Pro is custom and advertises 99.999% uptime SLA.
+- APAC-only storage/routing options are advertised; confirm exact regional routing and latency contractually.
+- **Assessment:** useful additional managed candidate, but the free MAU/transaction cap is very small and does not qualify as a free production fallback for 1M users.
+
+**Liveblocks**
+- Free is no-card and intended for personal development, prototyping and testing; it is explicitly limited to non-commercial personal projects.
+- Free allowances: 3,000 realtime collaboration minutes/month, 3M realtime data storage updates, 1 GB realtime data, 500 active rooms/month, 10 simultaneous connections per room, unlimited project connections subject to other limits, and 500 active room-hours/month.
+- Pro starts at $30/month monthly or $25/month annual with $30 monthly credits; 1,000 active rooms and 10 simultaneous connections per room. Team starts at $600/month monthly or $500 annual with 100,000 active rooms and 50 simultaneous connections per room.
+- **Assessment:** strong collaboration-specific option, not a generic chat backend. Free non-commercial restriction means it is not an eligible commercial production fallback.
+
+**Stream Chat**
+- Build Free: no credit card, 1,000 MAUs and 100 concurrent connections; maker offer advertises $100 monthly credit subject to fewer than five team members, less than $10k monthly revenue and availability/eligibility.
+- Start paid plan: $399/month annual or $499 monthly for 10,000 MAUs and 500 concurrent connections; additional MAUs and concurrent connections are billed. Enterprise offers custom scale and advertised 99.999% SLA.
+- Stream describes support for large-scale chat and media; the Free plan remains quota-limited and the Maker offer is conditional, not a guaranteed permanent general free tier.
+- **Assessment:** chat-specific candidate, but not a qualified free 1M-user fallback.
+
+**Supabase Realtime**
+- Free quota: 2 million realtime messages and 200 peak concurrent connections. Pro/Team quota: 5 million messages and 500 peak connections; overages are $2.50 per million messages and $10 per 1,000 peak connections.
+- Supports Broadcast, Presence and Postgres Changes. Realtime usage is billed separately from database, egress and other Supabase usage.
+- Supabase Free projects pause after one week of inactivity; Pro starts at $25/month and includes higher limits.
+- **Assessment:** convenient when already using Supabase, but the Free connection/message ceilings are low for a large realtime product. Do not treat unlimited API requests on the pricing page as unlimited Realtime usage.
+
+**Firebase Realtime Database**
+- Spark no-cost usage includes 1 GB stored data and 10 GB/month downloads. Blaze retains these no-cost allowances but bills usage above them.
+- Documented simultaneous-connection limit is 100 on Spark and 200,000 per database on paid plans. Firebase notes that 10 million MAUs can still correspond to fewer than 200,000 simultaneous connections depending on usage.
+- A single database documents approximately 100,000 simultaneous responses/second; multiple databases may be needed beyond documented limits. Monitor connection count, downloads, storage and load.
+- **Assessment:** one of the more explicit published concurrency ceilings, but Spark's 100-connection cap is not production scale. Blaze is metered and requires billing configuration; no free 1M-concurrent entitlement is established.
+
+**Cloudflare Durable Objects / WebSockets**
+- Durable Objects are available on Workers Free and Paid; Free supports SQLite-backed objects. Free Durable Objects have 100,000 requests/day, 13,000 GB-seconds/day, 50 million SQL rows read/day, 100,000 rows written/day and 5 GB total storage as published product limits.
+- Requests include HTTP/RPC/WebSocket message operations; exceeding any Free limit can cause further operations to fail until reset. These are not unlimited connections or guaranteed message throughput.
+- Each individual Durable Object is single-threaded with a soft limit of about 1,000 requests/second; many objects can scale horizontally. Design room/session sharding to avoid one hot object becoming a bottleneck.
+- WebSocket hibernation can reduce idle compute costs, but message frequency, CPU, storage and fan-out still consume quota. Free plan has no production SLA.
+- **Assessment:** strong candidate for custom stateful realtime coordination within the Cloudflare ecosystem, but it is a platform primitive, not a turnkey chat/moderation/history service. Separate product limits apply.
+
+**Cloudflare Realtime SFU / TURN**
+- Published Realtime pricing lists the first 1,000 GB/month of egress free, then $0.05/GB; SFU and TURN share this allowance. Ingress is free for SFU publications.
+- WebSocket adapter egress shares Realtime billing; Workers, Durable Objects and other services are billed separately.
+- **Assessment:** useful WebRTC/SFU candidate, but 1 TB free egress is not equivalent to 1M users at arbitrary call duration/video quality. Calculate media minutes, participants, bitrate, relay ratio and regional routing before any selection.
+
+### 3. Self-hosted and open-source alternatives
+
+- **Centrifugo:** open-source realtime messaging server supporting WebSocket, SSE, HTTP streaming, WebTransport and gRPC; includes channel subscriptions, presence, history/recovery and horizontal clustering with Redis-compatible brokers, PostgreSQL or NATS. Its project site describes a one-million-WebSocket-connection benchmark on comparable modern-server hardware. Treat that as a vendor/project benchmark, not a guarantee for our workload or a free hosted service.
+- **Socket.IO:** open-source realtime event library with reconnection, rooms and fallback transports. Multi-node deployment requires a compatible adapter/broker and sticky-session strategy where polling is used; Socket.IO alone is not a managed globally distributed service.
+- **NATS / NATS JetStream:** open-source messaging infrastructure; useful broker/backplane for horizontally scaled realtime nodes. JetStream adds persistence/consumer semantics but requires operating, monitoring and securing the cluster.
+- **Redis Pub/Sub / Valkey:** low-latency fan-out/backplane options; classic Pub/Sub is at-most-once and does not provide durable replay. Use Streams or another durable queue where persistence/recovery is required. Redis-compatible managed free tiers have their own separate quotas.
+- **WebRTC SFU software:** mediasoup, LiveKit open source and Janus are candidate software projects for self-managed media forwarding. Software licensing does not remove server bandwidth, TURN egress, regional placement, monitoring, abuse protection or on-call costs.
+- Self-hosted solutions may avoid per-MAU SaaS charges, but they are not zero-cost infrastructure and require HA, capacity planning, TLS, autoscaling, broker durability, observability, patching, backup and incident response.
+
+### 4. Provider comparison and fallback qualification
+
+| Provider | Permanent free offer | Main hard limit / caveat | Commercial production fallback status |
+|---|---|---|---|
+| Ably | Yes, no card | 500 MAU, 500 concurrent connections, 6M messages/month | Not qualified for 1M-user capacity |
+| Pusher Channels | Yes | 100 concurrent connections, 200k messages/day | Not qualified |
+| PubNub | Yes, no card | 200 MAU or 1M transactions/month | Not qualified |
+| Liveblocks | Yes, no card | Non-commercial personal use; 10 connections/room | Not eligible for commercial production |
+| Stream Chat Build | Yes, no card | 1,000 MAU, 100 concurrent connections | Not qualified |
+| Supabase Realtime | Yes | 200 peak connections, 2M messages/month | Not qualified |
+| Firebase RTDB Spark | Yes | 100 simultaneous connections, 1 GB storage, 10 GB downloads | Not qualified |
+| Cloudflare Durable Objects | Yes, within Workers Free | 100k requests/day and daily compute/storage quotas | Conditional platform primitive; not turnkey realtime |
+| Cloudflare Realtime SFU | 1 TB monthly egress allowance | $0.05/GB after allowance; other services separate | Conditional media candidate, not unlimited |
+| Centrifugo / NATS / Socket.IO | Open-source software | Requires paid/allocated compute and operations | Potential portable fallback, infrastructure not free |
+
+**Fallback rule:** Do not count multiple free tiers as reliable failover unless they are independent, tested, compatible and capable of receiving the same workload. A free tier with a 100–500 connection cap is a development contingency, not a production fallback for a large live event. At least two independent, permanent-free, commercial-use managed providers with verified 1M-user production capacity are **not established** by this research.
+
+### 5. 1M-user capacity model
+
+Registered users are not simultaneous connections. Model at least:
+- registered users, MAU, DAU and peak concurrent connected devices;
+- peak connection arrivals/reconnect storms per second;
+- messages published/second, average payload size and fan-out recipients;
+- per-user subscriptions, rooms/channels, presence updates and heartbeat frequency;
+- durable vs ephemeral events, message retention and offline delivery;
+- p50/p95/p99 latency by ISP and geography, packet loss and reconnect behavior;
+- WebSocket egress, media egress, TURN relay ratio, bitrate and session duration;
+- hot-room concentration (e.g. a major tournament final), shard count and backplane throughput;
+- rate limits, abuse traffic, quotas, provider outage and failover capacity.
+
+Illustrative event fan-out: one event published to 50,000 subscribers creates 50,000 deliveries at the transport layer, even if the publisher sent only one event. Pusher explicitly counts one publish to 50 subscribers as 51 messages. A broadcast architecture must therefore be load-tested with realistic subscriber distribution and payload sizes.
+
+A 1M registered-user product with 1% peak concurrency means 10,000 live connections; 5% means 50,000; 20% means 200,000. These are scenarios, not forecasts. The Firebase paid-plan 200,000-connection-per-database documented limit is a useful comparison point, not a universal capacity guarantee.
+
+### 6. Philippines and Aklan latency validation
+
+- Ably advertises globally distributed edge regions/locations; PubNub offers APAC data-routing choices; Stream advertises a global edge network. Public marketing statements do not prove the nearest route or a specific Manila POP for every service.
+- Firebase database region selection affects data path and should be explicitly checked; do not infer Philippine data residency from a global edge network.
+- Cloudflare Durable Objects are globally addressable but state placement and request routing need explicit design and measurement.
+- Run real WebSocket connect, publish, fan-out, reconnect and heartbeat tests from multiple Philippine networks, including mobile data and fixed broadband. Include Lezo/Aklan last-mile measurements; a Manila or Singapore region label is not a latency guarantee.
+- For WebRTC, measure SFU region, TURN relay selection, packet loss, jitter, round-trip time and uplink/downlink bitrate under mobile-network conditions.
+
+### 7. Required safeguards and acceptance tests
+
+1. Authenticate the WebSocket handshake with short-lived credentials; never expose provider secrets in clients.
+2. Authorize every room/channel subscription server-side, including tenant, tournament, private game and moderation boundaries.
+3. Validate payload schema, size, rate and event type; enforce per-user, per-device, per-IP and per-room limits.
+4. Make durable game results, ratings and chat history authoritative in the database, not in ephemeral presence or broadcast state.
+5. Use sequence/version numbers, idempotency keys and snapshot recovery for reconnects; document delivery semantics (at-most-once, at-least-once or application-level exactly-once effect).
+6. Prevent duplicate event processing and replay attacks; expire presence leases after disconnect/timeouts.
+7. Isolate hot rooms, shard fan-out, bound subscriber counts and apply backpressure rather than allowing unbounded queues.
+8. Test mass reconnects, regional/provider outage, broker failure, quota exhaustion, slow clients, dropped messages and cold-start behavior.
+9. Measure p95/p99 latency and actual bandwidth from Philippine ISPs; do not infer performance from provider POP counts or benchmark headlines.
+10. Set hard billing protections and alerts for any metered plan. Never enable paid usage or automatic overage without explicit owner approval.
+
+### 8. D41 assessment
+
+- **Best managed development candidates:** Ably, PubNub, Pusher, Stream Build, Supabase Realtime and Firebase Spark, each with strict limits.
+- **Collaboration-specific candidate:** Liveblocks, but its Free plan is non-commercial and cannot be treated as an eligible commercial fallback.
+- **Cloudflare-native candidate:** Durable Objects for custom WebSocket/session coordination; Realtime SFU/TURN for separately evaluated WebRTC media. Their quotas and billing dimensions are distinct.
+- **Portable open-source candidate:** Centrifugo with NATS or Redis/Valkey backplane; requires real compute and operational budget.
+- **Commercial 1M-user fallback pair:** not verified. No managed free provider pair is approved for production.
+- **1M-user / 1M-concurrent capacity:** NOT VERIFIED. Must be established through a workload model, quota/contract review and repeatable load tests.
+
+### 9. Official references
+
+- Ably Free package and quotas: https://ably.com/docs/platform/pricing/free
+- Ably plans and pricing: https://ably.com/pricing/
+- Pusher Channels pricing and message counting: https://pusher.com/channels/pricing/
+- PubNub pricing and free limits: https://www.pubnub.com/pricing/
+- Liveblocks plans and Free restrictions: https://liveblocks.io/docs/pricing/plans
+- Stream Chat pricing and limits: https://getstream.io/chat/pricing/
+- Supabase Realtime pricing: https://supabase.com/docs/guides/realtime/pricing
+- Supabase pricing: https://supabase.com/pricing/
+- Firebase Realtime Database billing: https://firebase.google.com/docs/database/usage/billing
+- Firebase Realtime Database limits: https://firebase.google.com/docs/database/usage/limits
+- Cloudflare Durable Objects pricing: https://developers.cloudflare.com/durable-objects/platform/pricing/
+- Cloudflare Durable Objects limits: https://developers.cloudflare.com/durable-objects/platform/limits/
+- Cloudflare Realtime SFU/TURN pricing: https://developers.cloudflare.com/realtime/sfu/platform/pricing/
+- Centrifugo introduction and scale model: https://centrifugal.dev/docs/getting-started/introduction
+- Centrifugo project and benchmark context: https://centrifugal.dev/
+- Socket.IO documentation: https://socket.io/docs/v4/
+- NATS documentation: https://docs.nats.io/
+- LiveKit open source: https://github.com/livekit/livekit
+- mediasoup documentation: https://mediasoup.org/documentation/
+
+**D41 status: RESEARCHED AND DOCUMENTED. Provider research only. No application code, provider account, credentials, billing, external execution, staging, production resources or deployment changed.**
