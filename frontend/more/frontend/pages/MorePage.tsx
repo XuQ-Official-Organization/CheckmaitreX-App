@@ -44,35 +44,35 @@ const moreSections: MoreSection[] = [
     title: 'Play & Improve',
     description: 'Tools and resources to develop your chess skills.',
     items: [
-      { label: 'Analysis', description: 'Review and analyze chess positions.', icon: Activity },
-      { label: 'Explorer', description: 'Explore chess openings and positions.', icon: Compass },
-      { label: 'Practice', description: 'Improve through focused training.', icon: GraduationCap },
-      { label: 'Insights', description: 'Discover your playing patterns.', icon: Lightbulb },
-      { label: 'Vision', description: 'Develop your chessboard awareness.', icon: Eye },
-      { label: 'Solo Chess', description: 'Enjoy individual chess challenges.', icon: User },
+      { label: 'Analysis', description: 'Review and analyze chess positions.', icon: Activity, path: '/analysis' },
+      { label: 'Explorer', description: 'Explore chess openings and positions.', icon: Compass, path: '/explorer' },
+      { label: 'Practice', description: 'Improve through focused training.', icon: GraduationCap, path: '/practice' },
+      { label: 'Insights', description: 'Discover your playing patterns.', icon: Lightbulb, path: '/insights' },
+      { label: 'Vision', description: 'Develop your chessboard awareness.', icon: Eye, path: '/vision' },
+      { label: 'Solo Chess', description: 'Enjoy individual chess challenges.', icon: User, path: '/solo-chess' },
     ],
   },
   {
     title: 'Competition & Community',
     description: 'Connect with players and take part in competitions.',
     items: [
-      { label: 'Events', description: 'Discover upcoming chess events.', icon: CalendarDays },
+      { label: 'Events', description: 'Discover upcoming chess events.', icon: CalendarDays, path: '/events' },
       { label: 'Tournaments', description: 'Explore competitive tournaments.', icon: Trophy, path: '/play/tournaments' },
-      { label: 'Leaderboard', description: 'View player rankings.', icon: Medal },
+      { label: 'Leaderboard', description: 'View player rankings.', icon: Medal, path: '/leaderboard' },
       { label: 'Friends', description: 'View and connect with friends.', icon: Users, path: '/profile/friends' },
-      { label: 'Messages', description: 'Communicate with other players.', icon: MessageCircle },
-      { label: 'Forums', description: 'Join chess discussions.', icon: FileText },
-      { label: 'Clubs & Teams', description: 'Discover chess communities.', icon: Shield },
+      { label: 'Messages', description: 'Communicate with other players.', icon: MessageCircle, path: '/messages' },
+      { label: 'Forums', description: 'Join chess discussions.', icon: FileText, path: '/forums' },
+      { label: 'Clubs & Teams', description: 'Discover chess communities.', icon: Shield, path: '/clubs' },
     ],
   },
   {
     title: 'Media & Information',
     description: 'Explore chess content, updates, and resources.',
     items: [
-      { label: 'Articles', description: 'Read chess articles and guides.', icon: BookOpen },
-      { label: 'News', description: 'Stay updated with chess news.', icon: Newspaper },
+      { label: 'Articles', description: 'Read chess articles and guides.', icon: BookOpen, path: '/articles' },
+      { label: 'News', description: 'Stay updated with chess news.', icon: Newspaper, path: '/news' },
       { label: 'Downloads', description: 'Access available chess resources.', icon: Download },
-      { label: 'Help Center', description: 'Find help and platform information.', icon: HelpCircle },
+      { label: 'Help Center', description: 'Find help and platform information.', icon: HelpCircle, path: '/help' },
       { label: 'Legal Center', description: 'Review CheckmaîtréX policies and legal documents.', icon: FileText, path: '/legal' },
     ],
   },
@@ -85,7 +85,7 @@ const moreSections: MoreSection[] = [
       { label: 'Stats', description: 'Review your chess ratings.', icon: BarChart3, path: '/profile/ratings' },
       { label: 'Achievements', description: 'View your earned achievements.', icon: Trophy, path: '/profile/achievements' },
       { label: 'Settings', description: 'Manage your preferences.', icon: Settings, path: '/settings' },
-      { label: 'Support', description: 'Get assistance with your account.', icon: Search },
+      { label: 'Support', description: 'Get assistance with your account.', icon: Search, path: '/support' },
     ],
   },
 ]
@@ -101,7 +101,7 @@ function MorePage() {
           <h1>More</h1>
           <p>
             Explore more features, tools, and options
-            within CheckmaîtréX.
+            within CheckmaîtréX App.
           </p>
         </div>
       </header>
