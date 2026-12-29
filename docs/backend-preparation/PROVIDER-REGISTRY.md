@@ -1286,3 +1286,110 @@ All plan limits are mutable. Recheck the official plan page before account creat
 - [ ] Owner explicitly approves account creation, service connection, staging writes and production activation.
 
 **State after this addendum:** The registry now defines a minimum-two-fallback design for each major dependency and names candidate alternatives. These are not claims of verified free eligibility, existing backup accounts, compatible live failover or completed restore tests. Rows with conditional/unverified candidates remain open qualification work. No accounts were created, no services connected, no secrets changed, no staging writes and no production changes were made.
+
+
+---
+
+## Addendum D12 — Audit of fallback quality, free-tier eligibility and provider lifecycle
+**Audit date:** 30 December 2026  
+**Purpose:** Correct weak or misleading fallback assignments in D11. The requirement remains at least two fallbacks for every provider dependency, but only alternatives that can actually serve the stated continuity role may count.  
+**Rule:** Do not claim a complete two-fallback chain where a candidate is personal-use-only, trial-only, sunset-bound, not production-supported, not actually free, or lacks equivalent capability.
+
+### D12.1 Audit outcome and important corrections
+
+| Candidate previously listed | Audit finding | Corrected status / action |
+|---|---|---|
+| Vercel Hobby as a production API fallback | Vercel's terms restrict Hobby services to personal or non-commercial use. | **REMOVE from production fallback count** for CheckmaîtréX if the app is operated commercially or for an organization. May remain a personal preview candidate only if terms permit. |
+| Render Free as a production API/database fallback | Render explicitly says Free instances are not for production. Free web services spin down after 15 minutes; free Postgres expires after 30 days. | **REMOVE from production fallback count.** Keep only for temporary preview/test workloads, never as the second production fallback. |
+| Deno Deploy Free | Official pricing/docs announce Deno Deploy sunset in April 2027. | **REMOVE from long-term fallback count.** Do not build a new dependency on a service scheduled for sunset. |
+| Aiven Free PostgreSQL | Permanent free, no card, 1 CPU/1 GB RAM/1 GB disk and backups are advertised, but it is single-node, can power off when inactive and Aiven says it is not recommended for high-traffic production. | **CONDITIONAL / C3** for emergency low-volume restore or migration rehearsal only. Do not count as a production-equivalent standby until owner-approved load, uptime and restore tests prove it can meet the required RTO/RPO. |
+| Backblaze B2 as a permanent free storage tier | Current pricing is usage-priced at $6.95/TB/month; free egress allowance is not free storage. Signup says no credit card, but storage is not a zero-cost always-free quota. | **REMOVE from free-tier fallback count** under strict $0 recurring budget. Keep as a paid contingency only if the owner later changes budget policy. |
+| Oracle Cloud Object Storage Always Free | Official page confirms 20 GB combined Standard/Infrequent/Archive and 50,000 API requests/month after trial expiry. Account/card/region eligibility is not fully resolved here. | **F0 allowance / F3 account eligibility** until signup requirements are verified without creating an account. Candidate fallback only, not approved. |
+| SMTP2GO Free | Official support says 1,000 emails/month, 200/day, no time limit; pricing page says no card required. Pricing-page footnote about a 14-day limitation conflicts with the support article and other provider FAQ/blog pages that say the free plan does not expire. | **STRONG CANDIDATE, PLAN-DURATION CHECK REQUIRED.** Record the documentation discrepancy and re-confirm in the signup flow before relying on it. |
+| Netlify Free | Official pricing says $0/forever with 300 monthly credits; hard limits pause projects when credits are exhausted and no overage is incurred on Free. Netlify FAQ says commercial use is allowed. | **CONDITIONAL F0/F3 candidate** for low-traffic API fallback, subject to runtime/credit tests and account eligibility. It is not an always-on guarantee. |
+| Turso as a fully independent corporate failure domain from Supabase | Turso pricing identifies it as part of Supabase. | **DO NOT COUNT AS AN INDEPENDENT CORPORATE FAILURE DOMAIN** relative to Supabase, even if the products and operational planes differ. It can remain a technical migration target if its current service and terms qualify. |
+
+Sources:
+- Vercel Hobby personal/non-commercial restriction: https://vercel.com/legal/terms
+- Render Free production warning, spin-down and 30-day Postgres expiry: https://render.com/docs/free
+- Deno Deploy sunset announcement on pricing/docs: https://deno.com/deploy/pricing
+- Aiven Free PostgreSQL constraints: https://aiven.io/docs/products/postgresql/concepts/pg-free-tier
+- Backblaze B2 usage pricing: https://www.backblaze.com/cloud-storage/pricing
+- Oracle Always Free object storage allowance: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+- SMTP2GO free plan support and pricing: https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan and https://www.smtp2go.com/pricing/
+- Netlify free credits, hard limits and commercial use: https://www.netlify.com/pricing/ and https://www.netlify.com/platform/
+- Turso current pricing/product relationship: https://turso.tech/pricing
+
+### D12.2 Corrected hosting fallback assessment
+
+| Primary | Fallback candidate 1 | Fallback candidate 2 | Current honest state |
+|---|---|---|---|
+| Cloudflare Workers | Netlify Functions (conditional free; 300 credits/month hard cap) | Static read-only emergency application on GitHub Pages or another independently hosted static site | Fallback 1 is C2/U until API adapter, account eligibility and quota tests pass. Fallback 2 is C3 only and **does not replace the API**. No two verified equivalent free API fallbacks yet: **REDUNDANCY GAP** until a second eligible API host is validated. |
+| Netlify Functions | Cloudflare Workers | Static read-only mode on GitHub Pages | Cloudflare is C2; static is C3. Verify no-card and commercial eligibility on the exact accounts. |
+| Vercel Hobby | Not eligible as production candidate under non-commercial terms | Not eligible as production candidate under non-commercial terms | **EXCLUDED** from production dependency shortlist. |
+| Render Free | Not eligible as production candidate | Not eligible as production candidate | **EXCLUDED** from production dependency shortlist; preview/test only. |
+| Deno Deploy | Sunset-bound | Sunset-bound | **EXCLUDED** from new long-lived production dependencies. |
+
+Do not count two modes of the same hosting vendor as two independent provider fallbacks. A static emergency page can count as a degraded operating mode, not as a replacement for authenticated APIs, database writes or realtime services.
+
+### D12.3 Corrected database fallback assessment
+
+| Primary database | Fallback 1 | Fallback 2 | Audit status |
+|---|---|---|---|
+| Cloudflare D1 | Neon PostgreSQL | Supabase PostgreSQL | Two distinct managed-provider candidates; both require migration adapters. Supabase and Neon free plans have quotas/pause/suspend behavior. Validate import/export and free eligibility. |
+| Neon PostgreSQL | Supabase PostgreSQL | Cloudflare D1 | Two distinct providers; D1 requires SQLite/schema/query compatibility work. Aiven remains an additional low-volume recovery candidate, not the production fallback count until proven. |
+| Supabase PostgreSQL | Neon PostgreSQL | Cloudflare D1 | Two distinct providers; preserve Supabase-specific Auth/Storage/Realtime separately. |
+| Aiven Free PostgreSQL | Neon PostgreSQL | Cloudflare D1 or Supabase PostgreSQL | Aiven is a low-volume free candidate, but its own documentation says free is not for high-traffic production. Do not designate Aiven as primary production database under the current no-cost policy without owner risk acceptance and proof. |
+| Turso/libSQL | Cloudflare D1 | Neon PostgreSQL | Technical alternatives exist, but Turso/Supabase corporate relationship is a correlated failure risk. Mark as C2 and verify current product status/terms. |
+| MongoDB Atlas | Appwrite Database | PostgreSQL JSONB on Neon/Supabase | Migration required; neither is MongoDB-compatible. For a strict production fallback, maintain a documented export/import adapter and test query/transaction parity. |
+
+### D12.4 Corrected email fallback assessment
+
+| Primary | Fallback 1 | Fallback 2 | Audit status |
+|---|---|---|---|
+| Brevo | Resend | SMTP2GO | SMTP2GO advertises no-card signup and 1,000/month, but resolve the conflicting free-duration language before counting it as permanent. |
+| Resend | Brevo | SMTP2GO | Same qualification; use provider-neutral template and queue adapter. |
+| SMTP2GO | Brevo | Resend | SMTP2GO is itself a candidate primary only after sender verification and free-plan duration check. |
+| Any email provider | In-app inbox | User-visible account/security activity page | C3 continuity only; not a replacement for required external verification or recovery email. Keep a secure account recovery procedure independent of email delivery. |
+
+### D12.5 Corrected object-storage and backup assessment
+
+| Primary | Fallback 1 | Fallback 2 | Audit status |
+|---|---|---|---|
+| Cloudflare R2 | Oracle Cloud Object Storage Always Free | User-controlled encrypted offline export / separate free personal cloud drive with verified API and terms | Oracle has published Always Free quota but account/card eligibility needs verification. Offline export is C4 recovery, not a live object-storage endpoint. |
+| Cloudinary | ImageKit | Self-hosted sharp/libvips processing with originals in R2/another object store | ImageKit is a hosted transformation fallback candidate; self-hosted processing is a C3 mode and requires compute. Preserve original files separately. |
+| ImageKit | Cloudinary | Self-hosted sharp/libvips processing | Same constraints; do not treat transformations as original-file backup. |
+| Backblaze B2 | R2 | Oracle Object Storage | B2 is **not a permanent free-storage tier** at current published storage rates. Do not count it in a strict $0 fallback set. |
+| Oracle Object Storage | R2 | User-controlled encrypted offline export / verified personal storage with API | Personal storage is not an app-serving object-store replacement. Label C4 and do not claim automatic failover. |
+
+**Backup independence rule:** at least two copies must be outside the primary provider's account and control plane. A local export is useful but not sufficient if it exists only on the same phone/computer as the only decryption key. Test recovery from a separately held encrypted copy and independently stored key material.
+
+### D12.6 Free-tier verification status update
+
+The following are confirmed from current official vendor pages in this audit:
+- Netlify Free: 300 credits/month; hard limits pause projects rather than allowing Free-plan overage. Netlify states its Free plan can be used commercially. This makes it a conditional low-volume fallback, not an unlimited always-on host.
+- Aiven Free PostgreSQL: 1 CPU, 1 GB RAM, 1 GB storage, no card, permanent free; single-node and inactivity power-off constraints make it a weak production standby.
+- SMTP2GO Free: 1,000 emails/month, 200/day, no card. Its support docs say no time limit; conflicting pricing-page copy requires a final pre-signup check.
+- Oracle Object Storage: 20 GB combined Always Free object/archive storage and 50,000 API requests/month after trial expiry; account eligibility must be verified.
+- Backblaze B2: storage is priced; free egress does not make storage free.
+- Vercel Hobby: non-commercial use only.
+- Render Free: explicitly not for production; service spins down after 15 minutes and free Postgres expires after 30 days.
+- Deno Deploy: sunset announced for April 2027; exclude from long-term new dependencies.
+
+### D12.7 Revised release audit rule
+
+For every primary provider and every fallback:
+- [ ] Exact service and plan identified.
+- [ ] Free duration confirmed (not a trial).
+- [ ] No-card requirement verified in the signup flow or explicitly marked unknown.
+- [ ] Commercial use allowed by terms.
+- [ ] Hard quotas and quota-exhaustion behavior known.
+- [ ] Provider is not sunset-bound.
+- [ ] Product is suitable for production or explicitly marked degraded/recovery-only.
+- [ ] At least two distinct fallback options are named.
+- [ ] Both fallbacks have independent failure-domain analysis.
+- [ ] API, protocol, export/import and schema compatibility tested.
+- [ ] Backup/restore and failback have evidence.
+- [ ] If any of these fail, mark **REDUNDANCY GAP — NOT RELEASE READY**; do not claim two production-ready fallbacks.
+
+**Honest status:** D11 supplies at least two named candidates for each major dependency, but this audit disqualifies several candidates from production fallback count. Therefore, the project is not yet proven to have two qualified, permanent-free, production-capable fallbacks for every dependency. The next task is to close each REDUNDANCY GAP with evidence-backed alternatives, or document a safe degraded mode and explicit owner-approved risk. No accounts were created, no services connected, no secrets changed, no staging writes and no production changes were made.
