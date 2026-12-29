@@ -5230,3 +5230,184 @@ Use batched/asynchronous fanout, idempotent event IDs, per-recipient unique cons
 - Firestore pricing: https://firebase.google.com/docs/firestore/pricing
 
 **D47 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, database, app configuration, application code, staging, production resource or deployment changed.**
+
+
+## D48 — Scheduled jobs, cron, delayed tasks, recurring notifications and workflow scheduling providers
+
+**Scope:** provider research only. This addendum compares hosted schedulers, durable workflow engines, queue-based delayed delivery and open-source scheduling libraries. It does not select or implement an application architecture.
+
+### 1. Provider categories are not interchangeable
+
+- **Cron trigger:** invokes a handler at recurring wall-clock intervals. Usually suited to periodic maintenance, batch scans and dispatch loops; it is not automatically a separate durable schedule per end user.
+- **Per-item scheduler:** stores a large number of one-time or recurring schedules, with timezone, retry, expiry and delivery controls.
+- **Delayed queue/message delivery:** holds a task until a future time, then attempts delivery. A delivery attempt may be counted again on retry.
+- **Durable workflow engine:** persists workflow state across waits, retries, worker restarts and external events. A workflow execution may contain multiple billable actions or step executions.
+- **Task/job library:** supplies scheduling and worker semantics in application code; its infrastructure, database, monitoring and high availability remain the operator's responsibility.
+
+A provider advertised as “cron” is not necessarily a scalable per-user reminder service. Confirm schedule cardinality, minimum interval, timezone/DST behavior, precision, catch-up semantics, retry policy, pause/resume, deletion and idempotency.
+
+### 2. Hosted providers and verified published allowances
+
+**Amazon EventBridge Scheduler**
+- AWS describes one-time, rate-based and cron schedules, timezone/DST handling, retry policies, DLQs, schedule groups and automatic deletion after completion.
+- AWS product page advertises 14 million invocations/month in the free tier. Treat this as a published free allowance, not a permanent guarantee of an entire AWS account being free: related targets, Lambda/compute, logs, networking, storage and data transfer can incur separate charges.
+- Published default quotas include up to 10 million schedules per Region, adjustable; CreateSchedule request rate is 5,000 TPS in primary Regions (some other Regions have lower defaults), and invocation throttling is 1,000 TPS in primary Regions, adjustable. These are quotas, not an assurance that a workload will be approved or delivered at those rates.
+- A large schedule fleet is technically possible on paper, but requires quota verification in the actual selected Region, cost modelling and load tests. Billing account/card setup and PH account eligibility must be checked during account onboarding; no no-card claim is made here.
+- Sources: https://aws.amazon.com/eventbridge/scheduler/ ; https://docs.aws.amazon.com/scheduler/latest/UserGuide/scheduler-quotas.html
+
+**Google Cloud Scheduler**
+- Billing is per configured job, not per execution: $0.10 per job per 31 days.
+- Three jobs per billing account/month are free; the allowance is account-level across projects. A paused job still counts.
+- This is suitable for a few periodic dispatchers, not a free million-user individual-schedule service. Google Cloud billing-account requirements and any separate target-service charges apply.
+- Source: https://cloud.google.com/scheduler/pricing
+
+**Cloudflare Workers Cron Triggers**
+- Cron Triggers call a Worker scheduled handler; they are appropriate for periodic dispatch/maintenance, not a million distinct cron definitions by themselves.
+- Current Workers Free limits include 5 Cron Triggers per account, 100,000 Worker requests/day and 10ms CPU per invocation. Workers Paid allows 1,000 Cron Triggers/account and has a different usage model.
+- The scheduled handler may call a database/queue/worker endpoint; those downstream services have independent limits and charges. Free cron count is far below a per-user schedule design.
+- Sources: https://developers.cloudflare.com/workers/configuration/cron-triggers/ ; https://developers.cloudflare.com/workers/platform/limits/ ; https://developers.cloudflare.com/workers/platform/pricing/
+
+**Upstash QStash**
+- Free: 1,000 messages/day, 50GB monthly bandwidth, 10 active schedules, 10 max parallelism, 1MB max message size, 7-day maximum delay and 3-day DLQ retention.
+- Pay-as-you-go: $1 per 100,000 messages, unlimited daily message count subject to plan limits, 50GB bandwidth included then $0.05/GB, up to 1,000 active schedules and up to one-year delay. Retries count as additional messages; schedule invocations and fanout endpoint deliveries are billable messages.
+- Fixed tiers list $180/month for 1M messages/day and $420/month for 10M messages/day. Production Pack is an additional $200/month for SLA and additional operational/security features.
+- QStash supports cron, delayed messages, retries, DLQ, FIFO queues, rate/parallelism controls and URL-group fanout. It is HTTP-native and does not require a continuously running consumer.
+- Free plan is useful for development and low volume, not a 1M-user production workload.
+- Sources: https://upstash.com/qstash ; https://upstash.com/pricing/qstash
+
+**Inngest Cloud**
+- Free: no credit card; 50,000 executions/month, 500,000 events/month, 5 concurrent steps, 3 workers, 100,000 queue depth, 50 realtime connections, 256KiB event size and up to 30 days total function run length including sleep/wait.
+- An execution is one function run or one step execution. A multi-step function consumes multiple executions; do not equate event count with execution count.
+- Pro starts at $99/month and includes 1M executions/month, 5M events/month, 100 concurrent steps and 1M queue depth; additional usage is metered. Cloud pricing is not equivalent to self-hosting.
+- Inngest's open-source SDK can run locally or with self-managed infrastructure; the operator must supply reliable workers, durable state, database/queue resources, scaling, monitoring, upgrades and backups.
+- Sources: https://www.inngest.com/pricing ; https://www.inngest.com/docs/durable-execution/limits
+
+**Trigger.dev Cloud**
+- Free: no card, $5 monthly compute credits, 20 concurrent runs, 10 schedules, unlimited task definitions, and Dev/Prod environments. The free allowance is a credit balance, not unlimited free compute. When the $5 is exhausted, Free-plan tasks need an upgrade to continue.
+- Hobby is $10/month with $10 credits and 100 schedules; Pro starts at $50/month with $50 credits and 1,000 schedules, with additional schedule/concurrency pricing.
+- Trigger.dev is Apache 2.0 open source and offers self-hosting; self-hosting removes the hosted plan charge but not compute, database, storage, networking, availability or operational costs.
+- Sources: https://trigger.dev/pricing ; https://trigger.dev/docs
+
+**Temporal Cloud**
+- Current published pricing: $150 initial credits for 90 days plus $5 recurring monthly usage credit for eligible Pay-as-you-go accounts; pricing starts at $50 per million Actions, with volume pricing down to $25 per million Actions. Storage is billed separately.
+- The $5 recurring credit is a limited usage allowance, not a free production tier for high-volume workloads. Temporal advertises 99.9% SLA and 99.99% with high availability options; actual HA configuration and charges must be evaluated.
+- Temporal provides durable workflows, timers, retries, task queues and persisted workflow state. Open-source Temporal Server can be self-hosted, but reliable production operation needs a persistent database, frontend/history services, worker capacity, monitoring, backups and HA.
+- Sources: https://temporal.io/pricing ; https://temporal.io/blog/temporal-cloud-monthly-usage-credit ; https://temporal.io/pages/get-started-for-free
+
+**n8n**
+- n8n Cloud currently presents paid subscriptions and a trial rather than a permanent free hosted production tier; Starter pricing is shown at €20/month billed annually with 2,500 workflow executions, while Pro is €50/month billed annually with 10,000 executions.
+- Community Edition is self-hostable. It can run scheduled workflows, but the operator must provide infrastructure, persistence, backups, security patching, monitoring and worker scaling. Do not classify a free trial as permanent free service.
+- Sources: https://n8n.io/pricing/ ; https://github.com/n8n-io/n8n
+
+### 3. Other hosted and managed candidates
+
+- **AWS Step Functions:** managed state-machine orchestration with separate pricing and service quotas; useful candidate for AWS-centric workflows, but not a free unlimited scheduler. Model state transitions and associated Lambda/service costs separately.
+- **Azure Logic Apps / Functions timer triggers:** managed scheduling and workflow options; consumption and connector actions are metered, and exact regional free grants/terms require current plan verification.
+- **Google Cloud Workflows / Cloud Tasks / Pub/Sub:** distinct orchestration, delayed task delivery and event transport products. They are not interchangeable; each has independent quotas, billing and region support.
+- **Restate, Hatchet, Windmill and Prefect:** candidate durable workflow/job platforms. Hosted free quotas, card requirements, PH region availability, commercial-use terms and production SLAs were not sufficiently established in this pass; do not count them as qualified fallback providers.
+- **GitHub Actions scheduled workflows:** useful for repository maintenance and CI tasks, not user-facing production scheduling. Cron may be delayed under load, scheduled workflows can be dropped during high load, and public-repository schedules can be disabled after inactivity. Do not use as the only reminder/notification scheduler.
+- No unverified candidate above is counted as a qualified permanent-free production fallback.
+
+### 4. Open-source scheduling and task execution candidates
+
+- **Temporal Server** — durable workflow engine; open-source server and SDKs. Self-hosting needs a supported persistent database and an operated HA topology.
+- **BullMQ** — Redis/Valkey-backed Node.js queue with delayed/repeatable jobs, retries and workers; library is free/open source, but Redis/Valkey infrastructure and operations are not.
+- **pg_cron** — PostgreSQL extension for scheduled SQL jobs. Availability depends on the database provider/build and extension permissions; not a general distributed per-user task queue.
+- **Celery** — distributed Python task queue; periodic scheduling commonly uses Celery Beat. Broker/result backend, worker fleet and scheduler HA must be supplied.
+- **Quartz Scheduler** — Java scheduler with persistent job stores and clustering options; database and application infrastructure remain operator-managed.
+- **APScheduler** — Python scheduling library; persistent stores and multi-process coordination require careful configuration. Do not assume a single scheduler process is highly available.
+- **Kubernetes CronJobs** — cluster-native periodic jobs with concurrency policies, missed-schedule handling and history controls; requires a paid/operated Kubernetes cluster and cluster-level reliability.
+- **Redis/Valkey delayed queues, RabbitMQ delayed-message patterns, NATS JetStream and Kafka-based schedulers** are infrastructure patterns, not free hosted scheduling providers.
+- Open-source software can reduce licensing costs but does not create free compute, storage, egress, on-call support or a production SLA. Verify each repository's current license and commercial-use terms before adoption.
+
+### 5. Provider comparison and fallback qualification
+
+| Provider | Published free allowance | Free-tier classification | Potential role | 1M-user qualification |
+|---|---|---|---|---|
+| EventBridge Scheduler | 14M invocations/month advertised | Free allowance; AWS billing account and adjacent services matter | Managed per-item schedule fleet | Not proven; quotas and full AWS costs required |
+| Cloudflare Cron | 5 triggers/account, 100k Worker requests/day | Permanent Workers Free limits | Small number of periodic dispatchers | Not a per-user schedule provider |
+| Google Cloud Scheduler | 3 jobs/account/month | Free job allowance | Few periodic dispatchers | Not per-user scale |
+| QStash | 1k messages/day, 10 active schedules | Permanent Free plan | Delayed HTTP jobs and cron | Not free at 1M/day |
+| Inngest Cloud | 50k executions, 500k events/month | No-card Free plan | Event-driven durable workflows | Not free at 1M workload |
+| Trigger.dev Cloud | $5 credits/month, 10 schedules | Credit-limited Free plan | Background tasks and scheduled tasks | Not free at 1M workload |
+| Temporal Cloud | $5 recurring monthly credit; $150 initial credit/90d | Usage credit, not a permanent high-volume free tier | Durable long-running workflows | Paid usage at scale |
+| n8n Cloud | Trial/paid plans | No permanent free hosted tier identified | Integration automation | Not a free hosted production fallback |
+| Temporal/BullMQ/Celery/Quartz/pg_cron | Software license free/open source subject to each license | Self-hosted software, not free infrastructure | Operator-controlled scheduler/worker stack | Requires funded/operated HA infrastructure |
+
+**Fallback rule:** the minimum two fallback candidates per provider category remains a research target, not permission to label unsuitable services as production-qualified. For this category, there are multiple technically distinct candidates, but **no pair of independent, permanent-free managed schedulers is qualified for a 1M-user production workload**. EventBridge's published invocation allowance is a meaningful free entry offer, but it is not evidence of end-to-end free application capacity or an SLA for the whole workload.
+
+### 6. 1M-user capacity and cost model
+
+A million registered accounts do not imply a million scheduled jobs firing simultaneously. Model:
+- registered users with active schedules;
+- active schedules per user and schedule churn;
+- one-time vs recurring schedules;
+- due events per second and peak burst factor;
+- timezone distribution and daylight-saving transitions;
+- retries, duplicate deliveries and downstream fanout;
+- average task runtime, concurrency and worker CPU/memory;
+- retained workflow history and schedule metadata;
+- queue depth, late-job tolerance and recovery/catch-up behavior.
+
+Illustrative scenarios:
+- 1M active users each receiving one daily scheduled action = 1M scheduled invocations/day, or roughly 30M/month before retries. QStash Free's 1,000/day is 0.1% of that daily volume; its $180 fixed tier advertises 1M messages/day, but one retry or fanout can multiply billable messages.
+- EventBridge's advertised 14M free invocations/month is below 30M monthly invocations for that simple daily-user scenario, before target compute and related AWS costs.
+- 1M users each with one weekly recurring task average about 142,857 executions/day, but peak distribution and retries still matter.
+- If 1M schedules all fire within one minute, the average arrival rate is about 16,667 jobs/second. That is a fundamentally different requirement from 1M schedules spread evenly over a day and exceeds many default invocation quotas without partitioning, throttling or approved quota increases.
+- A single global midnight cron is not a substitute for per-user local-time schedules. Store timezone-aware intent and handle DST gaps/overlaps explicitly.
+
+No provider is certified here for the target workload. Require staged load tests with realistic schedule cardinality, burst patterns, retries, worker failure, regional outage and backlog recovery before qualification.
+
+### 7. Reliability, correctness and security requirements
+
+- Persist the authoritative schedule definition and status independently of a provider's ephemeral dashboard.
+- Use stable schedule IDs, tenant ownership checks, idempotency keys and deduplication; assume at-least-once delivery unless the provider contract explicitly guarantees otherwise.
+- Handle retries with exponential backoff and jitter, bounded attempts, dead-letter queues, replay controls and poison-message isolation.
+- Define late execution, missed schedule and catch-up semantics; prevent a long outage from causing an uncontrolled catch-up storm.
+- Store IANA timezone identifiers, not just UTC offsets; define behavior for DST nonexistent and repeated local times.
+- Ensure cancellation/update races cannot deliver obsolete reminders; use schedule versioning or generation tokens.
+- Enforce tenant isolation, authenticated provider callbacks, signed webhook verification, secret rotation and least-privilege credentials.
+- Avoid putting sensitive content in scheduler payloads; use opaque IDs and retrieve authorized data at execution time.
+- Apply per-tenant rate limits, concurrency caps, fairness, circuit breakers and downstream provider budgets.
+- Monitor scheduled-vs-fired lag, delivery success, duplicate rate, retry count, DLQ depth, oldest queued job, worker saturation and provider quota exhaustion.
+- Test failover and recovery without double-sending reminders or losing due work.
+
+### 8. Philippines and operational considerations
+
+- Verify service availability, selected region, billing-account eligibility and data-processing terms for a Philippine organization before qualification.
+- EventBridge Scheduler supports time zones and DST handling; still validate stored user timezone behavior and actual target-region quotas.
+- Cloud scheduler location is not the same as data residency for application payloads or databases.
+- For users in the Philippines, test Asia-region latency and downstream API response times; schedule correctness is independent from delivery latency.
+- Do not assume a provider's global control plane guarantees a nearby execution region or a local support SLA.
+
+### 9. Research gaps and qualification checklist
+
+Before selecting a scheduler, verify:
+1. Permanent free vs trial/credits, card/billing requirements and automatic upgrade behavior.
+2. Max schedules per account/region, schedule create/update/delete throughput and invocation TPS.
+3. Minimum scheduling interval, precision/jitter, timezone/DST, pause/resume and one-time schedule expiry.
+4. Retry, DLQ, idempotency, delivery guarantee, replay and catch-up semantics.
+5. Schedule metadata retention, workflow history retention and export/backup.
+6. Region choice, PH access, data residency, SLA and incident history.
+7. Full costs for invocations/actions, storage, logs, workers, database, egress and support.
+8. Sustained 1M schedule and burst load tests, including worker/provider failure and recovery.
+
+**D48 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, database, app configuration, application code, staging, production resource or deployment changed.**
+
+### 10. Official references
+
+- AWS EventBridge Scheduler: https://aws.amazon.com/eventbridge/scheduler/
+- AWS EventBridge Scheduler quotas: https://docs.aws.amazon.com/scheduler/latest/UserGuide/scheduler-quotas.html
+- Google Cloud Scheduler pricing: https://cloud.google.com/scheduler/pricing
+- Cloudflare Cron Triggers: https://developers.cloudflare.com/workers/configuration/cron-triggers/
+- Cloudflare Workers limits: https://developers.cloudflare.com/workers/platform/limits/
+- Cloudflare Workers pricing: https://developers.cloudflare.com/workers/platform/pricing/
+- Upstash QStash product: https://upstash.com/qstash
+- Upstash QStash pricing: https://upstash.com/pricing/qstash
+- Inngest pricing: https://www.inngest.com/pricing
+- Inngest durable execution limits: https://www.inngest.com/docs/durable-execution/limits
+- Trigger.dev pricing: https://trigger.dev/pricing
+- Temporal Cloud pricing: https://temporal.io/pricing
+- Temporal monthly credit announcement: https://temporal.io/blog/temporal-cloud-monthly-usage-credit
+- n8n pricing: https://n8n.io/pricing/
+- n8n Community Edition: https://github.com/n8n-io/n8n
