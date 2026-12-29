@@ -2783,3 +2783,70 @@ Sources: https://google.github.io/osv.dev/faq/ ; https://www.nist.gov/itl/nvd ; 
 
 **D29 status: DEVELOPER SECURITY PROVIDERS AND OPEN-SOURCE TOOLS DOCUMENTED — PUBLIC VS PRIVATE REPOSITORY ENTITLEMENTS DISTINGUISHED — FREE SOFTWARE SEPARATED FROM FREE HOSTED SERVICES — SECURITY SCANNING, REPOSITORY-SCALE CAPACITY, AND TWO QUALIFIED HOSTED FALLBACKS PER SUBCATEGORY NOT PROVEN.**
 
+
+
+## D30 — Bot defense, privacy/consent management, and backup/archive providers
+
+Research date: 2026-12-30. Provider-only research. Public vendor documentation and product terms were reviewed. This addendum does not activate services, create accounts, change repository settings, or modify staging/production.
+
+### CAPTCHA, bot defense, and abuse prevention
+
+| Provider/tool | Free allowance / terms | Commercial and operational qualification | Fallback assessment |
+|---|---|---|---|
+| Cloudflare Turnstile | Free plan: up to 20 widgets, unlimited challenges/verification requests, up to 10 hostnames per widget. | Vendor explicitly positions Free for most production applications and small/medium businesses. Free tier lacks some Enterprise features, including ephemeral IDs and expanded hostname management. | Strong permanent-free commercial candidate for challenge verification; not full fraud scoring or account-takeover detection. |
+| hCaptcha Basic | $0 Basic plan, advertised as bot protection; vendor pricing distinguishes Basic from Pro/Enterprise. | Basic is free; Pro's passive mode, analytics and advanced features are paid. A 14-day Pro trial is not a permanent free allowance. Current plan pages show different quota descriptions (10,000 requests/month on plans page vs no explicit Basic quota on pricing page); treat Basic quota as unverified and confirm account dashboard/contract before sizing. | Second free CAPTCHA candidate, but exact free request cap and commercial deployment details require confirmation; not yet a qualified 1M-scale fallback. |
+| Friendly Captcha | Free plan is limited to non-commercial/open-source projects and 1,000 requests/month on one protected domain; 30-day trial for other use. | Free tier is not suitable for commercial CheckmaîtréX production; paid plans required. | Not a qualified commercial-free fallback. |
+| reCAPTCHA | Google offers free standard service with usage limits; higher-volume/advanced capabilities have separate pricing and current Google Cloud terms. | Confirm current monthly quota, billing-account requirements, regional availability, data processing and commercial terms before selection. This review does not qualify it as a no-card unlimited fallback. | Conditional candidate only; not counted as qualified until current terms and no-card requirements are verified. |
+
+Sources: https://developers.cloudflare.com/turnstile/plans/ ; https://www.hcaptcha.com/pricing ; https://www.hcaptcha.com/plans ; https://friendlycaptcha.com/insights/recaptcha-vs-turnstile/ ; https://cloud.google.com/recaptcha/pricing
+
+### Fraud signals, device intelligence, and account-abuse tooling
+
+| Provider/tool | Free allowance / terms | Commercial and operational qualification | Fallback assessment |
+|---|---|---|---|
+| FingerprintJS OSS | Open-source browser fingerprinting library; free software can be self-run in the client. | Client-side OSS is not equivalent to hosted Fingerprint Pro device intelligence, server-side signals, or fraud scoring. Fingerprinting has privacy and consent implications and may be restricted by applicable law/platform policy. | Software candidate for limited risk signals only; not a hosted ATO/fraud fallback. |
+| Fingerprint Pro | Hosted free plan has published monthly identification allowances that differ by platform (Web/iOS vs Android); paid plans apply above free limits. | Not an unlimited free production fraud platform. Avoid treating Android allowance as interchangeable with Web/iOS allowance. Review privacy, consent, retention and regional terms. | Limited hosted candidate; not qualified for 1M-user fraud prevention. |
+| hCaptcha Enterprise | Risk scores, bot categorization and advanced abuse/fraud prevention are Enterprise capabilities. | Enterprise pricing is sales-quoted; Pro is paid. These are not free Basic features. | Not a free fallback for transaction fraud or ATO. |
+| Cloudflare Bot Management / Enterprise features | Advanced bot management, device signals and enterprise controls are plan-dependent. | Turnstile Free should not be represented as the full Bot Management product. | Paid/enterprise capability; exclude from permanent-free fallback count. |
+
+Sources: https://github.com/fingerprintjs/fingerprintjs ; https://fingerprint.com/pricing/ ; https://www.hcaptcha.com/pricing ; https://developers.cloudflare.com/turnstile/plans/
+
+### Consent management and privacy preference tooling
+
+| Provider/tool | Free allowance / license | Commercial and operational qualification | Fallback assessment |
+|---|---|---|---|
+| Conzent OCI (self-hosted) | Self-hosted edition advertises Apache-2.0 licensing and a free consent-management platform, including consent logs, scanner, REST API and SDK. | Self-hosting requires compute, database, updates, backups and scanner operations. IAB TCF participation may require separate IAB registration/fees; software alone does not confer certification or legal compliance. | Candidate for self-managed consent workflows if license/version and infrastructure cost are confirmed; not a free hosted service. |
+| Conzent Cloud | Free cloud plan advertised for one domain; paid plans begin after the free scope, and the trial for paid plans requires a card. | Managed service terms, data location, retention, DPA and commercial scope must be reviewed. Do not infer that the cloud free plan has the same features as OCI. | Conditional managed candidate; verify exact current free plan and card requirement before adoption. |
+| Open Pryv.io | BSD-3-Clause open-source personal-data management and consent tooling; marketplace template is free software. | Marketplace listing/deployment infrastructure is separately charged by the hosting provider. Requires operational and legal review; not a hosted free service. | Open-source self-managed candidate; infrastructure is not free. |
+| Consiva.ai | AWS Marketplace listing advertises a no-time-limit free self-hosted tier, one domain, up to 1,000 cookie consents and 50 form consents/month. | Runs in the customer's AWS account; AWS infrastructure charges, regional availability, DPDP-specific scope, and vendor terms apply. DPDP India focus does not establish Philippine legal suitability. | Conditional self-hosted candidate; not zero-cost infrastructure and not a Philippines compliance determination. |
+| First-party consent ledger | No external provider/license fee if implemented as application-owned functionality. | Requires engineering, secure persistence, versioned notices, audit trails, consent withdrawal, retention/deletion and legal validation. | Provider-independent option, but not a third-party service or zero-effort solution. |
+
+Sources: https://getconzent.com/oci/ ; https://getconzent.com/blog/oci-launch/ ; https://www.exoscale.com/marketplace/listing/open-pryv-io/ ; https://aws.amazon.com/marketplace/pp/prodview-fve3la7t45ncs?applicationId=AWSMPContessa
+
+### Backup, archival, and disaster-recovery storage
+
+| Provider/tool | Free allowance / terms | Commercial and operational qualification | Fallback assessment |
+|---|---|---|---|
+| Cloudflare R2 Standard | 10 GB-month storage, 1M Class A operations/month, 10M Class B operations/month; Internet egress free. | Usage above allowance is billed. Verify payment-method requirements and account billing controls before any activation. Same Cloudflare account is not an independent provider failure domain. | Existing primary object-storage candidate; not an independent backup when used in same account. |
+| Amazon S3 | AWS Free Tier currently advertises request allowances including 20K GET and 2K PUT requests; free-tier eligibility, storage allowance, account age and current AWS Free Tier terms are account-dependent. | AWS account billing is required; free tier is not a permanent no-card guarantee. Storage, requests, retrieval and transfer can incur charges after allowances. | Not qualified as a permanent-free/no-card backup target. |
+| Backblaze B2 | Published pricing starts at $6.95/TB/month; free egress up to 3x average stored data and free transactions are listed. | Storage itself is paid; free egress is not free storage. | Low-cost paid recovery target, not permanent-free. |
+| Storj | 30-day free trial; published Standard pricing applies after trial with a monthly minimum. | Trial expires; not permanent-free. | Testing-only free trial, not qualified backup. |
+| Self-managed encrypted export to an independent free storage account | Software formats and encryption tools can be free/open source. | No qualifying independent permanent-free hosted storage destination has been verified in this research. A second bucket in the same account does not provide account/provider independence. | Unresolved requirement; do not claim disaster recovery is solved. |
+
+Sources: https://developers.cloudflare.com/r2/pricing/ ; https://aws.amazon.com/free/storage/s3/ ; https://www.backblaze.com/cloud-storage/pricing ; https://www.storj.io/pricing/
+
+### D30 capacity, redundancy, and release assessment
+
+- Turnstile is the strongest documented permanent-free commercial CAPTCHA candidate in this review: unlimited challenge requests on the Free plan, subject to 20 widgets and 10 hostnames/widget. It is challenge verification, not a complete fraud, ATO, or content-moderation platform.
+- hCaptcha Basic is a second free bot-protection candidate, but public plan pages do not consistently state the same free request allowance. Treat its exact quota and suitability for sustained commercial production as unverified until confirmed in the account/contract. Do not claim two fully qualified fallbacks for high-volume production.
+- Friendly Captcha's free tier is restricted to non-commercial/open-source projects and 1,000 requests/month; exclude it from CheckmaîtréX commercial-free fallback count.
+- FingerprintJS OSS is not equivalent to Fingerprint Pro. Hosted device-intelligence allowances are limited and platform-specific; neither establishes 1M-user ATO/fraud coverage.
+- Consent-management software can be license-free when self-hosted, but hosting, backups, updates, scanners, database and security operations still cost resources. Consent software does not itself establish legal compliance in the Philippines.
+- Conzent's OCI, Open Pryv.io and Consiva.ai are candidates for further license, deployment, privacy and operational review. Consiva's published free tier is tied to AWS infrastructure and India DPDP context; it must not be treated as a Philippine compliance determination.
+- R2 is a limited free object-storage allowance, not a complete backup strategy. S3 is account/eligibility-dependent and billable after allowances; Backblaze B2 and Storj are paid after applicable free offers.
+- A production backup requires independent account/provider failure domains, encryption/key recovery, immutable retention where appropriate, scheduled exports, integrity checks, tested restores, RPO/RTO targets and access-control verification. No restore test was performed.
+- No 1M-user bot/fraud traffic test, CAPTCHA accessibility test, device-intelligence privacy assessment, consent legal review, data-subject-rights workflow test, backup export, or disaster-recovery restore was performed.
+- No accounts, API keys, payment methods, billing settings, repository settings, CI workflows, staging resources or production resources were created or modified.
+
+**D30 status: BOT/CAPTCHA, FRAUD SIGNALS, CONSENT MANAGEMENT AND BACKUP PROVIDERS DOCUMENTED — PERMANENT-FREE VS TRIAL/PAID/SELF-HOSTED COSTS DISTINGUISHED — TWO FULLY QUALIFIED COMMERCIAL FREE FALLBACKS AND INDEPENDENT FREE DISASTER-RECOVERY STORAGE NOT PROVEN.**
+
