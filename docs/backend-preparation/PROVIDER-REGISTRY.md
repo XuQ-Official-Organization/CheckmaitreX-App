@@ -3099,3 +3099,74 @@ Sources: https://developers.cloudflare.com/r2/pricing/ ; https://aws.amazon.com/
 - Google Apigee pricing: https://cloud.google.com/apigee/pricing
 - Azure API Management pricing: https://azure.microsoft.com/en-us/pricing/details/api-management/
 
+
+
+## D34 — Database connection pooling, database proxies and caching providers
+
+**Scope:** Provider research only. This addendum records hosted poolers, open-source PostgreSQL poolers, managed cache services and cache software. It does not select a production stack or change application code, database configuration, secrets, staging or production.
+
+### PostgreSQL connection pooling and managed database poolers
+
+- **Supabase Supavisor shared pooler** — Supabase documents the shared pooler as multi-tenant and available on every project; it is intended for applications whose clients create many short-lived connections, including serverless and horizontally scaled workloads. The dedicated PgBouncer pooler is available on Pro and above, so it is not a permanent-free fallback. Supabase distinguishes *client connections* accepted by the pooler from *backend connections* opened to Postgres; the latter are governed by the configured pool size and database compute limits. Do not interpret a large client-connection ceiling as equivalent database query capacity. Exact effective limits must be checked against the selected plan and compute size.
+- **Neon built-in PgBouncer pooler** — Neon provides a pooled endpoint using PgBouncer in transaction mode. Current Neon documentation states up to 10,000 client connections to the pooler, while backend connections remain bounded by the compute's Postgres `max_connections`; the default pool size is 90% of that limit per user/database pool. The pooler queues when backend capacity is exhausted. Transaction pooling does not support all session-bound PostgreSQL features, including session-level `SET`, `LISTEN/NOTIFY`, persistent temporary tables, SQL-level prepared statements and session advisory locks. Free-plan compute, storage, scale-to-zero and usage limits remain separate from the pooler's client ceiling.
+- **AWS RDS Proxy** — Commercial managed proxy for supported RDS/Aurora engines. Pricing is based on underlying provisioned vCPU-hours or Aurora Serverless ACU-hours; additional interface endpoints can add charges. It is not a free-tier production fallback.
+- **Google Cloud SQL Auth Proxy** — Useful secure connection/authentication transport, but it is not itself a general-purpose connection pooler. Do not list it as a PgBouncer-equivalent substitute; pair it with application-side pooling or a separate pooler where needed.
+
+### Self-managed PostgreSQL pooler and proxy candidates
+
+- **PgBouncer** — Open-source PostgreSQL connection pooler. Supports session, transaction and statement pooling. Transaction pooling can multiply client concurrency over a smaller server-connection pool, but it breaks or constrains session-scoped features; validate driver/ORM behavior, prepared statements, temporary tables, advisory locks and session settings before use.
+- **PgCat** — MIT-licensed open-source PostgreSQL pooler/proxy. Project documentation describes transaction and session pooling, read-query balancing across replicas, health checks, failover routing, sharding and Prometheus statistics. These capabilities require an appropriately designed and operated database cluster; a proxy cannot create replica capacity or repair a single undersized primary by itself.
+- **Odyssey** — BSD-3-Clause open-source, multi-threaded PostgreSQL connection pooler and request router. Supports transaction/session pooling, per-user/database pool rules, TLS and authentication integrations. It is a self-managed software candidate, not a hosted free service.
+- These software options have no provider-imposed SaaS quota, but their actual limits are determined by host CPU/RAM/network, file descriptors, TLS/auth overhead, pool configuration and the database's own connection/query limits. Self-management also creates patching, monitoring, redundancy and on-call obligations.
+
+### Managed Redis-compatible cache providers
+
+- **Upstash Redis Free** — Official pricing/docs currently list $0/month, no credit card required, one database, 250 MB data, 500,000 commands/month, 10 GB monthly bandwidth and a published maximum of 10,000 commands/second. This is a useful development or tightly bounded low-volume service, not evidence of capacity for 1M users. Crossing free limits requires a paid plan; budget/rate-limit behavior on paid PAYG is a separate billing control, not a free-tier guarantee.
+- **Redis Cloud Essentials Free** — Redis currently advertises an always-free shared database up to 30 MB. The subscription documentation lists 30 concurrent connections for the free tier. Redis describes it as suitable for learning and prototypes; paid tiers add larger memory, backups and availability features. Do not qualify this as a production fallback for a large public application.
+- **Cloudflare Workers KV** — Free Workers usage currently includes 100,000 reads/day, 1,000 writes/day, 1,000 deletes/day and 1 GB stored data. A single key is limited to one write per second; KV is eventually consistent and designed for globally distributed reads, not strongly consistent mutable session state or a general Redis replacement. Exceeding a free daily operation limit causes further operations of that type to fail. Paid plan operations are metered.
+- **Cloudflare Cache API / CDN cache** — Treat as an HTTP response/object caching layer with cache-control and edge behavior, not a durable Redis database or authoritative session store. Cache eviction and revalidation mean the origin must remain correct when an object is absent or stale.
+- No claim is made that these providers' free tiers offer guaranteed SLA, multi-region HA, unlimited concurrency, or a permanent-free 1M-user service. Region availability, data residency, data processing terms and plan changes must be reconfirmed before procurement.
+
+### Self-managed cache software candidates
+
+- **Redis Open Source / Valkey** — Redis-compatible in-memory data structures suitable for cache, counters, rate limits, ephemeral coordination and selected queue patterns. Valkey is an open-source Redis-compatible alternative under the Linux Foundation. Self-managed deployments require capacity planning, authentication/TLS, network isolation, persistence policy, backups, replication/sentinel or cluster operations, upgrades and failover drills. Software license cost does not make compute, storage or operations free.
+- **Memcached** — Open-source distributed in-memory object cache. Servers are independent: the system does not provide built-in replication or cross-node synchronization. It uses expiration and LRU-style eviction, so cache misses and evictions are normal and the database/origin must be able to serve them. It is appropriate for disposable cached query/render results, not durable state.
+- **Dragonfly** — Redis/Memcached-compatible in-memory data store software candidate. Treat self-hosted operation as infrastructure with memory, persistence, replication and recovery costs; no permanent-free hosted production quota is assumed in this registry without a verified offer.
+
+### Cache semantics and failure behavior that must be evaluated
+
+- **TTL and eviction:** define maximum staleness and TTL per data class; test memory-pressure eviction and cold-cache behavior. Never treat a cache as the sole copy of account, game, rating, payment or security-critical records.
+- **Consistency and invalidation:** specify write-through, write-around or cache-aside behavior; invalidate or version keys after authoritative writes. Eventual consistency can return stale values. Use short TTLs or versioned keys for frequently changing rankings and profiles.
+- **Persistence and recovery:** Redis-compatible persistence is configuration/provider/plan-specific. Confirm snapshots/AOF, restore points, backup retention, replication mode, RPO/RTO and failover behavior. Memcached is intentionally disposable and has no built-in replication.
+- **Security:** require TLS in transit where supported, private networking or strict IP allowlists, least-privilege credentials, secret rotation, encryption-at-rest confirmation, and no direct public exposure. Cache keys must not leak sensitive user data.
+- **Stampede and outage control:** use request coalescing, jittered TTLs, bounded retries, circuit breakers and origin protection. A cache outage must degrade safely rather than trigger a thundering herd against Postgres.
+- **Multi-tenant isolation:** include tenant/user namespace boundaries in keys, avoid cross-user cache leakage, and test authorization after cache hits—not only on cache misses.
+
+### D34 fallback, commercial-use and 1M-user assessment
+
+- **Database pooling candidate count:** at least two credible open-source alternatives exist (PgBouncer and PgCat; Odyssey is an additional candidate). Hosted pooler choices include Supabase Supavisor and Neon PgBouncer, but their free database compute/connection quotas remain binding. AWS RDS Proxy is paid.
+- **Cache candidate count:** multiple software candidates exist (Valkey/Redis, Memcached, Dragonfly) and multiple managed free tiers exist (Upstash Redis Free, Redis Cloud Essentials Free, Cloudflare Workers KV). They are not interchangeable: Redis-compatible command semantics, KV consistency, cache persistence, region and operation limits differ.
+- **Free-tier qualification:** Upstash and Redis Cloud provide useful permanent-free entry points but their published caps are far below evidence needed to qualify as the primary cache for 1M users. Cloudflare KV free daily limits are similarly unsuitable as a high-write shared cache. Open-source software is license-free but needs paid or donated compute and operations; it is not a hosted free fallback.
+- **1M-user model:** registered users do not equal concurrent DB connections or cache operations. Qualification requires measured DAU/MAU, peak authenticated sessions, peak API RPS, read/write mix, cacheable-request ratio, commands per request, object size, key cardinality, hot-key distribution, TTL/eviction rate, p95/p99 latency, database pool wait time, replica lag and cold-cache origin load. Load-test at forecast peak plus headroom and test cache/database provider failure.
+- **Capacity conclusion:** no permanent-free managed pooler/cache combination is verified here as production-qualified for 1M registered users. A pooler reduces connection churn; it does not increase database CPU, IOPS, storage, query throughput or transaction capacity. A cache reduces selected origin reads only when hit ratio and invalidation behavior are proven. 1M-user support remains **UNVERIFIED** until workload assumptions, measured tests, paid-cost envelope and recovery objectives are approved.
+
+**D34 primary references**
+- Supabase pooling and limits: https://supabase.com/docs/guides/database/connecting-to-postgres/pooling-and-limits
+- Neon connection pooling: https://neon.com/docs/connect/connection-pooling
+- Neon pooled vs direct connection guidance: https://neon.com/docs/connect/choose-connection
+- PgBouncer pooling modes and compatibility: https://www.pgbouncer.org/features
+- PgCat project and license/features: https://github.com/postgresml/pgcat
+- Odyssey project and license/features: https://github.com/yandex/odyssey
+- AWS RDS Proxy pricing: https://aws.amazon.com/rds/proxy/pricing/
+- Upstash Redis billing and free limits: https://upstash.com/docs/redis/overall/billing
+- Upstash Redis pricing: https://upstash.com/pricing/redis
+- Redis Cloud pricing: https://redis.io/pricing/
+- Redis Cloud subscription limits: https://redis.io/docs/latest/operate/rc/subscriptions/
+- Cloudflare Workers KV limits: https://developers.cloudflare.com/kv/platform/limits/
+- Cloudflare Workers KV pricing: https://developers.cloudflare.com/kv/platform/pricing/
+- Memcached overview: https://docs.memcached.org/
+- Memcached cache invalidation: https://docs.memcached.org/userguide/
+- PgCat project details: https://pgcat.org/
+- Odyssey documentation: https://pg-odyssey.tech/
+
+**D34 status: RESEARCHED AND DOCUMENTED. No application code, accounts, credentials, billing, staging or production resources changed.**
