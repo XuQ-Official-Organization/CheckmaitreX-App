@@ -427,3 +427,164 @@ Sources: [Everabyte](https://everabyte.com/en/), [Tresorit Basic](https://tresor
 6. Map providers to actual frontend features after the frontend audit.
 
 **Production status:** candidates only. No external account created, no provider connected, no secret added, and no production resource modified.
+
+
+## Addendum B — Security, CI/CD, API testing, observability, and database alternatives
+**Research date:** 30 December 2026  
+**Scope:** Free and open-source provider options. This is a qualification catalogue, not approval to connect or deploy any service. Free trial credits are not classified as permanent free tier.
+
+### B1. Application security and supply-chain scanning
+
+| Provider/tool | Free availability | Useful coverage | Limitations / qualification | Registry status |
+|---|---|---|---|---|
+| GitHub Dependabot alerts and dependency graph | Included across GitHub plans | Dependency inventory and known-vulnerability alerts | Premium Dependabot features and some dependency review capabilities are paid; private-repository code scanning/secret scanning have plan restrictions | Primary baseline; enable only after repo-level review |
+| GitHub CodeQL code scanning | Free for public repositories; paid GitHub Code Security for private repositories | Static analysis for code vulnerabilities and coding errors | Private repository usage requires paid product; confirm exact organization entitlement before enabling | Primary for public-repo scans; conditional for private |
+| Semgrep Community Edition | Open source; local/CI CLI and community rules | Static application security testing; broad language coverage and customizable rules | Advanced rules, managed platform and enterprise capabilities are separate; CI runner minutes still apply | Primary open-source SAST candidate |
+| Gitleaks | Open source secret scanning | Finds credentials in files and Git history; can run in CI | Organization GitHub Action requires a free organization license; validate license and action provenance | Primary secret-scanning candidate |
+| OSV-Scanner | Open source | Dependency and SBOM vulnerability scanning against OSV data | Does not replace full SAST, runtime testing, or license review | Primary dependency scanner |
+| Trivy | Open source | Container, filesystem, repository, and configuration vulnerability scanning | Configure severity thresholds and exceptions; scanner output needs triage | Primary infrastructure/dependency scanner |
+| GitHub Advanced Security / Secret Protection | Paid for private/internal repository coverage | Advanced code scanning, secret scanning and push protection | Not a no-cost baseline for private org repositories; public repository availability differs by feature | Paid-only / public-repo exception |
+
+**Security baseline recommendation:** combine Dependabot alerts, Semgrep CE, Gitleaks, OSV-Scanner, and Trivy in CI. Treat these as complementary scanners, not interchangeable products. Avoid committing scan artifacts containing secret values. Pin third-party GitHub Actions to immutable commit SHAs and review permissions.
+
+Official references:
+- GitHub security feature availability: https://docs.github.com/en/code-security/getting-started/github-security-features
+- GitHub Advanced Security: https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security
+- Semgrep Community Edition: https://semgrep.dev/products/community-edition/
+- Gitleaks: https://gitleaks.io/
+- OSV-Scanner: https://google.github.io/osv-scanner/
+- Trivy: https://trivy.dev/
+
+### B2. WAF, bot mitigation, and abuse controls
+
+| Provider | Free offer | Relevant limits | Registry status |
+|---|---|---|---|
+| Cloudflare WAF Free | Free-zone WAF controls | Free plan includes custom rules and one rate-limiting rule; managed rules are limited to the Free Managed Ruleset | Primary edge protection candidate; verify current dashboard entitlements |
+| Cloudflare Turnstile | Free | Up to 20 widgets, unlimited challenges, 10 hostnames per widget; analytics lookback up to 7 days | Primary CAPTCHA alternative; can be used independently |
+| hCaptcha | Free tier exists; commercial use/volume terms need confirmation | Confirm current free-plan terms and privacy requirements before selection | Secondary / unverified for production |
+| reCAPTCHA | Free tier/usage allowances may apply, but pricing and terms vary by product version | Confirm current pricing, data processing, accessibility, and vendor dependency before use | Secondary / verify exact SKU |
+
+**Design guardrails:** use server-side verification for challenge tokens; rate-limit authentication, search, messaging, uploads, and public write endpoints; do not rely on CAPTCHA as the only abuse control. Apply privacy review before sending user data to challenge providers.
+
+Official references:
+- Cloudflare WAF availability: https://developers.cloudflare.com/waf/
+- Turnstile plans: https://developers.cloudflare.com/turnstile/plans/
+- hCaptcha pricing: https://www.hcaptcha.com/pricing
+- Google reCAPTCHA pricing: https://cloud.google.com/security/products/recaptcha
+
+### B3. API, integration, and load testing
+
+| Tool | Free availability | Use | Limitations / qualification | Registry status |
+|---|---|---|---|---|
+| Postman Free | $0 individual plan | API client, collections, local runner and core API testing | Cloud monitoring, automation and cloud performance services are usage/plan constrained; local work remains free | Primary manual API testing |
+| Bruno | Open source | Git-friendly API collections and local/CI request testing | Team collaboration and hosted features differ from local open-source workflow | Primary lightweight API test runner |
+| Hoppscotch | Open-source self-host/community options | API exploration and testing | Hosted and self-hosted feature sets differ; self-hosting adds maintenance | Secondary |
+| Grafana k6 | Open source | Scripted HTTP/API load, stress, spike, soak and browser performance tests | Open-source execution is self-managed; hosted Grafana Cloud features have separate limits/pricing | Primary load-test engine |
+| Apache JMeter | Open source | Protocol/API load and performance testing | Heavier resource footprint; test plans require careful design | Secondary load-test engine |
+| Locust | Open source | Python-based distributed load testing | Requires Python runtime and worker coordination for larger tests | Secondary load-test engine |
+
+**Test policy:** do not run load or stress tests against production without explicit approval. Use staging or local targets, cap virtual users and request rates, and include a kill condition. API contract tests should cover auth/authorization, validation, pagination, rate limits, idempotency, error shapes, and audit logging.
+
+Official references:
+- Postman pricing: https://www.postman.com/pricing/
+- Bruno: https://www.usebruno.com/
+- Hoppscotch: https://hoppscotch.com/
+- Grafana k6: https://grafana.com/oss/k6/
+- Apache JMeter: https://jmeter.apache.org/
+- Locust: https://locust.io/
+
+### B4. CI/CD and build automation
+
+| Provider | Free allowance | Important constraints | Registry status |
+|---|---|---|---|
+| GitHub Actions | Public-repository standard runners are free; GitHub Free private accounts include 2,000 minutes/month and 500 MB artifact storage | Private usage stops when included quota is exhausted if no payment method is present; avoid larger runners | Primary CI/CD for this GitHub repository |
+| GitLab CI/CD Free | No-card Free plan; 400 compute minutes/month for GitLab.com Free namespaces | Bring-your-own runners/storage can be required; quota applies to hosted instance runners | Secondary CI fallback |
+| Self-hosted GitHub Actions runners | No GitHub-hosted runner-minute charge | User supplies compute, maintenance, security isolation, and availability | Not preferred; avoid unless necessary |
+| CircleCI Free | Free plan exists | Exact monthly credits, concurrency, and project eligibility must be rechecked at onboarding | Unverified candidate; not a dependency |
+
+**Recommended policy:** retain GitHub Actions as the canonical pipeline for this repository. Use GitLab only as a documented portability fallback, not as a second active pipeline. Separate CI validation from deployment workflows; production deployment must remain approval-gated.
+
+Official references:
+- GitHub Actions billing: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+- GitHub Actions usage: https://docs.github.com/en/actions/concepts/billing-and-usage
+- GitLab pricing: https://about.gitlab.com/pricing/
+- GitLab compute minutes: https://docs.gitlab.com/ci/pipelines/compute_minutes/
+- CircleCI pricing: https://circleci.com/pricing/
+
+### B5. Uptime, incident status, and observability
+
+| Provider | Free availability | Limits / qualification | Registry status |
+|---|---|---|---|
+| UptimeRobot | No-card free plan | 50 monitors, 5-minute checks, one hosted status page, 3 months of history; REST API 10 requests/minute; checks from North America | Primary external uptime monitor |
+| Better Stack | No-card free plan | 10 monitors, 10 heartbeats, one status page, 3-minute checks; verify current commercial eligibility and retention for logs/traces separately | Secondary monitor/status page |
+| Upptime | Open source using GitHub Actions and GitHub Pages | GitHub Actions schedules/quotas and GitHub Pages availability apply; public status repository may expose operational metadata | Primary self-managed public status-page fallback |
+| Cachet | Open source | Requires hosting, database, patching, backups, and operational ownership | Experimental self-hosted option |
+
+**Observability separation:** uptime checks are not application telemetry. Add structured logs, metrics, traces, error reporting, and audit events separately. Avoid logging credentials, private messages, or sensitive chess/account data.
+
+Official references:
+- UptimeRobot free plan: https://uptimerobot.com/free-uptime-monitoring/
+- Better Stack monitoring: https://betterstack.com/docs/uptime/monitoring-start/
+- Upptime: https://upptime.js.org/
+- Cachet: https://cachethq.io/
+
+### B6. Additional managed SQL/database options
+
+| Provider | Free allowance | Constraints | Registry status |
+|---|---|---|---|
+| Neon Postgres | $0 Free plan; up to 100 projects, 100 CU-hours/project/month, 1 GB storage/project (20 GB aggregate), 5 GB egress/project/month | Intended for prototypes/side projects/small teams; compute and storage quotas apply; AI Gateway prepaid usage requires card/credits | Strong secondary Postgres candidate |
+| Turso (now part of Supabase) | Free plan advertises 100 databases, 5 GB storage, 500M rows read and 10M rows written monthly | Recheck migration/ownership and current terms after acquisition; SQLite/libSQL model differs from Postgres | Secondary / verify operational roadmap |
+| TiDB Cloud Starter | $0 monthly allowance per organization across up to five eligible instances: 25 GiB row storage, 25 GiB columnar storage, 250M Request Units | Charges apply beyond free allowance; usage caps and spend controls must be configured; MySQL compatibility, not Postgres | Experimental alternative; likely unnecessary complexity |
+
+**Database selection note:** do not add multiple active databases just because free tiers exist. Keep Cloudflare D1 as the current architecture's primary candidate and Supabase/Neon as comparison/fallback candidates until workload, relational needs, backup/restore, connection limits, and data residency are validated. Never split transactional source-of-truth data across providers without a documented consistency and recovery design.
+
+Official references:
+- Neon plans: https://neon.com/docs/introduction/plans
+- Turso pricing: https://turso.tech/pricing
+- TiDB Cloud pricing: https://www.pingcap.com/pricing/
+
+### B7. Object-storage alternatives and free-trial distinction
+
+| Provider | Free availability | Limits / risks | Registry status |
+|---|---|---|---|
+| Oracle Cloud Object Storage Always Free | 20 GB combined object/archive storage and 50,000 API requests/month after trial expiry in Always Free-only state | Signup/identity verification and account eligibility may be restrictive; region/home-region and service limits apply; verify no card requirement rather than assuming | Secondary candidate, onboarding risk |
+| Storj | 30-day free trial; no credit card required | It is explicitly a trial, then paid usage; not a permanent free-tier provider | Free-trial-only; not a permanent fallback |
+| Backblaze B2 | Usage-priced; free egress allowance up to 3x average stored data | Storage is paid; do not classify as free storage | Paid low-cost candidate, not free |
+| Cloudflare R2 | Existing registry primary candidate | Check current free monthly storage/operation allowances and region/egress details before production sizing | Primary candidate; quota review required |
+
+**Storage guardrails:** personal cloud-drive plans are not substitutes for object-storage APIs or database backup systems. Require automated export, immutable/versioned backup where possible, encryption, restore drills, retention policy, deletion policy, and independent-provider recovery before approving any backup target.
+
+Official references:
+- Oracle Always Free resources: https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm
+- Storj pricing: https://www.storj.io/pricing/
+- Backblaze B2 pricing: https://www.backblaze.com/cloud-storage/pricing
+- Cloudflare R2 pricing: https://developers.cloudflare.com/r2/pricing/
+
+### B8. Updated qualification and decision register
+
+| Capability | Preferred no-cost baseline | Fallback / alternative | Not approved / caveat |
+|---|---|---|---|
+| SAST | Semgrep CE + CodeQL for public repo | Trivy configuration scanning | Private CodeQL entitlement needs confirmation |
+| Secrets | Gitleaks + repository-level secret hygiene | TruffleHog OSS after license review | GitHub Secret Protection paid for private coverage |
+| Dependency vulnerabilities | Dependabot alerts + OSV-Scanner | Trivy | Alerts do not replace patch management |
+| WAF / bot | Cloudflare WAF Free + Turnstile | hCaptcha/reCAPTCHA after privacy and quota review | No CAPTCHA-only defense |
+| API tests | Postman Free or Bruno | Hoppscotch | Hosted cloud limits differ |
+| Load tests | k6 OSS | JMeter / Locust | No production load tests without approval |
+| CI/CD | GitHub Actions | GitLab CI Free | Avoid duplicate active pipelines |
+| Uptime/status | UptimeRobot | Better Stack / Upptime | North America-only free monitor probes may not represent Philippine user experience |
+| Postgres alternative | Neon Free | Turso / TiDB | D1 remains primary candidate pending architecture validation |
+| Object storage | Cloudflare R2 | Oracle Always Free | Storj is trial-only; Backblaze B2 is paid usage |
+
+### B9. Mandatory pre-integration checks
+
+Before any provider is connected, record:
+1. Exact plan name and date-checked quotas.
+2. Card requirement and whether the offer is permanent free, conditional free, or a trial.
+3. Commercial-use eligibility and data-processing terms.
+4. Hard spend controls, overage behavior, and account suspension behavior.
+5. API availability, rate limits, retention, export, deletion, and data residency.
+6. Security posture, encryption, access controls, auditability, incident disclosures, and sub-processors.
+7. Provider portability and a tested export/restore path.
+8. Owner approval before account creation, connection, secrets, staging writes, or production changes.
+
+**No provider in this addendum has been connected, activated, or approved for production.** This update changes documentation only.
