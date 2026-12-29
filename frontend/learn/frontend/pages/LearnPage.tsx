@@ -1,622 +1,495 @@
+import { lazy } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import AppLayout from '../layouts/AppLayout'
 
-import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import {
-  ArrowLeft,
-  BookOpen,
-  Bookmark,
-  ChevronRight,
-  Download,
-  Flame,
-  Library,
-  Menu,
-  Play,
-  Settings
-} from 'lucide-react'
+// Route-level lazy imports keep the initial mobile shell smaller.
+const MaitronXPage = lazy(() => import('../../shared/features/assistant/frontend/pages/MaitronXPage'))
+const HomePage = lazy(() => import('../../home/frontend/pages/HomePage'))
+const GlobalChatPage = lazy(() => import('../../home/frontend/pages/GlobalChatPage'))
 
-import { courses } from '../data/courses'
-import { categories } from '../data/categories'
-import { levels } from '../data/levels'
-import { learningTools } from '../data/learningTools'
-import { dictionary } from '../data/dictionary'
-import { panelTitles } from '../data/panelTitles'
+const PlayPage = lazy(() => import('../../play/frontend/pages/PlayPage'))
+const PlayDestinationPage = lazy(() => import('../../play/frontend/pages/PlayDestinationPage'))
+const PlayComputerPage = lazy(() => import('../../play/frontend/pages/PlayComputerPage'))
+const PlayFriendPage = lazy(() => import('../../play/frontend/pages/PlayFriendPage'))
+const SendChallengeLinkPage = lazy(() => import('../../play/frontend/pages/SendChallengeLinkPage'))
+const PlayCoachPage = lazy(() => import('../../play/frontend/pages/PlayCoachPage'))
+const PlayTournamentsPage = lazy(() => import('../../play/frontend/pages/PlayTournamentsPage'))
+const ChessLabPage = lazy(() => import('../../play/frontend/pages/ChessLabPage'))
+const TournamentDetailsPage = lazy(() => import('../../play/frontend/pages/TournamentDetailsPage'))
+const LocalGamePage = lazy(() => import('../../play/frontend/pages/LocalGamePage'))
+const ComputerGamePage = lazy(() => import('../../play/frontend/pages/ComputerGamePage'))
+const AnalysisPage = lazy(() => import('../../play/frontend/pages/AnalysisPage'))
+const OpeningsPage = lazy(() => import('../../play/frontend/pages/OpeningsPage'))
+const GameHistoryPage = lazy(() => import('../../play/frontend/pages/GameHistoryPage'))
+const LeaderboardPage = lazy(() => import('../../play/frontend/pages/LeaderboardPage'))
+const OtherPlayerProfilePage = lazy(() => import('../../shared/features/profile/frontend/pages/OtherPlayerProfilePage'))
+const DailyChessDiscoveryPage = lazy(() => import('../../home/frontend/pages/DailyChessDiscoveryPage'))
+const PlayFeaturesPage = lazy(() => import('../../play/frontend/pages/PlayFeaturesPage'))
+const TournamentsPage = lazy(() => import('../../play/frontend/pages/TournamentsPage'))
+const ChessCalendarPage = lazy(() => import('../../play/frontend/pages/ChessCalendarPage'))
+const LiveRankingsPage = lazy(() => import('../../play/frontend/pages/LiveRankingsPage'))
+const LiquidGlassLabPage = lazy(() => import('../../play/frontend/pages/LiquidGlassLabPage'))
 
-import type { Course, LearnPanelKey } from '../types/learn'
+const PuzzlesPage = lazy(() => import('../../puzzles/frontend/pages/PuzzlesPage'))
+const PuzzleDestinationPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleDestinationPage'))
+const PlayPuzzlesPage = lazy(() => import('../../puzzles/frontend/pages/PlayPuzzlesPage'))
+const DailyPuzzlePage = lazy(() => import('../../puzzles/frontend/pages/DailyPuzzlePage'))
+const PuzzleLevelPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleLevelPage'))
+const PuzzleThemesPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemesPage'))
+const PuzzleThemeCategoryPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeCategoryPage'))
+const PuzzleThemeDetailPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeDetailPage'))
+const PuzzleThemeSetPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeSetPage'))
+const PuzzleXStreakPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleXStreakPage'))
+const PuzzleStormPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleStormPage'))
+const PuzzleRushPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleRushPage'))
+const PuzzleBattlePage = lazy(() => import('../../puzzles/frontend/pages/PuzzleBattlePage'))
+const PuzzleTurboPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleTurboPage'))
+const PuzzleDashboardPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleDashboardPage'))
+const PuzzleHistoryPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleHistoryPage'))
+const PuzzleSolvePage = lazy(() => import('../../puzzles/frontend/pages/PuzzleSolvePage'))
 
-import { CourseCard } from '../components/CourseCard'
+const LearnPage = lazy(() => import('../../learn/frontend/pages/LearnPage'))
+const WatchPage = lazy(() => import('../../watch/frontend/pages/WatchPage'))
 
-import { LibraryPanel } from '../components/panels/LibraryPanel'
-import { DashboardPanel } from '../components/panels/DashboardPanel'
-import { NotesPanel } from '../components/panels/NotesPanel'
-import { QuizPanel } from '../components/panels/QuizPanel'
-import { DictionaryPanel } from '../components/panels/DictionaryPanel'
-import { AskPanel } from '../components/panels/AskPanel'
-import { OpeningExplorerPanel } from '../components/panels/OpeningExplorerPanel'
-import { PracticePanel } from '../components/panels/PracticePanel'
-import { DailyLessonPanel } from '../components/panels/DailyLessonPanel'
-import { AchievementsPanel } from '../components/panels/AchievementsPanel'
-import { MasterclassPanel } from '../components/panels/MasterclassPanel'
-import { LearningPathPanel } from '../components/panels/LearningPathPanel'
-import { PlaceholderPanel } from '../components/panels/PlaceholderPanel'
-import { DownloadsPanel } from '../components/panels/DownloadsPanel'
-import { WatchLaterPanel } from '../components/panels/WatchLaterPanel'
+const MorePage = lazy(() => import('../../more/frontend/pages/MorePage'))
+const SettingsPage = lazy(() => import('../../more/frontend/pages/SettingsPage'))
+const AccountSettingsPage = lazy(() => import('../../more/frontend/pages/AccountSettingsPage'))
+const LegalCenterPage = lazy(() => import('../../more/frontend/pages/LegalCenterPage'))
+const MessagesPage = lazy(() => import('../../more/frontend/pages/MessagesPage'))
+const ForumsPage = lazy(() => import('../../more/frontend/pages/ForumsPage'))
+const ClubsPage = lazy(() => import('../../more/frontend/pages/ClubsPage'))
+const ArticlesPage = lazy(() => import('../../more/frontend/pages/ArticlesPage'))
+const NewsPage = lazy(() => import('../../more/frontend/pages/NewsPage'))
+const HelpCenterPage = lazy(() => import('../../more/frontend/pages/HelpCenterPage'))
+const SupportPage = lazy(() => import('../../more/frontend/pages/SupportPage'))
+const ExplorerPage = lazy(() => import('../../more/frontend/pages/ExplorerPage'))
+const PracticePage = lazy(() => import('../../more/frontend/pages/PracticePage'))
+const InsightsPage = lazy(() => import('../../more/frontend/pages/InsightsPage'))
+const VisionPage = lazy(() => import('../../more/frontend/pages/VisionPage'))
+const SoloChessPage = lazy(() => import('../../more/frontend/pages/SoloChessPage'))
+const EventsPage = lazy(() => import('../../more/frontend/pages/EventsPage'))
 
-import '../styles/LearnPage.css'
+const ProfileModule = () => import('../../shared/features/profile/frontend/pages/ProfilePage')
+const ProfilePage = lazy(() => ProfileModule().then((module) => ({ default: module.default })))
+const ProfileRatingsPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileRatingsPage })))
+const ProfileGamesPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileGamesPage })))
+const ProfileFriendsPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileFriendsPage })))
+const ProfileAchievementsPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileAchievementsPage })))
+const EditProfilePage = lazy(() => import('../../shared/features/profile/frontend/pages/EditProfilePage'))
+const TitleApplicationPage = lazy(() => import('../../shared/features/profile/frontend/pages/TitleApplicationPage'))
+const ProfileSelectionModule = () => import('../../shared/features/profile/frontend/pages/ProfileSelectionPages')
+const FlairSelectionPage = lazy(() => ProfileSelectionModule().then((module) => ({ default: module.FlairSelectionPage })))
+const CountrySelectionPage = lazy(() => ProfileSelectionModule().then((module) => ({ default: module.CountrySelectionPage })))
+const ProfileAvatarSelectionPage = lazy(() => import('../../shared/features/profile/frontend/pages/ProfileAvatarSelectionPage'))
+const ProfileCoverSelectionPage = lazy(() => import('../../shared/features/profile/frontend/pages/ProfileCoverSelectionPage'))
 
-const menuItems: { label: string; value: LearnPanelKey }[] = [
-  { label: 'CCC-Lesson Library', value: 'library' },
-  { label: 'Downloads', value: 'downloads' },
-  { label: 'Watch Later', value: 'later' },
-  { label: 'My Learning Dashboard', value: 'dashboard' },
-  { label: 'CCC Chess Dictionary', value: 'dictionary' }
-]
+const NotificationsPage = lazy(() => import('../../shared/features/notifications/frontend/pages/NotificationsPage'))
+const StreakPage = lazy(() => import('../../shared/features/streak/frontend/pages/StreakPage'))
+const StreakFlameLabPage = lazy(() => import('../../shared/features/streak/frontend/pages/StreakFlameLabPage'))
+const SearchPage = lazy(() => import('../../shared/features/search/frontend/pages/SearchPage'))
 
-function LearnPage() {
-  const navigate = useNavigate()
-
-  const [activeCategory, setActiveCategory] = useState('All')
-  const [activeLevel, setActiveLevel] = useState('All')
-  const [panel, setPanel] = useState<LearnPanelKey | ''>('')
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [saved, setSaved] = useState<number[]>([2])
-
-  const [notes, setNotes] = useState('')
-  const [quizAnswer, setQuizAnswer] = useState('')
-  const [quizChecked, setQuizChecked] = useState(false)
-  const [question, setQuestion] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-  const [dictionarySearch, setDictionarySearch] = useState('')
-
-  const filteredCourses = useMemo(() => {
-    return courses.filter(course => {
-      const categoryMatch =
-        activeCategory === 'All' || course.category === activeCategory
-
-      const levelMatch =
-        activeLevel === 'All' || course.level === activeLevel
-
-      return categoryMatch && levelMatch
-    })
-  }, [activeCategory, activeLevel])
-
-  const filteredDictionary = dictionary
-    .filter(item =>
-      `${item.term} ${item.definition}`
-        .toLowerCase()
-        .includes(dictionarySearch.toLowerCase())
-    )
-    .map(item => [item.term, item.definition])
-
-  const openPanel = (value: LearnPanelKey) => {
-    setPanel(value)
-    setMenuOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const toggleSaved = (id: number) => {
-    setSaved(current =>
-      current.includes(id)
-        ? current.filter(item => item !== id)
-        : [...current, id]
-    )
-  }
-
-  const totalLessons = courses.reduce(
-    (sum, course) => sum + course.lessons,
-    0
-  )
-
-  const completedLessons = courses.reduce(
-    (sum, course) => sum + course.completed,
-    0
-  )
-
-  const progress = Math.round(
-    (completedLessons / totalLessons) * 100
-  )
-
+function AppRoutes() {
   return (
-    <main className="learn-page">
-      <header className="learn-header">
-        <button
-          className="learn-icon-btn"
-          onClick={() => panel ? setPanel('') : navigate('/')}
-          aria-label="Back"
-        >
-          <ArrowLeft size={20} />
-        </button>
+    <Routes>
+      <Route path="/" element={<AppLayout />}>
 
-        <div className="learn-header-title">
-          <span>CHECKMAÎTRÉX CHESS CLUB</span>
-          <h1>{panel ? panelTitles[panel] : 'Learn'}</h1>
-        </div>
+        {/* SHARED FEATURES */}
 
-        <div className="learn-header-actions">
-          <button
-            className="learn-icon-btn"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Learning menu"
-          >
-            <Menu size={20} />
-          </button>
+        <Route
+          path="notifications"
+          element={<NotificationsPage />}
+        />
 
-          <button
-            className="learn-icon-btn"
-            onClick={() => openPanel('dashboard')}
-            aria-label="Learning dashboard"
-          >
-            <Settings size={19} />
-          </button>
-        </div>
-      </header>
+        <Route
+          path="profile/select-flair"
+          element={<FlairSelectionPage />}
+        />
 
-      {menuOpen && (
-        <div className="learn-menu">
-          {menuItems.map(item => (
-            <button
-              key={item.value}
-              onClick={() => openPanel(item.value)}
-            >
-              {item.label}
-              <ChevronRight size={16} />
-            </button>
-          ))}
-        </div>
-      )}
+        <Route
+          path="profile/select-country"
+          element={<CountrySelectionPage />}
+        />
 
-      {panel ? (
-        <section className="learn-panel">
-          <button
-            className="learn-back-link"
-            onClick={() => setPanel('')}
-          >
-            <ArrowLeft size={16} />
-            Back to Learn
-          </button>
+        <Route
+          path="profile/select-avatar"
+          element={<ProfileAvatarSelectionPage />}
+        />
 
-          <PanelContent
-            panel={panel}
-            notes={notes}
-            setNotes={setNotes}
-            quizAnswer={quizAnswer}
-            setQuizAnswer={setQuizAnswer}
-            quizChecked={quizChecked}
-            setQuizChecked={setQuizChecked}
-            question={question}
-            setQuestion={setQuestion}
-            submitted={submitted}
-            setSubmitted={setSubmitted}
-            dictionarySearch={dictionarySearch}
-            setDictionarySearch={setDictionarySearch}
-            filteredDictionary={filteredDictionary}
-            filteredCourses={filteredCourses}
-          />
-        </section>
-      ) : (
-        <div className="learn-content">
-          <section className="learn-welcome">
-            <div>
-              <span className="learn-eyebrow">
-                YOUR CHESS JOURNEY STARTS HERE
-              </span>
+        <Route
+          path="profile/select-cover"
+          element={<ProfileCoverSelectionPage />}
+        />
 
-              <h2>
-                Learn. Improve. <em>Master.</em>
-              </h2>
+        <Route
+          path="profile/edit"
+          element={<EditProfilePage />}
+        />
 
-              <p>
-                Build your chess knowledge with structured lessons
-                and guided training.
-              </p>
+        <Route
+          path="profile/title-application"
+          element={<TitleApplicationPage />}
+        />
 
-              <button
-                className="learn-primary-btn"
-                onClick={() => openPanel('library')}
-              >
-                Explore Academy
-                <ChevronRight size={16} />
-              </button>
-            </div>
+        <Route
+          path="profile/ratings"
+          element={<ProfileRatingsPage />}
+        />
 
-            <div className="learn-hero-piece">♞</div>
-          </section>
+        <Route
+          path="profile/games"
+          element={<ProfileGamesPage />}
+        />
 
-          <section className="learn-section">
-            <div className="learn-section-heading">
-              <div>
-                <span className="learn-eyebrow">
-                  START YOUR JOURNEY
-                </span>
-                <h2>Featured Course</h2>
-              </div>
+        <Route
+          path="profile/friends"
+          element={<ProfileFriendsPage />}
+        />
 
-              <button
-                className="learn-text-link"
-                onClick={() => openPanel('library')}
-              >
-                View all
-                <ChevronRight size={15} />
-              </button>
-            </div>
+        <Route
+          path="profile/achievements"
+          element={<ProfileAchievementsPage />}
+        />
 
-            <article className="learn-featured-course">
-              <div className="learn-featured-art">
-                <span>♟</span>
-                <small>CCC ACADEMY · FEATURED</small>
-              </div>
+        <Route
+          path="profile"
+          element={<ProfilePage />}
+        />
 
-              <div className="learn-featured-info">
-                <span className="learn-gold-label">
-                  FEATURED MASTERCLASS
-                </span>
+        <Route
+          path="streak"
+          element={<StreakPage />}
+        />
 
-                <h3>Master the Art of Chess</h3>
+        <Route
+          path="streak-flame-lab"
+          element={<StreakFlameLabPage />}
+        />
 
-                <p>
-                  Learn essential principles, understand positions,
-                  and develop a stronger chess foundation.
-                </p>
+        <Route
+          path="search"
+          element={<SearchPage />}
+        />
 
-                <button
-                  className="learn-primary-btn"
-                  onClick={() => openPanel('masterclass')}
-                >
-                  <Play size={15} fill="currentColor" />
-                  Start Learning
-                </button>
-              </div>
-            </article>
-          </section>
+        {/* HOME */}
 
-          <section className="learn-section">
-            <div className="learn-section-heading">
-              <div>
-                <span className="learn-eyebrow">
-                  EXPLORE THE GAME
-                </span>
-                <h2>Learning Categories</h2>
-              </div>
+        <Route
+          index
+          element={<HomePage />}
+        />
 
-              <button
-                className="learn-text-link"
-                onClick={() => {
-                  setActiveCategory('All')
-                  openPanel('library')
-                }}
-              >
-                View all
-                <ChevronRight size={15} />
-              </button>
-            </div>
+        <Route
+            path="maitronx"
+           element={<MaitronXPage />}
+        />
 
-            <div className="learn-category-grid">
-              {categories.map(category => (
-                <button
-                  className="learn-category-card"
-                  key={category.name}
-                  onClick={() => {
-                    setActiveCategory(category.name)
-                    openPanel('library')
-                  }}
-                >
-                  <span>{category.icon}</span>
-                  <strong>{category.name}</strong>
-                  <small>{category.description}</small>
-                </button>
-              ))}
-            </div>
-          </section>
+        <Route
+          path="global-chat"
+          element={<GlobalChatPage />}
+        />
+        {/* PLAY */}
 
-          <section className="learn-section">
-            <div className="learn-section-heading">
-              <div>
-                <span className="learn-eyebrow">
-                  CHOOSE YOUR CHALLENGE
-                </span>
-                <h2>Learning Levels</h2>
-              </div>
-            </div>
+        <Route
+          path="play"
+          element={<PlayPage />}
+        />
 
-            <div className="learn-level-grid">
-              {levels.map((level, index) => (
-                <button
-                  key={level}
-                  className="learn-level-card"
-                  onClick={() => {
-                    setActiveLevel(level)
-                    openPanel('library')
-                  }}
-                >
-                  <span className="learn-level-number">
-                    0{index + 1}
-                  </span>
+        <Route path="play/now" element={<LocalGamePage />} />
 
-                  <strong>{level}</strong>
+        <Route path="play/local" element={<LocalGamePage />} />
 
-                  <small>
-                    {[
-                      'Build your foundation',
-                      'Develop your skills',
-                      'Refine your understanding',
-                      'Advanced mastery'
-                    ][index]}
-                  </small>
-                </button>
-              ))}
-            </div>
-          </section>
+        <Route
+          path="play/computer"
+          element={<PlayComputerPage />}
+        />
 
-          <section className="learn-section">
-            <div className="learn-section-heading">
-              <div>
-                <span className="learn-eyebrow">
-                  PICK UP WHERE YOU LEFT OFF
-                </span>
-                <h2>Continue Learning</h2>
-              </div>
+        <Route path="play/computer/game" element={<ComputerGamePage />} />
 
-              <button
-                className="learn-text-link"
-                onClick={() => openPanel('library')}
-              >
-                View all
-                <ChevronRight size={15} />
-              </button>
-            </div>
+        <Route path="analysis" element={<AnalysisPage />} />
 
-            <div className="learn-course-list">
-              {courses
-                .filter(course => course.completed > 0)
-                .map(course => (
-                  <CourseCard
-                    key={course.id}
-                    course={course}
-                    saved={saved.includes(course.id)}
-                    onSave={() => toggleSaved(course.id)}
-                    onOpen={() => openPanel('masterclass')}
-                  />
-                ))}
-            </div>
-          </section>
+        <Route path="openings" element={<OpeningsPage />} />
 
-          <section className="learn-section">
-            <div className="learn-section-heading">
-              <div>
-                <span className="learn-eyebrow">
-                  YOUR PERSONAL STUDY SPACE
-                </span>
-                <h2>My Learning</h2>
-              </div>
+        <Route path="history" element={<GameHistoryPage />} />
 
-              <button
-                className="learn-text-link"
-                onClick={() => openPanel('dashboard')}
-              >
-                Dashboard
-                <ChevronRight size={15} />
-              </button>
-            </div>
+        <Route path="leaderboard" element={<LeaderboardPage />} />
 
-            <div className="learn-dashboard-preview">
-              <div className="learn-progress-ring">
-                <strong>{progress}%</strong>
-                <small>Progress</small>
-              </div>
+        <Route path="liquid-glass-lab" element={<LiquidGlassLabPage />} />
 
-              <div className="learn-progress-details">
-                <h3>Your learning progress</h3>
+        <Route
+          path="play/friend"
+          element={<PlayFriendPage />}
+        />
 
-                <p>
-                  {completedLessons} of {totalLessons} sample lessons completed
-                </p>
+        <Route
+          path="invite/:inviteCode"
+          element={<PlayDestinationPage title="Friend Invite" />}
+        />
 
-                <div className="learn-progress-bar">
-                  <span style={{ width: `${progress}%` }} />
-                </div>
+        <Route
+          path="play/friend/challenge"
+          element={<SendChallengeLinkPage />}
+        />
 
-                <div className="learn-stats-row">
-                  <span>
-                    <BookOpen size={14} />
-                    {completedLessons} Lessons
-                  </span>
+        <Route path="play/friend/pass-and-play" element={<LocalGamePage />} />
 
-                  <span>
-                    <Flame size={14} />
-                    1 Day Streak
-                  </span>
-                </div>
-              </div>
-            </div>
-          </section>
+        <Route
+          path="play/coach"
+          element={<PlayCoachPage />}
+        />
 
-          <section className="learn-section">
-            <div className="learn-section-heading">
-              <div>
-                <span className="learn-eyebrow">
-                  LEARN SOMETHING NEW
-                </span>
-                <h2>Academy Features</h2>
-              </div>
-            </div>
+        <Route
+          path="play/tournaments"
+          element={<PlayTournamentsPage />}
+        />
 
-            <div className="learn-tools-grid">
-              {learningTools.map(tool => {
-                const Icon = tool.icon
+        <Route
+          path="play/tournaments/:tournamentId"
+          element={<TournamentDetailsPage />}
+        />
 
-                return (
-                  <button
-                    className="learn-tool-card"
-                    key={tool.panel}
-                    onClick={() => openPanel(tool.panel)}
-                  >
-                    <span className="learn-tool-icon">
-                      <Icon size={20} />
-                    </span>
+        <Route
+          path="player/:playerId"
+          element={<OtherPlayerProfilePage />}
+        />
 
-                    <span className="learn-tool-text">
-                      <strong>{tool.title}</strong>
-                      <small>{tool.subtitle}</small>
-                    </span>
+        <Route
+          path="chess-lab"
+          element={<ChessLabPage />}
+        />
 
-                    <ChevronRight size={16} />
-                  </button>
-                )
-              })}
-            </div>
-          </section>
+        <Route
+          path="daily-chess-discovery"
+          element={<DailyChessDiscoveryPage />}
+        />
 
-          <section className="learn-section">
-            <div className="learn-section-heading">
-              <div>
-                <span className="learn-eyebrow">
-                  YOUR STUDY COLLECTION
-                </span>
-                <h2>Your Library</h2>
-              </div>
-            </div>
+        <Route
+          path="play-features"
+          element={<PlayFeaturesPage />}
+        />
 
-            <div className="learn-library-grid">
-              <button onClick={() => openPanel('library')}>
-                <Library size={23} />
-                <strong>CCC-Lesson Library</strong>
-                <small>Browse all courses</small>
-              </button>
+        <Route
+          path="tournaments"
+          element={<TournamentsPage />}
+        />
 
-              <button onClick={() => openPanel('downloads')}>
-                <Download size={23} />
-                <strong>Downloads</strong>
-                <small>Saved learning materials</small>
-              </button>
+        <Route
+          path="chess-calendar"
+          element={<ChessCalendarPage />}
+        />
 
-              <button onClick={() => openPanel('later')}>
-                <Bookmark size={23} />
-                <strong>Watch Later</strong>
-                <small>Your saved lessons</small>
-              </button>
-            </div>
-          </section>
+        <Route
+          path="live-rankings"
+          element={<LiveRankingsPage />}
+        />
 
-          <footer className="learn-footer">
-            <strong>CHECKMAÎTRÉX CHESS CLUB</strong>
-            <span>Calculate. Conquer. Checkmate.</span>
-          </footer>
-        </div>
-      )}
-    </main>
+        {/* PUZZLES */}
+
+        <Route
+          path="puzzles"
+          element={<PuzzlesPage />}
+        />
+
+        <Route
+          path="puzzles/play"
+          element={<PlayPuzzlesPage />}
+        />
+
+        <Route
+          path="puzzles/daily"
+          element={<DailyPuzzlePage />}
+        />
+
+        <Route
+            path="puzzles/dashboard"
+           element={<PuzzleDashboardPage />}
+         />
+
+        <Route
+           path="puzzles/dashboard/:mode"
+          element={<PuzzleDashboardPage />}
+         />
+
+        <Route
+          path="puzzles/history"
+          element={<PuzzleHistoryPage />}
+       />
+        
+        <Route
+          path="puzzles/area/:areaId/level/:level"
+          element={<PuzzleLevelPage />}
+        />
+
+        {/* PUZZLE THEMES */}
+
+        <Route
+          path="puzzles/themes"
+          element={<PuzzleThemesPage />}
+        />
+
+        <Route
+          path="puzzles/themes/:categorySlug"
+          element={<PuzzleThemeCategoryPage />}
+        />
+
+        <Route
+          path="puzzles/themes/:categorySlug/:themeSlug"
+          element={<PuzzleThemeDetailPage />}
+        />
+
+        <Route
+          path="puzzles/themes/:categorySlug/:themeSlug/:setId"
+          element={<PuzzleThemeSetPage />}
+        />
+
+        <Route
+          path="puzzles/streak"
+         element={<PuzzleXStreakPage />}
+        />
+
+       <Route
+           path="puzzles/storm"
+           element={<PuzzleStormPage />}
+        />
+        
+        <Route
+          path="puzzles/rush"
+          element={<PuzzleRushPage />}
+        />
+
+      <Route
+        path="puzzles/battle"
+       element={<PuzzleBattlePage />}
+       />
+
+       <Route
+          path="puzzles/turbo"
+          element={<PuzzleTurboPage />}
+        />
+        
+        <Route
+          path="puzzles/solve"
+          element={<PuzzleSolvePage />}
+        />
+
+        <Route
+          path="puzzles/:section"
+          element={<PuzzleDestinationPage />}
+        />
+
+        {/* LEARN */}
+
+        <Route
+          path="learn"
+          element={<LearnPage />}
+        />
+
+        {/* WATCH */}
+
+        <Route
+          path="watch"
+          element={<WatchPage />}
+        />
+
+{/* MORE */}
+
+<Route
+  path="more"
+  element={<MorePage />}
+/>
+
+<Route path="explorer" element={<ExplorerPage />} />
+<Route path="practice" element={<PracticePage />} />
+<Route path="insights" element={<InsightsPage />} />
+<Route path="vision" element={<VisionPage />} />
+<Route path="solo-chess" element={<SoloChessPage />} />
+<Route path="events" element={<EventsPage />} />
+<Route path="messages" element={<MessagesPage />} />
+<Route path="forums" element={<ForumsPage />} />
+<Route path="clubs" element={<ClubsPage />} />
+<Route path="articles" element={<ArticlesPage />} />
+<Route path="news" element={<NewsPage />} />
+<Route path="help" element={<HelpCenterPage />} />
+<Route path="support" element={<SupportPage />} />
+
+<Route
+  path="settings"
+  element={<SettingsPage />}
+/>
+
+        <Route
+  path="settings/account"
+  element={<AccountSettingsPage />}
+/>
+
+                {/* LEGAL CENTER */}
+
+        <Route
+          path="legal"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="terms"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="privacy"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="cookies"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="copyright"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="licenses"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="community-guidelines"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="fair-play"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="child-safety"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="membership-terms"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="refund-policy"
+          element={<LegalCenterPage />}
+        />
+
+        <Route
+          path="ai-policy"
+          element={<LegalCenterPage />}
+        />
+        
+<Route
+  path="corporate"
+  element={<Navigate to="/more" replace />}
+/>
+
+      </Route>
+    </Routes>
   )
 }
 
-function PanelContent({
-  panel,
-  notes,
-  setNotes,
-  quizAnswer,
-  setQuizAnswer,
-  quizChecked,
-  setQuizChecked,
-  question,
-  setQuestion,
-  submitted,
-  setSubmitted,
-  dictionarySearch,
-  setDictionarySearch,
-  filteredDictionary,
-  filteredCourses
-}: {
-  panel: LearnPanelKey
-  notes: string
-  setNotes: (value: string) => void
-  quizAnswer: string
-  setQuizAnswer: (value: string) => void
-  quizChecked: boolean
-  setQuizChecked: (value: boolean) => void
-  question: string
-  setQuestion: (value: string) => void
-  submitted: boolean
-  setSubmitted: (value: boolean) => void
-  dictionarySearch: string
-  setDictionarySearch: (value: string) => void
-  filteredDictionary: string[][]
-  filteredCourses: Course[]
-}) {
-  switch (panel) {
-    case 'library':
-      return (
-        <LibraryPanel
-          panel={panel}
-          filteredCourses={filteredCourses}
-        />
-      )
-
-    case 'downloads':
-      return <DownloadsPanel />
-
-    case 'later':
-      return <WatchLaterPanel />
-
-    case 'dashboard':
-      return <DashboardPanel />
-
-    case 'notes':
-      return (
-        <NotesPanel
-          notes={notes}
-          setNotes={setNotes}
-        />
-      )
-
-    case 'quiz':
-      return (
-        <QuizPanel
-          quizAnswer={quizAnswer}
-          setQuizAnswer={setQuizAnswer}
-          quizChecked={quizChecked}
-          setQuizChecked={setQuizChecked}
-        />
-      )
-
-    case 'dictionary':
-      return (
-        <DictionaryPanel
-          dictionarySearch={dictionarySearch}
-          setDictionarySearch={setDictionarySearch}
-          filteredDictionary={filteredDictionary}
-        />
-      )
-
-    case 'ask':
-      return (
-        <AskPanel
-          question={question}
-          setQuestion={setQuestion}
-          submitted={submitted}
-          setSubmitted={setSubmitted}
-        />
-      )
-
-    case 'openings':
-      return <OpeningExplorerPanel />
-
-    case 'practice':
-      return <PracticePanel />
-
-    case 'daily':
-      return <DailyLessonPanel />
-
-    case 'achievements':
-    case 'certificates':
-      return <AchievementsPanel panel={panel} />
-
-    case 'masterclass':
-    case 'games':
-      return <MasterclassPanel panel={panel} />
-
-    case 'path':
-      return <LearningPathPanel />
-
-    default:
-      return <PlaceholderPanel panel={panel} />
-  }
-}
-
-export default LearnPage
+export default AppRoutes
