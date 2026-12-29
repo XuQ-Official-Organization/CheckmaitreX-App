@@ -2612,3 +2612,52 @@ Sources: https://developers.cloudflare.com/workers-ai/platform/pricing/ ; https:
 - No API keys or provider accounts were created, and no paid billing or AI service was activated.
 
 **D26 status: HOSTED AI AND VOICE PROVIDERS DOCUMENTED — PERMANENT-FREE QUOTAS DISTINGUISHED FROM TRIAL CREDITS — MODEL LICENSE AND COMMERCIAL-USE RESTRICTIONS RECORDED — 1M-USER CAPACITY AND TWO QUALIFIED PRODUCTION FALLBACKS PER SUBCATEGORY NOT PROVEN.**
+
+
+## D27 — Transactional email, push messaging, and object storage refresh
+
+Research date: 2026-12-30. This addendum refreshes selected communications and object-storage providers using current vendor pricing/limits. Providers-only research; no accounts, credentials, integrations, or billing changes.
+
+### Transactional email and SMTP delivery
+
+| Provider | Free allowance | Commercial / operational qualification | Fallback assessment |
+|---|---|---|---|
+| Resend | $0 plan: 3,000 emails/month, 100/day, 3 domains, 3 inboxes, 30-day data retention. | Vendor pricing lists a Free plan; paid Pro starts at $20/month for 50K/month and removes daily limit. Free quota is too low for large user lifecycle, password reset, or notification volume. Confirm domain verification and acceptable-use approval before launch. | No-cost hosted candidate for low-volume transactional production, subject to account approval and quota. |
+| Brevo | Free forever, no card, no time limit; 300 email sends/day and up to 100,000 stored contacts. Includes transactional email and SMS as paid/add-on usage. | Daily sends do not roll over. The 100K contact allowance is storage, not a 100K-email/day entitlement. At 300/day, 1M-user lifecycle mail is not covered. | Strong second hosted candidate for low-volume email; not a high-volume free fallback. |
+| Mailjet | Free: 6,000 emails/month, 200/day, 1,000 contacts; API, SMTP relay and webhooks; no card at signup. | At 1,000 stored contacts, account may be put on sending hold if contact limit exceeded. Daily excess is queued temporarily (up to 3 days), while monthly quota remains hard limit. | Candidate for limited campaigns and test traffic; constrained transactional fallback. |
+| SMTP2GO | Free plan: 1,000 emails/month, 200/day, no time limit. | Vendor describes free plan as suitable for trials and low volume; after monthly quota sending stops. Verified sender required; unverified sender is further limited to 25/hour. | Low-volume backup only; not production-scale capacity. |
+| Amazon SES | Current AWS free tier: up to 3,000 message charges/month for the first 12 months for eligible accounts; standard outbound rate $0.10/1,000 emails. | This is time-limited, not permanent-free. Data, attachments, inbound processing and add-ons may be billed. SES production access/sandbox exit and AWS billing setup are separate controls. | Low-cost paid fallback after free period, not a permanent-free option. |
+
+Sources: https://resend.com/pricing ; https://help.brevo.com/hc/en-us/articles/208589409-About-Brevo-s-pricing-plans ; https://www.mailjet.com/pricing/ ; https://documentation.mailjet.com/hc/en-us/articles/19154256993051-Understanding-Mailjet-Free-Plan-Limits ; https://support.smtp2go.com/hc/en-gb/articles/223087947-Free-Plan ; https://aws.amazon.com/ses/pricing/
+
+### Push notifications and in-app messaging
+
+| Provider | Free allowance | Commercial / operational qualification | Fallback assessment |
+|---|---|---|---|
+| Firebase Cloud Messaging (FCM) | Firebase identifies Cloud Messaging as a no-cost product, usable in production apps, including apps with several million users. | No per-message fee does not mean unlimited throughput or guaranteed delivery. Respect FCM project quotas, downstream message rate limits, device token lifecycle, Android background restrictions, and platform delivery behavior. | Primary no-cost push transport candidate; strong fit for Android, but not a delivery SLA or guaranteed instant delivery. |
+| OneSignal | Free: unlimited mobile push sends for up to 1,000 monthly active users; email 10,000/month; web push up to 10,000 subscribers per send. | Mobile MAU beyond 1,000 requires Growth at $0.012/MAU, with $19 platform minimum. The free tier does not cover 1M mobile MAU. | Useful low-MAU managed push/engagement alternative; paid above the free MAU cap. |
+| AWS SNS | No upfront fee; pay per published message, delivery and API calls. Eligible AWS free-tier credits/allowances are time-limited/account-dependent. | Not a permanent-free, unlimited push service. SMS has separate destination-specific pricing and carrier constraints. | Paid/usage-based alternative, not a free equivalent of FCM. |
+
+Sources: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans ; https://firebase.google.com/docs/cloud-messaging/throttling-and-quotas ; https://onesignal.com/pricing ; https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+
+### Object storage refresh: R2 and Storj
+
+| Provider | Free allowance / offer | Commercial / operational qualification | Fallback assessment |
+|---|---|---|---|
+| Cloudflare R2 Standard | 10 GB-month storage, 1M Class A operations/month, 10M Class B operations/month; Internet egress free. | Beyond free usage, storage and operations are billed. Infrequent Access has separate retrieval charges and is not covered by the Standard free tier. R2 free allowance is not a full backup/restore SLA. Confirm account payment-method requirements before enablement. | Strong low-egress object-storage candidate; free allowance is limited and not sufficient for large media/backup footprints. |
+| Storj Object Storage | $0 trial for 30 days, no credit card. | After trial, Standard is $7/TB storage plus $7/TB egress with $5/month minimum. Trial is temporary, not a permanent free tier. | Trial/testing candidate only; paid after 30 days. |
+| Backblaze B2 | Pricing is usage-based; free storage/egress allowances and current conditions must be checked against the current official pricing page at onboarding. | Do not treat historic free allowances or partner egress arrangements as guaranteed permanent-free production backup. | Candidate for low-cost paid backup; permanent-free production qualification not established in this refresh. |
+
+Sources: https://developers.cloudflare.com/r2/pricing/ ; https://www.storj.io/pricing/ ; https://www.backblaze.com/cloud-storage/pricing
+
+### D27 capacity, redundancy, and release assessment
+
+- Email: Resend, Brevo, Mailjet, and SMTP2GO have recurring free allowances, but daily/monthly limits are far below what 1M registered users could require. At 1M users, even a single password reset or verification email per user would exceed all free quotas. Email providers should be treated as low-volume bootstrap options, not a free 1M-user delivery solution.
+- A provider switch requires verified sender domains, SPF, DKIM, DMARC, bounce/complaint handling, suppression-list synchronization, template compatibility, and deliverability warm-up. Two API keys alone do not create a production-ready fallback.
+- Push: FCM is the strongest no-cost push transport in this review; Firebase classifies FCM as no-cost even for production apps with several million users. This still does not guarantee push delivery or eliminate throughput/abuse quotas. OneSignal's free mobile push tier is explicitly capped at 1,000 MAU.
+- Storage: R2's free Standard tier includes 10 GB-month, 1M Class A and 10M Class B operations with no egress fee. Large user uploads, media delivery, and retained backups will exceed this allowance. Storj is a 30-day trial and then has a $5 monthly minimum.
+- Never use the same storage account, credentials, or failure domain as both primary storage and its only backup. A backup is not proven until independent restore tests, retention checks, object-integrity verification, and access-control tests succeed.
+- No email deliverability test, domain authentication test, bounce/complaint simulation, FCM load test, push delivery measurement, R2 payment eligibility check, storage egress benchmark, backup restore, or 1M-user workload test was performed.
+- No API keys were created, paid billing enabled, provider accounts activated, or staging/production resources modified.
+
+**D27 status: COMMUNICATIONS AND STORAGE FREE TIERS REFRESHED — FCM IDENTIFIED AS A NO-COST PUSH TRANSPORT WITH QUOTA/DELIVERY CAVEATS — EMAIL FREE QUOTAS NOT SUFFICIENT FOR 1M USERS — STORAGE FREE ALLOWANCES LIMITED — TWO QUALIFIED PERMANENT-FREE PRODUCTION FALLBACKS NOT PROVEN FOR EMAIL OR OBJECT STORAGE.**
