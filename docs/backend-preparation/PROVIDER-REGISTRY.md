@@ -3018,3 +3018,84 @@ Sources: https://developers.cloudflare.com/r2/pricing/ ; https://aws.amazon.com/
 - Official Gazette RA 10173: https://officialgazette.gov.ph/2012/15/republic-act-no-10173/
 - NPC cross-border transfer draft consultation (draft, not final law): https://privacy.gov.ph/wp-content/uploads/2026/12/For-Public-Consultation-Circular-Guidelines-on-Cross-Border-Transfers-of-Personal-Data-and-Recognized-Transfer-Mechnisms.pdf
 
+## D33 — API gateway, API management, load balancing and traffic routing providers
+
+**Research date: 2026-12-30. Scope: gateway products, traffic controls, managed-service free tiers, open-source licenses, limits and redundancy. Providers only; no app architecture or integration activation.**
+
+### Managed API gateway and API management
+
+| Provider | Free / paid terms verified | Qualification |
+|---|---|---|
+| Amazon API Gateway | New AWS customers' free tier includes 1M REST API calls/month, 1M HTTP API calls/month, and 1M WebSocket messages plus 750,000 connection minutes/month for up to 12 months. After the free period or quota, standard usage charges apply. | Time-limited new-customer allowance, not permanent-free. The 1M monthly request allowance is a quota, not 1M users or a concurrency guarantee. |
+| Kong Konnect | API Management Plus and AI Management Plus advertise a 30-day no-card trial. API Management Plus includes 1M API requests/month, with additional request volume charged; page lists a maximum 10M requests/month on Plus. Serverless API gateway control planes cost $25/month each and have no SLA. Dedicated cloud gateway control planes cost $500/month plus bandwidth. | Trial is not permanent-free. Published Plus request ceiling and no-SLA serverless control plane make it unsuitable as a presumed 1M-user free production gateway. |
+| Tyk Cloud / Tyk Gateway | Tyk Cloud free trial is 48 hours; self-managed trial 14 days. Tyk Gateway Community and Tyk Pump are open source and free to run; paid Core starts at $2,000/month billed annually. | Tyk Community is a genuine license-free self-managed gateway candidate, but hosting, control-plane operations, monitoring, upgrades and support remain the operator's cost. |
+| Google Apigee | Evaluation is free for 60 days. Pay-as-you-go pricing starts at $20 per 1M API calls, plus environment charges starting at $365/month per region and proxy deployment charges. | Trial/evaluation only, not a permanent-free production API gateway. |
+| Azure API Management / API Center | API Center has a 90-day free plan for non-production evaluation (up to 200 API registrations). Azure APIM Developer tier is explicitly not suitable for production because it has no SLA. | Do not mistake API Center inventory free/trial features for a production API gateway allowance. Developer tier is non-production. |
+| Cloudflare Workers as an API edge | Workers Free includes 100,000 requests/day and 10 ms CPU per invocation. Workers Paid starts at $5/month and includes 10M requests/month, then $0.30 per additional million requests; usage/CPU charges may apply. | This is a programmable edge runtime, not a full managed API-management product with unlimited capacity. Free requests are a daily cap, and 100K/day is not 1M-user qualification. |
+
+### Self-managed and open-source API gateway candidates
+
+| Provider | License / gateway capabilities | Operating-cost and scale caveat |
+|---|---|---|
+| Apache APISIX | Apache 2.0 open-source API and AI gateway; 100+ plugins advertised. Includes authentication, routing, traffic control, observability, load-balancing algorithms, health checks and circuit breakers. Rate-limit plugins support leaky-bucket and fixed/sliding-window policies. | No per-request vendor license charge for the OSS project. Requires compute, storage/configuration dependencies, patching, security operations and skilled administration. Redis-backed shared rate limits introduce a separate dependency; local counters on each node multiply effective quotas by node count. |
+| Kong Gateway OSS | Kong Gateway repository license is Apache 2.0. Gateway OSS can route and secure API traffic; Konnect commercial control-plane/trial features are separate from the OSS data plane. | License-free gateway software, not free managed hosting, analytics, enterprise support or high availability. Check plugin and edition boundaries before assuming every Konnect feature is available in OSS. |
+| Tyk Gateway Community | Tyk pricing page identifies Tyk Gateway Community and Tyk Pump as open source (MPL 2.0), self-managed and free. | No per-request license charge for Community, but infrastructure, operations, support and any enterprise dashboard/governance features are separate. |
+| Traefik Proxy | Open-source reverse proxy with token-bucket rate-limit middleware; can route traffic and apply rate limits. Supports Redis-backed distributed rate limiting. | Useful proxy/routing candidate, but not a complete API product-management suite by itself. Distributed enforcement depends on correctly operated Redis and shared configuration. |
+| Envoy Proxy | Open-source high-performance proxy with traffic-management, health checking and load-balancing primitives; commonly used as an infrastructure data plane. | Building a full API gateway requires configuration/control plane, authn/authz, rate-limit service, observability and operations. Not a turnkey managed API management service. |
+| HAProxy Community | Open-source load balancer/proxy with health checks, routing and traffic management. | Primarily a proxy/load-balancer building block; API consumer lifecycle, developer portal, API product analytics and centralized quota management require additional components. |
+
+**Distributed rate-limit warning**
+- Local rate-limit counters on each gateway replica do not enforce one global quota. Apache APISIX explicitly notes that local counters are independent per node; Redis-backed policies share quotas across nodes.
+- Shared Redis becomes a critical dependency and must itself be redundant, capacity-tested and monitored. Network round trips and Redis saturation can affect gateway latency and availability.
+- IP-based throttling is not equivalent to per-user quotas: mobile carrier NAT and shared Wi-Fi can group unrelated users behind one public IP. Authenticated quotas should use stable verified consumer identities, with coarse IP limits as an additional defense.
+- A 429 response and Retry-After behavior should be tested, and clients must use bounded exponential backoff with jitter. Retry storms can make a traffic incident worse.
+
+### Load balancing, health checks and DNS traffic routing
+
+| Provider | Published terms / feature evidence | Qualification |
+|---|---|---|
+| Cloudflare Load Balancing | Managed pools, health monitors, endpoint failover and latency/geographic routing. Product is an add-on; pricing is exposed in dashboard, and documentation describes metered usage. Cloudflare billing documentation says load-balanced hostname DNS queries have the first 500K included, then are metered. | Not a free default-plan load balancer. Distinguish ordinary free authoritative DNS from paid Load Balancing. |
+| AWS Elastic Load Balancing | Application Load Balancer, Network Load Balancer and other options are billed by hours/capacity/data processing. New AWS customer Free Tier provides 750 shared hours/month for Classic/Application Load Balancers, 15GB Classic processing and 15 ALB LCUs; new-customer Free Plan is time-limited and credits expire. | Trial/free-tier allowance, not permanent-free high-availability load balancing. Public IPv4 and data transfer can add cost. |
+| Google Cloud Load Balancing | Global forwarding rules: first five cost $0.025/hour; each additional rule $0.01/hour; regional processing and data transfer may add charges. | Paid service; no permanent-free load-balancer allowance verified. |
+| Traefik / Envoy / HAProxy | Self-managed reverse proxy and load-balancing software; health checks and routing can be operated on infrastructure the customer controls. | No vendor license fee for OSS, but compute, networking, monitoring, failover design and operations are not free. A single proxy instance remains a single point of failure. |
+
+### Cloudflare free security controls are not a complete API gateway
+
+- Cloudflare Free rate-limiting rules allow one rule, path/verified-bot fields, IP counting and a 10-second mitigation timeout. This is useful as a narrow coarse protection layer, not a complete per-user quota manager or advanced API gateway.
+- Cloudflare API Shield is described as an Enterprise-only paid add-on for most features. The Free plan's schema profile allowance is limited (100 saved endpoints, 5 uploaded schemas, 200 KiB combined enabled schema size and Block-only action), but this does not make the full API Shield product free.
+- Cloudflare Load Balancing is a separately priced add-on. Free DNS and edge network presence do not imply free origin health-check failover or multi-origin load balancing.
+- Cloudflare Workers Free has 100K requests/day and 10ms CPU/invocation; that limit must be assessed independently from WAF rule limits, API Shield entitlement and load-balancer billing.
+
+### D33 fallback, commercial-use and 1M-user assessment
+
+- **License-free gateway candidates:** Apache APISIX, Kong Gateway OSS, Tyk Gateway Community, Traefik, Envoy and HAProxy. These are software-license candidates, not free hosted providers. Their actual commercial-use rights must be checked against each exact component, plugin and dependency license; APISIX is Apache 2.0, Kong repo is Apache 2.0, and Tyk Community is described as MPL 2.0.
+- **Managed API gateway:** AWS API Gateway has a new-customer 12-month allowance; Kong Konnect is a 30-day no-card trial; Tyk Cloud is 48-hour trial; Apigee is 60-day evaluation; Azure API Center is 90-day non-production. None is a permanent-free managed production API gateway fallback.
+- **Traffic edge:** Cloudflare Free provides only a limited rate-limiting rule and Workers request allowance. Full API Shield and Load Balancing are paid/entitlement-restricted products.
+- **Load balancing:** AWS and Google Cloud load balancers are usage-priced after applicable temporary allowances; Cloudflare Load Balancing is a paid add-on. OSS proxies can avoid vendor license charges but not infrastructure/operations costs.
+- **1M users:** 1M users is not a useful gateway sizing input by itself. Required measurements include average and peak RPS, burst size, payload sizes, WebSocket concurrency, TLS handshakes, regional distribution, authenticated identity cardinality, upstream fan-out, retries, cache hit ratio and backend saturation. None of the reviewed free tiers proves 1M registered users, 1M MAU, 1M DAU or 1M concurrent sessions.
+- No gateway was deployed, no DNS or routing record was changed, no rate limit was configured, no account or key was created, no load test was run, and no staging or production system was touched.
+
+**D33 status: MANAGED API GATEWAYS, OPEN-SOURCE GATEWAYS, RATE LIMITING, LOAD BALANCING AND TRAFFIC ROUTING DOCUMENTED — PERMANENT-FREE SELF-MANAGED SOFTWARE OPTIONS IDENTIFIED — MANAGED FREE OFFERS CLASSIFIED AS LIMITED/TRIAL/TIME-BOUND — NO FREE MANAGED 1M-USER GATEWAY OR LOAD-BALANCER CAPACITY VERIFIED — DISTRIBUTED RATE LIMITS, HA AND FAILOVER NOT TESTED.**
+
+**D33 primary references**
+- AWS API Gateway pricing/free-tier: https://aws.amazon.com/api-gateway/pricing/
+- AWS API Gateway throttling: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+- AWS API Gateway quotas: https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html
+- Kong Konnect pricing: https://konghq.com/pricing
+- Kong Gateway OSS license: https://github.com/Kong/kong/blob/master/LICENSE
+- Tyk pricing and Community edition: https://tyk.io/pricing/
+- Apache APISIX project: https://apisix.apache.org/
+- APISIX limit-req plugin: https://apisix.apache.org/docs/apisix/plugins/limit-req/
+- APISIX limit-count plugin: https://apisix.apache.org/docs/apisix/plugins/limit-count/
+- APISIX rate-limit design: https://apisix.apache.org/learning-center/api-gateway-rate-limiting/
+- Traefik rate-limit middleware: https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/ratelimit/
+- Cloudflare Workers pricing: https://developers.cloudflare.com/workers/platform/pricing/
+- Cloudflare rate-limiting rules and plan limits: https://developers.cloudflare.com/waf/rate-limiting-rules/
+- Cloudflare API Shield plans: https://developers.cloudflare.com/api-shield/plans/
+- Cloudflare Load Balancing: https://developers.cloudflare.com/load-balancing/
+- Cloudflare billing/load-balanced DNS queries: https://developers.cloudflare.com/billing/understand/how-charges-accrue/
+- AWS Elastic Load Balancing pricing: https://aws.amazon.com/elasticloadbalancing/pricing/
+- Google Cloud Load Balancing pricing: https://cloud.google.com/load-balancing/pricing
+- Google Apigee pricing: https://cloud.google.com/apigee/pricing
+- Azure API Management pricing: https://azure.microsoft.com/en-us/pricing/details/api-management/
+
