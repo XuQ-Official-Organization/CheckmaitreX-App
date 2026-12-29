@@ -19,20 +19,20 @@ Statuses: NOT STARTED / IN PROGRESS / VERIFIED (evidence required) / BLOCKED.
 | Liquid Glass | Shared system integrated, blur reconciled | VERIFIED | Was `blur(1px)` despite docs; now L1 14px / L2 18px / L3 22px / L4 12px (+backdrop 10px), mobile-reduced; stray invalid CSS at former :23 that dropped the whole `:root` token block fixed |
 | Branding | Official logo preserved | VERIFIED | `frontend/shared/assets/logos/CheckmaitreX-App-Logo.png` unchanged; now also shown in startup loader |
 | Navigation | Desktop + mobile verified | VERIFIED | Routable pages enabled (Practice/Insights/Vision/Messages/Clubs); mobile targets ≥48px; footer Legal uses router Link |
-| Home / Play / Puzzles / Learn / Watch / Profile / Notifications / Search / Streak / MaîtronX / More / Settings | Integrated + tested | IN PROGRESS | Screenshot harness (mobile+desktop, hostile light-mode config) — see metrics |
-| Dark-only directive | No light/system theme anywhere | VERIFIED (pending final harness) | Boot forces `dark` + migrates stored prefs; all `[data-theme='light']` CSS removed; Settings shows static Dark; ChessGame theme toggle removed; `color-scheme: dark` |
+| Home / Play / Puzzles / Learn / Watch / Profile / Notifications / Search / Streak / MaîtronX / More / Settings | Integrated + tested | VERIFIED | Screenshot harness: 16 routes × mobile/desktop under OS-light + stored-light prefs — dark boot, 0 overflow, 0 console errors; touch move e2→e4 verified on /play/now |
+| Dark-only directive | No light/system theme anywhere | VERIFIED | Boot forces `dark` + migrates stored prefs (harness: `dataTheme=dark`, `storedTheme=dark`, body `#101214`, `colorScheme=dark` on all 32 shots); all `[data-theme='light']` CSS removed; Settings shows static Dark; ChessGame theme toggle removed; `color-scheme: dark` |
 | Honest controls | No fake/faux-functional controls | VERIFIED | Settings no-op toggles disabled (20) with explanatory note; High contrast + Sound (move click) are real; MaîtronX status shows LOCAL PREVIEW |
 | Backend contracts | Preserved | VERIFIED | No API/repository changes; localStorage keys compatible (`cx-theme` value migrated only) |
 | Local persistence | Compatibility verified | VERIFIED | `tests/repository.test.ts` passing; keys unchanged except theme value |
 | Assets | Paths/loading verified | VERIFIED | Build emits logo asset; routes lazy-loaded |
-| Responsive | Android/tablet/desktop | IN PROGRESS | Harness metrics (overflow/console) per route |
+| Responsive | Android/tablet/desktop | VERIFIED | Harness at 390×844 (touch) and 1280×900: `scrollWidth ≤ innerWidth` on all routes after Watch sheet-width and Learn hero-wrap fixes |
 | Accessibility | Keyboard/contrast/labels | VERIFIED (code) | Board squares carry aria-labels (`aria-pressed` on selection); focus-visible kept; forced-colors + reduced-motion fallbacks kept |
 | Performance | Mobile/desktop checks | VERIFIED (code) | Dead statically-imported Three.js loader scene removed from entry (Three now only in lazy flame chunk); mobile blur budget |
 | Security | No secret exposure | VERIFIED | No env/secrets touched; prod settings untouched |
 | Tests | Complete relevant suite | VERIFIED | `bun test tests/` 52 pass (after changes); Rust 16 pass (baseline, crates untouched); `npm test` now runs full suite like CI |
 | Build | Production build passes | VERIFIED | `tsc -b` + Vite build pass |
 | CI | Release candidate validated | VERIFIED | CI push triggers now include production + implementation branches |
-| Preview | New deployment verified | NOT STARTED | Pending push + preview deploy |
+| Preview | New deployment verified | VERIFIED | `dpl_k6VjztxkNERWSgprthLQaQF6EaVb` READY (preview target) from `8a9cd93747108240e78b4485ea80cee2f6638764` on `feat/liquid-glass-complete-redesign`: https://checkmaitrex-k4obrawfq-xuq.vercel.app (SSO-protected for the xuq team). Production head re-verified unchanged at `1c49df02`. |
 | Final review | Owner approval | NOT STARTED | PENDING — production NOT deployed, no PR merged |
 
 Known prototype/backend-pending items (preserved, labelled in UI): MaîtronX AI
