@@ -2128,3 +2128,67 @@ Sources: https://posthog.com/pricing ; https://rollbar.com/pricing . Sentry stat
 
 Status: CANDIDATES DOCUMENTED — NOT QUALIFIED FOR 1M ACTIVE USERS — NO TWO VERIFIED PERMANENT-FREE PRODUCTION FALLBACKS.
 
+
+
+## D20 — Customer support, live chat, knowledge base, feedback, status pages and community providers
+
+Research date: 2026-12-30. Provider discovery only. No application architecture, data model, integration plan, SDK work, or implementation is included.
+
+### Live chat and customer messaging
+
+| Provider | Published free allowance | Qualification |
+|---|---|---|
+| tawk.to | No limits advertised for agents, chat volume, concurrent chats, or sites; no card; free software, with optional paid hired agents and branding removal. | Strong free live-chat candidate. Vendor claims very high aggregate usage, but no contractual SLA or independently verified 1M-user capacity is established. |
+| Crisp | Free plan includes 2 seats, website live chat, shared inbox, and contact form. Paid-feature trial is separate and must not be counted as free. | Useful small-team fallback; not scalable free staffing for large support operations. |
+| Featurebase | Free plan includes one seat and free live chat, feedback collection, and updates. | Candidate, but one-seat restriction limits operational support. |
+
+Sources: tawk.to FAQ https://www.tawk.to/faqs/ ; Crisp Free plan https://help.crisp.chat/en/article/getting-started-with-the-free-plan-1rjhsh5/ ; Featurebase pricing explanation https://help.featurebase.app/help/articles/articles/7608294-featurebase-pricing-explained .
+
+### Ticketing and knowledge base
+
+| Provider | Published free allowance | Qualification |
+|---|---|---|
+| Freshdesk | Its current Free program is available for 6 months, up to 2 agents; includes ticketing, knowledge base, dispatch, and reporting. | Time-limited program; NOT permanent free and cannot be counted as a long-term fallback. |
+| Featurebase | Free plan provides one seat and a limited support/feedback bundle. | Candidate for lightweight support, not equivalent to a full multi-agent ticketing platform. |
+| Discourse Free | Hosted community includes searchable discussions, moderation, unlimited members, 2 staff seats, 5GB storage, and a free subdomain; 500K monthly page views and 20K monthly emails on the published plan comparison. | Community/knowledge-sharing candidate, not a conventional private ticketing system. |
+
+Sources: Freshdesk official Free Program https://support.freshdesk.com/support/solutions/articles/50000010099-explore-freshdesk-free-plan ; Featurebase https://help.featurebase.app/help/articles/articles/7608294-featurebase-pricing-explained ; Discourse Free https://www.discourse.org/free and pricing https://www.discourse.org/pricing.html .
+
+### User feedback and bug reporting
+
+| Provider | Published free allowance | Qualification |
+|---|---|---|
+| Canny | Free plan: 25 tracked users, unlimited feedback, and up to 5 owner/manager admins; paid plan starts at $79/month billed annually. | Very restrictive tracked-user cap; not suitable as a 1M-user free feedback service. |
+| Featurebase | Free plan has 1 seat; feedback collection and updates are included. | Candidate, but team and plan limits require evaluation. |
+| Discourse Free | Unlimited members and topics; community discussion and moderation tools. | Useful public discussion/feedback alternative, not equivalent to private in-product bug-reporting workflows. |
+
+Sources: Canny official pricing https://canny.io/pricing ; Canny billing details https://help.canny.io/en/articles/9131812-canny-s-billing-plans ; Featurebase https://help.featurebase.app/help/articles/articles/7608294-featurebase-pricing-explained ; Discourse https://www.discourse.org/free .
+
+### Public status pages and incident communication
+
+| Provider | Published free allowance | Qualification |
+|---|---|---|
+| Atlassian Statuspage | Public pages only; up to 100 subscribers, 25 components, 2 team members, 2 metrics, email/Slack/Teams notifications and REST API. Up to 2 free pages per organization. | Permanent free public-status candidate, but 100 subscribers is far below a large customer base. |
+| Better Stack | Free plan for personal projects: 10 monitors, 10 heartbeats, one status page; 3-minute checks and email/Slack alerts. No card stated in its setup documentation. | Useful monitoring/status candidate; personal-project qualification and exact commercial eligibility must be checked before business production use. |
+| Discourse Free | Public community can communicate incidents and updates through posts/chat. | Not a dedicated status-page service; secondary communication channel only. |
+
+Sources: Atlassian Statuspage pricing https://www.atlassian.com/software/statuspage/pricing?tab=public ; Statuspage Free plan details https://support.atlassian.com/statuspage/docs/what-do-i-get-on-a-free-plan/ ; Better Stack monitoring docs https://betterstack.com/docs/uptime/monitoring-start/ ; Discourse Free https://www.discourse.org/free .
+
+### Community and forum hosting
+
+- Discourse Free is a notable new hosted option: no credit card, unlimited members and chat, 2 staff seats, 5GB storage, free .discourse.group subdomain, moderation tools and automatic updates. Its public pricing comparison lists 500K monthly page views and 20K monthly emails for Free.
+- Discourse's free hosted plan is not equivalent to self-hosted open-source software: self-hosting still requires infrastructure, maintenance, backups, and operational ownership.
+- Discourse Free page: https://www.discourse.org/free ; pricing: https://www.discourse.org/pricing.html .
+
+### Million-user capacity and fallback verdict
+
+- "Unlimited members" on a community plan does not mean unlimited traffic, storage, page views, emails, moderation workload, or support-agent capacity.
+- tawk.to's no-limit chat claims are vendor statements, not an SLA or a validated 1M-active-user benchmark.
+- Discourse Free's 500K monthly page views, 20K monthly emails, 5GB storage and 2 staff seats are explicit operational ceilings/constraints despite unlimited member count.
+- Canny's 25 tracked-user cap and Statuspage's 100-subscriber cap disqualify them as sole free channels for a million-user audience.
+- Freshdesk Free is time-limited to six months and must not be represented as permanent free.
+- Better Stack's free tier is labelled for personal projects; commercial-use eligibility must be verified before qualification.
+- No provider in this batch has passed contract/terms review, load testing, notification-delivery testing, export/restore testing, or vendor-failure recovery testing.
+
+Status: MULTIPLE CANDIDATES DOCUMENTED — NOT QUALIFIED FOR 1M ACTIVE USERS — NO TWO VERIFIED PERMANENT-FREE PRODUCTION FALLBACKS PER CATEGORY.
+
