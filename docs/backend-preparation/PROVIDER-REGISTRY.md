@@ -4872,3 +4872,172 @@ At 1M users, provider selection depends on peak emails/sec, recipient-domain dis
 - MXToolbox: https://mxtoolbox.com/
 
 **D45 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, DNS record, application code, staging, production resource or deployment changed.**
+
+
+## D46 — Mobile push, web push, notification orchestration and device-token providers
+
+**Scope:** provider research only. This addendum evaluates platform push transports, managed push gateways, notification workflow/orchestration platforms and browser web push. It does not authorize account signup, paid usage, app integration, certificate creation or deployment.
+
+### 1. Push transport versus notification product
+
+- **FCM (Firebase Cloud Messaging):** Google transport for Android, iOS and web clients. It is a delivery transport, not a durable application notification database or a complete user-preference/workflow engine.
+- **APNs (Apple Push Notification service):** Apple's push transport for Apple platforms. It is not a general-purpose notification inbox, scheduling database or cross-platform campaign platform.
+- **Web Push:** browser push using service workers, Push API and VAPID application-server keys. Browser vendor push services carry delivery; browser permission and subscription state are user/device-specific.
+- **Push orchestration:** OneSignal, Novu, Knock and similar platforms manage workflows, segmentation, templates, preferences and/or multiple channels. They still rely on platform push transports and may impose their own MAU, workflow-run, send, throughput or retention quotas.
+- **Expo Push Service:** optional relay for Expo apps; it is not mandatory. Expo's native device-token API can also be used to send directly through FCM and APNs.
+- **Application notification record:** authoritative notification content, read/unread state, preferences, expiry, deduplication and history must remain in the app's own durable backend. A push is only a delivery hint/alert and may be delayed, collapsed, dropped or displayed while the app is offline.
+
+### 2. Platform-native transports
+
+**Firebase Cloud Messaging (FCM)**
+- Firebase describes Cloud Messaging as no-cost, including for production applications and even projects with several million users. Firebase pricing lists Cloud Messaging as no-cost; no per-message fee is published for the FCM transport itself.
+- Supports Android, iOS and Web; messages may target a single device, groups/devices or topics. Notification/data payload maximum is 4,096 bytes. A trusted server environment sends through Admin SDK or HTTP v1 API.
+- FCM has project/device/topic quota and throttling behavior. High-volume senders must handle HTTP 429/quota errors, Retry-After where supplied, exponential backoff and jitter. A free price does not mean unlimited instantaneous throughput or a delivery SLA.
+- FCM does not provide the application's durable notification history, read state, user preferences or guaranteed end-user delivery.
+- **Assessment:** primary Android/web push transport candidate; no-cost transport is unusually valuable, but throughput, token lifecycle and delivery metrics still require load and failure testing.
+- Official sources: https://firebase.google.com/products/cloud-messaging ; https://firebase.google.com/docs/cloud-messaging ; https://firebase.google.com/pricing
+
+**Apple Push Notification service (APNs)**
+- APNs is Apple's provider-to-device push transport for iOS/iPadOS/macOS/watchOS and related Apple platforms. The application provider authenticates with token-based or certificate-based credentials and sends through APNs HTTP/2/HTTP/3 interfaces as documented by Apple.
+- APNs does not promise that every notification is delivered or displayed. Device state, user settings, background execution policy, throttling, expiration and collapse behavior affect delivery.
+- APNs is not a free-standing cross-platform messaging dashboard or a notification database. Apple Developer Program enrollment and app-signing/provisioning requirements are separate from the APNs transport itself; confirm current program eligibility/fees before iOS release.
+- **Assessment:** required native iOS transport if iOS is supported; not a second independent provider for Android because it serves a different platform ecosystem.
+- Official sources: https://developer.apple.com/documentation/usernotifications ; https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server
+
+**Web Push**
+- Browser Web Push uses the W3C Push API, service workers, user permission and VAPID application-server authentication. Subscription endpoints and keys are per browser/device and can expire or be revoked.
+- The application server sends encrypted payloads to the push service endpoint returned by the browser. There is no single universal delivery SLA across browser vendors.
+- **Assessment:** standards-based web channel; no per-message SaaS gateway is mandatory, but server infrastructure, subscription storage, retry handling and browser-specific testing remain necessary.
+- Official sources: https://developer.mozilla.org/en-US/docs/Web/API/Push_API ; https://datatracker.ietf.org/doc/html/rfc8292
+
+### 3. Managed push and cross-channel orchestration
+
+**Expo Push Notification Service**
+- Expo documents the service as free to send through, with a limit of 600 notifications/second per project. Requests above that rate fail until traffic drops below the limit; Expo recommends throttling and retry logic.
+- Expo Push Service is optional. Expo clients can obtain native device tokens and the app backend can send directly to FCM/APNs instead.
+- Expo's push receipt reports whether Expo handed a notification to FCM/APNs; it is not proof that the device displayed it or the user saw it. Receipt checking and invalid-token cleanup are necessary.
+- **Assessment:** attractive no-cost convenience relay for Expo apps, but its 600/sec/project limit makes it unsuitable as the only unexamined high-scale delivery path. Direct FCM/APNs provides an alternate route without relying on Expo's relay.
+- Official sources: https://docs.expo.dev/push-notifications/faq/ ; https://docs.expo.dev/guides/using-push-notifications-services/
+
+**OneSignal**
+- Current pricing shows Free at $0/month, including unlimited mobile push only for organizations up to 1,000 mobile MAU; web push allows up to 10,000 subscribers per send. Free email allowance is 10,000/month on the current comparison.
+- OneSignal announced the 1,000 mobile MAU cap for new customers from September 1, 2026 and existing customers from October 1, 2026. Organizations above the mobile MAU cap must upgrade or mobile push/in-app sending pauses. Web push and email remain subject to their own plan limits.
+- Growth starts at $19/month; mobile push pricing is $0.012 per mobile MAU, with unlimited push sends; web push is priced at $0.004 per subscriber. Professional/Enterprise are custom.
+- OneSignal defines mobile MAU by mobile subscription records active in the last 30 days, including users who have not opted into push. This is not the same as registered accounts or actual push recipients.
+- **Assessment:** useful orchestration and analytics candidate for smaller deployments; 1,000-MAU Free cap disqualifies Free as a 1M-user mobile push plan. Paid cost needs a model based on mobile MAU, not message count alone.
+- Official sources: https://onesignal.com/pricing/ ; https://onesignal.com/blog/whats-changing-on-onesignals-free-plan/
+
+**Novu Cloud**
+- Free plan: 10,000 workflow runs/month, 5 workflows, 2 environments, unlimited subscribers and 60 events/second; no credit card required. A single workflow run that sends in-app, email and push counts once.
+- Free activity feed retention is 24 hours; webhooks are not included on Free. Pro starts at $30/month with 30,000 included runs, 240 events/second and $1.20 per additional 1,000 runs. Team starts at $250/month, 250,000 runs and 600 events/second. Enterprise is custom.
+- Novu says overage behavior differs by plan: Free has no included overage entitlement; paid plans roll excess runs into on-demand pricing unless usage pause is configured. Confirm account-level limit settings before use.
+- Novu Cloud supports US and EU regions on all plans; additional named regions (including Asia-Pacific options) are Enterprise-level. Data residency and DPA must be assessed before sending user notification data.
+- Novu Community Edition can be self-hosted as open-source software; compute, database, queue, storage, monitoring, HA and operations are not free.
+- **Assessment:** strong vendor-neutral workflow/orchestration candidate; Free is only 10k workflow runs/month and 60 RPS, not 1M-user production scale. Self-hosting avoids SaaS workflow charges but transfers infrastructure/operational cost.
+- Official sources: https://www.novu.co/pricing/ ; https://docs.novu.co/platform/account/billing
+
+**Knock**
+- Free plan is $0/month and no credit card required; includes up to 10,000 messages/month, 500 guide recipients and 500 agent credits. It offers unlimited stored profiles, workflows, broadcasts, in-app guides, delivery channels and team members in the listed Free plan.
+- A message is a single delivery to one user on one channel; failed/bounced sends are not included in message count. Starter is listed at $250/month with 50,000 messages then $0.005 per additional message; Enterprise custom.
+- **Assessment:** useful workflow/in-app notification candidate, but 10k messages/month is a low-volume free allowance. It is not a push transport and still depends on connected channel providers.
+- Official sources: https://knock.app/pricing ; https://docs.knock.app/manage-your-account/knock-plans
+
+### 4. Other candidate platforms and limits
+
+- **AWS SNS Mobile Push:** managed fanout to APNs, FCM and other push services; pay-as-you-go pricing and AWS account-level quotas apply. No permanent free 1M-user mobile-push allowance is qualified here. SNS is a paid AWS service when metered usage applies; it does not replace app-side durable notification storage. Official: https://aws.amazon.com/sns/pricing/
+- **Azure Notification Hubs:** managed push to APNs, FCM and browser platforms; Free/Basic/Standard tiers have namespace-level limits and tier-specific push quotas/features. Current exact quota and pricing should be verified against the selected region/SKU before shortlist. Official: https://azure.microsoft.com/en-us/pricing/details/notification-hubs/
+- **Pusher Beams:** managed device push candidate; pricing/MAU and current free allowance need fresh plan-level confirmation before qualification. Official: https://pusher.com/beams/
+- **Airship:** enterprise customer-engagement platform; custom commercial terms and not a permanent-free candidate for 1M-user push. Official: https://www.airship.com/
+- **Braze:** enterprise customer-engagement platform with custom contracts; no permanent-free production entitlement established. Official: https://www.braze.com/
+- **Firebase In-App Messaging:** separate from remote push; it is no-cost under Firebase's listed no-cost products, but it does not replace APNs/FCM background push or a durable notification inbox. Official: https://firebase.google.com/pricing
+
+### 5. Provider comparison and fallback qualification
+
+| Provider | Published free offer | What it actually provides | 1M-user free qualification |
+|---|---|---|---|
+| FCM | No-cost transport | Android/iOS/web push transport | Best base transport candidate; quota/load proof still required |
+| APNs | Platform transport; Apple developer enrollment separate | Apple device push transport | Required for iOS, not an Android fallback |
+| Web Push | Open web standards | Browser push transport | No SaaS message fee necessarily; own infra and browser limits remain |
+| Expo Push | Free; 600 notifications/sec/project | Relay to FCM/APNs | Not qualified as sole high-volume path |
+| OneSignal | Free mobile push up to 1,000 MAU; web 10k subscribers/send | Managed orchestration/analytics | Free plan not qualified |
+| Novu Cloud | 10k workflow runs/month, 60 events/sec | Workflow orchestration | Free plan not qualified |
+| Knock | 10k messages/month | Workflow/in-app/multi-channel orchestration | Free plan not qualified |
+| AWS SNS | Usage-based | Managed fanout | No permanent free scale qualification |
+| Azure Notification Hubs | Tier/namespace quotas | Managed fanout | Exact SKU limits to verify |
+| Pusher Beams | Current free quota unverified | Managed push | Unqualified candidate |
+| Airship / Braze | Custom commercial | Enterprise engagement | Paid commercial candidates |
+
+**Fallback conclusion:** For platform-level delivery, FCM and APNs are complementary rather than interchangeable: FCM is needed for Android/web and APNs for Apple devices. Expo is an optional relay that can fall back to direct native tokens. A second push orchestration vendor does not create a new device transport if it ultimately uses the same FCM/APNs network. For 1M users, prioritize a first-party notification store and provider abstraction with direct FCM/APNs, then treat OneSignal/Novu/Knock as optional orchestration layers whose cost/limits can be replaced without losing notification history.
+
+### 6. 1M-user capacity and cost model
+
+- Registered accounts, mobile MAU, opted-in push devices, active tokens, web subscribers and simultaneous devices are distinct counts.
+- One million registered users may yield substantially fewer monthly active devices and fewer opted-in push tokens; multiple devices per user can also increase token count.
+- Workload should model event generation/sec, fanout recipients/event, daily push count, topic subscribers, payload size, priority, TTL, collapse key, platform mix and retry volume.
+- Expo's 600/sec/project limit means 1M queued notifications would take at least about 27.8 minutes to submit at the theoretical maximum, before retries, throttling and provider/device delivery latency. This is arithmetic, not a delivery guarantee.
+- OneSignal's free 1,000 mobile MAU is 0.1% of a 1M mobile-MAU population. Its Growth mobile price of $0.012/MAU would be approximately $12,000/month at 1M mobile MAU, before any other plan/add-on/contract differences; confirm sales quote and billing definition.
+- Novu Free 10k runs/month covers 1% of 1M monthly one-run-per-user events; 60 RPS is a separate event-ingress ceiling.
+- Knock Free 10k messages/month covers 1% of one million monthly messages.
+- FCM's no-cost price does not mean zero backend cost: durable queues, event processing, database writes, analytics, retries and user-preference evaluation still consume infrastructure.
+- Push payloads should remain small; send identifiers and minimal preview data, then fetch authoritative content from the authenticated backend. Avoid sensitive personal/game data in lock-screen payloads.
+
+### 7. Token lifecycle, delivery reliability and security
+
+1. Register a device token after permission/registration and update it whenever the platform SDK rotates it. Store platform, app version, environment, token timestamp and last-success time.
+2. Support multiple devices per user and multiple tokens per installation only where platform semantics require it; do not assume one user equals one device.
+3. Remove or disable tokens after permanent invalid-token responses; distinguish invalid/unregistered token from transient throttling and provider outage.
+4. Use a durable outbox/queue with idempotency key, event ID, recipient, channel, TTL, priority and delivery state.
+5. Apply per-user/device rate limits, quiet hours, category preferences, mute/block settings, collapse keys and duplicate suppression.
+6. Retry transient 429/5xx/network failures with exponential backoff and jitter; honor Retry-After; do not retry invalid tokens or permanent payload errors.
+7. Use TTL/expiration so stale game invitations, chat alerts or security prompts are not delivered after they are irrelevant.
+8. Store notification history/read state in the app backend; reconcile unread count when a client reconnects. Push delivery receipts are not read receipts.
+9. Use short-lived authenticated device registration endpoints and protect token update APIs against account takeover and token hijacking.
+10. Keep FCM service credentials, APNs signing keys and provider secrets server-side; restrict scope, rotate keys and separate development/production projects.
+11. Verify provider callbacks/webhooks, enforce idempotency and protect against replay. Do not trust a client-reported notification delivery status as authoritative.
+12. Use generic lock-screen copy for sensitive events; fetch details after app authentication.
+13. Apply tenant/user authorization before fanout; never let client-supplied topic names grant access to private group notifications.
+14. Monitor queue age, send throughput, provider throttles, invalid-token ratio, delivery receipt latency, app-open rate, opt-out rate and per-platform failure.
+15. Test token rotation, uninstall/reinstall, permission denied/revoked, device offline, app force-stopped, battery restrictions, Doze/background limits, APNs expiry, browser subscription expiry and duplicate callbacks.
+
+### 8. Philippines and Android considerations
+
+- Android push delivery in the Philippines depends on Google Play services availability, device vendor background policies, network connectivity, battery optimization and user notification permission. Do not equate FCM API acceptance with visible notification.
+- Test on representative Android devices, including Infinix/XOS and other OEM background-management behavior, on Globe/Smart/DITO mobile data and Wi-Fi.
+- iOS requires APNs configuration and appropriate app capabilities; FCM on iOS still ultimately routes through APNs.
+- Web Push requires HTTPS, service worker lifecycle, browser permission and subscription renewal; test Chrome/Android, desktop Chromium, Firefox and Safari versions separately.
+- Do not assume all Philippine devices have identical Google Play services or background restrictions. Provide in-app inbox and foreground sync as a reliable fallback.
+- A global provider edge or FCM infrastructure does not prove notification delivery latency to a specific Aklan carrier/device. Measure end-to-end event-to-device display/open time with consenting test devices.
+
+### 9. D46 assessment
+
+- **Primary free transport candidates:** FCM for Android/web and APNs for Apple devices; Web Push standards for browsers. Their free/no-cost transport does not remove platform quotas or backend operating costs.
+- **Optional relay:** Expo Push Service, free but capped at 600 submissions/sec/project; direct FCM/APNs remains an alternate path.
+- **Managed orchestration candidates:** OneSignal, Novu and Knock. Their Free tiers are small relative to 1M-user workloads (OneSignal 1,000 mobile MAU; Novu 10k workflow runs/month; Knock 10k messages/month).
+- **Paid enterprise alternatives:** OneSignal paid tiers, Knock Starter/Enterprise, Novu Pro/Team/Enterprise, AWS SNS, Azure Notification Hubs, Pusher Beams, Airship and Braze.
+- **Fallback design:** FCM/APNs are platform transports, not interchangeable provider backups. A durable notification store, direct provider integration and queue-based retry are more important than adding several orchestration SaaS vendors.
+- **1M-user readiness:** NOT VERIFIED. Requires device-token population, platform mix, notification fanout/peak RPS, queue and provider quota tests, Android OEM testing, APNs tests, and operational cost model.
+
+### 10. Official references
+
+- Firebase Cloud Messaging product: https://firebase.google.com/products/cloud-messaging
+- FCM documentation: https://firebase.google.com/docs/cloud-messaging
+- Firebase pricing (Cloud Messaging no-cost): https://firebase.google.com/pricing
+- Apple User Notifications: https://developer.apple.com/documentation/usernotifications
+- Apple remote notification server setup: https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server
+- Web Push API: https://developer.mozilla.org/en-US/docs/Web/API/Push_API
+- VAPID specification: https://datatracker.ietf.org/doc/html/rfc8292
+- Expo push FAQ and rate limit: https://docs.expo.dev/push-notifications/faq/
+- Expo push service alternatives: https://docs.expo.dev/guides/using-push-notifications-services/
+- OneSignal pricing: https://onesignal.com/pricing/
+- OneSignal Free MAU limit change: https://onesignal.com/blog/whats-changing-on-onesignals-free-plan/
+- Novu pricing: https://www.novu.co/pricing/
+- Novu billing and quotas: https://docs.novu.co/platform/account/billing
+- Knock pricing: https://knock.app/pricing
+- Knock plans and usage: https://docs.knock.app/manage-your-account/knock-plans
+- AWS SNS pricing: https://aws.amazon.com/sns/pricing/
+- Azure Notification Hubs pricing: https://azure.microsoft.com/en-us/pricing/details/notification-hubs/
+- Pusher Beams: https://pusher.com/beams/
+- Airship: https://www.airship.com/
+- Braze: https://www.braze.com/
+
+**D46 status: RESEARCHED AND DOCUMENTED. Provider research only. No provider account, credentials, paid usage, app configuration, certificate, DNS record, application code, staging, production resource or deployment changed.**
