@@ -32,6 +32,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
       },
+      external: ['/wasm/chess-core/chess_core.js'],
     },
   },
 })

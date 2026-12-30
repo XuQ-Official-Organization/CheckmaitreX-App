@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CheckmaîtréX | Redirecting…</title>
+  </head>
+  <body>
+    <script>
+      // GitHub Pages SPA fallback: serve index.html for any deep link so
+      // React Router can handle client-side routing.
+      var path = window.location.pathname
+      var search = window.location.search
+      var hash = window.location.hash
+      var target = window.location.origin + '/CheckmaitreX-App/index.html' + search + hash
+      window.history.replaceState(null, '', target)
+      window.location.replace(target)
+    </script>
+  </body>
+</html>
