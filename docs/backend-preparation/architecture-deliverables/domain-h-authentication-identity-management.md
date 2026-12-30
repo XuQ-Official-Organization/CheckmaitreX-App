@@ -145,9 +145,9 @@ This section is the implementation baseline for the first CMX Account authentica
 ### Fixed session policy
 - Opaque 256-bit random session secret in a Secure, HttpOnly, SameSite=Strict, Path=/ host-only cookie named `__Host-cmx_session`.
 - Store only a SHA-256 digest of the random session secret in D1; never store the raw cookie value.
-- Store Firebase refresh-token material encrypted with AES-256-GCM using a Worker secret; persist a key version for rotation. Never store plaintext refresh tokens or passwords.
+- Store the current Firebase ID token and refresh token encrypted with AES-256-GCM using a Worker secret; persist a key version and ID-token expiry for rotation/refresh. Never store plaintext tokens or passwords.
 - Idle expiry: 7 days. Absolute expiry: 30 days. Rotate the session secret at least every 24 hours and on privilege/security-sensitive transitions. Revoke the previous digest atomically.
-- Refresh Firebase credentials server-side before ID-token expiry; verify Firebase token signature, issuer, audience, subject and time claims. Use Firebase `accounts:lookup` to check `disabled`, `emailVerified` and `validSince` against token `auth_time` before accepting a session. Do not rely on signature validation alone for revocation.
+- Keep the current Firebase ID token encrypted in the session row; refresh server-side when it is within five minutes of expiry. Verify its signature, issuer, audience, subject and time claims. Use Firebase `accounts:lookup` to check `disabled`, `emailVerified` and `validSince` against token `auth_time` before accepting a session. Do not rely on signature validation alone for revocation.
 - Every protected request checks the CMX session and current account status. Do not trust stale client profile/role state. Any bounded cache of Firebase account lookup is prohibited in the initial release; measure latency/quota before considering a separately reviewed cache.
 - Update last-seen metadata at most once per five minutes per session to avoid unnecessary D1 writes.
 
