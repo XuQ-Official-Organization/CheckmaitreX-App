@@ -8,13 +8,13 @@
 
 ## 1. Scope and decisions recorded
 
-The first backend workstream is **CMX Account**. The initial authentication scope is native CMX Account sign-in and account lifecycle only.
+The first backend workstream is **CMX Account**. The initial authentication scope is CMX email/password registration and sign-in with email verification and password recovery, backed by the owner-approved provider architecture in D60.
 
 - Google, Chess.com, and Lichess authentication are future integrations, not part of the initial implementation scope.
 - The unified login interface remains one page/interface. Sign-in, account creation, email verification, and password recovery are backend-driven states within that experience; separate signup or recovery pages are not required by this baseline.
-- The application owns its permanent user identity. An authentication provider UID must not become the canonical CMX user ID.
-- No authentication/database provider has been selected or approved.
-- Cloudflare D1 remains a candidate from Domain C, not an approved production choice.
+- The application owns its permanent user identity. Firebase UID is an external provider subject and must not become the canonical CMX user ID or CMX Player ID.
+- Initial selected providers: Firebase Authentication Email/Password on standard Spark; Cloudflare Workers Free; Cloudflare D1 Free; Cloudflare Turnstile Free; Firebase Auth built-in verification/recovery email delivery (D60).
+- Provider selection is an architecture decision only. No provider account is connected, no database or migration exists, and no integration has been implemented or verified.
 
 ## 2. Core CMX Account table — owner-provided fields and confirmed additions
 
@@ -25,17 +25,17 @@ The original 11 fields supplied by the product owner are preserved. Two addition
 | `user_id` | Internal application identity | Immutable UUID; primary key |
 | `cmx_player_id` | Permanent public CMX Player ID | Unique, immutable, never reassigned |
 | `username` | CMX username | Unique under a documented case-insensitive normalization policy |
-| `cmx_password` | CMX password credential | Stores a password hash only; never plaintext |
+| `cmx_password` | Legacy logical credential field from the original owner-provided list | Not a physical CMX database column in the selected Firebase Auth design; credentials and password verification are owned by Firebase Auth |
 | `chess_title` | Chess title associated with the account | Nullable; verified/admin-controlled, not self-asserted as verified |
 | `email` | Account email address | Normalized for lookup; uniqueness policy and verification required |
-| `auth_provider_uid` | External authentication provider's user identifier | Nullable for native CMX credentials; not the canonical user identity |
+| `auth_provider_uid` | Legacy provider subject reference from the original owner-provided list | Do not duplicate in the core account row; store Firebase UID in `cmx_account_identities.provider_uid` linked to canonical `user_id` |
 | `account_status` | Backend-controlled account lifecycle state | Constrained values; never trusted from client input |
 | `created_at` | Account creation timestamp | UTC |
 | `updated_at` | Last account-record update timestamp | UTC |
 | `verified_badge` | Official CheckmaîtréX verified badge, visually similar in concept to Facebook's blue verification badge | Boolean; default false; granted/revoked only by authorized CMX administrators or a controlled verification process |
 | `country_code` | Country associated with the account | Store standardized ISO 3166-1 alpha-2 code (for example, `PH`); do not store arbitrary free-form country names |
 
-The `cmx_password` field name is retained from the owner-provided list. Its value must be a modern password hash produced by a vetted implementation; raw passwords must never be stored, logged, or returned. The hashing algorithm and parameters remain subject to runtime/provider compatibility and security review before implementation.
+The original owner-provided `cmx_password` field is preserved in the decision history, but the selected managed-auth architecture means it must not become a physical column in the CMX database. Firebase Authentication owns credential storage, password hashing, password verification and password-reset lifecycle. CMX must never receive or store raw passwords or duplicate Firebase password hashes. The original 13-field count is a historical proposed list; the final physical CMX account table must be recalculated after provider-specific identity and lifecycle fields are finalized.
 
 ## 3. Verified badge and country behavior
 
@@ -78,10 +78,10 @@ Authentication lifecycle and security records should not be packed into the core
 | `cmx_account_sessions` | Active and revoked sessions | Store only appropriately protected session secrets/identifiers; expiry, revocation, rotation and device/session metadata |
 | `cmx_password_resets` | Password recovery | High-entropy single-use token verifier, expiry, consumed timestamp; never store a reusable raw reset token |
 | `cmx_email_verifications` | Email ownership verification | High-entropy single-use token verifier, expiry, consumed timestamp |
-| `cmx_account_identities` | External sign-in identities, when added | Provider name + provider subject/UID unique pair; linked to canonical `user_id`; explicit verified linking flow |
+| `cmx_account_identities` | Primary Firebase identity mapping now; future external sign-in identities later | Provider name + provider subject/UID unique pair; Firebase UID required for initial sign-in mapping; linked to canonical `user_id`; explicit verified linking flow for later identities |
 | `cmx_auth_events` | Security/audit events | Record relevant successes, failures, recovery and administrative security actions without recording passwords or raw tokens |
 
-The initial native CMX authentication flow may not need rows in `cmx_account_identities`. The table is reserved in the architecture for safe future multi-provider linking. The legacy/core `auth_provider_uid` field remains nullable and must not be treated as a substitute for a multi-identity relationship.
+The selected Firebase-managed authentication flow requires a row in `cmx_account_identities` to map the Firebase UID to the canonical CMX `user_id`. The core account row must not duplicate that provider subject in `auth_provider_uid`. The same table can support future Google/Chess.com/Lichess linking through a verified, explicit linking flow.
 
 ## 6. Constraints, indexes and data rules
 
@@ -89,6 +89,7 @@ The final schema must enforce, at minimum:
 
 - Primary key on `user_id`.
 - Unique constraint on `cmx_player_id`.
+- Unique (`provider`, `provider_uid`) pair in `cmx_account_identities` from the initial Firebase integration onward.
 - Unique normalized username (case-insensitive behavior must be consistent across registration, login and updates).
 - Unique normalized email if the final account policy remains one account per email.
 - Unique (`provider`, `provider_uid`) pair in `cmx_account_identities` when external providers are introduced.
@@ -115,8 +116,8 @@ Temporary lockout duration and counters should be represented by a reviewed secu
 
 ## 7. Security requirements
 
-- Never store plaintext passwords.
-- Use a vetted password-hashing implementation and parameters supported by the selected runtime; do not assume a particular algorithm is available until tested.
+- Never store plaintext passwords or duplicate Firebase password hashes in CMX.
+- Firebase Authentication owns password hashing and credential verification for the initial flow; CMX does not implement a second password-hashing system unless a separately approved future migration replaces Firebase Auth.
 - Never reveal whether an email, username, or CMX Player ID exists through login, signup, or password-recovery responses.
 - Apply rate limits and abuse controls to registration, login, verification, and recovery.
 - Validate Cloudflare Turnstile tokens server-side if Turnstile is selected; a client-side checkbox alone is not proof of verification.
@@ -137,7 +138,7 @@ The following must be resolved before the schema is declared final:
 4. Exact email-verification and account-activation state transitions.
 5. Password policy, hashing implementation and runtime compatibility.
 6. Session model, cookie/storage policy, expiry, rotation and revocation.
-7. Final database provider and SQL/data-access compatibility.
+7. Final database provider and SQL/data-access compatibility — provider direction is now D1 Free, but physical schema/migrations remain pending.
 8. Exact physical data types, indexes, foreign-key actions and migration/rollback strategy.
 9. Whether `auth_provider_uid` is retained as a compatibility field after the external identity table is introduced.
 10. Final verification criteria, authorized grant/revoke roles, appeal process, and audit retention for the single official blue-check-style badge.
@@ -165,15 +166,36 @@ Then compare provider/runtime/database options against the required functionalit
 |---|---|
 | Original 11 owner-provided core fields recorded | Recorded |
 | `verified_badge` and `country_code` additions recorded | Owner-confirmed additions; proposed handling documented |
-| Core account table now contains 13 proposed fields | Recorded |
+| Original 13-field owner-proposed list | Preserved as history; physical table count must be recalculated under Firebase-managed credentials |
 | Security additions and supporting tables proposed | Proposed |
 | Exact physical schema/types finalized | Pending |
-| Database/provider selected | Not selected |
+| Initial auth/database provider architecture | Owner-approved: Firebase Auth Spark + Workers Free + D1 Free + Turnstile Free (D60) |
 | API contracts finalized | Pending |
 | Security review completed | Pending |
 | Database migrations created | Not started |
-| Authentication implementation | Not started |
+| Authentication implementation | Not started; Firebase UID mapping and CMX revocable session design must pass security review first |
 | Production changes | None |
 
 ---
 *This document records the current CMX Account planning baseline only. It is not authorization to create a database, write staging data, connect providers, modify secrets/settings, or deploy.*
+
+ 
+## 11. Owner-approved provider and credential ownership decision (D60)
+
+The initial CMX Login provider architecture is selected as follows:
+- Firebase Authentication Email/Password on standard Spark owns credential storage, password hashing, password verification, email verification and password recovery.
+- Cloudflare Workers Free owns CMX API validation, token verification, canonical account mapping and authorization.
+- Cloudflare D1 Free owns canonical CMX account/profile/permission/session metadata.
+- Cloudflare Turnstile Free provides server-verified bot/abuse protection.
+- Firebase Auth built-in account-management emails deliver verification and password-reset messages.
+
+### Physical schema consequences
+
+1. The historical cmx_password field must not be created as a physical column in the CMX account table. CMX does not store a password hash when Firebase owns credentials.
+2. The historical auth_provider_uid core field must not be duplicated in the account row. Store Firebase UID in cmx_account_identities as a provider subject mapped to canonical CMX user_id.
+3. cmx_account_identities is required from the initial Firebase integration, not merely reserved for future social providers. Enforce uniqueness on provider plus provider UID.
+4. CMX user_id remains an immutable application-owned UUID. Firebase UID is not the CMX Player ID.
+5. The original owner-provided 13-field list remains preserved as history, but it is not the final physical table specification. Recalculate the physical field count and types after session, audit, authorization and account lifecycle design is reviewed.
+6. CMX owns revocable application sessions. The exact session exchange/refresh model and a Workers-compatible Firebase revocation/password-reset propagation mechanism must pass security review before implementation.
+
+No D1 database, migration, API, Firebase project, Turnstile widget, secret or production setting has been created or changed.
