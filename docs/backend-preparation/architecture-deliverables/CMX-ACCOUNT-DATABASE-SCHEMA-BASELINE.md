@@ -292,7 +292,7 @@ The initial release does not create separate `cmx_password_resets` or `cmx_email
 | Final core account table | 10 physical columns |
 | Credential storage | Firebase only; no CMX password column |
 | Firebase UID | `cmx_account_identities.provider_uid` only |
-| Session and audit tables | Required from initial implementation |
+| Session, idempotency/operations and audit tables | Required from initial implementation |
 | Password-reset/email-verification token tables | Not required; Firebase owns action codes |
 | Physical migration | Not created; requires later owner approval for staging writes |
 
