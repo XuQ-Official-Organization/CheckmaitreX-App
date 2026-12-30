@@ -4,7 +4,7 @@
 **Branch:** `docs/backend-provider-preparation`  
 **Deliverable:** Domain H of 25 (architecture domains A–Y)  
 **Status:** Owner-approved initial provider architecture direction — documentation only; integration and security verification pending  
-**Provider research source:** `docs/backend-preparation/PROVIDER-REGISTRY.md` (D01–D59) — reused by reference, not duplicated
+**Provider research source:** `docs/backend-preparation/PROVIDER-REGISTRY.md` (D01–D60) — reused by reference, not duplicated
 
 ## 1. Domain purpose and scope
 
@@ -20,14 +20,14 @@ This domain is preparation only. Production has no authentication, authorization
 
 ## 3. Proposed authentication direction
 
-Candidates (from provider registry §4.1, D37, A3):
+The initial provider architecture is finalized by owner approval in D60:
+- Firebase Authentication Email/Password on standard Spark for credential lifecycle.
+- Cloudflare Workers Free for CMX API, token verification and authorization enforcement.
+- Cloudflare D1 Free for canonical CMX account data.
+- Cloudflare Turnstile Free for server-verified bot/abuse protection.
+- Firebase Auth built-in email delivery for verification and password reset.
 
-- **Firebase Authentication** — candidate for social sign-in; Spark plan is no-cost and does not require payment information for no-cost Firebase products; most Auth methods and Firebase Cloud Messaging are no-cost; phone authentication and certain other services have different billing treatment
-- **Supabase Auth** — alternative identity candidate (registry §2)
-- **Auth0 Free** — up to 25,000 monthly active users; no card required to sign up; custom domain requires card verification; some enterprise/production features require paid plans (strong secondary candidate)
-- **Clerk Hobby** — candidate in the identity comparison (registry §846)
-
-Decision approach: compare Auth0 Free, Clerk Hobby, Firebase Auth and Appwrite against actual required login methods, custom domain needs, MFA, account export, and no-card constraints. Select one identity provider only after feature-by-feature verification. Do not assume every Firebase product is free.
+Supabase Auth/PostgreSQL is a migration alternative only, not a live fallback. Auth0, Clerk and Appwrite are not selected. Google, Chess.com and Lichess sign-in are excluded from initial scope. Account-level verification and security testing remain mandatory before implementation.
 
 ## 4. Authentication design (documentation only)
 
@@ -70,7 +70,7 @@ No provider research is duplicated here; provider names, allowances, and sources
 
 Before authentication is enabled in production:
 
-- One identity provider selected after feature-by-feature verification (login methods, custom domain, MFA, account export, no-card)
+- Owner-approved provider direction recorded in D60; verify account eligibility, Spark/Free plan status, no-card setup and exact enabled methods before connection
 - Account created and verified on the permanent Free plan (no card where possible)
 - MAU and sign-in quotas confirmed at account level
 - Account export tested
