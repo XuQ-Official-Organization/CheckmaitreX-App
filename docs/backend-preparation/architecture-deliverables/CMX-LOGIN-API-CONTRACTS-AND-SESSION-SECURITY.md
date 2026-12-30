@@ -137,7 +137,8 @@ The final account/session schema is defined in [CMX Account Database Schema Base
 
 - `cmx_accounts`: 10 physical columns — `user_id`, `cmx_player_id`, `username`, `chess_title`, `email`, `account_status`, `created_at`, `updated_at`, `verified_badge`, `country_code`.
 - `cmx_account_identities`: provider-to-CMX mapping; Firebase UID is stored only here.
-- `cmx_account_sessions`: token digest, encrypted Firebase refresh token, key version, CSRF digest, timestamps and revocation metadata.
+- `cmx_account_sessions`: token digest, encrypted Firebase ID token and refresh token, ID-token expiry, key version, CSRF digest, timestamps and revocation metadata.
+- `cmx_auth_operations`: hashed idempotency keys, request fingerprints, operation status and compensation/reconciliation state.
 - `cmx_auth_events`: redacted security/audit events.
 
 Do not create `cmx_password`, `auth_provider_uid` in the core account row, `cmx_password_resets` or `cmx_email_verifications` tables for the initial Firebase-managed flow.
@@ -146,7 +147,8 @@ Do not create `cmx_password`, `auth_provider_uid` in the core account row, `cmx_
 
 - Generate 32 bytes from a cryptographically secure random source; encode as URL-safe base64 without padding.
 - Persist SHA-256 digest of the cookie secret only. Compare digests in constant time where application comparison occurs.
-- Encrypt Firebase refresh token using AES-256-GCM with a unique 96-bit nonce per encryption and authenticated additional data binding the session ID and key version. Store ciphertext, nonce and key version; never reuse nonce with a key.
+- Encrypt both Firebase ID token and refresh token using AES-256-GCM with a unique 96-bit nonce per encryption and authenticated additional data binding the session ID and key version. Store ciphertext, nonce, expiry and key version; never reuse a nonce with a key.
+- Keep the ID token encrypted at rest and refresh it server-side when fewer than five minutes remain before expiry; do not call the refresh endpoint on every request.
 - Store encryption keys only as Worker secrets; rotate with key version and re-encrypt live session rows through a controlled migration.
 - Cookie: `__Host-cmx_session; Secure; HttpOnly; SameSite=Strict; Path=/`; no Domain attribute. Separate CSRF cookie is Secure, SameSite=Strict, Path=/, readable by the client; store only its digest and require matching `X-CMX-CSRF` header.
 - Idle expiry 7 days; absolute expiry 30 days; rotate at least every 24 hours and on privilege-sensitive changes. Logout current session; logout-all revokes all CMX sessions.
