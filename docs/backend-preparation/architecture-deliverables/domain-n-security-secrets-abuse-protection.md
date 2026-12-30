@@ -108,3 +108,22 @@ Official sources:
 - https://developers.cloudflare.com/turnstile/plans/
 - https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
 - https://firebase.google.com/docs/auth/manage-sessions
+
+
+## 11. Fixed CMX Login security baseline (D61 — owner-approved)
+
+The canonical threat controls and endpoint contracts are in [CMX Login API Contracts and Session Security](CMX-LOGIN-API-CONTRACTS-AND-SESSION-SECURITY.md). The following controls are mandatory acceptance criteria, not optional hardening.
+
+- Run Turnstile Siteverify from the Worker for registration, login, verification resend and password-reset request. Validate success, expected hostname, expected action and token age; reject missing, invalid, replayed or mismatched tokens. Treat Turnstile as abuse mitigation, never identity or authorization.
+- Validate Firebase ID-token signature and claims against Google's published signing keys; validate issuer, project audience, subject, expiry and issued-at/auth-time claims. Refresh through Firebase's secure token endpoint when required.
+- Use Firebase `accounts:lookup` to verify the current account's `disabled`, `emailVerified` and `validSince` values. Reject disabled users and tokens whose `auth_time` predates `validSince`. Re-check on each protected request in the initial release; no revocation cache until separately tested and approved.
+- CMX sessions are opaque, random, revocable and application-owned. Store only a digest of the session cookie and encrypt Firebase refresh-token material with AES-256-GCM. Secrets remain Worker-side; include a key identifier/version and a documented rotation procedure.
+- Cookie-authenticated unsafe requests require exact Origin allowlisting and a CSRF token/header check. Cookie attributes are Secure, HttpOnly, SameSite=Strict, Path=/ and host-only. The `__Host-` prefix is mandatory.
+- Use same-origin routing from the app host to the Worker. Cross-site cookie reliance is prohibited. A missing same-origin route is a release blocker.
+- Rate-limit register, login, verification resend and password-reset request independently by a combination of IP and normalized identifier; use escalating cooldowns and generic public responses. Never lock an account permanently solely because of unauthenticated requests.
+- Password-reset completion revokes all CMX sessions. External Firebase password/credential changes are detected by the account lookup/revocation boundary and must invalidate affected CMX sessions.
+- Never log passwords, Firebase ID/refresh tokens, CMX session secrets, Turnstile tokens/secrets, email action codes, raw request bodies containing credentials, or encryption keys. Redact provider error payloads before telemetry.
+- D1 writes must be parameterized. Enforce unique constraints and foreign keys. Use idempotency keys for registration and recovery operations; handle Firebase/D1 partial failure with compensating Firebase deletion and reconciliation logging.
+- Security tests must cover CSRF, Origin spoofing, cookie theft/replay, session fixation, refresh rotation races, revoked/disabled users, stale email verification, Turnstile replay, enumeration, brute force, duplicate registration races, orphan Firebase identities, secret leakage and D1 quota failure.
+
+**Release blocker:** Do not enable real user registration/login until same-origin cookie routing, Firebase revocation checks, Turnstile server verification, session revocation, rate limits and the above security tests pass in an isolated non-production environment.
