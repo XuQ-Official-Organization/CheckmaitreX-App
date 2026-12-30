@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import ts from 'typescript'
+import * as ts from 'typescript'
 
 const files = [
   ['Chess Philosophy', 'frontend/home/frontend/data/daily-quotes/chessPhilosophy.ts', 'chessPhilosophyQuotes'],
@@ -27,7 +27,7 @@ function propertyValue(object, name) {
 let failed = false
 let total = 0
 for (const [category, path, exportName] of files) {
-  const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.Latest, true)
+  const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.ES2022, true)
   let entries
   for (const statement of source.statements) {
     if (!ts.isVariableStatement(statement)) continue

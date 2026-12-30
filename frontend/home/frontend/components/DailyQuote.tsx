@@ -333,7 +333,7 @@ function DailyQuote() {
   if (!dailyQuote) return null
 
   return (
-    <section className="cx-section cx-daily-quote" role="group" aria-roledescription="slide" aria-label="Slide 1 of 5: Daily Chess Quote">
+    <section className="cx-section cx-daily-quote" aria-label="Slide 1 of 5: Daily Chess Quote">
       <div className="cx-daily-quote-card">
 
         <div className="cx-daily-quote-heading">
@@ -376,7 +376,7 @@ function DailyQuote() {
             href={dailyQuote.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Read the original source for the quote by ${dailyQuote.author}`}
+            aria-label={`View source — original quote source by ${dailyQuote.author}`}
           >
             View source
             <ExternalLink size={12} />

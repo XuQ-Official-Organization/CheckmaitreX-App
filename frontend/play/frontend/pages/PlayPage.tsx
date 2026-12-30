@@ -21,6 +21,7 @@ import {
   List,
   SlidersHorizontal,
   Check,
+  FlaskConical,
 } from 'lucide-react'
 
 import type { LucideIcon } from 'lucide-react'
@@ -137,13 +138,13 @@ const variants: {
   },
 ]
 
-const gameModes = ['Casual', 'Unrated', 'Rated', 'CCC-Rated']
+const gameModes = ['Casual', 'Unrated', 'Rated']
 
 function PlayPage() {
   const navigate = useNavigate()
 
   const goBack = () => {
-    navigate('/')
+    navigate('/home')
   }
 
   const [activePanel, setActivePanel] = useState<PanelType>(null)
@@ -178,6 +179,7 @@ function PlayPage() {
   )
 
   const [showMoreTimeControls, setShowMoreTimeControls] = useState(false)
+  const [showExploreMore, setShowExploreMore] = useState(false)
 
   useEffect(() => {
     try {
@@ -234,6 +236,12 @@ function PlayPage() {
       description: 'Join chess competitions',
       icon: Trophy,
       path: '/play/tournaments',
+    },
+    {
+      title: 'Chess Lab',
+      description: 'Experimental chess modes',
+      icon: FlaskConical,
+      path: '/chess-lab',
     },
   ]
 
@@ -344,6 +352,15 @@ function PlayPage() {
               <ChevronDown size={17} />
             </button>
           </div>
+
+          {activePanel && (
+            <button
+              type="button"
+              className="cx-play-popup-backdrop"
+              aria-label="Close selection panel"
+              onClick={() => setActivePanel(null)}
+            />
+          )}
 
           {activePanel === 'time' && (
             <section className="cx-play-selection-panel">
@@ -584,26 +601,88 @@ function PlayPage() {
             const Icon = item.icon
 
             return (
-              <button
-                type="button"
-                key={item.path}
-                className="cx-play-option"
-                onClick={() => navigate(item.path)}
-              >
-                <span className="cx-play-option-icon">
-                  <Icon size={23} strokeWidth={1.8} />
-                </span>
+              <>
+                <button
+                  type="button"
+                  key={`dest-${item.path}`}
+                  className="cx-play-option"
+                  onClick={() => navigate(item.path)}
+                >
+                  <span className="cx-play-option-icon">
+                    <Icon size={23} strokeWidth={1.8} />
+                  </span>
 
-                <span className="cx-play-option-text">
-                  <strong>{item.title}</strong>
-                  <span>{item.description}</span>
-                </span>
+                  <span className="cx-play-option-text">
+                    <strong>{item.title}</strong>
+                    <span>{item.description}</span>
+                  </span>
 
-                <ChevronRight
-                  className="cx-play-option-arrow"
-                  size={19}
-                />
-              </button>
+                  <ChevronRight
+                    className="cx-play-option-arrow"
+                    size={19}
+                  />
+                </button>
+
+                {item.title === 'Chess Lab' && (
+                  <>
+                    <button
+                      type="button"
+                      key="explore-more"
+                      className="cx-play-option cx-play-explore-more"
+                      onClick={() => setShowExploreMore((value) => !value)}
+                    >
+                      <span className="cx-play-option-icon">
+                        <ChevronDown size={21} />
+                      </span>
+
+                      <span className="cx-play-option-text">
+                        <strong>Explore More</strong>
+                      </span>
+
+                      <ChevronDown
+                        className={`cx-play-explore-arrow ${showExploreMore ? 'rotated' : ''}`}
+                        size={19}
+                      />
+                    </button>
+
+                    {showExploreMore && [
+                      { title: 'Game Lobby', path: '/play-features?feature=lobby', icon: Bot },
+                      { title: 'Spectator Mode', path: '/play-features?feature=spectator', icon: Users },
+                      { title: 'Challenge Center', path: '/play-features?feature=challenge', icon: GraduationCap },
+                      { title: 'Playing Goals', path: '/play-features?feature=goals', icon: Trophy },
+                      { title: 'Fair Play', path: '/play-features?feature=fairplay', icon: ShieldCheck },
+                      { title: 'Practice Arena', path: '/play-features?feature=practice-arena', icon: FlaskConical },
+                      { title: 'Private Game Rooms', path: '/play-features?feature=private-rooms', icon: Package },
+                      { title: 'Team Matches', path: '/play-features?feature=team-matches', icon: Mountain },
+                      { title: 'Play Challenges', path: '/play-features?feature=play-challenges', icon: Flame },
+                    ].map((item) => {
+                      const Icon = item.icon
+
+                      return (
+                        <button
+                          type="button"
+                          key={`explore-${item.path}`}
+                          className="cx-play-option cx-play-explore-sub"
+                          onClick={() => navigate(item.path)}
+                        >
+                          <span className="cx-play-option-icon">
+                            <Icon size={23} strokeWidth={1.8} />
+                          </span>
+
+                          <span className="cx-play-option-text">
+                            <strong>{item.title}</strong>
+                          </span>
+
+                          <ChevronRight
+                            className="cx-play-option-arrow"
+                            size={19}
+                          />
+                        </button>
+                      )
+                    })}
+                  </>
+                )}
+              </>
             )
           })}
         </section>

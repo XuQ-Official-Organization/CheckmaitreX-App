@@ -119,7 +119,7 @@
   inset: 12px;
   border-radius: 50%;
   background: var(--badge-glow);
-  filter: blur(25px);
+  filter: blur(1px);
   animation: cx-streak-aura-pulse 3s ease-in-out infinite;
 }
 
@@ -207,30 +207,6 @@
   left: 7px;
   width: 11px;
   animation-delay: 1.5s;
-}
-
-.cx-streak-count {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
-
-.cx-streak-count strong {
-  color: var(--badge-color, var(--cx-gold));
-  font-size: 43px;
-  font-weight: 900;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.cx-streak-count span {
-  margin-top: 3px;
-  color: var(--cx-text);
-  font-size: 14px;
-  font-weight: 850;
-  letter-spacing: 3px;
-  text-transform: uppercase;
 }
 
 .cx-streak-rank {

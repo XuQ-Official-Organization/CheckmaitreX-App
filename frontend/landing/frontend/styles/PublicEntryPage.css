@@ -1,0 +1,244 @@
+/* =====================================================
+   CHECKMAÎTRÉX — PUBLIC LANDING PAGE (frontend-only)
+   Cinematic intro + Landing sections.
+   Dark-only Liquid Glass. Scoped .cxp-* tokens are
+   deliberately independent of [data-theme] so this public
+   surface stays dark even if a legacy stored theme value
+   exists. Gold: deep edges #A67C1E / #B38724, bright text
+   gold from --cxp-gold (#b38724) for readable contrast.
+   ===================================================== */
+
+.cxp-intro,
+.cxp-landing,
+.cxp-auth,
+.cxp-public {
+  --cxp-bg: #101214;
+  --cxp-bg-deep: #05070a;
+  --cxp-ink: #f3f1eb;
+  --cxp-muted: #a7a39a;
+  --cxp-muted-soft: #7f7d78;
+  --cxp-gold: #b38724;
+  --cxp-gold-deep: #a67c1e;
+  --cxp-gold-light: #f0d48a;
+  --cxp-gold-pale: #f9edd0;
+  --cxp-line: rgba(179, 135, 36, .26);
+  --cxp-line-soft: rgba(243, 241, 235, .08);
+  --cxp-glass: rgba(18, 21, 24, .62);
+  --cxp-glass-strong: rgba(13, 16, 19, .86);
+  --cxp-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Noto Serif", Georgia, serif;
+  --cxp-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --cxp-ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: dark;
+  font-family: var(--cxp-sans);
+  color: var(--cxp-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cxp-intro *,
+.cxp-landing *,
+.cxp-auth *,
+.cxp-public *,
+.cxp-intro *:before,
+.cxp-landing *:before,
+.cxp-intro *:after,
+.cxp-landing *:after {
+  box-sizing: border-box;
+}
+
+.cxp-intro button,
+.cxp-landing button,
+.cxp-auth button {
+  font-family: inherit;
+  color: inherit;
+}
+
+.cxp-intro :focus-visible,
+.cxp-landing :focus-visible,
+.cxp-auth :focus-visible {
+  outline: 2px solid var(--cxp-gold-light);
+  outline-offset: 3px;
+}
+
+.cxp-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.cxp-glass {
+  border: 1px solid var(--cxp-line);
+  background: linear-gradient(158deg, #222529b8, #0b0e11b8);
+  box-shadow: 0 26px 70px #0000007a, inset 0 1px #ffffff12, inset 0 -1px #b387241f;
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.cxp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 24px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .3s var(--cxp-ease), background-color .3s var(--cxp-ease), color .3s var(--cxp-ease), box-shadow .3s var(--cxp-ease), transform .85s var(--cxp-ease);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cxp-btn svg {
+  flex-shrink: 0;
+}
+
+.cxp-btn--gold {
+  color: #17120a;
+  background: linear-gradient(130deg, #f6e3b0, #dcb75c 36%, #b38724 70%, #8d6718);
+  box-shadow: 0 10px 30px #b3872447, inset 0 1px #ffffff75;
+}
+
+.cxp-btn--gold:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.55) 48%, transparent 68%);
+  transform: translate(-130%);
+  transition: transform .85s var(--cxp-ease);
+  pointer-events: none;
+}
+
+.cxp-btn--gold:hover:after,
+.cxp-btn--gold:focus-visible:after {
+  transform: translate(130%);
+}
+
+.cxp-btn--gold:hover {
+  box-shadow: 0 14px 38px #b3872466, inset 0 1px #ffffff8c;
+}
+
+.cxp-btn--ghost {
+  color: var(--cxp-gold-pale);
+  border-color: #b3872470;
+  background: #1215180c;
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(12px) saturate(130%);
+}
+
+.cxp-btn--ghost:hover {
+  border-color: #f0d48aac;
+  background: #b387241f;
+}
+
+.cxp-btn--sm {
+  min-height: 40px;
+  padding: 0 17px;
+  font-size: 10.5px;
+  letter-spacing: .1em;
+}
+
+.cxp-btn:focus-visible {
+  outline: 2px solid var(--cxp-gold-light);
+  outline-offset: 3px;
+}
+
+.cxp-btn:active {
+  transform: scale(.97);
+}
+
+.cxp-btn--ghost.cxp-btn--sm {
+  min-height: 36px;
+}
+
+.cxp-pieces {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.cxp-pieces .cxp-piece {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(24px, 5.5vw, 36px);
+  user-select: none;
+}
+
+@keyframes cxp-skelt {
+  0%, 100% { opacity: .5; }
+  50% { opacity: 1; }
+}
+
+@keyframes cxp-logo-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes cxp-loader-content-enter {
+  from { opacity: 0; transform: translateY(16px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cxp-logo-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes cxp-skelt {
+  0%, 100% { opacity: .5; }
+  50% { opacity: 1; }
+}
+
+@keyframes cxp-progress {
+  0% { width: 35%; }
+  100% { width: 39%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cxp-intro,
+  .cxp-landing,
+  .cxp-auth {
+    scroll-behavior: auto;
+  }
+  .cxp-btn,
+  .cxp-btn:after {
+    transition-duration: .01ms;
+  }
+}
+
+@keyframes cxp-auth-enter {
+  0% { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cxp-auth-progress {
+  0% { width: 35%; }
+  100% { width: 39%; }
+}
+
+@keyframes cxp-skelt {
+  0%, 100% { opacity: .5; }
+  50% { opacity: 1; }
+}

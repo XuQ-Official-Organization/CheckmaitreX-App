@@ -1,406 +1,248 @@
-
-import {
-  Navigate,
-  Route,
-  Routes,
-} from 'react-router-dom'
-
+import { lazy, Suspense } from 'react'
+import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout'
-// SHARED: ASSISTANT
-import MaitronXPage from '../../shared/features/assistant/frontend/pages/MaitronXPage'
-// HOME
-import HomePage from '../../home/frontend/pages/HomePage'
 
-// PLAY
-import PlayPage from '../../play/frontend/pages/PlayPage'
-import PlayDestinationPage from '../../play/frontend/pages/PlayDestinationPage'
-import PlayComputerPage from '../../play/frontend/pages/PlayComputerPage'
-import PlayFriendPage from '../../play/frontend/pages/PlayFriendPage'
-import SendChallengeLinkPage from '../../play/frontend/pages/SendChallengeLinkPage'
-import PlayCoachPage from '../../play/frontend/pages/PlayCoachPage'
-import PlayTournamentsPage from '../../play/frontend/pages/PlayTournamentsPage'
-import TournamentDetailsPage from '../../play/frontend/pages/TournamentDetailsPage'
+function NotFoundPage() {
+  return (
+    <main
+      className="glass-panel"
+      style={{
+        minHeight: '60vh',
+        display: 'grid',
+        placeItems: 'center',
+        padding: 24,
+        margin: 16,
+        textAlign: 'center',
+      }}
+    >
+      <div>
+        <p className="glass-badge" data-tone="gold">404</p>
+        <h1 style={{ margin: '14px 0 8px' }}>This square is off the board</h1>
+        <p style={{ color: 'var(--color-text-secondary)', margin: '0 0 20px' }}>
+          The page you asked for does not exist in CheckmaîtréX.
+        </p>
+        <Link to="/home" className="glass-button glass-button-primary">
+          Back to Home
+        </Link>
+      </div>
+    </main>
+  )
+}
 
-// PUZZLES
-import PuzzlesPage from '../../puzzles/frontend/pages/PuzzlesPage'
-import PuzzleDestinationPage from '../../puzzles/frontend/pages/PuzzleDestinationPage'
-import PlayPuzzlesPage from '../../puzzles/frontend/pages/PlayPuzzlesPage'
-import PuzzleLevelPage from '../../puzzles/frontend/pages/PuzzleLevelPage'
-import PuzzleThemesPage from '../../puzzles/frontend/pages/PuzzleThemesPage'
-import PuzzleThemeCategoryPage from '../../puzzles/frontend/pages/PuzzleThemeCategoryPage'
-import PuzzleThemeDetailPage from '../../puzzles/frontend/pages/PuzzleThemeDetailPage'
-import PuzzleThemeSetPage from '../../puzzles/frontend/pages/PuzzleThemeSetPage'
-import PuzzleXStreakPage from '../../puzzles/frontend/pages/PuzzleXStreakPage'
-import PuzzleStormPage from '../../puzzles/frontend/pages/PuzzleStormPage'
-import PuzzleRushPage from '../../puzzles/frontend/pages/PuzzleRushPage'
-import PuzzleBattlePage from '../../puzzles/frontend/pages/PuzzleBattlePage'
-import PuzzleTurboPage from '../../puzzles/frontend/pages/PuzzleTurboPage'
-import PuzzleDashboardPage from '../../puzzles/frontend/pages/PuzzleDashboardPage'
-import PuzzleHistoryPage from '../../puzzles/frontend/pages/PuzzleHistoryPage'
+// Public Landing Page (frontend-only)
+const LandingPage = lazy(() => import('../../landing/frontend/pages/LandingPage'))
+const PublicAuthPage = lazy(() => import('../../landing/frontend/pages/PublicAuthPage'))
 
-// LEARN
-import LearnPage from '../../learn/frontend/pages/LearnPage'
+// App shell and routes
+const MaitronXPage = lazy(() => import('../../shared/features/assistant/frontend/pages/MaitronXPage'))
+const HomePage = lazy(() => import('../../home/frontend/pages/HomePage'))
+const GlobalChatPage = lazy(() => import('../../home/frontend/pages/GlobalChatPage'))
 
-// WATCH
-import WatchPage from '../../watch/frontend/pages/WatchPage'
+const PlayPage = lazy(() => import('../../play/frontend/pages/PlayPage'))
+const PlayDestinationPage = lazy(() => import('../../play/frontend/pages/PlayDestinationPage'))
+const PlayComputerPage = lazy(() => import('../../play/frontend/pages/PlayComputerPage'))
+const PlayFriendPage = lazy(() => import('../../play/frontend/pages/PlayFriendPage'))
+const SendChallengeLinkPage = lazy(() => import('../../play/frontend/pages/SendChallengeLinkPage'))
+const PlayCoachPage = lazy(() => import('../../play/frontend/pages/PlayCoachPage'))
+const PlayTournamentsPage = lazy(() => import('../../play/frontend/pages/PlayTournamentsPage'))
+const ChessLabPage = lazy(() => import('../../play/frontend/pages/ChessLabPage'))
+const TournamentDetailsPage = lazy(() => import('../../play/frontend/pages/TournamentDetailsPage'))
+const LocalGamePage = lazy(() => import('../../play/frontend/pages/LocalGamePage'))
+const ComputerGamePage = lazy(() => import('../../play/frontend/pages/ComputerGamePage'))
+const AnalysisPage = lazy(() => import('../../play/frontend/pages/AnalysisPage'))
+const OpeningsPage = lazy(() => import('../../play/frontend/pages/OpeningsPage'))
+const GameHistoryPage = lazy(() => import('../../play/frontend/pages/GameHistoryPage'))
+const LeaderboardPage = lazy(() => import('../../play/frontend/pages/LeaderboardPage'))
+const OtherPlayerProfilePage = lazy(() => import('../../shared/features/profile/frontend/pages/OtherPlayerProfilePage'))
+const DailyChessDiscoveryPage = lazy(() => import('../../home/frontend/pages/DailyChessDiscoveryPage'))
+const PlayFeaturesPage = lazy(() => import('../../play/frontend/pages/PlayFeaturesPage'))
+const TournamentsPage = lazy(() => import('../../play/frontend/pages/TournamentsPage'))
+const ChessCalendarPage = lazy(() => import('../../play/frontend/pages/ChessCalendarPage'))
+const LiveRankingsPage = lazy(() => import('../../play/frontend/pages/LiveRankingsPage'))
+const LiquidGlassLabPage = lazy(() => import('../../play/frontend/pages/LiquidGlassLabPage'))
 
-// MORE
-import MorePage from '../../more/frontend/pages/MorePage'
-// SETTINGS
-import SettingsPage from '../../more/frontend/pages/SettingsPage'
-import AccountSettingsPage from '../../more/frontend/pages/AccountSettingsPage'
-import LegalCenterPage from '../../more/frontend/pages/LegalCenterPage'
-// SHARED: PROFILE
-import ProfilePage, {
-  ProfileRatingsPage,
-  ProfileGamesPage,
-  ProfileFriendsPage,
-  ProfileAchievementsPage,
-} from '../../shared/features/profile/frontend/pages/ProfilePage'
+const PuzzlesPage = lazy(() => import('../../puzzles/frontend/pages/PuzzlesPage'))
+const PuzzleDestinationPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleDestinationPage'))
+const PlayPuzzlesPage = lazy(() => import('../../puzzles/frontend/pages/PlayPuzzlesPage'))
+const DailyPuzzlePage = lazy(() => import('../../puzzles/frontend/pages/DailyPuzzlePage'))
+const PuzzleLevelPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleLevelPage'))
+const PuzzleThemesPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemesPage'))
+const PuzzleThemeCategoryPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeCategoryPage'))
+const PuzzleThemeDetailPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeDetailPage'))
+const PuzzleThemeSetPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleThemeSetPage'))
+const PuzzleXStreakPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleXStreakPage'))
+const PuzzleStormPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleStormPage'))
+const PuzzleRushPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleRushPage'))
+const PuzzleBattlePage = lazy(() => import('../../puzzles/frontend/pages/PuzzleBattlePage'))
+const PuzzleTurboPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleTurboPage'))
+const PuzzleDashboardPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleDashboardPage'))
+const PuzzleHistoryPage = lazy(() => import('../../puzzles/frontend/pages/PuzzleHistoryPage'))
+const PuzzleSolvePage = lazy(() => import('../../puzzles/frontend/pages/PuzzleSolvePage'))
 
-import EditProfilePage from '../../shared/features/profile/frontend/pages/EditProfilePage'
-import TitleApplicationPage from '../../shared/features/profile/frontend/pages/TitleApplicationPage'
+const LearnPage = lazy(() => import('../../learn/frontend/pages/LearnPage'))
+const WatchPage = lazy(() => import('../../watch/frontend/pages/WatchPage'))
 
-import {
-  FlairSelectionPage,
-  CountrySelectionPage,
-} from '../../shared/features/profile/frontend/pages/ProfileSelectionPages'
+const MorePage = lazy(() => import('../../more/frontend/pages/MorePage'))
+const SettingsPage = lazy(() => import('../../more/frontend/pages/SettingsPage'))
+const AccountSettingsPage = lazy(() => import('../../more/frontend/pages/AccountSettingsPage'))
+const LegalCenterPage = lazy(() => import('../../more/frontend/pages/LegalCenterPage'))
+const MessagesPage = lazy(() => import('../../more/frontend/pages/MessagesPage'))
+const ForumsPage = lazy(() => import('../../more/frontend/pages/ForumsPage'))
+const ClubsPage = lazy(() => import('../../more/frontend/pages/ClubsPage'))
+const ArticlesPage = lazy(() => import('../../more/frontend/pages/ArticlesPage'))
+const NewsPage = lazy(() => import('../../more/frontend/pages/NewsPage'))
+const HelpCenterPage = lazy(() => import('../../more/frontend/pages/HelpCenterPage'))
+const SupportPage = lazy(() => import('../../more/frontend/pages/SupportPage'))
+const ExplorerPage = lazy(() => import('../../more/frontend/pages/ExplorerPage'))
+const PracticePage = lazy(() => import('../../more/frontend/pages/PracticePage'))
+const InsightsPage = lazy(() => import('../../more/frontend/pages/InsightsPage'))
+const VisionPage = lazy(() => import('../../more/frontend/pages/VisionPage'))
+const SoloChessPage = lazy(() => import('../../more/frontend/pages/SoloChessPage'))
+const EventsPage = lazy(() => import('../../more/frontend/pages/EventsPage'))
 
-import ProfileAvatarSelectionPage from '../../shared/features/profile/frontend/pages/ProfileAvatarSelectionPage'
-import ProfileCoverSelectionPage from '../../shared/features/profile/frontend/pages/ProfileCoverSelectionPage'
+const ProfileModule = () => import('../../shared/features/profile/frontend/pages/ProfilePage')
+const ProfilePage = lazy(() => ProfileModule().then((module) => ({ default: module.default })))
+const ProfileRatingsPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileRatingsPage })))
+const ProfileGamesPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileGamesPage })))
+const ProfileFriendsPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileFriendsPage })))
+const ProfileAchievementsPage = lazy(() => ProfileModule().then((module) => ({ default: module.ProfileAchievementsPage })))
+const EditProfilePage = lazy(() => import('../../shared/features/profile/frontend/pages/EditProfilePage'))
+const TitleApplicationPage = lazy(() => import('../../shared/features/profile/frontend/pages/TitleApplicationPage'))
+const ProfileSelectionModule = () => import('../../shared/features/profile/frontend/pages/ProfileSelectionPages')
+const FlairSelectionPage = lazy(() => ProfileSelectionModule().then((module) => ({ default: module.FlairSelectionPage })))
+const CountrySelectionPage = lazy(() => ProfileSelectionModule().then((module) => ({ default: module.CountrySelectionPage })))
+const ProfileAvatarSelectionPage = lazy(() => import('../../shared/features/profile/frontend/pages/ProfileAvatarSelectionPage'))
+const ProfileCoverSelectionPage = lazy(() => import('../../shared/features/profile/frontend/pages/ProfileCoverSelectionPage'))
 
-// SHARED: NOTIFICATIONS
-import NotificationsPage from '../../shared/features/notifications/frontend/pages/NotificationsPage'
-
-// SHARED: STREAK
-import StreakPage from '../../shared/features/streak/frontend/pages/StreakPage'
-
-// SHARED: SEARCH
-import SearchPage from '../../shared/features/search/frontend/pages/SearchPage'
+const NotificationsPage = lazy(() => import('../../shared/features/notifications/frontend/pages/NotificationsPage'))
+const StreakPage = lazy(() => import('../../shared/features/streak/frontend/pages/StreakPage'))
+const StreakFlameLabPage = lazy(() => import('../../shared/features/streak/frontend/pages/StreakFlameLabPage'))
+const SearchPage = lazy(() => import('../../shared/features/search/frontend/pages/SearchPage'))
 
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<AppLayout />}>
+      {/* PUBLIC LANDING ROUTES (outside AppLayout) */}
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/sign-in" element={<PublicAuthPage />} />
+      <Route path="/register" element={<PublicAuthPage />} />
+      <Route path="/auth" element={<PublicAuthPage />} />
 
+      {/* MAIN APP (inside AppLayout) */}
+      <Route path="/home" element={<AppLayout />}>
         {/* SHARED FEATURES */}
-
-        <Route
-          path="notifications"
-          element={<NotificationsPage />}
-        />
-
-        <Route
-          path="profile/select-flair"
-          element={<FlairSelectionPage />}
-        />
-
-        <Route
-          path="profile/select-country"
-          element={<CountrySelectionPage />}
-        />
-
-        <Route
-          path="profile/select-avatar"
-          element={<ProfileAvatarSelectionPage />}
-        />
-
-        <Route
-          path="profile/select-cover"
-          element={<ProfileCoverSelectionPage />}
-        />
-
-        <Route
-          path="profile/edit"
-          element={<EditProfilePage />}
-        />
-
-        <Route
-          path="profile/title-application"
-          element={<TitleApplicationPage />}
-        />
-
-        <Route
-          path="profile/ratings"
-          element={<ProfileRatingsPage />}
-        />
-
-        <Route
-          path="profile/games"
-          element={<ProfileGamesPage />}
-        />
-
-        <Route
-          path="profile/friends"
-          element={<ProfileFriendsPage />}
-        />
-
-        <Route
-          path="profile/achievements"
-          element={<ProfileAchievementsPage />}
-        />
-
-        <Route
-          path="profile"
-          element={<ProfilePage />}
-        />
-
-        <Route
-          path="streak"
-          element={<StreakPage />}
-        />
-
-        <Route
-          path="search"
-          element={<SearchPage />}
-        />
+        <Route index element={<HomePage />} />
+        <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="profile/select-flair" element={<FlairSelectionPage />} />
+        <Route path="profile/select-country" element={<CountrySelectionPage />} />
+        <Route path="profile/select-avatar" element={<ProfileAvatarSelectionPage />} />
+        <Route path="profile/select-cover" element={<ProfileCoverSelectionPage />} />
+        <Route path="profile/edit" element={<EditProfilePage />} />
+        <Route path="profile/title-application" element={<TitleApplicationPage />} />
+        <Route path="profile/ratings" element={<ProfileRatingsPage />} />
+        <Route path="profile/games" element={<ProfileGamesPage />} />
+        <Route path="profile/friends" element={<ProfileFriendsPage />} />
+        <Route path="profile/achievements" element={<ProfileAchievementsPage />} />
+        <Route path="profile" element={<ProfilePage />} />
+        <Route path="streak" element={<StreakPage />} />
+        <Route path="streak-flame-lab" element={<StreakFlameLabPage />} />
+        <Route path="search" element={<SearchPage />} />
 
         {/* HOME */}
+        <Route path="maitronx" element={<MaitronXPage />} />
+        <Route path="global-chat" element={<GlobalChatPage />} />
 
-        <Route
-          index
-          element={<HomePage />}
-        />
-
-        <Route
-            path="maitronx"
-           element={<MaitronXPage />}
-        />
         {/* PLAY */}
-
-        <Route
-          path="play"
-          element={<PlayPage />}
-        />
-
-        <Route
-          path="play/now"
-          element={<PlayDestinationPage title="Play Now" />}
-        />
-
-        <Route
-          path="play/computer"
-          element={<PlayComputerPage />}
-        />
-
-        <Route
-          path="play/friend"
-          element={<PlayFriendPage />}
-        />
-
-        <Route
-          path="invite/:inviteCode"
-          element={<PlayDestinationPage title="Friend Invite" />}
-        />
-
-        <Route
-          path="play/friend/challenge"
-          element={<SendChallengeLinkPage />}
-        />
-
-        <Route
-          path="play/friend/pass-and-play"
-          element={<PlayDestinationPage title="Pass & Play" />}
-        />
-
-        <Route
-          path="play/coach"
-          element={<PlayCoachPage />}
-        />
-
-        <Route
-          path="play/tournaments"
-          element={<PlayTournamentsPage />}
-        />
-
-        <Route
-          path="play/tournaments/:tournamentId"
-          element={<TournamentDetailsPage />}
-        />
+        <Route path="play" element={<PlayPage />} />
+        <Route path="play/now" element={<LocalGamePage />} />
+        <Route path="play/local" element={<LocalGamePage />} />
+        <Route path="play/computer" element={<PlayComputerPage />} />
+        <Route path="play/computer/game" element={<ComputerGamePage />} />
+        <Route path="analysis" element={<AnalysisPage />} />
+        <Route path="openings" element={<OpeningsPage />} />
+        <Route path="history" element={<GameHistoryPage />} />
+        <Route path="leaderboard" element={<LeaderboardPage />} />
+        <Route path="liquid-glass-lab" element={<LiquidGlassLabPage />} />
+        <Route path="play/friend" element={<PlayFriendPage />} />
+        <Route path="invite/:inviteCode" element={<PlayDestinationPage title="Friend Invite" />} />
+        <Route path="play/friend/challenge" element={<SendChallengeLinkPage />} />
+        <Route path="play/friend/pass-and-play" element={<LocalGamePage />} />
+        <Route path="play/coach" element={<PlayCoachPage />} />
+        <Route path="play/tournaments" element={<PlayTournamentsPage />} />
+        <Route path="play/tournaments/:tournamentId" element={<TournamentDetailsPage />} />
+        <Route path="player/:playerId" element={<OtherPlayerProfilePage />} />
+        <Route path="chess-lab" element={<ChessLabPage />} />
+        <Route path="daily-chess-discovery" element={<DailyChessDiscoveryPage />} />
+        <Route path="play-features" element={<PlayFeaturesPage />} />
+        <Route path="tournaments" element={<TournamentsPage />} />
+        <Route path="chess-calendar" element={<ChessCalendarPage />} />
+        <Route path="live-rankings" element={<LiveRankingsPage />} />
 
         {/* PUZZLES */}
-
-        <Route
-          path="puzzles"
-          element={<PuzzlesPage />}
-        />
-
-        <Route
-          path="puzzles/play"
-          element={<PlayPuzzlesPage />}
-        />
-
-        <Route
-            path="puzzles/dashboard"
-           element={<PuzzleDashboardPage />}
-         />
-
-        <Route
-           path="puzzles/dashboard/:mode"
-          element={<PuzzleDashboardPage />}
-         />
-
-        <Route
-          path="puzzles/history"
-          element={<PuzzleHistoryPage />}
-       />
-        
-        <Route
-          path="puzzles/area/:areaId/level/:level"
-          element={<PuzzleLevelPage />}
-        />
-
-        {/* PUZZLE THEMES */}
-
-        <Route
-          path="puzzles/themes"
-          element={<PuzzleThemesPage />}
-        />
-
-        <Route
-          path="puzzles/themes/:categorySlug"
-          element={<PuzzleThemeCategoryPage />}
-        />
-
-        <Route
-          path="puzzles/themes/:categorySlug/:themeSlug"
-          element={<PuzzleThemeDetailPage />}
-        />
-
-        <Route
-          path="puzzles/themes/:categorySlug/:themeSlug/:setId"
-          element={<PuzzleThemeSetPage />}
-        />
-
-        <Route
-          path="puzzles/streak"
-         element={<PuzzleXStreakPage />}
-        />
-
-       <Route
-           path="puzzles/storm"
-           element={<PuzzleStormPage />}
-        />
-        
-        <Route
-          path="puzzles/rush"
-          element={<PuzzleRushPage />}
-        />
-
-      <Route
-        path="puzzles/battle"
-       element={<PuzzleBattlePage />}
-       />
-
-       <Route
-          path="puzzles/turbo"
-          element={<PuzzleTurboPage />}
-        />
-        
-        <Route
-          path="puzzles/:section"
-          element={<PuzzleDestinationPage />}
-        />
+        <Route path="puzzles" element={<PuzzlesPage />} />
+        <Route path="puzzles/play" element={<PlayPuzzlesPage />} />
+        <Route path="puzzles/daily" element={<DailyPuzzlePage />} />
+        <Route path="puzzles/dashboard" element={<PuzzleDashboardPage />} />
+        <Route path="puzzles/dashboard/:mode" element={<PuzzleDashboardPage />} />
+        <Route path="puzzles/history" element={<PuzzleHistoryPage />} />
+        <Route path="puzzles/area/:areaId/level/:level" element={<PuzzleLevelPage />} />
+        <Route path="puzzles/themes" element={<PuzzleThemesPage />} />
+        <Route path="puzzles/themes/:categorySlug" element={<PuzzleThemeCategoryPage />} />
+        <Route path="puzzles/themes/:categorySlug/:themeSlug" element={<PuzzleThemeDetailPage />} />
+        <Route path="puzzles/themes/:categorySlug/:themeSlug/:setId" element={<PuzzleThemeSetPage />} />
+        <Route path="puzzles/streak" element={<PuzzleXStreakPage />} />
+        <Route path="puzzles/storm" element={<PuzzleStormPage />} />
+        <Route path="puzzles/rush" element={<PuzzleRushPage />} />
+        <Route path="puzzles/battle" element={<PuzzleBattlePage />} />
+        <Route path="puzzles/turbo" element={<PuzzleTurboPage />} />
+        <Route path="puzzles/solve" element={<PuzzleSolvePage />} />
+        <Route path="puzzles/:section" element={<PuzzleDestinationPage />} />
 
         {/* LEARN */}
-
-        <Route
-          path="learn"
-          element={<LearnPage />}
-        />
+        <Route path="learn" element={<LearnPage />} />
 
         {/* WATCH */}
+        <Route path="watch" element={<WatchPage />} />
 
-        <Route
-          path="watch"
-          element={<WatchPage />}
-        />
+        {/* MORE */}
+        <Route path="more" element={<MorePage />} />
+        <Route path="explorer" element={<ExplorerPage />} />
+        <Route path="practice" element={<PracticePage />} />
+        <Route path="insights" element={<InsightsPage />} />
+        <Route path="vision" element={<VisionPage />} />
+        <Route path="solo-chess" element={<SoloChessPage />} />
+        <Route path="events" element={<EventsPage />} />
+        <Route path="messages" element={<MessagesPage />} />
+        <Route path="forums" element={<ForumsPage />} />
+        <Route path="clubs" element={<ClubsPage />} />
+        <Route path="articles" element={<ArticlesPage />} />
+        <Route path="news" element={<NewsPage />} />
+        <Route path="help" element={<HelpCenterPage />} />
+        <Route path="support" element={<SupportPage />} />
 
-{/* MORE */}
+        <Route path="settings" element={<SettingsPage />} />
+        <Route path="settings/account" element={<AccountSettingsPage />} />
 
-<Route
-  path="more"
-  element={<MorePage />}
-/>
+        {/* LEGAL CENTER */}
+        <Route path="legal" element={<LegalCenterPage />} />
+        <Route path="terms" element={<LegalCenterPage />} />
+        <Route path="privacy" element={<LegalCenterPage />} />
+        <Route path="cookies" element={<LegalCenterPage />} />
+        <Route path="copyright" element={<LegalCenterPage />} />
+        <Route path="licenses" element={<LegalCenterPage />} />
+        <Route path="community-guidelines" element={<LegalCenterPage />} />
+        <Route path="fair-play" element={<LegalCenterPage />} />
+        <Route path="child-safety" element={<LegalCenterPage />} />
+        <Route path="membership-terms" element={<LegalCenterPage />} />
+        <Route path="refund-policy" element={<LegalCenterPage />} />
+        <Route path="ai-policy" element={<LegalCenterPage />} />
+        <Route path="corporate" element={<Navigate to="/more" replace />} />
 
-<Route
-  path="settings"
-  element={<SettingsPage />}
-/>
-
-        <Route
-  path="settings/account"
-  element={<AccountSettingsPage />}
-/>
-
-                {/* LEGAL CENTER */}
-
-        <Route
-          path="legal"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="terms"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="privacy"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="cookies"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="copyright"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="licenses"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="community-guidelines"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="fair-play"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="child-safety"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="membership-terms"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="refund-policy"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="ai-policy"
-          element={<LegalCenterPage />}
-        />
-        
-<Route
-  path="corporate"
-  element={<Navigate to="/more" replace />}
-/>
-
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
+
+      {/* FALLBACK: redirect unknown routes to landing */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

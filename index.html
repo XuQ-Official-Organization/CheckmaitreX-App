@@ -1,59 +1,19 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101214" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F1EB" />
+    <meta name="theme-color" content="#101214" />
+    <meta name="color-scheme" content="dark" />
     <meta
       name="description"
       content="The official CheckmaîtréX App chess platform."
     />
 
     <title>CheckmaîtréX | Official Web App Platform</title>
-
-    <link rel="icon" type="image/png" href="/assets/favicon-BcSU5FZj.png" />
-    <link rel="apple-touch-icon" href="/assets/favicon-BcSU5FZj.png" />
-
-
-    <script>
-      // Pre-paint appearance resolution (Dark / Light / System Default).
-      try {
-        var saved = window.localStorage.getItem('cx-theme')
-        var preference =
-          saved === 'dark' || saved === 'light' || saved === 'system'
-            ? saved
-            : 'system'
-        var prefersLight = window.matchMedia(
-          '(prefers-color-scheme: light)',
-        ).matches
-        document.documentElement.dataset.themePreference = preference
-        document.documentElement.dataset.theme =
-          preference === 'system'
-            ? prefersLight
-              ? 'light'
-              : 'dark'
-            : preference
-      } catch (e) {
-        document.documentElement.dataset.theme = 'dark'
-      }
-
-      // Visual performance pre-paint (requested profile; the app module
-      // refines it to the capability-capped effective profile at boot).
-      try {
-        var savedProfile = window.localStorage.getItem(
-          'cx-performance-profile',
-        )
-        var profiles = ['default', 'low', 'medium', 'high', 'ultra', 'max']
-        var requestedProfile =
-          profiles.indexOf(savedProfile) !== -1 ? savedProfile : 'default'
-        document.documentElement.dataset.performanceRequested =
-          requestedProfile
-        document.documentElement.dataset.performanceProfile = requestedProfile
-      } catch (e) {
-        document.documentElement.dataset.performanceProfile = 'default'
-      }
-    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
 
     <style>
       * {
@@ -89,7 +49,7 @@
         background:
           radial-gradient(
             ellipse at 50% 42%,
-            rgba(166, 124, 30, 0.13),
+            rgba(217, 180, 91, 0.13),
             transparent 34%
           ),
           radial-gradient(
@@ -113,12 +73,12 @@
         z-index: -1;
         background-image:
           linear-gradient(
-            rgba(166, 124, 30, 0.035) 1px,
+            rgba(217, 180, 91, 0.035) 1px,
             transparent 1px
           ),
           linear-gradient(
             90deg,
-            rgba(166, 124, 30, 0.035) 1px,
+            rgba(217, 180, 91, 0.035) 1px,
             transparent 1px
           );
         background-size: 54px 54px;
@@ -185,25 +145,25 @@
         margin-bottom: 19px;
         flex-shrink: 0;
         overflow: hidden;
-        border: 1px solid rgba(166, 124, 30, 0.65);
+        border: 1px solid rgba(217, 180, 91, 0.65);
         border-radius: 50%;
         background:
           radial-gradient(
             circle at 35% 30%,
-            rgba(166, 124, 30, 0.16),
+            rgba(217, 180, 91, 0.16),
             transparent 65%
           ),
           #101012;
         box-shadow:
-          0 0 18px rgba(166, 124, 30, 0.16),
-          0 0 38px rgba(166, 124, 30, 0.08),
-          inset 0 0 15px rgba(166, 124, 30, 0.08);
+          0 0 18px rgba(217, 180, 91, 0.16),
+          0 0 38px rgba(217, 180, 91, 0.08),
+          inset 0 0 15px rgba(217, 180, 91, 0.08);
       }
 
       .loader-logo-wrap::before {
         position: absolute;
         inset: 5px;
-        border: 1px solid rgba(166, 124, 30, 0.24);
+        border: 1px solid rgba(217, 180, 91, 0.24);
         border-radius: 50%;
         content: "";
         pointer-events: none;
@@ -217,7 +177,7 @@
         object-fit: contain;
         border-radius: 50%;
         filter: drop-shadow(
-          0 0 10px rgba(166, 124, 30, 0.22)
+          0 0 10px rgba(217, 180, 91, 0.22)
         );
       }
 
@@ -236,7 +196,7 @@
         font-size: clamp(17px, 4vw, 22px);
         font-weight: 800;
         letter-spacing: 4px;
-        text-shadow: 0 0 24px rgba(166, 124, 30, 0.18);
+        text-shadow: 0 0 24px rgba(217, 180, 91, 0.18);
       }
 
       .loader-tagline {
@@ -255,7 +215,7 @@
         background: linear-gradient(
           90deg,
           transparent,
-          #B38724,
+          #b68d3f,
           transparent
         );
       }
@@ -266,8 +226,8 @@
         margin-top: 23px;
         overflow: hidden;
         border-radius: 20px;
-        background: rgba(166, 124, 30, 0.14);
-        box-shadow: 0 0 14px rgba(166, 124, 30, 0.06);
+        background: rgba(217, 180, 91, 0.14);
+        box-shadow: 0 0 14px rgba(217, 180, 91, 0.06);
       }
 
       .loader-progress::after {
@@ -278,10 +238,10 @@
         background: linear-gradient(
           90deg,
           #8d682b,
-          #C8A24B,
-          #B38724
+          #f0d48a,
+          #b68d3f
         );
-        box-shadow: 0 0 12px rgba(166, 124, 30, 0.5);
+        box-shadow: 0 0 12px rgba(217, 180, 91, 0.5);
         content: "";
         animation: loader-progress 1.35s
           cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -414,60 +374,7 @@
         pointer-events: none;
       }
 
-      :root[data-theme='light'] body,
-      :root[data-theme='light'] {
-        background: #F3F1EB;
-      }
-
-      :root[data-theme='light'] #app-loader {
-        background:
-          radial-gradient(
-            ellipse at 50% 42%,
-            rgba(179, 135, 36, 0.16),
-            transparent 34%
-          ),
-          radial-gradient(
-            ellipse at 50% 100%,
-            rgba(31, 107, 74, 0.1),
-            transparent 45%
-          ),
-          #F3F1EB;
-      }
-
-      :root[data-theme='light'] #app-loader .loader-title {
-        color: #7A5A12;
-        text-shadow: none;
-      }
-
-      :root[data-theme='light'] #app-loader .loader-kicker {
-        color: #7A5A12;
-      }
-
-      :root[data-theme='light'] #app-loader .loader-tagline {
-        color: #55525c;
-      }
-
-      :root[data-theme='light'] #app-loader .loader-bottom {
-        color: rgba(110, 92, 40, 0.6);
-      }
-
-      :root[data-theme='light'] #app-loader .loader-logo-wrap {
-        border-color: rgba(166, 124, 30, 0.55);
-        background:
-          radial-gradient(
-            circle at 35% 30%,
-            rgba(179, 135, 36, 0.14),
-            transparent 65%
-          ),
-          rgba(255, 255, 255, 0.85);
-      }
-
-      :root[data-theme='light'] #app-loader .loader-content div[style] {
-        background-color: rgba(166, 124, 30, 0.2) !important;
-      }
     </style>
-    <script type="module" crossorigin src="/assets/index-DqHT4hpk.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Dkhx5h5j.css">
   </head>
 
   <body>
@@ -479,16 +386,22 @@
       aria-label="Loading CheckmaîtréX App"
     >
       <div class="loader-content" style="max-width: 960px; width: 100%; padding: 24px 18px;">
-        <div style="display: grid; gap: 12px;">
-          <div style="height: 28px; width: 40%; border-radius: 8px; background: rgba(166, 124, 30,0.12); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
-          <div style="height: 14px; width: 60%; border-radius: 6px; background: rgba(166, 124, 30,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px;">
-            <div style="height: 180px; border-radius: 14px; background: rgba(166, 124, 30,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
-            <div style="height: 180px; border-radius: 14px; background: rgba(166, 124, 30,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
-            <div style="height: 180px; border-radius: 14px; background: rgba(166, 124, 30,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
+        <div style="display: grid; justify-items: center; gap: 14px; margin-bottom: 18px;">
+          <div class="loader-logo-wrap">
+            <img id="loader-logo" src="./frontend/shared/assets/logos/CheckmaitreX-App-Logo.png" alt="CheckmaîtréX" width="62" height="62" />
           </div>
-          <div style="height: 120px; border-radius: 14px; background: rgba(166, 124, 30,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite; margin-top: 12px;"></div>
-          <div style="height: 120px; border-radius: 14px; background: rgba(166, 124, 30,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
+          <div class="loader-title">CHECKMAÎTRÉX</div>
+        </div>
+        <div style="display: grid; gap: 12px;">
+          <div style="height: 28px; width: 40%; border-radius: 8px; background: rgba(217,180,91,0.12); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
+          <div style="height: 14px; width: 60%; border-radius: 6px; background: rgba(217,180,91,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px;">
+            <div style="height: 180px; border-radius: 14px; background: rgba(217,180,91,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
+            <div style="height: 180px; border-radius: 14px; background: rgba(217,180,91,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
+            <div style="height: 180px; border-radius: 14px; background: rgba(217,180,91,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
+          </div>
+          <div style="height: 120px; border-radius: 14px; background: rgba(217,180,91,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite; margin-top: 12px;"></div>
+          <div style="height: 120px; border-radius: 14px; background: rgba(217,180,91,0.08); animation: skeleton-pulse 1.4s ease-in-out infinite;"></div>
         </div>
       </div>
 
@@ -496,7 +409,6 @@
         COMPETITION • MASTERY • EXCELLENCE
       </div>
     </div>
-
 
     <script>
       // Safety net: if the module bundle fails before React mounts (network,
@@ -511,5 +423,6 @@
         }
       }, 6000)
     </script>
+    <script type="module" src="/frontend/app/main.tsx"></script>
   </body>
 </html>

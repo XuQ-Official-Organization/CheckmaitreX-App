@@ -634,3 +634,54 @@
     height: 37px;
   }
 }
+
+/* =====================================================
+   LIQUID GLASS v2 OVERRIDES — Computer setup
+   ===================================================== */
+
+.cx-computer-bot-card {
+  border-color: var(--glass-border);
+  background:
+    linear-gradient(155deg, var(--glass-highlight), transparent 46%),
+    var(--glass-bg-strong);
+  box-shadow: var(--glass-shadow-soft), inset 0 1px 0 var(--glass-edge-light);
+}
+
+.cx-computer-customize-panel {
+  border-color: var(--glass-border-strong);
+  background:
+    linear-gradient(165deg, var(--glass-highlight), transparent 40%),
+    var(--glass-bg-strong);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-edge-light);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .cx-computer-customize-panel {
+    backdrop-filter: blur(1px) saturate(1.4);
+    -webkit-backdrop-filter: blur(1px) saturate(1.4);
+  }
+}
+
+.cx-computer-start-button {
+  box-shadow: 0 14px 30px rgba(217, 180, 91, 0.28),
+    inset 0 1px 0 rgba(240, 212, 138, 0.28);
+}
+
+/* Header was hard-coded near-black while the title uses --cx-text
+   (dark in light theme). Use theme-aware glass vars instead. */
+.cx-computer-page .cx-computer-header {
+  background: var(--glass-bg-strong);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 1px 0 var(--glass-edge-light);
+}
+
+.cx-computer-page .cx-computer-header h1 {
+  color: var(--color-text-primary);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .cx-computer-page .cx-computer-header {
+    backdrop-filter: blur(1px) saturate(1.45);
+    -webkit-backdrop-filter: blur(1px) saturate(1.45);
+  }
+}

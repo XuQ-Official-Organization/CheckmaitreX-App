@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Sven chess pieces avatar">
+  <defs>
+    <linearGradient id="sven-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf1dc"/>
+      <stop offset="1" stop-color="#e7d2aa"/>
+    </linearGradient>
+    <linearGradient id="sven-piece" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d5433"/>
+      <stop offset="1" stop-color="#2f2214"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" fill="url(#sven-bg)"/>
+  <text x="54" y="70" font-size="60" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="url(#sven-piece)" stroke="#241a0e" stroke-width="1.5">&#9822;</text>
+  <text x="21" y="82" font-size="34" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#d9a43c" stroke="#7a5518" stroke-width="1.5">&#9823;</text>
+  <text x="79" y="82" font-size="30" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#4b3a22">&#9820;</text>
+</svg>

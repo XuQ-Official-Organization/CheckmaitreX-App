@@ -1,32 +1,92 @@
-
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
   Bot,
   ChevronDown,
   SlidersHorizontal,
-  Check,
-  Sparkles,
-  MessageCircle,
+  Search,
+  Home,
+  Puzzle,
+  Play,
+  User,
+  Eye,
 } from 'lucide-react'
 
 import '../styles/PlayComputerPage.css'
 
 const STORAGE_KEY = 'cx-play-computer-last-activity'
 
-const categories = [
-  'New to Chess',
-  'Beginner',
-  'Intermediate',
-  'Advanced',
-  'Expert',
-  'Master',
-  'Grandmaster',
-  'Personalities',
-  'CheckmaîtréX Bots',
-  'Engines',
+const tiers = [
+  { id: 'all', label: 'All' },
+  { id: 'new-to-chess', label: 'New to Chess' },
+  { id: 'beginner', label: 'Beginner' },
+  { id: 'intermediate', label: 'Intermediate' },
+  { id: 'advanced', label: 'Advanced' },
+  { id: 'expert', label: 'Expert' },
+  { id: 'master', label: 'Master' },
+  { id: 'grandmaster', label: 'Grandmaster' },
+  { id: 'personalities', label: 'Personalities' },
 ]
+
+const botsByTier: Record<string, { name: string; elo: number; style: string; selected?: boolean }[]> = {
+  'new-to-chess': [
+    { name: 'Jimmy', elo: 250, style: 'Friendly', selected: true },
+    { name: 'Martin', elo: 400, style: 'Cautious' },
+    { name: 'Wally', elo: 600, style: 'Aggressive' },
+    { name: 'Zara', elo: 800, style: 'Tactical' },
+    { name: 'Elena', elo: 800, style: 'Positional' },
+  ],
+  'beginner': [
+    { name: 'Coach Bob', elo: 1000, style: 'Solid' },
+    { name: 'Nelson', elo: 1200, style: 'Tricky' },
+    { name: 'Sven', elo: 1200, style: 'Tricky' },
+    { name: 'Rook', elo: 900, style: 'Aggressive' },
+    { name: 'Bishop', elo: 700, style: 'Cautious' },
+  ],
+  'intermediate': [
+    { name: 'Magnus Jr', elo: 1500, style: 'Tactical' },
+    { name: 'Kasparov Bot', elo: 1600, style: 'Aggressive' },
+    { name: 'Fischer Bot', elo: 1700, style: 'Positional' },
+    { name: 'Tal Bot', elo: 1800, style: 'Tricky' },
+    { name: 'Petrosian Bot', elo: 1900, style: 'Solid' },
+  ],
+  'advanced': [
+    { name: 'Grandmaster X', elo: 2000, style: 'Tactical' },
+    { name: 'Engine Alpha', elo: 2100, style: 'Aggressive' },
+    { name: 'Engine Beta', elo: 2200, style: 'Positional' },
+    { name: 'Engine Gamma', elo: 2300, style: 'Tricky' },
+    { name: 'Engine Delta', elo: 2400, style: 'Solid' },
+  ],
+  'expert': [
+    { name: 'IM Bot', elo: 2200, style: 'Tactical' },
+    { name: 'FM Bot', elo: 2300, style: 'Aggressive' },
+    { name: 'CM Bot', elo: 2100, style: 'Positional' },
+    { name: 'NM Bot', elo: 2000, style: 'Tricky' },
+    { name: 'WIM Bot', elo: 2250, style: 'Solid' },
+  ],
+  'master': [
+    { name: 'GM Bot', elo: 2500, style: 'Tactical' },
+    { name: 'Super GM', elo: 2600, style: 'Aggressive' },
+    { name: 'World Champ Bot', elo: 2700, style: 'Positional' },
+    { name: 'Legend Bot', elo: 2800, style: 'Tricky' },
+    { name: 'Ultimate Bot', elo: 2900, style: 'Solid' },
+  ],
+  'grandmaster': [
+    { name: 'Stockfish', elo: 3200, style: 'Tactical' },
+    { name: 'Leela', elo: 3100, style: 'Positional' },
+    { name: 'Komodo', elo: 3000, style: 'Aggressive' },
+    { name: 'Houdini', elo: 2950, style: 'Tricky' },
+    { name: 'Rybka', elo: 2900, style: 'Solid' },
+  ],
+  'personalities': [
+    { name: 'Trash Talker', elo: 1200, style: 'Aggressive' },
+    { name: 'Polite Bot', elo: 1000, style: 'Friendly' },
+    { name: 'Speed Demon', elo: 1500, style: 'Tactical' },
+    { name: 'Slow Thinker', elo: 800, style: 'Cautious' },
+    { name: 'Random Bot', elo: 400, style: 'Tricky' },
+  ],
+}
 
 const timeGroups = [
   { title: 'Bullet', options: ['1+0', '1+1', '2+0', '2+1'] },
@@ -35,25 +95,7 @@ const timeGroups = [
   { title: 'Classical', options: ['30+0', '30+10', '60+0', '60+10'] },
 ]
 
-const gameModes = [
-  'Chess960',
-  'King of the Hill',
-  'Three-Check',
-  'Crazyhouse',
-  'Anti-Chess',
-  'Atomic',
-  'Horde',
-  'Racing Kings',
-]
 
-const toggleOptions = [
-  'Bot Chat',
-  'Evaluation Bar',
-  'Threat Arrows',
-  'Suggestion Arrows',
-  'Move Feedback',
-  'Engine',
-]
 
 type Side = 'white' | 'random' | 'black'
 
@@ -83,19 +125,13 @@ const defaultActivity: SavedActivity = {
 function loadSavedActivity(): SavedActivity | null {
   try {
     if (typeof window === 'undefined') return null
-
     const saved = localStorage.getItem(STORAGE_KEY)
     if (!saved) return null
-
     const parsed = JSON.parse(saved)
-
     return {
       ...defaultActivity,
       ...parsed,
-      toggles: {
-        ...defaultActivity.toggles,
-        ...(parsed.toggles || {}),
-      },
+      toggles: { ...defaultActivity.toggles, ...(parsed.toggles || {}) },
     }
   } catch {
     return null
@@ -104,356 +140,354 @@ function loadSavedActivity(): SavedActivity | null {
 
 function PlayComputerPage() {
   const navigate = useNavigate()
-
   const [initialActivity] = useState(loadSavedActivity)
 
-  const [selectedBot, setSelectedBot] = useState(
-    initialActivity?.selectedBot || '',
-  )
-
-  const [timeControl, setTimeControl] = useState(
-    initialActivity?.timeControl || 'No Timer',
-  )
-
-  const [selectedVariant, setSelectedVariant] = useState(
-    initialActivity?.selectedVariant || 'Standard',
-  )
-
-  const [selectedSide, setSelectedSide] = useState<Side>(
-    initialActivity?.selectedSide || 'random',
-  )
-
-  const [toggles, setToggles] = useState<Record<string, boolean>>(
-    initialActivity?.toggles || defaultActivity.toggles,
-  )
-
-  const [hasSavedActivity, setHasSavedActivity] = useState(
-    Boolean(initialActivity),
-  )
-
+  const [selectedBot, setSelectedBot] = useState(initialActivity?.selectedBot || '')
+  const [timeControl, setTimeControl] = useState(initialActivity?.timeControl || 'No Timer')
+  const [selectedVariant] = useState(initialActivity?.selectedVariant || 'Standard')
+  const [selectedSide] = useState<Side>(initialActivity?.selectedSide || 'random')
+  const [toggles] = useState<Record<string, boolean>>(initialActivity?.toggles || defaultActivity.toggles)
   const [customizeOpen, setCustomizeOpen] = useState(false)
-  const [gameModeOpen, setGameModeOpen] = useState(false)
-  const [startMessage, setStartMessage] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [activeTier, setActiveTier] = useState('all')
+  const [eloFilter, setEloFilter] = useState<[number, number]>([0, 3500])
+  const [showFilter, setShowFilter] = useState(false)
 
-  const saveActivity = () => {
-    setHasSavedActivity(true)
+  const tierRefs = useRef<Record<string, HTMLDivElement | null>>({})
+  const chipBarRef = useRef<HTMLDivElement>(null)
+
+  // Save activity
+  useEffect(() => {
+    const activity: SavedActivity = {
+      selectedBot, timeControl, selectedVariant, selectedSide, toggles,
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(activity))
+  }, [selectedBot, timeControl, selectedVariant, selectedSide, toggles])
+
+  // IntersectionObserver for active tier sync
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const tier = entry.target.getAttribute('data-tier')
+            if (tier) setActiveTier(tier)
+          }
+        })
+      },
+      { rootMargin: '-20% 0px -60% 0px', threshold: 0 }
+    )
+    Object.values(tierRefs.current).forEach((el) => {
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
+
+  const scrollToTier = (tierId: string) => {
+    const el = tierRefs.current[tierId]
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    setActiveTier(tierId)
   }
 
-  useEffect(() => {
-    if (!hasSavedActivity) return
+  const saveActivity = () => {}
 
-    const activity: SavedActivity = {
-      selectedBot,
-      timeControl,
-      selectedVariant,
-      selectedSide,
-      toggles,
-    }
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(activity))
-    } catch {
-      // Continue even if browser storage is unavailable.
-    }
-  }, [
-    hasSavedActivity,
-    selectedBot,
-    timeControl,
-    selectedVariant,
-    selectedSide,
-    toggles,
-  ])
-
-  const toggleOption = (option: string) => {
-    setToggles((current) => ({
-      ...current,
-      [option]: !current[option],
-    }))
-    saveActivity()
+  const filteredBots = (tierId: string) => {
+    const bots = tierId === 'all'
+      ? Object.values(botsByTier).flat()
+      : botsByTier[tierId] || []
+    return bots.filter((bot) => {
+      const matchesSearch = searchQuery === '' ||
+        bot.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        bot.style.toLowerCase().includes(searchQuery.toLowerCase())
+      const matchesElo = bot.elo >= eloFilter[0] && bot.elo <= eloFilter[1]
+      return matchesSearch && matchesElo
+    })
   }
 
   const handleStartGame = () => {
-    if (!selectedBot) {
-      setStartMessage('Please select a bot first.')
-      return
-    }
-
-    setStartMessage(
-      'Your bot selection is ready. The chessboard interface will be connected in the next stage.',
-    )
+    if (!selectedBot) return
+    navigate('/play')
   }
 
   return (
-    <main className="cx-computer-page">
+    <div className="cx-computer-page">
+      {/* Top Bar */}
       <header className="cx-computer-header">
-        <button
-          type="button"
-          className="cx-computer-back"
-          onClick={() => navigate('/play')}
-          aria-label="Back to Play"
-        >
-          <ArrowLeft size={21} />
+        <button className="cx-computer-back" onClick={() => navigate('/play')} aria-label="Back">
+          <ArrowLeft size={20} />
         </button>
-
         <div className="cx-computer-title">
-          <Bot size={23} />
+          <Bot size={20} />
           <h1>Play vs Computer</h1>
         </div>
-
-        <span className="cx-computer-header-spacer" />
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <button className="cx-computer-back" onClick={() => setShowFilter(!showFilter)} aria-label="Filter">
+            <SlidersHorizontal size={18} />
+          </button>
+        </div>
       </header>
 
-      {selectedBot && (
-        <section className="cx-computer-selected-bot">
-          <div
-            className="cx-computer-selected-avatar"
-            aria-label={`${selectedBot} profile picture`}
-          >
-            <Bot size={27} />
-          </div>
+      {/* Search & Filter */}
+      <div style={{ padding: '10px 14px', display: 'flex', gap: 8, alignItems: 'center' }}>
+        <div style={{ flex: 1, position: 'relative' }}>
+          <Search size={16} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--cx-muted)' }} />
+          <input
+            type="text"
+            placeholder="Search bots..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            style={{
+              width: '100%',
+              padding: '10px 12px 10px 36px',
+              borderRadius: 10,
+              border: '1px solid var(--cx-border)',
+              background: 'var(--cx-surface)',
+              color: 'var(--cx-text)',
+              fontSize: 14,
+            }}
+          />
+        </div>
+      </div>
 
-          <div className="cx-computer-selected-chat">
-            <MessageCircle size={22} />
-          </div>
-        </section>
+      {/* ELO Filter */}
+      {showFilter && (
+        <div style={{ padding: '0 14px 10px', display: 'flex', gap: 8, alignItems: 'center' }}>
+          <span style={{ fontSize: 12, color: 'var(--cx-muted)' }}>Elo range:</span>
+          <input
+            type="range"
+            min={0}
+            max={3500}
+            step={100}
+            value={eloFilter[1]}
+            onChange={(e) => setEloFilter([eloFilter[0], Number(e.target.value)])}
+            style={{ flex: 1 }}
+          />
+          <span style={{ fontSize: 12, color: 'var(--cx-gold-light)', fontWeight: 700 }}>{eloFilter[1]}</span>
+        </div>
       )}
 
-      <div className="cx-computer-content">
-        {categories.map((category) => (
-          <section
-            className="cx-computer-category-section"
-            key={category}
+      {/* Sticky Tier Chips */}
+      <div ref={chipBarRef} style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 20,
+        display: 'flex',
+        gap: 8,
+        overflowX: 'auto',
+        padding: '8px 14px',
+        background: 'rgba(11,11,13,0.95)',
+        backdropFilter: 'blur(12px)',
+        borderBottom: '1px solid var(--cx-border)',
+        scrollbarWidth: 'none',
+      }}>
+        {tiers.map((tier) => (
+          <button
+            key={tier.id}
+            type="button"
+            onClick={() => scrollToTier(tier.id)}
+            style={{
+              flex: '0 0 auto',
+              padding: '6px 14px',
+              borderRadius: 999,
+              border: 'none',
+              background: activeTier === tier.id ? 'var(--cx-gold)' : 'var(--cx-surface-2)',
+              color: activeTier === tier.id ? '#0b0b0d' : 'var(--cx-text)',
+              fontSize: 12,
+              fontWeight: 700,
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
           >
-            <div className="cx-computer-category-heading">
-              <h2>{category}</h2>
-              <span>5 BOTS</span>
-            </div>
-
-            <div className="cx-computer-bot-row">
-              {Array.from({ length: 5 }, (_, index) => {
-                const botName = `${category} ${String(index + 1).padStart(2, '0')}`
-                const isSelected = selectedBot === botName
-
-                return (
-                  <button
-                    type="button"
-                    key={botName}
-                    className={
-                      isSelected
-                        ? 'cx-computer-bot-card selected'
-                        : 'cx-computer-bot-card'
-                    }
-                    onClick={() => {
-                      setSelectedBot(botName)
-                      setStartMessage('')
-                      saveActivity()
-                    }}
-                    aria-label={`Select ${botName}`}
-                    aria-pressed={isSelected}
-                  >
-                    <span className="cx-computer-bot-avatar">
-                      <Bot size={30} />
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          </section>
+            {tier.label}
+          </button>
         ))}
       </div>
 
-      <section className="cx-computer-bottom">
-        {customizeOpen && (
-          <div className="cx-computer-customize-panel">
-            <div className="cx-computer-panel-heading">
-              <h2>Time Control</h2>
-
-              <button
-                type="button"
-                className={timeControl === 'No Timer' ? 'selected' : ''}
-                onClick={() => {
-                  setTimeControl('No Timer')
-                  saveActivity()
-                }}
-              >
-                No Timer
-              </button>
-            </div>
-
-            <div className="cx-computer-time-groups">
-              {timeGroups.map((group) => (
-                <div className="cx-computer-time-group" key={group.title}>
-                  <h3>{group.title}</h3>
-
-                  <div className="cx-computer-time-options">
-                    {group.options.map((option) => (
-                      <button
-                        type="button"
-                        key={option}
-                        className={timeControl === option ? 'selected' : ''}
-                        onClick={() => {
-                          setTimeControl(option)
-                          saveActivity()
-                        }}
-                      >
-                        {option}
-                        {timeControl === option && <Check size={14} />}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="cx-computer-dropdown-trigger"
-              onClick={() => setGameModeOpen((value) => !value)}
-              aria-expanded={gameModeOpen}
+      {/* Content */}
+      <div className="cx-computer-content">
+        {tiers.map((tier) => {
+          if (tier.id === 'all') return null
+          const bots = filteredBots(tier.id)
+          if (bots.length === 0) return null
+          return (
+            <section
+              key={tier.id}
+              className="cx-computer-category-section"
+              data-tier={tier.id}
+              ref={(el) => { tierRefs.current[tier.id] = el as HTMLDivElement | null }}
             >
-              <span>
-                <Sparkles size={17} />
-                Game Mode
-                <small>{selectedVariant}</small>
-              </span>
-
-              <ChevronDown
-                size={17}
-                className={gameModeOpen ? 'rotated' : ''}
-              />
-            </button>
-
-            {gameModeOpen && (
-              <div className="cx-computer-variant-options">
-                {gameModes.map((mode) => (
+              <div className="cx-computer-category-heading">
+                <h2>{tier.label} <span style={{ color: 'var(--cx-muted)', fontWeight: 400 }}>• {bots.length} Bots</span></h2>
+              </div>
+              <div className="cx-computer-bot-row">
+                {bots.map((bot) => (
                   <button
+                    key={bot.name}
                     type="button"
-                    key={mode}
-                    className={selectedVariant === mode ? 'selected' : ''}
-                    onClick={() => {
-                      setSelectedVariant(mode)
-                      setGameModeOpen(false)
-                      saveActivity()
-                    }}
+                    className={`cx-computer-bot-card ${selectedBot === bot.name ? 'selected' : ''}`}
+                    onClick={() => setSelectedBot(bot.name)}
+                    aria-pressed={selectedBot === bot.name}
                   >
-                    {mode}
-                    {selectedVariant === mode && <Check size={14} />}
+                    <div className="cx-computer-bot-avatar">
+                      <Bot size={24} />
+                    </div>
+                    <span className="cx-computer-bot-name">{bot.name}</span>
+                    <span className="cx-computer-bot-elo">{bot.elo} ELO</span>
+                    <span className="cx-computer-bot-style">{bot.style}</span>
+                    {selectedBot === bot.name && (
+                      <button
+                        className="cx-computer-play-btn"
+                        onClick={(e) => { e.stopPropagation(); handleStartGame() }}
+                      >
+                        Play
+                      </button>
+                    )}
                   </button>
                 ))}
               </div>
-            )}
+            </section>
+          )
+        })}
 
-            <div className="cx-computer-toggle-list">
-              {toggleOptions.map((option) => (
-                <div className="cx-computer-toggle-row" key={option}>
-                  <span>{option}</span>
-
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-label={option}
-                    aria-checked={toggles[option]}
-                    className={
-                      toggles[option]
-                        ? 'cx-computer-switch on'
-                        : 'cx-computer-switch'
-                    }
-                    onClick={() => toggleOption(option)}
-                  >
-                    <span />
-                  </button>
-                </div>
+        {/* All tier */}
+        {activeTier === 'all' && (
+          <section
+            className="cx-computer-category-section"
+            data-tier="all"
+            ref={(el) => { tierRefs.current['all'] = el as HTMLDivElement | null }}
+          >
+            <div className="cx-computer-category-heading">
+              <h2>All Bots <span style={{ color: 'var(--cx-muted)', fontWeight: 400 }}>• {filteredBots('all').length} Bots</span></h2>
+            </div>
+            <div className="cx-computer-bot-row">
+              {filteredBots('all').map((bot) => (
+                <button
+                  key={bot.name}
+                  type="button"
+                  className={`cx-computer-bot-card ${selectedBot === bot.name ? 'selected' : ''}`}
+                  onClick={() => setSelectedBot(bot.name)}
+                  aria-pressed={selectedBot === bot.name}
+                >
+                  <div className="cx-computer-bot-avatar">
+                    <Bot size={24} />
+                  </div>
+                  <span className="cx-computer-bot-name">{bot.name}</span>
+                  <span className="cx-computer-bot-elo">{bot.elo} ELO</span>
+                  <span className="cx-computer-bot-style">{bot.style}</span>
+                  {selectedBot === bot.name && (
+                    <button
+                      className="cx-computer-play-btn"
+                      onClick={(e) => { e.stopPropagation(); handleStartGame() }}
+                    >
+                      Play
+                    </button>
+                  )}
+                </button>
               ))}
             </div>
-          </div>
+          </section>
         )}
+      </div>
 
-        <div className="cx-computer-customize-row">
+      {/* Bottom Nav (mobile) */}
+      <nav className="cx-mobile-bottom-nav" style={{
+        position: 'fixed',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        display: 'flex',
+        justifyContent: 'space-around',
+        alignItems: 'center',
+        height: 66,
+        background: 'rgba(16,16,19,0.98)',
+        borderTop: '1px solid var(--cx-border)',
+        backdropFilter: 'blur(16px)',
+        zIndex: 100,
+      }}>
+        {[
+          { icon: Home, label: 'Home', path: '/home' },
+          { icon: Play, label: 'Play', path: '/play', active: true },
+          { icon: Puzzle, label: 'Puzzles', path: '/puzzles' },
+          { icon: Eye, label: 'Watch', path: '/watch' },
+          { icon: User, label: 'Profile', path: '/profile' },
+        ].map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            onClick={() => navigate(item.path)}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 3,
+              padding: '4px 8px',
+              background: 'transparent',
+              border: 'none',
+              color: item.active ? 'var(--cx-gold-light)' : 'var(--cx-muted)',
+              fontSize: 9,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            <item.icon size={20} />
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      {/* Customize Panel */}
+      {customizeOpen && (
+        <div className="cx-computer-customize-panel">
+          <div className="cx-computer-panel-heading">
+            <h2>Time Control</h2>
+          </div>
+          <div className="cx-computer-time-groups">
+            {timeGroups.map((group) => (
+              <div className="cx-computer-time-group" key={group.title}>
+                <h3>{group.title}</h3>
+                <div className="cx-computer-time-options">
+                  {group.options.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      className={timeControl === option ? 'selected' : ''}
+                      onClick={() => { setTimeControl(option); saveActivity() }}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
           <button
             type="button"
-            className={
-              customizeOpen
-                ? 'cx-computer-customize-trigger open'
-                : 'cx-computer-customize-trigger'
-            }
-            onClick={() => setCustomizeOpen((value) => !value)}
-            aria-expanded={customizeOpen}
+            className="cx-computer-customize-trigger"
+            onClick={() => setCustomizeOpen(false)}
+            style={{ marginTop: 12 }}
           >
-            <SlidersHorizontal size={17} />
-            <span>Customize</span>
             <ChevronDown size={17} />
+            <span>Close</span>
           </button>
-
-          <div className="cx-computer-side-picker" aria-label="Choose your side">
-            <button
-              type="button"
-              className={
-                selectedSide === 'white'
-                  ? 'cx-computer-side-box chosen'
-                  : 'cx-computer-side-box'
-              }
-              onClick={() => {
-                setSelectedSide('white')
-                saveActivity()
-              }}
-              aria-label="Play as White"
-              aria-pressed={selectedSide === 'white'}
-            >
-              <span className="cx-computer-queen">♛</span>
-            </button>
-
-            <button
-              type="button"
-              className={
-                selectedSide === 'random'
-                  ? 'cx-computer-side-box cx-computer-random chosen'
-                  : 'cx-computer-side-box cx-computer-random'
-              }
-              onClick={() => {
-                setSelectedSide('random')
-                saveActivity()
-              }}
-              aria-label="Random side"
-              aria-pressed={selectedSide === 'random'}
-            >
-              <span className="cx-computer-king">♚</span>
-              <span className="cx-computer-question">?</span>
-            </button>
-
-            <button
-              type="button"
-              className={
-                selectedSide === 'black'
-                  ? 'cx-computer-side-box chosen'
-                  : 'cx-computer-side-box'
-              }
-              onClick={() => {
-                setSelectedSide('black')
-                saveActivity()
-              }}
-              aria-label="Play as Black"
-              aria-pressed={selectedSide === 'black'}
-            >
-              <span className="cx-computer-queen">♛</span>
-            </button>
-          </div>
         </div>
+      )}
 
-        {startMessage && (
-          <p className="cx-computer-start-message" role="status">
-            {startMessage}
-          </p>
-        )}
-
+      {/* Customize Trigger */}
+      <div className="cx-computer-customize-row" style={{ position: 'fixed', bottom: 76, right: 14, zIndex: 50 }}>
         <button
           type="button"
-          className="cx-computer-start-button"
-          onClick={handleStartGame}
+          className="cx-computer-customize-trigger"
+          onClick={() => setCustomizeOpen(!customizeOpen)}
+          aria-expanded={customizeOpen}
         >
-          Start Game
+          <SlidersHorizontal size={17} />
+          <span>Customize</span>
+          <ChevronDown size={17} />
         </button>
-      </section>
-    </main>
+      </div>
+    </div>
   )
 }
 

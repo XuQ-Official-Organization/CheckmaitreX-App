@@ -1,0 +1,80 @@
+.cx-play-features-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 18px 40px;
+}
+
+.cx-play-features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.cx-play-feature-card {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--cx-border);
+  border-radius: 14px;
+  color: var(--cx-text);
+  background: var(--cx-surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cx-play-feature-card.active {
+  border-color: var(--cx-gold);
+  background: var(--cx-surface-2);
+}
+
+.cx-play-feature-card span {
+  color: var(--cx-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.cx-play-feature-detail {
+  padding: 18px;
+  border: 1px solid var(--cx-border);
+  border-radius: 16px;
+  background: var(--cx-surface);
+}
+
+.cx-play-feature-detail h2 {
+  margin: 0 0 8px;
+  color: var(--cx-text);
+  font-size: 20px;
+}
+
+.cx-play-feature-detail p {
+  margin: 0 0 14px;
+  color: var(--cx-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cx-play-feature-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.cx-play-feature-detail-grid div {
+  padding: 12px;
+  border: 1px solid var(--cx-border);
+  border-radius: 12px;
+  background: var(--cx-surface-2);
+}
+
+.cx-play-feature-detail-grid strong {
+  display: block;
+  color: var(--cx-text);
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.cx-play-feature-detail-grid span {
+  color: var(--cx-muted);
+  font-size: 10px;
+}

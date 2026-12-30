@@ -3,8 +3,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
-import { getDailyChessCornerContent } from '../lib/chessCornerContent'
+import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
+type DailyChessCornerContent = ReturnType<typeof import('../lib/chessCornerContent').getDailyChessCornerContent>
 import StreakBadge from '../../../shared/features/streak/frontend/components/StreakBadge'
+import checkmaitrexLogo from '../../../shared/assets/logos/CheckmaitreX-App-Logo.png'
 import '../styles/HomePage.css'
 import {
   ChevronRight,
@@ -31,9 +33,9 @@ import {
 } from 'lucide-react'
 
 const featuredChessNews = [
-  { category: 'TOURNAMENT SPOTLIGHT', label: 'SAMPLE STORY', headline: 'The Moments That Define a Championship Run', summary: 'A closer look at preparation, momentum, and the critical decisions that shape elite tournament performances.', meta: 'CHECKMAÎTRÉX NEWS DESK', accent: 'championship' },
-  { category: 'PLAYER STORIES', label: 'SAMPLE STORY', headline: 'How the Next Generation Is Changing the Game', summary: 'New approaches to training, technology, and competition are influencing how ambitious players develop.', meta: 'CHECKMAÎTRÉX NEWS DESK', accent: 'players' },
-  { category: 'CHESS CULTURE', label: 'SAMPLE STORY', headline: 'Beyond the Board: The Global Chess Community', summary: 'From local clubs to international events, explore the people and ideas bringing more players into chess.', meta: 'CHECKMAÎTRÉX NEWS DESK', accent: 'community' },
+  { category: 'TOURNAMENT SPOTLIGHT', label: 'SAMPLE STORY', headline: 'The Moments That Define a Championship Run', summary: 'A closer look at preparation, momentum, and the critical decisions that shape elite tournament performances.', meta: 'CheckmaîtréX Media', accent: 'championship' },
+  { category: 'PLAYER STORIES', label: 'SAMPLE STORY', headline: 'How the Next Generation Is Changing the Game', summary: 'New approaches to training, technology, and competition are influencing how ambitious players develop.', meta: 'CheckmaîtréX Media', accent: 'players' },
+  { category: 'CHESS CULTURE', label: 'SAMPLE STORY', headline: 'Beyond the Board: The Global Chess Community', summary: 'From local clubs to international events, explore the people and ideas bringing more players into chess.', meta: 'CheckmaîtréX Media', accent: 'community' },
 ]
 
 const features = [
@@ -92,66 +94,19 @@ const friends = [
 ]
 
 const games = [
-  {
-    opponent: 'Opponent One',
-    result: 'Victory',
-    color: 'win',
-    mode: 'Blitz',
-    time: '5 + 0',
-    date: 'Today',
-    rating: '+12',
-  },
-  {
-    opponent: 'Opponent Two',
-    result: 'Defeat',
-    color: 'loss',
-    mode: 'Rapid',
-    time: '10 + 0',
-    date: 'Yesterday',
-    rating: '-8',
-  },
-  {
-    opponent: 'Opponent Three',
-    result: 'Draw',
-    color: 'draw',
-    mode: 'Bullet',
-    time: '1 + 0',
-    date: 'Yesterday',
-    rating: '0',
-  },
+  { opponent: 'Opponent One', result: 'Victory', color: 'win', mode: 'Blitz', time: '5 + 0', date: 'Today', rating: '+12' },
+  { opponent: 'Opponent Two', result: 'Defeat', color: 'loss', mode: 'Rapid', time: '10 + 0', date: 'Yesterday', rating: '-8' },
+  { opponent: 'Opponent Three', result: 'Draw', color: 'draw', mode: 'Bullet', time: '1 + 0', date: 'Yesterday', rating: '0' },
+  { opponent: 'Opponent Four', result: 'Victory', color: 'win', mode: 'Classical', time: '15 + 10', date: '2 days ago', rating: '+14' },
+  { opponent: 'Opponent Five', result: 'Victory', color: 'win', mode: 'Blitz', time: '3 + 2', date: '3 days ago', rating: '+9' },
+  { opponent: 'Opponent Six', result: 'Defeat', color: 'loss', mode: 'Rapid', time: '10 + 5', date: '4 days ago', rating: '-6' },
+  { opponent: 'Opponent Seven', result: 'Draw', color: 'draw', mode: 'Blitz', time: '5 + 3', date: '5 days ago', rating: '0' },
+  { opponent: 'Opponent Eight', result: 'Victory', color: 'win', mode: 'Bullet', time: '2 + 1', date: '6 days ago', rating: '+7' },
+  { opponent: 'Opponent Nine', result: 'Defeat', color: 'loss', mode: 'Classical', time: '30 + 0', date: '1 week ago', rating: '-11' },
+  { opponent: 'Opponent Ten', result: 'Victory', color: 'win', mode: 'Rapid', time: '10 + 0', date: '1 week ago', rating: '+10' },
+  { opponent: 'Opponent Eleven', result: 'Draw', color: 'draw', mode: 'Blitz', time: '3 + 0', date: '2 weeks ago', rating: '0' },
+  { opponent: 'Opponent Twelve', result: 'Victory', color: 'win', mode: 'Bullet', time: '1 + 0', date: '2 weeks ago', rating: '+5' },
 ]
-
-const homeVariantGroups = [
-  { title: 'CLASSIC & MAINSTREAM', items: [
-    ['Standard', true], ['Chess960', true], ['King of the Hill', true], ['Three-Check', true],
-    ['Crazyhouse', true], ['Anti-Chess', true], ['Atomic', true], ['Horde', true], ['Racing Kings', true],
-  ] },
-  { title: 'ADVANCED VARIANTS', items: [
-    ['Bughouse Chess', false], ['Fog of War Chess', false], ['Duck Chess', false], ['Four-Player Chess', false],
-    ['Blindfold Chess', false], ['Seirawan Chess', false], ['No Castling Chess', false], ['Torpedo Chess', false],
-    ['Capture Anything Chess', false], ['Chaturanga', false], ['Spell Chess', false],
-  ] },
-  { title: 'MULTIPLAYER & ALTERNATIVE BOARDS', items: [
-    ['Three-Player Chess', false], ['Five-Player Chess', false], ['Circular Chess', false], ['Cylinder Chess', false],
-    ['Alice Chess', false], ['Capablanca Chess', false], ['Grand Chess', false], ['Embassy Chess', false],
-  ] },
-  { title: 'INTERNATIONAL CHESS GAMES', items: [
-    ['Xiangqi (Chinese Chess)', false], ['Shogi (Japanese Chess)', false], ['Makruk (Thai Chess)', false],
-    ['Janggi (Korean Chess)', false], ['Sittuyin (Burmese Chess)', false], ['Shatranj', false],
-    ['Ouk Chatrang (Cambodian Chess)', false],
-  ] },
-  { title: 'EXPERIMENTAL & COMMUNITY', items: [
-    ['Gothic Chess', false], ['Omega Chess', false], ['Gothic Random Chess', false], ['Monster Chess', false],
-    ['Extinction Chess', false], ['Benedict Chess', false], ['Knightmate Chess', false],
-    ['Maharajah and the Sepoys', false], ['Double Chess', false], ['Progressive Chess', false],
-  ] },
-].flatMap((group) => group.items.map(([name, selectable]) => ({
-  name: String(name),
-  group: group.title,
-  selectable: Boolean(selectable),
-})))
-
-
 
 function RatingIcon({ name }: { name: string }) {
   const common = {
@@ -235,22 +190,193 @@ function RatingIcon({ name }: { name: string }) {
 }
 
 
+
+function useAutoVerticalScroll(ref: React.RefObject<HTMLElement | null>, speed = 0.6) {
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    let idle: ReturnType<typeof setTimeout> | undefined
+    let paused = false
+
+    const tick = () => {
+      if (!paused) {
+        const max = element.scrollHeight - element.clientHeight
+        if (max > 1) {
+          if (element.scrollTop >= max - 1) element.scrollTop = 0
+          else element.scrollTop += speed
+        }
+      }
+      frame = requestAnimationFrame(tick)
+    }
+
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(tick)
+    }
+
+    const pause = () => {
+      paused = true
+      if (idle) {
+        clearTimeout(idle)
+        idle = undefined
+      }
+    }
+
+    const resume = () => {
+      paused = false
+      start()
+    }
+
+    const pauseTemporarily = () => {
+      pause()
+      if (idle) clearTimeout(idle)
+      idle = setTimeout(() => {
+        idle = undefined
+        resume()
+      }, 2500)
+    }
+
+    element.addEventListener('mouseenter', pause)
+    element.addEventListener('focusin', pause)
+    element.addEventListener('pointermove', pauseTemporarily)
+    element.addEventListener('touchstart', pauseTemporarily, { passive: true })
+    element.addEventListener('mouseleave', resume)
+    element.addEventListener('focusout', resume)
+
+    start()
+
+    return () => {
+      cancelAnimationFrame(frame)
+      if (idle) clearTimeout(idle)
+      element.removeEventListener('mouseenter', pause)
+      element.removeEventListener('focusin', pause)
+      element.removeEventListener('pointermove', pauseTemporarily)
+      element.removeEventListener('touchstart', pauseTemporarily)
+      element.removeEventListener('mouseleave', resume)
+      element.removeEventListener('focusout', resume)
+    }
+  }, [ref, speed])
+}
+
+
+function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, speed = 0.6, infinite = false) {
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    let idle: ReturnType<typeof setTimeout> | undefined
+    let paused = false
+
+    const tick = () => {
+      if (!paused) {
+        const max = infinite
+          ? (element.scrollWidth / 2) - element.clientWidth
+          : element.scrollWidth - element.clientWidth
+        if (max > 1) {
+          if (element.scrollLeft >= (infinite ? element.scrollWidth / 2 : max) - 1) element.scrollLeft = 0
+          else element.scrollLeft += speed
+        }
+      }
+      frame = requestAnimationFrame(tick)
+    }
+
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(tick)
+    }
+
+    const pause = () => {
+      paused = true
+      if (idle) {
+        clearTimeout(idle)
+        idle = undefined
+      }
+    }
+
+    const resume = () => {
+      paused = false
+      start()
+    }
+
+    const pauseTemporarily = () => {
+      pause()
+      if (idle) clearTimeout(idle)
+      idle = setTimeout(() => {
+        idle = undefined
+        resume()
+      }, 2500)
+    }
+
+    element.addEventListener('mouseenter', pause)
+    element.addEventListener('focusin', pause)
+    element.addEventListener('pointermove', pauseTemporarily)
+    element.addEventListener('touchstart', pauseTemporarily, { passive: true })
+    element.addEventListener('mouseleave', resume)
+    element.addEventListener('focusout', resume)
+
+    start()
+
+    return () => {
+      cancelAnimationFrame(frame)
+      if (idle) clearTimeout(idle)
+      element.removeEventListener('mouseenter', pause)
+      element.removeEventListener('focusin', pause)
+      element.removeEventListener('pointermove', pauseTemporarily)
+      element.removeEventListener('touchstart', pauseTemporarily)
+      element.removeEventListener('mouseleave', resume)
+      element.removeEventListener('focusout', resume)
+    }
+  }, [ref, speed])
+}
+
   function HomePage() {
   const navigate = useNavigate() 
   const featureTrackRef = useRef<HTMLDivElement>(null)
   const newsTrackRef = useRef<HTMLDivElement>(null)
   const newsAutoScrollPauseUntilRef = useRef(0)
+  const homeRatingTrackRef = useRef<HTMLDivElement>(null)
+  const homeFriendsTrackRef = useRef<HTMLDivElement>(null)
+  const homeLiveShowcaseTrackRef = useRef<HTMLDivElement>(null)
+  const rankingListRef = useRef<HTMLDivElement>(null)
+  const highlightsListRef = useRef<HTMLDivElement>(null)
   const chessCornerTrackRef = useRef<HTMLDivElement>(null)
-  const liveShowcaseTrackRef = useRef<HTMLDivElement>(null)
-  const liveShowcaseAutoScrollPauseUntilRef = useRef(0)
-  const [, setLiveShowcaseIndex] = useState(0)
   const autoScrollPauseUntilRef = useRef(0)
+  useAutoVerticalScroll(rankingListRef, 0.5)
+  useAutoVerticalScroll(highlightsListRef, 0.5)
+
+  useAutoHorizontalScroll(featureTrackRef, 0.6)
+  useAutoHorizontalScroll(homeRatingTrackRef, 0.6, true)
+  useAutoHorizontalScroll(homeFriendsTrackRef, 0.6, true)
+  useAutoHorizontalScroll(homeLiveShowcaseTrackRef, 0.6, true)
   const [featureIndex, setFeatureIndex] = useState(0)
   const [newsIndex, setNewsIndex] = useState(0)
+  const [rankingFormat, setRankingFormat] = useState('Rapid')
+  const [calendarVariant, setCalendarVariant] = useState(0)
+  const [dailyDiscoveryIndex, setDailyDiscoveryIndex] = useState(0)
   const [chessCornerIndex, setChessCornerIndex] = useState(0)
   const [isCommandDockOpen, setIsCommandDockOpen] = useState(false)
   const [currentTime, setCurrentTime] = useState(() => new Date())
-  const chessCornerContent = getDailyChessCornerContent(currentTime)
+  const [chessCornerContent, setChessCornerContent] = useState<DailyChessCornerContent | null>(null)
+  const currentDateKey = currentTime.toDateString()
+
+  // Keep the sizeable Chess Corner libraries out of the initial Home chunk.
+  // The content module is fetched asynchronously and cached by the browser.
+  useEffect(() => {
+    let cancelled = false
+    void import('../lib/chessCornerContent')
+      .then(({ getDailyChessCornerContent }) => {
+        if (!cancelled) setChessCornerContent(getDailyChessCornerContent(currentTime))
+      })
+      .catch(() => {
+        if (!cancelled) setChessCornerContent(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [currentDateKey])
 
   useEffect(() => {
     const clock = window.setInterval(() => {
@@ -284,6 +410,20 @@ function RatingIcon({ name }: { name: string }) {
     }, 6500)
     return () => window.clearInterval(interval)
   }, [newsIndex])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setDailyDiscoveryIndex((prev) => (prev + 1) % 12)
+    }, 4000)
+    return () => window.clearInterval(interval)
+  }, [])
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setCalendarVariant((prev) => (prev + 1) % 10)
+    }, 6000)
+    return () => window.clearInterval(interval)
+  }, [])
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -323,46 +463,6 @@ function RatingIcon({ name }: { name: string }) {
 
     return () => window.clearInterval(interval)
   }, [])
-
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      const track = liveShowcaseTrackRef.current
-      if (
-        !track ||
-        document.visibilityState !== 'visible' ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        Date.now() < liveShowcaseAutoScrollPauseUntilRef.current
-      ) return
-
-      const cards = Array.from(track.children) as HTMLElement[]
-      if (cards.length < 2) return
-
-      let activeIndex = 0
-      let nearestDistance = Number.POSITIVE_INFINITY
-
-      cards.forEach((card, index) => {
-        const distance = Math.abs(
-          card.offsetLeft - track.offsetLeft - track.scrollLeft
-        )
-        if (distance < nearestDistance) {
-          nearestDistance = distance
-          activeIndex = index
-        }
-      })
-
-      const nextIndex = (activeIndex + 1) % cards.length
-      const nextCard = cards[nextIndex]
-
-      track.scrollTo({
-        left: nextCard.offsetLeft - track.offsetLeft,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      })
-      setLiveShowcaseIndex(nextIndex)
-    }, 5000)
-
-    return () => window.clearInterval(interval)
-  }, [])
-
   const [savedProfile] = useState<{
     accountName?: string
     username?: string
@@ -437,6 +537,13 @@ function RatingIcon({ name }: { name: string }) {
     month: 'long',
     day: 'numeric',
   }).format(currentTime)
+
+  const dailyDiscoveryItems = [
+    'Puzzle of the Day', 'Player of the Day', 'Game of the Day', 'Move of the Day',
+    'Opening of the Day', 'Strategy of the Day', 'Tactic of the Day', 'Lesson of the Day',
+    'Endgame of the Day', 'Chess History of the Day', 'Chess Term of the Day', 'Quote of the Day',
+  ]
+  const dailyDiscoveryTitle = dailyDiscoveryItems[dailyDiscoveryIndex]
 
   const verifiedTitle =
     playerProfile.chessTitle &&
@@ -520,7 +627,7 @@ function RatingIcon({ name }: { name: string }) {
               <button
                 className="cx-user-streak cx-user-streak-button"
                 type="button"
-                aria-label="Open CheckmaîtréXStreak"
+                aria-label={`Open CheckmaîtréX Streak — ${playerProfile.streak}`}
                 onClick={() => navigate('/streak')}
               >
                 <StreakBadge
@@ -535,20 +642,48 @@ function RatingIcon({ name }: { name: string }) {
 
         <div className="cx-top-actions">
           <div className="cx-standard-actions" aria-label="Home quick actions">
-            <button className="cx-icon-button" aria-label="Notifications" type="button" onClick={() => navigate('/notifications')}><Bell size={19} /></button>
+            <button
+            className="cx-icon-button"
+            aria-label="Notifications, 3 unread"
+            type="button"
+            onClick={() => navigate('/notifications')}
+            style={{ position: 'relative' }}
+          >
+            <Bell size={19} />
+            <span
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                top: -3,
+                right: -3,
+                minWidth: 16,
+                height: 16,
+                padding: '0 4px',
+                borderRadius: 999,
+                display: 'grid',
+                placeItems: 'center',
+                background: '#e5484d',
+                color: '#fff',
+                fontSize: 9,
+                fontWeight: 800,
+              }}
+            >
+              3
+            </span>
+          </button>
             <button className="cx-icon-button" aria-label="Search" type="button" onClick={() => navigate('/search')}><Search size={19} /></button>
             <button className="cx-icon-button" aria-label="Open CheckmaîtréX Official Store" type="button" onClick={() => window.open('https://checkmaitrex-official-store.pages.dev', '_blank', 'noopener,noreferrer')}><Store size={19} /></button>
             <a className="cx-icon-button" href="https://checkmaitrex-chess-club.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open CheckmaîtréX Chess Club (opens in a new tab)" title="CheckmaîtréX Chess Club"><UsersRound size={19} aria-hidden="true" /></a>
             <a className="cx-icon-button" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open CheckmaîtréX Chess Academy (opens in a new tab)" title="CheckmaîtréX Chess Academy"><GraduationCap size={19} aria-hidden="true" /></a>
           </div>
           <div className="cx-command-dock">
-            <button type="button" className={`cx-command-trigger ${isCommandDockOpen ? 'is-open' : ''}`} aria-label="Open Home command dock" aria-expanded={isCommandDockOpen} aria-controls="cx-home-command-panel" onClick={() => setIsCommandDockOpen((open) => !open)}>
+            <button type="button" className={`cx-command-trigger ${isCommandDockOpen ? 'is-open' : ''}`} aria-label="TOOLS — open Home command dock" aria-expanded={isCommandDockOpen} aria-controls="cx-home-command-panel" onClick={() => setIsCommandDockOpen((open) => !open)}>
               <Grid2X2 size={18} aria-hidden="true" /><span>TOOLS</span><ChevronDown size={14} aria-hidden="true" />
             </button>
             {isCommandDockOpen && (
-              <div className="cx-command-panel" id="cx-home-command-panel" role="group" aria-label="Home tools">
+              <div className="cx-command-panel glass-morph-in" id="cx-home-command-panel" role="group" aria-label="Home tools">
                 <div className="cx-command-panel-heading">
-                  <div><span>QUICK ACCESS</span><strong>Command Dock</strong></div>
+                  <div><span>WORKSPACE</span><strong>Your essential destinations, all in one place.</strong></div>
                   <button type="button" className="cx-command-close" aria-label="Close command dock" onClick={() => setIsCommandDockOpen(false)}>×</button>
                 </div>
                 <div className="cx-command-grid">
@@ -557,6 +692,7 @@ function RatingIcon({ name }: { name: string }) {
                   <button type="button" className="cx-command-item" onClick={() => { setIsCommandDockOpen(false); window.open('https://checkmaitrex-official-store.pages.dev', '_blank', 'noopener,noreferrer') }}><Store size={19} /><span>Official Store</span></button>
                   <a className="cx-command-item" href="https://checkmaitrex-chess-club.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}><UsersRound size={19} /><span>Chess Club</span></a>
                   <a className="cx-command-item" href="https://checkmaitrex-chess-academy.pages.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsCommandDockOpen(false)}><GraduationCap size={19} /><span>Chess Academy</span></a>
+                  <button type="button" className="cx-command-item" disabled aria-label="Chess Media external link coming soon" title="External destination to be added"><Newspaper size={19} /><span>Chess Media</span></button>
                 </div>
               </div>
             )}
@@ -565,7 +701,7 @@ function RatingIcon({ name }: { name: string }) {
       </header>
        <main className="cx-main-content">
   <section className="cx-section">
-    <section className="cx-welcome-card" aria-label="Personalized welcome">
+    <LiquidGlassSurface preset="hero" className="cx-welcome-card" role="region" aria-label="Personalized welcome">
       <div className="cx-welcome-copy">
         <span className="cx-welcome-date">{welcomeDate}</span>
         <h1>
@@ -574,10 +710,10 @@ function RatingIcon({ name }: { name: string }) {
         <p>{welcomeMessage}</p>
       </div>
       <div className="cx-welcome-emblem" aria-hidden="true">
-        <span>♞</span>
+        <img src={checkmaitrexLogo} alt="" className="cx-welcome-logo" />
         <small>MAKE YOUR NEXT MOVE</small>
       </div>
-    </section>
+    </LiquidGlassSurface>
 
     <section className="cx-section cx-news-section" aria-labelledby="cx-news-title">
       <div className="cx-section-heading cx-news-heading">
@@ -588,7 +724,7 @@ function RatingIcon({ name }: { name: string }) {
         <span className="cx-news-hint">Auto-scroll · Swipe to explore</span>
       </div>
       <div
-        className="cx-news-track"
+        className="cx-news-track glass-edge-fade-x"
         ref={newsTrackRef}
         role="region"
         aria-label="Chess World Today featured stories"
@@ -627,7 +763,7 @@ function RatingIcon({ name }: { name: string }) {
         }}
       >
         {featuredChessNews.map((story, index) => (
-          <article className={"cx-news-card cx-news-" + story.accent} key={story.headline} role="group" aria-roledescription="slide" aria-label={"Story " + (index + 1) + " of " + featuredChessNews.length}>
+          <article className={"cx-news-card cx-news-" + story.accent} key={story.headline} aria-label={"Story " + (index + 1) + " of " + featuredChessNews.length}>
             <div className="cx-news-card-copy">
               <div className="cx-news-card-topline">
                 <span className="cx-news-category">{story.category}</span>
@@ -676,90 +812,208 @@ function RatingIcon({ name }: { name: string }) {
       <section className="cx-section cx-puzzle-day" aria-labelledby="cx-puzzle-day-title">
         <div className="cx-section-heading">
           <div>
-            <span className="cx-overline">DAILY TACTICAL CHALLENGE</span>
-            <h2 id="cx-puzzle-day-title">Puzzle of the Day</h2>
+            <span className="cx-overline">DAILY CHESS DISCOVERY</span>
+            <h2 id="cx-puzzle-day-title">{dailyDiscoveryTitle}</h2>
           </div>
           <span className="cx-preview-tag">DAILY FEATURE</span>
         </div>
         <div className="cx-puzzle-day-card">
-          <div className="cx-puzzle-board" role="img" aria-label="Illustrative chess puzzle board">
-            {['♜','','','♚','','','', '', '','','♟','','♟','','','', '','','','','♙','','','', '','','♙','','','','','', '','','','','♕','','','', '','','','','','','','', '','','','','','','','', '','','','','♔','','',''].map((piece, index) => (
-              <span className={(Math.floor(index / 8) + index % 8) % 2 === 0 ? 'light' : 'dark'} key={index}>{piece}</span>
-            ))}
-          </div>
-          <div className="cx-puzzle-copy">
-            <span className="cx-puzzle-kicker">TODAY'S POSITION · PREVIEW</span>
-            <h3>Find the best move</h3>
-            <p>Test your calculation with one carefully selected position. Solve it to reveal the tactical idea.</p>
-            <div className="cx-puzzle-meta"><span>Difficulty: Intermediate</span><span>White to move</span></div>
-            <button type="button" className="cx-discovery-action" onClick={() => navigate('/puzzles')}>Solve Puzzle <ChevronRight size={16} /></button>
-          </div>
+          {dailyDiscoveryTitle === 'Puzzle of the Day' ? (
+            <>
+              <div className="cx-puzzle-board" role="img" aria-label="Illustrative chess puzzle board">
+                {['♜','','','♚','','','', '', '','','♟','','♟','','','', '','','','','♙','','','', '','','♙','','','','','', '','','','','♕','','','', '','','','','','','','', '','','','','','','','', '','','','','♔','','',''].map((piece, index) => (
+                  <span className={(Math.floor(index / 8) + index % 8) % 2 === 0 ? 'light' : 'dark'} key={index}>{piece}</span>
+                ))}
+              </div>
+              <div className="cx-puzzle-copy">
+                <span className="cx-puzzle-kicker">TODAY'S POSITION · PREVIEW</span>
+                <h3>Find the best move</h3>
+                <p>Test your calculation with one carefully selected position. Solve it to reveal the tactical idea.</p>
+                <div className="cx-puzzle-meta"><span>Difficulty: Intermediate</span><span>White to move</span></div>
+                <button type="button" className="cx-discovery-action" onClick={() => navigate('/puzzles/solve')}>Solve Puzzle <ChevronRight size={16} /></button>
+              </div>
+            </>
+          ) : (
+            <div className="cx-puzzle-copy">
+              <span className="cx-puzzle-kicker">DAILY CHESS DISCOVERY</span>
+              <h3>{dailyDiscoveryTitle}</h3>
+              <p>Today's featured chess content. Tap to explore the full presentation.</p>
+              <button type="button" className="cx-discovery-action" onClick={() => navigate('/daily-chess-discovery')}>Explore <ChevronRight size={16} /></button>
+            </div>
+          )}
         </div>
       </section>
 
-      <div className="cx-discovery-grid-row">
+      <section className="cx-section" aria-label="Tournaments">
         <div className="cx-section-heading">
-          <div>
-            <span className="cx-overline">More to Explore</span>
-            <h2 id="cx-discovery-title">Chess Discovery</h2>
-          </div>
+          <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2>Tournaments</h2></div>
+          <Trophy size={21} />
         </div>
-          <section className="cx-discovery-card cx-tournaments cx-tournaments-feature" aria-labelledby="cx-tournaments-title">
-          <div className="cx-section-heading cx-tournaments-fixed-header">
-            <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id="cx-tournaments-title">Upcoming Tournaments</h2></div>
-            <Trophy size={21} />
-          </div>
-          <div className="cx-event-list">
-            <article><span className="cx-event-date">JAN<br /><strong>08</strong></span><div><strong>Open Championship</strong><span>Classical · International</span></div><em>PREVIEW</em></article>
-            <article><span className="cx-event-date">JAN<br /><strong>16</strong></span><div><strong>Rapid Masters</strong><span>Rapid · Open</span></div><em>PREVIEW</em></article>
-            <article><span className="cx-event-date">JAN<br /><strong>24</strong></span><div><strong>Weekend Blitz Cup</strong><span>Blitz · Online</span></div><em>PREVIEW</em></article>
-          </div>
-          <p className="cx-discovery-footnote">Illustrative entries only. Official event data is not connected.</p>
-        </section>
-        <div className="cx-discovery-grid" role="region" aria-label="Live Chess Rankings, Chess Calendar, and Featured Chess Highlights." tabIndex={0}>
-        <section className="cx-discovery-card cx-chess-calendar" aria-labelledby="cx-calendar-title">
+        <div className="cx-tournaments-row" style={{ display: 'flex', gap: 12, overflowX: 'auto', flexWrap: 'nowrap' }}>
+          {[
+            { key: 'upcoming', label: 'Upcoming Tournaments', detail: 'Open registration and scheduled events' },
+            { key: 'live', label: 'Live Tournaments', detail: 'In-progress competitions' },
+            { key: 'past', label: 'Past Tournaments', detail: 'Completed events and results' },
+          ].map((item) => (
+            <section key={item.key} className="cx-discovery-card cx-tournaments" aria-labelledby={`cx-tournaments-${item.key}`} role="button" tabIndex={0} onClick={() => navigate(`/tournaments?segment=${item.key}`)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate(`/tournaments?segment=${item.key}`) } }} style={{ maxHeight: 160, overflowY: 'auto', flex: '0 0 260px', width: 260 }}>
+              <div className="cx-section-heading cx-tournaments-fixed-header">
+                <div><span className="cx-overline">PLAN YOUR NEXT EVENT</span><h2 id={`cx-tournaments-${item.key}`}>{item.label}</h2></div>
+                <Trophy size={21} />
+              </div>
+              {Array.from({ length: 10 }, (_, i) => (
+                <button type="button" key={i} className="cx-tournament-category-row" onClick={(event) => { event.stopPropagation(); navigate(`/tournaments?segment=${item.key}`) }}>
+                  <strong>{item.label.replace(' Tournaments', '')} Tournament {i + 1}</strong>
+                  <span>{item.detail}</span>
+                  <ChevronRight size={14} />
+                </button>
+              ))}
+              <p className="cx-discovery-footnote">Tap to open. Illustrative entries only.</p>
+            </section>
+          ))}
+        </div>
+      </section>
+
+      <div className="cx-discovery-grid" role="region" aria-label="More chess features. Scroll horizontally to explore." tabIndex={0}>
+        <section className="cx-discovery-card cx-chess-calendar" aria-labelledby="cx-calendar-title" role="button" tabIndex={0} onClick={() => navigate('/chess-calendar')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/chess-calendar') } }}>
           <div className="cx-section-heading">
-            <div><span className="cx-overline">Tournament Schedule</span><h2 id="cx-calendar-title">Upcoming Chess Events</h2></div>
+            <div><span className="cx-overline">EVENT SCHEDULE</span><h2 id="cx-calendar-title">Chess Calendar</h2></div>
             <CalendarDays size={21} />
           </div>
-          <div className="cx-calendar-month"><strong>December 2026</strong><span>EVENT OVERVIEW</span></div>
-          <div className="cx-calendar-weekdays">{['S','M','T','W','T','F','S'].map((day, i) => <span key={day + i}>{day}</span>)}</div>
-          <div className="cx-calendar-days">{Array.from({length: 35}, (_, i) => i < 2 || i > 32 ? null : i - 1).map((day, i) => <span className={day === 13 ? 'is-today' : [15, 19, 26].includes(day || 0) ? 'has-event' : ''} key={i}>{day}</span>)}</div>
-          <p className="cx-discovery-footnote">Sample calendar layout · event dates require a verified schedule.</p>
+          {calendarVariant === 0 && (
+            <div>
+              <div className="cx-calendar-month"><strong>December 2026</strong><span>EVENT OVERVIEW</span></div>
+              <div className="cx-calendar-weekdays">{['S','M','T','W','T','F','S'].map((day, i) => <span key={day + i}>{day}</span>)}</div>
+              <div className="cx-calendar-days">{Array.from({length: 35}, (_, i) => i < 2 || i > 32 ? null : i - 1).map((day, i) => <span className={day === 13 ? 'is-today' : [15, 19, 26].includes(day || 0) ? 'has-event' : ''} key={i}>{day}</span>)}</div>
+            </div>
+          )}
+          {calendarVariant === 1 && (
+            <div style={{ display: 'grid', gap: 6, padding: '8px 0' }}>
+              {['Dec 15 · Blitz Arena', 'Dec 19 · Rapid Open', 'Dec 26 · Classical Cup'].map((e) => (
+                <div key={e} style={{ padding: '8px 10px', border: '1px solid var(--cx-border)', borderRadius: 8, background: 'var(--cx-surface-2)', color: 'var(--cx-text)', fontSize: 11 }}>{e}</div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 2 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, padding: '8px 0' }}>
+              {Array.from({ length: 12 }, (_, i) => (
+                <span key={i} style={{ width: 28, height: 28, display: 'grid', placeItems: 'center', borderRadius: 6, background: [15, 19, 26].includes(i + 14) ? 'var(--cx-gold)' : 'var(--cx-surface-2)', color: [15, 19, 26].includes(i + 14) ? '#17110a' : 'var(--cx-text)', fontSize: 10, fontWeight: 700 }}>{i + 14}</span>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 3 && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, padding: '8px 0' }}>
+              {Array.from({ length: 31 }, (_, i) => (
+                <span key={i} style={{ aspectRatio: '1', display: 'grid', placeItems: 'center', borderRadius: 4, background: [15, 19, 26].includes(i + 1) ? 'var(--cx-gold)' : 'var(--cx-surface-2)', color: [15, 19, 26].includes(i + 1) ? '#17110a' : 'var(--cx-text)', fontSize: 9, fontWeight: 700 }}>{i + 1}</span>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 4 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '8px 0' }}>
+              {['Mon 15', 'Tue 16', 'Wed 17', 'Thu 18', 'Fri 19'].map((d, i) => (
+                <div key={d} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px', borderRadius: 6, background: i === 2 ? 'var(--cx-surface-2)' : 'transparent', border: '1px solid var(--cx-border)' }}>
+                  <span style={{ color: 'var(--cx-gold)', fontSize: 10, fontWeight: 800, width: 40 }}>{d}</span>
+                  <span style={{ color: 'var(--cx-text)', fontSize: 10 }}>{i === 2 ? 'Rapid Open' : '—'}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 5 && (
+            <div style={{ display: 'flex', gap: 8, overflowX: 'auto', padding: '8px 0' }}>
+              {['W1', 'W2', 'W3', 'W4'].map((w, i) => (
+                <div key={w} style={{ flex: '0 0 60px', padding: '8px', borderRadius: 8, background: 'var(--cx-surface-2)', border: '1px solid var(--cx-border)', textAlign: 'center' }}>
+                  <strong style={{ display: 'block', color: 'var(--cx-gold)', fontSize: 11 }}>{w}</strong>
+                  <span style={{ color: 'var(--cx-muted)', fontSize: 9 }}>{i === 1 ? '2 events' : '—'}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 6 && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, padding: '8px 0' }}>
+              {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m, i) => (
+                <div key={m} style={{ padding: '6px', borderRadius: 6, background: i === 11 ? 'var(--cx-gold)' : 'var(--cx-surface-2)', color: i === 11 ? '#17110a' : 'var(--cx-text)', fontSize: 9, fontWeight: 700, textAlign: 'center' }}>{m}</div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 7 && (
+            <div style={{ display: 'grid', gap: 4, padding: '8px 0' }}>
+              {Array.from({ length: 5 }, (_, i) => (
+                <div key={i} style={{ height: 8, borderRadius: 4, background: 'var(--cx-surface-2)', overflow: 'hidden' }}>
+                  <div style={{ width: `${30 + i * 15}%`, height: '100%', background: 'var(--cx-gold)', borderRadius: 4 }} />
+                </div>
+              ))}
+            </div>
+          )}
+          {calendarVariant === 8 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '8px 0', justifyContent: 'center' }}>
+              {Array.from({ length: 28 }, (_, i) => (
+                <span key={i} style={{ width: 14, height: 14, borderRadius: '50%', background: [15, 19, 26].includes(i + 1) ? 'var(--cx-gold)' : 'var(--cx-surface-2)' }} />
+              ))}
+            </div>
+          )}
+          {calendarVariant === 9 && (
+            <div style={{ padding: '8px 0', textAlign: 'center' }}>
+              <div style={{ fontSize: 28, fontWeight: 900, color: 'var(--cx-gold)' }}>Dec 25</div>
+              <div style={{ fontSize: 10, color: 'var(--cx-muted)' }}>Today · 3 events</div>
+              <div style={{ marginTop: 8, display: 'grid', gap: 4 }}>
+                {['Blitz Arena 14:00', 'Rapid Open 18:00'].map((e) => (
+                  <div key={e} style={{ padding: '4px 8px', borderRadius: 6, background: 'var(--cx-surface-2)', color: 'var(--cx-text)', fontSize: 10 }}>{e}</div>
+                ))}
+              </div>
+            </div>
+          )}
+          <p className="cx-discovery-footnote">Tap to open the full chess calendar. Sample dates require a verified schedule.</p>
         </section>
 
-        <section className="cx-discovery-card cx-live-rankings" aria-labelledby="cx-rankings-title">
+        <section className="cx-discovery-card cx-live-rankings" aria-labelledby="cx-rankings-title" role="button" tabIndex={0} onClick={() => navigate('/live-rankings')} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); navigate('/live-rankings') } }}>
           <div className="cx-section-heading">
             <div><span className="cx-overline">PLAYER STANDINGS</span><h2 id="cx-rankings-title">Live Chess Rankings</h2></div>
             <Crown size={21} />
           </div>
-          <div className="cx-ranking-list">
-            {['Top-ranked player','Second-ranked player','Third-ranked player'].map((player, i) => <article key={player}><span>{i + 1}</span><div><strong>{player}</strong><small>Global leaderboard preview</small></div><b>—</b></article>)}
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }} onClick={(e) => e.stopPropagation()}>
+            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'].map((f) => (
+              <button key={f} type="button" onClick={() => setRankingFormat(f)} style={{ padding: '4px 8px', borderRadius: 8, border: '1px solid var(--cx-border)', background: rankingFormat === f ? 'var(--cx-gold)' : 'var(--cx-surface-2)', color: rankingFormat === f ? '#17110a' : 'var(--cx-text)', fontSize: 9, fontWeight: 700, cursor: 'pointer' }}>
+                {f}
+              </button>
+            ))}
           </div>
-          <p className="cx-discovery-footnote">No live ratings are displayed until a trusted ranking source is connected.</p>
+          <div className="cx-ranking-list cx-ranking-list--scroll" ref={rankingListRef} tabIndex={0} aria-label="Live chess rankings" onClick={(event) => event.stopPropagation()}>
+            {Array.from({ length: 12 }, (_, index) => (
+              <article key={index}>
+                <span>{index + 1}</span>
+                <div>
+                  <strong>Sample Player {String(index + 1).padStart(3, '0')}</strong>
+                  <small>{rankingFormat} · Global leaderboard preview</small>
+                </div>
+                <b>{2200 - index * 12}</b>
+              </article>
+            ))}
+          </div>
+          <p className="cx-discovery-footnote">Tap the card to open the full rankings page. Sample data only.</p>
         </section>
 
         <section className="cx-discovery-card cx-highlights" aria-labelledby="cx-highlights-title">
           <div className="cx-section-heading">
-            <div><span className="cx-overline">Game Moments & Analysis</span><h2 id="cx-highlights-title">Featured Chess Highlights</h2></div>
+            <div><span className="cx-overline">GAME ANALYSIS & MOMENTS</span><h2 id="cx-highlights-title">Recent Chess Highlights</h2></div>
             <Sparkles size={21} />
           </div>
-          <div className="cx-highlight-list">
+          <div className="cx-highlight-list cx-highlight-list--scroll" ref={highlightsListRef} tabIndex={0} aria-label="Recent chess highlights">
             <article><span className="cx-highlight-number">01</span><div><strong>Decisive tactical combinations</strong><p>Key moments that changed the course of a game.</p></div></article>
             <article><span className="cx-highlight-number">02</span><div><strong>Endgame technique</strong><p>Precision and planning in critical positions.</p></div></article>
             <article><span className="cx-highlight-number">03</span><div><strong>Opening ideas in practice</strong><p>Practical ideas from high-level chess.</p></div></article>
+            <article><span className="cx-highlight-number">04</span><div><strong>Defensive resources</strong><p>Finding resilience in difficult positions.</p></div></article>
+            <article><span className="cx-highlight-number">05</span><div><strong>Time trouble decisions</strong><p>Practical choices under pressure.</p></div></article>
           </div>
           <p className="cx-discovery-footnote">Editorial preview cards · no video or external highlight feed.</p>
         </section>
-      </div>
       </div>
     </section>
 
     <MaitronXAssistant homepageMode />
 
 <div
-  className="cx-feature-track"
+  className="cx-feature-track glass-edge-fade-x"
   ref={featureTrackRef}
+  style={{ scrollBehavior: 'auto' }}
   onScroll={updateFeatureIndex}
   role="region"
   aria-label="Home training and play shortcuts"
@@ -821,9 +1075,9 @@ function RatingIcon({ name }: { name: string }) {
 </button>
 </div>
 
-<div className="cx-rating-track" role="region" aria-label="Chess ratings" tabIndex={0}>
-            {ratings.map((rating) => (
-              <article className="cx-rating-card" key={rating.name}>
+<div className="cx-rating-track" ref={homeRatingTrackRef} role="region" aria-label="Chess ratings" tabIndex={0} style={{ scrollBehavior: 'auto' }}>
+            {ratings.map((rating, index) => (
+              <article className="cx-rating-card" key={`${rating.name}-${index}`}>
                 <div className="cx-rating-icon">
                   <RatingIcon name={rating.name} />
                 </div>
@@ -851,9 +1105,9 @@ function RatingIcon({ name }: { name: string }) {
 </button>
 </div>
 
-<div className="cx-friends-track" role="region" aria-label="Friends list" tabIndex={0}>
-            {visibleFriends.map((friend) => (
-              <article className="cx-friend-card" key={friend.username}>
+<div className="cx-friends-track" ref={homeFriendsTrackRef} role="region" aria-label="Friends list" tabIndex={0} style={{ scrollBehavior: 'auto' }}>
+            {[...visibleFriends, ...visibleFriends].map((friend, idx) => (
+              <article className="cx-friend-card" key={`${friend.username}-${idx}`}>
                 <div className="cx-friend-avatar">
                   <CircleUserRound size={31} />
                   <span
@@ -929,27 +1183,24 @@ function RatingIcon({ name }: { name: string }) {
         <section className="cx-section cx-live-showcase-section" aria-labelledby="cx-live-showcase-title">
           <div className="cx-section-heading cx-live-showcase-heading">
             <div>
-              <span className="cx-overline">45 CHESS VARIANTS</span>
+              <span className="cx-overline">LIVE FORMATS</span>
               <h2 id="cx-live-showcase-title">Featured Live Games</h2>
-              <p className="cx-live-showcase-subtitle">Currently Playing Across All Variants</p>
+              <p className="cx-live-showcase-subtitle">Currently Playing Across Time Controls</p>
             </div>
             <span className="cx-live-showcase-hint">Swipe to Explore</span>
           </div>
 
           <div
-            ref={liveShowcaseTrackRef}
             className="cx-live-showcase-track"
+            ref={homeLiveShowcaseTrackRef}
             role="region"
-            onPointerEnter={() => { liveShowcaseAutoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
-            onPointerLeave={() => { liveShowcaseAutoScrollPauseUntilRef.current = Date.now() + 2500 }}
-            onTouchStart={() => { liveShowcaseAutoScrollPauseUntilRef.current = Number.POSITIVE_INFINITY }}
-            onTouchEnd={() => { liveShowcaseAutoScrollPauseUntilRef.current = Date.now() + 2500 }}
-            aria-label="All 45 chess variant board previews"
+            aria-label="Live chess time control board previews"
             aria-roledescription="carousel"
             tabIndex={0}
+            style={{ scrollBehavior: 'auto' }}
           >
-            {homeVariantGroups.map((variant) => (
-              <article className={`cx-live-board-card ${variant.selectable ? 'is-selectable' : 'is-planned'}`} key={variant.name}>
+            {['Bullet', 'Blitz', 'Rapid', 'Classical', 'Daily'].map((name, idx) => (
+              <article className="cx-live-board-card is-selectable" key={`${name}-${idx}`}>
                 <div className="cx-live-board-preview" aria-hidden="true">
                   <div className="cx-live-board-pattern">
                     {Array.from({ length: 64 }, (_, index) => (
@@ -962,13 +1213,13 @@ function RatingIcon({ name }: { name: string }) {
                   <span className="cx-live-board-knight">♞</span>
                 </div>
                 <div className="cx-live-board-meta">
-                  <span className="cx-live-board-kicker">{variant.selectable ? 'AVAILABLE IN MENU' : 'PLANNED'} · {variant.group}</span>
-                  <h3>{variant.name}</h3>
+                  <span className="cx-live-board-kicker">LIVE FORMAT · TIME CONTROL</span>
+                  <h3>{name}</h3>
                 </div>
               </article>
             ))}
           </div>
-          <p className="cx-live-showcase-note">45 visual previews · 9 currently selectable · 36 planned. Concept boards only; no live games or external feeds.</p>
+          <p className="cx-live-showcase-note">Concept boards for Bullet, Blitz, Rapid, Classical, and Daily. No live games or external feeds.</p>
         </section>
 
         <section className="cx-section cx-chess-corner-section" aria-label="The Chess Corner">
@@ -1022,7 +1273,7 @@ function RatingIcon({ name }: { name: string }) {
           >
             <DailyQuote />
 
-            <article className="cx-corner-card cx-corner-challenge" role="group" aria-roledescription="slide" aria-label="Slide 2 of 5: Daily Chess Challenge">
+            <article className="cx-corner-card cx-corner-challenge" aria-label="Slide 2 of 5: Daily Chess Challenge">
               <div className="cx-corner-card-top">
                 <span>PLAY & THINK</span>
                 <Target size={22} aria-hidden="true" />
@@ -1036,40 +1287,40 @@ function RatingIcon({ name }: { name: string }) {
               </button>
             </article>
 
-            <article className="cx-corner-card cx-corner-fact" role="group" aria-roledescription="slide" aria-label="Slide 3 of 5: Chess Fact">
+            <article className="cx-corner-card cx-corner-fact" aria-label="Slide 3 of 5: Chess Fact">
               <div className="cx-corner-card-top">
                 <span>KNOW YOUR GAME</span>
                 <Sparkles size={22} aria-hidden="true" />
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Fact</h3>
-                <p>{chessCornerContent.fact.text}</p>
+                <p>{chessCornerContent?.fact.text ?? 'Loading today’s chess fact…'}</p>
               </div>
-              <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>
+              {chessCornerContent && <a className="cx-corner-card-footnote" href={chessCornerContent.fact.sourceUrl} target="_blank" rel="noopener noreferrer">Source: {chessCornerContent.fact.sourceTitle}</a>}
             </article>
 
-            <article className="cx-corner-card cx-corner-history" role="group" aria-roledescription="slide" aria-label="Slide 4 of 5: Today in Chess">
+            <article className="cx-corner-card cx-corner-history" aria-label="Slide 4 of 5: Today in Chess">
               <div className="cx-corner-card-top">
                 <span>FROM THE CHESS ARCHIVE</span>
                 <CalendarDays size={22} aria-hidden="true" />
               </div>
               <div className="cx-corner-card-copy">
-                <span className="cx-corner-year">{chessCornerContent.history.year}</span>
+                <span className="cx-corner-year">{chessCornerContent?.history.year ?? "—"}</span>
                 <h3>Today in Chess</h3>
-                <strong>{chessCornerContent.history.title}</strong>
-                <p>{chessCornerContent.history.detail}</p>
+                <strong>{chessCornerContent?.history.title ?? "Loading chess history…"}</strong>
+                <p>{chessCornerContent?.history.detail ?? "Today’s chess archive is loading."}</p>
               </div>
-              <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>
+              {chessCornerContent && <a className="cx-corner-card-footnote" href={chessCornerContent.history.sourceUrl} target="_blank" rel="noopener noreferrer">{chessCornerContent.historyIsExactDate ? "On this date" : "Chess history spotlight"} · {chessCornerContent.history.sourceTitle}</a>}
             </article>
 
-            <article className="cx-corner-card cx-corner-tip" role="group" aria-roledescription="slide" aria-label="Slide 5 of 5: Chess Tip of the Day">
+            <article className="cx-corner-card cx-corner-tip" aria-label="Slide 5 of 5: Chess Tip of the Day">
               <div className="cx-corner-card-top">
                 <span>LEVEL UP YOUR PLAY</span>
                 <Lightbulb size={22} aria-hidden="true" />
               </div>
               <div className="cx-corner-card-copy">
                 <h3>Chess Tip of the Day</h3>
-                <p>{chessCornerContent.tip.text}</p>
+                <p>{chessCornerContent?.tip.text ?? 'Loading today’s chess tip…'}</p>
               </div>
               <span className="cx-corner-card-footnote">Small habits. Stronger decisions.</span>
             </article>

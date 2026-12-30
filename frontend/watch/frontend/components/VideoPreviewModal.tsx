@@ -52,9 +52,10 @@ function VideoPreviewModal({
         >
           <div className="cx-watch-modal-player-content">
             <Play size={34} />
-            <strong>Video preview</strong>
+            <strong>Sample preview</strong>
             <span>
-              Actual video playback will be connected later.
+              Sample content only — no video file is attached. Playback
+              arrives with real published videos.
             </span>
           </div>
         </div>

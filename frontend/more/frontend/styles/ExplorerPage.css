@@ -1,0 +1,9 @@
+.cx-explorer-page .cx-pf-board { aspect-ratio: 1/1; max-width: 420px; margin: 0 auto; }
+.cx-explorer-page .cx-pf-selected { border-color: rgba(217,180,91,0.45); background: rgba(217,180,91,0.08); }
+.cx-explorer-page .cx-pf-chart { display:flex; align-items:flex-end; gap:8px; height:140px; }
+.cx-explorer-page .cx-pf-chart-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.cx-explorer-page .cx-pf-chart-bars { display:flex; gap:3px; align-items:flex-end; height:100%; width:100%; }
+.cx-explorer-page .cx-pf-chart-bars span { flex:1; border-radius:3px 3px 0 0; min-height:4px; }
+.cx-explorer-page .cx-pf-chart-label { font-size:10px; color:var(--cx-muted,#929198); }
+.cx-explorer-page .cx-pf-legend { display:flex; gap:14px; margin-top:8px; font-size:11px; color:var(--cx-muted,#929198); }
+.cx-explorer-page .cx-pf-legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:middle; }

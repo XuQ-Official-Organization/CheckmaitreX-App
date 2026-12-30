@@ -66,7 +66,7 @@ function CustomDropdown({
           className={`cx-challenge-link-select-button ${open ? 'open' : ''}`}
           aria-haspopup="listbox"
           aria-expanded={open}
-          aria-labelledby={`${id}-label`}
+          aria-label={`${label}: ${value}`}
           onClick={() => setOpen((current) => !current)}
         >
           <Icon size={17} />

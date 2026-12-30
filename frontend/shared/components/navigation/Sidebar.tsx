@@ -1,5 +1,5 @@
 
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import {
   House,
   Swords,
@@ -27,13 +27,14 @@ import {
   LifeBuoy,
 } from 'lucide-react'
 
+import { useState } from 'react'
 import checkmaitrexLogo from '../../assets/logos/CheckmaitreX-App-Logo.png'
 
 const navigation = [
   {
     title: 'MAIN',
     items: [
-      { label: 'Home', path: '/', icon: House, disabled: false, external: false },
+      { label: 'Home', path: '/home', icon: House, disabled: false, external: false },
       { label: 'Play', path: '/play', icon: Swords, disabled: false, external: false },
       { label: 'Puzzles', path: '/puzzles', icon: Puzzle, disabled: false, external: false },
       { label: 'Learn', path: '/learn', icon: GraduationCap, disabled: false, external: false },
@@ -43,11 +44,11 @@ const navigation = [
   {
     title: 'CHESS & TRAINING',
     items: [
-      { label: 'Analysis', path: '', icon: BookOpen, disabled: true, external: false },
-      { label: 'Opening Explorer', path: '', icon: Compass, disabled: true, external: false },
-      { label: 'Practice', path: '', icon: Dumbbell, disabled: true, external: false },
-      { label: 'Insights', path: '', icon: Lightbulb, disabled: true, external: false },
-      { label: 'Vision', path: '', icon: Eye, disabled: true, external: false },
+      { label: 'Analysis', path: '/analysis', icon: BookOpen, disabled: false, external: false },
+      { label: 'Opening Explorer', path: '/openings', icon: Compass, disabled: false, external: false },
+      { label: 'Practice', path: '/practice', icon: Dumbbell, disabled: false, external: false },
+      { label: 'Insights', path: '/insights', icon: Lightbulb, disabled: false, external: false },
+      { label: 'Vision', path: '/vision', icon: Eye, disabled: false, external: false },
     ],
   },
   {
@@ -56,10 +57,10 @@ const navigation = [
       { label: 'More', path: '/more', icon: AlignJustify, disabled: false, external: false },
       { label: 'Community', path: '', icon: Users, disabled: true, external: false },
       { label: 'Tournaments', path: '/play/tournaments', icon: Trophy, disabled: false, external: false },
-      { label: 'Leaderboard', path: '', icon: BarChart3, disabled: true, external: false },
+      { label: 'Leaderboard', path: '/leaderboard', icon: BarChart3, disabled: false, external: false },
       { label: 'Friends', path: '/profile/friends', icon: UserRound, disabled: false, external: false },
-      { label: 'Messages', path: '', icon: MessageCircle, disabled: true, external: false },
-      { label: 'Clubs & Teams', path: '', icon: Network, disabled: true, external: false },
+      { label: 'Messages', path: '/messages', icon: MessageCircle, disabled: false, external: false },
+      { label: 'Clubs & Teams', path: '/clubs', icon: Network, disabled: false, external: false },
     ],
   },
   {
@@ -68,7 +69,7 @@ const navigation = [
       { label: 'My Profile', path: '/profile', icon: UserRound, disabled: false, external: false },
       { label: 'Ratings', path: '/profile/ratings', icon: BarChart3, disabled: false, external: false },
       { label: 'Achievements', path: '/profile/achievements', icon: Award, disabled: false, external: false },
-      { label: 'Game History', path: '/profile/games', icon: History, disabled: false, external: false },
+      { label: 'Game History', path: '/history', icon: History, disabled: false, external: false },
       { label: 'Streak', path: '/streak', icon: Flame, disabled: false, external: false },
     ],
   },
@@ -83,14 +84,14 @@ const navigation = [
         disabled: false,
         external: true,
       },
-      { label: 'Settings', path: '', icon: Settings, disabled: true, external: false },
+      { label: 'Settings', path: '/settings', icon: Settings, disabled: false, external: false },
       { label: 'Help & Support', path: '', icon: LifeBuoy, disabled: true, external: false },
     ],
   },
 ]
 
 const mobileNavigation = [
-  { label: 'Home', path: '/', icon: House },
+  { label: 'Home', path: '/home', icon: House },
   { label: 'Play', path: '/play', icon: Swords },
   { label: 'Puzzles', path: '/puzzles', icon: Puzzle },
   { label: 'Learn', path: '/learn', icon: GraduationCap },
@@ -99,9 +100,34 @@ const mobileNavigation = [
 ]
 
 function Sidebar() {
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem('cx-sidebar-collapsed') === 'true'
+    } catch {
+      return false
+    }
+  })
+
+
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      const next = !prev
+      try {
+        localStorage.setItem('cx-sidebar-collapsed', String(next))
+      } catch {
+        // localStorage optional
+      }
+      return next
+    })
+  }
+
   return (
     <>
-      <aside className="sidebar desktop-sidebar">
+      <aside
+        className={`sidebar desktop-sidebar glass-nav glass-refract ${collapsed ? 'collapsed' : ''}`}
+        aria-label="Main sidebar"
+      >
         <div className="sidebar-brand">
           <img
             src={checkmaitrexLogo}
@@ -109,23 +135,27 @@ function Sidebar() {
             className="sidebar-brand-logo"
           />
 
-          <div className="sidebar-brand-text">
-            <div className="sidebar-brand-name">
-              CheckmaîtréX App
-            </div>
+          {!collapsed && (
+            <div className="sidebar-brand-text">
+              <div className="sidebar-brand-name">
+                CheckmaîtréX App
+              </div>
 
-            <div className="sidebar-brand-caption">
-              OFFICIAL WEB PLATFORM
+              <div className="sidebar-brand-caption">
+                OFFICIAL WEB PLATFORM
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
-        <nav className="sidebar-navigation">
+        <nav className="sidebar-navigation" aria-label="Primary">
           {navigation.map((section) => (
             <div className="sidebar-section" key={section.title}>
-              <div className="sidebar-section-title">
-                {section.title}
-              </div>
+              {!collapsed && (
+                <div className="sidebar-section-title">
+                  {section.title}
+                </div>
+              )}
 
               {section.items.map((item) => {
                 const Icon = item.icon
@@ -136,10 +166,10 @@ function Sidebar() {
                       key={item.label}
                       className="sidebar-link disabled"
                       aria-disabled="true"
-                      title="Not available yet"
+                      title={collapsed ? item.label : 'Not available yet'}
                     >
                       <Icon size={18} strokeWidth={1.8} />
-                      <span>{item.label}</span>
+                      {!collapsed && <span>{item.label}</span>}
                     </div>
                   )
                 }
@@ -152,9 +182,10 @@ function Sidebar() {
                       target="_blank"
                       rel="noreferrer"
                       className="sidebar-link"
+                      title={collapsed ? item.label : undefined}
                     >
                       <Icon size={18} strokeWidth={1.8} />
-                      <span>{item.label}</span>
+                      {!collapsed && <span>{item.label}</span>}
                     </a>
                   )
                 }
@@ -167,9 +198,10 @@ function Sidebar() {
                     className={({ isActive }) =>
                       `sidebar-link${isActive ? ' active' : ''}`
                     }
+                    title={collapsed ? item.label : undefined}
                   >
                     <Icon size={18} strokeWidth={1.8} />
-                    <span>{item.label}</span>
+                    {!collapsed && <span>{item.label}</span>}
                   </NavLink>
                 )
               })}
@@ -177,29 +209,39 @@ function Sidebar() {
           ))}
         </nav>
 
-        <div className="sidebar-footer">
-          <div className="sidebar-footer-copyright">
-            © {new Date().getFullYear()} CheckmaîtréX App
-            <span>•</span>
-            All rights reserved.
+        <button
+          type="button"
+          className="sidebar-collapse-toggle"
+          onClick={toggleCollapsed}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-expanded={!collapsed}
+        >
+          {collapsed ? '▶' : '◀'}
+        </button>
+
+        {!collapsed && (
+          <div className="sidebar-footer">
+            <div className="sidebar-footer-copyright">
+              © {new Date().getFullYear()} CheckmaîtréX App
+              <span>•</span>
+              All rights reserved.
+            </div>
+
+
+            <div className="sidebar-footer-tagline">
+              Calculate. Conquer. Checkmate.
+            </div>
+
+            <Link to="/legal" className="sidebar-footer-legal">
+              Legal Center
+            </Link>
           </div>
-
-
-          <div className="sidebar-footer-tagline">
-            Calculate. Conquer. Checkmate.
-          </div>
-
-          <a href="/legal" className="sidebar-footer-legal">
-            Legal Center
-          </a>
-        </div>
+        )}
       </aside>
 
-      <nav className="mobile-bottom-nav">
-
+      <nav className="mobile-bottom-nav glass-nav glass-refract" aria-label="Primary mobile">
         {mobileNavigation.map((item) => {
           const Icon = item.icon
-
           return (
             <NavLink
               key={item.path}
@@ -209,7 +251,7 @@ function Sidebar() {
                 `mobile-nav-link${isActive ? ' active' : ''}`
               }
             >
-              <Icon size={20} strokeWidth={1.8} />
+              <Icon size={18} strokeWidth={1.8} />
               <span>{item.label}</span>
             </NavLink>
           )

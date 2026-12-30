@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Nelson robot avatar">
+  <defs>
+    <linearGradient id="nelson-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf1dc"/>
+      <stop offset="1" stop-color="#e8d4ad"/>
+    </linearGradient>
+    <linearGradient id="nelson-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0c364"/>
+      <stop offset="1" stop-color="#c9922f"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" fill="url(#nelson-bg)"/>
+  <text x="74" y="56" font-size="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#c9922f" stroke="#7a5518" stroke-width="1.5">&#9818;</text>
+  <text x="76" y="84" font-size="30" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#8a5d16">&#9819;</text>
+  <circle cx="32" cy="21" r="4" fill="#c9922f"/>
+  <rect x="30" y="22" width="4" height="10" rx="2" fill="#c9922f"/>
+  <rect x="13" y="38" width="7" height="13" rx="3.5" fill="#c9922f"/>
+  <rect x="44" y="38" width="7" height="13" rx="3.5" fill="#c9922f"/>
+  <rect x="16" y="30" width="32" height="32" rx="11" fill="url(#nelson-body)" stroke="#865a15" stroke-width="2"/>
+  <rect x="22" y="37" width="20" height="14" rx="6" fill="#2a2113"/>
+  <circle cx="28.5" cy="44" r="2.8" fill="#ffe28a"/>
+  <circle cx="36.5" cy="44" r="2.8" fill="#ffe28a"/>
+  <path d="M29 48.5c2 1.6 4.4 1.6 6.4 0" fill="none" stroke="#ffe28a" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="21" y="64" width="24" height="22" rx="8" fill="url(#nelson-body)" stroke="#865a15" stroke-width="2"/>
+</svg>

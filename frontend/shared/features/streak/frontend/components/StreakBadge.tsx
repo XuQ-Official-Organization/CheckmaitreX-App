@@ -1,40 +1,69 @@
-import type { CSSProperties } from 'react'
-import { Flame, Sparkles } from 'lucide-react'
+import { useCallback, useEffect, useState, type CSSProperties } from 'react'
+import { Sparkles } from 'lucide-react'
+import { getBadgeTier, getEvolutionMarkCount } from '../data/streakConfig'
+import CssStreakFlame from './CssStreakFlame'
+import StreakFlame3D from './StreakFlame3D'
+import { setFlameMode, useFlameMode, type FlameMode } from '../state/flameMode'
 import '../styles/StreakBadge.css'
 
 type StreakBadgeProps = {
   days: number
   size?: 'large' | 'compact'
+  showModeSwitch?: boolean
+  showCount?: boolean
 }
 
-function getBadgeTier(days: number): string {
-  if (days >= 3650) return 'eternal'
-  if (days >= 1825) return 'legacy'
-  if (days >= 1500) return 'transcendent'
-  if (days >= 1000) return 'mythic'
-  if (days >= 500) return 'legendary'
-  if (days >= 300) return 'royal'
-  if (days >= 100) return 'master'
-  if (days >= 60) return 'advanced'
-  if (days >= 30) return 'awakened'
+function getPrefersReducedMotion() {
+  if (typeof window === 'undefined') {
+    return false
+  }
 
-  return 'starter'
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 }
 
-function getEvolutionMarkCount(days: number): number {
-  if (days < 100) return 0
+function usePrefersReducedMotion() {
+  const [reducedMotion, setReducedMotion] = useState(getPrefersReducedMotion)
 
-  // The ring is capped visually, but the glow keeps evolving.
-  return Math.min(Math.floor(days / 100), 36)
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return
+    }
+
+    const query = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    if (!query) {
+      return
+    }
+
+    const update = () => setReducedMotion(query.matches)
+    update()
+    query.addEventListener('change', update)
+
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  return reducedMotion
 }
 
 function StreakBadge({
   days,
   size = 'large',
+  showModeSwitch = false,
+  showCount = false,
 }: StreakBadgeProps) {
   const safeDays = Math.max(0, Math.floor(days))
   const tier = getBadgeTier(safeDays)
   const evolutionMarks = getEvolutionMarkCount(safeDays)
+
+  const flameStyle = useFlameMode()
+  const reducedMotion = usePrefersReducedMotion()
+
+  const handleFallback = useCallback(() => {
+    setFlameMode('2d')
+  }, [])
+
+  const handleModeChange = useCallback((next: FlameMode) => {
+    setFlameMode(next)
+  }, [])
 
   const isYearlyMilestone =
     safeDays > 0 && safeDays % 365 === 0
@@ -48,7 +77,7 @@ function StreakBadge({
     24,
   )
 
-  return (
+  const badge = (
     <span
       className={[
         'cx-shared-streak-badge',
@@ -96,17 +125,64 @@ function StreakBadge({
           )}
         </span>
 
-        <span className="cx-shared-streak-flame">
-          <Flame className="cx-shared-streak-flame-layer cx-shared-streak-flame-outer" />
-          <Flame className="cx-shared-streak-flame-layer cx-shared-streak-flame-inner" />
-          <Flame className="cx-shared-streak-flame-icon" />
-        </span>
+        {flameStyle === '3d' ? (
+          <StreakFlame3D
+            days={safeDays}
+            quality="high"
+            reducedMotion={reducedMotion}
+            onFallback={handleFallback}
+          />
+        ) : (
+          <CssStreakFlame />
+        )}
 
-        <span className="cx-shared-streak-sparks">
+        <span className="cx-shared-streak-sparks" aria-hidden="true">
           <Sparkles className="cx-shared-streak-spark spark-one" />
           <Sparkles className="cx-shared-streak-spark spark-two" />
           <Sparkles className="cx-shared-streak-spark spark-three" />
         </span>
+      </span>
+
+      {showCount && (
+        <span className="cx-shared-streak-count" aria-hidden="true">
+          <span className="cx-shared-streak-count-inner">
+            <strong>{safeDays}</strong>
+            <span>XStreaks</span>
+          </span>
+        </span>
+      )}
+    </span>
+  )
+
+  if (!showModeSwitch) {
+    return badge
+  }
+
+  return (
+    <span className={`cx-shared-streak-badge-stack cx-shared-streak-${tier}`}>
+      {badge}
+
+      <span
+        className="cx-shared-streak-flame-switch"
+        role="group"
+        aria-label="Flame style"
+      >
+        <button
+          type="button"
+          aria-pressed={flameStyle === '2d'}
+          aria-label="2D CSS flame"
+          onClick={() => handleModeChange('2d')}
+        >
+          2D
+        </button>
+        <button
+          type="button"
+          aria-pressed={flameStyle === '3d'}
+          aria-label="3D high-quality flame"
+          onClick={() => handleModeChange('3d')}
+        >
+          3D
+        </button>
       </span>
     </span>
   )

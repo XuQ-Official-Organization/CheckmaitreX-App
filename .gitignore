@@ -6,6 +6,7 @@ node_modules/
 dist/
 build/
 coverage/
+crates/*/target/
 
 # Vite
 .vite/
@@ -64,3 +65,4 @@ temp/
 *.sqlite
 *.sqlite3
 *.db
+.vercel
