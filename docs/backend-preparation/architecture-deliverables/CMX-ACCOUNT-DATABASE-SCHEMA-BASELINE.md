@@ -3,7 +3,7 @@
 **Repository:** `XuQ-Official-Organization/CheckmaitreX-App`  
 **Preparation branch:** `docs/backend-provider-preparation`  
 **Scope:** CMX Account identity and authentication foundation  
-**Status:** Proposed baseline — owner-confirmed field list, technical details pending review; documentation only  
+**Status:** Provider architecture owner-approved; physical schema remains provisional with a documented field-count discrepancy; documentation only  
 **Implementation status:** Not implemented. No database, migration, API, provider, or production configuration has been created or changed.
 
 ## 1. Scope and decisions recorded
@@ -18,7 +18,7 @@ The first backend workstream is **CMX Account**. The initial authentication scop
 
 ## 2. Core CMX Account table — owner-provided fields and confirmed additions
 
-The original 11 fields supplied by the product owner are preserved. Two additional fields have now been requested and confirmed for inclusion in the proposed core account model, bringing the proposed core table to 13 fields:
+The prior baseline states that the original 11 owner-provided fields plus two confirmed additions produce 13 fields. However, the table below currently enumerates only 12 rows. This is a verified documentation inconsistency: do not treat the 13-field count as correct or finalize a physical table until the missing/ambiguous field is identified with the product owner.
 
 | Field | Proposed meaning | Proposed constraint / handling |
 |---|---|---|
@@ -166,7 +166,7 @@ Then compare provider/runtime/database options against the required functionalit
 |---|---|
 | Original 11 owner-provided core fields recorded | Recorded |
 | `verified_badge` and `country_code` additions recorded | Owner-confirmed additions; proposed handling documented |
-| Original 13-field owner-proposed list | Preserved as history; physical table count must be recalculated under Firebase-managed credentials |
+| Historical owner-proposed field list | Preserved; source count discrepancy (13 claimed vs 12 enumerated) and Firebase credential ownership require reconciliation before physical schema approval |
 | Security additions and supporting tables proposed | Proposed |
 | Exact physical schema/types finalized | Pending |
 | Initial auth/database provider architecture | Owner-approved: Firebase Auth Spark + Workers Free + D1 Free + Turnstile Free (D60) |
