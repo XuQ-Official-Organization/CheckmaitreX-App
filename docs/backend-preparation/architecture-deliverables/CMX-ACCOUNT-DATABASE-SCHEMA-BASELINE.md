@@ -237,6 +237,8 @@ The count is 10 physical columns. `cmx_password` is excluded because Firebase ow
 - `session_id` TEXT PRIMARY KEY
 - `user_id` TEXT NOT NULL REFERENCES `cmx_accounts(user_id)`
 - `session_token_hash` TEXT NOT NULL UNIQUE
+- `firebase_id_token_ciphertext` TEXT NOT NULL
+- `firebase_id_token_expires_at` INTEGER NOT NULL
 - `firebase_refresh_token_ciphertext` TEXT NOT NULL
 - `encryption_key_version` TEXT NOT NULL
 - `csrf_token_hash` TEXT NOT NULL
@@ -246,7 +248,19 @@ The count is 10 physical columns. `cmx_password` is excluded because Firebase ow
 - `revocation_reason` TEXT NULL
 - `device_label` TEXT NULL (untrusted display metadata only; no fingerprinting requirement)
 
-The Firebase ID token is not persisted as a plaintext database field. It is obtained/refreshed server-side from the encrypted refresh token when required and validated before use. The raw CMX session cookie is never stored.
+The Firebase ID token and refresh token are persisted only as AES-256-GCM ciphertext; the ID-token expiry is stored separately for refresh scheduling. The raw CMX session cookie is never stored.
+
+**`cmx_auth_operations`**
+- `operation_id` TEXT PRIMARY KEY
+- `user_id` TEXT NULL REFERENCES `cmx_accounts(user_id)`
+- `operation_type` TEXT NOT NULL (registration, password-reset confirmation)
+- `idempotency_key_hash` TEXT NOT NULL UNIQUE
+- `request_fingerprint` TEXT NOT NULL
+- `operation_status` TEXT NOT NULL CHECK (`in_progress`, `succeeded`, `compensation_required`, `failed`)
+- `result_reference` TEXT NULL (opaque internal reference; no tokens or secrets)
+- `created_at`, `updated_at`, `expires_at` INTEGER NOT NULL
+
+This table supports durable idempotency and registration compensation/reconciliation. Store a keyed hash of the idempotency key, not the raw key. Expire operation records only after the retry/reconciliation retention window.
 
 **`cmx_auth_events`**
 - `event_id` TEXT PRIMARY KEY
