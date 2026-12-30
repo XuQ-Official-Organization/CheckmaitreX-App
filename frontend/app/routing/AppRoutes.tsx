@@ -1,6 +1,10 @@
 import { lazy } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout'
+// The public Landing Page is the entry experience, so it is imported
+// directly (outside AppLayout's Suspense boundary) rather than lazily.
+import LandingPage from '../../landing/frontend/pages/LandingPage'
+import AuthEntryNoticePage from '../../landing/frontend/pages/AuthEntryNoticePage'
 
 function NotFoundPage() {
   return (
@@ -21,7 +25,7 @@ function NotFoundPage() {
         <p style={{ color: 'var(--color-text-secondary)', margin: '0 0 20px' }}>
           The page you asked for does not exist in CheckmaîtréX.
         </p>
-        <Link to="/" className="glass-button glass-button-primary">
+        <Link to="/home" className="glass-button glass-button-primary">
           Back to Home
         </Link>
       </div>
@@ -118,7 +122,17 @@ const SearchPage = lazy(() => import('../../shared/features/search/frontend/page
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<AppLayout />}>
+      {/* PUBLIC LANDING PAGE (frontend-only; auth entry points are honest
+          notices until the post-approval backend integration phase) */}
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/sign-in" element={<AuthEntryNoticePage mode="sign-in" />} />
+      <Route path="/register" element={<AuthEntryNoticePage mode="register" />} />
+
+      {/* Pathless layout with explicit child paths only: no index route,
+          so this branch can never match (and steal) the exact "/" Landing
+          Page route above. Home lives at /home. */}
+      <Route element={<AppLayout />}>
+        <Route path="home" element={<HomePage />} />
 
         {/* SHARED FEATURES */}
 
@@ -197,12 +211,7 @@ function AppRoutes() {
           element={<SearchPage />}
         />
 
-        {/* HOME */}
-
-        <Route
-          index
-          element={<HomePage />}
-        />
+        {/* HOME — registered at /home above (public Landing Page owns /) */}
 
         <Route
             path="maitronx"

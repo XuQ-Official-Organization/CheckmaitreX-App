@@ -43,7 +43,7 @@ function MessagesPage() {
           <span className="cx-pf-title-icon"><MessageCircle size={18}/></span>
           <div><span className="cx-pf-eyebrow">CHAT</span><h1>Messages</h1></div>
         </div>
-        <button className="cx-pf-home-btn" onClick={() => navigate('/')}>Home</button>
+        <button className="cx-pf-home-btn" onClick={() => navigate('/home')}>Home</button>
       </header>
 
       <div className="cx-pf-body">

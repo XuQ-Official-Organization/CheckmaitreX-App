@@ -49,7 +49,7 @@ function ChessCalendarPage() {
   return (
     <main className="cx-chess-calendar-page">
       <header className="cx-openings-header">
-        <button type="button" className="glass-button" onClick={() => navigate('/')} aria-label="Back to Home">
+        <button type="button" className="glass-button" onClick={() => navigate('/home')} aria-label="Back to Home">
           <ArrowLeft size={17} /> Home
         </button>
         <h1>Chess Calendar</h1>
