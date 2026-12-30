@@ -199,3 +199,86 @@ The initial CMX Login provider architecture is selected as follows:
 6. CMX owns revocable application sessions. The exact session exchange/refresh model and a Workers-compatible Firebase revocation/password-reset propagation mechanism must pass security review before implementation.
 
 No D1 database, migration, API, Firebase project, Turnstile widget, secret or production setting has been created or changed.
+
+
+## 11. Final CMX Login physical data model and schema reconciliation (D61)
+
+This section resolves the historical 13-versus-12 field discrepancy and defines the physical CMX Login data model. The historical `cmx_password` and `auth_provider_uid` entries are not physical columns. The final physical core account table therefore has **10 fields**, not 13: the original list is retained as product-history input, while credential and provider-subject data are correctly placed in their owning systems/tables.
+
+### 11.1 Final `cmx_accounts` table (10 columns)
+
+| Column | Type / constraint | Ownership / rule |
+|---|---|---|
+| `user_id` | TEXT UUID PRIMARY KEY | Immutable CMX canonical identity |
+| `cmx_player_id` | TEXT NOT NULL UNIQUE | Server-generated, immutable, never reassigned |
+| `username` | TEXT NOT NULL; unique normalized key | User-facing unique handle; normalization enforced consistently |
+| `chess_title` | TEXT NULL | CMX-reviewed/admin-controlled profile attribute |
+| `email` | TEXT NOT NULL; unique normalized key | Canonical login email; verified via Firebase action flow |
+| `account_status` | TEXT NOT NULL CHECK | `pending_email_verification`, `active`, `locked`, `suspended`, `deactivated` |
+| `created_at` | INTEGER NOT NULL | UTC Unix milliseconds |
+| `updated_at` | INTEGER NOT NULL | UTC Unix milliseconds |
+| `verified_badge` | INTEGER NOT NULL DEFAULT 0 CHECK IN (0,1) | CMX admin-controlled single official badge |
+| `country_code` | TEXT NULL | ISO 3166-1 alpha-2; validated server-side |
+
+The count is 10 physical columns. `cmx_password` is excluded because Firebase owns credentials. `auth_provider_uid` is excluded because external subjects belong in `cmx_account_identities`. The two excluded historical fields are not deleted from the product history; they are mapped to their correct security boundaries.
+
+### 11.2 Required supporting tables
+
+**`cmx_account_identities`**
+- `identity_id` TEXT PRIMARY KEY
+- `user_id` TEXT NOT NULL REFERENCES `cmx_accounts(user_id)`
+- `provider` TEXT NOT NULL CHECK (`provider` IN ('firebase')) for initial release
+- `provider_uid` TEXT NOT NULL
+- `created_at` INTEGER NOT NULL
+- UNIQUE(`provider`, `provider_uid`)
+- UNIQUE(`user_id`, `provider`) for one Firebase identity per CMX account in the initial release
+
+**`cmx_account_sessions`**
+- `session_id` TEXT PRIMARY KEY
+- `user_id` TEXT NOT NULL REFERENCES `cmx_accounts(user_id)`
+- `session_token_hash` TEXT NOT NULL UNIQUE
+- `firebase_refresh_token_ciphertext` TEXT NOT NULL
+- `encryption_key_version` TEXT NOT NULL
+- `csrf_token_hash` TEXT NOT NULL
+- `created_at`, `last_seen_at`, `idle_expires_at`, `absolute_expires_at` INTEGER NOT NULL
+- `rotated_at` INTEGER NOT NULL
+- `revoked_at` INTEGER NULL
+- `revocation_reason` TEXT NULL
+- `device_label` TEXT NULL (untrusted display metadata only; no fingerprinting requirement)
+
+The Firebase ID token is not persisted as a plaintext database field. It is obtained/refreshed server-side from the encrypted refresh token when required and validated before use. The raw CMX session cookie is never stored.
+
+**`cmx_auth_events`**
+- `event_id` TEXT PRIMARY KEY
+- `user_id` TEXT NULL REFERENCES `cmx_accounts(user_id)`
+- `event_type` TEXT NOT NULL
+- `outcome` TEXT NOT NULL
+- `occurred_at` INTEGER NOT NULL
+- `request_id` TEXT NOT NULL
+- `ip_prefix_hash` TEXT NULL (privacy-reviewed, keyed hash; never raw IP by default)
+- `metadata_json` TEXT NULL (strict allowlist; never credentials, tokens, action codes or raw request bodies)
+
+The initial release does not create separate `cmx_password_resets` or `cmx_email_verifications` tables: Firebase owns one-time action codes and email delivery. CMX stores only resulting verification timestamps and security audit events. Add CMX-owned token tables only if a future workflow explicitly requires CMX-issued tokens.
+
+### 11.3 Final constraints and account state
+- Unique normalized email, normalized username and Player ID constraints are database-enforced; pre-checks are UX only and cannot replace constraints.
+- `cmx_account_identities(provider, provider_uid)` is unique; Firebase UID is never copied into `cmx_accounts`.
+- Every session references one CMX user and has a unique token digest. Expired/revoked rows cannot authenticate.
+- Account activation requires Firebase `emailVerified=true` and CMX status not suspended/locked/deactivated.
+- `verified_badge` cannot be set by user profile APIs. Its grant/revoke requires privileged server-side authorization and audit event.
+- Player ID allocation must be collision-safe under concurrent registration; generate candidate and rely on unique constraint with bounded retry.
+- All queries use bound parameters. Foreign-key enforcement is enabled for every D1 connection/migration.
+- D1 migration creates tables/indexes only after schema review and explicit staging-write approval.
+
+### 11.4 Schema decision status
+
+| Item | Final decision |
+|---|---|
+| Historical field count discrepancy | Resolved: 13 was a historical proposal, not a physical schema count |
+| Final core account table | 10 physical columns |
+| Credential storage | Firebase only; no CMX password column |
+| Firebase UID | `cmx_account_identities.provider_uid` only |
+| Session and audit tables | Required from initial implementation |
+| Password-reset/email-verification token tables | Not required; Firebase owns action codes |
+| Physical migration | Not created; requires later owner approval for staging writes |
+
