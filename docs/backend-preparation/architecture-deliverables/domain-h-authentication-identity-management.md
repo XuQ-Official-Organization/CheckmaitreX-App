@@ -3,7 +3,7 @@
 **Repository:** `XuQ-Official-Organization/CheckmaîtreX-App`  
 **Branch:** `docs/backend-provider-preparation`  
 **Deliverable:** Domain H of 25 (architecture domains A–Y)  
-**Status:** Proposed — architecture documentation only, no application code changes  
+**Status:** Owner-approved initial provider architecture direction — documentation only; integration and security verification pending  
 **Provider research source:** `docs/backend-preparation/PROVIDER-REGISTRY.md` (D01–D59) — reused by reference, not duplicated
 
 ## 1. Domain purpose and scope
@@ -49,7 +49,7 @@ No sign-in pages, auth middleware, or provider SDK code are included in this del
 - Registry §2 — Authentication: Firebase Authentication / Supabase Auth
 - Registry §846 — Identity comparison guidance
 
-No provider research is duplicated here; provider names, allowances, and sources live in the registry.
+No provider research is duplicated here; provider names, allowances, and sources live in the registry. D60 records the owner-approved initial CMX Login provider decision and current quotas.
 
 ## 6. Free-tier constraints and limits
 
@@ -85,7 +85,38 @@ Before authentication is enabled in production:
 
 ## 10. Status
 
-Proposed. Architecture documentation only. No application code changes. Committed on `docs/backend-provider-preparation` only.
+Owner-approved initial provider architecture direction (D60). Firebase Authentication Email/Password (Spark), Cloudflare Workers Free, Cloudflare D1 Free, Cloudflare Turnstile Free and Firebase Auth account-management email delivery are selected for initial CMX Login. Provider accounts, integrations, migrations, secrets, staging and production remain untouched. Security review, account-level verification and end-to-end tests are pending.
 
 ---
 *End of Domain H deliverable.*
+ 
+## 11. Owner-approved initial CMX Login decision (D60)
+
+The following provider architecture supersedes the candidate comparison in Section 3 for the initial Login scope. This is an architecture selection only, not provider connection or production approval.
+
+- **Credential provider:** Firebase Authentication — Email/Password on standard Spark.
+- **CMX API:** Cloudflare Workers Free.
+- **Canonical database:** Cloudflare D1 Free.
+- **Bot/abuse protection:** Cloudflare Turnstile Free.
+- **Verification and recovery email:** Firebase Auth built-in account-management email delivery; no separate Resend/Brevo/SMTP provider is required for initial Login.
+
+Supabase Auth/PostgreSQL remains a migration alternative only, not an active failover or dual-write dependency. Auth0, Clerk and Appwrite are not selected. Google, Chess.com and Lichess sign-in are excluded from the initial release and may be considered as future optional identities.
+
+### Initial provider quotas
+
+- Firebase standard Auth Spark: 100 new accounts/hour/IP; 1,000 verification emails/day; 150 password-reset emails/day; 5 email-link sign-in emails/day (email-link method not selected). The 3,000 DAU / 2 DAU limits apply to Firebase Authentication with Identity Platform on Spark, not standard Firebase Auth.
+- Workers Free: 100,000 requests/day; 10 ms CPU/request; 50 subrequests/request.
+- D1 Free: 5 million rows read/day; 100,000 rows written/day; 5 GB total account storage; 500 MB maximum per database; up to 10 databases; 7-day Time Travel.
+- Turnstile Free: up to 20 widgets; unlimited challenges/verification requests; up to 10 hostnames/widget. Server-side Siteverify is mandatory.
+
+### Identity and security requirements
+
+1. CMX generates and owns an immutable canonical user UUID. Firebase UID is an external provider subject, never the CMX user ID or Player ID.
+2. The client sends Firebase ID tokens to the CMX API only over HTTPS. Workers validates the signature and issuer, audience, expiry, issued-at, subject, key ID and authentication-time claims using Google's published signing keys and a maintained Workers-compatible JWT library.
+3. Signature-only verification does not establish revocation. Before implementation, prove a Workers-compatible Firebase revocation/password-reset propagation strategy.
+4. CMX owns revocable application sessions, stores only protected/hashed session secrets, rotates sessions and checks account status and session revocation on protected requests.
+5. CMX controls roles, permissions, account status and verified badge. Client-supplied values are never authoritative.
+6. Firebase email verification must be checked server-side before enabling features requiring verified email.
+7. Turnstile tokens must be verified server-side; rate limits are independently enforced by Workers.
+
+Official sources and detailed decision record: see D60 in PROVIDER-REGISTRY.md.
