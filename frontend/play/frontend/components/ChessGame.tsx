@@ -54,6 +54,40 @@ import '../styles/ChessGame.css'
 
 export type GameMode = 'local' | 'computer' | 'analysis'
 
+/**
+ * Short synthesized wood-block click for moves/captures.
+ * Honors the Settings → Sound effects preference (cx-sound).
+ * AudioContext is created lazily inside the move gesture, so it
+ * never trips autoplay policies; any failure is silently ignored.
+ */
+let sharedAudioContext: AudioContext | null = null
+function playMoveSound(captured: boolean) {
+  try {
+    if (window.localStorage.getItem('cx-sound') === 'off') return
+    const Ctor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext
+    if (!Ctor) return
+    sharedAudioContext ??= new Ctor()
+    const ctx = sharedAudioContext
+    if (ctx.state === 'suspended') void ctx.resume()
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    const now = ctx.currentTime
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(captured ? 520 : 380, now)
+    osc.frequency.exponentialRampToValueAtTime(captured ? 240 : 180, now + 0.07)
+    gain.gain.setValueAtTime(0.12, now)
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09)
+    osc.connect(gain).connect(ctx.destination)
+    osc.start(now)
+    osc.stop(now + 0.1)
+  } catch {
+    // Sound is decorative; never let it break a move.
+  }
+}
+
 type Props = {
   mode: GameMode
   title: string
@@ -201,12 +235,6 @@ function ChessGame({
       setShowGameStartAnimation(false)
     }, remaining)
   }
-  const [isLightTheme, setIsLightTheme] = useState(
-    () =>
-      typeof document !== 'undefined' &&
-      document.documentElement.dataset.theme === 'light',
-  )
-
   const defaultControlId = (() => {
     if (timeControlParam === 'No Timer') return 'none'
     if (
@@ -452,6 +480,7 @@ function ChessGame({
     setPendingPromotion(null)
     setDrawOfferedBy(null)
     setMessage('')
+    playMoveSound(applied.move.captured !== undefined)
     bump()
     return true
   }
@@ -653,17 +682,6 @@ function ChessGame({
     } catch {
       setMessage('Clipboard unavailable. Use Export PGN instead.')
     }
-  }
-
-  function toggleTheme() {
-    const next = isLightTheme ? 'dark' : 'light'
-    document.documentElement.dataset.theme = next
-    try {
-      window.localStorage.setItem('cx-theme', next)
-    } catch {
-      // Theme preference is best-effort.
-    }
-    setIsLightTheme(next === 'light')
   }
 
   function nameFor(color: Color): string {
@@ -888,7 +906,7 @@ function ChessGame({
                     className="cx-game-board-menu-item"
                     onClick={() => {
                       setBoardMenuOpen(false)
-                      toggleTheme()
+                      navigate('/settings')
                     }}
                   >
                     Settings
@@ -961,7 +979,7 @@ function ChessGame({
                     className="cx-game-board-menu-item"
                     onClick={() => {
                       setBoardMenuOpen(false)
-                      toggleTheme()
+                      navigate('/settings')
                     }}
                   >
                     Settings

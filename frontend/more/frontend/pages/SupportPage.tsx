@@ -26,7 +26,7 @@ function SupportPage() {
           <span className="cx-pf-title-icon"><LifeBuoy size={18}/></span>
           <div><span className="cx-pf-eyebrow">HELP</span><h1>Support</h1></div>
         </div>
-        <button className="cx-pf-home-btn" onClick={() => navigate('/')}>Home</button>
+        <button className="cx-pf-home-btn" onClick={() => navigate('/home')}>Home</button>
       </header>
 
       <div className="cx-pf-body">

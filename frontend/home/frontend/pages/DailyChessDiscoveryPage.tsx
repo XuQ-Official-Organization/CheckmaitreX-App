@@ -68,7 +68,7 @@ export default function DailyChessDiscoveryPage() {
   return (
     <main className="cx-dcd-page">
       <header className="cx-openings-header">
-        <button type="button" className="glass-button" onClick={() => navigate('/')} aria-label="Back">
+        <button type="button" className="glass-button" onClick={() => navigate('/home')} aria-label="Back">
           <ArrowLeft size={17} /> Home
         </button>
         <h1>Daily Chess Discovery</h1>

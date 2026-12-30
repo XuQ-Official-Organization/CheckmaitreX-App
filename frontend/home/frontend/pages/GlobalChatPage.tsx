@@ -157,7 +157,7 @@ function GlobalChatPage() {
         <button
           type="button"
           className="cx-gcp-back"
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/home')}
           aria-label="Back to Home"
         >
           <ArrowLeft size={20} />

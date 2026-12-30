@@ -114,11 +114,11 @@ function getPrompts(activity?: Activity | null) {
 
 function StatusLabel({ status }: { status: Status }) {
   const labels: Record<Status, string> = {
-    online: 'ONLINE',
+    online: 'LOCAL PREVIEW',
     listening: 'LISTENING',
     thinking: 'THINKING',
     speaking: 'SPEAKING',
-    connecting: 'CONNECTING',
+    connecting: 'LOCAL PREVIEW',
     sleep: 'SLEEP MODE',
     offline: 'OFFLINE',
     error: 'ERROR',
@@ -720,7 +720,7 @@ export default function MaitronXAssistant({
         }
 
         .mx-status-online .mx-status-dot {
-          background: #55bd83;
+          background: #d9b45b;
         }
 
         .mx-status-listening .mx-status-dot {

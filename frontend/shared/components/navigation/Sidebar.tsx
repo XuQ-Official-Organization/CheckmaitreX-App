@@ -1,5 +1,5 @@
 
-import { NavLink } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import {
   House,
   Swords,
@@ -34,7 +34,7 @@ const navigation = [
   {
     title: 'MAIN',
     items: [
-      { label: 'Home', path: '/', icon: House, disabled: false, external: false },
+      { label: 'Home', path: '/home', icon: House, disabled: false, external: false },
       { label: 'Play', path: '/play', icon: Swords, disabled: false, external: false },
       { label: 'Puzzles', path: '/puzzles', icon: Puzzle, disabled: false, external: false },
       { label: 'Learn', path: '/learn', icon: GraduationCap, disabled: false, external: false },
@@ -46,9 +46,9 @@ const navigation = [
     items: [
       { label: 'Analysis', path: '/analysis', icon: BookOpen, disabled: false, external: false },
       { label: 'Opening Explorer', path: '/openings', icon: Compass, disabled: false, external: false },
-      { label: 'Practice', path: '', icon: Dumbbell, disabled: true, external: false },
-      { label: 'Insights', path: '', icon: Lightbulb, disabled: true, external: false },
-      { label: 'Vision', path: '', icon: Eye, disabled: true, external: false },
+      { label: 'Practice', path: '/practice', icon: Dumbbell, disabled: false, external: false },
+      { label: 'Insights', path: '/insights', icon: Lightbulb, disabled: false, external: false },
+      { label: 'Vision', path: '/vision', icon: Eye, disabled: false, external: false },
     ],
   },
   {
@@ -59,8 +59,8 @@ const navigation = [
       { label: 'Tournaments', path: '/play/tournaments', icon: Trophy, disabled: false, external: false },
       { label: 'Leaderboard', path: '/leaderboard', icon: BarChart3, disabled: false, external: false },
       { label: 'Friends', path: '/profile/friends', icon: UserRound, disabled: false, external: false },
-      { label: 'Messages', path: '', icon: MessageCircle, disabled: true, external: false },
-      { label: 'Clubs & Teams', path: '', icon: Network, disabled: true, external: false },
+      { label: 'Messages', path: '/messages', icon: MessageCircle, disabled: false, external: false },
+      { label: 'Clubs & Teams', path: '/clubs', icon: Network, disabled: false, external: false },
     ],
   },
   {
@@ -91,7 +91,7 @@ const navigation = [
 ]
 
 const mobileNavigation = [
-  { label: 'Home', path: '/', icon: House },
+  { label: 'Home', path: '/home', icon: House },
   { label: 'Play', path: '/play', icon: Swords },
   { label: 'Puzzles', path: '/puzzles', icon: Puzzle },
   { label: 'Learn', path: '/learn', icon: GraduationCap },
@@ -194,7 +194,7 @@ function Sidebar() {
                   <NavLink
                     key={item.path}
                     to={item.path}
-                    end={item.path === '/'}
+                    end={item.path === '/home'}
                     className={({ isActive }) =>
                       `sidebar-link${isActive ? ' active' : ''}`
                     }
@@ -232,9 +232,9 @@ function Sidebar() {
               Calculate. Conquer. Checkmate.
             </div>
 
-            <a href="/legal" className="sidebar-footer-legal">
+            <Link to="/legal" className="sidebar-footer-legal">
               Legal Center
-            </a>
+            </Link>
           </div>
         )}
       </aside>
@@ -246,7 +246,7 @@ function Sidebar() {
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === '/'}
+              end={item.path === '/home'}
               className={({ isActive }) =>
                 `mobile-nav-link${isActive ? ' active' : ''}`
               }

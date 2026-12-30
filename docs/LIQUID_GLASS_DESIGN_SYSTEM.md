@@ -1,4 +1,4 @@
-# CheckmaîtréX — Liquid Glass Design System (v3)
+# CheckmaîtréX — Liquid Glass Design System (v4)
 
 An original translucent design system inspired by modern iOS Liquid Glass
 principles. It is an independent web implementation: no Apple branding,
@@ -37,7 +37,7 @@ Defined in `liquid-glass.css` `:root`, deriving from the `--cx-*` palette:
 | `--color-bg-secondary` | `--cx-surface` | Raised surfaces |
 | `--color-bg-elevated` | `--cx-surface-2` | Cards |
 | `--color-text-primary` | `--cx-text` | Main text |
-| `--color-text-secondary` | `#c9c7c2` (dark) / `#34343c` (light) | Secondary text |
+| `--color-text-secondary` | `#c9c7c2` | Secondary text |
 | `--color-text-muted` | `--cx-muted` | Captions, hints |
 | `--color-accent` | `--cx-gold` | Brand accent |
 | `--color-accent-hover` | `--cx-gold-light` | Accent hover |
@@ -46,21 +46,28 @@ Defined in `liquid-glass.css` `:root`, deriving from the `--cx-*` palette:
 | `--board-light`, `--board-dark` | board themes | Square colors |
 | `--board-selected`, `--board-last-move`, `--board-legal-dot`, `--board-check` | board UI | Indicators |
 
-Light theme (`:root[data-theme='light']`, set from stored preference or
-system in `main.tsx`) redefines the `--cx-*` and `--glass-*` values; legacy
-pages with hard-coded dark surfaces (Home topbar/welcome, Play/Computer/
-Puzzles headers, Settings palette) received targeted overrides so text
-stays readable in both themes — verified by light-theme screenshots.
+**Dark theme only (owner directive, v4).** There is no light theme and no
+system-theme following: `main.tsx` always sets `data-theme='dark'` before
+first paint and migrates any stored `'light'`/`'system'` `cx-theme` value
+to `'dark'` (unrelated localStorage data is untouched). `color-scheme:
+dark` is declared in `global.css` and `index.html` so native controls,
+scrollbars, and browser chrome stay dark on Android. All
+`[data-theme='light']` rules were removed from the shared stylesheets; the
+canonical surfaces are `--cx-bg: #101214` with gold accents `--cx-gold-deep:
+#A67C1E`, `--cx-gold-mid: #B38724`, and the approved highlight `#D9B45B`.
+Intentionally retained light surfaces: chessboard squares/pieces (solid by
+design) and the small sample-QR quiet zone on Profile (a QR pattern needs
+a light background to scan).
 
 ## Glass material levels
 
 | Level | Use | Background | Blur (where supported) | Shadow |
 |---|---|---|---|---|
 | 0 | Ambient atmosphere | Static layered radial gradients on `.app-shell` (gold top-left, deep-red bottom-right echoes) | none | none |
-| 1 | Standard panels (`.glass-panel`) | `var(--glass-bg)` over opaque fallback | 14–18px, saturate 1.3 | soft |
-| 2 | Elevated cards (`GlassCard`, player bars) | `var(--glass-bg-elevated)` | 20px, saturate 1.45 | standard |
-| 3 | Floating nav/controls (sidebar, mobile tab bar, `.glass-floating`) | translucent dark/light | 24px, saturate 1.55 | floating |
-| 4 | Modals (`.glass-modal`, promotion dialog) | near-opaque | 10px over dimmed, blurred backdrop | floating |
+| 1 | Standard panels (`.glass-panel`) | `var(--glass-bg)` over opaque fallback | 14px, saturate 1.3 (8px ≤600px) | soft |
+| 2 | Elevated cards (`GlassCard`, player bars) | `var(--glass-bg-elevated)` | 18px, saturate 1.45 (10px ≤600px) | standard |
+| 3 | Floating nav/controls (sidebar, mobile tab bar, `.glass-floating`) | translucent dark | 22px, saturate 1.55 (14px ≤600px) | floating |
+| 4 | Modals (`.glass-modal`, promotion dialog) | near-opaque | 12px over dimmed, blurred backdrop (10px backdrop) | floating |
 
 Each level also sets `--lg-border`, `--lg-radius`, and an inset top-edge
 highlight (`--glass-edge-light`). A `.glass-surface::before` layer adds a
@@ -114,9 +121,9 @@ are never mistaken for finished features.
 - `prefers-reduced-motion` and the manual Reduce Motion setting
   (`data-motion='reduced'`) disable transitions/animations.
 - `@media (forced-colors: active)` replaces glass with Canvas/CanvasText.
-- Contrast defects found during the overhaul (invisible Play/Puzzles
-  header titles and washed-out Settings labels in light theme) were fixed
-  and re-screenshot verified.
+- Dark-only: OS/browser appearance (including Android Light mode and
+  `prefers-color-scheme: light`) cannot change the app; boot always forces
+  dark before first paint, so no light flash is possible.
 
 ## Performance considerations
 
@@ -149,8 +156,8 @@ CDP probe against the production build and are committed under
 with `metrics.json` (overflow + console-error results per route).
 
 Material changes visible in the after set: ambient gradient atmosphere,
-floating glass sidebar/tab-bar, glass topbars and headers (with readable
-light-theme text), translucent elevated cards on Home/Play/Puzzles,
+floating glass sidebar/tab-bar, glass topbars and headers, translucent
+elevated cards on Home/Play/Puzzles,
 glass-framed board with solid squares, Level-2 player bars, danger-tinted
 Resign, pill toggle switch, and a proper blurred modal for promotion.
 
@@ -204,7 +211,7 @@ below are independently implemented equivalents.
 ### Interactive prototype
 
 `/liquid-glass-lab` (linked from Settings → Appearance) demonstrates all
-of the above over light/dark/colour/textured/animated/board backgrounds,
+of the above over dark/colour/texture/board backgrounds,
 with a forced-opaque fallback toggle and tier switcher. Behavioral
 evidence: `docs/liquid-glass/INTERACTION_VERIFICATION.md`.
 Screenshots: `docs/liquid-glass/visual/`.
@@ -218,10 +225,9 @@ recorded in `docs/liquid-glass/LICENSE_AUDIT.md`.
 
 ## Known limitations
 
-- Light theme is token-driven; a few legacy pages still contain hard-coded
-  dark accents (kept intentionally where they read as brand surfaces,
-  e.g. the Home welcome card, whose text is pinned light).
-- No route-level code splitting yet (single JS chunk).
+- A few legacy pages still contain hard-coded dark accents (kept
+  intentionally where they read as brand surfaces, e.g. the Home welcome
+  card, whose text is pinned light).
 - Stockfish is not bundled; the computer opponent is a labelled local
   heuristic (depth 1–3). Chess variants use standard rules with an
   explicit notice.
