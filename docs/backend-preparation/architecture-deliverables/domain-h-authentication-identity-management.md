@@ -120,3 +120,47 @@ Supabase Auth/PostgreSQL remains a migration alternative only, not an active fai
 7. Turnstile tokens must be verified server-side; rate limits are independently enforced by Workers.
 
 Official sources and detailed decision record: see D60 in PROVIDER-REGISTRY.md.
+
+
+## 12. Fixed CMX Login architecture and lifecycle (D61 — owner-approved)
+
+This section is the implementation baseline for the first CMX Account authentication release. It supersedes earlier open-ended proposals where they conflict. The canonical endpoint schemas and security rules are in [CMX Login API Contracts and Session Security](CMX-LOGIN-API-CONTRACTS-AND-SESSION-SECURITY.md).
+
+### Fixed provider and responsibility boundary
+- Firebase Authentication standard Spark, Email/Password only: credential storage, password verification, Firebase ID/refresh token issuance, verification and reset action codes.
+- Cloudflare Worker Free: public CMX auth API, Turnstile Siteverify, Firebase REST adapter, token verification, account mapping, session issuance/revocation, authorization and rate limits.
+- Cloudflare D1 Free: canonical CMX user/account data, Firebase identity mapping, CMX session records and security audit events.
+- Cloudflare Turnstile Free: server-verified anti-automation challenge.
+- Firebase built-in account-management email: verification and password-reset delivery. No separate email vendor for initial login.
+
+### Fixed account lifecycle
+1. Registration creates a Firebase credential and a canonical CMX account/identity mapping.
+2. New accounts begin in `pending_email_verification`; they receive a restricted verification-only session, not access to normal protected product APIs.
+3. Worker confirms Firebase email action code server-side, performs a fresh account lookup, records `email_verified_at`, and transitions the account to `active` only if no administrative restriction applies.
+4. Login accepts email, username or CMX Player ID. Username/Player ID are resolved server-side to the canonical account email; Firebase remains the credential verifier.
+5. Logout revokes the current CMX session. Logout-all revokes every CMX session for the canonical user.
+6. Password-reset completion is processed through the Worker using the Firebase action code; after Firebase accepts the new password, all CMX sessions for that user are revoked and the user must sign in again.
+7. CMX account status, roles, permissions, Player ID, chess title and verified badge are always read from D1 and never trusted from Firebase custom claims or client input.
+
+### Fixed session policy
+- Opaque 256-bit random session secret in a Secure, HttpOnly, SameSite=Strict, Path=/ host-only cookie named `__Host-cmx_session`.
+- Store only a SHA-256 digest of the random session secret in D1; never store the raw cookie value.
+- Store Firebase refresh-token material encrypted with AES-256-GCM using a Worker secret; persist a key version for rotation. Never store plaintext refresh tokens or passwords.
+- Idle expiry: 7 days. Absolute expiry: 30 days. Rotate the session secret at least every 24 hours and on privilege/security-sensitive transitions. Revoke the previous digest atomically.
+- Refresh Firebase credentials server-side before ID-token expiry; verify Firebase token signature, issuer, audience, subject and time claims. Use Firebase `accounts:lookup` to check `disabled`, `emailVerified` and `validSince` against token `auth_time` before accepting a session. Do not rely on signature validation alone for revocation.
+- Every protected request checks the CMX session and current account status. Do not trust stale client profile/role state. Any bounded cache of Firebase account lookup is prohibited in the initial release; measure latency/quota before considering a separately reviewed cache.
+- Update last-seen metadata at most once per five minutes per session to avoid unnecessary D1 writes.
+
+### Fixed browser topology
+The browser must call the Worker through a same-origin application route (for example, Vercel `/api/*` rewrite to the Worker). The Worker must not rely on third-party cookies from a separate `workers.dev` origin. If the current host cannot provide a verified same-origin reverse proxy, block browser-session implementation until routing is resolved; do not weaken cookie attributes to work around it.
+
+### Fixed login identifier and account policy
+- One CMX account per normalized email address; email uniqueness is enforced by D1.
+- Login identifier accepts email, username or CMX Player ID. Username normalization is lowercase using a documented Unicode policy; do not apply provider-specific email transformations such as removing dots or plus suffixes.
+- Usernames and Player IDs are lookup identifiers only; Firebase password sign-in always uses the account email resolved server-side.
+- Unknown, suspended, locked, disabled, unverified and incorrect-credential cases return non-enumerating public errors. Detailed reasons belong only in protected audit telemetry.
+
+### Explicit exclusions
+Google, Chess.com and Lichess OAuth; phone/SMS; Firebase Identity Platform; social account linking; magic links; third-party transactional email; and any paid provider feature are outside this first authentication release.
+
+**Status:** Architecture fixed for implementation planning. No provider account, Worker, D1 database, secret, migration, or application integration has been created or changed by this documentation decision.
