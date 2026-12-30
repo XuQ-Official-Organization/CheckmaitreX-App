@@ -411,7 +411,7 @@ export default function MaitronXPage() {
           type="button"
           className="mx-page-icon"
           aria-label="Back to homepage"
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/home')}
         >
           <ArrowLeft size={19} />
         </button>

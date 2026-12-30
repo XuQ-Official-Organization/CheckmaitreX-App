@@ -41,7 +41,7 @@ function ExplorerPage() {
           <span className="cx-pf-title-icon"><Compass size={18}/></span>
           <div><span className="cx-pf-eyebrow">OPENING EXPLORER</span><h1>Explorer</h1></div>
         </div>
-        <button className="cx-pf-home-btn" onClick={() => navigate('/')}>Home</button>
+        <button className="cx-pf-home-btn" onClick={() => navigate('/home')}>Home</button>
       </header>
 
       <div className="cx-pf-body">

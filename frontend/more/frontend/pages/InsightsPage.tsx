@@ -43,7 +43,7 @@ function InsightsPage() {
           <span className="cx-pf-title-icon"><Lightbulb size={18}/></span>
           <div><span className="cx-pf-eyebrow">ACCOUNT INSIGHTS</span><h1>Insights</h1></div>
         </div>
-        <button className="cx-pf-home-btn" onClick={() => navigate('/')}>Home</button>
+        <button className="cx-pf-home-btn" onClick={() => navigate('/home')}>Home</button>
       </header>
 
       <div className="cx-pf-hero">
