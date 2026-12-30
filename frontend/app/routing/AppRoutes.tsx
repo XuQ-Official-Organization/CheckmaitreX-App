@@ -1,4 +1,4 @@
-import { lazy } from 'react'
+import { lazy, Suspense } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout'
 
@@ -21,7 +21,7 @@ function NotFoundPage() {
         <p style={{ color: 'var(--color-text-secondary)', margin: '0 0 20px' }}>
           The page you asked for does not exist in CheckmaîtréX.
         </p>
-        <Link to="/" className="glass-button glass-button-primary">
+        <Link to="/home" className="glass-button glass-button-primary">
           Back to Home
         </Link>
       </div>
@@ -29,7 +29,11 @@ function NotFoundPage() {
   )
 }
 
-// Route-level lazy imports keep the initial mobile shell smaller.
+// Public Landing Page (frontend-only)
+const LandingPage = lazy(() => import('../../landing/frontend/pages/LandingPage'))
+const PublicAuthPage = lazy(() => import('../../landing/frontend/pages/PublicAuthPage'))
+
+// App shell and routes
 const MaitronXPage = lazy(() => import('../../shared/features/assistant/frontend/pages/MaitronXPage'))
 const HomePage = lazy(() => import('../../home/frontend/pages/HomePage'))
 const GlobalChatPage = lazy(() => import('../../home/frontend/pages/GlobalChatPage'))
@@ -118,405 +122,127 @@ const SearchPage = lazy(() => import('../../shared/features/search/frontend/page
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<AppLayout />}>
+      {/* PUBLIC LANDING ROUTES (outside AppLayout) */}
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/sign-in" element={<PublicAuthPage />} />
+      <Route path="/register" element={<PublicAuthPage />} />
+      <Route path="/auth" element={<PublicAuthPage />} />
 
+      {/* MAIN APP (inside AppLayout) */}
+      <Route path="/home" element={<AppLayout />}>
         {/* SHARED FEATURES */}
-
-        <Route
-          path="notifications"
-          element={<NotificationsPage />}
-        />
-
-        <Route
-          path="profile/select-flair"
-          element={<FlairSelectionPage />}
-        />
-
-        <Route
-          path="profile/select-country"
-          element={<CountrySelectionPage />}
-        />
-
-        <Route
-          path="profile/select-avatar"
-          element={<ProfileAvatarSelectionPage />}
-        />
-
-        <Route
-          path="profile/select-cover"
-          element={<ProfileCoverSelectionPage />}
-        />
-
-        <Route
-          path="profile/edit"
-          element={<EditProfilePage />}
-        />
-
-        <Route
-          path="profile/title-application"
-          element={<TitleApplicationPage />}
-        />
-
-        <Route
-          path="profile/ratings"
-          element={<ProfileRatingsPage />}
-        />
-
-        <Route
-          path="profile/games"
-          element={<ProfileGamesPage />}
-        />
-
-        <Route
-          path="profile/friends"
-          element={<ProfileFriendsPage />}
-        />
-
-        <Route
-          path="profile/achievements"
-          element={<ProfileAchievementsPage />}
-        />
-
-        <Route
-          path="profile"
-          element={<ProfilePage />}
-        />
-
-        <Route
-          path="streak"
-          element={<StreakPage />}
-        />
-
-        <Route
-          path="streak-flame-lab"
-          element={<StreakFlameLabPage />}
-        />
-
-        <Route
-          path="search"
-          element={<SearchPage />}
-        />
+        <Route index element={<HomePage />} />
+        <Route path="notifications" element={<NotificationsPage />} />
+        <Route path="profile/select-flair" element={<FlairSelectionPage />} />
+        <Route path="profile/select-country" element={<CountrySelectionPage />} />
+        <Route path="profile/select-avatar" element={<ProfileAvatarSelectionPage />} />
+        <Route path="profile/select-cover" element={<ProfileCoverSelectionPage />} />
+        <Route path="profile/edit" element={<EditProfilePage />} />
+        <Route path="profile/title-application" element={<TitleApplicationPage />} />
+        <Route path="profile/ratings" element={<ProfileRatingsPage />} />
+        <Route path="profile/games" element={<ProfileGamesPage />} />
+        <Route path="profile/friends" element={<ProfileFriendsPage />} />
+        <Route path="profile/achievements" element={<ProfileAchievementsPage />} />
+        <Route path="profile" element={<ProfilePage />} />
+        <Route path="streak" element={<StreakPage />} />
+        <Route path="streak-flame-lab" element={<StreakFlameLabPage />} />
+        <Route path="search" element={<SearchPage />} />
 
         {/* HOME */}
+        <Route path="maitronx" element={<MaitronXPage />} />
+        <Route path="global-chat" element={<GlobalChatPage />} />
 
-        <Route
-          index
-          element={<HomePage />}
-        />
-
-        <Route
-            path="maitronx"
-           element={<MaitronXPage />}
-        />
-
-        <Route
-          path="global-chat"
-          element={<GlobalChatPage />}
-        />
         {/* PLAY */}
-
-        <Route
-          path="play"
-          element={<PlayPage />}
-        />
-
+        <Route path="play" element={<PlayPage />} />
         <Route path="play/now" element={<LocalGamePage />} />
-
         <Route path="play/local" element={<LocalGamePage />} />
-
-        <Route
-          path="play/computer"
-          element={<PlayComputerPage />}
-        />
-
+        <Route path="play/computer" element={<PlayComputerPage />} />
         <Route path="play/computer/game" element={<ComputerGamePage />} />
-
         <Route path="analysis" element={<AnalysisPage />} />
-
         <Route path="openings" element={<OpeningsPage />} />
-
         <Route path="history" element={<GameHistoryPage />} />
-
         <Route path="leaderboard" element={<LeaderboardPage />} />
-
         <Route path="liquid-glass-lab" element={<LiquidGlassLabPage />} />
-
-        <Route
-          path="play/friend"
-          element={<PlayFriendPage />}
-        />
-
-        <Route
-          path="invite/:inviteCode"
-          element={<PlayDestinationPage title="Friend Invite" />}
-        />
-
-        <Route
-          path="play/friend/challenge"
-          element={<SendChallengeLinkPage />}
-        />
-
+        <Route path="play/friend" element={<PlayFriendPage />} />
+        <Route path="invite/:inviteCode" element={<PlayDestinationPage title="Friend Invite" />} />
+        <Route path="play/friend/challenge" element={<SendChallengeLinkPage />} />
         <Route path="play/friend/pass-and-play" element={<LocalGamePage />} />
-
-        <Route
-          path="play/coach"
-          element={<PlayCoachPage />}
-        />
-
-        <Route
-          path="play/tournaments"
-          element={<PlayTournamentsPage />}
-        />
-
-        <Route
-          path="play/tournaments/:tournamentId"
-          element={<TournamentDetailsPage />}
-        />
-
-        <Route
-          path="player/:playerId"
-          element={<OtherPlayerProfilePage />}
-        />
-
-        <Route
-          path="chess-lab"
-          element={<ChessLabPage />}
-        />
-
-        <Route
-          path="daily-chess-discovery"
-          element={<DailyChessDiscoveryPage />}
-        />
-
-        <Route
-          path="play-features"
-          element={<PlayFeaturesPage />}
-        />
-
-        <Route
-          path="tournaments"
-          element={<TournamentsPage />}
-        />
-
-        <Route
-          path="chess-calendar"
-          element={<ChessCalendarPage />}
-        />
-
-        <Route
-          path="live-rankings"
-          element={<LiveRankingsPage />}
-        />
+        <Route path="play/coach" element={<PlayCoachPage />} />
+        <Route path="play/tournaments" element={<PlayTournamentsPage />} />
+        <Route path="play/tournaments/:tournamentId" element={<TournamentDetailsPage />} />
+        <Route path="player/:playerId" element={<OtherPlayerProfilePage />} />
+        <Route path="chess-lab" element={<ChessLabPage />} />
+        <Route path="daily-chess-discovery" element={<DailyChessDiscoveryPage />} />
+        <Route path="play-features" element={<PlayFeaturesPage />} />
+        <Route path="tournaments" element={<TournamentsPage />} />
+        <Route path="chess-calendar" element={<ChessCalendarPage />} />
+        <Route path="live-rankings" element={<LiveRankingsPage />} />
 
         {/* PUZZLES */}
-
-        <Route
-          path="puzzles"
-          element={<PuzzlesPage />}
-        />
-
-        <Route
-          path="puzzles/play"
-          element={<PlayPuzzlesPage />}
-        />
-
-        <Route
-          path="puzzles/daily"
-          element={<DailyPuzzlePage />}
-        />
-
-        <Route
-            path="puzzles/dashboard"
-           element={<PuzzleDashboardPage />}
-         />
-
-        <Route
-           path="puzzles/dashboard/:mode"
-          element={<PuzzleDashboardPage />}
-         />
-
-        <Route
-          path="puzzles/history"
-          element={<PuzzleHistoryPage />}
-       />
-        
-        <Route
-          path="puzzles/area/:areaId/level/:level"
-          element={<PuzzleLevelPage />}
-        />
-
-        {/* PUZZLE THEMES */}
-
-        <Route
-          path="puzzles/themes"
-          element={<PuzzleThemesPage />}
-        />
-
-        <Route
-          path="puzzles/themes/:categorySlug"
-          element={<PuzzleThemeCategoryPage />}
-        />
-
-        <Route
-          path="puzzles/themes/:categorySlug/:themeSlug"
-          element={<PuzzleThemeDetailPage />}
-        />
-
-        <Route
-          path="puzzles/themes/:categorySlug/:themeSlug/:setId"
-          element={<PuzzleThemeSetPage />}
-        />
-
-        <Route
-          path="puzzles/streak"
-         element={<PuzzleXStreakPage />}
-        />
-
-       <Route
-           path="puzzles/storm"
-           element={<PuzzleStormPage />}
-        />
-        
-        <Route
-          path="puzzles/rush"
-          element={<PuzzleRushPage />}
-        />
-
-      <Route
-        path="puzzles/battle"
-       element={<PuzzleBattlePage />}
-       />
-
-       <Route
-          path="puzzles/turbo"
-          element={<PuzzleTurboPage />}
-        />
-        
-        <Route
-          path="puzzles/solve"
-          element={<PuzzleSolvePage />}
-        />
-
-        <Route
-          path="puzzles/:section"
-          element={<PuzzleDestinationPage />}
-        />
+        <Route path="puzzles" element={<PuzzlesPage />} />
+        <Route path="puzzles/play" element={<PlayPuzzlesPage />} />
+        <Route path="puzzles/daily" element={<DailyPuzzlePage />} />
+        <Route path="puzzles/dashboard" element={<PuzzleDashboardPage />} />
+        <Route path="puzzles/dashboard/:mode" element={<PuzzleDashboardPage />} />
+        <Route path="puzzles/history" element={<PuzzleHistoryPage />} />
+        <Route path="puzzles/area/:areaId/level/:level" element={<PuzzleLevelPage />} />
+        <Route path="puzzles/themes" element={<PuzzleThemesPage />} />
+        <Route path="puzzles/themes/:categorySlug" element={<PuzzleThemeCategoryPage />} />
+        <Route path="puzzles/themes/:categorySlug/:themeSlug" element={<PuzzleThemeDetailPage />} />
+        <Route path="puzzles/themes/:categorySlug/:themeSlug/:setId" element={<PuzzleThemeSetPage />} />
+        <Route path="puzzles/streak" element={<PuzzleXStreakPage />} />
+        <Route path="puzzles/storm" element={<PuzzleStormPage />} />
+        <Route path="puzzles/rush" element={<PuzzleRushPage />} />
+        <Route path="puzzles/battle" element={<PuzzleBattlePage />} />
+        <Route path="puzzles/turbo" element={<PuzzleTurboPage />} />
+        <Route path="puzzles/solve" element={<PuzzleSolvePage />} />
+        <Route path="puzzles/:section" element={<PuzzleDestinationPage />} />
 
         {/* LEARN */}
-
-        <Route
-          path="learn"
-          element={<LearnPage />}
-        />
+        <Route path="learn" element={<LearnPage />} />
 
         {/* WATCH */}
+        <Route path="watch" element={<WatchPage />} />
 
-        <Route
-          path="watch"
-          element={<WatchPage />}
-        />
+        {/* MORE */}
+        <Route path="more" element={<MorePage />} />
+        <Route path="explorer" element={<ExplorerPage />} />
+        <Route path="practice" element={<PracticePage />} />
+        <Route path="insights" element={<InsightsPage />} />
+        <Route path="vision" element={<VisionPage />} />
+        <Route path="solo-chess" element={<SoloChessPage />} />
+        <Route path="events" element={<EventsPage />} />
+        <Route path="messages" element={<MessagesPage />} />
+        <Route path="forums" element={<ForumsPage />} />
+        <Route path="clubs" element={<ClubsPage />} />
+        <Route path="articles" element={<ArticlesPage />} />
+        <Route path="news" element={<NewsPage />} />
+        <Route path="help" element={<HelpCenterPage />} />
+        <Route path="support" element={<SupportPage />} />
 
-{/* MORE */}
+        <Route path="settings" element={<SettingsPage />} />
+        <Route path="settings/account" element={<AccountSettingsPage />} />
 
-<Route
-  path="more"
-  element={<MorePage />}
-/>
-
-<Route path="explorer" element={<ExplorerPage />} />
-<Route path="practice" element={<PracticePage />} />
-<Route path="insights" element={<InsightsPage />} />
-<Route path="vision" element={<VisionPage />} />
-<Route path="solo-chess" element={<SoloChessPage />} />
-<Route path="events" element={<EventsPage />} />
-<Route path="messages" element={<MessagesPage />} />
-<Route path="forums" element={<ForumsPage />} />
-<Route path="clubs" element={<ClubsPage />} />
-<Route path="articles" element={<ArticlesPage />} />
-<Route path="news" element={<NewsPage />} />
-<Route path="help" element={<HelpCenterPage />} />
-<Route path="support" element={<SupportPage />} />
-
-<Route
-  path="settings"
-  element={<SettingsPage />}
-/>
-
-        <Route
-  path="settings/account"
-  element={<AccountSettingsPage />}
-/>
-
-                {/* LEGAL CENTER */}
-
-        <Route
-          path="legal"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="terms"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="privacy"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="cookies"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="copyright"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="licenses"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="community-guidelines"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="fair-play"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="child-safety"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="membership-terms"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="refund-policy"
-          element={<LegalCenterPage />}
-        />
-
-        <Route
-          path="ai-policy"
-          element={<LegalCenterPage />}
-        />
-        
-<Route
-  path="corporate"
-  element={<Navigate to="/more" replace />}
-/>
+        {/* LEGAL CENTER */}
+        <Route path="legal" element={<LegalCenterPage />} />
+        <Route path="terms" element={<LegalCenterPage />} />
+        <Route path="privacy" element={<LegalCenterPage />} />
+        <Route path="cookies" element={<LegalCenterPage />} />
+        <Route path="copyright" element={<LegalCenterPage />} />
+        <Route path="licenses" element={<LegalCenterPage />} />
+        <Route path="community-guidelines" element={<LegalCenterPage />} />
+        <Route path="fair-play" element={<LegalCenterPage />} />
+        <Route path="child-safety" element={<LegalCenterPage />} />
+        <Route path="membership-terms" element={<LegalCenterPage />} />
+        <Route path="refund-policy" element={<LegalCenterPage />} />
+        <Route path="ai-policy" element={<LegalCenterPage />} />
+        <Route path="corporate" element={<Navigate to="/more" replace />} />
 
         <Route path="*" element={<NotFoundPage />} />
-
       </Route>
+
+      {/* FALLBACK: redirect unknown routes to landing */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

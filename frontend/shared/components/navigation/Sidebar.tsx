@@ -34,7 +34,7 @@ const navigation = [
   {
     title: 'MAIN',
     items: [
-      { label: 'Home', path: '/', icon: House, disabled: false, external: false },
+      { label: 'Home', path: '/home', icon: House, disabled: false, external: false },
       { label: 'Play', path: '/play', icon: Swords, disabled: false, external: false },
       { label: 'Puzzles', path: '/puzzles', icon: Puzzle, disabled: false, external: false },
       { label: 'Learn', path: '/learn', icon: GraduationCap, disabled: false, external: false },
@@ -91,7 +91,7 @@ const navigation = [
 ]
 
 const mobileNavigation = [
-  { label: 'Home', path: '/', icon: House },
+  { label: 'Home', path: '/home', icon: House },
   { label: 'Play', path: '/play', icon: Swords },
   { label: 'Puzzles', path: '/puzzles', icon: Puzzle },
   { label: 'Learn', path: '/learn', icon: GraduationCap },

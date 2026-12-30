@@ -144,7 +144,7 @@ function PlayPage() {
   const navigate = useNavigate()
 
   const goBack = () => {
-    navigate('/')
+    navigate('/home')
   }
 
   const [activePanel, setActivePanel] = useState<PanelType>(null)

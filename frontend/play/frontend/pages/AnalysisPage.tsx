@@ -82,7 +82,7 @@ function AnalysisPage() {
             <h1>Analysis</h1>
           </div>
         </div>
-        <button className="cx-pf-home-btn" onClick={() => navigate('/')}>Home</button>
+        <button className="cx-pf-home-btn" onClick={() => navigate('/home')}>Home</button>
       </header>
 
       <div className="cx-pf-tabs" role="tablist">

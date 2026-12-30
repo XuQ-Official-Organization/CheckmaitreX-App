@@ -50,7 +50,7 @@ function GameHistoryPage() {
         <button
           type="button"
           className="glass-button"
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/home')}
           aria-label="Back to Home"
         >
           <ArrowLeft size={17} /> Home

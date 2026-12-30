@@ -407,7 +407,7 @@ function PlayComputerPage() {
         zIndex: 100,
       }}>
         {[
-          { icon: Home, label: 'Home', path: '/' },
+          { icon: Home, label: 'Home', path: '/home' },
           { icon: Play, label: 'Play', path: '/play', active: true },
           { icon: Puzzle, label: 'Puzzles', path: '/puzzles' },
           { icon: Eye, label: 'Watch', path: '/watch' },

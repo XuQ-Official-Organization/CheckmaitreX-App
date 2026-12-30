@@ -152,7 +152,7 @@ function LearnPage() {
       <header className="learn-header">
         <button
           className="learn-icon-btn"
-          onClick={() => (panel ? setPanel('') : navigate('/'))}
+          onClick={() => (panel ? setPanel('') : navigate('/home'))}
           aria-label="Back"
         >
           <ArrowLeft size={20} />
