@@ -3,7 +3,7 @@
 **Repository:** `XuQ-Official-Organization/CheckmaîtreX-App`  
 **Branch:** `docs/backend-provider-preparation`  
 **Deliverable:** Domain N of 25 (architecture domains A–Y)  
-**Status:** Proposed — architecture documentation only, no application code changes  
+**Status:** Owner-approved Turnstile security component direction — documentation only; configuration and verification pending  
 **Provider research source:** `docs/backend-preparation/PROVIDER-REGISTRY.md` (D01–D59) — reused by reference, not duplicated
 
 ## 1. Domain purpose and scope
@@ -23,17 +23,17 @@ This domain is preparation only. Production security is not certified (per IMPLE
 
 Candidates (from provider registry §4.2, D14, D15, D18, D20, D29, D33):
 
-- **Bot / abuse entry protection:** Cloudflare Turnstile — preferred free candidate for registration, login abuse controls, and sensitive public forms; up to 20 widgets and unlimited challenges/verification requests on Free; not authentication, fraud detection, spam-content moderation, or authorization; server-side token verification mandatory
+- **Bot / abuse entry protection:** Cloudflare Turnstile Free — selected for CMX registration/login/recovery abuse controls; up to 20 widgets, unlimited challenges/verification requests and up to 10 hostnames per widget; not authentication, fraud detection, content moderation or authorization; server-side Siteverify mandatory
 - **WAF / edge protection:** provider-managed WAF candidate; do not treat a second product in the same provider account as an independent failure domain; application-level rate limits plus emergency feature lockdown as fallback
 - **Secrets and key management:** provider-native secrets useful as emergency controls but may share the same account/control-plane failure domain; secrets stored only in approved GitHub/Cloudflare secret stores, never in docs/frontend/Git
 - **Supply-chain scanning:** D1 (document OCR/malware/backup catalog) and D29 (developer security) referenced for SAST/SCA context
 
-No security provider is selected.
+Turnstile is selected as the initial bot-protection component. Workers Free is selected as the API enforcement layer and D1 Free as the CMX account/session data store (D60). No security integration has been configured or tested.
 
 ## 4. Security design (documentation only)
 
-- **Bot protection:** Turnstile on registration, login abuse controls, and sensitive public forms; server-side verification of Turnstile tokens; not used for authorization or content moderation
-- **Rate limiting:** application-level rate limits at the backend edge (Workers) to protect quotas and prevent abuse; emergency feature lockdown available
+- **Bot protection:** Turnstile widget on registration/login/recovery risk controls; Worker must call Siteverify and reject missing, invalid, expired or replayed tokens. A client-side widget result is not sufficient.
+- **Rate limiting:** Workers enforce independent per-IP, per-account and per-action limits for registration, login, verification resend and recovery; avoid account-enumeration leaks and allow safe recovery from false positives.
 - **Secrets management:** provider credentials, API keys, and signing keys stored only in approved GitHub/Cloudflare secret stores; never committed to Git, never in documentation examples, never in frontend code or public build artifacts
 - **No secrets in documentation:** this and all architecture deliverables contain no provider credentials or secrets
 - **Input validation:** all backend input validated and sanitized at the edge before reaching business logic or providers
@@ -59,7 +59,7 @@ No provider research is duplicated here; provider names, allowances, and sources
 
 | Concern | Constraint | Architectural consequence |
 |---|---|---|
-| Turnstile Free | Up to 20 widgets; unlimited challenges/verification requests; hostname and analytics restrictions | Widget count bounded; hostname must match deployment |
+| Turnstile Free | Up to 20 widgets; unlimited challenges/verification requests; up to 10 hostnames/widget; 7-day analytics lookback | Widget count bounded; hostname allowlist and server-side Siteverify required |
 | WAF free tier | Provider-specific rule/request limits | Rate limits and basic protection within free allowance; advanced WAF features deferred |
 | Secrets | No free/paid distinction; must not be committed | Secret store usage is operational, not quota-bound; rotation procedure required |
 | Supply-chain scanning | GitHub Actions hosted minutes | CI scanning bounded by Actions allowance for repository visibility/account plan |
@@ -88,7 +88,23 @@ Before security controls protect production:
 
 ## 10. Status
 
-Proposed. Architecture documentation only. No application code changes. Committed on `docs/backend-provider-preparation` only.
+Owner-approved Turnstile component direction for initial CMX Login (D60). Configuration, Siteverify testing, rate-limit tests, token-revocation design and security review remain pending; no application or production changes have been made.
 
 ---
 *End of Domain N deliverable.*
+ 
+## 11. Owner-approved CMX Login security components and mandatory gates (D60)
+
+Cloudflare Turnstile Free is selected for registration, login and recovery abuse protection. Cloudflare Workers Free is the selected API enforcement layer. These components do not replace CMX authorization or session security.
+
+- Turnstile Siteverify must be called server-side. Client-side widget completion is not proof of verification.
+- Worker rate limits must independently cover registration, login, verification resend and password recovery.
+- Firebase ID-token signature validation alone does not establish revocation. A Workers-compatible Firebase revocation/password-reset propagation strategy must be demonstrated before implementation.
+- CMX owns revocable application sessions; store only protected/hashed session secrets, rotate them, support logout and per-session/admin revocation, and enforce account status on protected routes.
+- Firebase private credentials, Turnstile secret and CMX session-signing secrets must remain in approved server-side secret stores. Public site keys are not secret; secret keys must never enter frontend bundles, docs or Git.
+- No Turnstile widget, secret, rate-limit rule or production security setting has been configured.
+
+Official sources:
+- https://developers.cloudflare.com/turnstile/plans/
+- https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
+- https://firebase.google.com/docs/auth/manage-sessions
