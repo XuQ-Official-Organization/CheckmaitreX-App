@@ -120,3 +120,29 @@ All 25 architecture deliverables (domains A–Y) are committed and verified on `
 
 ---
 *End of Domain Y deliverable (closure).*
+
+## 8. CMX Login architecture decisions — D61 fixed baseline
+
+The following decisions resolve the initial CMX Login architecture for implementation planning. They supersede conflicting provisional language in earlier ADR entries; historical decisions remain traceable rather than silently deleted.
+
+| ADR | Decision | Status | Consequence |
+|---|---|---|---|
+| ADR-H-01 | Firebase Authentication standard Spark, Email/Password only | Owner-approved | Firebase owns passwords and credential verification; no phone/SMS or Identity Platform |
+| ADR-C-01 | Cloudflare D1 Free is canonical CMX account/session store | Owner-approved direction | CMX UUID remains canonical; Firebase UID is an external identity subject |
+| ADR-B-01 | Cloudflare Worker Free is the CMX auth API boundary | Owner-approved direction | Frontend never calls Firebase directly in initial flow |
+| ADR-N-01 | Cloudflare Turnstile Free with mandatory server-side Siteverify | Owner-approved | Challenge is abuse mitigation, not authentication or authorization |
+| ADR-H-02 | CMX-owned opaque revocable session cookie | Fixed | 256-bit random secret, digest-only D1 storage, 7-day idle / 30-day absolute expiry, daily rotation |
+| ADR-H-03 | Firebase revocation checks through account lookup | Fixed | Check disabled/emailVerified/validSince; signature-only verification is insufficient |
+| ADR-B-02 | Same-origin app route proxies to Worker | Fixed release requirement | No third-party cookie dependency; missing route blocks implementation |
+| ADR-H-04 | Email verification required before full account activation | Fixed | Pending accounts receive restricted verification-only access |
+| ADR-H-05 | Password-reset completion revokes all CMX sessions | Fixed | User must authenticate again after reset |
+
+### D61 decision notes
+- Login identifiers: email, username or CMX Player ID; server resolves non-email identifiers to the account email before Firebase password sign-in.
+- Account uniqueness: one normalized email per CMX account; unique username and immutable unique Player ID.
+- Session: `__Host-cmx_session`, Secure/HttpOnly/SameSite=Strict/Path=/, host-only; CSRF and exact Origin checks on unsafe requests.
+- Registration: Firebase credential creation and D1 account/identity creation use idempotency and compensating deletion on partial failure.
+- Provider scope excludes social OAuth, SMS, magic links, separate email vendor, and paid services.
+- Fixed API contracts, request/response shapes, status codes, D1 tables, and release gates are in [CMX Login API Contracts and Session Security](CMX-LOGIN-API-CONTRACTS-AND-SESSION-SECURITY.md).
+
+**Traceability:** D60 records the owner-approved provider stack. D61 converts that direction into a fixed implementation contract. This is not evidence of provider connection, implementation, test completion, staging approval, production approval or deployment.
