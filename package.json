@@ -18,7 +18,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.1",
-    "three": "^0.180.0"
+    "three": "^0.180.0",
+    "typescript": "^7.1.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",
@@ -28,7 +29,6 @@
     "@vitejs/plugin-react": "^4.3.4",
     "axe-core": "^4.14.1",
     "tailwindcss": "^4.1.0",
-    "typescript": "^7.1.2",
     "vite": "^6.0.5"
   }
 }
