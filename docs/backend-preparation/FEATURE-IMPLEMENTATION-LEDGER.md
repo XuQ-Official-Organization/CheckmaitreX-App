@@ -124,8 +124,9 @@ Each commit on branch `docs/backend-provider-preparation` is pushed to GitHub an
 | # | Commit SHA | Deliverable(s) | Branch | Verified via fetch | Date |
 |---|------------|----------------|--------|--------------------|------|
 | — | 22e7a4c8bf6fb96465ec518d7c9b36e08b5fdc54 | Base (existing research preserved) | docs/backend-provider-preparation | Yes (origin matches) | 2026-12-29 |
-
-*(Commit SHAs for the ten preparation deliverables are recorded as each deliverable is committed and verified.)*
+| 1 | 849f98a014d560f48013773a87732dbddbd4234b | Preserve prior verified documentation: FINAL_HANDOFF_REPORT.md, docs/ARCHITECTURE_REFERENCE.md, docs/DESIGN_DECISIONS.md, docs/IMPLEMENTATION_STATUS.md, docs/KNOWN_LIMITATIONS.md, docs/PROJECT_BASELINE.md, docs/RELEASE_HISTORY.md, docs/RESEARCH_MASTER.md | docs/backend-provider-preparation | Yes (pushed + origin matches) | 2026-12-30 |
+| 2 | 2f3fda33d663b4a29cfb7ff7a5675bc4e3798a07 | Add final consolidation deliverables: FINAL-CONSOLIDATED-REPORT.md (sections A–Y) + 10 supporting audits/ledger/gates docs | docs/backend-provider-preparation | Yes (pushed, then merged into b17757aa) | 2026-12-30 |
+| 3 | b17757aaa9d258498b2395481b890c6adaeb9c4b | Merge remote provider research (D37–D50, Phase 1 audit) with consolidation deliverables; FINAL-CONSOLIDATED-REPORT.md preserved from origin | docs/backend-provider-preparation | Yes (local == remote == b17757aa via git fetch origin) | 2026-12-30 |
 
 ## 5. Status transition log
 
