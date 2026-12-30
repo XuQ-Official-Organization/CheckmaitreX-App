@@ -16,9 +16,9 @@ The first backend workstream is **CMX Account**. The initial authentication scop
 - No authentication/database provider has been selected or approved.
 - Cloudflare D1 remains a candidate from Domain C, not an approved production choice.
 
-## 2. Core CMX Account table — owner-provided fields
+## 2. Core CMX Account table — owner-provided fields and confirmed additions
 
-The following 11 fields are preserved exactly as supplied by the product owner:
+The original 11 fields supplied by the product owner are preserved. Two additional fields have now been requested and confirmed for inclusion in the proposed core account model, bringing the proposed core table to 13 fields:
 
 | Field | Proposed meaning | Proposed constraint / handling |
 |---|---|---|
@@ -32,12 +32,35 @@ The following 11 fields are preserved exactly as supplied by the product owner:
 | `account_status` | Backend-controlled account lifecycle state | Constrained values; never trusted from client input |
 | `created_at` | Account creation timestamp | UTC |
 | `updated_at` | Last account-record update timestamp | UTC |
+| `verified_badge` | Official CheckmaîtréX verified badge, visually similar in concept to Facebook's blue verification badge | Boolean; default false; granted/revoked only by authorized CMX administrators or a controlled verification process |
+| `country_code` | Country associated with the account | Store standardized ISO 3166-1 alpha-2 code (for example, `PH`); do not store arbitrary free-form country names |
 
 The `cmx_password` field name is retained from the owner-provided list. Its value must be a modern password hash produced by a vetted implementation; raw passwords must never be stored, logged, or returned. The hashing algorithm and parameters remain subject to runtime/provider compatibility and security review before implementation.
 
-## 3. Recommended security/lifecycle fields
+## 3. Verified badge and country behavior
 
-These fields are recommended additions to the 11-field baseline:
+### Official verified badge
+
+The product owner confirmed that CheckmaîtréX will have one official verified badge, similar in concept to the blue check badge shown by Facebook. This is a visual verification indicator, not a collection of subscription tiers or multiple badge levels.
+
+- Proposed field: `verified_badge` (boolean; default `false`).
+- The badge is granted or revoked by authorized CMX administrators or a future controlled verification workflow; users cannot self-assign it.
+- The frontend must display the badge only when the backend returns an authoritative verified state.
+- The badge must not be inferred from chess title, country, email verification, account age, popularity, or paid status.
+- Verification criteria, review process, appeal/revocation policy, and what the badge publicly represents must be documented before launch.
+- For auditability, retain verification actions in a dedicated audit/history record or `cmx_auth_events`/administrative audit extension. Recommended metadata includes `verified_at` and `verified_by`; these need not all be stored in the core account row.
+
+### Country
+
+- Proposed field: `country_code`.
+- Store a validated ISO 3166-1 alpha-2 country code (for example, `PH`) and map it to a localized display name in the application.
+- Country is profile/account metadata, not proof of residence, citizenship, or identity.
+- Define whether users may change their country and whether a change requires re-verification before enabling the field in production.
+- The backend must validate allowed codes; do not trust arbitrary client-supplied country strings.
+
+## 4. Recommended security/lifecycle fields
+
+These fields are recommended additions to the 13-field baseline:
 
 | Field | Why it is recommended | Status |
 |---|---|---|
@@ -46,7 +69,7 @@ These fields are recommended additions to the 11-field baseline:
 
 These additions are recommendations, not a claim that the owner has separately approved a final physical schema. Other timestamps (for example, username-change tracking or lock expiry) should be added only if the finalized lifecycle/security design requires them.
 
-## 4. Supporting tables
+## 5. Supporting tables
 
 Authentication lifecycle and security records should not be packed into the core account row.
 
@@ -60,7 +83,7 @@ Authentication lifecycle and security records should not be packed into the core
 
 The initial native CMX authentication flow may not need rows in `cmx_account_identities`. The table is reserved in the architecture for safe future multi-provider linking. The legacy/core `auth_provider_uid` field remains nullable and must not be treated as a substitute for a multi-identity relationship.
 
-## 5. Constraints, indexes and data rules
+## 6. Constraints, indexes and data rules
 
 The final schema must enforce, at minimum:
 
@@ -73,6 +96,8 @@ The final schema must enforce, at minimum:
 - UTC timestamps and database-enforced or application-enforced update semantics that are tested.
 - Transaction-safe CMX Player ID allocation; IDs must not collide or be reused.
 - Database constraints for allowed account status values.
+- `verified_badge` defaults to false and cannot be changed through ordinary user profile-update endpoints.
+- `country_code` must be validated against the supported ISO 3166-1 alpha-2 code set.
 
 Email normalization must not apply provider-specific transformations such as removing dots or plus suffixes. Define a consistent canonicalization policy and verify email ownership before activating verified-email features.
 
@@ -88,7 +113,7 @@ The following states are a starting proposal, not yet a finalized state machine:
 
 Temporary lockout duration and counters should be represented by a reviewed security-control design rather than making a temporary failed-login lock indistinguishable from a permanent account suspension. State transitions, administrative authority, and reactivation rules remain to be specified.
 
-## 6. Security requirements
+## 7. Security requirements
 
 - Never store plaintext passwords.
 - Use a vetted password-hashing implementation and parameters supported by the selected runtime; do not assume a particular algorithm is available until tested.
@@ -98,11 +123,11 @@ Temporary lockout duration and counters should be represented by a reviewed secu
 - Use single-use, expiring verification and recovery tokens.
 - Protect sessions against theft, replay and fixation; define rotation, revocation, expiration, cookie/storage policy and CSRF protections before implementation.
 - Do not automatically merge or link accounts because two records share an email address. Require proof of control of both identities and an explicit linking flow.
-- Do not trust client-supplied `account_status`, `chess_title`, `user_id`, or `cmx_player_id` values.
+- Do not trust client-supplied `account_status`, `chess_title`, `verified_badge`, `user_id`, or `cmx_player_id` values. Country input must be validated server-side.
 - Keep secrets server-side and exclude credentials, password hashes, tokens and sensitive session data from logs.
 - Define account deletion/deactivation, retention, export and recovery behavior consistently with Domains M, N, R and U.
 
-## 7. Open decisions — do not silently assume
+## 8. Open decisions — do not silently assume
 
 The following must be resolved before the schema is declared final:
 
@@ -115,8 +140,10 @@ The following must be resolved before the schema is declared final:
 7. Final database provider and SQL/data-access compatibility.
 8. Exact physical data types, indexes, foreign-key actions and migration/rollback strategy.
 9. Whether `auth_provider_uid` is retained as a compatibility field after the external identity table is introduced.
+10. Final verification criteria, authorized grant/revoke roles, appeal process, and audit retention for the single official blue-check-style badge.
+11. Whether country changes are unrestricted or subject to a cooldown/review policy.
 
-## 8. Next architecture deliverable
+## 9. Next architecture deliverable
 
 After this baseline, finalize the CMX Account schema and API contracts before implementation:
 
@@ -132,11 +159,13 @@ After this baseline, finalize the CMX Account schema and API contracts before im
 
 Then compare provider/runtime/database options against the required functionality, permanent free-tier/no-card constraints, portability, security, and account-level verification. No provider should be selected from marketing claims alone.
 
-## 9. Approval and implementation status
+## 10. Approval and implementation status
 
 | Item | Status |
 |---|---|
-| Owner-provided 11 core fields recorded | Recorded |
+| Original 11 owner-provided core fields recorded | Recorded |
+| `verified_badge` and `country_code` additions recorded | Owner-confirmed additions; proposed handling documented |
+| Core account table now contains 13 proposed fields | Recorded |
 | Security additions and supporting tables proposed | Proposed |
 | Exact physical schema/types finalized | Pending |
 | Database/provider selected | Not selected |
