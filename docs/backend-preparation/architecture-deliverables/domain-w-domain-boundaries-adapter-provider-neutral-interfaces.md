@@ -86,3 +86,32 @@ Proposed. Architecture documentation only. No application code changes. Committe
 
 ---
 *End of Domain W deliverable.*
+
+## 8. Fixed CMX Login adapter boundary (D61)
+
+The initial login integration uses provider-specific adapters behind stable application-owned interfaces. The canonical API and sequence are defined in [CMX Login API Contracts and Session Security](CMX-LOGIN-API-CONTRACTS-AND-SESSION-SECURITY.md).
+
+### Required server-side adapters
+- `FirebaseAuthAdapter`: sign-up, email/password sign-in, refresh-token exchange, account lookup, send verification/reset email, confirm email action code, confirm password reset and compensating account deletion. Firebase REST payloads and provider error codes must not escape the adapter.
+- `TurnstileVerifier`: server-side Siteverify, hostname/action validation, idempotency and normalized pass/fail outcomes.
+- `CmxAccountRepository`: canonical account lookup/create/update, identity mapping, username/Player ID resolution, unique constraints and account-state transitions in D1.
+- `CmxSessionRepository`: create/read/rotate/revoke sessions, encrypted Firebase credential material, expiry and revocation metadata.
+- `CmxSessionService`: cookie issuance, CSRF validation, session rotation, Firebase token refresh/revocation checks and logout semantics.
+- `AuthAuditWriter`: structured security events with secret/PII redaction.
+
+### Boundary rules
+1. Frontend code calls only CMX-owned `/api/v1/auth/*` routes; it must not call Firebase Auth directly for the initial login flow.
+2. The Worker is the only runtime allowed to hold Firebase refresh tokens, Turnstile secret, session encryption key or session digests.
+3. D1 stores canonical CMX identity and authorization state. Firebase UID is stored only as `cmx_account_identities.provider_uid`, with provider `firebase`; it is never the CMX `user_id` or Player ID.
+4. Provider error strings, Firebase response shapes and provider-specific token formats are translated into stable CMX response/error contracts.
+5. No automatic provider failover or dual-write to Supabase is permitted. Any future provider migration must use an explicit migration plan and tested export/import path.
+6. The browser-to-Worker path must be same-origin. Vercel rewrite/proxy configuration is infrastructure-specific and must be proven before cookie code is enabled.
+7. Provider adapters are dependency-injected/testable; tests use deterministic fakes and contract fixtures. Real provider calls are isolated behind integration tests and must not run against production during development.
+
+### Initial adapter acceptance
+- Unit tests for normalized success/error mapping.
+- Contract tests for Firebase REST request/response shapes and token refresh/revocation behavior.
+- Turnstile tests for hostname/action mismatch, expired token, duplicate token and Siteverify outage.
+- D1 repository tests for unique constraints, idempotency, transaction boundaries and partial failure.
+- Session tests for cookie attributes, digest-only persistence, encryption/decryption, rotation, CSRF and revocation.
+- End-to-end tests against isolated provider projects and non-production D1 only after owner approval for staging writes.
