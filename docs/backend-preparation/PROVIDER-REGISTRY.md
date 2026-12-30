@@ -119,7 +119,7 @@ Sources: [Durable Objects pricing](https://developers.cloudflare.com/durable-obj
 
 Firebase documents a no-cost Spark plan that does not require payment information for no-cost Firebase products. Most Authentication methods and Firebase Cloud Messaging are listed as no-cost products. Phone authentication and certain other services have different billing treatment.
 
-**Assessment:** Candidate for social sign-in and push delivery. Select only required sign-in methods. Do not assume every Firebase product is free: Firestore, Storage, Realtime Database, Hosting, and other metered products have separate quotas and billing behavior. Spark quota exhaustion can shut off the affected service for the remainder of the billing period.
+**Assessment:** Owner-approved for initial CMX email/password credential authentication on standard Firebase Auth Spark (D60). Firebase Auth built-in account-management emails handle verification and password reset. Do not enable phone/SMS auth or Identity Platform. Do not assume every Firebase product is free: Firestore, Storage, Realtime Database, Hosting, and other metered products have separate quotas and billing behavior. Spark quota exhaustion can shut off the affected service for the remainder of the billing period.
 
 Source: [Firebase pricing plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans).
 
@@ -336,7 +336,7 @@ These providers are not interchangeable at schema/API level. They are alternativ
 |---|---|---|---|
 | Clerk Hobby | Free, no card; up to 50,000 monthly retained users per app; sign-up/sign-in/profile UI and most auth features | Hosted identity alternative | Secondary fallback; MRU differs from MAU; advanced features may be paid |
 | Appwrite Auth | Included in Appwrite Free; 75K MAU listed | Identity with Appwrite backend | Experimental fallback; tied to project quotas and inactivity pause |
-| Firebase Authentication | Spark no-cost methods; FCM is no-cost | Social identity and push | Primary candidate for selected auth methods; phone auth and other Firebase products have separate billing |
+| Firebase Authentication | Spark no-cost standard Auth methods; FCM is no-cost | Initial CMX Email/Password authentication and future push service | Selected for initial CMX Login by D60; phone auth and Identity Platform excluded |
 | Supabase Auth | Included in Supabase Free | PostgreSQL-coupled authentication | Secondary fallback; project pause and quotas apply |
 
 Sources: [Clerk](https://clerk.com/pricing), [Appwrite](https://appwrite.io/pricing), [Firebase plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans), [Supabase](https://supabase.com/pricing/).
@@ -728,7 +728,7 @@ Official references:
 |---|---|---|---|
 | Auth0 Free | Up to 25,000 monthly active users; no card required to sign up | Custom domain requires card verification; some enterprise/production features and higher limits require paid plans. Confirm exact current feature matrix before choosing | Strong secondary identity candidate |
 | Clerk Hobby | Up to 50,000 monthly retained users per app; no card required | MRU is not the same metric as MAU; branding, MFA and other advanced features have plan limits. Exceeding free allowance requires paid plan | Existing strong candidate; compare MRU semantics |
-| Firebase Authentication Spark | No-cost authentication tier | Email/password and social sign-in have different limits; email-link sign-in is only 5/day on Spark according to current limits; some phone/SMS and Identity Platform features require billing | Primary if Firebase ecosystem selected; verify each auth method |
+| Firebase Authentication Spark (standard Auth) | No-cost Email/Password and supported social methods; email-link sign-in is 5/day; verification/reset email quotas apply | Initial CMX Email/Password credential provider | Selected by owner for initial CMX Login (D60); Identity Platform and phone/SMS auth excluded |
 | Appwrite Cloud | Free plan includes 75K MAU | Project inactivity pause and platform quota limits apply; validate auth providers, email/SMS delivery and export paths | Secondary integrated BaaS candidate |
 | Supabase Auth | Included in Supabase Free | Free project pause/inactivity and project-level quota constraints apply; validate provider configuration, SMTP and recovery behavior | Secondary if Supabase database selected |
 | Self-managed standards-based auth (OIDC/OAuth 2.1 libraries) | Open-source libraries can be used without provider subscription | The app becomes responsible for account lifecycle, secure sessions, MFA, recovery, abuse protection, key rotation and incident response | Not recommended as a shortcut; only with security review |
