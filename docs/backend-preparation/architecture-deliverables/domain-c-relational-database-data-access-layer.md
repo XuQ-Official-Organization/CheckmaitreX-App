@@ -3,7 +3,7 @@
 **Repository:** `XuQ-Official-Organization/CheckmaitreX-App`  
 **Branch:** `docs/backend-provider-preparation`  
 **Deliverable:** Domain C of 25 (architecture domains A–Y)  
-**Status:** Proposed — architecture documentation only, no application code changes  
+**Status:** Owner-approved D1 provider direction for initial CMX Account data — documentation only; database not created  
 **Provider research source:** `docs/backend-preparation/PROVIDER-REGISTRY.md` (D01–D59) — reused by reference, not duplicated
 
 ## 1. Domain purpose and scope
@@ -26,15 +26,17 @@ Preferred candidate (from provider registry §3.2 and D25/D34/D49/D50):
 - **Cloudflare D1 Free** — preferred relational database candidate
   - 5,000,000 rows read per day
   - 100,000 rows written per day
-  - 5 GB total storage
+  - 5 GB total storage across the account
+  - Maximum 500 MB per individual database
   - Up to 10 databases
+  - 7-day Time Travel retention
   - Daily read/write limits stop queries; no auto-conversion to paid usage
 
 Alternative candidate (registry §3.3):
 
 - **Supabase PostgreSQL Free** — 500 MB database size, 50,000 monthly active users, 1 GB file storage, 5 GB egress, up to two active projects; free projects pause after one week of inactivity (weaker for always-available production core)
 
-Decision direction: keep Cloudflare D1 as the primary candidate for a Cloudflare Workers-centered stack; Supabase as a comparison/fallback candidate unless inactivity pausing is acceptable and explicitly tested.
+Decision: Cloudflare D1 Free is selected for the initial CMX Account backend, paired with Cloudflare Workers Free. Supabase PostgreSQL Free remains a migration alternative only; it is not an active failover or dual-write target. This is an owner-approved architecture direction, not evidence that a database has been created.
 
 ## 4. Data access layer design (documentation only)
 
@@ -65,7 +67,8 @@ No provider research is duplicated here; provider names, allowances, and sources
 |---|---|---|
 | Rows read/day | 5,000,000 | Read-heavy features must be cached; hot paths stay within quota |
 | Rows written/day | 100,000 | Write-heavy features (game saves, ratings) must be batched or degraded |
-| Storage | 5 GB | Total database size ceiling; large blobs go to object storage (Domain D) |
+| Storage | 5 GB total per account; 500 MB maximum per database | Total account quota and per-database ceiling are distinct; large blobs go to object storage (Domain D) |
+| Time Travel | 7 days on Free | Short-window recovery only; independent encrypted exports and restore tests remain mandatory |
 | Databases | up to 10 | Multiple logical databases possible but source-of-truth should remain one |
 
 Supabase Free pauses after one week of inactivity; this is a known weakness for an always-available production core.
@@ -95,7 +98,30 @@ Before the database is used as a source of truth:
 
 ## 10. Status
 
-Proposed. Architecture documentation only. No application code changes. Committed on `docs/backend-provider-preparation` only.
+Owner-approved D1 provider direction for the initial CMX Account backend (D60). Documentation only: no D1 database, schema, migration, staging data or production resource has been created or changed.
 
 ---
 *End of Domain C deliverable.*
+ 
+## 11. Owner-approved initial CMX Account database decision (D60)
+
+Cloudflare D1 Free is selected as the canonical relational database for the initial CMX Account backend, paired with Cloudflare Workers Free.
+
+**Important quota distinction:** the 5 GB allowance is total storage across the Cloudflare account, not the size of one database. The Free per-database maximum is 500 MB.
+
+Published Free limits:
+- 5 million rows read/day.
+- 100,000 rows written/day.
+- 5 GB total storage per account.
+- Maximum 500 MB per individual database.
+- Up to 10 databases.
+- 7-day Time Travel retention.
+
+Daily read/write quotas stop queries after exhaustion; the application must fail safely and must not silently enable paid usage. Time Travel is not a substitute for independent encrypted exports and tested restoration.
+
+Supabase PostgreSQL Free remains a migration alternative only. It is not an active failover or dual-write target for initial CMX Login.
+
+Official sources:
+- https://developers.cloudflare.com/d1/platform/pricing/
+- https://developers.cloudflare.com/d1/platform/limits/
+- https://developers.cloudflare.com/d1/reference/faq/
