@@ -433,8 +433,8 @@ export class AuthService {
     if (!input.username || input.username.length < 3 || input.username.length > 20) {
       return { valid: false, error: 'Username must be 3-20 characters', errorCode: 'INVALID_USERNAME' };
     }
-    if (!input.password || input.password.length < 8) {
-      return { valid: false, error: 'Password must be at least 8 characters', errorCode: 'WEAK_PASSWORD' };
+    if (!input.password || input.password.length < 8 || input.password.length > 60) {
+      return { valid: false, error: 'Password must be between 8 and 60 characters', errorCode: 'WEAK_PASSWORD' };
     }
     if (!input.countryCode || input.countryCode.length !== 2) {
       return { valid: false, error: 'Invalid country code', errorCode: 'INVALID_COUNTRY' };

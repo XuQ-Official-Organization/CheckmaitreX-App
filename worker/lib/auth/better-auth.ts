@@ -35,9 +35,9 @@ export function createAuth(env: AuthEnv) {
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: true,
-      // CMX uses a 6-digit email OTP instead of Better Auth's link. The
-      // password policy is intentionally permissive apart from the 60-char cap.
-      minPasswordLength: 1,
+      // CMX uses a 6-digit email OTP instead of Better Auth's link.
+      // Passwords must be 8-60 characters; no composition rules.
+      minPasswordLength: 8,
       maxPasswordLength: 60,
       sendResetPassword: async ({ user, url }) => {
         await sendResetPasswordEmail(user.email, url, env.RESEND_API_KEY);

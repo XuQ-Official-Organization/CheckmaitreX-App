@@ -173,8 +173,8 @@ async function handleRegister(
       "INVALID_USERNAME_FORMAT"
     );
   }
-  if (typeof password !== "string" || password.length < 1 || password.length > 60) {
-    return errorResponse("Password must be between 1 and 60 characters.", "WEAK_PASSWORD");
+  if (typeof password !== "string" || password.length < 8 || password.length > 60) {
+    return errorResponse("Password must be between 8 and 60 characters.", "WEAK_PASSWORD");
   }
   if (!/^[A-Z]{2}$/.test(country)) {
     return errorResponse("Invalid country code", "INVALID_COUNTRY");
@@ -606,15 +606,15 @@ async function handlePasswordResetConfirm(
 
   if (
     typeof body.password !== "string" ||
-    body.password.length < 1 ||
+    body.password.length < 8 ||
     body.password.length > 60
   ) {
-    return errorResponse("Password must be between 1 and 60 characters.", "WEAK_PASSWORD");
+    return errorResponse("Password must be between 8 and 60 characters.", "WEAK_PASSWORD");
   }
 
   const call = await callAuthApi(
     (args) => auth.api.resetPassword(args as any),
-    { token: body.token, password: body.password },
+    { token: body.token, newPassword: body.password },
     request
   );
 
