@@ -10,7 +10,8 @@ export interface Env extends AuthEnv {
   HYPERDRIVE: { connectionString: string };
   BETTER_AUTH_SECRET: string;
   BETTER_AUTH_URL: string;
-  BREVO_API_KEY: string;
+  APPS_SCRIPT_URL: string;
+  APPS_SCRIPT_SECRET: string;
   TURNSTILE_SECRET_KEY: string;
   TURNSTILE_SITE_KEY: string;
 }

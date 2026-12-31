@@ -8,7 +8,7 @@
  */
 
 import type { Pool } from "pg";
-import { sendEmail } from "./email/email";
+import { sendEmail, type Mailer } from "./email/email";
 
 export const OTP_TTL_MINUTES = 10;
 export const OTP_MAX_ATTEMPTS = 5;
@@ -137,7 +137,7 @@ export async function verifyOtpCode(
   return { ok: true, userId: row.user_id };
 }
 
-export async function sendOtpEmail(email: string, code: string, apiKey: string): Promise<void> {
+export async function sendOtpEmail(email: string, code: string, mailer: Mailer): Promise<void> {
   const html = `
     <!DOCTYPE html>
     <html>
@@ -189,6 +189,6 @@ export async function sendOtpEmail(email: string, code: string, apiKey: string):
       html,
       text: `Your CheckmaîtréX verification code is ${code}. It expires in ${OTP_TTL_MINUTES} minutes. If you did not create an account, ignore this email.`,
     },
-    apiKey
+    mailer
   );
 }

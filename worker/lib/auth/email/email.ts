@@ -12,36 +12,40 @@ export interface EmailOptions {
   text?: string;
 }
 
-export async function sendEmail(options: EmailOptions, apiKey: string): Promise<void> {
-  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+export interface Mailer {
+  url: string;
+  secret: string;
+}
+
+export async function sendEmail(options: EmailOptions, mailer: Mailer): Promise<void> {
+  const response = await fetch(mailer.url, {
     method: "POST",
     headers: {
-      "api-key": apiKey,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      sender: {
-        name: "CheckmaîtréX App",
-        email: "cmx.id@gmail.com",
-      },
-      replyTo: {
-        name: "CheckmaîtréX App",
-        email: "cmx.id@gmail.com",
-      },
-      to: [{ email: options.to }],
+      token: mailer.secret,
+      to: options.to,
       subject: options.subject,
-      htmlContent: options.html,
-      textContent: options.text,
+      html: options.html,
+      text: options.text,
     }),
   });
 
-  if (!response.ok) {
-    const detail = await response.text().catch(() => "");
-    throw new Error(`Brevo API error (${response.status}): ${detail}`);
+  const raw = await response.text().catch(() => "");
+  let payload: any = null;
+  try {
+    payload = raw ? JSON.parse(raw) : null;
+  } catch {
+    payload = null;
+  }
+
+  if (!response.ok || !payload?.ok) {
+    throw new Error(`Email delivery failed (${response.status}): ${raw.slice(0, 500)}`);
   }
 }
 
-export async function sendVerificationEmail(email: string, verificationUrl: string, apiKey: string): Promise<void> {
+export async function sendVerificationEmail(email: string, verificationUrl: string, mailer: Mailer): Promise<void> {
   const html = `
     <!DOCTYPE html>
     <html>
@@ -90,10 +94,11 @@ export async function sendVerificationEmail(email: string, verificationUrl: stri
     to: email,
     subject: "Verify your CheckmaîtréX account",
     html,
-  }, apiKey);
+    text: `Verify your CheckmaîtréX account: ${verificationUrl}\n\nThis link expires in 24 hours. If you didn't create an account, ignore this email.`,
+  }, mailer);
 }
 
-export async function sendResetPasswordEmail(email: string, resetUrl: string, apiKey: string): Promise<void> {
+export async function sendResetPasswordEmail(email: string, resetUrl: string, mailer: Mailer): Promise<void> {
   const html = `
     <!DOCTYPE html>
     <html>
@@ -141,5 +146,6 @@ export async function sendResetPasswordEmail(email: string, resetUrl: string, ap
     to: email,
     subject: "Reset your CheckmaîtréX password",
     html,
-  }, apiKey);
+    text: `Reset your CheckmaîtréX password: ${resetUrl}\n\nThis link expires in 1 hour. If you didn't request this, ignore this email.`,
+  }, mailer);
 }

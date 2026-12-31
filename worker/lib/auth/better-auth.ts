@@ -15,7 +15,8 @@ export interface AuthEnv {
   HYPERDRIVE: { connectionString: string };
   BETTER_AUTH_SECRET: string;
   BETTER_AUTH_URL: string;
-  BREVO_API_KEY: string;
+  APPS_SCRIPT_URL: string;
+  APPS_SCRIPT_SECRET: string;
   TURNSTILE_SECRET_KEY: string;
   TURNSTILE_SITE_KEY: string;
 }
@@ -40,7 +41,7 @@ export function createAuth(env: AuthEnv) {
       minPasswordLength: 8,
       maxPasswordLength: 60,
       sendResetPassword: async ({ user, url }) => {
-        await sendResetPasswordEmail(user.email, url, env.BREVO_API_KEY);
+        await sendResetPasswordEmail(user.email, url, env);
       },
     },
 
