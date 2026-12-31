@@ -439,6 +439,8 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     }
     if (!password) {
       next.password = 'Enter a password.'
+    } else if (password.length < 8) {
+      next.password = 'Password must be at least 8 characters.'
     } else if (password.length > 60) {
       next.password = 'Password must be 60 characters or fewer.'
     }
@@ -933,7 +935,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                   </button>
                 </div>
                 {fieldError('cxp-reg-password-error', errors.password)}
-                <p className="cxp-field-hint">Up to 60 characters · no other restrictions</p>
+                <p className="cxp-field-hint">8–60 characters · no other restrictions</p>
               </div>
 
               <div className="cxp-di-field">
