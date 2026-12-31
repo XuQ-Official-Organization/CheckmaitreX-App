@@ -8,10 +8,6 @@ import { applyGlassQuality } from '../shared/components/glass/glassQuality'
 import '../shared/styles/global.css'
 import '../shared/styles/liquid-glass.css'
 
-// Landing page styles (public entry)
-import '@landing/styles/PublicEntryPage.css'
-import '@landing/styles/PublicAuthPage.css'
-
 function getLoadingDurationSeconds() {
   return 0.5
 }

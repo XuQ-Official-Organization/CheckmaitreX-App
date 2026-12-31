@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { Suspense, lazy } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout'
 
@@ -29,9 +29,9 @@ function NotFoundPage() {
   )
 }
 
-// Public Landing Page (frontend-only)
-const LandingPage = lazy(() => import('../../landing/frontend/pages/LandingPage'))
-const PublicAuthPage = lazy(() => import('../../landing/frontend/pages/PublicAuthPage'))
+// PUBLIC ENTRY (intro → latest landing → unified auth)
+const PublicEntryPage = lazy(() => import('../../public-entry/PublicEntryPage.tsx').then((m) => ({ default: m.default })))
+const PublicAuthPage = lazy(() => import('../../public-entry/auth/PublicAuthPage.tsx').then((m) => ({ default: m.default })))
 
 // App shell and routes
 const MaitronXPage = lazy(() => import('../../shared/features/assistant/frontend/pages/MaitronXPage'))
@@ -119,19 +119,40 @@ const StreakPage = lazy(() => import('../../shared/features/streak/frontend/page
 const StreakFlameLabPage = lazy(() => import('../../shared/features/streak/frontend/pages/StreakFlameLabPage'))
 const SearchPage = lazy(() => import('../../shared/features/search/frontend/pages/SearchPage'))
 
+const ROUTE_FALLBACK = (
+  <div
+    role="status"
+    aria-live="polite"
+    style={{
+      display: 'grid',
+      placeItems: 'center',
+      minHeight: '100dvh',
+      background: '#101214',
+      color: '#b38724',
+      fontFamily: 'Inter, Arial, sans-serif',
+      fontSize: '12px',
+      letterSpacing: '0.18em',
+      textTransform: 'uppercase',
+    }}
+  >
+    Loading CheckmaîtréX App…
+  </div>
+)
+
 function AppRoutes() {
   return (
-    <Routes>
-      {/* PUBLIC LANDING ROUTES (outside AppLayout) */}
-      <Route path="/" element={<LandingPage />} />
+    <Suspense fallback={ROUTE_FALLBACK}>
+      <Routes>
+      {/* PUBLIC ENTRY — latest cinematic intro and landing page */}
+      <Route path="/" element={<PublicEntryPage />} />
       <Route path="/sign-in" element={<PublicAuthPage />} />
       <Route path="/register" element={<PublicAuthPage />} />
       <Route path="/auth" element={<PublicAuthPage />} />
 
-      {/* MAIN APP (inside AppLayout) */}
-      <Route path="/home" element={<AppLayout />}>
+      {/* APPROVED HOME – MORE APP (inside AppLayout) */}
+      <Route element={<AppLayout />}>
         {/* SHARED FEATURES */}
-        <Route index element={<HomePage />} />
+        <Route path="home" element={<HomePage />} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="profile/select-flair" element={<FlairSelectionPage />} />
         <Route path="profile/select-country" element={<CountrySelectionPage />} />
@@ -243,7 +264,8 @@ function AppRoutes() {
 
       {/* FALLBACK: redirect unknown routes to landing */}
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   )
 }
 

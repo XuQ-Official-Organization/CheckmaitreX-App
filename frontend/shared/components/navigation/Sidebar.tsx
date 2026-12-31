@@ -194,7 +194,7 @@ function Sidebar() {
                   <NavLink
                     key={item.path}
                     to={item.path}
-                    end={item.path === '/'}
+                    end={item.path === '/home'}
                     className={({ isActive }) =>
                       `sidebar-link${isActive ? ' active' : ''}`
                     }
@@ -246,7 +246,7 @@ function Sidebar() {
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === '/'}
+              end={item.path === '/home'}
               className={({ isActive }) =>
                 `mobile-nav-link${isActive ? ' active' : ''}`
               }

@@ -1,0 +1,452 @@
+/* =====================================================
+   CHECKMAÎTRÉX PUBLIC ENTRY — SHARED FOUNDATION
+   Scoped with .cxp-* so the authenticated app is untouched.
+   Palette: #101214 base · #A67C1E / #B38724 gold · #F3F1EB ink
+   ===================================================== */
+
+.cxp-intro,
+.cxp-landing,
+.cxp-auth,
+.cxp-public {
+  --cxp-bg: #101214;
+  --cxp-bg-deep: #05070a;
+  --cxp-ink: #f3f1eb;
+  --cxp-muted: #a7a39a;
+  --cxp-muted-soft: #7f7d78;
+  --cxp-gold: #b38724;
+  --cxp-gold-deep: #a67c1e;
+  --cxp-gold-light: #f0d48a;
+  --cxp-gold-pale: #f9edd0;
+  --cxp-line: rgba(179, 135, 36, 0.26);
+  --cxp-line-soft: rgba(243, 241, 235, 0.08);
+  --cxp-glass: rgba(18, 21, 24, 0.62);
+  --cxp-glass-strong: rgba(13, 16, 19, 0.86);
+  --cxp-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino,
+    "Noto Serif", Georgia, serif;
+  --cxp-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --cxp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+  font-family: var(--cxp-sans);
+  color: var(--cxp-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.cxp-intro *,
+.cxp-landing *,
+.cxp-auth *,
+.cxp-public *,
+.cxp-intro *::before,
+.cxp-landing *::before,
+.cxp-intro *::after,
+.cxp-landing *::after {
+  box-sizing: border-box;
+}
+
+.cxp-intro button,
+.cxp-landing button,
+.cxp-auth button {
+  font-family: inherit;
+  color: inherit;
+}
+
+.cxp-intro :focus-visible,
+.cxp-landing :focus-visible,
+.cxp-auth :focus-visible {
+  outline: 2px solid var(--cxp-gold-light);
+  outline-offset: 3px;
+}
+
+.cxp-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* -------------------------
+   Shared glass + buttons
+------------------------- */
+
+.cxp-glass {
+  border: 1px solid var(--cxp-line);
+  background:
+    linear-gradient(158deg, rgba(34, 37, 41, 0.72), rgba(11, 14, 17, 0.72));
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(179, 135, 36, 0.12);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.cxp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 24px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.3s var(--cxp-ease),
+    background-color 0.3s var(--cxp-ease),
+    color 0.3s var(--cxp-ease),
+    box-shadow 0.3s var(--cxp-ease);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cxp-btn svg {
+  flex-shrink: 0;
+}
+
+.cxp-btn--gold {
+  color: #17120a;
+  background:
+    linear-gradient(130deg, #f6e3b0 0%, #dcb75c 36%, #b38724 70%, #8d6718 100%);
+  box-shadow:
+    0 10px 30px rgba(179, 135, 36, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.cxp-btn--gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.55) 48%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.85s var(--cxp-ease);
+  pointer-events: none;
+}
+
+.cxp-btn--gold:hover::after,
+.cxp-btn--gold:focus-visible::after {
+  transform: translateX(130%);
+}
+
+.cxp-btn--gold:hover {
+  box-shadow:
+    0 14px 38px rgba(179, 135, 36, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.cxp-btn--ghost {
+  color: var(--cxp-gold-pale);
+  border-color: rgba(179, 135, 36, 0.44);
+  background: rgba(18, 21, 24, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.cxp-btn--ghost:hover {
+  border-color: rgba(240, 212, 138, 0.8);
+  background: rgba(179, 135, 36, 0.12);
+}
+
+.cxp-btn--sm {
+  min-height: 40px;
+  padding: 0 17px;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+}
+
+/* -------------------------
+   Custom chess pieces
+------------------------- */
+
+.cxp-piece {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.5));
+}
+
+.cxp-piece--gold {
+  --cxp-piece-light: #fbeec4;
+  --cxp-piece-mid: #c99a35;
+  --cxp-piece-dark: #6d4b12;
+  --cxp-piece-stroke: rgba(42, 28, 6, 0.85);
+}
+
+.cxp-piece--ivory {
+  --cxp-piece-light: #fffaf0;
+  --cxp-piece-mid: #e2d6ba;
+  --cxp-piece-dark: #93876d;
+  --cxp-piece-stroke: rgba(34, 30, 22, 0.85);
+}
+
+.cxp-piece--obsidian {
+  --cxp-piece-light: #5d646c;
+  --cxp-piece-mid: #23272c;
+  --cxp-piece-dark: #090b0e;
+  --cxp-piece-stroke: rgba(240, 212, 138, 0.4);
+}
+
+.cxp-piece--outline {
+  --cxp-piece-light: transparent;
+  --cxp-piece-mid: transparent;
+  --cxp-piece-dark: transparent;
+  --cxp-piece-stroke: #d9b35b;
+  filter: drop-shadow(0 0 10px rgba(179, 135, 36, 0.35));
+}
+
+.cxp-piece-shine {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.36);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.cxp-piece-line {
+  stroke: rgba(255, 255, 255, 0.34);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.cxp-piece-eye {
+  fill: rgba(20, 16, 8, 0.85);
+  stroke: none;
+}
+
+/* -------------------------
+   Reusable board
+------------------------- */
+
+.cxp-board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(179, 135, 36, 0.5);
+  border-radius: 12px;
+  background: #0a0c0f;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 0, 0, 0.6) inset,
+    0 0 60px rgba(166, 124, 30, 0.1);
+  isolation: isolate;
+}
+
+.cxp-board-squares {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+}
+
+.cxp-board-square {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cxp-board-square--light {
+  background: linear-gradient(135deg, #d9c9a4, #b8a478);
+}
+
+.cxp-board-square--dark {
+  background: linear-gradient(135deg, #2a251c, #14161a);
+}
+
+.cxp-board-highlights {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cxp-board-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  transform: translate(calc(var(--fx) * 100%), calc(var(--ry) * 100%));
+  border: 1px solid rgba(240, 212, 138, 0.75);
+  background: radial-gradient(
+    circle at center,
+    rgba(240, 212, 138, 0.34),
+    rgba(179, 135, 36, 0.06) 65%,
+    transparent 72%
+  );
+}
+
+.cxp-board-highlight--soft {
+  border-color: rgba(240, 212, 138, 0.35);
+  background: radial-gradient(
+    circle at center,
+    rgba(240, 212, 138, 0.2),
+    transparent 68%
+  );
+}
+
+.cxp-board-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 12.5%;
+  height: 12.5%;
+  padding: 4%;
+  transform: translate(calc(var(--fx) * 100%), calc(var(--ry) * 100%));
+  pointer-events: none;
+}
+
+.cxp-board-piece-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.cxp-board-piece-inner .cxp-piece {
+  transform: scale(var(--piece-scale, 1));
+}
+
+.cxp-board-coords {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  pointer-events: none;
+}
+
+.cxp-board-coords span {
+  padding: 2px 0;
+  color: rgba(243, 241, 235, 0.55);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.cxp-target.cxp-board-target {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  width: 12.5%;
+  height: 12.5%;
+  padding: 2%;
+  transform: translate(calc(var(--fx) * 100%), calc(var(--ry) * 100%));
+  transition: transform 0.55s var(--cxp-ease);
+}
+
+/* Expands the touch hit area of a board-square tap target to at least 44 px
+   without changing the visual square or the board layout. */
+.cxp-target.cxp-board-target::after {
+  content: "";
+  position: absolute;
+  inset: -32%;
+  border-radius: 50%;
+}
+
+.cxp-board-target .cxp-target-content {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* -------------------------
+   Interactive target (intro)
+------------------------- */
+
+.cxp-target {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.cxp-target:disabled {
+  cursor: default;
+}
+
+.cxp-target-halo {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 212, 138, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(179, 135, 36, 0.14),
+    0 0 40px rgba(179, 135, 36, 0.22),
+    inset 0 0 26px rgba(179, 135, 36, 0.12);
+  pointer-events: none;
+}
+
+.cxp-target-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+
+.cxp-tap-glyph {
+  position: relative;
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  border: 1px solid rgba(240, 212, 138, 0.75);
+  border-radius: 50%;
+}
+
+.cxp-tap-glyph::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cxp-gold-light);
+  transform: translate(-50%, -50%);
+}
+
+/* -------------------------
+   Reduced motion
+------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cxp-intro,
+  .cxp-landing,
+  .cxp-auth {
+    scroll-behavior: auto;
+  }
+
+  .cxp-btn,
+  .cxp-btn::after {
+    transition-duration: 0.01ms;
+  }
+}
