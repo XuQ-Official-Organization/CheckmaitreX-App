@@ -5,7 +5,7 @@
 
 import { betterAuth } from "better-auth";
 import { Pool } from "pg";
-import { sendResetPasswordEmail } from "./email/resend";
+import { sendResetPasswordEmail } from "./email/email";
 import { cmxPlayerIdPlugin } from "./plugins/cmx-player-id";
 import { usernamePlugin } from "./plugins/username";
 import { accountStatusPlugin } from "./plugins/account-status";
@@ -15,7 +15,7 @@ export interface AuthEnv {
   HYPERDRIVE: { connectionString: string };
   BETTER_AUTH_SECRET: string;
   BETTER_AUTH_URL: string;
-  RESEND_API_KEY: string;
+  BREVO_API_KEY: string;
   TURNSTILE_SECRET_KEY: string;
   TURNSTILE_SITE_KEY: string;
 }
@@ -40,7 +40,7 @@ export function createAuth(env: AuthEnv) {
       minPasswordLength: 8,
       maxPasswordLength: 60,
       sendResetPassword: async ({ user, url }) => {
-        await sendResetPasswordEmail(user.email, url, env.RESEND_API_KEY);
+        await sendResetPasswordEmail(user.email, url, env.BREVO_API_KEY);
       },
     },
 

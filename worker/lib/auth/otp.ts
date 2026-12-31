@@ -8,7 +8,7 @@
  */
 
 import type { Pool } from "pg";
-import { sendEmail } from "./email/resend";
+import { sendEmail } from "./email/email";
 
 export const OTP_TTL_MINUTES = 10;
 export const OTP_MAX_ATTEMPTS = 5;

@@ -1,34 +1,43 @@
 /**
- * Resend Email Service for Better Auth
- * Transactional emails for verification and password reset
+ * Brevo Email Service for Better Auth
+ * Transactional emails for verification, OTP, and password reset.
+ *
+ * Sender: CheckmaîtréX App <cmx.id@gmail.com> (verified single sender in Brevo).
  */
 
-export interface ResendEmailOptions {
+export interface EmailOptions {
   to: string;
   subject: string;
   html: string;
   text?: string;
 }
 
-export async function sendEmail(options: ResendEmailOptions, apiKey: string): Promise<void> {
-  const response = await fetch("https://api.resend.com/emails", {
+export async function sendEmail(options: EmailOptions, apiKey: string): Promise<void> {
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
-      "Authorization": `Bearer ${apiKey}`,
+      "api-key": apiKey,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "CheckmaîtréX <noreply@checkmaitrex.com>",
-      to: options.to,
+      sender: {
+        name: "CheckmaîtréX App",
+        email: "cmx.id@gmail.com",
+      },
+      replyTo: {
+        name: "CheckmaîtréX App",
+        email: "cmx.id@gmail.com",
+      },
+      to: [{ email: options.to }],
       subject: options.subject,
-      html: options.html,
-      text: options.text,
+      htmlContent: options.html,
+      textContent: options.text,
     }),
   });
 
   if (!response.ok) {
-    const error = await response.json();
-    throw new Error(`Resend API error: ${JSON.stringify(error)}`);
+    const detail = await response.text().catch(() => "");
+    throw new Error(`Brevo API error (${response.status}): ${detail}`);
   }
 }
 

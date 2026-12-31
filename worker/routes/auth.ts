@@ -14,7 +14,7 @@ export interface Env {
   HYPERDRIVE: { connectionString: string };
   TURNSTILE_SECRET_KEY: string;
   BETTER_AUTH_SECRET: string;
-  RESEND_API_KEY: string;
+  BREVO_API_KEY: string;
 }
 
 export type AuthCallResult =
@@ -257,7 +257,7 @@ async function handleRegister(
   try {
     await ensureOtpSchema(pool);
     const code = await createOtpCode(pool, user.id, email, env.BETTER_AUTH_SECRET);
-    await sendOtpEmail(email, code, env.RESEND_API_KEY);
+    await sendOtpEmail(email, code, env.BREVO_API_KEY);
     emailSent = true;
   } catch (error) {
     console.error("Failed to send OTP:", error);
@@ -477,12 +477,12 @@ async function handleEmailVerificationResend(
   try {
     await ensureOtpSchema(pool);
     const code = await createOtpCode(pool, user.rows[0].id, email, env.BETTER_AUTH_SECRET);
-    await sendOtpEmail(email, code, env.RESEND_API_KEY);
+    await sendOtpEmail(email, code, env.BREVO_API_KEY);
   } catch (error) {
     console.error("Failed to resend OTP:", error);
     return errorResponse(
       "Could not send the verification email. Please try again.",
-      "RESEND_FAILED",
+      "EMAIL_SEND_FAILED",
       502
     );
   }
