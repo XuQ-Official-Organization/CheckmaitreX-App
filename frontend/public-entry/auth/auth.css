@@ -124,6 +124,8 @@
   display: grid;
   gap: 6px;
   margin-bottom: 4px;
+  justify-items: center;
+  text-align: center;
 }
 
 .cxp-auth-title {
@@ -472,21 +474,37 @@
   border-top: 1px solid var(--cxp-line-soft);
 }
 
+.cxp-auth-footbox {
+  display: grid;
+  place-items: center;
+  width: 150px;
+  max-width: 42vw;
+  height: 56px;
+  padding: 0 14px;
+  border: 1px solid rgba(179, 135, 36, 0.4);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  box-sizing: border-box;
+}
+
 .cxp-auth-footlogo {
-  height: 38px;
+  height: 34px;
   width: auto;
-  max-width: 150px;
+  max-width: 100%;
   object-fit: contain;
+  display: block;
+  margin: 0 auto;
 }
 
 .cxp-social-btn {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 150px;
+  max-width: 42vw;
+  height: 56px;
   flex-shrink: 0;
   border: 1px solid rgba(179, 135, 36, 0.4);
-  border-radius: 50%;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.04);
   cursor: pointer;
   transition: transform 0.2s var(--cxp-ease), box-shadow 0.2s var(--cxp-ease), background 0.2s var(--cxp-ease);
@@ -678,14 +696,19 @@
     height: 42px;
   }
 
+  .cxp-auth-footbox {
+    flex: 1 1 auto;
+    height: 52px;
+  }
+
   .cxp-auth-footlogo {
-    height: 32px;
-    max-width: 120px;
+    height: 30px;
   }
 
   .cxp-social-btn {
-    width: 48px;
-    height: 48px;
+    flex: 1 1 auto;
+    width: auto;
+    height: 52px;
   }
 }
 
