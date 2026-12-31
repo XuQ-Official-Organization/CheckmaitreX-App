@@ -365,13 +365,34 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     return () => document.removeEventListener('mousedown', onPointerDown)
   }, [countryOpen])
 
+  const [turnstileScriptReady, setTurnstileScriptReady] = useState(false)
   const turnstileWidgetId = useRef<number | null>(null)
+  const turnstileRendered = useRef(false)
 
-  // Render Turnstile widget
+  // Load Turnstile script with onload handler so we know exactly when it's ready
   useEffect(() => {
-    if (!needsTurnstile || !turnstileRef.current) return
+    const existing = document.querySelector('script[src*="turnstile"]')
+    if (existing) {
+      setTurnstileScriptReady(true)
+      return
+    }
+    const script = document.createElement('script')
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+    script.async = true
+    script.defer = true
+    script.onload = () => setTurnstileScriptReady(true)
+    script.onerror = () => setTurnstileScriptReady(false)
+    document.head.appendChild(script)
+    return () => {
+      // Do not remove the script on unmount; it may be shared
+    }
+  }, [])
 
-    // Clean up previous widget when view changes
+  // Render Turnstile widget — render once per view, reset token on view change
+  useEffect(() => {
+    if (!needsTurnstile || !turnstileRef.current || !turnstileScriptReady) return
+
+    // Clean up previous widget before rendering a new one (different view = different action)
     if (turnstileWidgetId.current !== null && (window as any).turnstile) {
       try {
         ;(window as any).turnstile.remove(turnstileWidgetId.current)
@@ -380,14 +401,15 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
       }
       turnstileWidgetId.current = null
     }
+    turnstileRendered.current = false
     turnstileRef.current.innerHTML = ''
 
     const tryRender = () => {
       if (!(window as any).turnstile) {
-        // Script still loading; retry shortly so it shows on first load
         setTimeout(tryRender, 200)
         return
       }
+      if (turnstileRendered.current) return
       const id = (window as any).turnstile.render(turnstileRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
         theme: 'dark',
@@ -405,10 +427,24 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         },
       })
       turnstileWidgetId.current = id
+      turnstileRendered.current = true
     }
 
     tryRender()
-  }, [view, needsTurnstile])
+
+    return () => {
+      // Cleanup widget when component unmounts or view changes
+      if (turnstileWidgetId.current !== null && (window as any).turnstile) {
+        try {
+          ;(window as any).turnstile.remove(turnstileWidgetId.current)
+        } catch {
+          /* noop */
+        }
+        turnstileWidgetId.current = null
+      }
+      turnstileRendered.current = false
+    }
+  }, [view, needsTurnstile, turnstileScriptReady])
 
   function resetTurnstile() {
     if ((window as any).turnstile && turnstileRef.current) {
