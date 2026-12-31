@@ -449,8 +449,8 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     const next: typeof errors = {}
     if (!username.trim()) {
       next.username = 'Enter a username.'
-    } else if (!/^[a-z0-9_]{1,10}$/.test(username.trim())) {
-      next.username = 'Username: 1-10 characters, lowercase letters, numbers, or underscore only.'
+    } else if (!/^[a-z0-9_]{4,15}$/.test(username.trim())) {
+      next.username = 'Username: 4-15 characters, lowercase letters, numbers, or underscore only.'
     }
     if (!email.trim()) {
       next.email = 'Enter your email address.'
