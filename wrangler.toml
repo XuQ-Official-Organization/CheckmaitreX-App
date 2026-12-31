@@ -12,8 +12,8 @@ ENVIRONMENT = "production"
 #   wrangler secret put BREVO_API_KEY
 #   wrangler secret put TURNSTILE_SECRET_KEY
 #   wrangler secret put TURNSTILE_SITE_KEY
-# Already set via Cloudflare API on mycmx.id@gmail.com account:
-# BETTER_AUTH_SECRET, BREVO_API_KEY, TURNSTILE_SECRET_KEY, TURNSTILE_SITE_KEY
+# Currently set: BETTER_AUTH_SECRET, TURNSTILE_SECRET_KEY, TURNSTILE_SITE_KEY
+# Still needed: BREVO_API_KEY (Brevo v3 API key)
 
 BETTER_AUTH_URL = "https://checkmaitrex.vercel.app/api/v1/auth"
 
