@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail, ShieldCheck, User } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Eye, EyeOff, Globe, Lock, Mail, ShieldCheck, User } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import checkmaitrexLogo from '../../shared/assets/logos/CheckmaitreX-App-Logo.png'
 import '../public-entry.css'
@@ -20,7 +20,7 @@ const COUNTRIES = [
   ['US', 'United States'], ['CA', 'Canada'], ['GB', 'United Kingdom'], ['DE', 'Germany'],
   ['FR', 'France'], ['ES', 'Spain'], ['IT', 'Italy'], ['NL', 'Netherlands'], ['PL', 'Poland'],
   ['BR', 'Brazil'], ['IN', 'India'], ['CN', 'China'], ['JP', 'Japan'], ['KR', 'South Korea'],
-  ['AU', 'Australia'], ['PH', 'Philippines'], ['OTHER', 'Other'],
+  ['AU', 'Australia'], ['PH', 'Philippines'], ['XX', 'Other'],
 ] as const
 
 function isValidEmail(value: string): boolean {
@@ -38,45 +38,6 @@ function GoogleLogo() {
   )
 }
 
-function AuthScenery() {
-  return (
-    <svg className="cxp-auth-scenery" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="cxp-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#5d6284" />
-          <stop offset="38%" stopColor="#97839b" />
-          <stop offset="66%" stopColor="#e9a67f" />
-          <stop offset="82%" stopColor="#f6bd8a" />
-          <stop offset="100%" stopColor="#8a6242" />
-        </linearGradient>
-        <radialGradient id="cxp-sun" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ffe3b0" stopOpacity="0.95" />
-          <stop offset="45%" stopColor="#ffd9a0" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#ffd9a0" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="cxp-fg" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#7a5527" />
-          <stop offset="55%" stopColor="#4c3423" />
-          <stop offset="100%" stopColor="#2c211b" />
-        </linearGradient>
-      </defs>
-      <rect width="1440" height="900" fill="url(#cxp-sky)" />
-      <circle cx="1060" cy="455" r="330" fill="url(#cxp-sun)" />
-      <polygon fill="#8f7f97" opacity="0.75" points="0,520 180,400 330,470 520,380 720,480 900,410 1110,490 1260,420 1440,500 1440,900 0,900" />
-      <polygon fill="#574a66" points="0,640 0,470 120,360 210,430 320,520 430,560 560,640 560,900 0,900" />
-      <polygon fill="#f3ead9" opacity="0.95" points="120,360 92,398 112,394 124,408 138,392 152,400" />
-      <polygon fill="#453a56" points="980,900 1060,520 1180,360 1280,330 1370,430 1440,480 1440,900" />
-      <polygon fill="#f6efe0" opacity="0.95" points="1280,330 1248,374 1270,366 1284,382 1300,362 1316,372" />
-      <polygon fill="#f6efe0" opacity="0.8" points="1180,360 1158,392 1176,386 1188,398 1200,384" />
-      <ellipse cx="300" cy="610" rx="520" ry="52" fill="#ffffff" opacity="0.16" />
-      <ellipse cx="1150" cy="660" rx="560" ry="60" fill="#ffe9d2" opacity="0.14" />
-      <ellipse cx="720" cy="730" rx="900" ry="70" fill="#ffffff" opacity="0.10" />
-      <polygon fill="#33241a" points="0,900 0,800 260,830 520,880 760,900" />
-      <polygon fill="#241a14" points="900,900 1150,845 1440,860 1440,900" />
-    </svg>
-  )
-}
-
 export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   const navigate = useNavigate()
   const location = useLocation()
@@ -89,6 +50,8 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [countryCode, setCountryCode] = useState<string>('US')
+  const [countryOpen, setCountryOpen] = useState(false)
+  const countryRef = useRef<HTMLDivElement>(null)
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(false)
   const [errors, setErrors] = useState<{
@@ -141,6 +104,18 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
 
   const needsTurnstile = view === 'login' || view === 'register' || view === 'forgot' || view === 'verify-pending'
 
+  // Close the custom country picker on outside click
+  useEffect(() => {
+    if (!countryOpen) return
+    function onPointerDown(event: MouseEvent) {
+      if (countryRef.current && !countryRef.current.contains(event.target as Node)) {
+        setCountryOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', onPointerDown)
+    return () => document.removeEventListener('mousedown', onPointerDown)
+  }, [countryOpen])
+
   // Render Turnstile widget
   useEffect(() => {
     if (!needsTurnstile || !turnstileRef.current) return
@@ -179,6 +154,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     setErrors({})
     setSubmitMessage(null)
     setSocialNotice(null)
+    setCountryOpen(false)
     setTurnstileToken('')
     setTurnstileStatus('idle')
   }
@@ -422,14 +398,29 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
 
   return (
     <div className="cxp-auth cxp-auth-unified">
-      <AuthScenery />
       <Link to="/" className="cxp-auth-back">
         <ArrowLeft size={15} aria-hidden="true" /> Back to overview
       </Link>
 
       <div className="cxp-auth-card cxp-auth-unified-card">
         <div className="cxp-auth-brand cxp-auth-brand--center">
-          <img src={checkmaitrexLogo} alt="CheckmaîtréX App" className="cxp-auth-logo" />
+          <span className="cxp-auth-mark">
+            <img src={checkmaitrexLogo} alt="" />
+          </span>
+          <span>
+            CheckmaîtréX App
+            <small>
+              {view === 'login'
+                ? 'UNIFIED ACCOUNT ACCESS'
+                : view === 'register'
+                  ? 'CREATE YOUR ACCOUNT'
+                  : view === 'forgot'
+                    ? 'PASSWORD RECOVERY'
+                    : view === 'verify-pending'
+                      ? 'VERIFY YOUR EMAIL'
+                      : 'RESET REQUESTED'}
+            </small>
+          </span>
         </div>
 
         <div className="cxp-auth-panel" aria-live="polite">
@@ -525,9 +516,19 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                 <p className="cxp-submit-error" role="alert">{errors.submit}</p>
               )}
 
-              <div className="cxp-divider"><span>Or continue with</span></div>
+              <p className="cxp-auth-switch">
+                Don’t have an account?{' '}
+                <button type="button" className="cxp-switch-link" onClick={() => switchView('register')}>
+                  Sign Up
+                </button>
+              </p>
 
-              <div className="cxp-social-row">
+              <div className="cxp-auth-bottomrow">
+                <img
+                  src={checkmaitrexLogo}
+                  alt="CheckmaîtréX App"
+                  className="cxp-auth-footlogo"
+                />
                 <button
                   type="button"
                   className="cxp-social-btn"
@@ -540,13 +541,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
               {socialNotice && (
                 <p className="cxp-inline-note" role="status">{socialNotice}</p>
               )}
-
-              <p className="cxp-auth-switch">
-                Don’t have an account?{' '}
-                <button type="button" className="cxp-switch-link" onClick={() => switchView('register')}>
-                  Sign Up
-                </button>
-              </p>
             </form>
           )}
 
@@ -651,22 +645,49 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                 {fieldError('cxp-confirm-error', errors.confirmPassword)}
               </div>
 
-              <div className="cxp-di-field">
-                <label className="cxp-sr-only" htmlFor="cxp-country">Country</label>
-                <div className="cxp-di">
-                  <select
-                    id="cxp-country"
-                    className="cxp-di-input cxp-di-select"
-                    value={countryCode}
-                    onChange={(event) => setCountryCode(event.target.value)}
-                    aria-label="Country"
-                    disabled={submitting}
-                  >
+              <div className="cxp-di-field cxp-country-field" ref={countryRef}>
+                <span className="cxp-sr-only" id="cxp-country-label">Country</span>
+                <button
+                  type="button"
+                  id="cxp-country"
+                  className="cxp-di cxp-country-btn"
+                  aria-haspopup="listbox"
+                  aria-expanded={countryOpen}
+                  aria-labelledby="cxp-country-label cxp-country-value"
+                  onClick={() => setCountryOpen((open) => !open)}
+                  disabled={submitting}
+                >
+                  <Globe size={20} aria-hidden="true" className="cxp-di-icon" />
+                  <span id="cxp-country-value" className="cxp-country-value">
+                    {COUNTRIES.find(([code]) => code === countryCode)?.[1] ?? 'Select country'}
+                  </span>
+                  <ChevronDown
+                    size={18}
+                    aria-hidden="true"
+                    className={`cxp-country-chevron ${countryOpen ? 'is-open' : ''}`}
+                  />
+                </button>
+                {countryOpen && (
+                  <ul className="cxp-country-list" role="listbox" aria-labelledby="cxp-country-label">
                     {COUNTRIES.map(([code, label]) => (
-                      <option key={code} value={code}>{label}</option>
+                      <li key={code}>
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected={code === countryCode}
+                          className={`cxp-country-option ${code === countryCode ? 'is-selected' : ''}`}
+                          onClick={() => {
+                            setCountryCode(code)
+                            setCountryOpen(false)
+                          }}
+                        >
+                          <span>{label}</span>
+                          {code === countryCode && <Check size={16} aria-hidden="true" />}
+                        </button>
+                      </li>
                     ))}
-                  </select>
-                </div>
+                  </ul>
+                )}
               </div>
 
               {renderTurnstile()}
