@@ -7,15 +7,10 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 ENVIRONMENT = "production"
-# Secrets are set via `wrangler secret put` (NOT stored here):
-#   wrangler secret put BETTER_AUTH_SECRET
-#   wrangler secret put APPS_SCRIPT_URL
-#   wrangler secret put APPS_SCRIPT_SECRET
-#   wrangler secret put TURNSTILE_SECRET_KEY
-#   wrangler secret put TURNSTILE_SITE_KEY
-# Currently set: BETTER_AUTH_SECRET, APPS_SCRIPT_SECRET, TURNSTILE_SECRET_KEY, TURNSTILE_SITE_KEY
-# Still needed: APPS_SCRIPT_URL (the Apps Script /exec URL)
-
+# Plain-text environment variables. Secrets (BETTER_AUTH_SECRET,
+# APPS_SCRIPT_SECRET, TURNSTILE_SECRET_KEY, TURNSTILE_SITE_KEY) are set
+# separately via `wrangler secret put` and are NOT stored here.
+APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqU0O4iH7W0Q1hYpUaT5rcv53XBk13figc9opt5hRyhUxEeJrmmV5EcLLWnycIQx4p/exec"
 BETTER_AUTH_URL = "https://checkmaitrex.vercel.app/api/v1/auth"
 
 [[hyperdrive]]
