@@ -19,6 +19,10 @@ export interface AppsScriptMailer {
 }
 
 export async function sendEmail(options: EmailOptions, mailer: AppsScriptMailer): Promise<void> {
+  if (!mailer.APPS_SCRIPT_URL || !mailer.APPS_SCRIPT_SECRET) {
+    throw new Error("Apps Script mailer is not configured (APPS_SCRIPT_URL/APPS_SCRIPT_SECRET missing)");
+  }
+
   const response = await fetch(mailer.APPS_SCRIPT_URL, {
     method: "POST",
     headers: {
