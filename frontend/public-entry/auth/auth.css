@@ -176,7 +176,6 @@
 .cxp-di:focus-within {
   border-color: rgba(240, 212, 138, 0.75);
   box-shadow: 0 0 0 4px rgba(179, 135, 36, 0.16);
-  transform: translateY(-1px);
 }
 
 .cxp-di.is-error {
@@ -206,6 +205,32 @@
 
 .cxp-di-input:disabled {
   opacity: 0.65;
+}
+
+/* The pill container (.cxp-di) shows the focus ring — the input itself must
+   never draw a rectangular outline inside the pill while typing. */
+.cxp-auth .cxp-di-input,
+.cxp-auth .cxp-di-input:focus,
+.cxp-auth .cxp-di-input:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 999px;
+  caret-color: var(--cxp-gold-light);
+}
+
+/* Keep browser autofill dark and pill-shaped instead of a light rectangle. */
+.cxp-auth .cxp-di-input:-webkit-autofill,
+.cxp-auth .cxp-di-input:-webkit-autofill:hover,
+.cxp-auth .cxp-di-input:-webkit-autofill:focus,
+.cxp-auth .cxp-di-input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--cxp-ink);
+  caret-color: var(--cxp-gold-light);
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1000px rgba(12, 14, 18, 0.72) !important;
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 .cxp-di-toggle {
@@ -540,8 +565,9 @@
 }
 
 .cxp-country-btn:focus-visible {
-  outline: 2px solid var(--cxp-gold-light);
-  outline-offset: 2px;
+  outline: none !important;
+  border-color: rgba(240, 212, 138, 0.75);
+  box-shadow: 0 0 0 4px rgba(179, 135, 36, 0.16);
 }
 
 .cxp-country-value {
