@@ -5,7 +5,7 @@ import checkmaitrexLogo from '../../shared/assets/logos/CheckmaitreX-App-Logo.pn
 import '../public-entry.css'
 import './auth.css'
 
-type AuthView = 'login' | 'register' | 'forgot' | 'confirmation' | 'verify-pending'
+type AuthView = 'login' | 'register' | 'forgot' | 'confirmation' | 'verify-otp'
 
 interface PublicAuthPageProps {
   mode?: 'sign-in' | 'register'
@@ -306,10 +306,13 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     confirmPassword?: string
     email?: string
     countryCode?: string
+    otp?: string
     submit?: string
   }>({})
   const [submitMessage, setSubmitMessage] = useState<string | null>(null)
   const [socialNotice, setSocialNotice] = useState<string | null>(null)
+  const [otp, setOtp] = useState('')
+  const [verificationEmail, setVerificationEmail] = useState('')
   const [resendCooldown, setResendCooldown] = useState(0)
   const [turnstileToken, setTurnstileToken] = useState('')
   const [turnstileStatus, setTurnstileStatus] = useState<'idle' | 'success' | 'error'>('idle')
@@ -348,7 +351,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     }
   }, [])
 
-  const needsTurnstile = view === 'login' || view === 'register' || view === 'forgot' || view === 'verify-pending'
+  const needsTurnstile = view === 'login' || view === 'register' || view === 'forgot'
 
   // Close the custom country picker on outside click
   useEffect(() => {
@@ -403,6 +406,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     setCountryOpen(false)
     setTurnstileToken('')
     setTurnstileStatus('idle')
+    setOtp('')
   }
 
   function validateLogin(): boolean {
@@ -414,8 +418,8 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     }
     if (!password) {
       next.password = 'Enter your password.'
-    } else if (password.length < 8) {
-      next.password = 'Password must be at least 8 characters.'
+    } else if (password.length > 60) {
+      next.password = 'Password must be 60 characters or fewer.'
     }
     setErrors(next)
     return Object.keys(next).length === 0
@@ -425,8 +429,8 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     const next: typeof errors = {}
     if (!username.trim()) {
       next.username = 'Enter a username.'
-    } else if (!/^[a-zA-Z0-9_-]{3,20}$/.test(username.trim())) {
-      next.username = 'Username must be 3-20 characters: letters, numbers, underscore, or hyphen.'
+    } else if (!/^[a-z0-9_]{1,10}$/.test(username.trim())) {
+      next.username = 'Username: 1-10 characters, lowercase letters, numbers, or underscore only.'
     }
     if (!email.trim()) {
       next.email = 'Enter your email address.'
@@ -435,10 +439,12 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     }
     if (!password) {
       next.password = 'Enter a password.'
-    } else if (password.length < 8) {
-      next.password = 'Password must be at least 8 characters.'
+    } else if (password.length > 60) {
+      next.password = 'Password must be 60 characters or fewer.'
     }
-    if (password !== confirmPassword) {
+    if (!confirmPassword) {
+      next.confirmPassword = 'Please confirm your password.'
+    } else if (password !== confirmPassword) {
       next.confirmPassword = 'Passwords do not match.'
     }
     if (!countryCode) {
@@ -475,10 +481,17 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
       setErrors({ email: 'An account with this email already exists.' })
     } else if (data?.errorCode === 'DUPLICATE_USERNAME') {
       setErrors({ username: 'This username is already taken.' })
+    } else if (data?.errorCode === 'ACCOUNT_NOT_FOUND') {
+      setErrors({ submit: 'No account found. Please sign up.' })
     } else if (data?.errorCode === 'INVALID_CREDENTIALS') {
       setErrors({ submit: 'Invalid email or password.' })
-    } else if (data?.errorCode === 'EMAIL_NOT_VERIFIED') {
-      setErrors({ submit: 'Please verify your email before signing in.' })
+    } else if (data?.errorCode === 'EMAIL_NOT_VERIFIED' || data?.errorCode === 'ACCOUNT_PENDING') {
+      setErrors({ submit: 'Please verify your email/OTP before signing in.' })
+      if (identifier.includes('@')) {
+        setVerificationEmail(identifier.trim())
+        setOtp('')
+        setView('verify-otp')
+      }
     } else if (data?.errorCode === 'ACCOUNT_SUSPENDED') {
       setErrors({ submit: 'This account has been suspended.' })
     } else if (data?.errorCode === 'ACCOUNT_RESTRICTED') {
@@ -544,9 +557,10 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         setSubmitting(false)
         return
       }
-      setView('verify-pending')
+      setVerificationEmail(email.trim())
+      setOtp('')
+      setView('verify-otp')
       setResendCooldown(RESEND_COOLDOWN_SECONDS)
-      setPassword('')
       setConfirmPassword('')
       setTurnstileToken('')
       setTurnstileStatus('idle')
@@ -587,29 +601,69 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     }
   }
 
-  async function handleResendVerification() {
-    if (resendCooldown > 0) return
-    if (!email.trim()) {
+  async function handleOtpSubmit(event: React.FormEvent) {
+    event.preventDefault()
+    setErrors({})
+    setSubmitMessage(null)
+    if (!verificationEmail) {
       setErrors({ submit: 'Enter your email address first.' })
       return
     }
-    if (!turnstileToken) {
-      setErrors({ submit: 'Please complete the security verification.' })
+    if (!/^\d{6}$/.test(otp)) {
+      setErrors({ otp: 'Enter the 6-digit code.' })
+      return
+    }
+    setSubmitting(true)
+    try {
+      const { res, data } = await postJson('/email/verification/otp', {
+        email: verificationEmail,
+        code: otp,
+      })
+      if (!res.ok || !data.success) {
+        applyApiError(data, 'Could not verify the code.')
+        setSubmitting(false)
+        return
+      }
+
+      setOtp('')
+      const sessionRes = await fetch(`${API_BASE}/session`, { credentials: 'include' })
+      const sessionData = await sessionRes.json().catch(() => ({}))
+      if (sessionRes.ok && sessionData.success) {
+        navigate('/home')
+        return
+      }
+
+      // Sign-up may not have issued a usable session; fall back to login with
+      // the credentials still in memory.
+      setView('login')
+      setIdentifier(verificationEmail)
+      setEmail(verificationEmail)
+      setErrors({ submit: 'Email verified. Please log in.' })
+    } catch {
+      setErrors({ submit: 'Network error. Please try again.' })
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  async function handleResendOtp() {
+    if (resendCooldown > 0 || submitting) return
+    if (!verificationEmail) {
+      setErrors({ submit: 'Enter your email address first.' })
       return
     }
     setSubmitting(true)
     try {
       const { res, data } = await postJson('/email/verification/resend', {
-        email: email.trim(),
-        turnstileToken,
+        email: verificationEmail,
       })
       if (!res.ok || !data.success) {
-        applyApiError(data, 'Failed to resend verification email.')
+        applyApiError(data, 'Failed to resend verification code.')
         return
       }
-      setSubmitMessage('Verification email sent.')
+      setSubmitMessage('New code sent.')
+      setOtp('')
       setResendCooldown(RESEND_COOLDOWN_SECONDS)
-      resetTurnstile()
     } catch {
       setErrors({ submit: 'Network error. Please try again.' })
     } finally {
@@ -665,7 +719,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                   ? 'CREATE YOUR ACCOUNT'
                   : view === 'forgot'
                     ? 'PASSWORD RECOVERY'
-                    : view === 'verify-pending'
+                    : view === 'verify-otp'
                       ? 'VERIFY YOUR EMAIL'
                       : 'RESET REQUESTED'}
             </small>
@@ -773,13 +827,18 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
               </p>
 
               <div className="cxp-auth-bottomrow">
-                <div className="cxp-auth-footbox">
+                <button
+                  type="submit"
+                  className="cxp-auth-footbox"
+                  aria-label="Log in with the details filled in"
+                  title="Tap to log in"
+                >
                   <img
                     src={checkmaitrexLogo}
-                    alt="CheckmaîtréX App"
+                    alt=""
                     className="cxp-auth-footlogo"
                   />
-                </div>
+                </button>
                 <button
                   type="button"
                   className="cxp-social-btn"
@@ -821,6 +880,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                   />
                 </div>
                 {fieldError('cxp-username-error', errors.username)}
+                <p className="cxp-field-hint">1–10 characters · lowercase, numbers, underscore</p>
               </div>
 
               <div className="cxp-di-field">
@@ -873,6 +933,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                   </button>
                 </div>
                 {fieldError('cxp-reg-password-error', errors.password)}
+                <p className="cxp-field-hint">Up to 60 characters · no other restrictions</p>
               </div>
 
               <div className="cxp-di-field">
@@ -1033,44 +1094,66 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
             </div>
           )}
 
-          {view === 'verify-pending' && (
-            <div className="cxp-auth-form">
+          {view === 'verify-otp' && (
+            <form className="cxp-auth-form" onSubmit={handleOtpSubmit} noValidate>
               <div className="cxp-auth-head">
                 <h1 className="cxp-auth-title">Verify Your Email</h1>
                 <p className="cxp-auth-subtitle">
-                  We’ve sent a verification email to your inbox. Please click the link
-                  to activate your account.
+                  Enter the 6-digit code we sent to {verificationEmail || 'your email'}.
+                  The code expires in 10 minutes.
                 </p>
               </div>
 
-              {renderTurnstile()}
+              <div className="cxp-di-field">
+                <label className="cxp-sr-only" htmlFor="cxp-otp">Verification code</label>
+                <div className={`cxp-di ${errors.otp ? 'is-error' : ''}`}>
+                  <ShieldCheck size={20} aria-hidden="true" className="cxp-di-icon" />
+                  <input
+                    id="cxp-otp"
+                    className="cxp-di-input cxp-otp-input"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    placeholder="123456"
+                    maxLength={6}
+                    value={otp}
+                    onChange={(event) => setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                    aria-label="6-digit verification code"
+                    aria-invalid={Boolean(errors.otp)}
+                    aria-describedby={errors.otp ? 'cxp-otp-error' : undefined}
+                    disabled={submitting}
+                  />
+                </div>
+                {fieldError('cxp-otp-error', errors.otp)}
+              </div>
 
-              <button
-                type="button"
-                className="cxp-auth-submit"
-                onClick={handleResendVerification}
-                disabled={submitting || resendCooldown > 0}
-              >
-                <span>
-                  {submitting
-                    ? 'Sending…'
-                    : resendCooldown > 0
-                      ? `Resend available in ${resendCooldown}s`
-                      : 'Resend Verification Email'}
-                </span>
-              </button>
-
-              {submitMessage && (
-                <p className="cxp-inline-note" role="status">{submitMessage}</p>
-              )}
               {errors.submit && (
                 <p className="cxp-submit-error" role="alert">{errors.submit}</p>
               )}
+              {submitMessage && (
+                <p className="cxp-inline-note" role="status">{submitMessage}</p>
+              )}
+
+              <button type="submit" className="cxp-auth-submit" disabled={submitting}>
+                <span>{submitting ? 'Verifying…' : 'Verify & Continue'}</span>
+                <ArrowRight size={20} aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                className="cxp-btn-ghost"
+                onClick={handleResendOtp}
+                disabled={submitting || resendCooldown > 0}
+              >
+                <span>
+                  {resendCooldown > 0 ? `Resend available in ${resendCooldown}s` : 'Resend Code'}
+                </span>
+              </button>
 
               <button type="button" className="cxp-btn-ghost" onClick={backToLogin}>
                 Back to Login
               </button>
-            </div>
+            </form>
           )}
         </div>
 
