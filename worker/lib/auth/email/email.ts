@@ -13,19 +13,19 @@ export interface EmailOptions {
   text?: string;
 }
 
-export interface Mailer {
-  url: string;
-  secret: string;
+export interface AppsScriptMailer {
+  APPS_SCRIPT_URL: string;
+  APPS_SCRIPT_SECRET: string;
 }
 
-export async function sendEmail(options: EmailOptions, mailer: Mailer): Promise<void> {
-  const response = await fetch(mailer.url, {
+export async function sendEmail(options: EmailOptions, mailer: AppsScriptMailer): Promise<void> {
+  const response = await fetch(mailer.APPS_SCRIPT_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      token: mailer.secret,
+      token: mailer.APPS_SCRIPT_SECRET,
       to: options.to,
       subject: options.subject,
       html: options.html,
@@ -46,7 +46,7 @@ export async function sendEmail(options: EmailOptions, mailer: Mailer): Promise<
   }
 }
 
-export async function sendVerificationEmail(email: string, verificationUrl: string, mailer: Mailer): Promise<void> {
+export async function sendVerificationEmail(email: string, verificationUrl: string, mailer: AppsScriptMailer): Promise<void> {
   const html = `
     <!DOCTYPE html>
     <html>
@@ -99,7 +99,7 @@ export async function sendVerificationEmail(email: string, verificationUrl: stri
   }, mailer);
 }
 
-export async function sendResetPasswordEmail(email: string, resetUrl: string, mailer: Mailer): Promise<void> {
+export async function sendResetPasswordEmail(email: string, resetUrl: string, mailer: AppsScriptMailer): Promise<void> {
   const html = `
     <!DOCTYPE html>
     <html>

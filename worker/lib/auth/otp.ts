@@ -8,7 +8,7 @@
  */
 
 import type { Pool } from "pg";
-import { sendEmail, type Mailer } from "./email/email";
+import { sendEmail, type AppsScriptMailer } from "./email/email";
 
 export const OTP_TTL_MINUTES = 10;
 export const OTP_MAX_ATTEMPTS = 5;
@@ -137,7 +137,7 @@ export async function verifyOtpCode(
   return { ok: true, userId: row.user_id };
 }
 
-export async function sendOtpEmail(email: string, code: string, mailer: Mailer): Promise<void> {
+export async function sendOtpEmail(email: string, code: string, mailer: AppsScriptMailer): Promise<void> {
   const html = `
     <!DOCTYPE html>
     <html>
