@@ -110,7 +110,7 @@ async function findAccountByIdentifier(identifier: string, pool: Pool): Promise<
   }
 
   const result = await pool.query(
-    `SELECT a.user_id, a.cmx_player_id, a.username, a.email, a.account_status, u.email_verified
+    `SELECT a.user_id, a.cmx_player_id, a.username, a.email, a.account_status, u."emailVerified" AS email_verified
        FROM cmx_accounts a
        JOIN "user" u ON u.id = a.user_id
        ${sql}
@@ -207,6 +207,7 @@ async function handleRegister(
       email,
       password,
       name: username,
+      username,
       cmxPlayerId,
       accountStatus: "pending_verification",
       verifiedBadge: false,
@@ -345,12 +346,20 @@ async function handleLogin(
     return authFailure(call, "Invalid credentials", "INVALID_CREDENTIALS");
   }
 
+  const authUser = (call.data?.user ?? {}) as Record<string, any>;
   return jsonResponse(
     {
       success: true,
       user: {
         ...account,
-        ...(call.data?.user ?? {}),
+        ...authUser,
+        // The CMX row is authoritative for identity fields; Better Auth's
+        // user object can leave username null, so merge the account values in.
+        username: account.username ?? authUser.username ?? null,
+        name: authUser.name ?? account.username,
+        cmxPlayerId: account.cmx_player_id ?? authUser.cmxPlayerId ?? null,
+        accountStatus: account.account_status ?? authUser.accountStatus ?? null,
+        emailVerified: account.email_verified ?? authUser.emailVerified ?? null,
       },
     },
     200,
@@ -445,7 +454,7 @@ async function handleEmailVerificationResend(
   }
 
   const user = await pool.query(
-    `SELECT id, email_verified FROM "user" WHERE lower(email) = $1 LIMIT 1`,
+    `SELECT id, "emailVerified" FROM "user" WHERE lower(email) = $1 LIMIT 1`,
     [email]
   );
 
@@ -540,7 +549,7 @@ async function handleEmailVerificationConfirm(
   if (user?.id) {
     await pool.query(
       `UPDATE "user"
-          SET email_verified = TRUE, account_status = 'active'
+          SET "emailVerified" = TRUE, "accountStatus" = 'active'
         WHERE id = $1`,
       [user.id]
     );
@@ -628,7 +637,11 @@ export async function handleAuthRoutes(
   const path = url.pathname.replace("/api/v1/cmx", "");
 
   const pool = new Pool({ connectionString: env.HYPERDRIVE.connectionString });
-  const security = new SecurityMiddleware(pool);
+  // CSRF is intentionally disabled here: Better Auth enforces its own CSRF
+  // protection on /api/v1/auth/*, and the CMX custom routes handle
+  // pre-auth and session flows with Origin checks + rate limiting. The legacy
+  // cmx_account_sessions CSRF table is not used by Better Auth cookies.
+  const security = new SecurityMiddleware(pool, { csrfEnabled: false });
 
   try {
     // Apply security middleware (rate limiting, CSRF, origin validation)

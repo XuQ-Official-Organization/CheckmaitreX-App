@@ -356,7 +356,7 @@ export class SecurityMiddleware {
 
   async recordRequest(key: string): Promise<void> {
     await this.pool.query(
-      `INSERT INTO rate_limit (key, created_at) VALUES ($1, datetime('now'))`,
+      `INSERT INTO rate_limit (key, created_at) VALUES ($1, NOW())`,
       [key]
     );
   }

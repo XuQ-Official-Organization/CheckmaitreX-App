@@ -82,7 +82,7 @@ export async function verifyOtpCode(
 ): Promise<{ ok: true; userId: string } | { ok: false; reason: "INVALID" | "EXPIRED" | "ATTEMPTS" }> {
   const result = await pool.query(
     `SELECT o.id, o.code_hash, o.attempts, o.expires_at, o.consumed_at,
-            u.id AS user_id, u.account_status, u.email_verified
+            u.id AS user_id, u."accountStatus" AS account_status, u."emailVerified" AS email_verified
        FROM cmx_otp_codes o
        JOIN "user" u ON u.id = o.user_id
       WHERE o.email = $1
@@ -124,8 +124,8 @@ export async function verifyOtpCode(
   await pool.query("UPDATE cmx_otp_codes SET consumed_at = NOW() WHERE id = $1", [row.id]);
   await pool.query(
     `UPDATE "user"
-        SET email_verified = TRUE,
-            account_status = 'active'
+        SET "emailVerified" = TRUE,
+            "accountStatus" = 'active'
       WHERE id = $1`,
     [row.user_id]
   );

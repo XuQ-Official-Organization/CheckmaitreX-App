@@ -54,7 +54,6 @@ export function createAuth(env: AuthEnv) {
     },
 
     advanced: {
-      casing: "snake", // CMX schema uses snake_case columns
       cookiePrefix: "cmx",
       useSecureCookies: true,
       crossSubDomainCookies: {
@@ -70,35 +69,33 @@ export function createAuth(env: AuthEnv) {
     ],
 
     hooks: {
-      before: [
-        {
-          matcher: (ctx) => ctx.path === "/sign-in/email",
-          handler: async (ctx) => {
-            // Resolve username or CMX Player ID to email before authentication
-            const { email } = ctx.body as { email: string; password: string };
-            if (!email.includes("@") || email.startsWith("CMX-")) {
-              const resolvedEmail = await resolveIdentifierToEmail(email, pool);
-              if (resolvedEmail) {
-                ctx.body.email = resolvedEmail;
-              }
+      // Better Auth expects a single function here; per-plugin hooks above are
+      // already matcher/handler objects.
+      before: async (ctx) => {
+        if (ctx.path === "/sign-in/email") {
+          const { email } = ctx.body as { email: string; password: string };
+          if (!email.includes("@") && !email.startsWith("CMX-")) {
+            const resolvedEmail = await resolveIdentifierToEmail(email, pool);
+            if (resolvedEmail) {
+              ctx.body.email = resolvedEmail;
             }
-          },
-        },
-        {
-          matcher: (ctx) => ctx.path === "/sign-up/email",
-          handler: async (ctx) => {
-            // Validate Turnstile token for registration
-            const { turnstileToken } = ctx.body as { turnstileToken?: string };
-            if (!turnstileToken) {
-              throw new Error("TURNSTILE_REQUIRED");
-            }
-            const verified = await verifyTurnstile(turnstileToken, "cmx_register", env.TURNSTILE_SECRET_KEY);
-            if (!verified) {
-              throw new Error("TURNSTILE_FAILED");
-            }
-          },
-        },
-      ],
+          }
+        }
+        if (ctx.path === "/sign-up/email") {
+          const { turnstileToken } = ctx.body as { turnstileToken?: string };
+          if (!turnstileToken) {
+            throw new Error("TURNSTILE_REQUIRED");
+          }
+          const verified = await verifyTurnstile(
+            turnstileToken,
+            "cmx_register",
+            env.TURNSTILE_SECRET_KEY
+          );
+          if (!verified) {
+            throw new Error("TURNSTILE_FAILED");
+          }
+        }
+      },
     },
 
     // Custom error messages to prevent account enumeration
