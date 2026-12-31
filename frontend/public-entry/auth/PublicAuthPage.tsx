@@ -365,12 +365,30 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     return () => document.removeEventListener('mousedown', onPointerDown)
   }, [countryOpen])
 
+  const turnstileWidgetId = useRef<number | null>(null)
+
   // Render Turnstile widget
   useEffect(() => {
     if (!needsTurnstile || !turnstileRef.current) return
-    if ((window as any).turnstile) {
-      turnstileRef.current.innerHTML = ''
-      ;(window as any).turnstile.render(turnstileRef.current, {
+
+    // Clean up previous widget when view changes
+    if (turnstileWidgetId.current !== null && (window as any).turnstile) {
+      try {
+        ;(window as any).turnstile.remove(turnstileWidgetId.current)
+      } catch {
+        /* noop */
+      }
+      turnstileWidgetId.current = null
+    }
+    turnstileRef.current.innerHTML = ''
+
+    const tryRender = () => {
+      if (!(window as any).turnstile) {
+        // Script still loading; retry shortly so it shows on first load
+        setTimeout(tryRender, 200)
+        return
+      }
+      const id = (window as any).turnstile.render(turnstileRef.current, {
         sitekey: TURNSTILE_SITE_KEY,
         theme: 'dark',
         callback: (token: string) => {
@@ -386,9 +404,11 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
           setTurnstileToken('')
         },
       })
+      turnstileWidgetId.current = id
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view])
+
+    tryRender()
+  }, [view, needsTurnstile])
 
   function resetTurnstile() {
     if ((window as any).turnstile && turnstileRef.current) {
@@ -882,7 +902,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                   />
                 </div>
                 {fieldError('cxp-username-error', errors.username)}
-                <p className="cxp-field-hint">1–10 characters · lowercase, numbers, underscore</p>
               </div>
 
               <div className="cxp-di-field">
@@ -935,7 +954,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                   </button>
                 </div>
                 {fieldError('cxp-reg-password-error', errors.password)}
-                <p className="cxp-field-hint">8–60 characters · no other restrictions</p>
               </div>
 
               <div className="cxp-di-field">
