@@ -52,7 +52,7 @@ export default function FinalCtaSection() {
         </div>
 
         <p className="cxp-final-note" data-motion="cta-note">
-          Frontend preview · account creation and sign-in are not connected yet.
+          Account creation and sign-in are now connected.
         </p>
 
         <span className="cxp-final-rule" data-motion="cta-rule" aria-hidden="true" />
