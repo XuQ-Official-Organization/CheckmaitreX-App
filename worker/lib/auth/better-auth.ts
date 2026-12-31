@@ -5,7 +5,7 @@
 
 import { betterAuth } from "better-auth";
 import { Pool } from "pg";
-import { sendVerificationEmail, sendResetPasswordEmail } from "./email/resend";
+import { sendResetPasswordEmail } from "./email/resend";
 import { cmxPlayerIdPlugin } from "./plugins/cmx-player-id";
 import { usernamePlugin } from "./plugins/username";
 import { accountStatusPlugin } from "./plugins/account-status";
@@ -35,10 +35,11 @@ export function createAuth(env: AuthEnv) {
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: true,
-      sendVerificationEmail: async ({ user, url }) => {
-        await sendVerificationEmail(user.email, url, env.RESEND_API_KEY);
-      },
-      sendResetPasswordEmail: async ({ user, url }) => {
+      // CMX uses a 6-digit email OTP instead of Better Auth's link. The
+      // password policy is intentionally permissive apart from the 60-char cap.
+      minPasswordLength: 1,
+      maxPasswordLength: 60,
+      sendResetPassword: async ({ user, url }) => {
         await sendResetPasswordEmail(user.email, url, env.RESEND_API_KEY);
       },
     },
