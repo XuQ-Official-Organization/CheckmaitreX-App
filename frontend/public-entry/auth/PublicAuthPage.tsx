@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Eye, EyeOff, Mail, ShieldCheck } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import checkmaitrexLogo from '../../shared/assets/logos/CheckmaitreX-App-Logo.png'
 import '../public-entry.css'
 import './auth.css'
@@ -12,6 +12,8 @@ interface PublicAuthPageProps {
 }
 
 const RESEND_COOLDOWN_SECONDS = 30
+const API_BASE = '/api/v1/cmx'
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || ''
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
@@ -41,6 +43,7 @@ function GoogleLogo() {
 }
 
 export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
+  const navigate = useNavigate()
   const [view, setView] = useState<AuthView>('login')
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
@@ -50,10 +53,15 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     identifier?: string
     password?: string
     email?: string
+    submit?: string
   }>({})
   const [submitMessage, setSubmitMessage] = useState<string | null>(null)
   const [googleNotice, setGoogleNotice] = useState(false)
   const [resendCooldown, setResendCooldown] = useState(0)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [turnstileStatus, setTurnstileStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [submitting, setSubmitting] = useState(false)
+  const turnstileRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (resendCooldown <= 0) return
@@ -62,6 +70,41 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     }, 1000)
     return () => window.clearTimeout(timer)
   }, [resendCooldown])
+
+  // Load Turnstile script
+  useEffect(() => {
+    if (!document.querySelector('script[src*="turnstile"]')) {
+      const script = document.createElement('script')
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+      script.async = true
+      script.defer = true
+      document.head.appendChild(script)
+    }
+  }, [])
+
+  // Render Turnstile widget
+  useEffect(() => {
+    if (turnstileRef.current && (view === 'login' || view === 'forgot')) {
+      if ((window as any).turnstile) {
+        (window as any).turnstile.render(turnstileRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          theme: 'dark',
+          callback: (token: string) => {
+            setTurnstileToken(token)
+            setTurnstileStatus('success')
+          },
+          'error-callback': () => {
+            setTurnstileStatus('error')
+            setTurnstileToken('')
+          },
+          'expired-callback': () => {
+            setTurnstileStatus('error')
+            setTurnstileToken('')
+          },
+        })
+      }
+    }
+  }, [view])
 
   function validateLogin(): boolean {
     const next: typeof errors = {}
@@ -90,21 +133,85 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     return Object.keys(next).length === 0
   }
 
-  function handleLoginSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleLoginSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setErrors({})
     setSubmitMessage(null)
+
     if (!validateLogin()) return
-    setSubmitMessage(
-      'Authentication is not connected in this build. No credentials were sent or stored.',
-    )
+
+    if (!turnstileToken) {
+      setErrors({ submit: 'Please complete the security verification.' })
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const res = await fetch(`${API_BASE}/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ identifier: identifier.trim(), password, turnstileToken }),
+      })
+      const data = await res.json()
+
+      if (!res.ok || !data.success) {
+        setErrors({ submit: data.error || 'Sign in failed. Please try again.' })
+        setSubmitting(false)
+        if ((window as any).turnstile && turnstileRef.current) {
+          (window as any).turnstile.reset()
+        }
+        setTurnstileToken('')
+        setTurnstileStatus('idle')
+        return
+      }
+
+      // Success - redirect to home
+      navigate('/home')
+    } catch {
+      setErrors({ submit: 'Network error. Please try again.' })
+      setSubmitting(false)
+    }
   }
 
-  function handleForgotSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleForgotSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!validateEmail()) return
-    setView('confirmation')
-    setResendCooldown(RESEND_COOLDOWN_SECONDS)
-    setSubmitMessage(null)
+
+    if (!turnstileToken) {
+      setErrors({ submit: 'Please complete the security verification.' })
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const res = await fetch(`${API_BASE}/password/reset/request`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email: email.trim(), turnstileToken }),
+      })
+      const data = await res.json()
+
+      if (!res.ok || !data.success) {
+        setErrors({ submit: data.error || 'Failed to send reset link.' })
+        setSubmitting(false)
+        if ((window as any).turnstile && turnstileRef.current) {
+          (window as any).turnstile.reset()
+        }
+        setTurnstileToken('')
+        setTurnstileStatus('idle')
+        return
+      }
+
+      setView('confirmation')
+      setResendCooldown(RESEND_COOLDOWN_SECONDS)
+      setSubmitMessage(null)
+    } catch {
+      setErrors({ submit: 'Network error. Please try again.' })
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   function handleResend() {
@@ -116,6 +223,8 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     setView('login')
     setErrors({})
     setSubmitMessage(null)
+    setTurnstileToken('')
+    setTurnstileStatus('idle')
   }
 
   const isLogin = view === 'login'
@@ -148,8 +257,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
             <form className="cxp-auth-form" onSubmit={handleLoginSubmit} noValidate>
               <h1 className="cxp-auth-title">Welcome back.</h1>
               <p className="cxp-auth-subtitle">
-                One interface for account access. Sign in and account creation are
-                handled by the backend in the next phase.
+                Sign in with your username, CMX ID, or email.
               </p>
 
               <div className="cxp-di-field">
@@ -169,6 +277,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                     aria-label="Username, CMX ID, or email"
                     aria-invalid={Boolean(errors.identifier)}
                     aria-describedby={errors.identifier ? 'cxp-identifier-error' : undefined}
+                    disabled={submitting}
                   />
                 </div>
                 {errors.identifier && (
@@ -194,6 +303,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                     aria-label="Password"
                     aria-invalid={Boolean(errors.password)}
                     aria-describedby={errors.password ? 'cxp-password-error' : undefined}
+                    disabled={submitting}
                   />
                   <button
                     type="button"
@@ -220,20 +330,33 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                     setView('forgot')
                     setErrors({})
                     setSubmitMessage(null)
+                    setTurnstileToken('')
+                    setTurnstileStatus('idle')
                   }}
                 >
                   Forgot your Password?
                 </button>
               </div>
 
-              <div className="cxp-turnstile-slot" aria-label="Cloudflare Turnstile verification area">
-                <div className="cxp-turnstile-inner">
-                  <ShieldCheck size={18} aria-hidden="true" />
-                  <span>
-                    Cloudflare Turnstile will render here once backend configuration is
-                    available.
-                  </span>
-                </div>
+              <div className="cxp-turnstile-slot" aria-label="Cloudflare Turnstile verification area" ref={turnstileRef}>
+                {!turnstileToken && turnstileStatus !== 'error' && (
+                  <div className="cxp-turnstile-inner">
+                    <ShieldCheck size={18} aria-hidden="true" />
+                    <span>Verifying…</span>
+                  </div>
+                )}
+                {turnstileStatus === 'success' && (
+                  <div className="cxp-turnstile-inner cxp-turnstile-success">
+                    <ShieldCheck size={18} aria-hidden="true" />
+                    <span>Verified</span>
+                  </div>
+                )}
+                {turnstileStatus === 'error' && (
+                  <div className="cxp-turnstile-inner cxp-turnstile-error">
+                    <ShieldCheck size={18} aria-hidden="true" />
+                    <span>Verification failed. Please refresh.</span>
+                  </div>
+                )}
               </div>
 
               <div className="cxp-alternative">
@@ -253,13 +376,23 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                 )}
               </div>
 
-              <button type="submit" className="cxp-btn cxp-btn--gold cxp-auth-submit">
-                Continue
+              <button
+                type="submit"
+                className="cxp-btn cxp-btn--gold cxp-auth-submit"
+                disabled={submitting}
+              >
+                {submitting ? 'Signing in…' : 'Continue'}
               </button>
 
               {submitMessage && (
                 <p className="cxp-auth-notice cxp-auth-notice--inline" role="status">
                   {submitMessage}
+                </p>
+              )}
+
+              {errors.submit && (
+                <p className="cxp-field-error" role="alert">
+                  {errors.submit}
                 </p>
               )}
             </form>
@@ -290,6 +423,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                     aria-label="Registered email address"
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'cxp-email-error' : undefined}
+                    disabled={submitting}
                   />
                 </div>
                 {errors.email && (
@@ -299,8 +433,33 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                 )}
               </div>
 
-              <button type="submit" className="cxp-btn cxp-btn--gold cxp-auth-submit">
-                Send Password Reset Link
+              <div className="cxp-turnstile-slot" aria-label="Cloudflare Turnstile verification area" ref={turnstileRef}>
+                {!turnstileToken && turnstileStatus !== 'error' && (
+                  <div className="cxp-turnstile-inner">
+                    <ShieldCheck size={18} aria-hidden="true" />
+                    <span>Verifying…</span>
+                  </div>
+                )}
+                {turnstileStatus === 'success' && (
+                  <div className="cxp-turnstile-inner cxp-turnstile-success">
+                    <ShieldCheck size={18} aria-hidden="true" />
+                    <span>Verified</span>
+                  </div>
+                )}
+                {turnstileStatus === 'error' && (
+                  <div className="cxp-turnstile-inner cxp-turnstile-error">
+                    <ShieldCheck size={18} aria-hidden="true" />
+                    <span>Verification failed. Please refresh.</span>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                className="cxp-btn cxp-btn--gold cxp-auth-submit"
+                disabled={submitting}
+              >
+                {submitting ? 'Sending…' : 'Send Password Reset Link'}
               </button>
 
               <button
@@ -352,9 +511,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         </div>
 
         <p className="cxp-auth-footnote">
-          Frontend preview. No authentication provider, account service, or session
-          backend exists in this build. No credentials are requested beyond the
-          interface fields, and nothing is stored.
+          Your credentials are secured with Cloudflare Turnstile and encrypted sessions.
         </p>
       </div>
     </div>
