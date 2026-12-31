@@ -5,10 +5,11 @@
     { "source": "/(.*)", "destination": "/" }
   ],
   "installCommand": "npm install",
-  "buildCommand": "npm run build",
+  "buildCommand": "vite build",
   "git": {
     "deploymentEnabled": {
       "main": true
     }
-  }
+  },
+  "framework": "vite"
 }
