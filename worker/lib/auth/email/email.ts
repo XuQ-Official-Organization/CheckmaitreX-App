@@ -1,8 +1,9 @@
 /**
- * Brevo Email Service for Better Auth
+ * Transactional email via Google Apps Script (Gmail sender).
  * Transactional emails for verification, OTP, and password reset.
  *
- * Sender: CheckmaîtréX App <cmx.id@gmail.com> (verified single sender in Brevo).
+ * Sender: CheckmaîtréX App <cmx.id@gmail.com>
+ * The Apps Script web app is configured with APPS_SCRIPT_URL/APPS_SCRIPT_SECRET.
  */
 
 export interface EmailOptions {

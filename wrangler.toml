@@ -13,8 +13,8 @@ ENVIRONMENT = "production"
 #   wrangler secret put APPS_SCRIPT_SECRET
 #   wrangler secret put TURNSTILE_SECRET_KEY
 #   wrangler secret put TURNSTILE_SITE_KEY
-# Currently set: BETTER_AUTH_SECRET, TURNSTILE_SECRET_KEY, TURNSTILE_SITE_KEY
-# Still needed: APPS_SCRIPT_URL, APPS_SCRIPT_SECRET
+# Currently set: BETTER_AUTH_SECRET, APPS_SCRIPT_SECRET, TURNSTILE_SECRET_KEY, TURNSTILE_SITE_KEY
+# Still needed: APPS_SCRIPT_URL (the Apps Script /exec URL)
 
 BETTER_AUTH_URL = "https://checkmaitrex.vercel.app/api/v1/auth"
 
