@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs'
-import * as ts from 'typescript'
 
 const files = [
   ['Chess Philosophy', 'frontend/home/frontend/data/daily-quotes/chessPhilosophy.ts', 'chessPhilosophyQuotes'],
@@ -11,64 +10,90 @@ const files = [
   ['Chess History & Legacy', 'frontend/home/frontend/data/daily-quotes/chessHistoryLegacy.ts', 'chessHistoryLegacyQuotes'],
 ]
 
-function propertyValue(object, name) {
-  const property = object.properties.find((entry) =>
-    ts.isPropertyAssignment(entry) &&
-    (ts.isIdentifier(entry.name) || ts.isStringLiteral(entry.name)) &&
-    entry.name.text === name
-  )
-  if (!property || !ts.isPropertyAssignment(property)) return undefined
-  const initializer = property.initializer
-  if (ts.isStringLiteral(initializer) || ts.isNoSubstitutionTemplateLiteral(initializer)) return initializer.text
-  if (ts.isNumericLiteral(initializer)) return Number(initializer.text)
-  return undefined
+// Simple regex-based parser for the quote files
+// The files have a predictable structure: export const X: Type[] = [ { id: N, quote: '...', author: '...', category: '...', source: '...', sourceUrl: '...', verificationStatus: 'verified' }, ... ]
+
+function parseQuoteFile(content, exportName) {
+  // Find the array content - handle type annotations like ChessQuote[]
+  const exportRegex = new RegExp(`export\\s+const\\s+${exportName}\\s*:\\s*[\\w\\[\\]]+\\s*=\\s*\\[([\\s\\S]*?)\\n\\]`, 'm')
+  const match = content.match(exportRegex)
+  if (!match) {
+    return null
+  }
+  
+  const arrayContent = match[1]
+  
+  // Parse each object in the array
+  const entries = []
+  
+  // Split by '},' followed by optional whitespace and '{'
+  const objects = arrayContent.split(/\},\s*(?=\{)/)
+  
+  for (const obj of objects) {
+    const entry = {}
+    // Extract key-value pairs using regex
+    const keyValueRegex = /(\w+)\s*:\s*('[^']*'|"[^"]*"|`[^`]*`|\d+|true|false|null)/g
+    let kvMatch
+    while ((kvMatch = keyValueRegex.exec(obj)) !== null) {
+      const key = kvMatch[1]
+      let value = kvMatch[2]
+      
+      // Parse value
+      if (value.startsWith("'") || value.startsWith('"') || value.startsWith('`')) {
+        value = value.slice(1, -1)
+      } else if (value === 'true') {
+        value = true
+      } else if (value === 'false') {
+        value = false
+      } else if (value === 'null') {
+        value = null
+      } else if (!isNaN(value)) {
+        value = Number(value)
+      }
+      
+      entry[key] = value
+    }
+    
+    if (Object.keys(entry).length > 0) {
+      entries.push(entry)
+    }
+  }
+  
+  return entries
 }
 
 let failed = false
 let total = 0
 for (const [category, path, exportName] of files) {
-  const source = ts.createSourceFile(path, readFileSync(path, 'utf8'), ts.ScriptTarget.ES2022, true)
-  let entries
-  for (const statement of source.statements) {
-    if (!ts.isVariableStatement(statement)) continue
-    for (const declaration of statement.declarationList.declarations) {
-      if (ts.isIdentifier(declaration.name) && declaration.name.text === exportName && declaration.initializer && ts.isArrayLiteralExpression(declaration.initializer)) {
-        entries = declaration.initializer.elements
-      }
-    }
-  }
-
+  const content = readFileSync(path, 'utf8')
+  const entries = parseQuoteFile(content, exportName)
+  
   if (!entries) {
     console.error(`✗ ${category}: exported quote array not found`)
     failed = true
     continue
   }
-
+  
   const seenIds = new Set()
   const seenQuotes = new Set()
   let collisions = 0
+  
   for (const [index, entry] of entries.entries()) {
-    if (!ts.isObjectLiteralExpression(entry)) {
-      console.error(`✗ ${category}[${index}]: quote must be an object`)
-      failed = true
-      continue
-    }
-
-    const id = propertyValue(entry, 'id')
-    const quote = propertyValue(entry, 'quote')
-    const author = propertyValue(entry, 'author')
-    const entryCategory = propertyValue(entry, 'category')
-    const source = propertyValue(entry, 'source')
-    const sourceUrl = propertyValue(entry, 'sourceUrl')
-    const status = propertyValue(entry, 'verificationStatus')
-
+    const id = entry.id
+    const quote = entry.quote
+    const author = entry.author
+    const entryCategory = entry.category
+    const source = entry.source
+    const sourceUrl = entry.sourceUrl
+    const status = entry.verificationStatus
+    
     if (!Number.isInteger(id) || !quote?.trim() || !author?.trim() ||
         entryCategory !== category || !source?.trim() || !sourceUrl?.trim() ||
         status !== 'verified') {
       console.error(`✗ ${category}[${index}]: missing/invalid required field or category mismatch`)
       failed = true
     }
-
+    
     try {
       const url = new URL(sourceUrl)
       if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) throw new Error('invalid')
@@ -76,21 +101,22 @@ for (const [category, path, exportName] of files) {
       console.error(`✗ ${category}[${index}]: sourceUrl must be a valid HTTPS URL`)
       failed = true
     }
-
+    
     if (seenIds.has(id)) {
       collisions += 1
       console.warn(`! ${category}: legacy ID collision ${id}; preserved without rewriting`)
     }
     seenIds.add(id)
-
+    
     const normalized = quote?.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ')
     if (normalized && seenQuotes.has(normalized)) {
       console.warn(`! ${category}: repeated legacy quote text at entry ${index + 1}; preserved`)
     }
     if (normalized) seenQuotes.add(normalized)
+    
+    total++
   }
-
-  total += entries.length
+  
   console.log(`✓ ${category}: ${entries.length} entries; ${collisions} ID collision(s) flagged`)
 }
 

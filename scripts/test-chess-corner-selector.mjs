@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import ts from 'typescript'
+import * as esbuild from 'esbuild'
 
 const root = process.cwd()
 process.env.TZ = 'Asia/Manila'
@@ -11,10 +11,18 @@ const replacements = [
   [/^import historyData from ['"].*history\.json['"]\s*$/m, 'const historyData = ' + JSON.stringify(readJson('frontend/home/frontend/data/chess-corner/history.json'))],
   [/^import tipsData from ['"].*tips\.json['"]\s*$/m, 'const tipsData = ' + JSON.stringify(readJson('frontend/home/frontend/data/chess-corner/tips.json'))],
 ]
+
+// Transpile dailyDate.ts using esbuild
 const dateSource = readFileSync(root + '/frontend/home/frontend/lib/dailyDate.ts', 'utf8')
-const dateCompiled = ts.transpileModule(dateSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
+const dateResult = await esbuild.transform(dateSource, { 
+  loader: 'ts', 
+  target: 'es2022', 
+  format: 'cjs',
+  platform: 'node'
+})
 const dateModule = { exports: {} }
-new Function('exports', 'require', 'module', dateCompiled)(dateModule.exports, createRequire(import.meta.url), dateModule)
+new Function('exports', 'require', 'module', dateResult.code)(dateModule.exports, createRequire(import.meta.url), dateModule)
+
 assert.equal(dateModule.exports.getLocalDateKey(new Date('2026-07-19T16:30:00.000Z')), '2026-07-20', 'Daily date must follow Asia/Manila local midnight')
 assert.equal(dateModule.exports.getLocalDayNumber(new Date(2026, 0, 1)), 0, 'Daily rotation must start on the local calendar epoch')
 process.env.TZ = 'America/New_York'
@@ -40,9 +48,14 @@ for (const [pattern, replacement] of replacements) {
   assert.match(source, pattern, 'Selector data import changed; update the test adapter.')
   source = source.replace(pattern, replacement)
 }
-const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
+const compiledResult = await esbuild.transform(source, { 
+  loader: 'ts', 
+  target: 'es2022', 
+  format: 'cjs',
+  platform: 'node'
+})
 const loaded = { exports: {} }
-new Function('exports', 'require', 'module', '__dailyDate', compiled)(loaded.exports, createRequire(import.meta.url), loaded, dateModule.exports)
+new Function('exports', 'require', 'module', '__dailyDate', compiledResult.code)(loaded.exports, createRequire(import.meta.url), loaded, dateModule.exports)
 const { getDailyChessCornerContent } = loaded.exports
 assert.equal(typeof getDailyChessCornerContent, 'function')
 const libraries = [

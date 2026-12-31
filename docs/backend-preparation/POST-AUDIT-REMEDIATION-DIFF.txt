@@ -1,0 +1,1486 @@
+# Post-Audit Remediation Diff Inventory
+# Generated: 2026-12-30T06:43:17Z
+# Local HEAD before any remediation commit: 164bcf3e87864ca001bc2aab1f507060b0108f08
+# origin/docs/backend-provider-preparation: 2b6dea3e49e54d7f27bf505491d10ec05c8fa2f2
+# main: 2dab00b404bd1816fc804b38529ca1840ba7ca70
+# Merge base: 0f3e1d92b5eecc0a29d9f4414a8e2ddc93c8f493
+# Scope: 12 tracked canonical documentation files + 3 new Markdown deliverables.
+# Excludes: this diff file, frontend landing implementation, new landing test, package-lock.json, and all unrelated concurrent/foreign working-tree changes.
+# No commit, push, merge, rebase, force-push, staging write, production change, provider activation, secret change or external MCP execution was performed.
+
+## git status --short (remediation paths)
+ M docs/LIQUID_GLASS_DESIGN_SYSTEM.md
+ M docs/backend-preparation/APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md
+ M docs/backend-preparation/CHECKPOINT-AND-PROGRESS-PRESERVATION.md
+ M docs/backend-preparation/FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md
+ M docs/backend-preparation/FEATURE-COMPLETION-CONTRACT.md
+ M docs/backend-preparation/FEATURE-IMPLEMENTATION-LEDGER.md
+ M docs/backend-preparation/FINAL-CONSOLIDATED-REPORT.md
+ M docs/backend-preparation/IMPLEMENTATION-DEPENDENCY-MATRIX.md
+ M docs/backend-preparation/IMPLEMENTATION-READINESS-REPORT.md
+ M docs/backend-preparation/NEXT-PHASE-EXECUTION-PLAN.md
+ M docs/backend-preparation/architecture-deliverables/domain-s-scalability-capacity-free-tier-ceilings.md
+ M docs/backend-preparation/architecture-deliverables/domain-t-fallback-redundancy-independent-recovery.md
+?? docs/backend-preparation/AUDIT-DISCREPANCY-REGISTER.md
+?? docs/backend-preparation/MORE-PAGE-INVENTORY.md
+?? docs/backend-preparation/POST-AUDIT-REMEDIATION-REPORT.md
+
+## git diff --stat (tracked)
+ docs/LIQUID_GLASS_DESIGN_SYSTEM.md                 |  23 +++-
+ .../APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md |  13 +-
+ .../CHECKPOINT-AND-PROGRESS-PRESERVATION.md        |  18 +++
+ .../FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md   |  31 ++++-
+ .../FEATURE-COMPLETION-CONTRACT.md                 |  21 ++-
+ .../FEATURE-IMPLEMENTATION-LEDGER.md               |  32 ++++-
+ .../FINAL-CONSOLIDATED-REPORT.md                   |  15 ++-
+ .../IMPLEMENTATION-DEPENDENCY-MATRIX.md            |  23 +++-
+ .../IMPLEMENTATION-READINESS-REPORT.md             |  22 +++
+ .../NEXT-PHASE-EXECUTION-PLAN.md                   |  23 +++-
+ ...in-s-scalability-capacity-free-tier-ceilings.md |  45 ++++++-
+ ...n-t-fallback-redundancy-independent-recovery.md | 150 ++++++++++++++++++---
+ 12 files changed, 370 insertions(+), 46 deletions(-)
+
+## git diff --name-status (tracked)
+M	docs/LIQUID_GLASS_DESIGN_SYSTEM.md
+M	docs/backend-preparation/APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md
+M	docs/backend-preparation/CHECKPOINT-AND-PROGRESS-PRESERVATION.md
+M	docs/backend-preparation/FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md
+M	docs/backend-preparation/FEATURE-COMPLETION-CONTRACT.md
+M	docs/backend-preparation/FEATURE-IMPLEMENTATION-LEDGER.md
+M	docs/backend-preparation/FINAL-CONSOLIDATED-REPORT.md
+M	docs/backend-preparation/IMPLEMENTATION-DEPENDENCY-MATRIX.md
+M	docs/backend-preparation/IMPLEMENTATION-READINESS-REPORT.md
+M	docs/backend-preparation/NEXT-PHASE-EXECUTION-PLAN.md
+M	docs/backend-preparation/architecture-deliverables/domain-s-scalability-capacity-free-tier-ceilings.md
+M	docs/backend-preparation/architecture-deliverables/domain-t-fallback-redundancy-independent-recovery.md
+
+## git diff (tracked patch)
+diff --git a/docs/LIQUID_GLASS_DESIGN_SYSTEM.md b/docs/LIQUID_GLASS_DESIGN_SYSTEM.md
+index c3e548c..295d7dc 100644
+--- a/docs/LIQUID_GLASS_DESIGN_SYSTEM.md
++++ b/docs/LIQUID_GLASS_DESIGN_SYSTEM.md
+@@ -11,6 +11,14 @@ Implementation: `frontend/shared/styles/liquid-glass.css` (tokens +
+ materials, imported after `global.css` in `frontend/app/main.tsx`) and
+ reusable components in `frontend/shared/components/glass/`.
+ 
++## Approved theme scope (dark-only — canonical)
++
++The approved design is **dark-only Liquid Glass**. Gold brand palette (`#A67C1E` / `#B38724`) and the original logo/branding are preserved. There is **no approved light theme, system theme or automatic theme switching**, and no light/system/automatic theme control is part of the design.
++
++Legacy `cx-theme` storage behavior: earlier builds could write `light`, `system` or an automatic value to `localStorage['cx-theme']`. Those values are **non-normative** and must not be honored or reintroduced. A future implementation may only quarantine/normalize such a value to dark; it must not expose a light/system/automatic selector. This is a clarification of legacy storage behavior, not a theme redesign.
++
++Legacy light-theme notes below are retained only to identify what must not be treated as the approved design. They are not a permission to reintroduce light mode.
++
+ ## Design principles
+ 
+ 1. **Depth through light, not decoration** — top-edge specular highlights,
+@@ -46,11 +54,16 @@ Defined in `liquid-glass.css` `:root`, deriving from the `--cx-*` palette:
+ | `--board-light`, `--board-dark` | board themes | Square colors |
+ | `--board-selected`, `--board-last-move`, `--board-legal-dot`, `--board-check` | board UI | Indicators |
+ 
+-Light theme (`:root[data-theme='light']`, set from stored preference or
+-system in `main.tsx`) redefines the `--cx-*` and `--glass-*` values; legacy
++**Legacy/non-normative light-theme note:** older builds used `:root[data-theme='light']`, set from stored preference or
++system in `main.tsx`, and redefined the `--cx-*` and `--glass-*` values; legacy
+ pages with hard-coded dark surfaces (Home topbar/welcome, Play/Computer/
+ Puzzles headers, Settings palette) received targeted overrides so text
+-stays readable in both themes — verified by light-theme screenshots.
++stayed readable in both themes — verified by light-theme screenshots. That
++light/system behavior is **not approved** and must not be described as the
++current design or reintroduced. The canonical theme is dark-only; any legacy
++`cx-theme` value is quarantined/migrated to dark. Historical light-theme
++screenshots and notes remain evidence of what was superseded, not an approved
++theme.
+ 
+ ## Glass material levels
+ 
+@@ -218,9 +231,7 @@ recorded in `docs/liquid-glass/LICENSE_AUDIT.md`.
+ 
+ ## Known limitations
+ 
+-- Light theme is token-driven; a few legacy pages still contain hard-coded
+-  dark accents (kept intentionally where they read as brand surfaces,
+-  e.g. the Home welcome card, whose text is pinned light).
++- Light theme is legacy/non-normative and not approved; a few legacy pages still contain hard-coded dark accents or historical light overrides. The canonical design is dark-only Liquid Glass with gold accents. Any legacy `cx-theme` light/system value must be quarantined/migrated to dark and must not be reintroduced.
+ - No route-level code splitting yet (single JS chunk).
+ - Stockfish is not bundled; the computer opponent is a labelled local
+   heuristic (depth 1–3). Chess variants use standard rules with an
+diff --git a/docs/backend-preparation/APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md b/docs/backend-preparation/APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md
+index 0078468..6297d40 100644
+--- a/docs/backend-preparation/APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md
++++ b/docs/backend-preparation/APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md
+@@ -16,7 +16,7 @@ Specify the application header and footer for Phase 0 Foundation. The header and
+ 
+ The following existing approved design decisions apply and must not be altered by this specification:
+ 
+-- **Dark theme only.** No light mode, no system mode, no automatic theme switching. Theme preference stored in `localStorage` as `cx-theme` (`dark`, `light`, or `system`); the application enforces dark exclusively.
++- **Dark theme only.** No light mode, no system mode, no automatic theme switching. The canonical runtime is dark-only. Legacy `cx-theme` values (`light`, `system`, or automatic resolution) are non-normative and must not be honored or reintroduced; any existing legacy value is quarantined/migrated to dark by implementation. The key may remain in storage for compatibility, but it must not select a non-dark theme. This is a clarification of legacy storage behavior, not a theme redesign.
+ - **Premium dark liquid glass / glassmorphism.** In-house CSS glass implementation (replacing simple-liquid-glass), gold opacity 0.05, blur 1px, gold edges.
+ - **Gold brand palette.** Primary gold `#A67C1E`, secondary gold `#B38724`, used for outlines, edges, highlights, borders.
+ - **Original logo preserved.** Asset `frontend/shared/assets/logos/CheckmaitreX-App-Logo.png` (also `favicon.png` at root) must be preserved exactly as-is.
+@@ -37,7 +37,7 @@ The header is persistent (sticky/fixed top shell) and rendered on every route of
+ | Header start | Brand wordmark | "CheckmaîtréX" text adjacent to logo, gold accent | NOT STARTED |
+ | Header center | Primary navigation | Six module links: Home, Play, Puzzles, Learn, Watch, More; active route highlighted | NOT STARTED |
+ | Header center | Navigation behavior | Keyboard navigable, focus visible, ARIA landmarks (`<nav>`), current-page `aria-current` | NOT STARTED |
+-| Header end | Theme indicator | Dark-only theme badge/indicator; no light/system toggle UI | NOT STARTED |
++| Header end | Theme indicator | Dark-only theme badge/indicator; no light/system toggle UI and no legacy theme selector; any existing `cx-theme` light/system value is non-normative and must not be honored | NOT STARTED |
+ | Header end | User actions | Reserved area for future auth/profile actions (not implemented in this phase) | NOT STARTED |
+ | Header end | Overflow/menu | Responsive menu trigger for narrow viewports (Android-first) | NOT STARTED |
+ 
+@@ -47,6 +47,13 @@ The header is persistent (sticky/fixed top shell) and rendered on every route of
+ - The header must not reference or connect any provider; no provider secrets, keys, or endpoints appear in the header.
+ - Header height, spacing, and glass treatment follow the liquid glass design tokens; gold edge accents applied per brand palette.
+ 
++### 3.4 Theme storage and legacy quarantine
++
++- **Canonical theme:** dark-only Liquid Glass, gold palette `#A67C1E` / `#B38724`, preserved logo, Android-first responsive.
++- **`cx-theme` legacy behavior:** the key may exist in browser storage from earlier builds with `light`, `system`, or an automatic/system-resolved value. Those values are non-normative. The implementation must ignore them for theme resolution and resolve to dark; it must not provide a light/system/automatic selector.
++- **No reintroduction:** removing or disabling the legacy control is mandatory. A future implementation must not read `cx-theme` as an authority for light/system; if compatibility handling is required, it may only normalize/quarantine the value to dark and record the migration.
++- **No redesign:** this subsection clarifies storage semantics; it does not add, remove or restyle theme surfaces.
++
+ ## 4. Application footer
+ 
+ ### 4.1 Placement and persistence
+@@ -95,7 +102,7 @@ Before Phase 0 exits to Phase 1:
+ 
+ - [ ] Header renders the preserved logo, brand, six module navigation links, theme indicator, and user-actions region on every route.
+ - [ ] Footer renders copyright, legal links, version, and documentation references.
+-- [ ] Dark-only theme enforced; no light/system/auto switching present.
++- [ ] Dark-only theme enforced; no light/system/auto switching present; legacy `cx-theme` values cannot reintroduce light/system/automatic; no theme selector UI exists.
+ - [ ] Header/footer pass existing a11y checks (landmarks, labels, focus).
+ - [ ] Responsive layout verified on Android-first breakpoint and up.
+ - [ ] No provider secrets, keys, or endpoints in header/footer source.
+diff --git a/docs/backend-preparation/CHECKPOINT-AND-PROGRESS-PRESERVATION.md b/docs/backend-preparation/CHECKPOINT-AND-PROGRESS-PRESERVATION.md
+index e0e6633..102bc35 100644
+--- a/docs/backend-preparation/CHECKPOINT-AND-PROGRESS-PRESERVATION.md
++++ b/docs/backend-preparation/CHECKPOINT-AND-PROGRESS-PRESERVATION.md
+@@ -9,6 +9,24 @@
+ 
+ ---
+ 
++## Post-Audit Remediation Addendum (2026-12-30)
++
++This addendum records the current branch state for checkpoint planning. The historical baseline statement below remains accurate as the point-in-time state when the ten deliverables were authored at `22e7a4c8`. Since then the preparation branch advanced to `164bcf3e87864ca001bc2aab1f507060b0108f08` before remediation edits, and `origin/docs/backend-provider-preparation` is at `2b6dea3e49e54d7f27bf505491d10ec05c8fa2f2` with four commits not present locally (`2f3fda3`, `849f98a`, `b17757a`, `2b6dea3`). Those remote commits are concurrent/remote-only; the remediation did not create, merge, rebase or push them.
++
++**Remediation checkpoint status:** no checkpoint was created, committed or pushed by the remediation. Its edits are uncommitted working-tree changes on local HEAD `164bcf3e87864ca001bc2aab1f507060b0108f08`, pending explicit owner approval. The remediation diff is scoped to the canonical remediation documents; `git status` also shows unrelated concurrent/foreign changes and must be filtered when reviewing the remediation patch.
++
++**Remediation corrections are documentation/preparation only:**
++- Domain T: corrected global fallback statement and six-label matrices; DNS/SSL/TLS each have two qualified providers; KYC has zero; no provider invented.
++- Domain S: canonical capacity statement (1M users is a target, not verified capacity; free-tier capacity is not guaranteed; concrete workload model required; load and quota-exhaustion testing mandatory before scale approval) plus workload metrics.
++- Roadmap/contract/matrix/ledger/next-phase plan: shared features integrated progressively via `SF-01`…`SF-06` in Phases 1–6; `P7-01` is reconciliation, `P7-06` is full regression; no duplicate shared implementations.
++- More Page inventory: 23 items/4 sections, 7 navigable routes, 16 disabled/coming-soon, 7 settings categories/sub-settings, account actions and 11 legal documents; P6-01…P6-04 not assumed complete; P6-05 is the completeness audit.
++- Theme: dark-only canonical; legacy `cx-theme` `light`/`system`/automatic non-normative, quarantined/migrated to dark; SettingsPage selector legacy/blocked; no implementation started.
++- New audit/remediation deliverables and a final-report addendum; 17 findings (2 Critical, 7 High, 8 Medium).
++
++**Checkpoint rule for the remediation:** if the owner authorizes a commit, the remediation commit SHA must be fetched from `origin`, verified, recorded in `FEATURE-IMPLEMENTATION-LEDGER.md` §4, and the remote/local match confirmed before any checkpoint is considered preserved. The four remote-only commits must first be reconciled with the owner (merge/rebase is prohibited without approval) so that local and remote states are explicit. No production changes are made by any of this.
++
++---
++
+ ## 1. Purpose
+ 
+ Define how progress is checkpointed and preserved across the fixed implementation sequence (Phase 0 → Phase 7) so that no work is lost, no phase is repeated, and the existing research and architecture deliverables remain intact. This is a preparation document; no checkpoint is created or modified by it beyond the commit records below.
+diff --git a/docs/backend-preparation/FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md b/docs/backend-preparation/FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md
+index e94e8c1..3273a46 100644
+--- a/docs/backend-preparation/FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md
++++ b/docs/backend-preparation/FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md
+@@ -15,6 +15,24 @@
+ - No frontend component, backend service, API contract, database, or provider integration is implemented or modified by this roadmap. It is a preparation document only.
+ - Design baseline: dark theme only, premium dark liquid glass / glassmorphism, gold brand palette (`#A67C1E` / `#B38724`), original logo preserved, Android-first responsive. No light mode, no system mode, no automatic theme switching.
+ 
++## 1a. Shared-feature integration model (centralized, progressive)
++
++**Rule:** shared features are integrated progressively into the modules that use them. They are not deferred to Phase 7. Phase 7 performs cross-module reconciliation, end-to-end flows and full regression after the progressive integrations.
++
++- **Centralized shared architecture:** shared feature code lives under `frontend/shared/features/{profile,notifications,search,streak,assistant}/frontend` with shared data/components in `frontend/shared/`. Module pages import shared components, hooks, adapters and state; they do not create second copies of the same feature, provider, service, store or business rule.
++- **Progressive integration:** each module that uses a shared feature gets a narrow integration row in its phase (presentation, route/navigation, state handoff, and any local UI adaptation). The shared implementation remains centralized.
++- **No duplicates:** module-local code may adapt presentation or route behavior, but must not duplicate shared feature logic, API adapters, state ownership, or backend placeholders.
++- **Backend placeholders:** shared backend directories remain `.gitkeep` placeholders until a later, owner-approved backend phase. No provider is connected and no live data is fabricated.
++- **Phase 7 scope:** cross-module shared-feature reconciliation, conflict resolution, end-to-end flows, backend contract readiness, production-readiness verification and full regression — not first integration.
++
++| Shared feature | First progressive integration | Subsequent integrations | Phase 7 reconciliation | Centralized location |
++|---|---|---|---|---|
++| Profile | P1 Home — display player identity/name | P2 Play (player identity/username), P3 Puzzles (profile/stats), P4 Learn (learner profile), P5 Watch (viewer profile), P6 More (account settings/manage) | Cross-module identity consistency, links, route aliases and conflict reconciliation | `frontend/shared/features/profile/frontend` |
++| Notifications | P1 Home — notification entry/indicator | P2 Play (friend challenge/friend alerts), P3 Puzzles (puzzle notifications), P4 Learn (learning updates), P5 Watch (media updates), P6 More (notification preferences) | Cross-module preference/state consistency, digest/fanout behavior and E2E notifications | `frontend/shared/features/notifications/frontend` |
++| Search | P1 Home — global search entry | P2 Play (player/opening/game search), P3 Puzzles (puzzle/theme search), P4 Learn (content/dictionary search), P5 Watch (video/series search), P6 More (search access) | Cross-module query semantics, result contracts and de-duplication | `frontend/shared/features/search/frontend` |
++| Streak | P1 Home — daily streak | P2 Play (play streak), P3 Puzzles (X-Streak/dashboard), P4 Learn (learning streak), P5 Watch (watch streak if applicable), P6 More (streak settings) | Cross-module streak calculation, resets, timezones and conflict reconciliation | `frontend/shared/features/streak/frontend` |
++| Assistant / MaitronX | P1 Home — assistant entry | P2 Play (coach/analysis assistant), P3 Puzzles (hint/assistant), P4 Learn (Ask/learning assistant), P5 Watch (media assistant if applicable), P6 More (assistant settings) | Cross-module assistant context, safety/privacy behavior and E2E | `frontend/shared/features/assistant/frontend` |
++
+ ## 2. Phase 0 — Foundation (header/footer/shared)
+ 
+ Objective: establish the shared application shell that every later phase depends on.
+@@ -24,7 +42,7 @@ Objective: establish the shared application shell that every later phase depends
+ | P0-01 Application header | Shell header containing the preserved CheckmaîtréX logo, primary navigation (Home, Play, Puzzles, Learn, Watch, More), user-action area, and theme indicator | NOT STARTED | None (Phase 0 entry) |
+ | P0-02 Application footer | Shell footer with copyright, brand attribution, legal links, version, and provider/architecture references | NOT STARTED | None (Phase 0 entry) |
+ | P0-03 Shared navigation shell | Consistent navigation state and active-route highlighting across all six modules | NOT STARTED | P0-01 |
+-| P0-04 Theme system (dark-only) | Dark-only theme enforcement; `cx-theme` localStorage key preserved; no light/system/auto switching | NOT STARTED | None (Phase 0 entry) |
++| P0-04 Theme system (dark-only) | Dark-only theme enforcement; canonical runtime does not honor legacy `cx-theme` values `light`, `system` or automatic; no light/system/auto UI; any legacy value is quarantined/migrated to dark | NOT STARTED | None (Phase 0 entry) |
+ | P0-05 Shared UI primitives | Reusable glass-morphism cards, buttons, gold edge accents, layout grid, responsive breakpoints | NOT STARTED | P0-04 |
+ | P0-06 Error and empty states | Shared not-found, loading, error, and empty-state components | NOT STARTED | P0-05 |
+ | P0-07 Accessibility foundation | Landmarks, labels, keyboard navigation, focus management per existing a11y practice | NOT STARTED | P0-05 |
+@@ -119,28 +137,31 @@ Objective: implement and verify the More module (settings, legal center, account
+ | P6-02 Settings page | Settings page and settings sub-surfaces | NOT STARTED | P6-01 |
+ | P6-03 Legal center | Legal center pages | NOT STARTED | P6-01 |
+ | P6-04 Account settings | Account settings surface | NOT STARTED | P6-03 |
+-| P6-05 Destination/action completeness | Audit completeness of destinations and actions across More | NOT STARTED | P6-04 |
++| P6-05 Destination/action completeness | Complete More Page inventory and destination/action completeness audit across all 23 MorePage items, 7 navigable destinations, 7 settings categories/sub-settings, account-settings actions, 11 legal documents and related shared features; do not treat P6-01..P6-04 as complete | NOT STARTED | P6-04 |
+ | P6-06 More responsiveness and QA | Responsive QA for More routes | NOT STARTED | P6-05 |
+ 
+ Phase 6 exit: More module complete and verified; gate passed; checkpoint preserved.
+ 
+ ## 9. Phase 7 — Full integration
+ 
+-Objective: cross-module integration, shared features, end-to-end flows, production-readiness verification.
++Objective: cross-module integration and reconciliation, shared features after their progressive Phase 1–6 integration, end-to-end flows, production-readiness verification, and full regression.
+ 
+ | Feature | Description | Status | Depends on |
+ |---------|-------------|--------|------------|
+-| P7-01 Shared features integration | Profile, Notifications, Search, Streak, Assistant (MaitronX) wired with placeholder backend directories | NOT STARTED | P6-06 |
++| P7-01 Cross-module shared-feature integration and reconciliation | Reconcile Profile, Notifications, Search, Streak and Assistant (MaitronX) after their progressive integration in Phases 1–6; resolve cross-module state/route conflicts; placeholder backend directories remain `.gitkeep` | NOT STARTED | P6-06 and each module's shared-integration row |
+ | P7-02 Cross-module navigation | Unified navigation and state across Home, Play, Puzzles, Learn, Watch, More | NOT STARTED | P7-01 |
+ | P7-03 End-to-end flows | Critical user journeys across modules | NOT STARTED | P7-02 |
+ | P7-04 Backend contract readiness | API contracts, provider adapters, secrets, quotas prepared per `FRONTEND-BACKEND-INTEGRATION-CHECKLIST.md` (no backend implemented) | NOT STARTED | P7-03 |
+ | P7-05 Production-readiness verification | Build (`npm run build`), type check, CI validation pass; no production deploy | NOT STARTED | P7-04 |
++| P7-06 Full regression and final acceptance | Full end-to-end regression across all six modules and five shared features, accessibility/responsive/security checks, and final acceptance report; no production deploy | NOT STARTED | P7-05 |
+ 
+ Phase 7 exit: full integration complete and verified; architecture approval gate passed for Phase 7; final checkpoint preserved. No production changes.
+ 
+ ## 10. Sequence enforcement
+ 
+-The sequence is fixed: P0 → P1 → P2 → P3 → P4 → P5 → P6 → P7. No phase may be implemented out of order, and no phase may skip its approval gate or checkpoint preservation. All features begin at `NOT STARTED`.
++The sequence is fixed: P0 → P1 → P2 → P3 → P4 → P5 → P6 → P7. No phase may be implemented out of order, and no phase may skip its approval gate or checkpoint preservation. Shared features are integrated progressively into the modules that use them; Phase 7 performs cross-module reconciliation and full regression, not first integration. All features begin at `NOT STARTED`.
++
++**Centralized shared architecture:** shared feature logic, adapters, state and placeholders live only in `frontend/shared/features/*` and `frontend/shared/`; module-local code must not duplicate them. **Theme:** dark-only is canonical; legacy `cx-theme` values `light`, `system` and automatic are non-normative and must not be honored or reintroduced; no light/system/auto UI is approved. **No application implementation is started by this roadmap.**
+ 
+ ---
+ *Roadmap only — no implementation started, no production changes. Existing D01-D59 provider research and domain-a … domain-y architecture deliverables preserved unchanged.*
+\ No newline at end of file
+diff --git a/docs/backend-preparation/FEATURE-COMPLETION-CONTRACT.md b/docs/backend-preparation/FEATURE-COMPLETION-CONTRACT.md
+index b5978bb..90822ae 100644
+--- a/docs/backend-preparation/FEATURE-COMPLETION-CONTRACT.md
++++ b/docs/backend-preparation/FEATURE-COMPLETION-CONTRACT.md
+@@ -34,6 +34,8 @@ A feature may only be claimed `VERIFIED` when ALL applicable items below are sat
+ - [ ] TypeScript clean (`tsc -b` passes).
+ - [ ] Vite build passes (`npm run build`).
+ - [ ] Design baseline preserved: dark-only liquid glass, gold palette, preserved logo, Android-first responsive.
++- [ ] Shared features use the centralized `frontend/shared/features/*` implementation; no duplicate provider, service, state ownership or backend placeholder in module-local code.
++- [ ] Dark-only theme enforced; legacy `cx-theme` values `light`, `system` and automatic are not honored and no light/system/auto UI exists.
+ 
+ ### 3.2 Verification
+ - [ ] Relevant audit/validation scripts pass (e.g., `validate-chess-corner`, `audit-daily-quotes`, `test-chess-corner-selector`).
+@@ -91,14 +93,27 @@ A feature may only be claimed `VERIFIED` when ALL applicable items below are sat
+ 
+ ### Phase 6 — More
+ - More page layout; more menu; settings page; legal center; account settings.
+-- Destination/action completeness audit.
++- Complete More Page inventory and destination/action completeness audit across all 23 MorePage items, 7 navigable destinations, 7 settings categories/sub-settings, account-settings actions, 11 legal documents and related shared features; do not treat P6-01..P6-04 as complete.
+ - Responsive QA for More routes.
+ 
+ ### Phase 7 — Full integration
+-- Shared features (Profile, Notifications, Search, Streak, Assistant) integrated with placeholder backend directories.
++- Cross-module shared-feature integration and reconciliation **after** progressive integration of Profile, Notifications, Search, Streak and Assistant in Phases 1–6; shared features are not first integrated here.
+ - Cross-module navigation and end-to-end flows.
+ - Backend contract readiness per integration checklist (no backend implemented).
+ - Build, type check, CI validation pass; no production deploy.
++- Full regression and final acceptance (P7-06) across all six modules and five shared features.
++
++## 4a. Shared-feature integration progression and non-duplication
++
++- Shared features are integrated progressively into the modules that use them: Profile first in Home, then Play/Puzzles/Learn/Watch/More; Notifications from Home and then Play/Puzzles/Learn/Watch/More; Search from Home and then the relevant modules; Streak from Home and then Play/Puzzles/Learn/Watch/More; Assistant/MaitronX from Home and then Play/Puzzles/Learn/Watch/More.
++- The centralized implementation remains in `frontend/shared/features/*` and `frontend/shared/`. Module-local code may adapt presentation or routes but must not duplicate shared feature logic, providers, services, state ownership or backend placeholders.
++- Phase 7 is cross-module reconciliation and full regression, not first integration. P7-01 depends on the progressive shared-integration rows and P6-06.
++- No shared feature is considered integrated merely because a route exists; integration requires the shared entry point, state handoff, navigation, responsive/a11y checks and an explicit verification note.
++
++## 4b. Theme and capacity governance
++
++- **Theme:** dark-only Liquid Glass is canonical; gold palette and preserved branding remain. Legacy `cx-theme` values `light`, `system` and automatic are non-normative and must not be honored or reintroduced. No light/system/auto theme UI is approved. This is a clarification of legacy storage behavior, not a theme redesign.
++- **Capacity:** 1M users is a product target, not verified capacity; free-tier capacity is not guaranteed; a concrete workload model is required; load and quota-exhaustion testing are mandatory before scale approval. Workload metrics are defined in Domain S §9 and the remediation report.
+ 
+ ## 5. Status transition rules
+ 
+@@ -122,7 +137,7 @@ No status may skip `IN PROGRESS` except `NOT STARTED` → `NOT APPLICABLE`.
+ 
+ ## 7. Status summary
+ 
+-All features in Phases 0–7 are `NOT STARTED`. This contract defines the criteria but implements nothing.
++All features in Phases 0–7 are `NOT STARTED`. Shared features are integrated progressively per module; Phase 7 is cross-module reconciliation and full regression. This contract defines the criteria but implements nothing.
+ 
+ ---
+ *Contract only — no implementation started, no production changes.*
+\ No newline at end of file
+diff --git a/docs/backend-preparation/FEATURE-IMPLEMENTATION-LEDGER.md b/docs/backend-preparation/FEATURE-IMPLEMENTATION-LEDGER.md
+index a7dd209..4decab4 100644
+--- a/docs/backend-preparation/FEATURE-IMPLEMENTATION-LEDGER.md
++++ b/docs/backend-preparation/FEATURE-IMPLEMENTATION-LEDGER.md
+@@ -106,16 +106,42 @@ Authoritative ledger of every feature in the fixed implementation sequence (Phas
+ | P6-04 | Account settings | NOT STARTED | P6-03 | Phase 6 | backend engineer | — | — |
+ | P6-05 | Destination/action completeness | NOT STARTED | P6-04 | Phase 6 | backend engineer | — | — |
+ | P6-06 | More responsiveness and QA | NOT STARTED | P6-05 | Phase 6 | backend engineer | — | — |
++| SF-01 | Shared-feature integration — Home (Profile, Notifications, Search, Streak, Assistant entries) | NOT STARTED | P1-04 | Phase 1 | backend engineer | — | — |
++| SF-02 | Shared-feature integration — Play (module-relevant shared surfaces) | NOT STARTED | P2-07, SF-01 | Phase 2 | backend engineer | — | — |
++| SF-03 | Shared-feature integration — Puzzles (module-relevant shared surfaces) | NOT STARTED | P3-05, SF-02 | Phase 3 | backend engineer | — | — |
++| SF-04 | Shared-feature integration — Learn (module-relevant shared surfaces) | NOT STARTED | P4-05, SF-03 | Phase 4 | backend engineer | — | — |
++| SF-05 | Shared-feature integration — Watch (module-relevant shared surfaces) | NOT STARTED | P5-05, SF-04 | Phase 5 | backend engineer | — | — |
++| SF-06 | Shared-feature integration — More (account/settings/notification/search/streak/assistant management) | NOT STARTED | P6-06, SF-05 | Phase 6 | backend engineer | — | — |
+ 
+ ### Phase 7 — Full integration
+ 
+ | ID | Feature | Status | Depends on | Gate | Owner | Checkpoint SHA | Date |
+ |----|---------|--------|------------|------|-------|----------------|------|
+-| P7-01 | Shared features integration | NOT STARTED | P6-06 | Phase 7 | backend engineer | — | — |
++| P7-01 | Cross-module shared-feature integration and reconciliation | NOT STARTED | SF-01…SF-06, P6-06 | Phase 7 | backend engineer | — | — |
+ | P7-02 | Cross-module navigation | NOT STARTED | P7-01 | Phase 7 | backend engineer | — | — |
+ | P7-03 | End-to-end flows | NOT STARTED | P7-02 | Phase 7 | backend engineer | — | — |
+ | P7-04 | Backend contract readiness | NOT STARTED | P7-03 | Phase 7 | backend engineer | — | — |
+ | P7-05 | Production-readiness verification | NOT STARTED | P7-04 | Phase 7 | backend engineer | — | — |
++| P7-06 | Full regression and final acceptance | NOT STARTED | P7-05 | Phase 7 | backend engineer | — | — |
++
++## 3a. Post-audit remediation baseline (2026-12-30)
++
++This ledger preserves its historical baseline entries. The branch has advanced since those entries were recorded; the current preparation baseline for remediation review is:
++
++| Item | Value |
++|---|---|
++| Branch | `docs/backend-provider-preparation` |
++| Current HEAD before remediation edits | `164bcf3e87864ca001bc2aab1f507060b0108f08` |
++| `origin/docs/backend-provider-preparation` at remediation start | `164bcf3e87864ca001bc2aab1f507060b0108f08` |
++| `origin/docs/backend-provider-preparation` at final review | `2b6dea3e49e54d7f27bf505491d10ec05c8fa2f2` — four commits not local (`2f3fda3`, `849f98a`, `b17757a`, `2b6dea3`); concurrent/remote-only, not created by the remediation |
++| Production `main` | `2dab00b404bd1816fc804b38529ca1840ba7ca70` |
++| Merge base with `main` | `0f3e1d92b5eecc0a29d9f4414a8e2ddc93c8f493` |
++| Commits on branch not on `main` | 127 local (before any remote-only commits) |
++| Working tree at remediation start | clean; no commit, push, merge, rebase or force-push made |
++| Working tree at final review | includes remediation edits plus unrelated concurrent/foreign changes; the remediation diff is scoped to the canonical remediation documents |
++| Remediation edits | prepared in working tree for owner review; **not committed or pushed** |
++
++Historical entries above remain the record of the ledger as previously authored. Any future commit must be pushed to `origin docs/backend-provider-preparation`, fetched, verified and recorded here only after explicit owner approval.
+ 
+ ## 4. Commit and SHA verification log
+ 
+@@ -138,8 +164,8 @@ No transitions have occurred. All features are `NOT STARTED`.
+ ## 6. Baseline confirmation
+ 
+ - Existing provider research D01-D59 preserved in `docs/backend-preparation/PROVIDER-REGISTRY.md` (addenda A, B) — unchanged.
+-- 25 backend architecture deliverables preserved in `docs/backend-preparation/architecture-deliverables/` (domain-a … domain-y) — unchanged.
+-- No implementation started; no production changes.
++- 25 backend architecture deliverables preserved in `docs/backend-preparation/architecture-deliverables/` (domain-a … domain-y) — unchanged; Domain T and Domain S carry the post-audit corrections referenced in `POST-AUDIT-REMEDIATION-REPORT.md` and `AUDIT-DISCREPANCY-REGISTER.md`.
++- No implementation started; no production changes; remediation edits are uncommitted and pending owner approval.
+ 
+ ---
+ *Ledger only — no implementation started, no production changes.*
+\ No newline at end of file
+diff --git a/docs/backend-preparation/FINAL-CONSOLIDATED-REPORT.md b/docs/backend-preparation/FINAL-CONSOLIDATED-REPORT.md
+index 3827457..c2c5be6 100644
+--- a/docs/backend-preparation/FINAL-CONSOLIDATED-REPORT.md
++++ b/docs/backend-preparation/FINAL-CONSOLIDATED-REPORT.md
+@@ -5,10 +5,23 @@
+ **HEAD at consolidation:** `4aa9bb7bd862d4bb042630b19a444736381b413b`
+ **Production branch:** `main` (commit `2dab00b404bd1816fc804b38529ca1840ba7ca70`)
+ **Report date:** 2026-12-30
+-**Status:** Consolidation / audit only — no implementation started, no production changes
++**Status:** Consolidation / audit only — no implementation started, no production changes  
++**Post-audit remediation status:** Corrections prepared in the working tree for owner review; **no commit, push, merge, rebase, force-push, staging write, production change, provider activation, secret change or external MCP execution**. See `POST-AUDIT-REMEDIATION-REPORT.md` and `AUDIT-DISCREPANCY-REGISTER.md`.
+ 
+ ---
+ 
++## Post-Audit Remediation Addendum (2026-12-30)
++
++**Branch/SHA relationship:** branch `docs/backend-provider-preparation` was at `164bcf3e87864ca001bc2aab1f507060b0108f08` before remediation edits; at remediation start `origin/docs/backend-provider-preparation` matched that baseline, but during remediation it advanced independently to `2b6dea3e49e54d7f27bf505491d10ec05c8fa2f2` with four commits not present locally (`2f3fda3`, `849f98a`, `b17757a`, `2b6dea3`); those are concurrent/remote-only and were not created, fetched, merged, rebased or pushed by this remediation. `main`/`origin/main` is `2dab00b404bd1816fc804b38529ca1840ba7ca70`; merge base is `0f3e1d92b5eecc0a29d9f4414a8e2ddc93c8f493`; the local branch has 127 commits not on `main`. No remediation commit or push has been created. Historical entries citing `22e7a4c8` or `4aa9bb7` are preserved as historical records.
++
++**Correction summary:** 17 audit findings (2 Critical, 7 High, 8 Medium). Domain T's blanket "No fallback provider is qualified yet" and vague summary table were replaced with six-label capability matrices using D01–D59; qualified alternatives exist for payments, feature flags, A/B testing, customer support and email marketing; DNS/SSL/TLS each have exactly two qualified providers; KYC has zero. The only global statement is that the project is not proven to have two qualified permanent-free fallbacks for every dependency, and DNS/SSL/TLS/KYC remain explicit unresolved gaps. Shared features are now integrated progressively via SF-01…SF-06; P7-01 is cross-module reconciliation, not first integration; P7-06 is full regression. A complete More Page inventory covers 23 items, 7 navigable routes, 7 settings categories/sub-settings, account actions and 11 legal documents. Theme is canonical dark-only; legacy `cx-theme` light/system/automatic values are non-normative and must be quarantined/migrated to dark. Capacity statements now state: 1M users is a product target, not verified capacity; free-tier capacity is not guaranteed; a concrete workload model is required; load and quota-exhaustion testing are mandatory before scale approval.
++
++**Canonical documents updated/corrected:** Domain T (matrix), Domain S (capacity statement/workload metrics), roadmap (progressive shared integration, P6-05/P7-01/P7-06), completion contract (4a/4b, Phase 6/7), dependency matrix (SF rows/§4), ledger (SF rows, P7-01/P7-06, §3a baseline), next-phase plan (constraints/Phase 7/shared-integration rule), header/footer specification (legacy `cx-theme`), Liquid Glass design system (approved dark-only scope/known limitations), and this report (addendum plus canonical list/gates/evidence/certification updates below). New deliverables: `AUDIT-DISCREPANCY-REGISTER.md`, `MORE-PAGE-INVENTORY.md`, `POST-AUDIT-REMEDIATION-REPORT.md`.
++
++**Exact diff/SHA status:** no commit has been created; the scoped review artifact is `POST-AUDIT-REMEDIATION-DIFF.txt` (12 tracked canonical docs plus 3 new Markdown deliverables, excluding itself and unrelated concurrent/foreign changes). The working tree also contains unrelated concurrent/foreign changes — landing-page implementation, a new landing test, `package-lock.json`, and dark-only theme/route edits in `frontend/app/main.tsx`, `frontend/app/routing/AppRoutes.tsx`, `frontend/shared/components/navigation/Sidebar.tsx` and `index.html` — that are not part of this remediation. Run `git diff --stat`, `git diff --name-status`, and `git diff`; verify SHAs with `git rev-parse HEAD`, `git rev-parse origin/docs/backend-provider-preparation`, `git rev-parse main`, `git merge-base main docs/backend-provider-preparation`, and `git rev-list --count main..HEAD`. If the owner approves a commit, it must be fetched from `origin`, verified, and recorded here and in the ledger.
++
++**Approval boundaries confirmed not performed:** no merge, rebase, force-push, production deployment, production DB/settings change, secret change, paid provider activation/account creation, external MCP execution, staging write, or commit/push without explicit owner approval. No application implementation started; no research restarted; no 25-domain rewrite; no existing functionality removed.
++
+ ## A. Executive summary
+ All three prior workstreams (provider research D01–D59, 25 backend architecture deliverables domain-a…domain-y, 10 execution-readiness deliverables) are preserved unchanged and treated as read-only reference. This report consolidates them into a single canonical status view, confirms zero-loss, and certifies full-stack execution readiness gates. No competing architecture created; no existing work restarted.
+ 
+diff --git a/docs/backend-preparation/IMPLEMENTATION-DEPENDENCY-MATRIX.md b/docs/backend-preparation/IMPLEMENTATION-DEPENDENCY-MATRIX.md
+index 13824a1..5239f20 100644
+--- a/docs/backend-preparation/IMPLEMENTATION-DEPENDENCY-MATRIX.md
++++ b/docs/backend-preparation/IMPLEMENTATION-DEPENDENCY-MATRIX.md
+@@ -25,7 +25,7 @@ Map the dependencies between features and phases so that no phase begins impleme
+ | Phase 6 | More | Phase 5 | Phase 7 |
+ | Phase 7 | Full integration | Phase 6 | None (final phase) |
+ 
+-**Rule:** the sequence is fixed and linear. No phase may be implemented out of order. No phase may skip its architecture approval gate (`ARCHITECTURE-APPROVAL-GATE.md`) or checkpoint preservation (`CHECKPOINT-AND-PROGRESS-PRESERVATION.md`).
++**Shared-feature integration rule:** shared features (Profile, Notifications, Search, Streak, Assistant) are integrated progressively into the relevant modules in Phases 1–6 through the centralized `frontend/shared/features/*` implementation. Phase 7 performs cross-module reconciliation, end-to-end flows and full regression, not first integration. No phase may be implemented out of order. No phase may skip its architecture approval gate (`ARCHITECTURE-APPROVAL-GATE.md`) or checkpoint preservation (`CHECKPOINT-AND-PROGRESS-PRESERVATION.md`).
+ 
+ ## 3. Cross-feature dependency matrix
+ 
+@@ -77,15 +77,32 @@ Map the dependencies between features and phases so that no phase begins impleme
+ | P6-04 | Account settings | 6 | P6-03 | NOT STARTED |
+ | P6-05 | Destination/action completeness | 6 | P6-04 | NOT STARTED |
+ | P6-06 | More responsiveness and QA | 6 | P6-05 | NOT STARTED |
+-| P7-01 | Shared features integration | 7 | P6-06 | NOT STARTED |
++| SF-01 | Shared-feature integration — Home (Profile, Notifications, Search, Streak, Assistant entries) | 1 | P1-04 | NOT STARTED |
++| SF-02 | Shared-feature integration — Play (module-relevant shared surfaces) | 2 | P2-07, SF-01 | NOT STARTED |
++| SF-03 | Shared-feature integration — Puzzles (module-relevant shared surfaces) | 3 | P3-05, SF-02 | NOT STARTED |
++| SF-04 | Shared-feature integration — Learn (module-relevant shared surfaces) | 4 | P4-05, SF-03 | NOT STARTED |
++| SF-05 | Shared-feature integration — Watch (module-relevant shared surfaces) | 5 | P5-05, SF-04 | NOT STARTED |
++| SF-06 | Shared-feature integration — More (account/settings/notification/search/streak/assistant management) | 6 | P6-06, SF-05 | NOT STARTED |
++| P7-01 | Cross-module shared-feature integration and reconciliation | 7 | SF-01…SF-06, P6-06 | NOT STARTED |
+ | P7-02 | Cross-module navigation | 7 | P7-01 | NOT STARTED |
+ | P7-03 | End-to-end flows | 7 | P7-02 | NOT STARTED |
+ | P7-04 | Backend contract readiness | 7 | P7-03 | NOT STARTED |
+ | P7-05 | Production-readiness verification | 7 | P7-04 | NOT STARTED |
++| P7-06 | Full regression and final acceptance | 7 | P7-05 | NOT STARTED |
+ 
+ ## 4. Shared-feature dependency notes
+ 
+-Shared features (Profile, Notifications, Search, Streak, Assistant) have backend placeholder directories (`.gitkeep` only) and depend on Phase 7 shared-features integration before any backend contract is prepared. Their frontend source structures exist but data integration is not certified; they do not block module phases but must be resolved before Phase 7 `VERIFIED`.
++Shared features (Profile, Notifications, Search, Streak, Assistant) are integrated **progressively** into the modules that use them, not postponed to Phase 7. Their centralized implementation lives in `frontend/shared/features/*` and `frontend/shared/`; module pages may adapt presentation/routes but must not duplicate shared logic, providers, services, state ownership or backend placeholders.
++
++- SF-01 Home is the first progressive integration point for all five shared features (entries/links and basic state handoff).
++- SF-02 Play integrates the module-relevant surfaces (identity, friend/notification, search, streak, assistant/coach).
++- SF-03 Puzzles integrates puzzle/streak/theme/profile/notification/search/assistant surfaces.
++- SF-04 Learn integrates learner profile, notifications, content search, learning streak and the Ask/assistant panel.
++- SF-05 Watch integrates viewer profile, notifications, media search, streak (if applicable) and assistant surfaces.
++- SF-06 More provides account/settings management for profile, notifications, search, streak and assistant preferences.
++- P7-01 is cross-module reconciliation and E2E, not first integration; P7-06 is full regression and final acceptance.
++
++Backend placeholder directories remain `.gitkeep` only. Their frontend source structures exist but data integration is not certified; these shared integrations do not block module phases, but must be resolved before Phase 7 `VERIFIED`.
+ 
+ ## 5. Provider and architecture dependencies
+ 
+diff --git a/docs/backend-preparation/IMPLEMENTATION-READINESS-REPORT.md b/docs/backend-preparation/IMPLEMENTATION-READINESS-REPORT.md
+index 236427d..2f94d19 100644
+--- a/docs/backend-preparation/IMPLEMENTATION-READINESS-REPORT.md
++++ b/docs/backend-preparation/IMPLEMENTATION-READINESS-REPORT.md
+@@ -11,6 +11,28 @@
+ 
+ ---
+ 
++## Post-Audit Remediation Addendum (2026-12-30)
++
++This addendum records that this readiness report's historical ten-deliverable assessment remains accurate as a snapshot at its authoring base `22e7a4c8`, but the preparation branch has advanced and the post-four-prompt audit remediation has prepared documentation corrections. The remediation did **not** commit or push; no implementation started.
++
++**Current baseline and remote state (exact):**
++- Local `docs/backend-provider-preparation` at remediation start: `164bcf3e87864ca001bc2aab1f507060b0108f08` (the "Final Consolidated Report" commit).
++- `origin/docs/backend-provider-preparation` at remediation start: `2b6dea3e49e54d7f27bf505491d10ec05c8fa2f2` — four commits not present locally: `2f3fda3`, `849f98a`, `b17757a`, `2b6dea3`. These are concurrent/remote-only; the remediation did not create, merge, rebase or push them.
++- `main`: `2dab00b404bd1816fc804b38529ca1840ba7ca70`; merge base with the branch: `0f3e1d92b5eecc0a29d9f4414a8e2ddc93c8f493`; 127 commits on the local branch not on `main`.
++- Remediation edits are uncommitted working-tree changes. They must not be committed or pushed without explicit owner approval. The working tree also contains unrelated concurrent/foreign changes that are not part of this remediation; the remediation diff is scoped to the canonical remediation documents listed in `POST-AUDIT-REMEDIATION-REPORT.md`.
++
++**Corrections prepared in this remediation (documentation only):**
++- Domain T replaced the blanket "No fallback provider is qualified yet" claim with six-label capability matrices using `PROVIDER-REGISTRY.md` D01–D59. DNS and SSL/TLS each have exactly two qualified providers; KYC has zero qualified providers; payments, feature flags, A/B testing, customer support and email marketing have qualified fallbacks. DNS/SSL/TLS/KYC remain explicit unresolved gaps.
++- Domain S added the canonical capacity statement (1M users is a target, not verified capacity; free-tier capacity is not guaranteed; a concrete workload model is required; load and quota-exhaustion testing are mandatory before scale approval) and workload metrics.
++- Roadmap, completion contract, dependency matrix, ledger and next-phase plan now integrate shared features progressively (`SF-01`…`SF-06`) in Phases 1–6; `P7-01` is cross-module reconciliation and `P7-06` is full regression, not first integration.
++- `MORE-PAGE-INVENTORY.md` completes the More Page audit: 23 items across 4 sections, 7 navigable routes, 16 disabled/coming-soon, 7 settings categories/sub-settings, account-settings sections/actions and 11 legal documents across 5 categories. P6-01…P6-04 are not assumed complete; P6-05 must consume this inventory.
++- Theme is canonical dark-only. Legacy `cx-theme` values `light`, `system` and automatic are non-normative and must not be honored or reintroduced; they may only be quarantined/migrated to dark. SettingsPage's Dark/Light/System selector is inventoried as legacy/blocked. No application implementation was started.
++- New deliverables: `AUDIT-DISCREPANCY-REGISTER.md` (17 findings: 2 Critical, 7 High, 8 Medium), `MORE-PAGE-INVENTORY.md`, and `POST-AUDIT-REMEDIATION-REPORT.md`. `FINAL-CONSOLIDATED-REPORT.md` has a post-audit addendum. The readiness, ledger and checkpoint documents received historical/baseline addenda; historical entries are preserved.
++
++**Approval boundary:** no commit, push, merge, rebase, force-push, staging write, production change, provider activation, secret change or external MCP execution was performed by the remediation. No application implementation was started.
++
++---
++
+ ## 1. Executive summary
+ 
+ This report confirms the CheckmaîtréX Next-Phase Execution Readiness mission is prepared. All ten required preparation deliverables have been authored on branch `docs/backend-provider-preparation`. The fixed implementation sequence (Phase 0 Foundation through Phase 7 Full integration) is defined. All features are at baseline status `NOT STARTED`. No implementation has started and no production changes have been made.
+diff --git a/docs/backend-preparation/NEXT-PHASE-EXECUTION-PLAN.md b/docs/backend-preparation/NEXT-PHASE-EXECUTION-PLAN.md
+index 631816a..a039187 100644
+--- a/docs/backend-preparation/NEXT-PHASE-EXECUTION-PLAN.md
++++ b/docs/backend-preparation/NEXT-PHASE-EXECUTION-PLAN.md
+@@ -22,8 +22,9 @@ This plan is a preparation and readiness document. It defines the sequence, cont
+ 2. **No implementation started.** No source code, API, backend, database, frontend component, or production resource is implemented or modified by this mission. All features carry status `NOT STARTED` in the feature ledger and completion contract.
+ 3. **No production changes.** Nothing is deployed to `main`, nothing is changed at the production URL, and no provider account is created, connected, or activated. This branch is documentation-only and must not be merged to production.
+ 4. **Free-tier-only provider policy.** Any future provider integration must follow the permanent-free, no-card, no-overage policy in `docs/backend-preparation/PROVIDER-REGISTRY.md`.
+-5. **Dark-only Liquid Glass design.** The approved design remains dark theme only, premium dark liquid glass / glassmorphism, gold brand palette (`#A67C1E` / `#B38724`), original logo preserved, Android-first responsive. No light mode, no system mode, no automatic theme switching.
+-6. **No fabricated backend integrations.** No backend integrations or live data may be fabricated; the production app is a pure static frontend today.
++5. **Dark-only Liquid Glass design.** The approved design remains dark theme only, premium dark liquid glass / glassmorphism, gold brand palette (`#A67C1E` / `#B38724`), original logo preserved, Android-first responsive. No light mode, no system mode, no automatic theme switching. Legacy `cx-theme` values `light`, `system` and automatic are non-normative and must not be honored or reintroduced; this is a clarification of legacy storage behavior, not a theme redesign.
++6. **Centralized shared architecture, progressive integration.** Shared features live only in `frontend/shared/features/*` and `frontend/shared/`. They are integrated progressively into the relevant modules in Phases 1–6; Phase 7 performs cross-module reconciliation, end-to-end flows and full regression, not first integration. Module-local code must not duplicate shared logic, providers, services, state ownership or backend placeholders.
++7. **No fabricated backend integrations.** No backend integrations or live data may be fabricated; the production app is a pure static frontend today.
+ 
+ ## 3. Fixed implementation sequence
+ 
+@@ -38,7 +39,21 @@ The implementation sequence is fixed and must be executed in this exact order. N
+ | Phase 4 | Learn | Learn module: courses, learning tools, 9 panel types (Achievements, Ask, Dashboard, Library, Masterclass, Notes, Opening Explorer, Practice, Quiz), dictionary |
+ | Phase 5 | Watch | Watch module: video/series cards, toolbar, preview modal, series navigation, media source validity |
+ | Phase 6 | More | More module: settings page, legal center, account settings, more menu, destination/action completeness |
+-| Phase 7 | Full integration | Cross-module integration, end-to-end flows, shared features (Profile, Notifications, Search, Streak, Assistant), production readiness verification |
++| Phase 7 | Full integration | Cross-module integration and reconciliation, end-to-end flows, shared features after progressive Phase 1–6 integration, production readiness verification, full regression |
++
++### Shared-feature integration rule (Phases 1–6 progressive, Phase 7 reconciliation)
++
++Shared features (Profile, Notifications, Search, Streak, Assistant/MaitronX) are integrated progressively into the modules that use them through the centralized `frontend/shared/features/*` and `frontend/shared/` implementations. Module-local code may adapt presentation or routes but must not duplicate shared logic, providers, services, state ownership or backend placeholders.
++
++| Shared feature | First progressive integration | Subsequent integrations | Phase 7 reconciliation |
++|---|---|---|---|
++| Profile | Home — display identity | Play, Puzzles, Learn, Watch, More — identity/account surfaces | Cross-module consistency and route aliases |
++| Notifications | Home — entry/indicator | Play, Puzzles, Learn, Watch, More — alerts/preferences | Preference/state consistency and E2E |
++| Search | Home — global entry | Play, Puzzles, Learn, Watch, More — module search | Query semantics and de-duplication |
++| Streak | Home — daily streak | Play, Puzzles, Learn, Watch (if applicable), More — settings | Calculation, resets, timezone and conflicts |
++| Assistant / MaitronX | Home — entry | Play (coach/analysis), Puzzles (hint), Learn (Ask), Watch (if applicable), More — settings | Context, safety/privacy and E2E |
++
++Phase 7 is cross-module reconciliation and full regression, not first integration. P7-01 is cross-module shared-feature integration/reconciliation; P7-06 is full regression and final acceptance.
+ 
+ ## 4. Ten preparation deliverables
+ 
+@@ -82,7 +97,7 @@ All features in this mission start at `NOT STARTED`.
+ Entry criteria (all met):
+ - Existing provider research D01-D59 preserved in `docs/backend-preparation/PROVIDER-REGISTRY.md` (addenda A, B).
+ - 25 backend architecture deliverables preserved in `docs/backend-preparation/architecture-deliverables/` (domain-a … domain-y).
+-- Branch `docs/backend-provider-preparation` is clean and based on `22e7a4c8`.
++- Branch `docs/backend-provider-preparation` is clean and was based on `22e7a4c8` when the ten deliverables were authored; the branch has since advanced to `164bcf3e87864ca001bc2aab1f507060b0108f08` before remediation edits. See the post-audit addendum in `FINAL-CONSOLIDATED-REPORT.md`, `FEATURE-IMPLEMENTATION-LEDGER.md` §3a, and `POST-AUDIT-REMEDIATION-REPORT.md`.
+ 
+ Exit criteria (this mission):
+ - All ten preparation deliverables authored, committed, and SHA-verified on `docs/backend-provider-preparation`.
+diff --git a/docs/backend-preparation/architecture-deliverables/domain-s-scalability-capacity-free-tier-ceilings.md b/docs/backend-preparation/architecture-deliverables/domain-s-scalability-capacity-free-tier-ceilings.md
+index 8fa4bca..dda2bf1 100644
+--- a/docs/backend-preparation/architecture-deliverables/domain-s-scalability-capacity-free-tier-ceilings.md
++++ b/docs/backend-preparation/architecture-deliverables/domain-s-scalability-capacity-free-tier-ceilings.md
+@@ -39,6 +39,7 @@ No capacity forecast or scaling target is committed in this deliverable.
+ - **Quota headroom:** every provider's free-tier ceiling measured at account level; features designed to operate well below ceiling with headroom for growth
+ - **Graceful degradation:** when a free quota is nearing exhaustion, non-critical features stop, queue, or degrade safely; never silently incur charges
+ - **Capacity model and load-test gates:** a documented capacity model and load-test gates required before scaling claims (D15.6)
++- **Mandatory validation:** load tests and quota-exhaustion tests are mandatory before scale approval; graceful degradation must be verified at quota-exhaustion boundaries
+ - **No pay-as-you-go:** automatic overage never enabled; hard limits and quota alerts configured
+ 
+ No load-test scripts, capacity models, or scaling targets are included in this deliverable.
+@@ -80,16 +81,54 @@ Before claiming scalability or launching backend-dependent features:
+ - Concrete workload specification defined (not a user-count target)
+ - Every provider's free-tier ceiling confirmed at account level
+ - Capacity model documented; load-test gates established (D15.6)
+-- Graceful degradation tested at quota-exhaustion boundaries
++- **Load and quota-exhaustion testing are mandatory before scale approval**; graceful degradation must be verified at quota-exhaustion boundaries, including provider outage, quota exhaustion, rate-limit/429 behavior, and failover/failback where applicable
+ - No paid plan or automatic overage enabled
++- No scale claim may be made from a provider's marketing page, account-count allowance, or published free quota alone
+ 
+-## 9. Relation to other domains
++## 9. Canonical capacity statement and workload metrics
++
++**Mandatory capacity wording (all canonical documents):**
++
++- **1M users is a product target, not verified capacity.**
++- **Free-tier capacity is not guaranteed.** Free allowances are quotas, not SLAs, unlimited capacity, or delivery guarantees.
++- **A concrete workload model is required** before any scale claim or scale approval.
++- **Load and quota-exhaustion testing are mandatory before scale approval.**
++- Scale approval requires evidence from that workload model and those tests, plus owner approval and, where paid capacity is proposed, an approved paid-cost envelope and budget.
++
++**Workload metrics for future validation:**
++
++| Metric | Why it matters | Example / unit |
++|---|---|---|
++| Registered accounts / MAU / DAU | Distinguishes account count from active usage | Users; DAU/MAU ratio |
++| Peak concurrent users / sessions | Drives realtime, auth, cache and database concurrency | Concurrent sessions; peak DAU × concurrency factor |
++| Requests/sec (read/write) | Drives Workers, D1, API and CDN load | req/s; reads/s; writes/s |
++| Peak and sustained RPS | Separates burst capacity from steady-state capacity | req/s peak; req/s sustained |
++| p50/p95/p99 latency | Defines user-visible and provider time budgets | ms per operation/endpoint |
++| Error rate / timeout / 429 rate | Detects quota and dependency exhaustion before failure | % errors; % 429; timeout rate |
++| Database rows read/written/day | D1 and PostgreSQL free-tier ceilings | rows/day; GB ingested/egress |
++| Storage used / growth rate | R2/D1/Supabase/Neon storage limits | GB; GB/day; GB/month |
++| Egress / bandwidth | R2, CDN, object storage and database egress | GB/month; GB/day |
++| Email sends/day and recipients | Resend/Brevo/Mailjet/SMTP2GO daily and monthly caps | sends/day; recipients/day; % failures |
++| Push messages/day and device tokens | FCM/OneSignal/SNS quotas and token lifecycle | messages/day; tokens; fanout per event |
++| Jobs / queue messages / steps per day | Queues, QStash, Inngest, Cloudflare Queues | jobs/day; messages/day; steps/job; retries |
++| Cache hit ratio / KV operations | Edge/KV quotas and origin protection | % hit; reads/day; writes/day |
++| Realtime connections / messages per second | Durable Objects, Ably, PubNub, Supabase Realtime | concurrent connections; msg/s; fanout |
++| AI tokens / inferences / model calls | Workers AI, OpenRouter, Groq, LLM quotas | tokens/day; requests/day; cost/1k tokens |
++| Media minutes / storage / transformations | Mux, Cloudinary, ImageKit, R2 | minutes/month; GB; transformations/month |
++| Search requests / records / indexes | Algolia, Meilisearch, Typesense, DB-native | requests/month; records; indexes |
++| Verification / KYC checks | Per-verification cost and quota | checks/month; cost/check |
++| Backup size / restore time / RPO / RTO | Recovery evidence and cost | GB; minutes; RPO; RTO |
++| Cost per 1K events / per 1K requests / per user | Free-tier headroom and paid-cost envelope | USD/1K; USD/user/month |
++
++**Scale approval gate:** a scale claim or approval requires (a) the concrete workload model above, (b) load tests at peak and sustained targets, (c) quota-exhaustion and provider-outage tests, (d) restore/failover/failback evidence where relevant, (e) a paid-cost envelope if any paid tier is proposed, and (f) explicit owner approval. Until then, 1M users remains a target and all capacity remains **NOT PROVEN / NOT RELEASE READY FOR 1M SCALE**.
++
++## 10. Relation to other domains
+ 
+ - Depends on Domain A (principles: free-only, graceful degradation)
+ - Consumed by Domain B (Worker request/CPU budget), Domain C (D1 read/write quotas), Domain D (R2 quotas), Domain H (Firebase MAU), Domain J (email daily caps)
+ - Backup storage counts toward quotas (Domain M); cost governed by Domain X
+ 
+-## 10. Status
++## 11. Status
+ 
+ Proposed. Architecture documentation only. No application code changes. Committed on `docs/backend-provider-preparation` only.
+ 
+diff --git a/docs/backend-preparation/architecture-deliverables/domain-t-fallback-redundancy-independent-recovery.md b/docs/backend-preparation/architecture-deliverables/domain-t-fallback-redundancy-independent-recovery.md
+index 9e2231e..91dfae0 100644
+--- a/docs/backend-preparation/architecture-deliverables/domain-t-fallback-redundancy-independent-recovery.md
++++ b/docs/backend-preparation/architecture-deliverables/domain-t-fallback-redundancy-independent-recovery.md
+@@ -1,9 +1,10 @@
+ # Domain T — Fallback, Redundancy and Independent Recovery Architecture
+ 
+-**Repository:** `XuQ-Official-Organization/CheckmaîtreX-App`  
++**Repository:** `XuQ-Official-Organization/CheckmaitreX-App`  
+ **Branch:** `docs/backend-provider-preparation`  
+ **Deliverable:** Domain T of 25 (architecture domains A–Y)  
+ **Status:** Proposed — architecture documentation only, no application code changes  
++**Post-audit revision:** 2026-12-30 — reconciles this domain with PROVIDER-REGISTRY.md D01–D59 and replaces the earlier blanket "no fallback provider is qualified yet" claim with a capability-level classification. See `AUDIT-DISCREPANCY-REGISTER.md` (DISC-001, DISC-002, DISC-003) and `POST-AUDIT-REMEDIATION-REPORT.md`.  
+ **Provider research source:** `docs/backend-preparation/PROVIDER-REGISTRY.md` (D01–D59) — reused by reference, not duplicated
+ 
+ ## 1. Domain purpose and scope
+@@ -28,7 +29,30 @@ Rules (from provider registry D10–D13):
+ - **Free-tier redundancy strategy (D10.7):** avoid paying for idle standby; fallbacks verified on permanent-free plans where possible
+ - **Qualification (D13):** a named alternative is not automatically a qualified fallback; requires permanent-free eligibility, terms compatibility, sufficient quota, independent failure domain, compatible interfaces, no accidental paid overage, and a successful failover/failback test
+ 
+-No fallback provider is qualified yet.
++**Corrected global statement (replaces "No fallback provider is qualified yet"):**
++
++Fallback qualification is capability-specific, evidence-graded, and not interchangeable. The registry's D51–D58 addenda explicitly qualify multiple independent providers for payments (4), feature flags (6), A/B testing (4), customer support (5), and email marketing (5). DNS and SSL/TLS each have exactly two qualified independent providers (one primary plus one fallback). Identity verification/KYC has zero qualified providers. Core backend dependencies — API hosting, D1/PostgreSQL, authentication, object storage, transactional email, push, realtime, search, AI gateway, chess engine/data, analytics, error tracking, uptime, CI/CD, security scanning, translation, PDF generation, maps, backup, CAPTCHA, secrets, API gateway, pooling/cache, vector retrieval, moderation, email validation, scheduled jobs, migrations and backup/PITR — have named candidate, conditional or unverified alternatives, but no proven two-qualified-permanent-free-fallback chain.
++
++The only global statement supported by the registry is therefore:
++
++> The project is not proven to have two qualified, permanent-free, production-capable fallbacks for every dependency. DNS, SSL/TLS and identity verification/KYC remain explicit unresolved gaps. Qualified alternatives exist for several non-critical or operational categories (for example payments, feature flags, A/B testing, customer support and email marketing), but "qualified" does not mean "tested in CheckmaîtréX" or "automatic failover."
++
++This supersedes the earlier blanket claim. It does not invent providers and does not downgrade the explicit DNS, SSL/TLS and KYC gaps.
++
++### 3.1 Classification vocabulary (mandatory)
++
++Every capability in the corrected matrix uses the six required labels. A capability may carry several labels across its primary, fallback 1, fallback 2 and candidate columns; the **overall** column states the most severe residual risk.
++
++| Label | Meaning | Evidence standard |
++|---|---|---|
++| **Primary** | The selected default provider/role or a named primary candidate is identified. | Registry entry and exact service/plan; no production connection. |
++| **Qualified fallback 1** | A named alternative is explicitly **Qualified** in D51–D58 and can serve the required role under the free-only policy. | Permanent-free, no-card where required, commercial use, sufficient quota, independent failure domain, compatible interface, no paid overage. Account-level and live tests still required before production. |
++| **Qualified fallback 2** | A second named alternative is explicitly **Qualified** in D51–D58 and independently viable. | Same standard, plus independence from fallback 1 and the primary. |
++| **Conditional** | A usable candidate exists only under stated conditions (plan-duration check, account/region eligibility, quota, degraded mode, software-plus-compute, or migration target). | Condition recorded; not counted as a permanent free production fallback until the condition is verified. |
++| **Unverified** | A technical alternative exists, but free duration, no-card/commercial eligibility, quota, interface compatibility, restore/failover or production suitability is not established. | Do not count in the qualified fallback count. |
++| **Unresolved gap** | The required redundancy (one primary plus at least two fallbacks) is not met: zero qualified, one qualified, no equivalent capability, or a missing third independent provider. | Explicit gap owner/remediation route: verified alternative, owner-accepted degraded mode, or approved paid provider/budget. |
++
++**No-invention rule:** only providers named in D01–D59 are used. No provider has been added, invented, promoted to qualified, or removed without registry evidence. "Qualified" in this domain means registry-qualified, not tested in CheckmaîtréX.
+ 
+ ## 4. Fallback and recovery design (documentation only)
+ 
+@@ -48,7 +72,21 @@ No failover scripts, replication configs, or recovery runbooks are included in t
+ - D12 — Audit of fallback quality, free-tier eligibility and provider lifecycle
+ - D13 — Critical backbone fallback qualification (hosting, database, identity and object storage)
+ - D14 — Security controls, secrets, observability and CI/CD fallback audit
+-- Registry principle 10 — a fallback is separately tested and must satisfy the free-only policy
++- D15 — One-million-user capacity, free-tier ceilings and scale economics
++- D16–D18 — Messaging/real-time, media/search/maps/translation, and PDF/OCR/malware/backup provider catalogs
++- D19–D39 — Analytics, support, DNS/TLS/payments/KYC, datasets, video/vector, AI, email/push/object storage, uptime, security, bot defense, Philippine providers, API gateway, pooling/cache, object storage, jobs, authentication, authorization, search, CDN, realtime
++- D40–D50 — CDN, realtime, voice/video, SMS, transactional email, email validation, push, inbox, scheduled jobs, migrations, backup/PITR
++- D51 — DNS/domain/authoritative DNS
++- D52 — SSL/TLS certificates
++- D53 — Payments/billing/invoicing/tax
++- D54 — Identity verification/KYC/document authentication
++- D55 — Feature flags/remote configuration
++- D56 — A/B testing/experimentation
++- D57 — Customer support/helpdesk/live chat
++- D58 — Email marketing/newsletters/campaigns
++- D59 — Cross-cutting gap register, Phase 8 repository verification and Phase 9 final audit
++
++Registry principle 10 — a fallback is separately tested and must satisfy the free-only policy.
+ 
+ No provider research is duplicated here; provider names, allowances, and sources live in the registry.
+ 
+@@ -59,17 +97,88 @@ No provider research is duplicated here; provider names, allowances, and sources
+ | Two free fallbacks | Each fallback must be permanent-free | No paid standby; fallback quotas verified independently |
+ | Independent failure domain | Fallback outside primary vendor's control plane | Same-account second product not counted as independent |
+ | Failover/failback test | Must succeed before qualification | Untested fallback is not counted |
+-
+-## 7. Fallback and redundancy (per-domain summary)
+-
+-| Domain | Primary candidate | Fallback approach | Independent recovery |
+-|---|---|---|---|
+-| Compute (B) | Cloudflare Workers Free | None selected yet | Static frontend degrades |
+-| Database (C) | Cloudflare D1 Free | Supabase/other comparison | Encrypted export to independent target (M) |
+-| Storage (D) | Cloudflare R2 | Cloudinary Free (conditional) | Independent backup destination (M) |
+-| Identity (H) | Firebase Auth / Supabase Auth | Second identity provider | Application-owned identity (U) |
+-| Email (J) | Resend Free | Brevo / SMTP2GO | In-app notification fallback |
+-| Realtime (F) | Durable Objects | Polling/SSE degraded transport | Client-side gameplay |
++| No paid overage | Automatic paid overage never enabled | Degrade safely; notify owner; paid provider requires explicit budget/approval |
++| Scale approval | 1M users is a target, not verified capacity | Concrete workload model plus load and quota-exhaustion tests are mandatory before any scale approval |
++
++## 7. Corrected provider fallback matrix (reconciliation with D01–D59)
++
++### 7.0 How to read this matrix
++
++- **Primary** is the selected default/role; it is not a fallback claim.
++- **Qualified fallback 1 / 2** counts only providers explicitly marked **Qualified** in D51–D58. For core backend families, registry language is usually candidate/conditional/unverified, so those rows do **not** receive a qualified count.
++- **Conditional** and **Unverified** columns record alternatives that must not be counted as permanent free production fallbacks until their conditions or evidence are resolved.
++- **Overall** uses the most severe residual label. A row can be "Qualified fallback 1 + Qualified fallback 2" only when two independent qualified alternatives exist.
++- "Not tested in CheckmaîtréX" is universal: no account was created, no provider connected, no failover/failback or restore test performed.
++
++### 7.1 D51–D58 gap categories (explicit redundancy gaps and qualified counts)
++
++| Category | Primary | Qualified fallback 1 | Qualified fallback 2 | Conditional / Unverified candidates | Overall |
++|---|---|---|---|---|---|
++| D51 DNS / domain / authoritative DNS | Cloudflare DNS | BunnyDNS | **None qualified** | Registrar basic DNS (degraded, registrar-tied/paid, not counted) | **Unresolved gap** — only 2 qualified; third independent free provider required |
++| D52 SSL/TLS certificates | Let's Encrypt | ZeroSSL | **None qualified** | Cloudflare Universal SSL (free but control-plane coupled, not independent) | **Unresolved gap** — only 2 qualified; third independent CA or owner-accepted coupled fallback required |
++| D53 Payments / billing / invoicing / tax | PayMongo | Xendit | Stripe | PayPal (additional qualified candidate); tax tools are paid | **Qualified fallback 1 + Qualified fallback 2** — no gap, but no automatic free failover; backups are migration/alternate targets |
++| D54 Identity verification / KYC / document authentication | **None qualified** | **None qualified** | **None qualified** | Jumio, Onfido, Veriff, Persona, Socure, IDnow, Alloy, Au10tix, ID.me (paid per verification/check) | **Unresolved gap** — zero qualified; NOT RELEASE READY under free-only; owner-paid decision with budget required |
++| D55 Feature flags / remote configuration | Flagsmith | ConfigCat | LaunchDarkly | Unleash (software free, compute not); PostHog, GrowthBook, Split (also qualified) | **Qualified fallback 1 + Qualified fallback 2** — no gap |
++| D56 A/B testing / experimentation | Statsig | PostHog | GrowthBook | Split (also qualified); Optimizely/VWO/Eppo paid; Google Optimize sunset | **Qualified fallback 1 + Qualified fallback 2** — no gap |
++| D57 Customer support / helpdesk / live chat | Freshdesk | Crisp | Tidio | Zoho Desk, HubSpot Service Hub (also qualified); Intercom/Zendesk/Help Scout not permanent-free | **Qualified fallback 1 + Qualified fallback 2** — no gap |
++| D58 Email marketing / newsletters / campaigns | MailerLite | Mailchimp | Mailjet | Klaviyo, ConvertKit (also qualified); Brevo shared with transactional; Moosend conditional | **Qualified fallback 1 + Qualified fallback 2** — no gap; marketing is paid at scale |
++
++**D51/D52/D54 are the explicit gaps retained by this remediation.** No third qualified DNS provider, third independent CA, or free KYC/IDV provider has been invented or assumed.
++
++### 7.2 D10.3 service families (core backend and product capabilities)
++
++| Capability | Primary | Fallback 1 | Fallback 2 | Conditional / Unverified candidates | Overall |
++|---|---|---|---|---|---|
++| Edge compute / API hosting (Workers) | Cloudflare Workers | Netlify Functions — **Conditional** (300 credits/month; hard cap; API adapter) | Portable static emergency client — **Conditional/C3** (not API-equivalent) | Vercel Hobby excluded (non-commercial); Render Free excluded (not production); Deno Deploy excluded (sunset) | **Unresolved gap** — no two equivalent API fallbacks |
++| D1 relational database | Cloudflare D1 | Neon Free — **Unverified/Conditional** (adapter; suspend; quotas) | Supabase Free — **Unverified/Conditional** (pause; no automatic backups) | Aiven Free — **Conditional** (low-volume/recovery only); Turso — **Unverified** (correlated with Supabase) | **Unresolved gap** (candidates, not qualified/tested) |
++| PostgreSQL provider (Neon / Supabase / other) | One selected managed PostgreSQL provider | Other managed PostgreSQL — **Unverified** | D1 or offline dump — **Conditional/Unverified** | Aiven — **Conditional**; MongoDB Atlas — **Unqualified for production**; Turso — **Unverified** | **Unresolved gap** |
++| Authentication (Clerk / Auth0 / Firebase / Appwrite / Supabase) | One authoritative IdP (e.g., Clerk Hobby) | Appwrite/Firebase — **Unverified** (feature parity, migration, signup eligibility) | Auth0/another — **Unverified** | Supabase Auth — **Unverified** (coupled if same backend) | **Unresolved gap / Unverified** (no two qualified; migration tests required) |
++| Transactional email (Brevo / Resend / other) | Brevo | Resend — **Unverified/Conditional** | SMTP2GO — **Conditional** (conflicting free-duration language) | Mailjet — **Conditional**; Mailgun/SES/Postmark — paid | **Unresolved gap** for two permanent-free fallbacks (quotas too low for 1M; low-volume only) |
++| Push notifications (FCM / OneSignal) | FCM | OneSignal Free — **Conditional** (1,000 MAU; not qualified 1M) | AWS SNS mobile push — **Unverified** (paid metered; no permanent free allowance) | Expo relay — **Conditional**; FCM is not a delivery guarantee | **Unresolved gap** |
++| Realtime / Messenger (Durable Objects / Supabase Realtime / Ably / PubNub / Socket.IO) | Cloudflare Durable Objects | Supabase Realtime — **Unverified** (200 concurrent Free; not 1M) | Ably/PubNub/Socket.IO — **Unverified** (small free caps) | Polling/SSE degraded transport — **Conditional/C3** | **Unresolved gap** (no two qualified; degraded mode only) |
++| Object storage / media (R2 / Cloudinary / ImageKit / other) | Cloudflare R2 | Oracle Cloud Object Storage Always Free — **Conditional** (F3 eligibility; 20 GB / 50K requests) | Encrypted offline export — **Conditional/C4** (recovery-only, not live) | Cloudinary/ImageKit — **Conditional** (transformation, not originals); Backblaze B2 — paid; Storj — trial; DBByte — **Unverified** | **Unresolved gap** (Oracle eligibility; offline not automatic failover) |
++| Search (DB-native / Meilisearch / Typesense / Algolia) | Database-native search | Rebuildable DB query/local index — **Conditional/C3** (derived data) | Second search engine — **Unverified** (Algolia 10K requests/month; Typesense trial; Meilisearch unverified) | OpenSearch/Elastic — paid; vector DBs — **Unverified** | **Unresolved gap** for external hosted fallback; **Conditional** for degraded rebuild |
++| AI gateway / model provider (OpenRouter / Kilo / direct APIs) | Configurable provider router | Another eligible free model/provider — **Unverified** (quotas, data policies, structured output vary) | Deterministic non-AI workflow — **Conditional/C3** | OpenRouter/Kilo — **Conditional**; Groq — **Unverified**; paid APIs | **Conditional + Unresolved gap** for 1M (AI non-critical) |
++| Chess engine / Stockfish | Client-side Stockfish WASM | Deterministic rules + analysis-unavailable state — **Conditional/C3** | Alternative engine build — **Conditional** (license/performance review) | Server-side Stockfish — **Unverified/compute-dependent** | **Conditional** (non-critical; legal moves local) |
++| Chess public data (Lichess / Chess.com / FIDE files) | Source-specific adapter | Another authorized source or last verified snapshot — **Conditional** | **None qualified — Unresolved gap** | Lichess/Chess.com/FIDE are primary sources, not fallbacks | **Unresolved gap** for single-source datasets (FIDE ratings; D11.7) |
++| Analytics (PostHog / Umami / Matomo) | PostHog | First-party aggregate counters / disable — **Conditional/C3** | Second analytics vendor — **Unverified** (free quotas/not 1M) | Umami/Matomo self-hosted — **Conditional** (software free, compute not) | **Conditional** (non-critical; outage must not affect product) |
++| Error tracking (Sentry / Better Stack / alternatives) | Sentry | Structured logs/health endpoints — **Conditional/C3** | Second tracker — **Unverified** (Better Stack personal-use; quotas) | Datadog — paid | **Conditional** (non-critical) |
++| Uptime / status / incident communication | External monitor | Independent synthetic/second monitor — **Conditional/Unverified** (personal-use terms) | Static status page hosted separately — **Conditional** | Better Stack personal, HetrixTools — **Unverified** | **Conditional + Unresolved gap** for independent commercial status page |
++| CI/CD and source control (GitHub Actions / alternatives) | GitHub Actions | Reproducible manual release workflow/portable build scripts — **Conditional/C3** | Alternate CI — **Unverified** (Cloudflare Builds/Netlify quotas; portability untested) | — | **Conditional + Unresolved gap** (no tested portable pipeline) |
++| Security scanning (CodeQL / Semgrep / Gitleaks / Trivy / OSV) | Multiple independent scanners | Local/open-source scanner + manual review — **Conditional** | Manual security review — **Conditional** | CodeQL/Semgrep/Gitleaks/Trivy/OSV — candidates, not all qualified | **Conditional** (defense in depth, not provider failover) |
++| Translation (LibreTranslate / Argos / other) | Human-reviewed locale catalog | English/Filipino fallback strings — **Conditional** | No external translation service — **Conditional** | LibreTranslate/Argos self-hosted — **Conditional** (software free, compute not); Google Cloud/DeepL — paid/legacy | **Conditional** (core workflows not blocked) |
++| PDF/document generation (WeasyPrint / Gotenberg / browser print) | WeasyPrint/Gotenberg/browser print | Browser print/alternate renderer — **Conditional** | **None qualified — Unresolved gap** | Adobe PDF Services — 500/month; PDFBolt/PDFBEAR — **Conditional/trial** | **Conditional + Unresolved gap** (no two qualified) |
++| Maps/geocoding (MapLibre / Nominatim / alternate) | Optional map adapter | Text address/venue + cached permitted coordinates — **Conditional/C3** | **None qualified — Unresolved gap** | MapTiler non-commercial; OSM public low-volume; Google Maps paid | **Conditional** (non-critical; do not depend on one free geocoder) |
++| Backup/archive provider | Independent object-storage target | Second export destination — **Conditional/Unverified** (DBByte unqualified; Oracle eligibility) | Offline encrypted export/manifest — **Conditional/C4** | pgBackRest/WAL-G/Barman self-hosted — **Conditional** (software free, ops/compute not) | **Unresolved gap** (no two permanent-free independent hosted targets; restore drills required) |
++
++### 7.3 Additional operational dependencies (D14, D33–D34, D49–D50)
++
++| Capability | Primary | Fallback 1 | Fallback 2 | Conditional / Unverified candidates | Overall |
++|---|---|---|---|---|---|
++| CAPTCHA / bot mitigation / abuse controls | Cloudflare Turnstile | hCaptcha Basic — **Unverified** (quota/commercial details) | reCAPTCHA — **Unverified** (billing/card/commercial) | Friendly Captcha — non-commercial | **Unresolved gap / Not qualified** until site-key, server verification, privacy, accessibility and outage fallback tests (D14.2) |
++| Secrets / key management | Platform secret store | External vault — **Unverified** | Offline encrypted sealed copy — **Conditional/C4** | — | **Unresolved gap / Not qualified** for centralized vault redundancy; never store secrets in registry/frontend/logs (D14.4/D14.5) |
++| API gateway / rate limiting / WAF | Cloudflare security/WAF | App-level rate limiting/edge — **Conditional** | Alternate CDN/WAF — **Unverified/paid** | API Gateway — paid; Cloudflare free is not a complete API gateway | **Conditional + Unresolved gap** (D33) |
++| Database connection pooling / cache | Managed pooler/cache (Supabase pooler / Upstash Redis) | Self-managed pooler/cache — **Conditional** (software free, ops/compute not) | App-level connection management — **Conditional/C3** | Neon/Supabase built-in; Redis Cloud — **Unverified** | **Conditional + Unresolved gap** (pooler does not add DB CPU/IOPS/storage/throughput; no two qualified managed fallbacks; D34) |
++| Vector databases / semantic retrieval | Database-native/vector extension | Rebuildable index/another engine — **Conditional/Unverified** | No external service — **Conditional** | Pinecone Starter/Milvus/Qdrant — **Unverified/trial** | **Unresolved gap / Conditional** (non-critical; rebuildable; D25/D39) |
++| Content moderation / safety classification | Provider moderation | Self-hosted open-source classifier + human review — **Conditional** | Manual review/disable non-critical — **Conditional** | Perspective — sunset; Stream Moderation credits — **Unverified** | **Unresolved gap / Not qualified** for production 1M; human review degraded (D25/D30) |
++| Email validation / reputation / DMARC monitoring | First-party DNS/Postmaster/SNDS + local checks | Commercial validation API — **Unverified** (Kickbox quota unverified) | DMARC aggregation/monitoring — **Conditional/Unverified** | Valimail — candidate; dmarcian personal — non-commercial | **Conditional + Unresolved gap** (validation is not delivery; no two qualified commercial APIs; D45) |
++| Scheduled jobs / queues / workflows | Cloudflare Queues + Cron Triggers | Upstash QStash — **Conditional** (1,000/day; 7-day delay) | Inngest/Trigger.dev — **Unverified** (free credit/card status) | AWS SQS/Google Pub/Sub — paid; self-hosted — **Conditional** | **Unresolved gap** (no pair of independent permanent-free managed schedulers qualified; low-volume only; D36/D48) |
++| Database migrations / schema versioning / zero-downtime change | Self-hosted migration tool (Prisma Migrate/dbmate/etc.) | Alternate migration tool — **Conditional** (software) | Rollback/export/import plan — **Conditional/C4** | Managed branching — **Unverified** | **Conditional** (tooling, not provider fallback; no zero-downtime guarantee; D49) |
++| Database backup / PITR / disaster recovery | Native provider backup/PITR (D1 7 days, Neon 6 hours, Supabase manual export) | Independent object-storage export — **Conditional/Unverified** | Offline encrypted export — **Conditional/C4** | pgBackRest/WAL-G/Barman — **Conditional** (software) | **Unresolved gap** (no pair of permanent-free managed DB backup/DR providers qualified; restore drills; D50) |
++| Video / media delivery (Mux / Cloudflare Stream / YouTube embed / LiveKit / JaaS / Agora / self-hosted) | YouTube embed or Mux Free VOD evaluation (content-dependent) | Cloudflare Stream — **Conditional/paid**; LiveKit Cloud Build — **Conditional** (5,000 minutes / 50 GB) | JaaS / Agora / LiveKit Server self-hosted — **Conditional** (software free, compute/egress not) | Mux Free (100K minutes / 10 videos, VOD-only); Cloudflare Stream paid; YouTube embed terms; self-hosted media software | **Unresolved gap / Conditional** (pilot allowances are not 1M; paid or self-hosted; D25/D42) |
++| Voice / video calls / live streaming / recording | JaaS (unlimited minutes to 25 endpoints) or LiveKit Cloud Build | Agora (10,000 participant minutes) | LiveKit Server / Jitsi / mediasoup / Janus / SRS / OvenMediaEngine self-hosted — **Conditional** | Twilio/Vonage/Telnyx PSTN — paid; Cloudflare Stream paid | **Unresolved gap / Conditional** (small pilot allowances, not 1M; D42) |
++| SMS / OTP / voice verification (Philippine) | Semaphore/PhilSMS or commercial gateway (paid) | Twilio/Sinch/Vonage/Telnyx (paid) | Voice OTP/alternative route — **Conditional** | Agora RTC is in-app audio, not PSTN OTP | **Unresolved gap** (no permanent-free commercial production SMS/OTP; paid decision; D31/D43) |
++| In-app notification inbox / real-time feeds / preferences | First-party durable table + event/outbox | Pluggable realtime transport — **Conditional** | Optional workflow SaaS (Novu/Knock/Courier) — **Conditional/Unverified** | Supabase Realtime/Ably/Pusher — **Unverified** for 1M | **Conditional** (first-party baseline; no two managed inbox vendors qualified; D47) |
++
++### 7.4 Gap register retained by Domain T
++
++| Gap | Why it remains a gap | Required remediation route |
++|---|---|---|
++| DNS / authoritative DNS (D51) | Only Cloudflare DNS and BunnyDNS are qualified; no third independent permanent-free provider | Verify a third eligible provider; or owner-accepted degraded secondary-DNS mode; or approved paid provider/budget |
++| SSL/TLS (D52) | Only Let's Encrypt and ZeroSSL are qualified; Cloudflare Universal SSL is control-plane coupled | Verify a third independent CA; or owner-accepted Cloudflare Universal SSL as coupled fallback; or approved paid CA/budget |
++| Identity verification / KYC (D54) | Zero qualified permanent-free/no-card IDV providers | Owner-approved paid provider and budget, or explicit owner-accepted deferred/degraded scope; do not use trials/sandboxes |
++| Core backend two-fallback requirement | Candidate/conditional chains exist for hosting, database, auth, object storage, transactional email, realtime, etc., but no proven two-qualified-permanent-free-fallback chain | Execute D13.7 evidence tasks (adapter, migration, restore, failover/failback, quota exhaustion, independent failure domain) or document owner-accepted degraded mode |
++| Single-source chess datasets (D11.7) | One authoritative source (e.g., FIDE ratings) has no fallback by definition | Verify access/permission/update/attribution/reuse terms; mark source unavailable rather than substituting an incompatible rating system |
+ 
+ ## 8. Release gate / verification requirements
+ 
+@@ -80,16 +189,27 @@ Before any provider dependency reaches production:
+ - Failover and failback test completed and documented
+ - No accidental paid overage possible (hard limits configured)
+ - Per-provider readiness record complete (D10.7)
++- For any scale approval: a concrete workload model and **mandatory load and quota-exhaustion tests**; 1M users remains a target, not verified capacity, and free-tier capacity is not guaranteed (Domain S / D15)
+ 
+ ## 9. Relation to other domains
+ 
+ - Depends on Domain A (principles: free-only, independent recovery)
+ - Applies to all provider-consuming domains B–Q
+ - Backup/independent recovery target is Domain M; data portability is Domain U; cost of idle standby avoided by Domain X
++- Capacity and scale evidence are owned by Domain S; release gates by Domain V
+ 
+ ## 10. Status
+ 
+-Proposed. Architecture documentation only. No application code changes. Committed on `docs/backend-provider-preparation` only.
++Proposed, revised after independent audit. Architecture documentation only. No application code changes. No provider connected, no account created, no secrets changed, no staging writes, no production changes. No commit, push, merge, rebase or force-push has been made; any commit requires explicit owner approval.
++
++## 11. Audit discrepancies and corrections
++
++| ID | Discrepancy | Correction |
++|---|---|---|
++| DISC-001 | Blanket "No fallback provider is qualified yet" contradicted D51–D58 qualified counts | Replaced with corrected global statement and capability-level matrix (§3, §7.1–§7.4) |
++| DISC-002 | §7 summary table lacked the six-label taxonomy and used vague fallbacks | Replaced with D51–D58, D10.3 and operational-dependency matrices using Primary / Qualified fallback 1 / Qualified fallback 2 / Conditional / Unverified / Unresolved gap |
++| DISC-003 | Domain T referenced only D10–D14, not D01–D59 | Reference list expanded through D59; no provider research duplicated |
++| DISC-016 | MorePage Settings UI offered light/system theme, conflicting with dark-only | Inventory records the legacy theme control as blocked/non-normative; canonical dark-only rule applied elsewhere; no application implementation started |
+ 
+ ---
+ *End of Domain T deliverable.*
+\ No newline at end of file
+
+## New untracked deliverables (git diff --no-index /dev/null)
+
+### docs/backend-preparation/AUDIT-DISCREPANCY-REGISTER.md
+diff --git a/docs/backend-preparation/AUDIT-DISCREPANCY-REGISTER.md b/docs/backend-preparation/AUDIT-DISCREPANCY-REGISTER.md
+new file mode 100644
+index 0000000..5fc18e1
+--- /dev/null
++++ b/docs/backend-preparation/AUDIT-DISCREPANCY-REGISTER.md
+@@ -0,0 +1,181 @@
++# Audit Discrepancy Register — Post-Four-Prompt Independent Audit Remediation
++
++**Repository:** `XuQ-Official-Organization/CheckmaitreX-App`  
++**Branch:** `docs/backend-provider-preparation`  
++**Baseline HEAD before remediation edits:** `164bcf3e87864ca001bc2aab1f507060b0108f08`  
++**Production `main`:** `2dab00b404bd1816fc804b38529ca1840ba7ca70`  
++**Merge base with `main`:** `0f3e1d92b5eecc0a29d9f4414a8e2ddc93c8f493`  
++**Commits on branch not on `main`:** 127  
++**Register date:** 2026-12-30  
++**Status:** Corrections prepared in the working tree for owner review. **No commit, push, merge, rebase, force-push, staging write, production change, provider activation, secret change or external MCP execution was performed.**
++
++---
++
++## 1. Purpose and scope
++
++This register records the independent audit findings from the Post-Four-Prompt remediation mission, the evidence for each finding, the correction applied, and the remaining approval gate. It covers only documentation/preparation corrections. No application implementation was started and no research or architecture domain was restarted.
++
++**In scope:** Domain T reconciliation with `PROVIDER-REGISTRY.md` D01–D59; corrected capacity statements; roadmap/shared-feature integration; More Page inventory; theme specification reconciliation; branch/SHA relationship; final consolidated report; approval boundaries.
++
++**Out of scope / preserved:** all D01–D59 provider research, all 25 architecture domains, existing source functionality, production `main`, production DB/settings, secrets, paid provider activation, external MCP execution, staging writes.
++
++**Method:** inspected canonical documents, source structure (`frontend/app/routing/AppRoutes.tsx`, `frontend/more/frontend/pages/*`, `frontend/app/main.tsx`, `frontend/shared/data/repository.ts`), provider registry addenda D10–D59, and git history/SHAs. No provider account was created and no external service was called.
++
++---
++
++## 2. Severity definitions
++
++| Severity | Meaning |
++|---|---|
++| **Critical** | Misleading or unsafe claim that could cause wrong architecture/production decisions; must be corrected before any implementation or scale approval. |
++| **High** | Material inconsistency or incomplete inventory that would mislead implementation sequencing or More Page completeness. |
++| **Medium** | Stale baseline/SHA or governance record that is historically valid but no longer current. |
++| **Low** | Documentation clarity or cross-reference issue. |
++
++---
++
++## 3. Findings and corrections
++
++| ID | Severity | Document(s) | Finding / discrepancy | Evidence | Correction applied | Status |
++|---|---|---|---|---|---|---|
++| DISC-001 | Critical | Domain T §3 | Blanket claim "No fallback provider is qualified yet" contradicted registry D51–D58, which explicitly qualify payments (4), feature flags (6), A/B testing (4), customer support (5), email marketing (5), and exactly two qualified providers for DNS and SSL/TLS; KYC has zero. | `PROVIDER-REGISTRY.md` D51–D59; D12.1/D12.7; D13.6; Domain T old §3 | Replaced with capability-level corrected global statement; only global statement is that the project is not proven to have two qualified permanent-free fallbacks for every dependency; DNS/SSL/TLS/KYC gaps retained; qualified alternatives acknowledged where registry-qualified. | Corrected in Domain T; register entry closed |
++| DISC-002 | Critical | Domain T §7 | Summary table used vague entries ("None selected yet", "Supabase/other comparison") and did not apply the required six-label taxonomy. | Old Domain T §7; task acceptance criterion | Replaced with three matrices: D51–D58 gap categories, D10.3 service families, and additional operational dependencies. Every row uses Primary / Qualified fallback 1 / Qualified fallback 2 / Conditional / Unverified / Unresolved gap and retains explicit DNS/SSL/TLS/KYC gaps. | Corrected in Domain T; register entry closed |
++| DISC-003 | High | Domain T §5 | Domain T referenced only D10–D14, not D01–D59, so it was not a full reconciliation. | Old Domain T §5; registry D01–D59 | Reference list expanded through D59; states provider research is reused by reference, not duplicated; no providers invented. | Corrected in Domain T; register entry closed |
++| DISC-004 | High | Domain S; FINAL; readiness; contract; roadmap | No canonical capacity statement with the required clauses and workload metrics across documents. 1M users, free-tier guarantees, workload model, and mandatory load/quota-exhaustion testing were inconsistently stated or absent. | Domain S old §8; FINAL old; task acceptance criterion; registry D15 | Added Domain S §9 canonical capacity statement and workload-metrics table; made load/quota testing mandatory before scale approval; added 4b capacity governance to the completion contract; remediation report/final report carry the same wording. | Corrected in Domain S/contract; remediation and final report updated |
++| DISC-005 | High | Roadmap; completion contract; dependency matrix; ledger; next-phase plan | All shared features were deferred to Phase 7 (P7-01), with matching dependency notes, contrary to progressive integration and centralized shared architecture. | Roadmap P7-01; contract Phase 7; matrix §4; ledger P7-01; plan Phase 7 | Added §1a shared-feature integration model and SF-01…SF-06 rows; P7-01 re-scoped to cross-module reconciliation; added P7-06 full regression; updated contract 4a/4b, matrix §4, ledger, and plan. Phase 7 remains full regression/E2E, not first integration. | Corrected across roadmap/contract/matrix/ledger/plan |
++| DISC-006 | High | Roadmap P6-01..P6-06; absent inventory | More Page inventory was absent. Roadmap had only 4 entries (P6-01 layout, P6-02 settings, P6-03 legal, P6-04 account), but source has 23 MorePage items across 4 sections, 7 navigable destinations, 7 settings categories/sub-settings, account-settings actions, and 11 legal documents. Treating the 4 roadmap entries as complete would under-count the page. | `frontend/more/frontend/pages/MorePage.tsx`, `SettingsPage.tsx`, `AccountSettingsPage.tsx`, `LegalCenterPage.tsx`; `AppRoutes.tsx` | Created complete `MORE-PAGE-INVENTORY.md`; updated P6-05 to require the full inventory and explicitly state P6-01..P6-04 are not assumed complete. Existing functionality is preserved; disabled/coming-soon and preview-only items are inventoried, not removed. | New inventory; roadmap P6-05 corrected |
++| DISC-007 | High | `LIQUID_GLASS_DESIGN_SYSTEM.md`; `APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md`; SettingsPage source | Design system documented light theme as supported; header/footer spec said `cx-theme` stores `dark`/`light`/`system` while requiring dark-only; source SettingsPage offered a light/system selector. This contradicted the approved dark-only design and created a reintroduction path. | Design system light-theme sections; header spec §2; `SettingsPage.tsx` `initialThemeChoice`/`applyTheme`; `main.tsx` theme initialization | Added canonical dark-only theme scope; clarified legacy `cx-theme` values as non-normative and quarantined/migrated to dark; removed any implication that light/system is current; marked SettingsPage theme control as legacy/blocked in the More inventory. No application implementation or redesign started. | Corrected in theme specs; inventory marks legacy control blocked |
++| DISC-008 | Medium | FINAL; readiness; ledger; checkpoint | Final report said the consolidation commit would be recorded after push; readiness/ledger/checkpoint cited old base `22e7a4c` and claimed remote HEAD equaled local at that base. Current branch HEAD was `164bcf3` (127 commits ahead of `main`, merge base `0f3e1d9`). | `git rev-parse`, `git merge-base`, `git rev-list --count main..HEAD`; old docs | Added post-audit baseline sections with current SHAs, merge base, commit count, no-commit/no-push status, and a note that historical entries are preserved as historical records. | Corrected via addenda in remediation/final/ledger/checkpoint/readiness |
++| DISC-009 | Medium | FINAL | Final report claimed 100% coverage and "no contradictions detected" while the audit found Domain T, theme, roadmap and capacity contradictions. | FINAL sections D/E/F; audit findings | Added a post-audit remediation addendum that explicitly supersedes the prior "no contradictions" claim and records the discrepancy register. Historical wording remains in place as a point-in-time record. | Addendum added; prior claim marked superseded |
++| DISC-010 | Medium | Readiness report | Readiness report was authored at `22e7a4c` and said all ten preparation deliverables were complete/remote HEAD equaled local at that base; the branch has since advanced and the remediation adds more deliverables. | Readiness header §5/§7; git history | Added a post-audit addendum noting the historical snapshot and current baseline; did not rewrite historical evidence. | Addendum prepared |
++| DISC-011 | Medium | Ledger | Ledger base commit/commit log were stale (`22e7a4c`, ten deliverables) and did not reflect the 127-commit branch or the remediation baseline. | Ledger header §4/§6; git history | Added §3a post-audit remediation baseline with current SHAs and no-commit status; historical entries preserved. | Corrected via addendum |
++| DISC-012 | Medium | Checkpoint doc | Checkpoint doc said branch was at `22e7a4c` and "no checkpoints beyond the base commit exist yet"; stale after subsequent commits/remediation. | Checkpoint §7/§8; git history | Added a post-audit baseline addendum with current SHA and commit count; historical checkpoint definition preserved. | Addendum prepared |
++| DISC-013 | Medium | FINAL; remediation | Approval boundaries were not recorded as an explicit verified statement (no merges, production deployments, production DB/settings changes, secret changes, paid provider activation, external MCP execution, staging writes, commits, pushes). | Task acceptance criteria; git status; repo state | Added explicit approval-boundary checklist and evidence commands to the remediation report/final addendum; all items recorded as not performed. | Addendum added |
++| DISC-014 | Medium | Remediation deliverable | Task requires exact file diff and commit SHAs; no consolidated diff/SHA artifact existed. | Task acceptance criteria; `git status` | Remediation report includes exact baseline/current SHAs, branch relationship, file change list, diff stat and verification commands. No new commit was created; the working-tree diff is the review artifact. | Prepared in remediation report; no commit |
++| DISC-015 | Medium | Registry-adjacent docs | Registry capacity statements are detailed, but other documents did not consistently carry the mandatory 1M/free-tier/workload-model/load-test wording. | Registry D15; other docs | Canonical capacity statement added to Domain S and contract; remediation/final reports repeat it; registry remains the detailed source of truth. | Corrected via canonical standard |
++| DISC-016 | High | MorePage SettingsPage source; theme docs | SettingsPage offers a Dark/Light/System theme selector and `applyTheme` resolves system to light, directly conflicting with dark-only. Treating this as planned functionality would reintroduce light/system. | `SettingsPage.tsx` lines ~20–80, ~270–300; theme docs | More inventory records the theme selector as legacy/blocked/non-normative; theme specs require removal/disabling in implementation and quarantine of legacy values. No application code was changed (implementation not started). | Inventory/spec correction; application change deferred to owner-approved implementation |
++| DISC-017 | High | Roadmap P6-01..P6-05 | The four roadmap entries (P6-01..P6-04) are not a complete More Page inventory; P6-05 is an audit task, not evidence that the other four are complete. | Roadmap Phase 6; source pages | P6-05 now explicitly requires the complete 23-item/7-navigable/7-settings/11-legal inventory and states P6-01..P6-04 are not assumed complete. | Corrected in roadmap; inventory added |
++
++---
++
++## 4. Discrepancy summary
++
++| Severity | Count | IDs |
++|---|---:|---|
++| Critical | 2 | DISC-001, DISC-002 |
++| High | 7 | DISC-003, DISC-004, DISC-005, DISC-006, DISC-007, DISC-016, DISC-017 |
++| Medium | 8 | DISC-008, DISC-009, DISC-010, DISC-011, DISC-012, DISC-013, DISC-014, DISC-015 |
++| Low | 0 | — |
++
++Note: 17 findings total. All are documentation/preparation findings; no production or application-state finding is claimed.
++
++---
++
++## 5. Corrected capacity statement (canonical)
++
++- **1M users is a product target, not verified capacity.**
++- **Free-tier capacity is not guaranteed.** Free allowances are quotas, not SLAs, unlimited capacity or delivery guarantees.
++- **A concrete workload model is required** before any scale claim or scale approval.
++- **Load and quota-exhaustion testing are mandatory before scale approval.**
++- Scale approval requires evidence from that model and those tests, plus owner approval and, where paid capacity is proposed, an approved paid-cost envelope/budget.
++
++**Workload metrics:** registered/MAU/DAU; peak concurrent users/sessions; read/write req/s; peak/sustained RPS; p50/p95/p99 latency; error/timeout/429 rates; DB rows read/written/day; storage used/growth; egress/bandwidth; email sends/day/recipients; push messages/day/device tokens; jobs/queue messages/steps/day; cache hit ratio/KV operations; realtime connections/msg/s; AI tokens/inferences; media minutes/storage/transformations; search requests/records/indexes; verification/KYC checks; backup size/restore time/RPO/RTO; cost per 1K events/requests/user. See Domain S §9 for the full table.
++
++---
++
++## 6. Corrected theme specification summary
++
++- **Canonical:** dark-only Liquid Glass; gold palette `#A67C1E` / `#B38724`; preserved logo/branding; Android-first responsive.
++- **No light/system/automatic:** no approved light theme, system theme or automatic switching; no theme selector UI.
++- **Legacy `cx-theme`:** values `light`, `system` and automatic resolution are non-normative; must not be honored or reintroduced; may only be quarantined/migrated to dark. The key may remain for compatibility but is not a theme authority.
++- **Not a redesign:** this is a storage/scope clarification; no theme surfaces were added, removed or restyled in this documentation mission.
++
++---
++
++## 7. Corrected roadmap summary
++
++- Fixed sequence preserved: Phase 0 Foundation/header/footer → Phase 1 Home → Phase 2 Play → Phase 3 Puzzles → Phase 4 Learn → Phase 5 Watch → Phase 6 More → Phase 7 full regression.
++- Shared features (Profile, Notifications, Search, Streak, Assistant/MaitronX) are integrated progressively via SF-01…SF-06 into the relevant modules; centralized `frontend/shared/features/*` implementation; no duplicates.
++- P7-01 is cross-module shared-feature reconciliation, not first integration; P7-06 is full regression and final acceptance.
++- P6-05 now requires the complete More Page inventory and explicitly states P6-01..P6-04 are not assumed complete.
++
++---
++
++## 8. More Page inventory summary
++
++- `MorePage.tsx`: 23 items across 4 sections; 7 items have routes (`/play/tournaments`, `/profile/friends`, `/legal`, `/profile`, `/profile/ratings`, `/profile/achievements`, `/settings`); 16 are disabled/coming-soon.
++- `SettingsPage.tsx`: 7 categories (Account, Appearance, Gameplay, Notifications, Privacy & Safety, Accessibility, About); Appearance includes theme (legacy/blocked), chessboard theme and glass-quality readout; Privacy & Safety includes export/import/clear local data; Accessibility includes reduced motion; Gameplay/Account/Notifications/About navigate to existing routes.
++- `AccountSettingsPage.tsx`: account information, connected accounts, account security, membership, account recovery, legal & policies, and account control (deactivate/delete) with preview/dialog actions.
++- `LegalCenterPage.tsx`: 11 documents across 5 categories, with route aliases and `/legal/:slug` handling; all drafts marked not effective.
++- Full mapping to frontend/backend/database/APIs/integrations/security/testing/verification is in `MORE-PAGE-INVENTORY.md`.
++
++---
++
++## 9. Branch and SHA relationship (exact)
++
++| Ref | SHA / value | Note |
++|---|---|---|
++| Branch | `docs/backend-provider-preparation` | Preparation/documentation branch |
++| HEAD before remediation edits | `164bcf3e87864ca001bc2aab1f507060b0108f08` | `docs: add final consolidated report (Master Prompt #4)` |
++| `origin/docs/backend-provider-preparation` before remediation edits | `2b6dea3e49e54d7f27bf505491d10ec05c8fa2f2` | Four commits not local (`2f3fda3`, `849f98a`, `b17757a`, `2b6dea3`); concurrent/remote-only, not created by the remediation |
++| `main` / `origin/main` | `2dab00b404bd1816fc804b38529ca1840ba7ca70` | Production branch |
++| Merge base | `0f3e1d92b5eecc0a29d9f4414a8e2ddc93c8f493` | Common ancestor |
++| Commits on branch not on `main` | 127 local before remote-only commits | Includes provider addenda D51–D59, 25 architecture domains, ten preparation deliverables, consolidation commits |
++| Merges/rebases/force-pushes | None by the remediation | Remote-only commits were not merged or rebased |
++| Remediation commit | **Not created** | Requires explicit owner approval |
++| Push | **Not performed by the remediation** | Remote advanced independently to `2b6dea3`; requires explicit owner approval |
++
++**Concurrent/remote branch drift and working-tree caveat:** at remediation start local HEAD was `164bcf3` and the working tree was clean, but `origin/docs/backend-provider-preparation` had already advanced to `2b6dea3` with four commits not present locally. The remediation did not create, fetch, merge, rebase or push them. The working tree also contains unrelated concurrent/foreign changes (landing-page implementation, a new landing test, `package-lock.json`, and dark-only theme/route edits in `frontend/app/main.tsx`, `frontend/app/routing/AppRoutes.tsx`, `frontend/shared/components/navigation/Sidebar.tsx` and `index.html`). The remediation diff is scoped to the canonical remediation documents. The owner must reconcile the remote-only commits and filter `git status` before review or commit.
++
++**Safety rule:** the preparation branch diverges from `main`; it is a reference baseline. Do not merge, rebase, force-push, or transfer application code to production until the owner approves the implementation branch and transfer strategy.
++
++---
++
++## 10. Approval boundaries and evidence
++
++**Boundaries confirmed not performed:**
++
++- [x] No merge to `main`
++- [x] No production deployment
++- [x] No production database/settings changes
++- [x] No secrets changes
++- [x] No paid provider activation or account creation
++- [x] No external MCP execution
++- [x] No staging writes
++- [x] No staging/commit/push without explicit owner approval
++- [x] No application implementation started
++- [x] No research restart / no architecture domain rewrite
++
++**Verification commands (control plane can rerun):**
++
++```bash
++cd /data/workspace/CheckmaitreX-App
++git status --short
++git rev-parse HEAD
++git rev-parse origin/docs/backend-provider-preparation
++git rev-parse main
++git merge-base main docs/backend-provider-preparation
++git rev-list --count main..HEAD
++git log --oneline -5
++git diff --stat
++git diff -- docs/backend-preparation/architecture-deliverables/domain-t-fallback-redundancy-independent-recovery.md
++```
++
++Expected at remediation start: clean working tree at `164bcf3`; after edits, modified canonical docs and new files, with no commits. The control plane should verify `git status` shows only documentation/preparation changes and that `origin` still equals the pre-edit baseline until an approved commit is made.
++
++---
++
++## 11. Validation checklist for owner review
++
++- [ ] Domain T contains the corrected global statement and six-label matrices; no blanket "no fallback qualified" claim remains.
++- [ ] DNS, SSL/TLS and KYC gaps are explicit and unchanged in substance.
++- [ ] Domain S contains the mandatory capacity statement and workload metrics.
++- [ ] Roadmap/contract/matrix/ledger/plan show progressive shared-feature integration and Phase 7 full regression.
++- [ ] More Page inventory enumerates all 23 items, 7 navigable destinations, 7 settings categories/sub-settings, account actions and 11 legal documents; no existing functionality removed.
++- [ ] Theme specs state dark-only canonical and legacy `cx-theme` quarantine; no light/system/auto approval.
++- [ ] FINAL consolidated report includes remediation addendum, current SHAs, exact diff/commit SHA status, and approval boundaries.
++- [ ] No commit/push/merge/rebase/force-push/staging/production change/secret change/provider activation/external MCP execution.
++- [ ] All edits are documentation/preparation only; no application implementation.
++
++---
++*Register only — no implementation started, no production changes, no commit/push without explicit owner approval.*
+\ No newline at end of file
+
+### docs/backend-preparation/MORE-PAGE-INVENTORY.md
+diff --git a/docs/backend-preparation/MORE-PAGE-INVENTORY.md b/docs/backend-preparation/MORE-PAGE-INVENTORY.md
+new file mode 100644
+index 0000000..0e14836
+--- /dev/null
++++ b/docs/backend-preparation/MORE-PAGE-INVENTORY.md
+@@ -0,0 +1,223 @@
++# More Page Inventory — Complete Destination, Action, Setting and Related-Feature Map
++
++**Repository:** `XuQ-Official-Organization/CheckmaitreX-App`  
++**Branch:** `docs/backend-provider-preparation`  
++**Baseline HEAD before remediation edits:** `164bcf3e87864ca001bc2aab1f507060b0108f08`  
++**Inventory date:** 2026-12-30  
++**Status:** Documentation/inventory only. No application implementation, no commit/push, no staging/production change, no provider activation, no secret change.
++
++---
++
++## 1. Purpose and scope
++
++This inventory completes the More Page audit that the four roadmap entries P6-01…P6-04 do not cover. It enumerates every planned More destination, action, setting and related feature found in documentation, source structure and routes; maps each to frontend, backend, database, APIs, integrations, security, testing and verification; and records what must be preserved, what is preview-only/blocked, and what remains an implementation gap.
++
++**Key correction:** P6-01…P6-04 are only four of many More capabilities. They are not assumed complete. P6-05 is the completeness audit that must consume this inventory. No existing functionality is removed or reparented; disabled/coming-soon, preview-only and legacy/blocked items are inventoried explicitly.
++
++**Evidence inspected:**
++
++- `frontend/more/frontend/pages/MorePage.tsx`
++- `frontend/more/frontend/pages/SettingsPage.tsx`
++- `frontend/more/frontend/pages/AccountSettingsPage.tsx`
++- `frontend/more/frontend/pages/LegalCenterPage.tsx`
++- `frontend/app/routing/AppRoutes.tsx`
++- `frontend/shared/data/repository.ts`
++- `frontend/app/main.tsx` (theme initialization)
++- `docs/backend-preparation/FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md`
++- `docs/backend-preparation/FEATURE-IMPLEMENTATION-LEDGER.md`
++- `docs/backend-preparation/FEATURE-COMPLETION-CONTRACT.md`
++- `docs/backend-preparation/IMPLEMENTATION-DEPENDENCY-MATRIX.md`
++
++**Current reality:** the frontend is a local-first/preview build. Backend directories are `.gitkeep` placeholders; there is no runtime API, no hosted database, no authentication, no provider integration and no live account. Account/security/delete actions are intentionally disabled behind informational dialogs. The More Page itself is a navigation/showcase UI, not a completed settings backend.
++
++---
++
++## 2. Status and verification vocabulary
++
++| Term | Meaning |
++|---|---|
++| **Available route** | Route exists and renders; behavior may still be preview-only. |
++| **Preview-only** | UI exists but backend/auth/database integration does not; actions show informational dialogs or do not persist server-side. |
++| **Coming soon / disabled** | MorePage card is disabled; no route/implementation exists. |
++| **Legacy / blocked** | Control exists only as legacy behavior (for example the Light/System theme selector) and must not be honored or reintroduced under the dark-only policy. |
++| **Draft legal** | Legal document is a preliminary draft, not effective/approved. |
++| **NOT VERIFIED** | No automated/e2e/responsive/a11y/security verification has been recorded for this item. |
++| **VERIFIED** | Implemented and independently verified with evidence; none of the More items is VERIFIED in this documentation mission. |
++
++---
++
++## 3. Route inventory (More-related and reachable)
++
++| Route | Component | Purpose | Notes |
++|---|---|---|---|
++| `/more` | `MorePage` | More hub with 4 sections / 23 items | 7 cards navigate; 16 disabled/coming-soon |
++| `/settings` | `SettingsPage` | Preferences hub with 7 categories | Account, Appearance, Gameplay, Notifications, Privacy & Safety, Accessibility, About |
++| `/settings/account` | `AccountSettingsPage` | Account profile/security/recovery/membership/control preview | All sensitive actions are preview/dialog-only |
++| `/legal` | `LegalCenterPage` | Legal document list and 11 drafts | Draft, not effective |
++| `/terms` | `LegalCenterPage` | Alias → Terms of Service | Alias handled in `routeAliases` |
++| `/privacy` | `LegalCenterPage` | Alias → Privacy Policy | Alias |
++| `/cookies` | `LegalCenterPage` | Alias → Cookie Policy | Alias |
++| `/copyright` | `LegalCenterPage` | Alias → Copyright and IP Policy | Alias |
++| `/licenses` | `LegalCenterPage` | Alias → Open-Source Licenses / Third-Party Notices | Alias |
++| `/community-guidelines` | `LegalCenterPage` | Alias → Community Guidelines | Alias |
++| `/fair-play` | `LegalCenterPage` | Alias → Fair Play Policy | Alias |
++| `/child-safety` | `LegalCenterPage` | Alias → Children's Privacy and Safety Policy | Alias |
++| `/membership-terms` | `LegalCenterPage` | Alias → Membership Terms | Alias |
++| `/refund-policy` | `LegalCenterPage` | Alias → Refund and Cancellation Policy | Alias |
++| `/ai-policy` | `LegalCenterPage` | Alias → AI Usage Policy | Alias |
++| `/corporate` | `Navigate` | Redirect to `/more` | Preserve existing redirect |
++| `/liquid-glass-lab` | `LiquidGlassLabPage` | Design lab linked from Settings → Appearance | Related More/settings destination; not a More card |
++| `/profile` | `ProfilePage` | Profile target for More "Profile" | Shared feature preview |
++| `/profile/edit` | `EditProfilePage` | Edit profile target | Shared feature preview |
++| `/profile/ratings` | `ProfileRatingsPage` | Stats target for More "Stats" | Shared feature preview |
++| `/profile/achievements` | `ProfileAchievementsPage` | Achievements target for More "Achievements" | Shared feature preview |
++| `/profile/friends` | `ProfileFriendsPage` | Friends target for More "Friends" | Shared feature preview |
++| `/notifications` | `NotificationsPage` | Notifications target for Settings "Notifications" | Shared feature |
++| `/search` | `SearchPage` | Search related feature | Shared feature |
++| `/streak` | `StreakPage` | Streak related feature | Shared feature |
++| `/maitronx` | `MaitronXPage` | Assistant/MaitronX related feature | Shared feature |
++| `/play/local` | `LocalGamePage` | Gameplay target from Settings | Play module |
++| `/play/tournaments` | `PlayTournamentsPage` | Tournaments target from More | Play module |
++| `/legal/:slug` | — | Component supports `initialSlug` and `/legal/:slug`, **but AppRoutes does not define this route** | Implementation gap: direct `/legal/<slug>` currently resolves to the list/404 behavior; use the aliases above unless the route is added in an owner-approved implementation |
++
++**Route-alias note:** `LegalCenterPage` maps `/terms`, `/privacy`, `/cookies`, `/copyright`, `/licenses`, `/community-guidelines`, `/fair-play`, `/child-safety`, `/membership-terms`, `/refund-policy`, and `/ai-policy` to their document slugs. It also computes a slug from the last path segment and accepts an `initialSlug` prop, but the app router only declares `/legal` and the aliases above; `/legal/:slug` is not declared.
++
++---
++
++## 4. MorePage item inventory (23 items, 4 sections)
++
++Mapping columns: Frontend / Backend / Database / APIs / Integrations / Security / Testing / Verification.
++
++| # | Section | Item | Description / path status | Frontend | Backend | Database | APIs | Integrations | Security | Testing | Verification |
++|---|---|---|---|---|---|---|---|---|---|---|---|
++| 1 | Play & Improve | Analysis | Review/analyze positions; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control; no auth/secrets | Disabled-state/route smoke; a11y | Coming soon — NOT VERIFIED |
++| 2 | Play & Improve | Explorer | Openings/positions; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 3 | Play & Improve | Practice | Focused training; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 4 | Play & Improve | Insights | Playing patterns; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 5 | Play & Improve | Vision | Chessboard awareness; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 6 | Play & Improve | Solo Chess | Individual challenges; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 7 | Competition & Community | Events | Upcoming chess events; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 8 | Competition & Community | Tournaments | `/play/tournaments` | `MorePage.tsx` card → `PlayTournamentsPage` | placeholder `.gitkeep` only | none | none | none | Public/preview route; no auth | Route smoke; responsive; a11y | Preview — NOT VERIFIED |
++| 9 | Competition & Community | Leaderboard | Rankings; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 10 | Competition & Community | Friends | `/profile/friends` | `MorePage.tsx` card → `ProfileFriendsPage` | placeholder `.gitkeep` only | `cx-profile-preview` (local preview) | none | none | Preview-only; no auth | Route smoke; responsive; a11y | Preview — NOT VERIFIED |
++| 11 | Competition & Community | Messages | Player communication; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 12 | Competition & Community | Forums | Chess discussions; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 13 | Competition & Community | Clubs & Teams | Communities; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 14 | Media & Information | Articles | Chess articles/guides; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 15 | Media & Information | News | Chess news; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 16 | Media & Information | Downloads | Chess resources; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 17 | Media & Information | Help Center | Help/platform info; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 18 | Media & Information | Legal Center | `/legal` | `MorePage.tsx` card → `LegalCenterPage` | placeholder | none | none | none | Draft legal; public/preview; no auth | Route smoke; draft banner; responsive; a11y | Preview/draft — NOT VERIFIED |
++| 19 | Your Account | Membership | Membership; no route | `MorePage.tsx` card (disabled) | none | none | none | none | Disabled control | Disabled-state/route smoke | Coming soon — NOT VERIFIED |
++| 20 | Your Account | Profile | `/profile` | `MorePage.tsx` card → `ProfilePage` | placeholder `.gitkeep` only | `cx-profile-preview` (local preview) | none | none | Preview-only; no auth | Route smoke; responsive; a11y | Preview — NOT VERIFIED |
++| 21 | Your Account | Stats | `/profile/ratings` | `MorePage.tsx` card → `ProfileRatingsPage` | placeholder `.gitkeep` only | `cx-profile-preview` (local preview) | none | none | Preview-only; no auth | Route smoke; responsive; a11y | Preview — NOT VERIFIED |
++| 22 | Your Account | Achievements | `/profile/achievements` | `MorePage.tsx` card → `ProfileAchievementsPage` | placeholder `.gitkeep` only | `cx-profile-preview` (local preview) | none | none | Preview-only; no auth | Route smoke; responsive; a11y | Preview — NOT VERIFIED |
++| 23 | Your Account | Settings | `/settings` | `MorePage.tsx` card → `SettingsPage` | placeholder `.gitkeep` only | `cx-theme`, `cx-board-theme`, `cx-motion` (local preferences) | none | none | Local-only; legacy theme control blocked | Route smoke; settings behavior; responsive; a11y | Preview — NOT VERIFIED |
++
++**Summary:** 23 cards; 7 available routes (items 8, 10, 18, 20, 21, 22, 23); 16 disabled/coming-soon (items 1–7, 9, 11–17, 19). No item is verified.
++
++---
++
++## 5. Settings, account and legal inventory with integration mapping
++
++### 5.1 SettingsPage categories and controls
++
++| Area | Control/action | Target/behavior | Frontend | Backend | Database | APIs | Integrations | Security | Testing | Verification |
++|---|---|---|---|---|---|---|---|---|---|---|
++| Settings hub | 7 category cards | Account → `/settings/account`; Appearance expands; Gameplay → `/play/local`; Notifications → `/notifications`; Privacy & Safety expands; Accessibility expands; About → `/legal` | `SettingsPage.tsx` | placeholder `.gitkeep` | local preference keys only | none | none | Local-only; no auth | Route/navigation smoke; responsive; a11y | Preview — NOT VERIFIED |
++| Account | Open Account Settings | `/settings/account` | `SettingsPage.tsx` → `AccountSettingsPage` | placeholder | none | none | none | Preview-only | Route smoke | Preview — NOT VERIFIED |
++| Appearance | Theme selector | Dark/Light/System; legacy light/system blocked/non-normative; canonical dark-only | `SettingsPage.tsx` `initialThemeChoice`/`applyTheme` | none | `cx-theme` (legacy; must be quarantined/migrated to dark) | none | none | Legacy/blocked; no light/system/auto UI | Theme resolution test (must stay dark); legacy-value quarantine test | NOT VERIFIED — legacy control must be removed/disabled in owner-approved implementation |
++| Appearance | Chessboard theme | Classic warm / Midnight / Forest | `SettingsPage.tsx` `applyBoardTheme` | none | `cx-board-theme` | none | none | Local preference | Persistence/applied-theme test | NOT VERIFIED |
++| Appearance | Glass quality | Read-only auto-detected low/medium/high | `SettingsPage.tsx` | none | none | none | none | Local device hint | Display/responsive check | NOT VERIFIED |
++| Appearance | Open Liquid Glass lab | `/liquid-glass-lab` | `SettingsPage.tsx` → `LiquidGlassLabPage` | placeholder | none | none | none | Public/preview | Route smoke; interaction verification | Preview — NOT VERIFIED |
++| Gameplay | Play locally | `/play/local` | `SettingsPage.tsx` → `LocalGamePage` | placeholder | none | none | none | Preview-only | Route smoke | Preview — NOT VERIFIED |
++| Notifications | Notifications | `/notifications` | `SettingsPage.tsx` → `NotificationsPage` | placeholder | none | none | none | Preview-only | Route smoke | Preview — NOT VERIFIED |
++| Privacy & Safety | Export my data (JSON) | Download `checkmaitrex-data.json` via `repository().exportAll()` | `SettingsPage.tsx` | none | reads `cx-data-schema-v1`, `cx-game-history-v1`, `cx-puzzle-progress-v1`, `cx-watch-later-v1`, preferences | none | none | Client-side only; no secrets; export includes preferences | Export/parse test; file download; a11y | NOT VERIFIED |
++| Privacy & Safety | Import data file | Parse JSON, `repository().importAll`, report counts | `SettingsPage.tsx` | none | writes local repository keys | none | none | Client-side; validate/sanitize; malformed-file handling | Import valid/invalid test; quota/quarantine | NOT VERIFIED |
++| Privacy & Safety | Clear local data | Confirm dialog, `repository().clearUserData()` | `SettingsPage.tsx` | none | removes local keys | none | none | Destructive local action; confirm; no server data | Clear/confirm test; reload persistence | NOT VERIFIED |
++| Accessibility | Reduce motion toggle | Set `cx-motion` / `data-motion='reduced'` | `SettingsPage.tsx` `applyReduceMotion` | none | `cx-motion` | none | none | Local preference; respects reduced-motion | Toggle/persistence test; reduced-motion QA | NOT VERIFIED |
++| About | Legal center | `/legal` | `SettingsPage.tsx` → `LegalCenterPage` | placeholder | none | none | none | Draft legal | Route smoke; draft banner | Preview/draft — NOT VERIFIED |
++
++### 5.2 AccountSettingsPage sections, fields and actions
++
++| Section | Fields/rows | Actions | Behavior | Frontend | Backend | Database | APIs | Integrations | Security | Testing | Verification |
++|---|---|---|---|---|---|---|---|---|---|---|---|
++| Account overview | Avatar/name/username from `cx-profile-preview` | Edit Profile → `/profile/edit` | Preview identity | `AccountSettingsPage.tsx` | placeholder | `cx-profile-preview` | none | none | Preview-only; no auth | Route smoke; render test | Preview — NOT VERIFIED |
++| Account Information | CMX Account ID "Not assigned"; creation date "Not available"; type "Preview Account"; status "Local Preview" | none | Static preview | same | placeholder | `cx-profile-preview` | none | none | No sensitive data | Static render | Preview — NOT VERIFIED |
++| Personal Information | First/Last name, Country, Location from preview | Edit Personal Information → `/profile/edit` | Preview | same | placeholder | `cx-profile-preview` | none | none | Preview-only | Render/edit link smoke | Preview — NOT VERIFIED |
++| Connected Accounts | Gmail Account "Not connected" / Connect; CMX Account "Not connected" / Connect; Last Connected note | Connect actions | Show informational dialog; no connection | same | placeholder | none | none | none | Disabled/preview; no OAuth/secrets | Dialog/route smoke | Preview — NOT VERIFIED |
++| Account Security | 2FA "Not configured" / Set Up; Change Password "Last Password Change: Not available" / Change; Login Activity "No activity records" / View; Active Sessions "No session records" / View; Trusted Devices "No trusted devices" / View | Set Up/Change/View | Informational dialogs; no changes | same | placeholder | none | none | none | Security-critical but disabled; no secrets/tokens | Dialog/route smoke; a11y | Preview — NOT VERIFIED |
++| Membership | Current membership "No membership data"; tier "Not available"; status "Not verified"; expiration "Not available" | Manage Membership | Informational dialog | same | placeholder | none | none | none | No payment/KYC data | Dialog/route smoke | Preview — NOT VERIFIED |
++| Account Recovery | Recovery Email "Not added"; Email Verification "Not verified" | Account Recovery Options → Manage | Informational dialog | same | placeholder | none | none | none | Preview-only; no recovery flow | Dialog/route smoke | Preview — NOT VERIFIED |
++| Legal & Policies | Legal Center action | View → `/legal` | Navigation | same | placeholder | none | none | none | Draft legal | Route smoke | Preview/draft — NOT VERIFIED |
++| Account Control | Deactivate Account (warning) / Deactivate; Delete Account (warning) / Delete | Deactivate/Delete | Informational dialog; explicitly no account/data changes | same | placeholder | none | none | none | Destructive actions disabled/preview; no deletion | Dialog/route smoke; warning/a11y | Preview — NOT VERIFIED |
++| Footer note | Preview disclaimer | none | States backend integration required | same | placeholder | none | none | none | n/a | Content/render check | Preview — NOT VERIFIED |
++| Generic dialog | Title/description/warning; close X; backdrop click; Got It | Close | Reusable preview dialog | `AccountSettingsPage.tsx` | none | none | none | none | Accessible dialog role/aria-modal; focus handling per component | Dialog open/close/escape/a11y | NOT VERIFIED |
++
++### 5.3 LegalCenterPage documents (11)
++
++| Document | Category | Route/alias | Status | Frontend | Backend | Database | APIs | Integrations | Security | Testing | Verification |
++|---|---|---|---|---|---|---|---|---|---|---|---|
++| Terms of Service | General Legal | `/legal`, `/terms` | Draft 0.1, not effective | `LegalCenterPage.tsx` | placeholder | none | none | none | Draft notice; public/preview; no auth | Route/alias smoke; draft banner | Draft — NOT VERIFIED |
++| Privacy Policy | General Legal | `/legal`, `/privacy` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; data-practice caveats | Route/alias smoke | Draft — NOT VERIFIED |
++| Cookie Policy | General Legal | `/legal`, `/cookies` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; localStorage caveats | Route/alias smoke | Draft — NOT VERIFIED |
++| Copyright and Intellectual Property Policy | Intellectual Property | `/legal`, `/copyright` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; ownership caveats | Route/alias smoke | Draft — NOT VERIFIED |
++| Open-Source Licenses and Third-Party Notices | Intellectual Property | `/legal`, `/licenses` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; license attribution | Route/alias smoke | Draft — NOT VERIFIED |
++| Community Guidelines | User and Community Protection | `/legal`, `/community-guidelines` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; moderation/conduct caveats | Route/alias smoke | Draft — NOT VERIFIED |
++| Fair Play Policy | User and Community Protection | `/legal`, `/fair-play` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; cheating/fair-play caveats | Route/alias smoke | Draft — NOT VERIFIED |
++| Children's Privacy and Safety Policy | User and Community Protection | `/legal`, `/child-safety` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; child-safety/age caveats | Route/alias smoke | Draft — NOT VERIFIED |
++| Membership Terms | Commercial Policies | `/legal`, `/membership-terms` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; membership/payment caveats | Route/alias smoke | Draft — NOT VERIFIED |
++| Refund and Cancellation Policy | Commercial Policies | `/legal`, `/refund-policy` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; refund/cancellation caveats | Route/alias smoke | Draft — NOT VERIFIED |
++| AI Usage Policy | Technology and AI | `/legal`, `/ai-policy` | Draft 0.1, not effective | same | placeholder | none | none | none | Draft; AI/privacy caveats | Route/alias smoke | Draft — NOT VERIFIED |
++
++---
++
++## 6. Related shared features and cross-module destinations
++
++| Related feature | More/Settings connection | Routes | Frontend | Backend | Database | APIs | Integrations | Security | Testing | Verification |
++|---|---|---|---|---|---|---|---|---|---|---|
++| Profile | More Profile/Stats/Achievements; Settings Account → Edit Profile | `/profile`, `/profile/edit`, `/profile/ratings`, `/profile/achievements`, `/profile/friends` | Shared profile pages | placeholder `.gitkeep` | `cx-profile-preview` | none | none | Preview-only; no auth | Route smoke; responsive; a11y | Preview — NOT VERIFIED |
++| Notifications | Settings Notifications; More Messages/Events coming soon | `/notifications` | Shared notifications page | placeholder | none | none | none | Preview-only | Route smoke | Preview — NOT VERIFIED |
++| Search | More search-related coming soon; shared search feature | `/search` | Shared search page | placeholder | none | none | none | Preview-only | Route smoke | Preview — NOT VERIFIED |
++| Streak | More/streak related; shared streak feature | `/streak` | Shared streak page | placeholder | none | none | none | Preview-only | Route smoke | Preview — NOT VERIFIED |
++| Assistant / MaitronX | More coming soon; shared assistant | `/maitronx` | Shared MaitronX page | placeholder | none | none | none | Preview-only | Route smoke | Preview — NOT VERIFIED |
++| Play | Settings Gameplay → `/play/local`; More Tournaments → `/play/tournaments` | `/play/local`, `/play/tournaments` | Play pages | placeholder | none | none | none | Preview-only | Route smoke | Preview — NOT VERIFIED |
++| Liquid Glass lab | Settings Appearance → lab | `/liquid-glass-lab` | Lab page | placeholder | none | none | none | Public/preview | Route/interaction smoke | Preview — NOT VERIFIED |
++
++---
++
++## 7. Gaps, risks and preservation rules
++
++1. **Four roadmap entries are not a complete inventory.** P6-01…P6-04 cover layout, settings, legal and account surfaces at a high level; P6-05 must use this inventory to audit all 23 cards, 7 navigable routes, 7 settings categories/sub-settings, account actions and 11 legal documents.
++2. **No backend/database/API exists.** All backend directories are `.gitkeep`; data is local-first via `frontend/shared/data/repository.ts` and `localStorage` keys `cx-data-schema-v1`, `cx-game-history-v1`, `cx-puzzle-progress-v1`, `cx-watch-later-v1`, `cx-theme`, `cx-board-theme`, `cx-motion`, and `cx-profile-preview`.
++3. **Sensitive actions are preview-only.** Connect Gmail/CMX, 2FA, password change, login activity, active sessions, trusted devices, membership management, recovery, deactivate and delete are informational dialogs. No account changes or deletions occur.
++4. **Legacy theme selector is blocked.** The Dark/Light/System selector and `applyTheme` system-to-light resolution are legacy/non-normative. Owner-approved implementation must remove/disable the selector and quarantine/migrate `cx-theme` to dark; this inventory does not change application code.
++5. **Legal documents are drafts.** All 11 are Draft 0.1, not effective; they must not be presented as approved legal terms.
++6. **`/legal/:slug` is not routed.** The component supports slugs/aliases, but the router declares `/legal` plus the 11 aliases; direct `/legal/<slug>` is an implementation gap, not a broken existing destination.
++7. **No existing functionality is removed.** Coming-soon/disabled cards remain disabled; preview routes remain preview-only; corporate redirect remains; aliases remain; local data actions remain available (with confirmation).
++8. **Scale/security caveats.** More/settings features are non-critical UI; any future backend must follow the free-only policy, no secrets in client, least privilege, rate limiting, audit logs and the Domain T/S capacity/validation gates.
++
++---
++
++## 8. Verification plan and acceptance criteria for P6-05
++
++- [ ] Every MorePage card is classified as available route, preview-only, coming-soon/disabled, or legacy/blocked; counts match 23/7/16.
++- [ ] Every settings category/control and account section/action is listed with behavior and persistence/local-storage key.
++- [ ] All 11 legal documents and 5 categories are listed with routes/aliases and draft status.
++- [ ] Each feature maps to frontend, backend, database, APIs, integrations, security, testing and verification.
++- [ ] No existing route, alias, redirect, card or action is removed or reparented.
++- [ ] Responsive QA at Android-first breakpoint and up; keyboard/focus/ARIA checks; disabled-state checks; legacy theme quarantine test; local export/import/clear tests; legal draft banner checks.
++- [ ] Explicit statement that no backend/database/API/provider integration exists and no implementation has started.
++- [ ] Results recorded in `FEATURE-IMPLEMENTATION-LEDGER.md` and the completion contract; no `VERIFIED` status without evidence.
++
++---
++
++## 9. Preservation and change status
++
++- This inventory is documentation only. It does not modify application code, remove functionality, or change routes.
++- No commit, push, merge, rebase, force-push, staging write, production change, provider activation, secret change or external MCP execution was performed.
++- Baseline HEAD before edits: `164bcf3e87864ca001bc2aab1f507060b0108f08`; production `main`: `2dab00b404bd1816fc804b38529ca1840ba7ca70`; merge base: `0f3e1d92b5eecc0a29d9f4414a8e2ddc93c8f493`.
++- See `AUDIT-DISCREPANCY-REGISTER.md` (DISC-006, DISC-016, DISC-017) and `POST-AUDIT-REMEDIATION-REPORT.md`.
++
++---
++*More Page inventory only — no implementation started, no production changes, no commit/push without explicit owner approval.*
+\ No newline at end of file
+
+### docs/backend-preparation/POST-AUDIT-REMEDIATION-REPORT.md
+diff --git a/docs/backend-preparation/POST-AUDIT-REMEDIATION-REPORT.md b/docs/backend-preparation/POST-AUDIT-REMEDIATION-REPORT.md
+new file mode 100644
+index 0000000..4419d54
+--- /dev/null
++++ b/docs/backend-preparation/POST-AUDIT-REMEDIATION-REPORT.md
+@@ -0,0 +1,255 @@
++# Post-Four-Prompt Independent Audit — Remediation Report
++
++**Repository:** `XuQ-Official-Organization/CheckmaitreX-App`  
++**Branch:** `docs/backend-provider-preparation`  
++**Baseline HEAD before remediation edits:** `164bcf3e87864ca001bc2aab1f507060b0108f08`  
++**Production `main`:** `2dab00b404bd1816fc804b38529ca1840ba7ca70`  
++**Merge base:** `0f3e1d92b5eecc0a29d9f4414a8e2ddc93c8f493`  
++**Commits on branch not on `main` at baseline:** 127  
++**Report date:** 2026-12-30  
++**Status:** Corrections prepared in the working tree for owner review. **No commit, push, merge, rebase, force-push, staging write, production change, provider activation, secret change or external MCP execution was performed. No application implementation was started.**
++
++---
++
++## 1. Mission and scope
++
++Execute the CheckmaîtréX Post-Four-Prompt Independent Audit Remediation mission on branch `docs/backend-provider-preparation`. This is not a new architecture project: preserve all research and documentation, do not restart provider research, do not rewrite the 25 architecture domains, and do not begin application implementation.
++
++This report is the remediation index and approval record. Canonical corrections live in:
++
++| Deliverable | Canonical location |
++|---|---|
++| Audit discrepancy register | `docs/backend-preparation/AUDIT-DISCREPANCY-REGISTER.md` |
++| Corrected provider fallback matrix | `docs/backend-preparation/architecture-deliverables/domain-t-fallback-redundancy-independent-recovery.md` §7 |
++| Corrected roadmap | `docs/backend-preparation/FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md` §1a and Phase 7 |
++| Complete More Page inventory | `docs/backend-preparation/MORE-PAGE-INVENTORY.md` |
++| Corrected theme specification | `docs/backend-preparation/APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md` §2/§3.4/§7; `docs/LIQUID_GLASS_DESIGN_SYSTEM.md` approved-theme section/known limitations |
++| Corrected capacity statements | `docs/backend-preparation/architecture-deliverables/domain-s-scalability-capacity-free-tier-ceilings.md` §9; `FEATURE-COMPLETION-CONTRACT.md` §4b |
++| Updated final consolidated report | `docs/backend-preparation/FINAL-CONSOLIDATED-REPORT.md` post-audit addendum |
++| Supporting consistency updates | `FEATURE-COMPLETION-CONTRACT.md`, `IMPLEMENTATION-DEPENDENCY-MATRIX.md`, `FEATURE-IMPLEMENTATION-LEDGER.md`, `NEXT-PHASE-EXECUTION-PLAN.md`, `IMPLEMENTATION-READINESS-REPORT.md`, `CHECKPOINT-AND-PROGRESS-PRESERVATION.md` |
++
++**Preserved:** D01–D59 provider research, domain-a…domain-y (25 architecture deliverables), existing source functionality, production `main`, production URL/DB/settings, secrets, and all historical commit evidence.
++
++---
++
++## 2. Branch and SHA relationship (exact)
++
++| Ref | Value | Note |
++|---|---|---|
++| Branch | `docs/backend-provider-preparation` | Preparation/documentation branch |
++| HEAD before remediation edits | `164bcf3e87864ca001bc2aab1f507060b0108f08` | `docs: add final consolidated report (Master Prompt #4)` |
++| `origin/docs/backend-provider-preparation` before edits | `2b6dea3e49e54d7f27bf505491d10ec05c8fa2f2` | Four commits not local (`2f3fda3`, `849f98a`, `b17757a`, `2b6dea3`); concurrent/remote-only, not created by the remediation |
++| `main` / `origin/main` | `2dab00b404bd1816fc804b38529ca1840ba7ca70` | Production branch |
++| Merge base | `0f3e1d92b5eecc0a29d9f4414a8e2ddc93c8f493` | Common ancestor |
++| Commits on branch not on `main` | 127 local before remote-only commits | Includes D51–D59 addenda, 25 architecture domains, ten preparation deliverables, consolidation |
++| Merges/rebases/force-pushes | None by the remediation | Linear history per registry D59; remote-only commits were not merged or rebased |
++| Remediation commit | **Not created** | Requires explicit owner approval |
++| Push | **Not performed by the remediation** | Remote advanced independently to `2b6dea3`; requires explicit owner approval |
++
++**Concurrent/remote branch drift and working-tree caveat:** at remediation start local HEAD was `164bcf3` and the working tree was clean, but `origin/docs/backend-provider-preparation` had already advanced to `2b6dea3` with four commits not present locally. The remediation did not fetch, merge, rebase or push those commits. During the remediation the working tree also contains unrelated concurrent/foreign changes not part of this deliverable (frontend landing-page implementation files, a new landing test, `package-lock.json`, and a dark-only theme/route adjustment in `frontend/app/main.tsx`, `frontend/app/routing/AppRoutes.tsx`, `frontend/shared/components/navigation/Sidebar.tsx` and `index.html`). These are excluded from the remediation diff. The owner must reconcile the remote-only commits and filter `git status` to the remediation paths before reviewing or approving any commit.
++
++**Safety rule:** the preparation branch diverges from `main`; it is a reference baseline. Do not merge, rebase, force-push, or transfer application code to production until the owner approves the implementation branch and transfer strategy.
++
++**Historical baseline note:** older documents cite `22e7a4c8` (the ten-deliverable base) and `4aa9bb7` (an earlier consolidation). Those entries are historical records. The current remediation baseline is `164bcf3`; the working-tree edits are uncommitted.
++
++---
++
++## 3. Audit discrepancy summary
++
++The full register is `AUDIT-DISCREPANCY-REGISTER.md` (17 findings: 2 Critical, 7 High, 8 Medium, 0 Low). Key corrections:
++
++- **DISC-001/002 (Critical):** Domain T's blanket "No fallback provider is qualified yet" and vague summary table were replaced with capability-level matrices using the six required labels. Qualified alternatives exist for payments, feature flags, A/B testing, customer support and email marketing; DNS/SSL/TLS have exactly two qualified providers each; KYC has zero. The only global statement is that the project is not proven to have two qualified permanent-free fallbacks for every dependency.
++- **DISC-003:** Domain T's reference list now covers D01–D59; no provider research is duplicated or invented.
++- **DISC-004/015:** Canonical capacity statement and workload metrics added to Domain S §9 and completion contract §4b; 1M is a target, not verified capacity; free-tier capacity is not guaranteed; a concrete workload model is required; load and quota-exhaustion testing are mandatory before scale approval.
++- **DISC-005:** Shared features are now integrated progressively via SF-01…SF-06; P7-01 is cross-module reconciliation, not first integration; P7-06 is full regression.
++- **DISC-006/017:** Complete More Page inventory created; P6-05 explicitly covers all 23 items, 7 navigable destinations, 7 settings categories/sub-settings, account actions and 11 legal documents; P6-01…P6-04 are not assumed complete.
++- **DISC-007/016:** Dark-only theme is canonical; legacy `cx-theme` values `light`, `system` and automatic are non-normative and must not be honored/reintroduced; no theme selector UI is approved; this is a storage/scope clarification, not a redesign.
++- **DISC-008–014:** Post-audit baselines/SHAs, approval boundaries, exact diff/commit-SHA status, and readiness/checkpoint/ledger addenda prepared; historical entries preserved.
++
++---
++
++## 4. Corrected provider fallback matrix — summary and pointers
++
++The full matrix is Domain T §7.1–7.4. Summary:
++
++### 4.1 D51–D58 explicit gap categories
++
++| Category | Primary | Qualified fallback 1 | Qualified fallback 2 | Overall |
++|---|---|---|---|---|
++| D51 DNS | Cloudflare DNS | BunnyDNS | None | **Unresolved gap** — only 2 qualified; third required |
++| D52 SSL/TLS | Let's Encrypt | ZeroSSL | None | **Unresolved gap** — only 2 qualified; third required |
++| D53 Payments | PayMongo | Xendit | Stripe | **QF1 + QF2** — no gap; no automatic free failover |
++| D54 KYC/IDV | None qualified | None qualified | None qualified | **Unresolved gap** — zero qualified; not release ready under free-only |
++| D55 Feature flags | Flagsmith | ConfigCat | LaunchDarkly | **QF1 + QF2** — no gap |
++| D56 A/B testing | Statsig | PostHog | GrowthBook | **QF1 + QF2** — no gap |
++| D57 Customer support | Freshdesk | Crisp | Tidio | **QF1 + QF2** — no gap |
++| D58 Email marketing | MailerLite | Mailchimp | Mailjet | **QF1 + QF2** — no gap; paid at scale |
++
++### 4.2 Core D10.3 service families (selected rows; full matrix in Domain T)
++
++| Capability | Primary | Fallback 1 | Fallback 2 | Overall |
++|---|---|---|---|---|
++| Edge compute/API hosting | Cloudflare Workers | Netlify Functions — Conditional | Portable static emergency client — Conditional/C3 | **Unresolved gap** (no two equivalent API fallbacks) |
++| D1 database | Cloudflare D1 | Neon Free — Unverified/Conditional | Supabase Free — Unverified/Conditional | **Unresolved gap** (candidates, not qualified/tested) |
++| Authentication | Clerk Hobby (or other IdP) | Appwrite/Firebase — Unverified | Auth0/another — Unverified | **Unresolved gap / Unverified** |
++| Transactional email | Brevo | Resend — Unverified/Conditional | SMTP2GO — Conditional | **Unresolved gap** for two permanent-free fallbacks |
++| Push notifications | FCM | OneSignal Free — Conditional | AWS SNS — Unverified | **Unresolved gap** |
++| Realtime | Cloudflare Durable Objects | Supabase Realtime — Unverified | Ably/PubNub/Socket.IO — Unverified | **Unresolved gap** |
++| Object storage/media | Cloudflare R2 | Oracle Always Free — Conditional | Encrypted offline export — Conditional/C4 | **Unresolved gap** |
++| Search | Database-native | Rebuildable index — Conditional/C3 | Second engine — Unverified | **Unresolved gap** for external hosted fallback |
++| AI gateway | Configurable router | Another free model — Unverified | Deterministic non-AI — Conditional/C3 | **Conditional + Unresolved gap** for 1M |
++| Chess engine | Stockfish WASM | Deterministic rules/analysis-unavailable — Conditional/C3 | Alternative engine build — Conditional | **Conditional** (non-critical) |
++| Chess public data | Source-specific adapter | Another source/last snapshot — Conditional | None qualified | **Unresolved gap** for single-source data (FIDE) |
++| Backup/archive | Independent object-storage target | Second export destination — Conditional/Unverified | Offline encrypted export — Conditional/C4 | **Unresolved gap** |
++| CAPTCHA/bot mitigation | Cloudflare Turnstile | hCaptcha Basic — Unverified | reCAPTCHA — Unverified | **Unresolved gap / Not qualified** until tests |
++| Secrets/key management | Platform secret store | External vault — Unverified | Offline sealed copy — Conditional/C4 | **Unresolved gap / Not qualified** |
++| Scheduled jobs/queues | Cloudflare Queues/Cron | Upstash QStash — Conditional | Inngest/Trigger.dev — Unverified | **Unresolved gap** (no two qualified) |
++| DB backup/PITR/DR | Native provider backup/PITR | Independent object-storage export — Conditional/Unverified | Offline encrypted export — Conditional/C4 | **Unresolved gap** (no two qualified) |
++
++**DNS, SSL/TLS and KYC gaps are retained explicitly.** No providers were invented or promoted without registry evidence. "Qualified" means registry-qualified, not tested in CheckmaîtréX; no account was created and no failover/failback/restore test was run.
++
++---
++
++## 5. Corrected roadmap summary
++
++- Fixed sequence preserved: Phase 0 Foundation/header/footer → Phase 1 Home → Phase 2 Play → Phase 3 Puzzles → Phase 4 Learn → Phase 5 Watch → Phase 6 More → Phase 7 full regression.
++- New §1a defines centralized shared architecture and progressive integration: Profile, Notifications, Search, Streak and Assistant/MaitronX are integrated into the relevant modules via SF-01…SF-06; module-local code must not duplicate shared logic/providers/services/state/placeholders.
++- P7-01 is "Cross-module shared-feature integration and reconciliation," depending on SF-01…SF-06 and P6-06; P7-06 is "Full regression and final acceptance."
++- P6-05 now requires the complete More Page inventory and explicitly states P6-01…P6-04 are not assumed complete.
++- P0-04 now documents legacy `cx-theme` quarantine and the prohibition on light/system/auto UI.
++- Supporting updates: `FEATURE-COMPLETION-CONTRACT.md` §4a/4b and Phase 6/7; `IMPLEMENTATION-DEPENDENCY-MATRIX.md` SF rows and §4; `FEATURE-IMPLEMENTATION-LEDGER.md` SF rows, P7-01/P7-06 and §3a baseline; `NEXT-PHASE-EXECUTION-PLAN.md` constraints/Phase 7/shared-integration rule.
++
++---
++
++## 6. More Page inventory summary
++
++- `MorePage.tsx`: 23 items / 4 sections; 7 available routes; 16 disabled/coming-soon. Items 8, 10, 18, 20, 21, 22, 23 are available (`/play/tournaments`, `/profile/friends`, `/legal`, `/profile`, `/profile/ratings`, `/profile/achievements`, `/settings`).
++- `SettingsPage.tsx`: 7 categories; Appearance theme selector is legacy/blocked, chessboard theme and glass-quality readout are local, lab link, Gameplay/Notifications/About navigate, Privacy & Safety exports/imports/clears local data, Accessibility reduced-motion toggle.
++- `AccountSettingsPage.tsx`: account overview, information, personal information, connected accounts, security, membership, recovery, legal, and account control (deactivate/delete) — all preview/dialog-only; no account changes/deletions.
++- `LegalCenterPage.tsx`: 11 documents / 5 categories; all drafts; aliases plus `/legal`; `/legal/:slug` is implemented in the component but not declared in `AppRoutes` (implementation gap).
++- Full mapping to frontend/backend/database/APIs/integrations/security/testing/verification is in `MORE-PAGE-INVENTORY.md`.
++
++---
++
++## 7. Corrected theme specification summary
++
++- **Canonical:** dark-only Liquid Glass; gold palette `#A67C1E` / `#B38724`; preserved logo/branding; Android-first responsive.
++- **No light/system/automatic:** no approved light theme, system theme or automatic switching; no theme selector UI.
++- **Legacy `cx-theme`:** values `light`, `system` and automatic resolution are non-normative; must not be honored or reintroduced; may only be quarantined/migrated to dark. The key may remain for compatibility but is not a theme authority.
++- **Not a redesign:** storage/scope clarification only; no theme surfaces added, removed or restyled in this documentation mission.
++- SettingsPage's Dark/Light/System selector is inventoried as legacy/blocked; owner-approved implementation must remove/disable it and quarantine/migrate `cx-theme`.
++
++---
++
++## 8. Corrected capacity statements
++
++- **1M users is a product target, not verified capacity.**
++- **Free-tier capacity is not guaranteed.** Free allowances are quotas, not SLAs, unlimited capacity or delivery guarantees.
++- **A concrete workload model is required** before any scale claim or scale approval.
++- **Load and quota-exhaustion testing are mandatory before scale approval.**
++- Scale approval requires evidence from that model and those tests, plus owner approval and, where paid capacity is proposed, an approved paid-cost envelope/budget.
++
++Domain S §9 defines the workload metrics (accounts/MAU/DAU, concurrency, read/write req/s, peak/sustained RPS, latency, error/429 rates, storage/egress, email/push/job volumes, cache/KV, realtime connections, AI tokens, media minutes, search requests, verification checks, backup/RPO/RTO, cost per 1K). No scale claim is made; all capacity remains NOT PROVEN / NOT RELEASE READY FOR 1M SCALE.
++
++---
++
++## 9. Updated final consolidated report
++
++`FINAL-CONSOLIDATED-REPORT.md` receives a post-audit remediation addendum that:
++
++- records the exact baseline/current SHAs, merge base, 127-commit divergence, and no-commit/no-push status;
++- replaces the prior "no contradictions detected" claim with a pointer to this register and the corrections;
++- updates the canonical document list to include the audit register, More inventory and remediation report;
++- adds readiness gates for the remediation deliverables and approval boundaries;
++- preserves the historical Master Prompt #4 content as a point-in-time record.
++
++The readiness report, ledger and checkpoint strategy receive historical/baseline addenda; their historical entries are not rewritten.
++
++---
++
++## 10. Exact file change list and diff/SHA status
++
++Files changed or added in the working tree (documentation/preparation only):
++
++**Modified canonical documents:**
++1. `docs/backend-preparation/architecture-deliverables/domain-t-fallback-redundancy-independent-recovery.md`
++2. `docs/backend-preparation/architecture-deliverables/domain-s-scalability-capacity-free-tier-ceilings.md`
++3. `docs/backend-preparation/FEATURE-BY-FEATURE-IMPLEMENTATION-ROADMAP.md`
++4. `docs/backend-preparation/FEATURE-COMPLETION-CONTRACT.md`
++5. `docs/backend-preparation/IMPLEMENTATION-DEPENDENCY-MATRIX.md`
++6. `docs/backend-preparation/FEATURE-IMPLEMENTATION-LEDGER.md`
++7. `docs/backend-preparation/NEXT-PHASE-EXECUTION-PLAN.md`
++8. `docs/backend-preparation/APPLICATION-HEADER-AND-FOOTER-SPECIFICATION.md`
++9. `docs/LIQUID_GLASS_DESIGN_SYSTEM.md`
++10. `docs/backend-preparation/FINAL-CONSOLIDATED-REPORT.md` (post-audit addendum applied)
++11. `docs/backend-preparation/IMPLEMENTATION-READINESS-REPORT.md` (post-audit addendum applied)
++12. `docs/backend-preparation/CHECKPOINT-AND-PROGRESS-PRESERVATION.md` (post-audit addendum applied)
++
++**New deliverables:**
++13. `docs/backend-preparation/AUDIT-DISCREPANCY-REGISTER.md`
++14. `docs/backend-preparation/MORE-PAGE-INVENTORY.md`
++15. `docs/backend-preparation/POST-AUDIT-REMEDIATION-REPORT.md` (this report)
++16. `docs/backend-preparation/POST-AUDIT-REMEDIATION-DIFF.txt` (review-only diff inventory/patch; not to be committed without owner approval)
++
++**Diff/SHA status:**
++
++- Baseline HEAD before remediation edits: `164bcf3e87864ca001bc2aab1f507060b0108f08`.
++- `origin/docs/backend-provider-preparation` at remediation start: `164bcf3e87864ca001bc2aab1f507060b0108f08`; at final review: `2b6dea3e49e54d7f27bf505491d10ec05c8fa2f2`, with four commits not local (`2f3fda3`, `849f98a`, `b17757a`, `2b6dea3`). Those are concurrent/remote-only and were not created, fetched, merged, rebased or pushed by the remediation.
++- No remediation commit has been created. The review artifact is `POST-AUDIT-REMEDIATION-DIFF.txt`, which contains the scoped `git diff` for the 12 tracked canonical documents plus the three new Markdown deliverables. It excludes itself and all unrelated concurrent/foreign working-tree changes (landing-page implementation, new landing test, `package-lock.json`, and the dark-only theme/route edits in `frontend/app/main.tsx`, `frontend/app/routing/AppRoutes.tsx`, `frontend/shared/components/navigation/Sidebar.tsx` and `index.html`). The diff file is authoritative; rerun the commands below to regenerate or verify it.
++- Commands: `git status --short`; `git diff --stat`; `git diff --name-status`; `git diff`; `git rev-parse HEAD`; `git rev-parse origin/docs/backend-provider-preparation`; `git rev-parse main`; `git merge-base main docs/backend-provider-preparation`; `git rev-list --count main..HEAD`.
++- If and only if the owner explicitly approves a commit, the commit SHA must be fetched from `origin`, verified, and recorded in this report and the ledger. No commit is made now.
++
++**Exact diff command for control plane:**
++
++```bash
++cd /data/workspace/CheckmaitreX-App
++git status --short
++git diff --stat -- <the 12 tracked remediation paths>
++git diff -- <the 12 tracked remediation paths>
++for f in docs/backend-preparation/AUDIT-DISCREPANCY-REGISTER.md docs/backend-preparation/MORE-PAGE-INVENTORY.md docs/backend-preparation/POST-AUDIT-REMEDIATION-REPORT.md; do
++  git diff --no-index /dev/null "$f" || true
++done
++git rev-parse HEAD
++git rev-parse origin/docs/backend-provider-preparation
++git rev-parse main
++git merge-base main docs/backend-provider-preparation
++git rev-list --count main..HEAD
++```
++
++The full patch is the working-tree diff, recorded in `POST-AUDIT-REMEDIATION-DIFF.txt`; no patch is committed. No secrets, tokens or credentials are included in these documents or the diff.
++
++---
++
++## 11. Approval boundaries (confirmed not performed)
++
++- [x] No merge to `main`
++- [x] No rebase
++- [x] No force-push
++- [x] No production deployment
++- [x] No production DB/settings changes
++- [x] No secrets changes
++- [x] No paid provider activation or account creation
++- [x] No external MCP execution
++- [x] No staging writes
++- [x] No staging/commit/push without explicit owner approval
++- [x] No application implementation started
++- [x] No provider research restart / no 25-domain rewrite
++- [x] No existing research or documentation deleted; historical entries preserved
++
++**Evidence:** `git status --short` shows only the documentation/preparation edits and new files; `git rev-parse HEAD` remains the baseline; `origin` remains the baseline until an approved commit/push. No production or provider APIs were called.
++
++---
++
++## 12. Validation checklist for owner review
++
++- [ ] Domain T has the corrected global statement, six-label matrices, explicit DNS/SSL/TLS/KYC gaps, and no blanket "no fallback qualified" claim.
++- [ ] Domain S has the mandatory capacity statement and workload metrics; load/quota testing is mandatory before scale approval.
++- [ ] Roadmap/contract/matrix/ledger/plan show progressive shared-feature integration (SF-01…SF-06), P7-01 reconciliation, P7-06 full regression, and no duplicate implementations.
++- [ ] More Page inventory covers all 23 items, 7 navigable routes, 7 settings categories/sub-settings, account actions, 11 legal documents and related shared features; no functionality removed.
++- [ ] Theme specs state dark-only canonical and legacy `cx-theme` quarantine; no light/system/auto approval.
++- [ ] Final consolidated report includes the remediation addendum, current SHAs, diff/commit-SHA status and approval boundaries.
++- [ ] No commit/push/merge/rebase/force-push/staging/production change/secret change/provider activation/external MCP execution.
++- [ ] All edits are documentation/preparation only; no application implementation.
++
++---
++*Remediation report only — no implementation started, no production changes, no commit/push without explicit owner approval.*
+\ No newline at end of file
