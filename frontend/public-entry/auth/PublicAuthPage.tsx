@@ -1221,3 +1221,4 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   )
 }
 // trigger rebuild
+console.log('build trigger:', Date.now());
