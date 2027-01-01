@@ -1,0 +1,25 @@
+import { Pool } from '@neondatabase/serverless'
+
+// Database connection pool (singleton for serverless)
+let pool: Pool | null = null
+
+export function getPool(): Pool {
+  if (!pool) {
+    const connectionString = process.env.DATABASE_URL || process.env.HYPERDRIVE_CONNECTION_STRING
+    if (!connectionString) {
+      throw new Error('DATABASE_URL not configured. Please set DATABASE_URL in Vercel environment variables (Neon PostgreSQL connection string).')
+    }
+    pool = new Pool({ 
+      connectionString,
+      max: 10,
+    })
+  }
+  return pool
+}
+
+export async function closePool(): Promise<void> {
+  if (pool) {
+    await pool.end()
+    pool = null
+  }
+}

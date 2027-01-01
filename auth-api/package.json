@@ -1,0 +1,17 @@
+{
+  "name": "checkmaitrex-auth-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc --outDir dist --target ES2020 --module commonjs --moduleResolution node --esModuleInterop --strict --skipLibCheck index.ts"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "better-auth": "^1.7.32",
+    "botid": "^1.5.17",
+    "hono": "^4.0.0",
+    "zod": "^4.6.7"
+  }
+}

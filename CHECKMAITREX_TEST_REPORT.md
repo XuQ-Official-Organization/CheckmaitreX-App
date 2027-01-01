@@ -1,0 +1,62 @@
+# CheckmaîtréX Test Report
+
+**Date:** 2027-01-01
+**Branch:** `feat/overnight-master-implementation` (base `7514d95`)
+**Runner:** Bun v1.4.4 (`bun test tests/`), Node v22.23.5, npm 10.9.9
+
+## Results (this session, exact)
+
+| Run | Command | Result |
+|-----|---------|--------|
+| 1 (earlier in session) | `npm test` | **85 pass / 0 fail**, 276 expects, **10 files** |
+| 2 (final) | `npm test` | **108 pass / 0 fail**, 290 expects, **11 files** |
+
+Run-to-run variance comes from `tests/auth-api.integration.test.ts`, which calls the **live production** API; its pass/skip behavior depends on network responses and on whether BotID/rate limits blocked the request. Zero failures observed in either run. **The earlier "52 tests" figure in prior docs was stale.**
+
+| Suite | Type | Tests | Notes |
+|-------|------|-------|-------|
+| chess-engine | unit | 15 | engine rules, FEN, checkmate/stalemate/draw, promotion, castling, en passant |
+| design-system | unit | 8 | token completeness |
+| glass-engine | unit | 6 | glass morphism tokens/variants |
+| openings | unit | 4 | opening DB |
+| puzzles | unit | 3 | region/theme data integrity |
+| repository | unit | 5 | mock repository patterns |
+| routing | unit | 6 | route defs, guards |
+| streak | unit | 3 | streak logic |
+| wasm-adapter | unit | 2 | WASM adapter + cross-check vs chess.js |
+| auth-api.integration | integration (**live prod**) | 33+ | register/login/session/reset/profile probes against `checkmaitrex-auth-api.vercel.app` |
+| (11th file in run 2) | integration | — | same file executed more networked tests (e.g. verification paths not skipped) |
+
+## Verified infrastructure checks
+
+| Check | Result |
+|-------|--------|
+| `npm run build` (validate-chess-corner + audit-daily-quotes + test-chess-corner + `tsc -b` + `vite build`) | **PASS** (exit 0) |
+| `npx tsc --noEmit` (`auth-api/`) | **PASS** (0 errors) |
+| Migrations 001+002 on scratch Neon db `cmx_migration_test` | **PASS** — 34 tables, idempotent re-apply |
+| `curl` production frontend | HTTP 200 |
+| `curl` production auth `/session` | HTTP 200 `NO_SESSION` |
+| `npm audit` | **10 vulns (1 low, 4 moderate, 5 high, 0 critical)** — prior "0 vulnerabilities" claim was incorrect |
+
+## What is NOT tested (explicit)
+
+- **E2E:** 0 — no Playwright/Cypress. Register→verify→login→logout journey not machine-verified.
+- **Accessibility:** 0 automated (axe-core is a devDependency but not wired into any test).
+- **Integration assertions are weak:** 200/400/401/403/404/409/429-class statuses all count as "pass"; green runs do not prove the live flow works. Live test runs may have created `test*@example.com` rows in production (twice this session).
+- **Load/performance:** none. `HomePage` chunk = **2.42 MB** minified (133 kB gzip reported by Vite; raw chunk is a problem).
+- **Visual/responsive:** not re-tested this session.
+- **Security testing:** no DAST; dependency audit only.
+- **Migrations against production:** never run (owner approval required).
+
+## Known limitations (honest)
+
+1. Integration suite is a live-network smoke probe with weak assertions and production side effects.
+2. No test coverage for any non-auth backend (none exists) or for frontend components (RTL not configured).
+3. Counts above are the only counts; no coverage percentage is claimed (none measured).
+4. `bun test` runs sequentially; no CI wiring exists in repo (`.github/workflows` absent).
+
+## Required next testing work
+
+Wire integration tests to staging with strict assertions; Playwright for auth E2E; axe-core; contract tests for module APIs as they land; CI workflow (install → build → test → audit).
+
+**Test status: 108/108 passing (0 fail). NOT production-grade: no E2E, no a11y, weak integration assertions, prod-writing test suite.**
