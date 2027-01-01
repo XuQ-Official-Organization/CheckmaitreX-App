@@ -1,45 +1,85 @@
 # CheckmaîtréX Backend Completion Report
 
 **Date:** 2027-01-01
-**Branch:** `feat/overnight-master-implementation` (base `7514d95`)
+**Branch:** `feat/overnight-module-backends` (stacked on `feat/overnight-verification-fixes` @ `ca631db`)
+**Status:** Code only — **implemented, NOT deployed, NOT runtime-verified.** No production writes, no deploys, no browser/E2E verification.
 
 ## Summary
 
-One backend slice exists and is deployed: the **auth API** (`auth-api/`, Hono v4 on Vercel, `@neondatabase/serverless`, BotID, Zod, PBKDF2). Everything else is **not started** — only handoff contracts in `docs/backend-integration.md` and a prepared (scratch-verified, not prod-applied) module schema in `migrations/002_app_modules.sql`. Legacy `api/` (Vercel serverless, OTP+Resend) is unused by the frontend and should be retired or unified — owner decision.
+The **auth API** (`auth-api/`, Hono v4, `@neondatabase/serverless`, BotID, Zod, PBKDF2/sessions) is the established pattern and remains the single backend slice. This branch adds **module backends** on top of it, all behind `requireAuth` (session cookie) with user-scoped SQL, Zod input validation, in-memory rate limiting (consistent with existing style), and consistent `{ success: false, error, errorCode }` error responses.
 
-## Auth API (`auth-api/index.ts`, 1126 lines) — what the code actually does
+**Nothing here was deployed.** `main` is untouched. No migrations were applied to Neon (prod or scratch). No emails sent. Integration suites skip unless `AUTH_API_URL`/`APP_API_URL` is set.
 
-Verified by reading the code this session:
+## What was implemented (code only)
 
-- PBKDF2-SHA256, 100,000 iterations, 16-byte salt, Base64(salt+hash)
-- Zod schemas on all endpoints (register/login/otp/resend/reset/profile) — replaces earlier manual checks
-- In-memory per-instance rate limiter (register 5/min, login 10/min, resend/reset 3/min) — **not distributed**; serverless instances reset independently; prod has an unused `rate_limit` table (schema drift)
-- Lazy registration: no user row until email verification (verification table holds pending JSON)
-- Sessions: 32-byte hex tokens, HttpOnly/Secure/SameSite=Lax cookies, 30-day (90 with rememberMe), rotation on refresh, revocation on logout/password change/reset
-- Verification tokens: single-use, 24h expiry; reset tokens single-use, 1h expiry; generic "if account exists" responses (enumeration protection)
-- CMX Player ID `CMX-XXXXXX` generation with uniqueness retry
-- CORS restricted to `https://checkmaitrex.vercel.app`
-- BotID `checkBotId` on POST register/login/resend/reset-request; `BOTID_BYPASS=true` env escape hatch for testing
-- `/health` GET; `/debug/verify-token/:email` debug route — **must be removed/disabled before public launch** (token disclosure by email)
+### Games + ratings (chess core) — `auth-api/index.ts`
+- `POST /api/v1/games` — `requireAuth` + Zod (`gameSaveSchema`) + rate limit. Stores PGN/FEN, moves, timeControl, result, termination for the authenticated user. On completed games: looks up/creates `cmx_ratings` (base 1500), applies an Elo K-factor (32) vs opponent rating, writes `cmx_rating_history`, updates `cmx_ratings` and legacy `user_game_stats` counts. User-scoped (the authenticated user is the recorded player).
+- `GET /api/v1/games/history?limit=&offset=` — `requireAuth`, user-scoped (`white_user_id = user.id OR black_user_id = user.id`).
+- `GET /api/v1/ratings/progress` — current rating, games played, W/L/D, highest rating, recent `cmx_rating_history` (user-scoped).
+- `GET /api/v1/ratings/distribution` — games by result and by time control from history (user-scoped).
+- `GET /api/v1/ratings/milestones` — first time the user crossed each rating threshold (1200/1400/1600/1800/2000).
+- `GET /api/v1/leaderboard?limit=` — **public** (no auth), top N by rating, usernames only (no emails), from `cmx_ratings` joined to `user`.
+- Pure Elo logic extracted to `auth-api/lib/ratings.ts` (testable without HTTP/DB).
 
-**Typechecks:** `npx tsc --noEmit` in `auth-api/` → 0 errors.
-**Deployed:** HTTP 200 from sandbox this session (`/api/v1/auth/session` → `{"success":false,"authenticated":false,"errorCode":"NO_SESSION"}`).
+### Notifications — `auth-api/index.ts`
+- `GET /api/v1/notifications?unread=&limit=` — `requireAuth`, user-scoped, cursor pagination, returns `items` + `unreadCount`.
+- `POST /api/v1/notifications/:id/read` — `requireAuth`, user-scoped, marks one notification read, returns `unreadCount`.
+- `POST /api/v1/notifications/read-all` — `requireAuth`, user-scoped.
+- `GET /api/v1/notifications/unread-count` — `requireAuth`, user-scoped.
+- Internal `createNotification(userId, category, title, message, iconKey, destination)` helper exposed for future system notifications (rating milestone, achievement unlocked, friend request). No existing call sites were present; the helper is wired and ready.
 
-## What is NOT done
+### Streak — `auth-api/index.ts`
+- `GET /api/v1/streak` — `requireAuth`, user-scoped (current/longest streak, last activity date).
+- `POST /api/v1/streak/activity` — records today's UTC date, increments/resets streak, best-streak tracking, using pure logic from `auth-api/lib/streak.ts`.
 
-- No backend endpoints for: notifications, search, streak, assistant, highlights, ratings, tournaments, calendar, rankings, friends, achievements, games storage, profile journey, admin, audit logging (repo code).
-- No distributed rate limiting (in-memory only).
-- No token cleanup job (expired verification/session rows accumulate).
-- Debug endpoint `/debug/verify-token/:email` exposed.
-- No contract tests, no OpenAPI spec.
-- Legacy `api/` duplicates auth logic with weaker controls (no BotID, Resend test-mode) — should be deleted.
+### Admin RBAC (minimal) — `auth-api/index.ts`
+- `requireAdmin` middleware — 401 unauthenticated, 403 non-admin (uses `user.role`, now selected by `requireAuth`).
+- `GET /api/v1/admin/users?limit=&offset=` — id, username, email, role, created_at (no password hashes). Admin only.
+- `GET /api/v1/admin/stats` — counts: users, games, notifications. Admin only.
+- `POST /api/v1/admin/users/:id/role` `{ role: 'user'|'admin' }` — Admin only, audit-logged.
+- Every admin action audit-logged to `admin_audit_log` via `recordAdminAudit` (never stores passwords/secrets).
+
+### Search (content-scoped) — `auth-api/index.ts`
+- `GET /api/v1/search?q=&limit=` — `optionalAuth`, pure in-process search over the **bundled chess-corner content JSON** (facts/tips/history, copied to `auth-api/data/chess-corner/`), no DB writes. For an authenticated user, also surfaces their own games whose PGN/FEN/termination mention the query (user-scoped read only).
+
+### Database (additive migration only — NOT applied)
+- `migrations/003_games_ratings.sql` — adds `cmx_ratings`, `cmx_rating_history`, `admin_audit_log` (+ indexes + `updated_at` trigger). Idempotent (`CREATE TABLE IF NOT EXISTS`, `IF NOT EXISTS` triggers), no drops. To be applied by the owner on a Neon branch after reconciliation (001→003).
+
+### Libraries
+- `auth-api/lib/ratings.ts` — pure Elo (`expectedScore`, `actualScore`, `computeRatingChange`, `applyGameToRating`, `INITIAL_RATING=1500`, `K_FACTOR=32`).
+- `auth-api/lib/streak.ts` — pure streak (`computeNextStreak`, `utcDateKey`, `previousUtcDateKey`, `initialStreakState`).
+
+### Tests
+- `tests/ratings.test.ts` — Elo expected/actual scores, rating changes, K factor, rating floor, `applyGameToRating` accumulation.
+- `tests/streak-logic.test.ts` — UTC date keys, claim-today no-op, consecutive-day extend, gap reset, best-streak preservation, freeze behavior, initial state.
+
+## What is NOT done / NOT verified
+
+- **No deploy:** auth-api not deployed to Vercel. Endpoints exist in code only.
+- **No DB access:** no migrations applied, no reads/writes against Neon (prod, scratch, or local). `cmx_ratings`, `cmx_rating_history`, `admin_audit_log` tables do not exist in any live DB.
+- **No runtime verification:** no endpoint was called over HTTP. No browser/E2E tests run.
+- **No admin configured:** prod has no configured admin yet; `user.role` defaults to `'user'`. The first admin must be set by the owner.
+- **No distributed rate limiting:** in-memory only (per serverless instance), consistent with existing style.
+- **No contract tests / OpenAPI spec** for module endpoints.
+- **Email delivery** (Google Apps Script) never exercised; `APPS_SCRIPT_SECRET` unverified.
+- Frontend API client (`frontend/shared/data/apiClient.ts`) is additive and not imported by any page — zero visual change in default (`mock`) mode. Not wired to staging.
 
 ## Integration tests
 
-`tests/auth-api.integration.test.ts` targets the **live production** deployment; counts vary per run; assertions accept 403/429-class statuses, so green ≠ end-to-end verification. It creates real `test*@example.com` users in prod when not blocked — this session ran it twice; see Test Report and Owner Actions (purge test users).
+`tests/auth-api.integration.test.ts` and `tests/app-modules.integration.test.ts` target live deployments and **skip unless `AUTH_API_URL`/`APP_API_URL` is set**. They are not run against production by this branch.
 
-## Endpoint inventory (auth-api)
+## Endpoint inventory (auth-api, module-related)
 
-GET `/health` · POST `/api/v1/auth/register` · POST `/login` · POST `/logout` · GET `/session` · POST `/session/refresh` · POST `/email/verification/verify` · POST `/email/verification/otp` · POST `/email/verification/resend` · POST `/password/reset/request` · POST `/password/reset/confirm` · POST `/password/change` · GET `/profile` · PATCH `/profile` · GET `/debug/verify-token/:email` (**remove before launch**)
+**Auth (existing):** `/health`, `/api/v1/auth/*` (register/login/logout/session/refresh/verify/resend/reset/change/profile)
 
-**Backend status: auth IMPLEMENTED, VERIFICATION PENDING; all other modules NOT STARTED.**
+**Games/ratings:** `POST /api/v1/games` · `GET /api/v1/games/history` · `GET /api/v1/games/:gameId` · `GET /api/v1/games/stats` · `GET /api/v1/ratings/progress` · `GET /api/v1/ratings/distribution` · `GET /api/v1/ratings/milestones` · `GET /api/v1/leaderboard`
+
+**Notifications:** `GET /api/v1/notifications` · `POST /api/v1/notifications/:id/read` · `POST /api/v1/notifications/read-all` · `GET /api/v1/notifications/unread-count`
+
+**Streak:** `GET /api/v1/streak` · `POST /api/v1/streak/activity` (also existing `POST /api/v1/streak/claim`, `POST /api/v1/streak/freeze`)
+
+**Search:** `GET /api/v1/search`
+
+**Admin:** `GET /api/v1/admin/users` · `GET /api/v1/admin/stats` · `POST /api/v1/admin/users/:id/role`
+
+**Backend status:** auth IMPLEMENTED (prior work); module backends IMPLEMENTED in code, NOT deployed, NOT runtime-verified.

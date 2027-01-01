@@ -17,10 +17,10 @@
 | Email delivery | ❌ FAIL | never exercised; provider/secret unverified |
 | Rate limiting | ⚠️ PARTIAL | implemented in-memory; not distributed |
 | Security gates (S1/S2/S6) | ✅ FIXED | S1: debug route removed; S2: integration env-gated; S6: CSP + Permissions-Policy added (CSP untested in browser) |
-| Admin/RBAC | ❌ FAIL | not implemented |
-| Module backends (home/games/puzzles/etc.) | ❌ FAIL | none exist |
+| Admin/RBAC | ⚠️ IMPLEMENTED (code, not deployed) | `requireAdmin` (401/403 on `user.role`), `GET /admin/users`, `GET /admin/stats`, `POST /admin/users/:id/role`, audit-logged to `admin_audit_log`. Prod has no configured admin yet; owner must set the first admin role. |
+| Module backends (games/ratings, notifications, streak, search) | ⚠️ IMPLEMENTED (code, not deployed) | `POST /games` with Elo + `cmx_ratings`/`cmx_rating_history`; `GET /games/history`; `GET /ratings/progress|distribution|milestones`; public `GET /leaderboard`; notifications + unread-count; streak + activity; search over bundled chess-corner content. None deployed or runtime-verified. |
 | Observability | ❌ FAIL | console-only |
-| Documentation | ✅ PASS | this series + corrective pass updates |
+| Documentation | ✅ PASS | this series + module-backends pass updates (honest: implemented-not-deployed, not runtime-verified) |
 | Owner approval | ❌ PENDING | release authority is owner-only |
 
 ## What "ready" would require (in order)
@@ -32,7 +32,7 @@
 5. ~~Point integration tests at staging with strict assertions; purge prod `test*@example.com` rows.~~ **PARTIAL** — code env-gated; staging target pending owner env; purge still needed.
 6. Distributed (DB/Redis) rate limiting; ~~CSP + Permissions-Policy headers~~ **DONE** (CSP untested in browser).
 7. Decide `@vercel/node` upgrade (breaking) or risk acceptance for 5 high-severity advisories.
-8. Implement module backends incrementally (notifications → games → ratings → puzzles → search → streak → friends → achievements → tournaments/calendar/rankings → assistant); wire frontend behind `VITE_DATA_MODE=api`.
+8. Deploy `auth-api/` to Vercel; reconcile + apply migrations 001–003 on a Neon **branch** first; set the role for the first admin; wire staging behind `VITE_DATA_MODE=api`; re-run integration tests against staging with strict assertions. Module backend code is complete (notifications → games/ratings → streak → admin RBAC → search) but not deployed.
 9. Playwright E2E for register→verify→login→logout→reset; axe-core a11y.
 10. Owner review of all CHECKMAITREX_*.md; owner release approval.
 

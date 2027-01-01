@@ -41,6 +41,7 @@ Scratch verification proves the repo migrations are **syntactically valid, order
 
 - `001_initial_schema.sql`: `user`, `account`, `session`, `verification` (Better-Auth-style) + `cmx_accounts`, `cmx_sessions` (legacy) + indexes + `updated_at` triggers.
 - `002_app_modules.sql`: notifications, puzzle_regions/areas/themes/puzzles/user_puzzle_progress/user_puzzle_stats, games/user_game_stats, user_streaks, courses/lessons/user_lesson_progress/user_course_progress, streams/videos, tournaments/tournament_registrations, calendar_events, rankings, achievements/user_achievements, friendships, search_index (GIN tsvector), daily_puzzles, highlights, news.
+- `003_games_ratings.sql` (NEW, additive, NOT applied): `cmx_ratings` (per-user Elo, base 1500), `cmx_rating_history` (immutable rating-change log), `admin_audit_log` (privileged admin actions), indexes + `updated_at` trigger. Idempotent; no drops. Owner applies after Neon reconciliation.
 
 Both files: FK constraints, ON DELETE rules, unique constraints, partial indexes, GIN full-text index. No destructive statements; all `IF NOT EXISTS` (after fix).
 

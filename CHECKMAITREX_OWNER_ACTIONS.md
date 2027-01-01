@@ -1,7 +1,7 @@
 # CheckmaîtréX Owner Actions
 
 **Date:** 2027-01-01
-**Branch:** `feat/overnight-verification-fixes` (from `feat/overnight-master-implementation` tip `32334fd`)
+**Branch:** `feat/overnight-module-backends` (stacked on `feat/overnight-verification-fixes` @ `ca631db`)
 
 Everything below requires **your** credentials, approvals, or external actions. Nothing here was done autonomously; no production writes were made. Authorized accounts only: mycmx.id@gmail.com (Vercel, Cloudflare, Neon) and checkmaitrex.app@gmail.com (email/other).
 
@@ -13,11 +13,11 @@ Everything below requires **your** credentials, approvals, or external actions. 
 4. **Verify Vercel env for `checkmaitrex-auth-api`:** `DATABASE_URL` (assumed set since prod responds — confirm), `APPS_SCRIPT_SECRET` (unverified), `BOTID_BYPASS` (must be **unset** in prod), `NEXT_PUBLIC_APP_URL`.
 5. **Email delivery decision & verification.** Choose Google Apps Script (currently referenced in code, unverified) or Resend/other; configure secret; send ONE real verification email to an owner-controlled inbox; confirm SPF/DKIM/DMARC posture. Until then, password recovery cannot ship.
 6. ~~**Remove/guard `GET /debug/verify-token/:email`** — discloses live verification tokens.~~ **DONE** (this branch: route removed from `auth-api/index.ts`; integration tests no longer reference it)
-7. **Production migration apply** (001/002/003) — only after (1)–(5); apply on a Neon branch first.
+7. **Production migration apply** (001/002/**003**) — only after (1)–(6); apply on a Neon branch first. `003_games_ratings.sql` adds `cmx_ratings`, `cmx_rating_history`, `admin_audit_log`.
 
 ## P1 — before public launch
 
-8. **Module backends** (notifications → games → ratings → puzzles → search → streak → friends → achievements → tournaments/calendar/rankings → assistant). Each needs its provider decision (assistant = LLM provider + key + cost approval).
+8. **Deploy auth-api + wire module backends to staging.** Module backend code is complete (notifications → games/ratings → streak → admin RBAC → search) but NOT deployed. Owner must: deploy `auth-api/` to Vercel, reconcile + apply migrations 001–003 on a Neon branch, set the `role` for the first admin (`user.role` defaults to `'user'`; prod has no configured admin yet), point `VITE_DATA_MODE=api` at staging, wire staging, and re-run integration tests against staging with strict assertions.
 9. **Staging environment** (Neon branch + Vercel preview + staging vars); re-point integration tests to staging with strict assertions. **PARTIAL** — code now env-gated (suites skip if `AUTH_API_URL`/`APP_API_URL` unset); staging target still pending owner staging environment setup.
 10. **Rate limiting backend** (DB `rate_limit` table or Redis/Upstash) — distributed enforcement.
 11. **CSP + Permissions-Policy headers** in `vercel.json`; decide legacy `api/` fate (delete vs unify). **DONE** — headers added to root `vercel.json`; CSP untested in browser, may need tuning.

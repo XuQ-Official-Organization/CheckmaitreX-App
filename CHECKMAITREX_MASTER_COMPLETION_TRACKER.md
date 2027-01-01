@@ -1,7 +1,7 @@
 # CheckmaîtréX Master Completion Tracker
 
 **Last Updated:** 2027-01-01
-**Tracking Branch:** `feat/overnight-verification-fixes` (from `feat/overnight-master-implementation` tip `32334fd`)
+**Tracking Branch:** `feat/overnight-module-backends` (stacked on `feat/overnight-verification-fixes` @ `ca631db`, which is on `feat/overnight-master-implementation` tip `32334fd`)
 **Repository:** XuQ-Official-Organization/CheckmaitreX-App
 **Authority:** Project owner reviews and approves all releases. This file is the single authoritative status source.
 
@@ -15,6 +15,21 @@
   - S6: Added CSP + Permissions-Policy headers to root `vercel.json` (CSP untested in browser)
   - Docs: Updated `CHECKMAITREX_SECURITY_AUDIT.md`, `CHECKMAITREX_TEST_REPORT.md`, `CHECKMAITREX_RELEASE_READINESS.md`, `CHECKMAITREX_OWNER_ACTIONS.md`, this file
 - **Verification:** `npm ci` → `npx tsc -b` (0 errors) → `npm run build` (exit 0) → `bun test tests/` (52 pass / 2 skip / 0 fail)
+
+### Module backends pass (feat/overnight-module-backends) — THIS BRANCH
+- **Branch:** `feat/overnight-module-backends` (pushed to origin, stacked on `feat/overnight-verification-fixes`)
+- **Base:** `feat/overnight-verification-fixes` @ `ca631db`
+- **main untouched:** no commits to, no merge/PR of, `main`.
+- **Changes:** code only — no deploys, no migrations applied, no Neon writes (prod/scratch/local), no emails, no provider changes.
+  - Games + ratings: `POST /api/v1/games` (Elo vs `cmx_ratings` base 1500 + `cmx_rating_history`), `GET /api/v1/games/history`, `GET /api/v1/ratings/progress|distribution|milestones`, public `GET /api/v1/leaderboard` (usernames only). Pure logic in `auth-api/lib/ratings.ts`.
+  - Notifications: `GET /api/v1/notifications` (`unread`/`limit`), `POST /api/v1/notifications/:id/read`, `POST /api/v1/notifications/read-all`, `GET /api/v1/notifications/unread-count`; `createNotification` helper exposed.
+  - Streak: `GET /api/v1/streak`, `POST /api/v1/streak/activity` (UTC-date increment/reset/best-streak). Pure logic in `auth-api/lib/streak.ts`.
+  - Admin RBAC: `requireAdmin` (401/403 on `user.role`), `GET /api/v1/admin/users`, `GET /api/v1/admin/stats`, `POST /api/v1/admin/users/:id/role`; every admin action audit-logged to `admin_audit_log`.
+  - Search: `GET /api/v1/search?q=&limit=` over bundled chess-corner content JSON (+ user-scoped games read); no DB writes.
+  - Migration `migrations/003_games_ratings.sql` (additive: `cmx_ratings`, `cmx_rating_history`, `admin_audit_log`) — NOT applied.
+  - Frontend: additive `frontend/shared/data/apiClient.ts` behind `VITE_DATA_MODE=api`, not imported by any page (zero visual change in default mock mode).
+  - Tests: `tests/ratings.test.ts`, `tests/streak-logic.test.ts`.
+- **Verification (this branch, local only):** `npx tsc -b` (0 errors) → `npm run build` (exit 0) → `bun test tests/` (**73 pass / 2 skip / 0 fail**; integration suites skipped). NOT deployed, NOT runtime-verified, no browser/E2E.
 
 ---
 
@@ -61,7 +76,7 @@
 |------|--------|----------------|------------------------------|--------------------------|---------|
 | 001_initial_schema.sql (user/account/session/verification/cmx_accounts/cmx_sessions) | Yes | **Yes (idempotent after fix)** | **NO — prod has different schema** | **YES (this session, `cmx_migration_test`)** | VERIFICATION PENDING / DRIFT |
 | 002_app_modules.sql (34 module tables: notifications, games, puzzles, courses, lessons, streams, videos, tournaments, calendar, rankings, achievements, friendships, search_index, highlights, news, daily_puzzles) | Yes | **Yes (idempotent after fix)** | NO | **YES (this session)** | VERIFICATION PENDING |
-| Schema reconciliation migration (003) | NO | NOT STARTED | — | — | NOT STARTED |
+| Schema reconciliation migration (003) | **NO — 003_games_ratings.sql authored (additive: `cmx_ratings`, `cmx_rating_history`, `admin_audit_log`)** | NOT STARTED | — | — | NOT STARTED / NOT APPLIED |
 | Scratch db `cmx_migration_test` (created this session in Neon project `cmx-auth`) | — | — | — | 34 tables created | OWNER MAY DELETE |
 | Prod row counts (read-only) | — | — | user=32, session=44, verification=15, cmx_accounts=32, cmx_otp_codes=2, rate_limit=12 | — | VERIFIED (counts) |
 
@@ -95,17 +110,17 @@ Frontend preservation: **no pages removed, no redesign performed.** Only auth wi
 
 | Module | Backend | Database | Overall | Notes |
 |--------|---------|----------|---------|-------|
-| Notifications | NOT STARTED | migration 002 prepared | NOT STARTED | handoff notes exist |
-| Profile / journey / highlights / rating analytics | NOT STARTED | 002 prepared | NOT STARTED | |
-| Search | NOT STARTED | 002 (search_index, GIN) prepared | NOT STARTED | |
-| Streak | NOT STARTED | 002 (user_streaks) prepared | NOT STARTED | client logic tested only |
+| Notifications | IMPLEMENTED (code) | migration 002 prepared | IMPLEMENTED (code, not deployed) | `GET /notifications`, `POST /notifications/:id/read`, `POST /notifications/read-all`, `GET /notifications/unread-count`; `createNotification` helper exposed |
+| Profile / journey / highlights / rating analytics | IMPLEMENTED (ratings code) | 002 + 003 prepared | IMPLEMENTED (code, not deployed) | `GET /ratings/progress|distribution|milestones`, `cmx_ratings` + `cmx_rating_history` |
+| Search | IMPLEMENTED (code) | 002 (search_index) prepared; uses bundled content | IMPLEMENTED (code, not deployed) | `GET /search?q=&limit=` over bundled chess-corner JSON; no DB writes |
+| Streak | IMPLEMENTED (code) | 002 (user_streaks) prepared | IMPLEMENTED (code, not deployed) | `GET /streak`, `POST /streak/activity`; client logic tested (unit tests) |
 | Assistant | NOT STARTED | — | NOT STARTED | AI provider needed — owner action |
 | Tournaments / calendar / live rankings | NOT STARTED | 002 prepared | NOT STARTED | |
 | Friends / social | NOT STARTED | 002 (friendships) prepared | NOT STARTED | |
 | Achievements | NOT STARTED | 002 (achievements, user_achievements) prepared | NOT STARTED | |
-| Game records (save/PGN/stats) | NOT STARTED | 002 (games, user_game_stats) prepared | NOT STARTED | |
-| Admin RBAC | NOT STARTED | role column exists in prod only | NOT STARTED | no insecure admin exposure otherwise |
-| Audit logging | NOT STARTED (repo code) | prod has cmx_auth_events (drift) | PARTIAL (prod only) | |
+| Game records (save/PGN/stats) | IMPLEMENTED (code) | 002 (games, user_game_stats) prepared | IMPLEMENTED (code, not deployed) | `POST /games` with Elo; `GET /games/history|stats` |
+| Admin RBAC | IMPLEMENTED (code) | 003 (`admin_audit_log`) prepared | IMPLEMENTED (code, not deployed) | `requireAdmin` (401/403); `GET /admin/users`, `GET /admin/stats`, `POST /admin/users/:id/role`; audit-logged. Prod has no configured admin yet. |
+| Audit logging | IMPLEMENTED (code) | 003 (`admin_audit_log`) prepared | IMPLEMENTED (code, not deployed) | `admin_audit_log` table; no retention/alerting yet |
 | Rate limiting | IMPLEMENTED (in-memory, per-instance) | prod has rate_limit table (unused by repo) | IN PROGRESS | not distributed across serverless instances |
 
 ---
@@ -150,7 +165,7 @@ Frontend preservation: **no pages removed, no redesign performed.** Only auth wi
 
 | Category | Result (this session) |
 |----------|----------------------|
-| Unit tests (bun test) | **52 pass / 0 fail**, 242 expects, 11 files (integration suites skipped) |
+| Unit tests (bun test) | **73 pass / 0 fail**, 310 expects, 13 files (integration suites skipped; +21 new rating/streak unit tests) |
 | Integration tests (env-gated) | **SKIPPED** — suites skip if `AUTH_API_URL`/`APP_API_URL` unset; no default prod calls |
 | E2E | 0 — NOT STARTED |
 | Accessibility | 0 automated — NOT STARTED |
