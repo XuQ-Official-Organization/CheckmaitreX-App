@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -96,6 +96,8 @@ function LearnPage() {
   const [saved, setSaved] = useState<number[]>([2])
   const [searchQuery, setSearchQuery] = useState('')
   const [activeTab, setActiveTab] = useState<'overview' | 'courses' | 'tools'>('overview')
+  const [apiCourses, setApiCourses] = useState<any[]>([])
+  const [coursesLoaded, setCoursesLoaded] = useState(false)
 
   const [notes, setNotes] = useState('')
   const [quizAnswer, setQuizAnswer] = useState('')
@@ -104,8 +106,30 @@ function LearnPage() {
   const [submitted, setSubmitted] = useState(false)
   const [dictionarySearch, setDictionarySearch] = useState('')
 
+  useEffect(() => {
+    if (import.meta.env.VITE_DATA_MODE === 'api' && !coursesLoaded) {
+      fetch('https://checkmaitrex-auth-api.vercel.app/api/v1/learn/courses', {
+        credentials: 'include',
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.success && data.data?.courses) {
+            setApiCourses(data.data.courses)
+          }
+          setCoursesLoaded(true)
+        })
+        .catch(() => {
+          setCoursesLoaded(true)
+        })
+    } else if (!coursesLoaded) {
+      setCoursesLoaded(true)
+    }
+  }, [coursesLoaded])
+
+  const displayCourses = import.meta.env.VITE_DATA_MODE === 'api' && coursesLoaded ? apiCourses : courses
+
   const filteredCourses = useMemo(() => {
-    return courses.filter(course => {
+    return displayCourses.filter(course => {
       const categoryMatch =
         activeCategory === 'All' || course.category === activeCategory
       const levelMatch =
@@ -117,7 +141,7 @@ function LearnPage() {
         course.category.toLowerCase().includes(searchQuery.toLowerCase())
       return categoryMatch && levelMatch && searchMatch
     })
-  }, [activeCategory, activeLevel, searchQuery])
+  }, [activeCategory, activeLevel, searchQuery, displayCourses])
 
   const filteredDictionary = dictionary
     .filter(item =>
@@ -141,11 +165,11 @@ function LearnPage() {
     )
   }
 
-  const totalLessons = courses.reduce((sum, course) => sum + course.lessons, 0)
-  const completedLessons = courses.reduce((sum, course) => sum + course.completed, 0)
+  const totalLessons = displayCourses.reduce((sum, course) => sum + (course.lessons ?? 0), 0)
+  const completedLessons = displayCourses.reduce((sum, course) => sum + (course.completed ?? 0), 0)
   const progress = Math.round((completedLessons / totalLessons) * 100)
-  const inProgressCourses = courses.filter(course => course.completed > 0)
-  const nextCourse = inProgressCourses[0] ?? courses[0]
+  const inProgressCourses = displayCourses.filter(course => (course.completed ?? 0) > 0)
+  const nextCourse = inProgressCourses[0] ?? displayCourses[0]
 
   return (
     <main className="learn-page">

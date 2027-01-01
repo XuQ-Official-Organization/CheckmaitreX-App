@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import {
   Bell,
   Bookmark,
@@ -57,9 +57,39 @@ function WatchPage() {
   const [showWatchLater, setShowWatchLater] = useState(false)
   const [selectedVideo, setSelectedVideo] = useState<WatchItem | null>(null)
   const [activeTab, setActiveTab] = useState<'discover' | 'live' | 'saved'>('discover')
+  const [apiVideos, setApiVideos] = useState<any[]>([])
+  const [apiStreams, setApiStreams] = useState<any[]>([])
+  const [watchLoaded, setWatchLoaded] = useState(false)
+
+  useEffect(() => {
+    if (import.meta.env.VITE_DATA_MODE === 'api' && !watchLoaded) {
+      Promise.all([
+        fetch('https://checkmaitrex-auth-api.vercel.app/api/v1/watch/videos?limit=50', { credentials: 'include' }),
+        fetch('https://checkmaitrex-auth-api.vercel.app/api/v1/watch/streams?live=true', { credentials: 'include' }),
+      ])
+        .then(([videosRes, streamsRes]) => Promise.all([videosRes.json(), streamsRes.json()]))
+        .then(([videosData, streamsData]) => {
+          if (videosData.success && videosData.data?.videos) {
+            setApiVideos(videosData.data.videos)
+          }
+          if (streamsData.success && streamsData.data?.streams) {
+            setApiStreams(streamsData.data.streams)
+          }
+          setWatchLoaded(true)
+        })
+        .catch(() => {
+          setWatchLoaded(true)
+        })
+    } else if (!watchLoaded) {
+      setWatchLoaded(true)
+    }
+  }, [watchLoaded])
+
+  const displayVideos = import.meta.env.VITE_DATA_MODE === 'api' && watchLoaded ? apiVideos : videos
+  const displayStreams = import.meta.env.VITE_DATA_MODE === 'api' && watchLoaded ? apiStreams : liveEvents
 
   const filteredVideos = useMemo(() => {
-    return videos.filter(video => {
+    return displayVideos.filter(video => {
       const matchesCategory = activeCategory === 'All' || video.category === activeCategory
       const matchesSearch =
         video.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -67,9 +97,9 @@ function WatchPage() {
       const matchesSaved = !showWatchLater || savedVideos.includes(video.id)
       return matchesCategory && matchesSearch && matchesSaved
     })
-  }, [activeCategory, searchQuery, showWatchLater, savedVideos])
+  }, [activeCategory, searchQuery, showWatchLater, savedVideos, displayVideos])
 
-  const featuredVideo = videos.find(video => video.featured)
+  const featuredVideo = displayVideos.find(video => video.featured)
 
   const toggleSaved = (id: number) => {
     const next = savedVideos.includes(id)
@@ -252,10 +282,10 @@ function WatchPage() {
                 <span className="cx-watch-overline">LIVE NOW</span>
                 <h2>Streams happening right now</h2>
               </div>
-              <span className="cx-watch-live-pill"><Radio size={12} /> {liveEvents.length} live</span>
+              <span className="cx-watch-live-pill"><Radio size={12} /> {displayStreams.length} live</span>
             </div>
             <div className="cx-watch-live-grid">
-              {liveEvents.map(event => (
+              {displayStreams.map(event => (
                 <article className="cx-watch-live-card" key={event.id}>
                   <div className="cx-watch-live-thumb">
                     <span className="cx-watch-live-badge">LIVE</span>
