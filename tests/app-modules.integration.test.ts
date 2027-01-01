@@ -12,12 +12,29 @@
  * - BOTID_BYPASS may be enabled/disabled depending on deployment
  * 
  * For reliable testing, run against a local dev server with BOTID_BYPASS=true
+ * 
+ * IMPORTANT: Set AUTH_API_URL and/or APP_API_URL environment variables to run these tests.
+ * Without them, the suite will be skipped to prevent accidental production calls.
  */
 
 import { describe, it, expect, beforeAll } from 'bun:test'
 
-const AUTH_API_BASE = process.env.AUTH_API_URL || 'https://checkmaitrex-auth-api.vercel.app/api/v1/auth'
-const APP_API_BASE = process.env.APP_API_URL || 'https://checkmaitrex-auth-api.vercel.app/api/v1'
+// Only run integration tests if at least one API URL is explicitly set
+const AUTH_API_URL = process.env.AUTH_API_URL
+const APP_API_URL = process.env.APP_API_URL
+const AUTH_API_BASE = AUTH_API_URL || 'https://checkmaitrex-auth-api.vercel.app/api/v1/auth'
+const APP_API_BASE = APP_API_URL || 'https://checkmaitrex-auth-api.vercel.app/api/v1'
+
+if (!AUTH_API_URL && !APP_API_URL) {
+  console.warn('[Integration Test] AUTH_API_URL and APP_API_URL not set — skipping app-modules integration suite to avoid production calls')
+  describe.skip('App Modules Integration Tests (skipped - set AUTH_API_URL/APP_API_URL to run)', () => {
+    it('should be skipped', () => {
+      expect(true).toBe(true)
+    })
+  })
+} else {
+  if (AUTH_API_URL) console.log('[Integration Test] Running app-modules integration tests against auth API:', AUTH_API_URL)
+  if (APP_API_URL) console.log('[Integration Test] Running app-modules integration tests against app API:', APP_API_URL)
 
 // Test utilities
 interface TestUser {
@@ -83,19 +100,11 @@ describe('App Modules Integration Tests', () => {
 
   beforeAll(async () => {
     testUser = generateTestUser()
-    // Register and verify user to get session
+    // Register user (verification step skipped - /debug/verify-token removed for security)
+    // Note: For full integration testing, use a pre-verified test account or manually verify
     await postJson('/register', testUser)
     
-    // Get verification token
-    const { data: debugData } = await getJson(`/debug/verify-token/${testUser.email}`)
-    if (debugData.token) {
-      await postJson('/email/verification/otp', {
-        email: testUser.email,
-        code: debugData.token
-      })
-    }
-    
-    // Login to get session
+    // Login to get session (will fail if user not verified - expected in CI)
     const { res } = await postJson('/login', {
       identifier: testUser.email,
       password: testUser.password
@@ -469,3 +478,4 @@ describe('App Modules Integration Tests', () => {
     })
   })
 })
+}

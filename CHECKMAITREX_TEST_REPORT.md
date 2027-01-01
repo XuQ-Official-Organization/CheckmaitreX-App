@@ -63,3 +63,39 @@ Run-to-run variance comes from `tests/auth-api.integration.test.ts`, which calls
 Wire integration tests to staging with strict assertions; Playwright for auth E2E; axe-core; contract tests for module APIs as they land; CI workflow (install → build → test → audit).
 
 **Test status: 108/108 passing (0 fail) — but only 85 are meaningful (the other 23 pass on 404). NOT production-grade: no E2E, no a11y, weak integration assertions, prod-writing test suite.**
+
+---
+
+## Corrective pass (feat/overnight-verification-fixes)
+
+**Date:** 2027-01-01  
+**Branch:** `feat/overnight-verification-fixes`  
+**Base:** `feat/overnight-master-implementation` @ `32334fd`
+
+### Changes in this pass
+- Removed `GET /debug/verify-token/:email` from `auth-api/index.ts` (S1 fix)
+- Made integration suites env-gated: skip cleanly if `AUTH_API_URL`/`APP_API_URL` unset (S2 fix)
+- Added CSP + Permissions-Policy headers to root `vercel.json` (S6 fix)
+- Updated documentation to reflect evidence
+
+### Test runs (no env vars set — production calls prevented)
+
+| Command | Result |
+|---------|--------|
+| `npm ci` | **PASS** — 218 packages added, 10 vulnerabilities (1 low, 4 moderate, 5 high) |
+| `npx tsc -b` | **PASS** — 0 errors |
+| `npm run build` | **PASS** — exit 0 (19.50s) |
+| `bun test tests/` | **52 pass / 2 skip / 0 fail** — 242 expects, 11 files |
+
+### Integration suite behavior (no env vars)
+- `tests/auth-api.integration.test.ts`: **SKIPPED** (1 test placeholder) — "AUTH_API_URL not set — skipping auth-api integration suite to avoid production calls"
+- `tests/app-modules.integration.test.ts`: **SKIPPED** (1 test placeholder) — "AUTH_API_URL and APP_API_URL not set — skipping app-modules integration suite to avoid production calls"
+- Unit suites (9 files): **52 tests pass** (chess-engine, design-system, glass-engine, openings, puzzles, repository, routing, streak, wasm-adapter)
+
+### Accounting note on prior 108/108 figure
+The earlier "108/108" figure included:
+- 23 tests in `app-modules.integration.test.ts` that **accept HTTP 404 as pass** (probing non-existent module endpoints)
+- Live production calls in both integration suites (no env gating)
+- 33+ tests in `auth-api.integration.test.ts` hitting `https://checkmaitrex-auth-api.vercel.app`
+
+**This corrective pass does NOT re-run the live-prod suites.** The 52/2/0 result above is with integration suites properly skipped. The 23 404-accepting probes and live-prod calls are documented but not re-executed.

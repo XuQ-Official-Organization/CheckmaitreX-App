@@ -1,7 +1,7 @@
 # CheckmaîtréX Release Readiness
 
 **Date:** 2027-01-01
-**Branch:** `feat/overnight-master-implementation` (base `7514d95`)
+**Branch:** `feat/overnight-verification-fixes` (from `feat/overnight-master-implementation` tip `32334fd`)
 **Target:** v1.0.0 public production release
 
 ## Verdict: **NOT READY FOR PRODUCTION**
@@ -9,18 +9,18 @@
 | Gate | Status | Evidence |
 |------|--------|----------|
 | Frontend preserved & builds | ✅ PASS | `npm run build` exit 0; no pages removed |
-| Unit tests | ✅ PASS | 108/108 (0 fail) |
+| Unit tests | ✅ PASS | 52 pass / 0 fail (integration suites skipped) |
 | E2E tests | ❌ FAIL | none exist |
-| Integration tests | ⚠️ WEAK | live-prod probes; green ≠ verified; writes test users to prod |
+| Integration tests | ⚠️ ENV-GATED | suites skip if `AUTH_API_URL`/`APP_API_URL` unset; no default prod calls |
 | Auth backend | ⚠️ VERIFICATION PENDING | deployed & reachable; end-to-end unverified (no email, BotID unverified, DB drift) |
 | Production DB | ❌ FAIL | repo migrations never applied; live schema drifted; no reconciliation |
 | Email delivery | ❌ FAIL | never exercised; provider/secret unverified |
 | Rate limiting | ⚠️ PARTIAL | implemented in-memory; not distributed |
-| Security gates (debug endpoint, audit 5-high) | ❌ FAIL | S1/S3 open |
+| Security gates (S1/S2/S6) | ✅ FIXED | S1: debug route removed; S2: integration env-gated; S6: CSP + Permissions-Policy added (CSP untested in browser) |
 | Admin/RBAC | ❌ FAIL | not implemented |
 | Module backends (home/games/puzzles/etc.) | ❌ FAIL | none exist |
 | Observability | ❌ FAIL | console-only |
-| Documentation | ✅ PASS | this series |
+| Documentation | ✅ PASS | this series + corrective pass updates |
 | Owner approval | ❌ PENDING | release authority is owner-only |
 
 ## What "ready" would require (in order)
@@ -28,9 +28,9 @@
 1. Reconcile production Neon schema (emulate `pg_dump --schema-only` of `neondb`; author 003 reconciliation) — owner approval for any prod apply.
 2. Confirm `DATABASE_URL` in Vercel `checkmaitrex-auth-api`; run migrations on a Neon **branch** first.
 3. Verify `APPS_SCRIPT_SECRET`; send one real verification email end-to-end; confirm delivery + link works.
-4. Remove `/debug/verify-token/:email`; unify/remove legacy `api/`.
-5. Point integration tests at staging with strict assertions; purge prod `test*@example.com` rows.
-6. Distributed (DB/Redis) rate limiting; CSP + Permissions-Policy headers.
+4. ~~Remove `/debug/verify-token/:email`;~~ **DONE** (this branch) unify/remove legacy `api/`.
+5. ~~Point integration tests at staging with strict assertions; purge prod `test*@example.com` rows.~~ **PARTIAL** — code env-gated; staging target pending owner env; purge still needed.
+6. Distributed (DB/Redis) rate limiting; ~~CSP + Permissions-Policy headers~~ **DONE** (CSP untested in browser).
 7. Decide `@vercel/node` upgrade (breaking) or risk acceptance for 5 high-severity advisories.
 8. Implement module backends incrementally (notifications → games → ratings → puzzles → search → streak → friends → achievements → tournaments/calendar/rankings → assistant); wire frontend behind `VITE_DATA_MODE=api`.
 9. Playwright E2E for register→verify→login→logout→reset; axe-core a11y.

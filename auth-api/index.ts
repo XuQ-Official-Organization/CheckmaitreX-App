@@ -472,20 +472,6 @@ app.use('*', async (c, next) => {
 // Health check
 app.get('/health', (c) => c.json({ status: 'ok', timestamp: new Date().toISOString() }))
 
-// Debug: Get verification token for testing
-app.get('/debug/verify-token/:email', async (c) => {
-  try {
-    const email = c.req.param('email').toLowerCase()
-    const result = await pool.query(
-      `SELECT value, "expiresAt" FROM verification WHERE identifier = $1 AND "expiresAt" > NOW() ORDER BY "createdAt" DESC LIMIT 1`,
-      [email]
-    )
-    return c.json({ token: result.rows[0]?.value, expiresAt: result.rows[0]?.expiresAt })
-  } catch (error) {
-    return c.json({ error: (error as any)?.message || String(error) }, 500)
-  }
-})
-
 // ============================================
 // AUTHENTICATION ENDPOINTS
 // ============================================

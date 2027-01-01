@@ -1,9 +1,20 @@
 # CheckmaîtréX Master Completion Tracker
 
 **Last Updated:** 2027-01-01
-**Tracking Branch:** `feat/overnight-master-implementation` (base `7514d95`)
+**Tracking Branch:** `feat/overnight-verification-fixes` (from `feat/overnight-master-implementation` tip `32334fd`)
 **Repository:** XuQ-Official-Organization/CheckmaitreX-App
 **Authority:** Project owner reviews and approves all releases. This file is the single authoritative status source.
+
+### Corrective pass (feat/overnight-verification-fixes)
+- **Branch:** `feat/overnight-verification-fixes` (pushed to origin)
+- **Base:** `feat/overnight-master-implementation` @ `32334fd`
+- **Commits:** (pending — see git log)
+- **Changes:**
+  - S1: Removed `GET /debug/verify-token/:email` from `auth-api/index.ts`
+  - S2: Made integration suites env-gated (skip if `AUTH_API_URL`/`APP_API_URL` unset)
+  - S6: Added CSP + Permissions-Policy headers to root `vercel.json` (CSP untested in browser)
+  - Docs: Updated `CHECKMAITREX_SECURITY_AUDIT.md`, `CHECKMAITREX_TEST_REPORT.md`, `CHECKMAITREX_RELEASE_READINESS.md`, `CHECKMAITREX_OWNER_ACTIONS.md`, this file
+- **Verification:** `npm ci` → `npx tsc -b` (0 errors) → `npm run build` (exit 0) → `bun test tests/` (52 pass / 2 skip / 0 fail)
 
 ---
 
@@ -129,7 +140,7 @@ Frontend preservation: **no pages removed, no redesign performed.** Only auth wi
 | SQLi (parameterized queries) | IMPLEMENTED |
 | Email enumeration protection | IMPLEMENTED (generic responses) |
 | npm audit | **10 vulns (5 high)** — OPEN, not fixed |
-| CSP / Permissions-Policy headers | NOT IMPLEMENTED |
+| CSP / Permissions-Policy headers | **IMPLEMENTED** (root `vercel.json`; CSP untested in browser) |
 | Distributed rate limiting | NOT IMPLEMENTED |
 | Audit log retention/alerting | NOT IMPLEMENTED |
 
@@ -139,12 +150,14 @@ Frontend preservation: **no pages removed, no redesign performed.** Only auth wi
 
 | Category | Result (this session) |
 |----------|----------------------|
-| Unit tests (bun test) | **108 pass / 0 fail**, 289 expects, 11 files (earlier run: 85 pass / 10 files; **23 of the 108 pass on HTTP 404** — `app-modules.integration.test.ts` probes non-existent endpoint) |
-| Integration tests (live prod) | pass but weak assertions (accept 403/429); **create prod test users** |
+| Unit tests (bun test) | **52 pass / 0 fail**, 242 expects, 11 files (integration suites skipped) |
+| Integration tests (env-gated) | **SKIPPED** — suites skip if `AUTH_API_URL`/`APP_API_URL` unset; no default prod calls |
 | E2E | 0 — NOT STARTED |
 | Accessibility | 0 automated — NOT STARTED |
 | Migration verification | 001+002 apply cleanly, 34 tables, idempotent |
 | Build | `npm run build` PASS |
+
+> **Note on prior 108/108 figure:** The earlier run included 23 404-accepting probes in `app-modules.integration.test.ts` and live-prod calls in both integration suites. This corrective pass does NOT re-run live-prod suites; the 52/2/0 result is with integration suites properly skipped.
 
 ---
 

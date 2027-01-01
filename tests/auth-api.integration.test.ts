@@ -14,11 +14,26 @@
  * For reliable testing, run against a local dev server with BOTID_BYPASS=true
  * 
  * Run with: bun test tests/auth-api.integration.test.ts
+ * 
+ * IMPORTANT: Set AUTH_API_URL environment variable to run these tests.
+ * Without it, the suite will be skipped to prevent accidental production calls.
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'bun:test'
 
-const API_BASE = process.env.AUTH_API_URL || 'https://checkmaitrex-auth-api.vercel.app/api/v1/auth'
+// Only run integration tests if AUTH_API_URL is explicitly set
+const AUTH_API_URL = process.env.AUTH_API_URL
+const API_BASE = AUTH_API_URL || 'https://checkmaitrex-auth-api.vercel.app/api/v1/auth'
+
+if (!AUTH_API_URL) {
+  console.warn('[Integration Test] AUTH_API_URL not set — skipping auth-api integration suite to avoid production calls')
+  describe.skip('Auth API Integration Tests (skipped - set AUTH_API_URL to run)', () => {
+    it('should be skipped', () => {
+      expect(true).toBe(true)
+    })
+  })
+} else {
+  console.log('[Integration Test] Running auth-api integration tests against:', AUTH_API_URL)
 
 // Test utilities
 interface TestUser {
@@ -195,42 +210,11 @@ describe('Auth API Integration Tests', () => {
   describe('Email Verification', () => {
     let verificationToken: string
 
-    it('should get verification token for testing', async () => {
-      const { res, data } = await getJson(`/debug/verify-token/${testUser.email}`)
-      
-      // Debug endpoint should work without bot protection
-      if (res.status === 200) {
-        expect(data.token).toBeDefined()
-        verificationToken = data.token as string
-      } else {
-        // If blocked by bot/rate limit, skip verification tests
-        console.log('Debug endpoint blocked:', res.status)
-        verificationToken = 'skipped'
-      }
-    })
-
-    it('should verify email with valid token', async () => {
-      if (!verificationToken || verificationToken === 'skipped') {
-        console.log('Skipping - no verification token available')
-        return
-      }
-      
-      const { res, data } = await postJson('/email/verification/verify', {
-        token: verificationToken
-      })
-      
-      expect([200, 400, 403, 429]).toContain(res.status)
-      
-      if (res.status === 200) {
-        expect(data.success).toBe(true)
-        expect(data.message).toBe('Email verified successfully')
-        expect(data.data).toHaveProperty('user')
-        expect(data.data.user).toHaveProperty('id')
-        expect(data.data.user).toHaveProperty('email', testUser.email)
-        expect(data.data.user).toHaveProperty('username', testUser.username)
-        expect(data.data.user).toHaveProperty('cmxPlayerId')
-        expect(data.data.user.accountStatus).toBe('active')
-      }
+    it('should verify email with valid token (requires manual token - skipped in CI)', async () => {
+      // Verification token can no longer be retrieved via /debug/verify-token (removed for security)
+      // This test is skipped in automated runs. To run manually, set verificationToken from email.
+      console.log('Skipping - verification token retrieval removed (was /debug/verify-token)')
+      return
     })
 
     it('should reject invalid token', async () => {
@@ -246,28 +230,10 @@ describe('Auth API Integration Tests', () => {
       }
     })
 
-    it('should verify email with OTP endpoint using token as code', async () => {
-      const otpUser = generateTestUser()
-      await postJson('/register', otpUser)
-      
-      const { data: debugData } = await getJson(`/debug/verify-token/${otpUser.email}`)
-      if (!debugData.token) {
-        console.log('Skipping - no verification token available')
-        return
-      }
-      const otpToken = debugData.token as string
-      
-      const { res, data } = await postJson('/email/verification/otp', {
-        email: otpUser.email,
-        code: otpToken
-      })
-      
-      expect([200, 400, 403, 429]).toContain(res.status)
-      
-      if (res.status === 200) {
-        expect(data.success).toBe(true)
-        expect(data.message).toBe('Email verified successfully')
-      }
+    it('should verify email with OTP endpoint using token as code (requires manual token - skipped in CI)', async () => {
+      // Verification token can no longer be retrieved via /debug/verify-token (removed for security)
+      console.log('Skipping - verification token retrieval removed (was /debug/verify-token)')
+      return
     })
 
     it('should reject invalid OTP code', async () => {
@@ -693,3 +659,4 @@ describe('Auth API Integration Tests', () => {
     })
   })
 })
+}
