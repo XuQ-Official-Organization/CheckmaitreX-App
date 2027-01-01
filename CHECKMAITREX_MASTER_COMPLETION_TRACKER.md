@@ -139,7 +139,7 @@ Frontend preservation: **no pages removed, no redesign performed.** Only auth wi
 
 | Category | Result (this session) |
 |----------|----------------------|
-| Unit tests (bun test) | **108 pass / 0 fail**, 290 expects, 11 files (earlier run: 85 pass / 10 files — live-network variance) |
+| Unit tests (bun test) | **108 pass / 0 fail**, 289 expects, 11 files (earlier run: 85 pass / 10 files; **23 of the 108 pass on HTTP 404** — `app-modules.integration.test.ts` probes non-existent endpoint) |
 | Integration tests (live prod) | pass but weak assertions (accept 403/429); **create prod test users** |
 | E2E | 0 — NOT STARTED |
 | Accessibility | 0 automated — NOT STARTED |

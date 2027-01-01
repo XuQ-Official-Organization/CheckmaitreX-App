@@ -9,9 +9,11 @@
 | Run | Command | Result |
 |-----|---------|--------|
 | 1 (earlier in session) | `npm test` | **85 pass / 0 fail**, 276 expects, **10 files** |
-| 2 (final) | `npm test` | **108 pass / 0 fail**, 290 expects, **11 files** |
+| 2 (final, after all edits) | `npm test` | **108 pass / 0 fail**, 289 expects, **11 files** |
 
 Run-to-run variance comes from `tests/auth-api.integration.test.ts`, which calls the **live production** API; its pass/skip behavior depends on network responses and on whether BotID/rate limits blocked the request. Zero failures observed in either run. **The earlier "52 tests" figure in prior docs was stale.**
+
+> **Important accounting honesty:** 23 of the 108 passes (`tests/app-modules.integration.test.ts`, 23 tests) probe module endpoints (puzzles/games/streak/search/learn/watch/tournaments/rankings/friends/calendar/highlights…) that **do not exist yet** and explicitly accept HTTP 404 as a "pass". They verify nothing about functionality; they are smoke placeholders. Real, meaningful passes: **85** (unit suites + auth-api live smoke probes). |
 
 | Suite | Type | Tests | Notes |
 |-------|------|-------|-------|
@@ -25,6 +27,7 @@ Run-to-run variance comes from `tests/auth-api.integration.test.ts`, which calls
 | streak | unit | 3 | streak logic |
 | wasm-adapter | unit | 2 | WASM adapter + cross-check vs chess.js |
 | auth-api.integration | integration (**live prod**) | 33+ | register/login/session/reset/profile probes against `checkmaitrex-auth-api.vercel.app` |
+| app-modules.integration | integration (**live prod**, **404-accepting**) | 23 | probes for non-existent module endpoints; each accepts 200/403/404/429-class statuses — **not functional verification** |
 | (11th file in run 2) | integration | — | same file executed more networked tests (e.g. verification paths not skipped) |
 
 ## Verified infrastructure checks
@@ -59,4 +62,4 @@ Run-to-run variance comes from `tests/auth-api.integration.test.ts`, which calls
 
 Wire integration tests to staging with strict assertions; Playwright for auth E2E; axe-core; contract tests for module APIs as they land; CI workflow (install → build → test → audit).
 
-**Test status: 108/108 passing (0 fail). NOT production-grade: no E2E, no a11y, weak integration assertions, prod-writing test suite.**
+**Test status: 108/108 passing (0 fail) — but only 85 are meaningful (the other 23 pass on 404). NOT production-grade: no E2E, no a11y, weak integration assertions, prod-writing test suite.**

@@ -37,7 +37,7 @@ This audit records the **actual** starting state. It is not a reason to stop imp
 | Evidence | Result |
 |----------|--------|
 | `npm run build` (validate + chess-corner tests + `tsc -b` + `vite build`) | **PASS** (exit 0, ~11s) |
-| `npm test` (`bun test tests/`) | **108 pass / 0 fail**, 290 expect() calls, 11 files (earlier run same session: 85 pass / 10 files — integration suite is network-dependent, see Test Report) |
+| `npm test` (`bun test tests/`) | **108 pass / 0 fail**, 289 expect() calls, 11 files (earlier run: 85 pass / 10 files — integration suite is network-dependent, see Test Report; **23 of the 108 pass on HTTP 404** — `app-modules.integration.test.ts` probes endpoints that don't exist) |
 | `npx tsc --noEmit` in `auth-api/` | **PASS** |
 | `bun test` unit-only files | Deterministic, all pass |
 | `tests/auth-api.integration.test.ts` | Calls **live production** `https://checkmaitrex-auth-api.vercel.app` — results vary run-to-run; "pass" accepts 200/401/403/404/409/429-class statuses, so pass ≠ verified functionality |
@@ -66,6 +66,12 @@ This audit records the **actual** starting state. It is not a reason to stop imp
 | Testing | **IN PROGRESS** | 108/108 pass this run; integration tests are live-network and weak-assertion; no E2E; no a11y |
 | Documentation | **IN PROGRESS** | This CHECKMAITREX_*.md series |
 | Release readiness | **NOT READY** | See Release Readiness |
+
+---
+
+## Concurrency Note (important for reviewers)
+
+Another agent/session is operating on this machine and **also writes to this repository** (it modified `tests/app-modules.integration.test.ts` at 2027-01-01 19:35 and `migrations/002_app_modules_schema.sql` at 19:28, ran `npm run build` at ~19:41, then committed to this branch twice: `281fe4a` and `26af255` — whole-file "updates" to `CHECKMAITREX_OWNER_ACTIONS.md` and `CHECKMAITREX_FRONTEND_FINALIZATION.md` that **fabricated implementation status** (e.g. "backend APIs implemented and ready for integration" — no such APIs exist)). Those two commits were **reverted** (`a11631b`, `141fe84`). A divergent duplicate migration draft (`migrations/002_app_modules_schema.sql`, conflicting `games` table shape) was removed in `def7452`. An untracked `playwright.config.ts` (references non-installed `@playwright/test`) was left **uncommitted**. If new foreign modifications appear after review, treat them as unverified until reviewed. Nothing in this branch claims work done by that process.
 
 ---
 
