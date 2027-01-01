@@ -1,16 +1,14 @@
 {
-  "buildCommand": "vite build && mkdir -p dist/api && cp -r api dist/",
+  "buildCommand": "vite build",
   "outputDirectory": "dist",
   "git": {
     "deploymentEnabled": {
       "main": true
     }
   },
-  "framework": "@vercel/static-build",
-  "functions": {
-    "api/**/*.ts": {
-      "runtime": "nodejs18.x",
-      "maxDuration": 30
-    }
-  }
+  "framework": "vite",
+  "routes": [
+    { "src": "/api/v1/auth/(.*)", "dest": "/api/v1/auth/$1" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
 }
