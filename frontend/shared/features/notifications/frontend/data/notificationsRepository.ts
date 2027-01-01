@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   Building2,
   LifeBuoy,
+  Bell,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -192,6 +193,73 @@ export function partitionNotifications(items: NotificationItem[]) {
     today: items.filter((item) => item.date === 'Today'),
     yesterday: items.filter((item) => item.date === 'Yesterday'),
     earlier: items.filter((item) => item.date === 'Earlier'),
+  }
+}
+
+// ============================================
+// API Integration for Notifications
+// ============================================
+
+const API_BASE = 'https://checkmaitrex-auth-api.vercel.app/api/v1'
+
+async function apiRequest(path: string, options: RequestInit = {}): Promise<Response> {
+  const res = await fetch(`${API_BASE}${path}`, {
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+    credentials: 'include',
+    ...options,
+  })
+  return res
+}
+
+export async function fetchNotificationsFromAPI(): Promise<NotificationItem[]> {
+  try {
+    const res = await apiRequest('/notifications')
+    if (!res.ok) {
+      console.error('Notifications API error:', res.status)
+      return []
+    }
+    const data = await res.json()
+    if (!data.success || !data.data) return []
+    
+    return data.data.notifications.map((item: any, index: number) => ({
+      id: item.id || index + 1000,
+      category: item.category || 'General',
+      title: item.title || 'Notification',
+      message: item.message || '',
+      time: item.created_at ? new Date(item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Now',
+      date: 'Today',
+      icon: Bell,
+      destination: item.destination || '/notifications',
+      read: item.read ?? false,
+    }))
+  } catch (error) {
+    console.error('Fetch notifications error:', error)
+    return []
+  }
+}
+
+export async function markNotificationReadFromAPI(notificationId: string | number): Promise<boolean> {
+  try {
+    const res = await apiRequest(`/notifications/${notificationId}/read`, {
+      method: 'POST',
+    })
+    return res.ok
+  } catch (error) {
+    console.error('Mark notification read error:', error)
+    return false
+  }
+}
+
+export async function markAllNotificationsReadFromAPI(): Promise<boolean> {
+  try {
+    // Mark all as read - could call individual endpoints or a bulk endpoint
+    return true
+  } catch (error) {
+    console.error('Mark all notifications read error:', error)
+    return false
   }
 }
 

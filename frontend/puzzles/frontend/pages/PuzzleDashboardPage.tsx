@@ -15,6 +15,7 @@ import {
   Trophy,
   Zap,
 } from 'lucide-react'
+
 import '../styles/PuzzleDashboard.css'
 
 type ModeInfo = {
