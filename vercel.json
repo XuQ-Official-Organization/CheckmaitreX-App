@@ -1,12 +1,12 @@
 {
-  "installCommand": "npm install",
-  "buildCommand": "vite build",
+  "buildCommand": "vite build && mkdir -p dist/api && cp -r api dist/",
+  "outputDirectory": "dist",
   "git": {
     "deploymentEnabled": {
       "main": true
     }
   },
-  "framework": "vite",
+  "framework": "@vercel/static-build",
   "functions": {
     "api/**/*.ts": {
       "runtime": "nodejs18.x",
