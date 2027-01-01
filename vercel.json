@@ -1,9 +1,16 @@
 {
-  "buildCommand": "vite build",
+  "buildCommand": "node build.js && vite build",
   "outputDirectory": "dist",
   "git": {
     "deploymentEnabled": {
       "main": true
+    }
+  },
+  "framework": "@vercel/static-build",
+  "functions": {
+    "api/**/*.js": {
+      "runtime": "nodejs18.x",
+      "maxDuration": 30
     }
   }
 }
