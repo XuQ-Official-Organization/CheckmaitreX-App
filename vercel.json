@@ -1,16 +1,14 @@
 {
-  "buildCommand": "node build.js && vite build",
-  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/v1/auth/:path*", "destination": "https://checkmaitrex-auth-api.vercel.app/api/v1/auth/:path*" },
+    { "source": "/(.*)", "destination": "/" }
+  ],
+  "installCommand": "npm install",
+  "buildCommand": "vite build",
   "git": {
     "deploymentEnabled": {
       "main": true
     }
   },
-  "framework": "@vercel/static-build",
-  "functions": {
-    "api/**/*.js": {
-      "runtime": "nodejs18.x",
-      "maxDuration": 30
-    }
-  }
+  "framework": "vite"
 }
