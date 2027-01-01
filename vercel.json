@@ -1,8 +1,4 @@
 {
-  "rewrites": [
-    { "source": "/api/v1/auth/:path*", "destination": "/api/v1/auth/:path*" },
-    { "source": "/(.*)", "destination": "/" }
-  ],
   "installCommand": "npm install",
   "buildCommand": "vite build",
   "git": {
@@ -10,5 +6,11 @@
       "main": true
     }
   },
-  "framework": "vite"
+  "framework": "vite",
+  "functions": {
+    "api/**/*.ts": {
+      "runtime": "nodejs18.x",
+      "maxDuration": 30
+    }
+  }
 }
