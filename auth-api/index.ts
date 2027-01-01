@@ -4,6 +4,9 @@ import { Pool } from '@neondatabase/serverless'
 import { createHash, randomBytes } from 'crypto'
 import { checkBotId } from 'botid/server'
 import { z } from 'zod'
+import { computeRatingChange, INITIAL_RATING } from './lib/ratings'
+import { computeNextStreak, utcDateKey, type StreakState, initialStreakState } from './lib/streak'
+import { searchContent } from './lib/searchContent'
 
 // Rate limiting configuration
 const RATE_LIMITS = {
@@ -321,7 +324,7 @@ async function requireAuth(c: any, next: any) {
   }
   
   const sessionResult = await pool.query(
-    `SELECT s.*, u.id, u.email, u.name, u.username, u."cmxPlayerId", u."accountStatus", u."verifiedBadge"
+    `SELECT s.*, u.id, u.email, u.name, u.username, u."cmxPlayerId", u."accountStatus", u."verifiedBadge", u.role
      FROM session s JOIN "user" u ON s."userId" = u.id
      WHERE s.token = $1 AND s."expiresAt" > NOW()`,
     [sessionToken]
@@ -342,11 +345,47 @@ async function requireAuth(c: any, next: any) {
     cmxPlayerId: session.cmxPlayerId,
     accountStatus: session.accountStatus,
     verifiedBadge: session.verifiedBadge,
+    role: session.role || 'user',
     countryCode: cmxData.rows[0]?.country_code || null
   }
   ;(c as any).session = session
   
   await next()
+}
+
+// Admin gate: 401 when unauthenticated, 403 when not an admin.
+// Audit logging for admin actions is performed by the individual endpoints
+// via recordAdminAudit (see below).
+async function requireAdmin(c: any, next: any): Promise<void> {
+  const user = (c as any).user
+  if (!user || !user.id) {
+    return c.json({ success: false, error: 'Not authenticated', errorCode: 'NOT_AUTHENTICATED' }, 401)
+  }
+  if (user.role !== 'admin') {
+    return c.json({ success: false, error: 'Admin required', errorCode: 'FORBIDDEN' }, 403)
+  }
+  await next()
+}
+
+// Record an immutable audit entry for an administrative action.
+// Never store passwords, tokens, or secrets in `details`.
+async function recordAdminAudit(
+  pool: any,
+  adminUserId: string,
+  action: string,
+  details: Record<string, unknown> | null,
+  targetUserId: string | null = null,
+): Promise<void> {
+  try {
+    await pool.query(
+      `INSERT INTO admin_audit_log (id, admin_user_id, target_user_id, action, details, created_at)
+       VALUES ($1, $2, $3, $4, $5, NOW())`,
+      [generateId(), adminUserId, targetUserId, action, details ? JSON.stringify(details) : null]
+    )
+  } catch (error) {
+    // Audit failure must never break an admin action; surface in logs only.
+    console.error('Admin audit log failed:', error)
+  }
 }
 
 // Optional auth middleware (doesn't fail if no session)
@@ -1226,6 +1265,30 @@ app.post('/api/v1/auth/password/change', validateBody(passwordChangeSchema), asy
 // NOTIFICATIONS ENDPOINTS
 // ============================================
 
+// Internal helper: create a user-scoped notification.
+// Call sites for system-generated notifications (rating milestone, achievement
+// unlocked, friend request) go here. Exposed for future use by other modules.
+async function createNotification(
+  pool: any,
+  userId: string,
+  category: string,
+  title: string,
+  message: string,
+  iconKey: string,
+  destination: string,
+): Promise<void> {
+  try {
+    await pool.query(
+      `INSERT INTO notifications (id, user_id, category, title, message, icon_key, destination, read, created_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, FALSE, NOW())`,
+      [generateId(), userId, category, title, message, iconKey, destination]
+    )
+  } catch (error) {
+    // Notification creation must never break the triggering action.
+    console.error('Create notification failed:', error)
+  }
+}
+
 app.get('/api/v1/notifications', requireAuth, validateQuery(z.object({
   limit: z.coerce.number().positive().max(100).default(50),
   cursor: z.string().optional(),
@@ -1325,6 +1388,57 @@ app.post('/api/v1/notifications/read-all', requireAuth, async (c) => {
     })
   } catch (error) {
     console.error('Mark all notifications read error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
+// Mark a single notification as read (user-scoped).
+app.post('/api/v1/notifications/:id/read', requireAuth, async (c) => {
+  try {
+    const user = (c as any).user
+    const notificationId = c.req.param('id')
+
+    const updateResult = await pool.query(
+      `UPDATE notifications SET read = TRUE WHERE id = $1 AND user_id = $2 AND read = FALSE`,
+      [notificationId, user.id]
+    )
+
+    if ((updateResult as any).rowCount === 0) {
+      return c.json({ success: false, error: 'Notification not found', errorCode: 'NOT_FOUND' }, 404)
+    }
+
+    const unreadResult = await pool.query(
+      `SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND read = FALSE`,
+      [user.id]
+    )
+
+    return c.json({
+      success: true,
+      message: 'Notification marked as read',
+      data: { unreadCount: parseInt(unreadResult.rows[0].count) }
+    })
+  } catch (error) {
+    console.error('Mark notification read error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
+// Unread notification count for the authenticated user (user-scoped).
+app.get('/api/v1/notifications/unread-count', requireAuth, async (c) => {
+  try {
+    const user = (c as any).user
+
+    const result = await pool.query(
+      `SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND read = FALSE`,
+      [user.id]
+    )
+
+    return c.json({
+      success: true,
+      data: { unreadCount: parseInt(result.rows[0].count) }
+    })
+  } catch (error) {
+    console.error('Get unread count error:', error)
     return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
   }
 })
@@ -1693,13 +1807,76 @@ app.post('/api/v1/games', requireAuth, validateBody(gameSaveSchema), async (c) =
       gameData.status === 'completed' ? now : null
     ])
 
-    // Update user game stats if completed
+    // Update Elo-style rating (cmx_ratings + cmx_rating_history) if completed
     if (gameData.status === 'completed' && gameData.result) {
-      const isWhite = gameData.whiteUserId === user.id
-      const userRating = isWhite ? gameData.whiteRating : gameData.blackRating
-      const ratingChange = isWhite ? (gameData.whiteRating || 0) - (gameData.whiteRating || 0) : (gameData.blackRating || 0) - (gameData.blackRating || 0)
-      
-      // This would need proper Elo calculation in production
+      const whiteUserId = gameData.whiteUserId || user.id
+      const isWhite = whiteUserId === user.id
+
+      // Result from the authenticated user's perspective.
+      const userResult =
+        isWhite
+          ? (gameData.result === 'white' ? 'win' : gameData.result === 'black' ? 'loss' : 'draw')
+          : (gameData.result === 'black' ? 'win' : gameData.result === 'white' ? 'loss' : 'draw')
+
+      const opponentRating = isWhite
+        ? Number(gameData.blackRating ?? INITIAL_RATING)
+        : Number(gameData.whiteRating ?? INITIAL_RATING)
+
+      const currentRatingResult = await pool.query(
+        `SELECT rating FROM cmx_ratings WHERE user_id = $1`,
+        [user.id]
+      )
+      const beforeRating = Number(currentRatingResult.rows[0]?.rating ?? INITIAL_RATING)
+
+      const { newRating, change } = computeRatingChange(
+        beforeRating,
+        opponentRating,
+        userResult,
+      )
+
+      const isWin = userResult === 'win'
+      const isLoss = userResult === 'loss'
+      const isDraw = userResult === 'draw'
+
+      await pool.query(`
+        INSERT INTO cmx_ratings (
+          user_id, rating, games_played, wins, losses, draws, highest_rating, updated_at
+        )
+        VALUES ($1, $2, 1, $3, $4, $5, $6, NOW())
+        ON CONFLICT (user_id) DO UPDATE SET
+          rating = $2,
+          games_played = cmx_ratings.games_played + 1,
+          wins = cmx_ratings.wins + $3,
+          losses = cmx_ratings.losses + $4,
+          draws = cmx_ratings.draws + $5,
+          highest_rating = GREATEST(cmx_ratings.highest_rating, $2),
+          updated_at = NOW()
+      `, [
+        user.id,
+        newRating,
+        isWin ? 1 : 0,
+        isLoss ? 1 : 0,
+        isDraw ? 1 : 0,
+        newRating,
+      ])
+
+      await pool.query(`
+        INSERT INTO cmx_rating_history (
+          id, user_id, game_id, time_control, rating_before, rating_after, change, result, created_at
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
+      `, [
+        generateId(),
+        user.id,
+        gameId,
+        gameData.timeControl,
+        beforeRating,
+        newRating,
+        change,
+        userResult,
+      ])
+
+      // Legacy aggregate counts (kept for the games/stats endpoint).
       await pool.query(`
         INSERT INTO user_game_stats (user_id, total_games, total_wins, total_losses, total_draws, updated_at)
         VALUES ($1, 1, $2, $3, $4, NOW())
@@ -1711,9 +1888,9 @@ app.post('/api/v1/games', requireAuth, validateBody(gameSaveSchema), async (c) =
           updated_at = NOW()
       `, [
         user.id,
-        gameData.result === (isWhite ? 'white' : 'black') ? 1 : 0,
-        gameData.result === (isWhite ? 'black' : 'white') ? 1 : 0,
-        gameData.result === 'draw' ? 1 : 0
+        isWin ? 1 : 0,
+        isLoss ? 1 : 0,
+        isDraw ? 1 : 0,
       ])
     }
 
@@ -1852,6 +2029,268 @@ app.get('/api/v1/games/stats', requireAuth, async (c) => {
 })
 
 // ============================================
+// RATINGS ENDPOINTS (user-scoped)
+// ============================================
+
+// Rating progress for the authenticated user (cmx_ratings + cmx_rating_history).
+app.get('/api/v1/ratings/progress', requireAuth, validateQuery(z.object({
+  limit: z.coerce.number().positive().max(100).default(50),
+})), async (c) => {
+  try {
+    const user = (c as any).user
+    const { limit } = (c as any).validatedQuery
+
+    const ratingResult = await pool.query(
+      `SELECT rating, games_played, wins, losses, draws, highest_rating, created_at, updated_at
+       FROM cmx_ratings WHERE user_id = $1`,
+      [user.id]
+    )
+    const rating = ratingResult.rows[0] || {
+      rating: INITIAL_RATING,
+      games_played: 0,
+      wins: 0,
+      losses: 0,
+      draws: 0,
+      highest_rating: INITIAL_RATING,
+    }
+
+    const historyResult = await pool.query(`
+      SELECT game_id as "gameId", time_control as "timeControl", rating_before as "ratingBefore",
+             rating_after as "ratingAfter", change, result, created_at as "createdAt"
+      FROM cmx_rating_history
+      WHERE user_id = $1
+      ORDER BY created_at DESC
+      LIMIT $2
+    `, [user.id, limit])
+
+    return c.json({
+      success: true,
+      data: {
+        rating: {
+          current: rating.rating,
+          gamesPlayed: rating.games_played,
+          wins: rating.wins,
+          losses: rating.losses,
+          draws: rating.draws,
+          highestRating: rating.highest_rating,
+        },
+        history: historyResult.rows,
+      }
+    })
+  } catch (error) {
+    console.error('Get ratings progress error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
+// Rating distribution for the authenticated user (games per result / time control).
+app.get('/api/v1/ratings/distribution', requireAuth, async (c) => {
+  try {
+    const user = (c as any).user
+
+    const byResult = await pool.query(`
+      SELECT result, COUNT(*)::int as games
+      FROM cmx_rating_history
+      WHERE user_id = $1
+      GROUP BY result
+    `, [user.id])
+
+    const byTimeControl = await pool.query(`
+      SELECT time_control as "timeControl", COUNT(*)::int as games
+      FROM cmx_rating_history
+      WHERE user_id = $1
+      GROUP BY time_control
+    `, [user.id])
+
+    return c.json({
+      success: true,
+      data: {
+        byResult: byResult.rows,
+        byTimeControl: byTimeControl.rows,
+      }
+    })
+  } catch (error) {
+    console.error('Get ratings distribution error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
+// Rating milestones reached by the authenticated user (first time crossing each threshold).
+app.get('/api/v1/ratings/milestones', requireAuth, async (c) => {
+  try {
+    const user = (c as any).user
+    const thresholds = [1200, 1400, 1600, 1800, 2000]
+
+    const history = await pool.query(`
+      SELECT rating_after as "ratingAfter", change, result, created_at as "createdAt"
+      FROM cmx_rating_history
+      WHERE user_id = $1
+      ORDER BY created_at ASC
+    `, [user.id])
+
+    const ratingRow = await pool.query(
+      `SELECT highest_rating as "highestRating" FROM cmx_ratings WHERE user_id = $1`,
+      [user.id]
+    )
+    const highestRating = ratingRow.rows[0]?.highestRating ?? INITIAL_RATING
+
+    const reached: Array<{ threshold: number; reachedAt: string | null }> = []
+    for (const threshold of thresholds) {
+      if (highestRating < threshold) {
+        reached.push({ threshold, reachedAt: null })
+        continue
+      }
+      const crossing = history.rows.find((r: any) => Number(r.ratingAfter) >= threshold)
+      reached.push({ threshold, reachedAt: crossing?.createdAt ?? null })
+    }
+
+    return c.json({
+      success: true,
+      data: {
+        highestRating,
+        milestones: reached,
+      }
+    })
+  } catch (error) {
+    console.error('Get ratings milestones error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
+// Public leaderboard: top N rated users, usernames only (no emails).
+app.get('/api/v1/leaderboard', validateQuery(z.object({
+  limit: z.coerce.number().positive().max(100).default(10),
+})), async (c) => {
+  try {
+    const { limit } = (c as any).validatedQuery
+
+    const result = await pool.query(`
+      SELECT u.username, r.rating, r.games_played as "gamesPlayed", r.wins, r.losses, r.draws
+      FROM cmx_ratings r
+      JOIN "user" u ON u.id = r.user_id
+      ORDER BY r.rating DESC, u.username ASC
+      LIMIT $1
+    `, [limit])
+
+    return c.json({
+      success: true,
+      data: {
+        leaderboard: result.rows.map((row: any) => ({
+          username: row.username,
+          rating: row.rating,
+          gamesPlayed: row.gamesPlayed,
+          wins: row.wins,
+          losses: row.losses,
+          draws: row.draws,
+        })),
+      }
+    })
+  } catch (error) {
+    console.error('Get leaderboard error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
+const adminRoleSchema = z.object({
+  role: z.enum(['user', 'admin']),
+})
+
+const adminUsersQuerySchema = z.object({
+  limit: z.coerce.number().positive().max(100).default(25),
+  offset: z.coerce.number().nonnegative().default(0),
+})
+
+// ============================================
+// ADMIN RBAC (minimal)
+// ============================================
+
+// List users (admin only). No password hashes are ever returned.
+app.get('/api/v1/admin/users', requireAuth, requireAdmin, validateQuery(adminUsersQuerySchema), async (c) => {
+  try {
+    const adminUser = (c as any).user
+    const { limit, offset } = (c as any).validatedQuery
+
+    await recordAdminAudit(pool, adminUser.id, 'user_list', { limit, offset })
+
+    const result = await pool.query(`
+      SELECT id, username, email, role, "createdAt" as "createdAt"
+      FROM "user"
+      ORDER BY "createdAt" DESC
+      LIMIT $1 OFFSET $2
+    `, [limit, offset])
+
+    return c.json({
+      success: true,
+      data: {
+        users: result.rows,
+        pagination: { limit, offset }
+      }
+    })
+  } catch (error) {
+    console.error('List admin users error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
+// Admin dashboard stats: counts of users, games, notifications (admin only).
+app.get('/api/v1/admin/stats', requireAuth, requireAdmin, async (c) => {
+  try {
+    const adminUser = (c as any).user
+
+    await recordAdminAudit(pool, adminUser.id, 'stats_view', null)
+
+    const userCount = await pool.query(`SELECT COUNT(*)::int AS count FROM "user"`)
+    const gameCount = await pool.query(`SELECT COUNT(*)::int AS count FROM games`)
+    const notificationCount = await pool.query(`SELECT COUNT(*)::int AS count FROM notifications`)
+
+    return c.json({
+      success: true,
+      data: {
+        users: userCount.rows[0].count,
+        games: gameCount.rows[0].count,
+        notifications: notificationCount.rows[0].count,
+      }
+    })
+  } catch (error) {
+    console.error('Get admin stats error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
+// Change a user's role (admin only). Audit-logged.
+app.post('/api/v1/admin/users/:id/role', requireAuth, requireAdmin, validateBody(adminRoleSchema), async (c) => {
+  try {
+    const adminUser = (c as any).user
+    const targetUserId = c.req.param('id')
+    const { role } = (c as any).validatedBody
+
+    // Prevent self-demotion of the last admin? Left to owner policy; here we
+    // simply record the change and audit it.
+    const existing = await pool.query(`SELECT id, username, role FROM "user" WHERE id = $1`, [targetUserId])
+    if (existing.rows.length === 0) {
+      return c.json({ success: false, error: 'User not found', errorCode: 'NOT_FOUND' }, 404)
+    }
+
+    await pool.query(`UPDATE "user" SET role = $1, "updatedAt" = NOW() WHERE id = $2`, [role, targetUserId])
+
+    await recordAdminAudit(pool, adminUser.id, 'role_change', {
+      targetUsername: existing.rows[0].username,
+      previousRole: existing.rows[0].role,
+      newRole: role,
+    }, targetUserId)
+
+    return c.json({
+      success: true,
+      message: 'User role updated',
+      data: { userId: targetUserId, role }
+    })
+  } catch (error) {
+    console.error('Set user role error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
+// ============================================
 // STREAK ENDPOINTS
 // ============================================
 
@@ -1939,6 +2378,68 @@ app.post('/api/v1/streak/claim', requireAuth, validateBody(streakClaimSchema), a
   }
 })
 
+// Record today's UTC activity and update the streak (increment / reset / best-streak tracking).
+app.post('/api/v1/streak/activity', requireAuth, async (c) => {
+  try {
+    const user = (c as any).user
+    const today = utcDateKey()
+
+    const streakResult = await pool.query(`SELECT * FROM user_streaks WHERE user_id = $1`, [user.id])
+    let state = streakResult.rows[0]
+
+    if (!state) {
+      const next = computeNextStreak(initialStreakState(), today)
+      await pool.query(`
+        INSERT INTO user_streaks (
+          user_id, current_streak, longest_streak, last_activity_date, streak_type,
+          total_active_days, freeze_count, max_freezes, freeze_used_dates, updated_at
+        )
+        VALUES ($1, $2, $3, $4, $5, 1, 0, 6, '{}', NOW())
+      `, [user.id, next.newStreak.currentStreak, next.newStreak.longestStreak, today, 'daily'])
+      state = { ...next.newStreak, freeze_used_dates: [] }
+    } else {
+      const current: StreakState = {
+        currentStreak: state.current_streak,
+        longestStreak: state.longest_streak,
+        lastActivityDate: state.last_activity_date,
+        freezeUsedDates: state.freeze_used_dates ?? [],
+        maxFreezes: state.max_freezes ?? 3,
+      }
+      const next = computeNextStreak(current, today)
+      const s = next.newStreak
+      const freezeDates = Array.isArray(s.freezeUsedDates) ? s.freezeUsedDates : []
+      await pool.query(`
+        UPDATE user_streaks SET
+          current_streak = $1,
+          longest_streak = $2,
+          last_activity_date = $3,
+          total_active_days = total_active_days + 1,
+          freeze_used_dates = $4,
+          updated_at = NOW()
+        WHERE user_id = $5
+      `, [s.currentStreak, s.longestStreak, today, JSON.stringify(freezeDates), user.id])
+      state = { ...s, freeze_used_dates: freezeDates }
+    }
+
+    return c.json({
+      success: true,
+      message: 'Streak activity recorded',
+      data: {
+        streak: {
+          current_streak: state.current_streak,
+          longest_streak: state.longest_streak,
+          last_activity_date: state.last_activity_date,
+          freeze_count: state.freeze_count ?? 0,
+          max_freezes: state.max_freezes ?? 3,
+        },
+      }
+    })
+  } catch (error) {
+    console.error('Record streak activity error:', error)
+    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
+  }
+})
+
 app.post('/api/v1/streak/freeze', requireAuth, async (c) => {
   try {
     const user = (c as any).user
@@ -1987,49 +2488,44 @@ app.get('/api/v1/search', optionalAuth, validateQuery(searchSchema), async (c) =
     const user = (c as any).user
     const { q, type, limit, cursor } = (c as any).validatedQuery
 
-    // Simple search using search_index table with full-text search
-    let query = `
-      SELECT entity_type, entity_id, title, content, metadata
-      FROM search_index
-      WHERE to_tsvector('english', title || ' ' || COALESCE(content, '')) @@ plainto_tsquery('english', $1)
-    `
-    const params: any[] = [q]
-    let paramIndex = 2
+    // Pure in-process search over the bundled chess-corner content
+    // (facts / tips / history). No database writes.
+    const contentResults = searchContent(q, limit)
 
-    if (type !== 'all') {
-      query += ` AND entity_type = $${paramIndex}`
-      params.push(type)
-      paramIndex++
+    // For an authenticated user, also surface their own games whose PGN/FEN
+    // mention the query (user-scoped, read-only).
+    let gameResults: Array<{ type: string; id: string; title: string; snippet: string; metadata: Record<string, unknown> }> = []
+    if (user) {
+      try {
+        const gameRows = await pool.query(`
+          SELECT id, white_username, black_username, termination, pgn, fen, time_control as "timeControl"
+          FROM games
+          WHERE (white_user_id = $1 OR black_user_id = $1)
+            AND (pgn ILIKE $2 OR fen ILIKE $2 OR termination ILIKE $2)
+          ORDER BY completed_at DESC NULLS LAST
+          LIMIT $3
+        `, [user.id, `%${q}%`, limit])
+        gameResults = gameRows.rows.map((row: any) => ({
+          type: 'game',
+          id: row.id,
+          title: `${row.white_username ?? 'White'} vs ${row.black_username ?? 'Black'}`,
+          snippet: row.termination || row.timeControl || 'Game',
+          metadata: { openingMatch: row.pgn ? 'pgn' : 'fen', timeControl: row.timeControl },
+        }))
+      } catch (gameError) {
+        // Games are a bonus signal; never fail the whole search on them.
+        console.error('Search games bonus failed:', gameError)
+      }
     }
 
-    if (cursor) {
-      query += ` AND created_at < $${paramIndex}`
-      params.push(new Date(cursor))
-      paramIndex++
-    }
-
-    query += ` ORDER BY ts_rank(to_tsvector('english', title || ' ' || COALESCE(content, '')), plainto_tsquery('english', $1)) DESC LIMIT $${paramIndex}`
-    params.push(limit + 1)
-
-    const result = await pool.query(query, params)
-    const hasMore = result.rows.length > limit
-    const items = hasMore ? result.rows.slice(0, limit) : result.rows
-    const nextCursor = hasMore ? items[items.length - 1].created_at : null
-
-    // Format results by type
-    const formattedResults = items.map(item => ({
-      type: item.entity_type,
-      id: item.entity_id,
-      title: item.title,
-      snippet: item.content?.substring(0, 200),
-      metadata: item.metadata
-    }))
+    const results = [...contentResults, ...gameResults].slice(0, limit)
 
     return c.json({
       success: true,
       data: {
-        results: formattedResults,
-        pagination: { cursor: nextCursor, hasMore }
+        results,
+        pagination: { cursor: null, hasMore: false },
+        source: 'bundled-content',
       }
     })
   } catch (error) {
