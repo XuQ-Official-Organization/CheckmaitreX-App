@@ -813,6 +813,27 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
               </div>
 
               <div className="cxp-di-field">
+                <label className="cxp-sr-only" htmlFor="cxp-reg-email">Email</label>
+                <div className={`cxp-di ${errors.email ? 'is-error' : ''}`}>
+                  <Mail size={20} aria-hidden="true" className="cxp-di-icon" />
+                  <input
+                    id="cxp-reg-email"
+                    className="cxp-di-input"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="Email address"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    aria-label="Email"
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'cxp-email-error' : undefined}
+                    disabled={submitting}
+                  />
+                </div>
+                {fieldError('cxp-email-error', errors.email)}
+              </div>
+
+              <div className="cxp-di-field">
                 <label className="cxp-sr-only" htmlFor="cxp-first-name">First Name</label>
                 <div className={`cxp-di ${errors.firstName ? 'is-error' : ''}`}>
                   <User size={20} aria-hidden="true" className="cxp-di-icon" />
