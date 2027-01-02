@@ -9,7 +9,7 @@
   "crons": [
     {
       "path": "/api/v1/news/refresh",
-      "schedule": "0 */30 * * *"
+      "schedule": "*/30 * * * *"
     }
   ]
 }
