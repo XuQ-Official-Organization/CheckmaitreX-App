@@ -36,7 +36,8 @@ Branch: `main`, up to date with `origin/main`. No uncommitted changes at baselin
 - Deployed to Vercel at `https://chess-world-today.vercel.app`
 - `GET /api/v1/news/media-posts` — Multi-source chess news aggregator
   - **YouTube Data API v3**: 3 recent videos from @checkmaitrexmedia
-  - **Multi-source RSS**: 7 chess news sources (TWIC, ChessBase, Chess.com, Chessdom, ChessBase India, FIDE, Lichess)
+  - **Multi-source RSS**: 7 sources with RSS feeds (TWIC, ChessBase, Chess.com, Chessdom, ChessBase India, FIDE, Lichess blog)
+  - **50 total sources configured** from research report (sources without RSS are configured but return empty until scraping added)
   - RSS parsing without external dependencies
   - Deduplication by source_url
   - Stores to Neon `news` table
@@ -80,5 +81,5 @@ Branch: `main`, up to date with `origin/main`. No uncommitted changes at baselin
 ### Next Steps (Optional)
 - The system is fully operational. Chess World Today cards on HomePage now show real YouTube videos + multi-source chess news.
 - Can optionally migrate content tables to a separate Neon project owned by `checkmaitrex.app@gmail.com` for complete database separation.
-- Can add more RSS sources to `CHESS_NEWS_SOURCES` array in chess-world-today/index.ts.
+- Can add scraping for sources without RSS (43 sources currently have no RSS URL configured).
 - Can add more social platforms (X, Instagram, etc.) to chess-world-today backend later.

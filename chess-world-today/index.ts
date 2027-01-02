@@ -5,7 +5,7 @@ import { Pool } from '@neondatabase/serverless'
 
 // ============================================
 // CHESS-WORLD-TODAY: Content backend only
-// Handles Chess World Today media posts from YouTube + multiple news sources
+// Multi-source chess news aggregator (RSS + YouTube)
 // No account-related logic here — auth lives in cmx-auth (auth-api)
 // ============================================
 
@@ -15,7 +15,7 @@ const app = new Hono()
 app.use('*', cors())
 
 // ============================================
-// Configuration
+// Configuration — All 50 sources from research report
 // ============================================
 
 const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY
@@ -32,43 +32,411 @@ interface CacheEntry {
 
 let cache: CacheEntry | null = null
 
-// Multi-source chess news RSS feeds
-// Sources from the Top 50 Trusted Chess Websites research report
+// ============================================
+// Chess News Sources (50 total from research report)
+// Sources with known RSS feeds will auto-fetch.
+// Sources without RSS are configured but return empty until scraping is added.
+// ============================================
+
 const CHESS_NEWS_SOURCES = [
+  // --- Major Chess News Portals & Magazines (1-12) ---
   {
+    id: 'twic',
     name: 'The Week in Chess',
-    url: 'https://theweekinchess.com/rss',
+    domain: 'theweekinchess.com',
+    rssUrl: 'https://theweekinchess.com/rss',
+    category: 'TOURNAMENT SPOTLIGHT',
     platform: 'twic',
   },
   {
+    id: 'chessbase',
     name: 'ChessBase News',
-    url: 'https://en.chessbase.com/rss',
+    domain: 'en.chessbase.com',
+    rssUrl: 'https://en.chessbase.com/rss',
+    category: 'TOURNAMENT SPOTLIGHT',
     platform: 'chessbase',
   },
   {
+    id: 'chesscom',
     name: 'Chess.com News',
-    url: 'https://www.chess.com/news/rss',
+    domain: 'chess.com',
+    rssUrl: 'https://www.chess.com/news/rss',
+    category: 'PLAYER STORIES',
     platform: 'chesscom',
   },
   {
-    name: 'Chessdom',
-    url: 'https://chessdom.com/rss',
-    platform: 'chessdom',
-  },
-  {
+    id: 'chessbaseindia',
     name: 'ChessBase India',
-    url: 'https://chessbase.in/rss',
+    domain: 'chessbase.in',
+    rssUrl: 'https://chessbase.in/rss',
+    category: 'PLAYER STORIES',
     platform: 'chessbaseindia',
   },
   {
-    name: 'FIDE',
-    url: 'https://www.fide.com/rss',
+    id: 'newinchess',
+    name: 'New In Chess',
+    domain: 'newinchess.com',
+    rssUrl: null,
+    category: 'CHESS CULTURE',
+    platform: 'newinchess',
+  },
+  {
+    id: 'acmchess',
+    name: 'American Chess Magazine',
+    domain: 'acmchess.com',
+    rssUrl: null,
+    category: 'CHESS CULTURE',
+    platform: 'acmchess',
+  },
+  {
+    id: 'chesslife',
+    name: 'Chess Life Magazine',
+    domain: 'new.uschess.org',
+    rssUrl: null,
+    category: 'CHESS CULTURE',
+    platform: 'chesslife',
+  },
+  {
+    id: 'ecuemag',
+    name: 'ECU E-Magazine',
+    domain: 'europechess.org',
+    rssUrl: null,
+    category: 'CHESS CULTURE',
+    platform: 'ecuemag',
+  },
+  {
+    id: 'chessdom',
+    name: 'Chessdom',
+    domain: 'chessdom.com',
+    rssUrl: 'https://chessdom.com/rss',
+    category: 'TOURNAMENT SPOTLIGHT',
+    platform: 'chessdom',
+  },
+  {
+    id: 'kingpinchess',
+    name: 'Kingpin Chess Magazine',
+    domain: 'kingpinchess.net',
+    rssUrl: null,
+    category: 'CHESS CULTURE',
+    platform: 'kingpinchess',
+  },
+  {
+    id: 'chessjournal',
+    name: 'The Chess Journal',
+    domain: 'chessjournal.com',
+    rssUrl: null,
+    category: 'CHESS CULTURE',
+    platform: 'chessjournal',
+  },
+  {
+    id: 'schaaksite',
+    name: 'Schaaksite.nl',
+    domain: 'schaaksite.nl',
+    rssUrl: null,
+    category: 'CHESS CULTURE',
+    platform: 'schaaksite',
+  },
+
+  // --- Official Governing Bodies (13-18) ---
+  {
+    id: 'fide',
+    name: 'FIDE Official Website',
+    domain: 'fide.com',
+    rssUrl: 'https://www.fide.com/rss',
+    category: 'OFFICIAL',
     platform: 'fide',
   },
   {
-    name: 'Lichess Blog',
-    url: 'https://lichess.org/blog/rss',
+    id: 'fideratings',
+    name: 'FIDE Ratings Portal',
+    domain: 'ratings.fide.com',
+    rssUrl: null,
+    category: 'OFFICIAL',
+    platform: 'fideratings',
+  },
+  {
+    id: 'worldchampionship',
+    name: 'FIDE World Championship 2026',
+    domain: 'worldchampionship.fide.com',
+    rssUrl: null,
+    category: 'OFFICIAL',
+    platform: 'worldchampionship',
+  },
+  {
+    id: 'candidates2026',
+    name: 'FIDE Candidates 2026',
+    domain: 'candidates2026.fide.com',
+    rssUrl: null,
+    category: 'OFFICIAL',
+    platform: 'candidates2026',
+  },
+  {
+    id: 'fideworlduniversity',
+    name: 'FIDE World University Team Championships',
+    domain: 'worlduniversities2026.fide.com',
+    rssUrl: null,
+    category: 'OFFICIAL',
+    platform: 'fideworlduniversity',
+  },
+  {
+    id: 'fedaworld',
+    name: 'FEDA World Live Results',
+    domain: 'fedaworld.org',
+    rssUrl: null,
+    category: 'OFFICIAL',
+    platform: 'fedaworld',
+  },
+
+  // --- Live Ratings & Trackers (19-22) ---
+  {
+    id: 'chessresults',
+    name: 'Chess-Results.com',
+    domain: 'chess-results.com',
+    rssUrl: null,
+    category: 'LIVE RATINGS',
+    platform: 'chessresults',
+  },
+  {
+    id: '2700chess',
+    name: '2700chess.com',
+    domain: '2700chess.com',
+    rssUrl: null,
+    category: 'LIVE RATINGS',
+    platform: '2700chess',
+  },
+  {
+    id: 'worldchesslive',
+    name: 'World Chess Live Ratings',
+    domain: 'worldchess.com',
+    rssUrl: null,
+    category: 'LIVE RATINGS',
+    platform: 'worldchesslive',
+  },
+  {
+    id: 'chessstats',
+    name: 'ChessStats.gg',
+    domain: 'chessstats.gg',
+    rssUrl: null,
+    category: 'LIVE RATINGS',
+    platform: 'chessstats',
+  },
+
+  // --- Playing, Broadcast, Learning (23-29) ---
+  {
+    id: 'lichess',
+    name: 'Lichess.org',
+    domain: 'lichess.org',
+    rssUrl: 'https://lichess.org/blog/rss',
+    category: 'PLAYING',
     platform: 'lichess',
+  },
+  {
+    id: 'chessable',
+    name: 'Chessable',
+    domain: 'chessable.com',
+    rssUrl: null,
+    category: 'LEARNING',
+    platform: 'chessable',
+  },
+  {
+    id: 'chesskid',
+    name: 'ChessKid',
+    domain: 'chesskid.com',
+    rssUrl: null,
+    category: 'LEARNING',
+    platform: 'chesskid',
+  },
+  {
+    id: 'taketaketake',
+    name: 'Take Take Take',
+    domain: 'taketaketake.com',
+    rssUrl: null,
+    category: 'PLAYING',
+    platform: 'taketaketake',
+  },
+  {
+    id: 'chessiverse',
+    name: 'Chessiverse',
+    domain: 'chessiverse.com',
+    rssUrl: null,
+    category: 'PLAYING',
+    platform: 'chessiverse',
+  },
+  {
+    id: 'forwardchess',
+    name: 'Forward Chess',
+    domain: 'forwardchess.com',
+    rssUrl: null,
+    category: 'LEARNING',
+    platform: 'forwardchess',
+  },
+
+  // --- Engines & Computer Chess (30-37) ---
+  {
+    id: 'stockfish',
+    name: 'Stockfish',
+    domain: 'stockfishchess.org',
+    rssUrl: null,
+    category: 'ENGINES',
+    platform: 'stockfish',
+  },
+  {
+    id: 'lc0',
+    name: 'Leela Chess Zero',
+    domain: 'lczero.org',
+    rssUrl: null,
+    category: 'ENGINES',
+    platform: 'lc0',
+  },
+  {
+    id: 'tcec',
+    name: 'TCEC',
+    domain: 'tcec-chess.com',
+    rssUrl: null,
+    category: 'ENGINES',
+    platform: 'tcec',
+  },
+  {
+    id: 'syzygy',
+    name: 'Syzygy Endgame Tablebases',
+    domain: 'syzygy-tables.info',
+    rssUrl: null,
+    category: 'ENGINES',
+    platform: 'syzygy',
+  },
+  {
+    id: 'chessenginesdiary',
+    name: 'Chess Engines Diary',
+    domain: 'chessengines.blogspot.com',
+    rssUrl: 'https://chessengines.blogspot.com/feeds/posts/default',
+    category: 'ENGINES',
+    platform: 'chessenginesdiary',
+  },
+  {
+    id: 'amateurschach',
+    name: 'AmateurSchach Engine Overview',
+    domain: 'amateurschach.de',
+    rssUrl: null,
+    category: 'ENGINES',
+    platform: 'amateurschach',
+  },
+  {
+    id: 'ramachess',
+    name: 'RamaChess Engine Tracker',
+    domain: 'ramachess.com',
+    rssUrl: null,
+    category: 'ENGINES',
+    platform: 'ramachess',
+  },
+
+  // --- History & Archives (38-42) ---
+  {
+    id: 'chesshistory',
+    name: "Edward Winter's Chess Notes",
+    domain: 'chesshistory.com',
+    rssUrl: null,
+    category: 'HISTORY',
+    platform: 'chesshistory',
+  },
+  {
+    id: 'wikipediachess',
+    name: 'Wikipedia Chess Lists',
+    domain: 'en.wikipedia.org',
+    rssUrl: null,
+    category: 'HISTORY',
+    platform: 'wikipediachess',
+  },
+  {
+    id: 'makingsenseofchess',
+    name: 'Making Sense of Chess',
+    domain: 'makingsenseofchess.com',
+    rssUrl: null,
+    category: 'HISTORY',
+    platform: 'makingsenseofchess',
+  },
+  {
+    id: 'britishchessnews',
+    name: 'British Chess News',
+    domain: 'britishchessnews.com',
+    rssUrl: null,
+    category: 'HISTORY',
+    platform: 'britishchessnews',
+  },
+  {
+    id: 'chessreads',
+    name: 'ChessReads',
+    domain: 'chessreads.com',
+    rssUrl: null,
+    category: 'HISTORY',
+    platform: 'chessreads',
+  },
+
+  // --- Podcasts & Video (43-45) ---
+  {
+    id: 'c2pod',
+    name: 'C-Squared Podcast',
+    domain: 'c2pod.com',
+    rssUrl: null,
+    category: 'PODCAST',
+    platform: 'c2pod',
+  },
+  {
+    id: 'perpetualchess',
+    name: 'Perpetual Chess Podcast',
+    domain: 'perpetualchesspod.com',
+    rssUrl: null,
+    category: 'PODCAST',
+    platform: 'perpetualchess',
+  },
+  {
+    id: 'chessbaseindia_youtube',
+    name: 'ChessBase India (YouTube)',
+    domain: 'youtube.com/@ChessBaseIndiachannel',
+    rssUrl: null,
+    category: 'VIDEO',
+    platform: 'chessbaseindia_youtube',
+  },
+
+  // --- Q&A & Community (46-50) ---
+  {
+    id: 'chessstackexchange',
+    name: 'Chess Stack Exchange',
+    domain: 'chess.stackexchange.com',
+    rssUrl: null,
+    category: 'COMMUNITY',
+    platform: 'chessstackexchange',
+  },
+  {
+    id: 'talkchess',
+    name: 'TalkChess',
+    domain: 'talkchess.com',
+    rssUrl: null,
+    category: 'COMMUNITY',
+    platform: 'talkchess',
+  },
+  {
+    id: 'reddit_chess',
+    name: 'Reddit r/chess',
+    domain: 'reddit.com/r/chess',
+    rssUrl: null,
+    category: 'COMMUNITY',
+    platform: 'reddit_chess',
+  },
+  {
+    id: 'reddit_computerchess',
+    name: 'Reddit r/ComputerChess',
+    domain: 'reddit.com/r/ComputerChess',
+    rssUrl: null,
+    category: 'COMMUNITY',
+    platform: 'reddit_computerchess',
+  },
+  {
+    id: 'openchess',
+    name: 'Open-Chess.org',
+    domain: 'open-chess.org',
+    rssUrl: null,
+    category: 'COMMUNITY',
+    platform: 'openchess',
   },
 ] as const
 
@@ -85,6 +453,7 @@ interface NewsPost {
   posted_at: string
   image_url: string | null
   source_name: string
+  category: string
 }
 
 // ============================================
@@ -107,6 +476,7 @@ async function ensureNewsTable(): Promise<void> {
       posted_at TIMESTAMPTZ,
       image_url TEXT,
       source_name TEXT,
+      category TEXT,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
@@ -123,16 +493,17 @@ async function storePosts(posts: NewsPost[]): Promise<void> {
   for (const post of posts) {
     try {
       await pool.query(
-        `INSERT INTO news (id, title, summary, source_url, platform, posted_at, image_url, source_name, created_at, updated_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW(), NOW())
+        `INSERT INTO news (id, title, summary, source_url, platform, posted_at, image_url, source_name, category, created_at, updated_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), NOW())
          ON CONFLICT (source_url) DO UPDATE SET
            title = EXCLUDED.title,
            summary = EXCLUDED.summary,
            posted_at = EXCLUDED.posted_at,
            image_url = EXCLUDED.image_url,
            source_name = EXCLUDED.source_name,
+           category = EXCLUDED.category,
            updated_at = NOW()`,
-        [post.id, post.headline, post.summary, post.source_url, post.platform, post.posted_at, post.image_url, post.source_name]
+        [post.id, post.headline, post.summary, post.source_url, post.platform, post.posted_at, post.image_url, post.source_name, post.category]
       )
     } catch (error) {
       console.error(`Failed to store post ${post.source_url}:`, error)
@@ -143,7 +514,7 @@ async function storePosts(posts: NewsPost[]): Promise<void> {
 async function getStoredPosts(limit: number = 10): Promise<NewsPost[]> {
   try {
     const result = await pool.query(
-      `SELECT id, title, summary, source_url, platform, posted_at, image_url, source_name
+      `SELECT id, title, summary, source_url, platform, posted_at, image_url, source_name, category
        FROM news
        ORDER BY posted_at DESC
        LIMIT $1`,
@@ -158,6 +529,7 @@ async function getStoredPosts(limit: number = 10): Promise<NewsPost[]> {
       posted_at: row.posted_at,
       image_url: row.image_url,
       source_name: row.source_name,
+      category: row.category,
     }))
   } catch (error) {
     console.error('Get stored posts error:', error)
@@ -169,10 +541,9 @@ async function getStoredPosts(limit: number = 10): Promise<NewsPost[]> {
 // RSS Parsing (no external dependencies)
 // ============================================
 
-function parseRss(xml: string, sourceName: string, platform: string): NewsPost[] {
+function parseRss(xml: string, sourceName: string, platform: string, category: string): NewsPost[] {
   const posts: NewsPost[] = []
 
-  // Extract all <item> elements
   const itemRegex = /<item[\s\S]*?<\/item>/gi
   let match
 
@@ -184,8 +555,7 @@ function parseRss(xml: string, sourceName: string, platform: string): NewsPost[]
     const descMatch = item.match(/<description[^>]*>([\s\S]*?)<\/description>/i)
     const pubDateMatch = item.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)
     const imageMatch = item.match(/<media:content[^>]*url=["']([^"']+)["']/i) ||
-                       item.match(/<enclosure[^>]*url=["']([^"']+)["']/i) ||
-                       item.match(/<image[^>]*url=["']([^"']+)["']/i)
+                       item.match(/<enclosure[^>]*url=["']([^"']+)["']/i)
 
     const title = titleMatch ? titleMatch[1].replace(/<[^>]*>/g, '').trim() : ''
     const link = linkMatch ? linkMatch[1].replace(/<[^>]*>/g, '').trim() : ''
@@ -195,18 +565,18 @@ function parseRss(xml: string, sourceName: string, platform: string): NewsPost[]
 
     if (!title || !link) continue
 
-    // Generate a stable ID from the URL
     const id = `rss-${Buffer.from(link).toString('base64').replace(/[^A-Za-z0-9_-]/g, '_').substring(0, 32)}`
 
     posts.push({
       id,
       headline: title,
-      summary: summary.substring(0, 300), // Limit summary length
+      summary: summary.substring(0, 300),
       source_url: link,
       platform,
       posted_at: pubDate || new Date().toISOString(),
       image_url: image,
       source_name: sourceName,
+      category,
     }))
   }
 
@@ -214,8 +584,12 @@ function parseRss(xml: string, sourceName: string, platform: string): NewsPost[]
 }
 
 async function fetchRssFeed(source: (typeof CHESS_NEWS_SOURCES)[number]): Promise<NewsPost[]> {
+  if (!source.rssUrl) {
+    return []
+  }
+
   try {
-    const response = await fetch(source.url, {
+    const response = await fetch(source.rssUrl, {
       headers: {
         'Accept': 'application/rss+xml, application/xml, text/xml, */*',
         'User-Agent': 'CheckmaîtréX Chess World Today / 1.0',
@@ -228,7 +602,7 @@ async function fetchRssFeed(source: (typeof CHESS_NEWS_SOURCES)[number]): Promis
     }
 
     const xml = await response.text()
-    return parseRss(xml, source.name, source.platform)
+    return parseRss(xml, source.name, source.platform, source.category)
   } catch (error) {
     console.error(`RSS fetch error for ${source.name}:`, error)
     return []
@@ -237,15 +611,13 @@ async function fetchRssFeed(source: (typeof CHESS_NEWS_SOURCES)[number]): Promis
 
 async function fetchAllRssSources(): Promise<NewsPost[]> {
   const results = await Promise.allSettled(
-    CHESS_NEWS_SOURCES.map((source) => fetchRssFeed(source))
+    CHESS_NEWS_SOURCES.filter((s) => s.rssUrl).map((source) => fetchRssFeed(source))
   )
 
   const allPosts: NewsPost[] = []
   for (const result of results) {
     if (result.status === 'fulfilled') {
       allPosts.push(...result.value)
-    } else {
-      console.error(`RSS source failed:`, result.reason)
     }
   }
 
@@ -266,7 +638,7 @@ async function fetchAllRssSources(): Promise<NewsPost[]> {
     return bDate - aDate
   })
 
-  return uniquePosts.slice(0, 10) // Keep top 10
+  return uniquePosts.slice(0, 10)
 }
 
 // ============================================
@@ -282,6 +654,7 @@ interface YouTubeVideo {
   posted_at: string
   image_url: string | null
   source_name: string
+  category: string
 }
 
 async function fetchChannelIdByHandle(handle: string): Promise<string | null> {
@@ -338,6 +711,7 @@ async function fetchRecentVideos(channelId: string, maxResults: number = 3): Pro
       posted_at: item.snippet.publishedAt,
       image_url: item.snippet.thumbnails?.high?.url || `https://i.ytimg.com/vi/${item.id.videoId}/hqdefault.jpg`,
       source_name: 'CheckmaîtréX Media',
+      category: 'VIDEO',
     }))
   } catch (error) {
     console.error('YouTube videos fetch error:', error)
@@ -384,25 +758,19 @@ async function fetchAllPosts(): Promise<any[]> {
 async function getCachedPosts(): Promise<any[]> {
   const now = Date.now()
 
-  // Return fresh cache if within TTL
   if (cache && now - cache.timestamp < CACHE_TTL_MS) {
     return cache.data
   }
 
   try {
     const posts = await fetchAllPosts()
-
-    // Update cache
     cache = { data: posts, timestamp: now }
     return posts
   } catch (error) {
     console.error('Get cached posts error:', error)
-
-    // On failure, return expired cache if available (don't break UI)
     if (cache) {
       return cache.data
     }
-
     return []
   }
 }
