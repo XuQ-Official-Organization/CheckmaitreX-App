@@ -283,6 +283,8 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   )
   const [identifier, setIdentifier] = useState('')
   const [username, setUsername] = useState('')
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
@@ -294,6 +296,8 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   const [errors, setErrors] = useState<{
     identifier?: string
     username?: string
+    firstName?: string
+    lastName?: string
     password?: string
     confirmPassword?: string
     email?: string
@@ -684,29 +688,19 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                 </button>
               </p>
 
-              <div className="cxp-auth-bottomrow">
+              <div className="cxp-auth-bottomrow" style={{ justifyContent: 'center' }}>
                 <button
                   type="submit"
                   className="cxp-auth-footbox"
                   aria-label="Log in with the details filled in"
                   title="Tap to log in"
+                  style={{ borderRadius: '8px' }}
                 >
                   <img
                     src={checkmaitrexLogo}
                     alt=""
                     className="cxp-auth-footlogo"
-                  />
-                </button>
-                <button
-                  type="button"
-                  className="cxp-social-btn"
-                  aria-label="Continue with CheckmaîtréX"
-                  onClick={() => setSocialNotice('Please use your email address to sign in.')}
-                >
-                  <img
-                    src={checkmaitrexLogo}
-                    alt=""
-                    className="cxp-auth-footlogo"
+                    style={{ width: '100%', height: 'auto', borderRadius: '8px' }}
                   />
                 </button>
               </div>
@@ -745,25 +739,39 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
               </div>
 
               <div className="cxp-di-field">
-                <label className="cxp-sr-only" htmlFor="cxp-reg-email">Account Name</label>
-                <div className={`cxp-di ${errors.email ? 'is-error' : ''}`}>
-                  <Mail size={20} aria-hidden="true" className="cxp-di-icon" />
+                <label className="cxp-sr-only" htmlFor="cxp-first-name">First Name</label>
+                <div className={`cxp-di ${errors.firstName ? 'is-error' : ''}`}>
+                  <User size={20} aria-hidden="true" className="cxp-di-icon" />
                   <input
-                    id="cxp-reg-email"
+                    id="cxp-first-name"
                     className="cxp-di-input"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    placeholder="Account Name"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    aria-label="Account Name"
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'cxp-reg-email-error' : undefined}
+                    type="text"
+                    autoComplete="given-name"
+                    placeholder="First Name"
+                    value={firstName}
+                    onChange={(event) => setFirstName(event.target.value)}
+                    aria-label="First Name"
                     disabled={submitting}
                   />
                 </div>
-                {fieldError('cxp-reg-email-error', errors.email)}
+              </div>
+
+              <div className="cxp-di-field">
+                <label className="cxp-sr-only" htmlFor="cxp-last-name">Last Name</label>
+                <div className={`cxp-di ${errors.lastName ? 'is-error' : ''}`}>
+                  <User size={20} aria-hidden="true" className="cxp-di-icon" />
+                  <input
+                    id="cxp-last-name"
+                    className="cxp-di-input"
+                    type="text"
+                    autoComplete="family-name"
+                    placeholder="Last Name"
+                    value={lastName}
+                    onChange={(event) => setLastName(event.target.value)}
+                    aria-label="Last Name"
+                    disabled={submitting}
+                  />
+                </div>
               </div>
 
               <div className="cxp-di-field">
