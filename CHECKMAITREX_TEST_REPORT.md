@@ -37,6 +37,7 @@ Run-to-run variance comes from `tests/auth-api.integration.test.ts`, which calls
 | `npm run build` (validate-chess-corner + audit-daily-quotes + test-chess-corner + `tsc -b` + `vite build`) | **PASS** (exit 0) |
 | `npx tsc --noEmit` (`auth-api/`) | **PASS** (0 errors) |
 | Migrations 001+002 on scratch Neon db `cmx_migration_test` | **PASS** — 34 tables, idempotent re-apply |
+| Local PG16 verification (`scripts/local-pg-verify.ts`, ephemeral Docker postgres:16-alpine) | **PASS — 69 checks / 0 FAIL** (migrations 001-003 apply + idempotent, all 35+ referenced tables exist, 12 key tables' columns verified, 35 FKs, full auth→game→rating→notification→streak→leaderboard→admin SQL flow incl. real `computeRatingChange`) |
 | `curl` production frontend | HTTP 200 |
 | `curl` production auth `/session` | HTTP 200 `NO_SESSION` |
 | `npm audit` | **10 vulns (1 low, 4 moderate, 5 high, 0 critical)** — prior "0 vulnerabilities" claim was incorrect |

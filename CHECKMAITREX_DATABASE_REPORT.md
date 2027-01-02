@@ -60,3 +60,20 @@ Both files: FK constraints, ON DELETE rules, unique constraints, partial indexes
 4. Point auth-api production `DATABASE_URL` at verified connection; smoke test register→verify→login.
 
 **Database status: migrations IMPLEMENTED & scratch-VERIFIED; production BLOCKED on reconciliation + owner approval.**
+
+## Local PostgreSQL 16 verification (2027-01-02)
+
+Independent re-verification against an **ephemeral local postgres:16-alpine Docker container** (localhost only, no volume, thrown away afterwards) — no Neon, no providers, no production access. Harness committed as `scripts/local-pg-verify.ts` (re-runnable; honors `PGVERIFY_URL`).
+
+Results (exact output in commit `scripts/local-pg-verify.ts` run log):
+
+- Migrations `001`, `002`, `003_games_ratings` apply cleanly in order on a fresh PG16 database.
+- All three re-apply cleanly (idempotent).
+- **36 tables** created; every table referenced by `auth-api` handlers exists (35/35 PASS, incl. `friendships`, `search_index`, `tournaments`, `rankings`, `calendar_events`, `news`, `highlights`, `daily_puzzles`, `videos`, `streams`).
+- All critical columns verified present on `user`, `account`, `session`, `verification`, `cmx_accounts`, `games`, `notifications`, `user_streaks`, `user_game_stats`, `cmx_ratings`, `cmx_rating_history`, `admin_audit_log`.
+- **35 foreign keys** declared as designed.
+- Full simulated user→game→rating→notification→admin flow executed with the real production SQL (and the real `computeRatingChange` from `auth-api/lib/ratings.ts`): register path, `requireAuth` session join, completed-game insert, Elo update + `cmx_ratings` upsert (+20 expected at K=32 was validated against the formula itself), `cmx_rating_history` insert, `user_game_stats` upsert, streak insert, notification insert/list/unread-count/mark-read-all, leaderboard query, admin stats/role update/audit insert.
+- **Total: 69 checks, 0 FAIL.**
+
+Not claimed: production applied, deployed, or runtime-verified end-to-end. Production still requires owner-approved reconciliation first (S4).
+
