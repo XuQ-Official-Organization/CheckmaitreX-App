@@ -122,7 +122,9 @@ const passwordChangeSchema = z.object({
 })
 
 const profileUpdateSchema = z.object({
-  username: z.string().min(4, 'Username must be at least 4 characters').max(15, 'Username must be at most 15 characters').regex(/^[a-z0-9_]+$/, 'Username: lowercase, numbers, underscore only').optional(),
+  username: z.string().min(4, 'Username must be at least 4 characters').max(15, 'Username must be at most 15 characters').regex(/^[a-z0-9]{4,15}$/, 'Username: 4-15 lowercase letters and numbers, no spaces').optional(),
+  firstName: z.string().min(4, 'First name must be at least 4 characters').max(15, 'First name must be at most 15 characters').regex(/^[a-zA-Z0-9]{4,15}$/, 'First name: 4-15 letters and numbers, no spaces').optional(),
+  lastName: z.string().min(4, 'Last name must be at least 4 characters').max(15, 'Last name must be at most 15 characters').regex(/^[a-zA-Z0-9]{4,15}$/, 'Last name: 4-15 letters and numbers, no spaces').optional(),
   countryCode: z.string().length(2, 'Invalid country code').regex(/^[A-Z]{2}$/, 'Country code must be 2 uppercase letters').optional().nullable(),
 })
 
@@ -1096,16 +1098,67 @@ app.patch('/api/v1/auth/profile', validateBody(profileUpdateSchema), async (c) =
     }
 
     const userId = sessionResult.rows[0].userId
-    const { username, countryCode } = ((c as any).validatedBody as any)
+    const { username, firstName, lastName, countryCode } = ((c as any).validatedBody as any)
 
-    if (username !== undefined) {
+    // Fetch current user for cooldown + name tracking
+    const currentUserResult = await pool.query(
+      'SELECT name, username, "usernameChangedAt", "firstNameChangedAt", "lastNameChangedAt" FROM "user" WHERE id = $1',
+      [userId]
+    )
+    const currentUser = currentUserResult.rows[0] || {}
+    const currentName = currentUser.name || ''
+    const currentParts = currentName.includes(' ') ? currentName.split(' ') : []
+    const currentFirst = currentParts[0] || ''
+    const currentLast = currentParts.slice(1).join(' ') || ''
+
+    const now = Date.now()
+    const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000
+    const FOURTEEN_DAYS = 14 * 24 * 60 * 60 * 1000
+
+    // Username change: 30-day cooldown, globally unique
+    if (username !== undefined && username !== currentUser.username) {
+      if (currentUser.usernameChangedAt && now - new Date(currentUser.usernameChangedAt).getTime() < THIRTY_DAYS) {
+        return c.json({ success: false, error: 'Username can only be changed once every 30 days', errorCode: 'USERNAME_CHANGE_COOLDOWN' }, 429)
+      }
       const existingUsername = await pool.query('SELECT 1 FROM cmx_accounts WHERE username = $1 AND user_id != $2', [username, userId])
       if (existingUsername.rows.length > 0) {
         return c.json({ success: false, error: 'Username taken', errorCode: 'DUPLICATE_USERNAME' }, 409)
       }
-
-      await pool.query('UPDATE "user" SET username = $1, "updatedAt" = NOW() WHERE id = $2', [username, userId])
+      await pool.query('UPDATE "user" SET username = $1, "usernameChangedAt" = NOW(), "updatedAt" = NOW() WHERE id = $2', [username, userId])
       await pool.query('UPDATE cmx_accounts SET username = $1, updated_at = NOW() WHERE user_id = $2', [username, userId])
+    }
+
+    // First/Last name change: 14-day cooldown each (independent), full name globally unique
+    const newFirst = firstName !== undefined ? firstName : currentFirst
+    const newLast = lastName !== undefined ? lastName : currentLast
+    const nameChanged = (firstName !== undefined && firstName !== currentFirst) || (lastName !== undefined && lastName !== currentLast)
+
+    if (firstName !== undefined && firstName !== currentFirst) {
+      if (currentUser.firstNameChangedAt && now - new Date(currentUser.firstNameChangedAt).getTime() < FOURTEEN_DAYS) {
+        return c.json({ success: false, error: 'First name can only be changed once every 14 days', errorCode: 'FIRST_NAME_CHANGE_COOLDOWN' }, 429)
+      }
+    }
+    if (lastName !== undefined && lastName !== currentLast) {
+      if (currentUser.lastNameChangedAt && now - new Date(currentUser.lastNameChangedAt).getTime() < FOURTEEN_DAYS) {
+        return c.json({ success: false, error: 'Last name can only be changed once every 14 days', errorCode: 'LAST_NAME_CHANGE_COOLDOWN' }, 429)
+      }
+    }
+
+    if (nameChanged) {
+      const newFullName = `${newFirst} ${newLast}`.trim()
+      const existingName = await pool.query('SELECT 1 FROM "user" WHERE name = $1 AND id != $2', [newFullName, userId])
+      if (existingName.rows.length > 0) {
+        return c.json({ success: false, error: 'This name is already in use', errorCode: 'DUPLICATE_NAME' }, 409)
+      }
+      const updates: string[] = ['name = $1', '"updatedAt" = NOW()']
+      const params: any[] = [newFullName]
+      if (firstName !== undefined && firstName !== currentFirst) {
+        updates.push('"firstNameChangedAt" = NOW()')
+      }
+      if (lastName !== undefined && lastName !== currentLast) {
+        updates.push('"lastNameChangedAt" = NOW()')
+      }
+      await pool.query(`UPDATE "user" SET ${updates.join(', ')} WHERE id = $${params.length + 1}`, [...params, userId])
     }
 
     if (countryCode !== undefined) {

@@ -20,6 +20,9 @@ CREATE TABLE IF NOT EXISTS "user" (
     "accountStatus" TEXT NOT NULL DEFAULT 'pending_verification',
     "verifiedBadge" BOOLEAN NOT NULL DEFAULT FALSE,
     role TEXT NOT NULL DEFAULT 'user',
+    "usernameChangedAt" TIMESTAMPTZ,
+    "firstNameChangedAt" TIMESTAMPTZ,
+    "lastNameChangedAt" TIMESTAMPTZ,
     "createdAt" TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     "updatedAt" TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
@@ -169,3 +172,8 @@ CREATE TRIGGER update_cmx_sessions_updated_at BEFORE UPDATE ON cmx_sessions
 -- Ensure first_name/last_name columns exist on already-deployed cmx_accounts
 ALTER TABLE cmx_accounts ADD COLUMN IF NOT EXISTS first_name TEXT;
 ALTER TABLE cmx_accounts ADD COLUMN IF NOT EXISTS last_name TEXT;
+
+-- Ensure change-cooldown columns exist on already-deployed "user" table
+ALTER TABLE "user" ADD COLUMN IF NOT EXISTS "usernameChangedAt" TIMESTAMPTZ;
+ALTER TABLE "user" ADD COLUMN IF NOT EXISTS "firstNameChangedAt" TIMESTAMPTZ;
+ALTER TABLE "user" ADD COLUMN IF NOT EXISTS "lastNameChangedAt" TIMESTAMPTZ;
