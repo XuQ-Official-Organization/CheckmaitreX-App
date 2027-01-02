@@ -541,7 +541,7 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
     await pool.query(
       `INSERT INTO "user" (id, name, email, "emailVerified", username, "cmxPlayerId", "accountStatus", "verifiedBadge", role, "createdAt", "updatedAt")
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), NOW())`,
-      [userId, username, email.toLowerCase(), true, username, cmxPlayerId, 'active', false, 'user']
+      [userId, `${firstName} ${lastName}`, email.toLowerCase(), true, username, cmxPlayerId, 'active', false, 'user']
     )
 
     await pool.query(
@@ -551,9 +551,9 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
     )
 
     await pool.query(
-      `INSERT INTO cmx_accounts (user_id, cmx_player_id, username, email, first_name, last_name, account_status, verified_badge, country_code)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-      [userId, cmxPlayerId, username, email.toLowerCase(), firstName, lastName, 'active', false, countryCode.toUpperCase()]
+      `INSERT INTO cmx_accounts (user_id, cmx_player_id, username, email, account_status, verified_badge, country_code)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [userId, cmxPlayerId, username, email.toLowerCase(), 'active', false, countryCode.toUpperCase()]
     )
 
     // Create session for auto-login
@@ -596,9 +596,8 @@ app.post('/api/v1/auth/login', validateBody(loginSchema), async (c) => {
       if (result.rows.length > 0) email = result.rows[0].email
     } else if (identifier.includes(' ')) {
       const parts = identifier.trim().split(/\s+/)
-      const first = parts[0]
-      const last = parts[1]
-      const result = await pool.query('SELECT email FROM cmx_accounts WHERE first_name = $1 AND last_name = $2', [first, last])
+      const fullName = parts.join(' ')
+      const result = await pool.query('SELECT email FROM "user" WHERE name = $1', [fullName])
       if (result.rows.length > 0) email = result.rows[0].email
     } else {
       const result = await pool.query('SELECT email FROM cmx_accounts WHERE username = $1', [identifier])
