@@ -139,12 +139,11 @@ const featureDestinations: Record<string, string> = {
 }
 
 const ratings = [
-  { name: 'Bullet', rating: '—' },
-  { name: 'Blitz', rating: '—' },
-  { name: 'Rapid', rating: '—' },
-  { name: 'Classical', rating: '—' },
-  { name: 'Daily', rating: '—' },
-  { name: 'All Stats', rating: '—' },
+  { name: 'Bullet', rating: 400 },
+  { name: 'Blitz', rating: 400 },
+  { name: 'Rapid', rating: 400 },
+  { name: 'Classical', rating: 400 },
+  { name: 'Daily', rating: 400 },
 ]
 
 const friends = [
@@ -656,12 +655,168 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
     timeZone: welcomeTimeZone,
   }).format(currentTime)
 
-  const dailyDiscoveryItems = [
-    'Puzzle of the Day', 'Player of the Day', 'Game of the Day', 'Move of the Day',
-    'Opening of the Day', 'Strategy of the Day', 'Tactic of the Day', 'Lesson of the Day',
-    'Endgame of the Day', 'Chess History of the Day', 'Chess Term of the Day', 'Quote of the Day',
+  const DAILY_DISCOVERY_ITEMS = [
+    {
+      id: 'puzzle-of-the-day',
+      title: 'Puzzle of the Day',
+      subtitle: 'Tactical Training',
+      description: 'Find the winning move in this tactical position.',
+      type: 'puzzle',
+      icon: 'Puzzle',
+      iconColor: '#B38724',
+      difficulty: 'Intermediate',
+      color: 'White to move',
+      action: 'Solve Puzzle',
+      route: '/puzzles/solve',
+    },
+    {
+      id: 'player-of-the-day',
+      title: 'Player of the Day',
+      subtitle: 'Magnus Carlsen',
+      description: 'World #1 rated player, 2850+ Classical rating.',
+      type: 'player',
+      icon: 'UserRound',
+      iconColor: '#B38724',
+      rating: 2850,
+      country: 'Norway',
+      action: 'View Profile',
+      route: '/profile',
+    },
+    {
+      id: 'game-of-the-day',
+      title: 'Game of the Day',
+      subtitle: 'Morphy vs Duke Karl, 1858',
+      description: 'The famous Opera Game - a brilliant queen sacrifice.',
+      type: 'game',
+      icon: 'ChessBoard',
+      iconColor: '#E5A000',
+      moves: '1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 17.Qb8+!! Nxb8 18.Rd8#',
+      action: 'View Game',
+      route: '/play/analysis',
+    },
+    {
+      id: 'move-of-the-day',
+      title: 'Move of the Day',
+      subtitle: '17...Rd8#',
+      description: 'The decisive back-rank mate that ended the Opera Game.',
+      type: 'move',
+      icon: 'ChevronRight',
+      iconColor: '#B38724',
+      notation: '17.Rd8#',
+      context: 'Black to move and win',
+      action: 'Analyze Move',
+      route: '/play/analysis',
+    },
+    {
+      id: 'opening-of-the-day',
+      title: 'Opening of the Day',
+      subtitle: 'Sicilian Defense',
+      description: '1.e4 c5 - The most popular and aggressive response to 1.e4.',
+      type: 'opening',
+      icon: 'Layers',
+      iconColor: '#B38724',
+      moves: '1.e4 c5',
+      variation: 'Sicilian Defense',
+      action: 'Study Opening',
+      route: '/learn/openings',
+    },
+    {
+      id: 'strategy-of-the-day',
+      title: 'Strategy of the Day',
+      subtitle: 'Center Control',
+      description: 'Control the center squares to gain space and mobility.',
+      type: 'strategy',
+      icon: 'Compass',
+      iconColor: '#B38724',
+      concept: 'Control d4, d5, e4, e5',
+      explanation: 'Central squares give your pieces maximum mobility.',
+      action: 'Learn More',
+      route: '/learn/strategy',
+    },
+    {
+      id: 'tactic-of-the-day',
+      title: 'Tactics of the Day',
+      subtitle: 'Fork',
+      description: 'A single piece attacks two or more enemy pieces simultaneously.',
+      type: 'tactic',
+      icon: 'Layers',
+      iconColor: '#E5A000',
+      tactic: 'Fork',
+      example: 'Knight fork on d7 attacking King and Queen',
+      action: 'Practice Tactics',
+      route: '/puzzles/solve',
+    },
+    {
+      id: 'lesson-of-the-day',
+      title: 'Lesson of the Day',
+      subtitle: 'Opening Principles',
+      description: 'Control the center, develop pieces, castle early.',
+      type: 'lesson',
+      icon: 'BookOpen',
+      iconColor: '#B38724',
+      topic: 'Opening Principles',
+      points: ['Control the center', 'Develop pieces', 'Castle early', 'Don\'t move same piece twice'],
+      action: 'Start Lesson',
+      route: '/learn/lessons',
+    },
+    {
+      id: 'endgame-of-the-day',
+      title: 'Endgame of the Day',
+      subtitle: 'King and Pawn vs King',
+      description: 'The fundamental endgame every player must know.',
+      type: 'endgame',
+      icon: 'Crown',
+      iconColor: '#B38724',
+      position: 'White: Ke6, pawn e5  Black: Ke8',
+      result: 'Win for White',
+      action: 'Practice Endgame',
+      route: '/play/practice',
+    },
+    {
+      id: 'chess-history-of-the-day',
+      title: 'Chess History of the Day',
+      subtitle: 'Paul Morphy, 1837-1884',
+      description: 'The American chess prodigy who dominated European chess in the 1850s.',
+      type: 'history',
+      icon: 'BookOpen',
+      iconColor: '#B38724',
+      person: 'Paul Morphy',
+      era: '1837-1884',
+      achievement: 'Unofficial World Champion',
+      action: 'Read Biography',
+      route: '/learn/history',
+    },
+    {
+      id: 'chess-term-of-the-day',
+      title: 'Chess Term of the Day',
+      subtitle: 'Zugzwang',
+      description: 'A situation where any move worsens your position.',
+      type: 'term',
+      icon: 'BookOpen',
+      iconColor: '#B38724',
+      term: 'Zugzwang',
+      definition: 'A situation where any move worsens your position.',
+      example: 'King and pawn endgames often feature zugzwang.',
+      action: 'Learn More',
+      route: '/learn/terms',
+    },
+    {
+      id: 'quote-of-the-day',
+      title: 'Quote of the Day',
+      subtitle: 'Garry Kasparov',
+      description: '"Chess is mental torture."',
+      type: 'quote',
+      icon: 'Quote',
+      iconColor: '#B38724',
+      quote: '"Chess is mental torture."',
+      author: 'Garry Kasparov',
+      context: 'World Champion 1985-2000',
+      action: 'Read More Quotes',
+      route: '/learn/quotes',
+    },
   ]
-  const dailyDiscoveryTitle = dailyDiscoveryItems[dailyDiscoveryIndex]
+  const dailyDiscoveryTitle = DAILY_DISCOVERY_ITEMS[dailyDiscoveryIndex].title
+  const dailyDiscoveryItem = DAILY_DISCOVERY_ITEMS[dailyDiscoveryIndex]
 
   const verifiedTitle =
     playerProfile.chessTitle &&
@@ -957,31 +1112,30 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
           <span className="cx-preview-tag">DAILY FEATURE</span>
         </div>
         <div className="cx-puzzle-day-card">
-          {dailyDiscoveryTitle === 'Puzzle of the Day' ? (
+          {dailyDiscoveryItem.type === 'puzzle' ? (
             <>
               <div className="cx-puzzle-board" role="img" aria-label="Illustrative chess puzzle board">
-                {['♜','','','♚','','','', '', '','','♟','','♟','','','', '','','','','♙','','','', '','','♙','','','','','', '','','','','♕','','','', '','','','','','','','', '','','','','','','','', '','','','','♔','','',''].map((piece, index) => (
+                {['♜','','','♚','','','', '', '','','♟','','♟','','','', '','','','','♙','','','', '','','♙','','','','','', '','','','','♕','','','', '','','','','','','','', '','','','','♔','','',''].map((piece, index) => (
                   <span className={(Math.floor(index / 8) + index % 8) % 2 === 0 ? 'light' : 'dark'} key={index}>{piece}</span>
                 ))}
               </div>
               <div className="cx-puzzle-copy">
                 <span className="cx-puzzle-kicker">TODAY'S POSITION · PREVIEW</span>
-                <h3>Find the best move</h3>
-                <p>Test your calculation with one carefully selected position. Solve it to reveal the tactical idea.</p>
-                <div className="cx-puzzle-meta"><span>Difficulty: Intermediate</span><span>White to move</span></div>
-                <button type="button" className="cx-discovery-action" onClick={() => navigate('/puzzles/solve')}>Solve Puzzle <ChevronRight size={16} /></button>
+                <h3>{dailyDiscoveryItem.title}</h3>
+                <p>{dailyDiscoveryItem.description}</p>
+                <div className="cx-puzzle-meta"><span>{dailyDiscoveryItem.difficulty}</span><span>{dailyDiscoveryItem.color}</span></div>
+                <button type="button" className="cx-discovery-action" onClick={() => navigate(dailyDiscoveryItem.route)}>Solve Puzzle <ChevronRight size={16} /></button>
               </div>
             </>
           ) : (
             <div className="cx-puzzle-copy">
-              <span className="cx-puzzle-kicker">DAILY CHESS DISCOVERY</span>
+              <span className="cx-puzzle-kicker">{dailyDiscoveryItem.title}</span>
               <h3>{dailyDiscoveryTitle}</h3>
-              <p>Today's featured chess content. Tap to explore the full presentation.</p>
-              <button type="button" className="cx-discovery-action" onClick={() => navigate('/daily-chess-discovery')}>Explore <ChevronRight size={16} /></button>
+              <p>{dailyDiscoveryItem.description}</p>
+              <button type="button" className="cx-discovery-action" onClick={() => navigate(dailyDiscoveryItem.route)}>{dailyDiscoveryItem.action} <ChevronRight size={16} /></button>
             </div>
           )}
         </div>
-      </section>
 
       <section className="cx-section" aria-label="Tournaments">
         <div className="cx-section-heading">
@@ -1485,7 +1639,8 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
             ))}
           </div>
         </section>
-
+        </section>
+        
         <footer className="cx-home-footer">
           © {new Date().getFullYear()} CheckmaîtréX • All rights reserved.
           <span>Calculate. Conquer. Checkmate.</span>

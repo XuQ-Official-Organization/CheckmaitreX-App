@@ -26,6 +26,7 @@ import GlassButton from '../../../shared/components/glass/GlassButton'
 import { repository } from '../../../shared/data/repository'
 import GlassToggle from '../../../shared/components/glass/GlassToggle'
 import LiquidGlassSurface from '../../../shared/components/glass/LiquidGlassSurface'
+import { LICHESS_BOARD_THEMES } from '../../../shared/data/lichessThemes'
 import '../styles/SettingsPage.css'
 
 function initialBoardTheme(): string {
@@ -216,9 +217,16 @@ function SettingsPage() {
                     <label style={{ display: 'grid', gap: 6 }}>
                       <span>Chessboard theme</span>
                       <select className="glass-select" value={boardTheme} onChange={(e) => applyBoardTheme(e.target.value)}>
-                        <option value="classic">Classic warm</option>
-                        <option value="midnight">Midnight</option>
-                        <option value="forest">Forest</option>
+                        <optgroup label="Built-in">
+                          <option value="classic">Classic warm</option>
+                          <option value="midnight">Midnight</option>
+                          <option value="forest">Forest</option>
+                        </optgroup>
+                        <optgroup label="Lichess boards">
+                          {LICHESS_BOARD_THEMES.map((t) => (
+                            <option key={t.id} value={`lichess:${t.id}`}>{t.name}</option>
+                          ))}
+                        </optgroup>
                       </select>
                     </label>
                     <p style={{ margin: 0, color: 'var(--cx-muted)', fontSize: 12 }}>
@@ -259,9 +267,16 @@ function SettingsPage() {
                     <label style={{ display: 'grid', gap: 6 }}>
                       <span>Board theme</span>
                       <select className="glass-select" value={boardTheme} onChange={(e) => applyBoardTheme(e.target.value)}>
-                        <option value="classic">Classic warm</option>
-                        <option value="midnight">Midnight</option>
-                        <option value="forest">Forest</option>
+                        <optgroup label="Built-in">
+                          <option value="classic">Classic warm</option>
+                          <option value="midnight">Midnight</option>
+                          <option value="forest">Forest</option>
+                        </optgroup>
+                        <optgroup label="Lichess boards">
+                          {LICHESS_BOARD_THEMES.map((t) => (
+                            <option key={t.id} value={`lichess:${t.id}`}>{t.name}</option>
+                          ))}
+                        </optgroup>
                       </select>
                     </label>
                     <GlassToggle checked={true} onChange={() => {}} disabled label="Show coordinates on board" />

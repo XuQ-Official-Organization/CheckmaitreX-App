@@ -1,8 +1,9 @@
 import type { Chess, Color, Move, PieceSymbol } from 'chess.js'
 import { useRef } from 'react'
 import './ChessBoard.css'
+import { LICHESS_BOARD_THEMES } from '../../data/lichessThemes'
 
-export type BoardTheme = 'classic' | 'midnight' | 'forest'
+export type BoardTheme = 'classic' | 'midnight' | 'forest' | string
 
 type Props = {
   game: Chess
@@ -116,8 +117,17 @@ function ChessBoard({
   }
 
 
+  // Resolve lichess image theme
+  const lichessTheme = boardTheme.startsWith('lichess:')
+    ? LICHESS_BOARD_THEMES.find((t) => t.id === boardTheme.replace('lichess:', ''))
+    : null
+
+  const frameStyle = lichessTheme
+    ? { backgroundImage: `url(${lichessTheme.url})`, backgroundSize: 'cover', backgroundRepeat: 'no-repeat' }
+    : undefined
+
   return (
-    <div className="cx-board-frame glass-refract" data-board-theme={boardTheme}>
+    <div className="cx-board-frame glass-refract" data-board-theme={boardTheme} style={frameStyle}>
       <div className="cx-board-grid" ref={gridRef} aria-label="Chessboard" onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd}>
         {ranks.map((rank, rowIndex) =>
           files.map((file, colIndex) => {

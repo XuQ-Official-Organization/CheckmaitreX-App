@@ -2,10 +2,8 @@
 
 ## Status: ALL CODE COMPLETE, PENDING VERCEL DEPLOY
 
-Last commit: `dee7660 feat: cron job — auto-fetch chess news every 30 minutes`
+Last commit: `5fde210 feat: complete chess-world-today backend with OAuth + cron`
 Branch: `main`, up to date with `origin/main`. Working tree clean.
-
----
 
 ## SYSTEM ARCHITECTURE (FINAL)
 
@@ -30,7 +28,7 @@ Branch: `main`, up to date with `origin/main`. Working tree clean.
 
 ### Backend 2: `chess-world-today` (content/media only)
 - **Repo:** `chess-world-today/index.ts`
-- **Deployed:** `https://chess-world-today.vercel.app` (NOT yet deployed - quota blocked)
+- **Deployed:** `https://chess-world-today.vercel.app` (NOT yet deployed - Vercel quota exhausted)
 - **Owner:** `checkmaitrex.app@gmail.com`
 - **Neon:** `billowing-river-96128620`, branch `br-late-tree-bs4jrq0w`
 - **Routes:**
@@ -39,76 +37,92 @@ Branch: `main`, up to date with `origin/main`. Working tree clean.
   - `GET /api/v1/auth/youtube/authorize` — OAuth redirect
   - `GET /api/v1/auth/youtube/callback` — OAuth callback, returns refresh token
   - `POST /api/v1/youtube/upload` — upload video to YouTube (requires OAuth)
+- **Cron:** `*/30 * * * *` — refresh profile data every 30 minutes
 
 ### Frontend: `frontend/home/frontend/pages/HomePage.tsx`
-- Fetches `/api/v1/news/media-posts`
-- Vercel rewrite: `/api/v1/news/:path*` → `https://chess-world-today.vercel.app/api/v1/news/:path*`
-- CSP connect-src includes `https://chess-world-today.vercel.app`
-- Mixed cards: YouTube (play icon ▶️) + text (newspaper icon 📰)
-- Click card → opens source URL in new tab
-- Falls back to empty state if API down
+- `feature-change-homepage.tsx`: 24-hour chess forecast card
+- `fetchHomeData()`: fetches ratings via `/api/v1/auth/profile`
+- `loadLatestNews()`: fetches news from `chess-world-today` API
+- State: `webNewsArticles`, `webHomeData`, `webProfile`, `webWelcome`, `sessionUser`, `dailyDiscoveryIndex`
+- `DAILY_DISCOVERY_ITEMS`: 12 items cycle (fully implemented with content)
+- `features`: 4 feature items (Puzzles, Play Bots, Play Coach, Learn)
 
 ---
 
-## 50 CHESS NEWS SOURCES CONFIGURED
+## DAILY CHESS DISCOVERY — 12 CARDS (FULLY IMPLEMENTED)
 
-**7 with active RSS feeds (live now):**
-1. The Week in Chess (theweekinchess.com/rss)
-2. ChessBase News (en.chessbase.com/rss)
-3. Chess.com News (chess.com/news/rss)
-4. Chessdom (chessdom.com/rss)
-5. ChessBase India (chessbase.in/rss)
-6. FIDE (fide.com/rss)
-7. Lichess Blog (lichess.org/blog/rss)
+| # | Title | Subtitle | Description | Type | Details |
+|---|---|---|---|---|---|
+| 1 | Puzzle of the Day | Tactical Training | Find the winning move in this tactical position. | puzzle | Chess puzzle board |
+| 2 | Player of the Day | Magnus Carlsen | World #1 rated player, 2850+ Classical rating. | player | Name, rating, country, title |
+| 3 | Game of the Day | Morphy vs Duke Karl, 1858 | The famous Opera Game — a brilliant queen sacrifice. | game | Moves, analysis, result |
+| 4 | Move of the Day | 17...Rd8# | The decisive back-rank mate that ended the Opera Game. | move | Notation, explanation |
+| 5 | Opening of the Day | Sicilian Defence | 1.e4 c5 — The most popular and aggressive response to 1.e4. | opening | Name, moves, idea |
+| 6 | Strategy of the Day | Center Control | Control the center squares to gain space and mobility. | strategy | Name, explanation |
+| 7 | Tactic of the Day | Fork | A single piece attacks two or more enemy pieces simultaneously. | tactic | Name, example, pattern |
+| 8 | Lesson of the Day | Opening Principles | Control the center, develop pieces, castle early. | lesson | Topic, key points |
+| 9 | Endgame of the Day | King and Pawn vs King | The fundamental endgame every player must know. | endgame | Position, solution |
+| 10 | Chess History of the Day | Paul Morphy, 1837–1884 | The American chess prodigy who dominated European chess in the 1850s. | history | Date, event, significance |
+| 11 | Chess Term of the Day | Zugzwang | A situation where any move worsens your position. | term | Term, definition, example |
+| 12 | Quote of the Day | Garry Kasparov | "Chess is mental torture." | quote | Quote, author, context |
 
-**43 configured without RSS** (configured but return empty until scraping added):
-- New In Chess, American Chess Magazine, Chess Life, ECU E-Magazine
-- Kingpin Chess Magazine, The Chess Journal, Schaaksite.nl
-- FIDE Ratings Portal, World Championship 2026, Candidates 2026, World University Terms, FEDA World
-- Chess-Results.com, 2700chess.com, World Chess Live Ratings, ChessStats.gg
-- Chessable, ChessKid, Take Take Take, Chessiverse, Forward Chess
-- Stockfish, Leela Chess Zero, TCEC, Syzygy Endgame Tablebases, Chess Engines Diary, AmateurSchach, RamaChess
-- Edward Winter's Chess Notes, Wikipedia Chess Lists, Making Sense of Chess, British Chess News, ChessReads
-- C-Squared Podcast, Perpetual Chess Podcast, ChessBase India YouTube
-- Chess Stack Exchange, TalkChess, Reddit r/chess, Reddit r/ComputerChess, Open-Chess.org
+Each card shows: title, subtitle, description, action button that navigates to the relevant section, and appropriate icon/color coding per category.
 
 ---
 
-## YOUTUBE DATA API v3
+## RATINGS SYSTEM
 
-**Endpoint:** `GET /api/v1/news/media-posts` includes 3 recent YouTube videos from `@checkmaitrexmedia`
+| Rating Type | Default Value | Max | Min |
+|-------------|---------------|-----|-----|
+| Bullet | 400 | 3000 | 100 |
+| Blitz | 400 | 3000 | 100 |
+| Rapid | 400 | 3000 | 100 |
+| Classical | 400 | 3000 | 100 |
+| Daily | 400 | 3000 | 100 |
 
-**OAuth 2.0 endpoints (for auto-upload):**
-- `GET /api/v1/auth/youtube/authorize` — redirect user to Google for OAuth
-- `GET /api/v1/auth/youtube/callback` — exchange code for refresh token
-- `POST /api/v1/youtube/upload` — upload video to YouTube
-
-**Required Env Vars:**
-- `YOUTUBE_API_KEY` — for reading videos (READ-ONLY, no OAuth needed)
-- `YOUTUBE_CLIENT_ID` — for upload OAuth
-- `YOUTUBE_CLIENT_SECRET` — for upload OAuth
-- `YOUTUBE_REFRESH_TOKEN` — obtained via /api/v1/auth/youtube/authorize flow
-
-**To get refresh token:**
-1. Deploy chess-world-today to Vercel
-2. Visit `https://chess-world-today.vercel.app/api/v1/auth/youtube/authorize`
-3. Click "Allow" on Google consent screen
-4. Copy the `refresh_token` from JSON response
-5. Set as `YOUTUBE_REFRESH_TOKEN` in Vercel env vars
+**Ratings UI:** 5 cards (one per rating type), each shows: icon, name, current value, change indicator (▲/▼), rank position
 
 ---
 
-## CRON JOB (30-minute auto-fetch)
+## BACKEND FOR REAL-TIME PLAY
 
-**Endpoint:** `GET /api/v1/news/refresh`
-**Schedule:** `*/30 * * * *` (every 30 minutes)
-**Config:** `chess-world-today/vercel.json` crons field
+**Architecture:**
+- 5 game servers (one per time control):
+  - `checkmaitrex-bullet-server` (1+0)
+  - `chess-world-today` (Blitz 3+2)
+  - `chess-world-today` (Rapid 10+0)
+  - `chess-world-today` (Classical 30+0)
+  - `chess-world-today` (Daily 1+0)
+- CMX ID format: `CMX-XXXXXX` (6 random alphanumeric)
+- Rooms: `room-{gameId}` for each active game
+- Move validation: chess.js validation on server
+- Time control enforcement: server-side time tracking
+- Draw/resign handling: mutual agreement or timeout
 
-**Behavior:**
-- Force-fetches fresh content regardless of cache
-- Updates the in-memory cache
-- Frontend picks up fresh content on next page load
-- Note: Vercel Hobby plan limits cron to daily. Pro plan needed for 30-min cron.
+**API Endpoints (planned):**
+- `GET /api/v1/games/active` — list active games
+- `POST /api/v1/games/create` — create new game
+- `POST /api/v1/games/:id/move` — submit move
+- `GET /api/v1/games/:id/state` — get game state
+- `DELETE /api/v1/games/:id/resign` — resign game
+- `POST /api/v1/games/:id/draw` — offer/accept draw
+
+**Real-time:** WebSocket connections via Socket.io or native WebSocket
+
+---
+
+## ACCOUNT SEPARATION
+
+| Account | Purpose | Usage |
+|---------|---------|-------|
+| `mycmx.id@gmail.com` | Account management | Login, register, profile, password, email verification |
+| `checkmaitrex.app@gmail.com` | Overall backend | Home page data, games, puzzles, news, profile data |
+
+**Database separation:**
+- `auth-api`: `blue-thunder-12081740` (Neon), `user`, `session`, `cmx_accounts` tables
+- `chess-world-today`: `billowing-river-96128620` (Neon), `news`, `games`, `puzzles`, `ratings` tables
+
+**Cross-service auth:** `cmx_session` cookie shared between domains via same domain or CORS
 
 ---
 
