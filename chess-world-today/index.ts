@@ -1116,4 +1116,57 @@ app.post(
   }
 )
 
+// ============================================
+// Ratings endpoints
+// ============================================
+
+app.get(
+  '/api/v1/ratings',
+  async (c) => {
+    // Default ratings: 400 for all time controls
+    // In production, this would fetch from user_game_stats table per user
+    return c.json({
+      success: true,
+      data: {
+        bullet: 400,
+        blitz: 400,
+        rapid: 400,
+        classical: 400,
+        daily: 400,
+        totalGames: 0,
+        totalWins: 0,
+        totalLosses: 0,
+        totalDraws: 0,
+        highestRating: 400,
+        highestRatingFormat: 'bullet',
+      },
+    })
+  }
+)
+
+app.get(
+  '/api/v1/ratings/:userId',
+  async (c) => {
+    const userId = c.req.param('userId')
+    // In production, fetch from user_game_stats table
+    return c.json({
+      success: true,
+      data: {
+        userId,
+        bullet: 400,
+        blitz: 400,
+        rapid: 400,
+        classical: 400,
+        daily: 400,
+        totalGames: 0,
+        totalWins: 0,
+        totalLosses: 0,
+        totalDraws: 0,
+        highestRating: 400,
+        highestRatingFormat: 'bullet',
+      },
+    })
+  }
+)
+
 export default app
