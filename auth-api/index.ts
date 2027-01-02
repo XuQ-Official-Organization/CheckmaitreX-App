@@ -524,6 +524,12 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
       return c.json({ success: false, error: 'Username taken', errorCode: 'DUPLICATE_USERNAME' }, 409)
     }
 
+    // Full names are unique too, matching the profile-change rule.
+    const existingName = await pool.query('SELECT 1 FROM "user" WHERE lower(name) = lower($1)', [`${firstName} ${lastName}`])
+    if (existingName.rows.length > 0) {
+      return c.json({ success: false, error: 'This name is already in use', errorCode: 'DUPLICATE_NAME' }, 409)
+    }
+
     // Anti-spam: one account per device/IP per day
     const ip = c.req.header('x-forwarded-for') || c.req.header('x-real-ip') || 'unknown'
     const fpKey = deviceFingerprint ? `register:fp:${deviceFingerprint}` : null
@@ -612,10 +618,10 @@ app.post('/api/v1/auth/login', validateBody(loginSchema), async (c) => {
     } else if (identifier.includes(' ')) {
       const parts = identifier.trim().split(/\s+/)
       const fullName = parts.join(' ')
-      const result = await pool.query('SELECT email FROM "user" WHERE name = $1', [fullName])
+      const result = await pool.query('SELECT email FROM "user" WHERE lower(name) = lower($1)', [fullName])
       if (result.rows.length > 0) email = result.rows[0].email
     } else {
-      const result = await pool.query('SELECT email FROM cmx_accounts WHERE username = $1', [identifier])
+      const result = await pool.query('SELECT email FROM cmx_accounts WHERE username = $1', [identifier.toLowerCase()])
       if (result.rows.length > 0) email = result.rows[0].email
     }
 
@@ -652,7 +658,9 @@ app.post('/api/v1/auth/login', validateBody(loginSchema), async (c) => {
       [generateId(), userIdLogin, sessionToken, expiresAt]
     )
 
-    const cmxData = await pool.query('SELECT cmx_player_id, username, account_status, verified_badge FROM cmx_accounts WHERE user_id = $1', [userIdLogin])
+    const cmxData = await pool.query('SELECT cmx_player_id, username, account_status, verified_badge, country_code FROM cmx_accounts WHERE user_id = $1', [userIdLogin])
+    const userRow = await pool.query('SELECT id, email, name, username, "cmxPlayerId" FROM "user" WHERE id = $1', [userIdLogin])
+    const user = userRow.rows[0]
 
     c.header('Set-Cookie', `cmx_session=${sessionToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${rememberMe ? 90*24*60*60 : 30*24*60*60}`)
 
@@ -664,12 +672,13 @@ app.post('/api/v1/auth/login', validateBody(loginSchema), async (c) => {
       data: {
         user: {
           id: userIdLogin,
-          email,
-          name: cmxData.rows[0]?.username || 'User',
-          cmxPlayerId: cmxData.rows[0]?.cmx_player_id,
-          username: cmxData.rows[0]?.username,
+          email: user?.email || email,
+          name: user?.name || cmxData.rows[0]?.username || 'User',
+          cmxPlayerId: user?.cmxPlayerId || cmxData.rows[0]?.cmx_player_id,
+          username: user?.username || cmxData.rows[0]?.username,
           accountStatus: cmxData.rows[0]?.account_status || 'pending_verification',
-          verifiedBadge: cmxData.rows[0]?.verified_badge || false
+          verifiedBadge: cmxData.rows[0]?.verified_badge || false,
+          countryCode: cmxData.rows[0]?.country_code || null
         },
         sessionExpires: expiresAt.toISOString()
       }
@@ -700,7 +709,7 @@ app.get('/api/v1/auth/session', async (c) => {
     }
 
     const session = sessionResult.rows[0]
-    const cmxData = await pool.query('SELECT cmx_player_id, username, account_status, verified_badge FROM cmx_accounts WHERE user_id = $1', [session.userId])
+    const cmxData = await pool.query('SELECT cmx_player_id, username, account_status, verified_badge, country_code FROM cmx_accounts WHERE user_id = $1', [session.userId])
 
     return c.json({
       success: true,
@@ -713,7 +722,8 @@ app.get('/api/v1/auth/session', async (c) => {
           cmxPlayerId: cmxData.rows[0]?.cmx_player_id,
           username: cmxData.rows[0]?.username,
           accountStatus: cmxData.rows[0]?.account_status || 'pending_verification',
-          verifiedBadge: cmxData.rows[0]?.verified_badge || false
+          verifiedBadge: cmxData.rows[0]?.verified_badge || false,
+          countryCode: cmxData.rows[0]?.country_code || null
         },
         sessionExpires: session.expiresAt
       }
@@ -1146,7 +1156,7 @@ app.patch('/api/v1/auth/profile', validateBody(profileUpdateSchema), async (c) =
 
     if (nameChanged) {
       const newFullName = `${newFirst} ${newLast}`.trim()
-      const existingName = await pool.query('SELECT 1 FROM "user" WHERE name = $1 AND id != $2', [newFullName, userId])
+      const existingName = await pool.query('SELECT 1 FROM "user" WHERE lower(name) = lower($1) AND id != $2', [newFullName, userId])
       if (existingName.rows.length > 0) {
         return c.json({ success: false, error: 'This name is already in use', errorCode: 'DUPLICATE_NAME' }, 409)
       }

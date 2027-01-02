@@ -19,7 +19,7 @@ const PUBLIC_PATHS = [
 ]
 
 function isPublicPath(pathname: string): boolean {
-  const clean = pathname.replace(/\/+$/, '')
+  const clean = pathname.replace(/^\/+|\/+$/g, '')
   return PUBLIC_PATHS.some((p) => clean === p || clean.startsWith(`${p}/`))
 }
 

@@ -64,7 +64,7 @@ const PUBLIC_PATHS = [
 ]
 
 function isPublicPath(pathname: string): boolean {
-  const clean = pathname.replace(/\/+$/, '')
+  const clean = pathname.replace(/^\/+|\/+$/g, '')
   return PUBLIC_PATHS.some((p) => clean === p || clean.startsWith(`${p}/`))
 }
 
@@ -76,9 +76,12 @@ function FooterLink({ to, children }: { to: string; children: ReactNode }) {
       data-motion="footer-link"
       onClick={(event) => {
         if (isPublicPath(to)) return
+        // While the session is still resolving, let the route render its gate;
+        // RequireAuth decides once the session check completes.
+        if (status === 'checking') return
         // Never let an unauthenticated visitor navigate into the app; show
         // the sign-in/sign-up modal instead.
-        if (status !== 'authenticated') {
+        if (status === 'guest') {
           event.preventDefault()
           void requireAuth(to)
         }

@@ -403,21 +403,28 @@ const [privacy, setPrivacy] =
     }
   }, [preview])
 
-  const usernameChangedAt = readTimestamp('cx-username-changed-at')
-  const countryChangedAt = readTimestamp('cx-country-changed-at')
+  const USERNAME_COOLDOWN = 30 * 24 * 60 * 60 * 1000
+  const NAME_COOLDOWN = 14 * 24 * 60 * 60 * 1000
 
-  const cooldown = 90 * 24 * 60 * 60 * 1000
+  const usernameChangedAt = readTimestamp('cx-username-changed-at')
+  const firstNameChangedAt = readTimestamp('cx-first-name-changed-at')
+  const lastNameChangedAt = readTimestamp('cx-last-name-changed-at')
+
   const now = Date.now()
 
   const usernameLocked =
     usernameChangedAt > 0 &&
-    now < usernameChangedAt + cooldown
+    now < usernameChangedAt + USERNAME_COOLDOWN
 
-  const countryLocked =
-    countryChangedAt > 0 &&
-    now < countryChangedAt + cooldown
+  const firstNameLocked =
+    firstNameChangedAt > 0 &&
+    now < firstNameChangedAt + NAME_COOLDOWN
 
-  const getRemainingDays = (timestamp: number) =>
+  const lastNameLocked =
+    lastNameChangedAt > 0 &&
+    now < lastNameChangedAt + NAME_COOLDOWN
+
+  const getRemainingDays = (timestamp: number, cooldown: number) =>
     Math.max(
       0,
       Math.ceil(
@@ -585,23 +592,32 @@ const hasChanges =
       return
     }
 
-    if (username.length > 15) {
-      alert('Username must not exceed 15 characters.')
-      return
-    }
+    const usernameChanged = username !== original.username
+    const firstNameChanged = firstName !== original.firstName
+    const lastNameChanged = lastName !== original.lastName
 
-    if (/\s/.test(username)) {
-      alert('Username cannot contain spaces.')
+    if (usernameChanged && !/^[a-z0-9]{4,15}$/.test(username)) {
+      alert('Username must be 4-15 lowercase letters or numbers, with no spaces.')
       return
     }
 
     if (
-      firstName.length > 10 ||
-      lastName.length > 10
+      firstNameChanged &&
+      (firstName.length < 4 ||
+        firstName.length > 15 ||
+        !/^[a-zA-Z0-9]+$/.test(firstName))
     ) {
-      alert(
-        'First Name and Last Name have a 10-character limit.'
-      )
+      alert('First Name must be 4-15 letters or numbers, with no spaces.')
+      return
+    }
+
+    if (
+      lastNameChanged &&
+      (lastName.length < 4 ||
+        lastName.length > 15 ||
+        !/^[a-zA-Z0-9]+$/.test(lastName))
+    ) {
+      alert('Last Name must be 4-15 letters or numbers, with no spaces.')
       return
     }
 
@@ -610,25 +626,31 @@ const hasChanges =
       return
     }
 
-    if (
-      usernameLocked &&
-      username !== original.username
-    ) {
+    if (usernameChanged && usernameLocked) {
       alert(
         `Username can be changed again in ${getRemainingDays(
-          usernameChangedAt
+          usernameChangedAt,
+          USERNAME_COOLDOWN
         )} days.`
       )
       return
     }
 
-    if (
-      countryLocked &&
-      form.country !== original.country
-    ) {
+    if (firstNameChanged && firstNameLocked) {
       alert(
-        `Country can be changed again in ${getRemainingDays(
-          countryChangedAt
+        `First Name can be changed again in ${getRemainingDays(
+          firstNameChangedAt,
+          NAME_COOLDOWN
+        )} days.`
+      )
+      return
+    }
+
+    if (lastNameChanged && lastNameLocked) {
+      alert(
+        `Last Name can be changed again in ${getRemainingDays(
+          lastNameChangedAt,
+          NAME_COOLDOWN
         )} days.`
       )
       return
@@ -659,7 +681,8 @@ const hasChanges =
       const storageKeys = [
         'cx-profile-preview',
         'cx-username-changed-at',
-        'cx-country-changed-at',
+        'cx-first-name-changed-at',
+        'cx-last-name-changed-at',
         'cx-profile-flair',
         'cx-profile-country',
         'cx-profile-avatar',
@@ -672,11 +695,14 @@ const hasChanges =
 
       try {
         localStorage.setItem('cx-profile-preview', JSON.stringify(nextProfile))
-        if (username !== original.username) {
+        if (usernameChanged) {
           localStorage.setItem('cx-username-changed-at', String(Date.now()))
         }
-        if (form.country !== original.country) {
-          localStorage.setItem('cx-country-changed-at', String(Date.now()))
+        if (firstNameChanged) {
+          localStorage.setItem('cx-first-name-changed-at', String(Date.now()))
+        }
+        if (lastNameChanged) {
+          localStorage.setItem('cx-last-name-changed-at', String(Date.now()))
         }
         localStorage.removeItem('cx-profile-flair')
         localStorage.removeItem('cx-profile-country')
@@ -918,7 +944,8 @@ const hasChanges =
               update(
                 'username',
                 event.target.value
-                  .replace(/\s/g, '')
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]/g, '')
                   .slice(0, 15)
               )
             }
@@ -927,9 +954,10 @@ const hasChanges =
           <span className="cx-edit-field-hint">
             {usernameLocked
               ? `Locked · Available again in ${getRemainingDays(
-                  usernameChangedAt
+                  usernameChangedAt,
+                  USERNAME_COOLDOWN
                 )} days`
-              : 'Maximum 15 characters · No spaces'}
+              : '4-15 · lowercase letters/numbers · No spaces'}
           </span>
         </section>
 
@@ -941,17 +969,23 @@ const hasChanges =
           <input
             id="profile-firstName"
             value={form.firstName}
-            maxLength={10}
+            maxLength={15}
+            disabled={firstNameLocked}
             onChange={(event) =>
               update(
                 'firstName',
-                event.target.value.slice(0, 10)
+                event.target.value.replace(/\s/g, '').slice(0, 15)
               )
             }
           />
 
           <span className="cx-edit-field-hint">
-            {form.firstName.length}/10 characters
+            {firstNameLocked
+              ? `Locked · Available again in ${getRemainingDays(
+                  firstNameChangedAt,
+                  NAME_COOLDOWN
+                )} days`
+              : `${form.firstName.length}/15 characters`}
           </span>
         </section>
 
@@ -963,17 +997,23 @@ const hasChanges =
           <input
             id="profile-lastName"
             value={form.lastName}
-            maxLength={10}
+            maxLength={15}
+            disabled={lastNameLocked}
             onChange={(event) =>
               update(
                 'lastName',
-                event.target.value.slice(0, 10)
+                event.target.value.replace(/\s/g, '').slice(0, 15)
               )
             }
           />
 
           <span className="cx-edit-field-hint">
-            {form.lastName.length}/10 characters
+            {lastNameLocked
+              ? `Locked · Available again in ${getRemainingDays(
+                  lastNameChangedAt,
+                  NAME_COOLDOWN
+                )} days`
+              : `${form.lastName.length}/15 characters`}
           </span>
         </section>
         <button
@@ -999,10 +1039,7 @@ const hasChanges =
         <button
           type="button"
           className="cx-edit-profile-row cx-edit-select-row"
-          disabled={countryLocked}
-          onClick={() =>
-            navigate('/profile/select-country')
-          }
+          onClick={() => navigate('/profile/select-country')}
         >
           <span className="cx-edit-row-label">
             Country
@@ -1012,15 +1049,12 @@ const hasChanges =
             <span>{displayCountry}</span>
             <small>{displayAlpha3}</small>
             <strong>{displayFlag}</strong>
-            {!countryLocked && <ChevronRight size={17} />}
+            <ChevronRight size={17} />
           </span>
 
-          {countryLocked && (
-            <span className="cx-edit-field-hint">
-              Locked · Available again in{' '}
-              {getRemainingDays(countryChangedAt)} days
-            </span>
-          )}
+          <span className="cx-edit-field-hint">
+            Tap to change your country
+          </span>
         </button>
 
         <section className="cx-edit-profile-row">
