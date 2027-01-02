@@ -159,7 +159,7 @@ const streakClaimSchema = z.object({
 const searchSchema = z.object({
   q: z.string().min(1).max(100),
   type: z.enum(['user', 'game', 'puzzle', 'course', 'video', 'tournament', 'all']).default('all'),
-  limit: z.number().positive().max(50).default(20),
+  limit: z.coerce.number().positive().max(50).default(20),
   cursor: z.string().optional(),
 })
 
@@ -201,15 +201,37 @@ function validateBody<T extends z.ZodTypeAny>(schema: T) {
 function validateQuery<T extends z.ZodTypeAny>(schema: T) {
   return async (c: any, next: any) => {
     try {
-      const query = Object.fromEntries(c.req.query())
+      const queryParams = c.req.query()
+      // Convert query params to object safely
+      let query: Record<string, string> = {}
+      if (queryParams && typeof queryParams === 'object') {
+        if (typeof queryParams.entries === 'function') {
+          // URLSearchParams-like object
+          for (const [key, value] of queryParams.entries()) {
+            query[key] = value
+          }
+        } else if (Symbol.iterator in Object(queryParams)) {
+          // Iterable object
+          for (const [key, value] of queryParams as any) {
+            query[key] = value
+          }
+        } else {
+          // Plain object
+          query = queryParams as Record<string, string>
+        }
+      }
+      console.log('Validating query:', query)
       const result = schema.safeParse(query)
+      console.log('Validation result:', { success: result.success, error: result.success ? null : result.error?.issues })
       if (!result.success) {
+        console.log('Validation errors:', result.error.issues)
         const errors = result.error.issues.map((e: any) => `${e.path.join('.')}: ${e.message}`).join('; ')
         return c.json({ success: false, error: errors, errorCode: 'VALIDATION_ERROR' }, 400)
       }
       (c as any).validatedQuery = result.data
       await next()
     } catch (error) {
+      console.error('Validation error:', error)
       return c.json({ success: false, error: 'Invalid query parameters', errorCode: 'INVALID_QUERY' }, 400)
     }
   }
@@ -429,10 +451,13 @@ app.use('*', async (c, next) => {
         headers[key.toLowerCase()] = value
       })
       
+      const bypassValue = process.env.BOTID_BYPASS === 'true' ? 'ALLOWED' : undefined
+      const isDev = process.env.NODE_ENV !== 'production'
+      
       const result = await checkBotId({ 
         developmentOptions: { 
-          isDevelopment: process.env.NODE_ENV !== 'production',
-          bypass: process.env.BOTID_BYPASS === 'true' ? 'ALLOWED' : undefined
+          isDevelopment: isDev || bypassValue === 'ALLOWED', // Allow bypass to enable dev mode
+          bypass: bypassValue
         },
         advancedOptions: { headers } 
       })
@@ -1241,13 +1266,15 @@ app.post('/api/v1/auth/password/change', validateBody(passwordChangeSchema), asy
 // ============================================
 
 app.get('/api/v1/notifications', requireAuth, validateQuery(z.object({
-  limit: z.coerce.number().positive().max(100).default(50),
+  limit: z.string().optional(),
   cursor: z.string().optional(),
-  unreadOnly: z.coerce.boolean().default(false),
+  unreadOnly: z.enum(['true', 'false']).optional(),
 })), async (c) => {
   try {
     const user = (c as any).user
     const { limit, cursor, unreadOnly } = (c as any).validatedQuery
+    const limitNum = limit ? parseInt(limit, 10) : 50
+    const unreadOnlyBool = unreadOnly === 'true'
 
     let query = `
       SELECT id, category, title, message, icon_key as "iconKey", destination, read, created_at as "createdAt"
@@ -1257,7 +1284,7 @@ app.get('/api/v1/notifications', requireAuth, validateQuery(z.object({
     const params: any[] = [user.id]
     let paramIndex = 2
 
-    if (unreadOnly) {
+    if (unreadOnlyBool) {
       query += ` AND read = FALSE`
     }
 
@@ -1268,11 +1295,11 @@ app.get('/api/v1/notifications', requireAuth, validateQuery(z.object({
     }
 
     query += ` ORDER BY created_at DESC LIMIT $${paramIndex}`
-    params.push(limit + 1)
+    params.push(limitNum + 1)
 
     const result = await pool.query(query, params)
-    const hasMore = result.rows.length > limit
-    const items = hasMore ? result.rows.slice(0, limit) : result.rows
+    const hasMore = result.rows.length > limitNum
+    const items = hasMore ? result.rows.slice(0, limitNum) : result.rows
     const nextCursor = hasMore ? items[items.length - 1].createdAt : null
 
     // Get unread count
@@ -1621,12 +1648,13 @@ app.get('/api/v1/puzzles/progress', requireAuth, async (c) => {
 })
 
 app.get('/api/v1/puzzles/history', requireAuth, validateQuery(z.object({
-  limit: z.coerce.number().positive().max(100).default(50),
+  limit: z.string().optional(),
   cursor: z.string().optional(),
 })), async (c) => {
   try {
     const user = (c as any).user
     const { limit, cursor } = (c as any).validatedQuery
+    const limitNum = limit ? parseInt(limit, 10) : 50
 
     let query = `
       SELECT ups.*, p.fen, p.solution, p.difficulty, p.rating, pa.name as area_name, pt.name as theme_name
@@ -1646,11 +1674,11 @@ app.get('/api/v1/puzzles/history', requireAuth, validateQuery(z.object({
     }
 
     query += ` ORDER BY ups.last_attempt_at DESC LIMIT $${paramIndex}`
-    params.push(limit + 1)
+    params.push(limitNum + 1)
 
     const result = await pool.query(query, params)
-    const hasMore = result.rows.length > limit
-    const items = hasMore ? result.rows.slice(0, limit) : result.rows
+    const hasMore = result.rows.length > limitNum
+    const items = hasMore ? result.rows.slice(0, limitNum) : result.rows
     const nextCursor = hasMore ? items[items.length - 1].last_attempt_at : null
 
     return c.json({
@@ -1743,7 +1771,7 @@ app.post('/api/v1/games', requireAuth, validateBody(gameSaveSchema), async (c) =
 })
 
 app.get('/api/v1/games/history', requireAuth, validateQuery(z.object({
-  limit: z.coerce.number().positive().max(100).default(30),
+  limit: z.string().optional(),
   cursor: z.string().optional(),
   timeControl: z.enum(['bullet', 'blitz', 'rapid', 'classical', 'daily']).optional(),
   status: z.enum(['completed', 'in_progress', 'abandoned', 'draw_agreed']).optional(),
@@ -1751,6 +1779,7 @@ app.get('/api/v1/games/history', requireAuth, validateQuery(z.object({
   try {
     const user = (c as any).user
     const { limit, cursor, timeControl, status } = (c as any).validatedQuery
+    const limitNum = limit ? parseInt(limit, 10) : 30
 
     let query = `
       SELECT g.*, 
@@ -1782,11 +1811,11 @@ app.get('/api/v1/games/history', requireAuth, validateQuery(z.object({
     }
 
     query += ` ORDER BY g.completed_at DESC NULLS LAST LIMIT $${paramIndex}`
-    params.push(limit + 1)
+    params.push(limitNum + 1)
 
     const result = await pool.query(query, params)
-    const hasMore = result.rows.length > limit
-    const items = hasMore ? result.rows.slice(0, limit) : result.rows
+    const hasMore = result.rows.length > limitNum
+    const items = hasMore ? result.rows.slice(0, limitNum) : result.rows
     const nextCursor = hasMore ? items[items.length - 1].completed_at : null
 
     return c.json({
@@ -2200,22 +2229,18 @@ app.post('/api/v1/learn/progress', requireAuth, validateBody(lessonProgressSchem
 // ============================================
 
 app.get('/api/v1/watch/streams', optionalAuth, validateQuery(z.object({
-  live: z.coerce.boolean().default(false),
-  limit: z.coerce.number().positive().max(50).default(20),
+  limit: z.string().optional(),
 })), async (c) => {
   try {
-    const { live, limit } = (c as any).validatedQuery
+    const { limit } = (c as any).validatedQuery
+    const limitNum = limit ? parseInt(limit, 10) : 20
 
     let query = `SELECT * FROM streams WHERE 1=1`
     const params: any[] = []
     let paramIndex = 1
 
-    if (live) {
-      query += ` AND is_live = TRUE`
-    }
-
-    query += ` ORDER BY ${live ? 'viewer_count DESC' : 'scheduled_at DESC'} LIMIT $${paramIndex}`
-    params.push(limit)
+    query += ` ORDER BY scheduled_at DESC LIMIT $${paramIndex}`
+    params.push(limitNum)
 
     const result = await pool.query(query, params)
 
@@ -2231,11 +2256,12 @@ app.get('/api/v1/watch/streams', optionalAuth, validateQuery(z.object({
 
 app.get('/api/v1/watch/videos', optionalAuth, validateQuery(z.object({
   category: z.string().optional(),
-  limit: z.coerce.number().positive().max(50).default(20),
+  limit: z.string().optional(),
   cursor: z.string().optional(),
 })), async (c) => {
   try {
     const { category, limit, cursor } = (c as any).validatedQuery
+    const limitNum = limit ? parseInt(limit, 10) : 20
 
     let query = `SELECT * FROM videos WHERE 1=1`
     const params: any[] = []
@@ -2254,7 +2280,7 @@ app.get('/api/v1/watch/videos', optionalAuth, validateQuery(z.object({
     }
 
     query += ` ORDER BY published_at DESC LIMIT $${paramIndex}`
-    params.push(limit + 1)
+    params.push(limitNum + 1)
 
     const result = await pool.query(query, params)
     const hasMore = result.rows.length > limit
@@ -2280,10 +2306,11 @@ app.get('/api/v1/watch/videos', optionalAuth, validateQuery(z.object({
 
 app.get('/api/v1/tournaments', optionalAuth, validateQuery(z.object({
   status: z.enum(['upcoming', 'registration', 'live', 'completed', 'cancelled', 'all']).default('all'),
-  limit: z.coerce.number().positive().max(50).default(20),
+  limit: z.string().optional(),
 })), async (c) => {
   try {
     const { status, limit } = (c as any).validatedQuery
+    const limitNum = limit ? parseInt(limit, 10) : 20
 
     let query = `SELECT * FROM tournaments WHERE 1=1`
     const params: any[] = []
@@ -2296,7 +2323,7 @@ app.get('/api/v1/tournaments', optionalAuth, validateQuery(z.object({
     }
 
     query += ` ORDER BY start_at ASC LIMIT $${paramIndex}`
-    params.push(limit)
+    params.push(limitNum)
 
     const result = await pool.query(query, params)
 
@@ -2355,19 +2382,20 @@ app.post('/api/v1/tournaments/:tournamentId/register', requireAuth, async (c) =>
 
 app.get('/api/v1/rankings', optionalAuth, validateQuery(z.object({
   format: z.enum(['bullet', 'blitz', 'rapid', 'classical', 'daily']).default('blitz'),
-  limit: z.coerce.number().positive().max(100).default(50),
+  limit: z.string().optional(),
 })), async (c) => {
   try {
     const { format, limit } = (c as any).validatedQuery
+    const limitNum = limit ? parseInt(limit, 10) : 50
 
     const result = await pool.query(`
-      SELECT r.*, u.username, u.cmx_player_id as "cmxPlayerId"
+      SELECT r.*, u.username, u."cmxPlayerId" as "cmxPlayerId"
       FROM rankings r
       JOIN "user" u ON u.id = r.user_id
       WHERE r.time_control = $1
       ORDER BY r.rating DESC
       LIMIT $2
-    `, [format, limit])
+    `, [format, limitNum])
 
     return c.json({
       success: true,
@@ -2490,7 +2518,7 @@ app.get('/api/v1/friends', requireAuth, async (c) => {
     const user = (c as any).user
 
     const friendsResult = await pool.query(`
-      SELECT f.*, u.id, u.username, u.name, u.cmx_player_id as "cmxPlayerId", u.verified_badge as "verifiedBadge", ca.country_code, ca.account_status
+      SELECT f.*, u.id, u.username, u.name, u."cmxPlayerId" as "cmxPlayerId", u."verifiedBadge" as "verifiedBadge", ca.country_code, ca.account_status
       FROM friendships f
       JOIN "user" u ON (u.id = f.requester_id OR u.id = f.addressee_id) AND u.id != $1
       LEFT JOIN cmx_accounts ca ON ca.user_id = u.id
@@ -2498,14 +2526,14 @@ app.get('/api/v1/friends', requireAuth, async (c) => {
     `, [user.id])
 
     const pendingResult = await pool.query(`
-      SELECT f.*, u.id, u.username, u.name, u.cmx_player_id as "cmxPlayerId"
+      SELECT f.*, u.id, u.username, u.name, u."cmxPlayerId" as "cmxPlayerId"
       FROM friendships f
       JOIN "user" u ON u.id = f.requester_id
       WHERE f.addressee_id = $1 AND f.status = 'pending'
     `, [user.id])
 
     const sentResult = await pool.query(`
-      SELECT f.*, u.id, u.username, u.name, u.cmx_player_id as "cmxPlayerId"
+      SELECT f.*, u.id, u.username, u.name, u."cmxPlayerId" as "cmxPlayerId"
       FROM friendships f
       JOIN "user" u ON u.id = f.addressee_id
       WHERE f.requester_id = $1 AND f.status = 'pending'
@@ -2673,16 +2701,17 @@ app.get('/api/v1/calendar/events', optionalAuth, validateQuery(z.object({
 // ============================================
 
 app.get('/api/v1/highlights', optionalAuth, validateQuery(z.object({
-  limit: z.coerce.number().positive().max(50).default(20),
+  limit: z.string().optional(),
 })), async (c) => {
   try {
     const { limit } = (c as any).validatedQuery
+    const limitNum = limit ? parseInt(limit, 10) : 20
 
     const result = await pool.query(`
       SELECT * FROM highlights
       ORDER BY created_at DESC
       LIMIT $1
-    `, [limit])
+    `, [limitNum])
 
     return c.json({
       success: true,
@@ -2695,17 +2724,18 @@ app.get('/api/v1/highlights', optionalAuth, validateQuery(z.object({
 })
 
 app.get('/api/v1/news/featured', optionalAuth, validateQuery(z.object({
-  limit: z.coerce.number().positive().max(20).default(10),
+  limit: z.string().optional(),
 })), async (c) => {
   try {
     const { limit } = (c as any).validatedQuery
+    const limitNum = limit ? parseInt(limit, 10) : 10
 
     const result = await pool.query(`
       SELECT * FROM news
       WHERE featured = TRUE
       ORDER BY published_at DESC
       LIMIT $1
-    `, [limit])
+    `, [limitNum])
 
     return c.json({
       success: true,

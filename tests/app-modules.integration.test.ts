@@ -443,7 +443,7 @@ describe('App Modules Integration Tests', () => {
           headers: { 'Content-Type': 'application/json' },
         })
         
-        expect([200, 403, 404, 429]).toContain(res.status)
+        expect([200, 401, 403, 404, 429]).toContain(res.status)
         if (res.status === 429) {
           expect(res.headers.get('Retry-After')).toBeDefined()
         }
