@@ -59,11 +59,37 @@ import {
   Newspaper,
 } from 'lucide-react'
 
-const featuredChessNews = [
+const MOCK_CHESS_NEWS = [
   { category: 'TOURNAMENT SPOTLIGHT', label: 'SAMPLE STORY', headline: 'The Moments That Define a Championship Run', summary: 'A closer look at preparation, momentum, and the critical decisions that shape elite tournament performances.', meta: 'CheckmaîtréX Media', accent: 'championship' },
   { category: 'PLAYER STORIES', label: 'SAMPLE STORY', headline: 'How the Next Generation Is Changing the Game', summary: 'New approaches to training, technology, and competition are influencing how ambitious players develop.', meta: 'CheckmaîtréX Media', accent: 'players' },
   { category: 'CHESS CULTURE', label: 'SAMPLE STORY', headline: 'Beyond the Board: The Global Chess Community', summary: 'From local clubs to international events, explore the people and ideas bringing more players into chess.', meta: 'CheckmaîtréX Media', accent: 'community' },
 ]
+
+const NEWS_ACCENTS = ['championship', 'players', 'community']
+
+const [featuredChessNews, setFeaturedChessNews] = useState<typeof MOCK_CHESS_NEWS>(MOCK_CHESS_NEWS)
+
+useEffect(() => {
+  fetch('/api/v1/news/media-posts')
+    .then(async (res) => {
+      if (!res.ok) throw new Error('Failed to fetch news posts')
+      const data = await res.json()
+      const posts = data?.data?.posts || []
+      setFeaturedChessNews(
+        posts.map((post: any, index: number) => ({
+          category: (post.platform || 'youtube').toUpperCase(),
+          label: 'VIDEO',
+          headline: post.headline || 'Untitled',
+          summary: post.summary || post.headline || '',
+          meta: 'CheckmaîtréX Media · YouTube',
+          accent: NEWS_ACCENTS[index % NEWS_ACCENTS.length],
+        }))
+      )
+    })
+    .catch(() => {
+      // Keep mock data on error — no UI breakage
+    })
+}, [])
 
 const features = [
   {
