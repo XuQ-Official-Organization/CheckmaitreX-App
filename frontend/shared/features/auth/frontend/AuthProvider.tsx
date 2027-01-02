@@ -57,10 +57,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Temporary dev bypass: skip auth-api when backend is down.
     try {
       const urlParams = new URLSearchParams(window.location.search)
-      const devSession =
-        localStorage.getItem(DEV_SESSION_KEY) === '1' ||
-        urlParams.get('dev-session') === '1'
+      const urlDevSession = urlParams.get('dev-session') === '1'
+      const storedDevSession = localStorage.getItem(DEV_SESSION_KEY) === '1'
+      const devSession = urlDevSession || storedDevSession
       if (devSession) {
+        // Persist the dev session so it survives client-side navigation
+        if (urlDevSession) {
+          try {
+            localStorage.setItem(DEV_SESSION_KEY, '1')
+          } catch {
+            // localStorage unavailable; dev session lasts only this page load.
+          }
+        }
         checkedRef.current = true
         setStatus('authenticated')
         try {
