@@ -252,14 +252,14 @@ async function sendEmailViaAppsScript(to: string, subject: string, html: string)
     const response = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        ...(APPS_SCRIPT_SECRET && { 'Authorization': `Bearer ${APPS_SCRIPT_SECRET}` })
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         action: 'sendEmail',
         to,
         subject,
-        html
+        html,
+        secret: APPS_SCRIPT_SECRET
       })
     })
 
@@ -539,50 +539,67 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
     }
     if (!cmxPlayerId) return c.json({ success: false, error: 'Failed to generate Player ID', errorCode: 'PLAYER_ID_GENERATION_FAILED' }, 500)
 
+    const userId = generateId()
     const passwordHash = await hashPassword(password)
+    const now = new Date()
 
-    const verificationToken = generateId()
-    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000)
-    const registrationData = JSON.stringify({
-      username,
-      passwordHash,
-      countryCode: countryCode.toUpperCase(),
-      cmxPlayerId
-    })
-
-    await pool.query(`DELETE FROM verification WHERE identifier = $1 AND value::jsonb ? 'username'`, [email.toLowerCase()])
-
+    // Create user account immediately as 'active' (no email verification required)
     await pool.query(
-      `INSERT INTO verification (id, identifier, value, "expiresAt", "createdAt", "updatedAt")
-       VALUES ($1, $2, $3, $4, NOW(), NOW())`,
-      [verificationToken, email.toLowerCase(), registrationData, expiresAt]
+      `INSERT INTO "user" (id, name, email, "emailVerified", username, "cmxPlayerId", "accountStatus", "verifiedBadge", role, "createdAt", "updatedAt")
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), NOW())`,
+      [userId, username, email.toLowerCase(), true, username, cmxPlayerId, 'active', false, 'user']
     )
 
-    const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://checkmaitrex.vercel.app'}/auth?verify=${encodeURIComponent(verificationToken)}&email=${encodeURIComponent(email.toLowerCase())}`
-    const html = `
-      <!DOCTYPE html>
-      <html>
-      <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <div style="background: #1a1a2e; border-radius: 16px; padding: 40px; border: 1px solid #2a2a4a;">
-          <h1 style="color: #b38724; margin-top: 0;">CheckmaîtréX App</h1>
-          <h2 style="color: #fff;">Verify Your Email</h2>
-          <p style="color: #ccc;">Welcome to CheckmaîtréX! Please verify your email address to activate your account.</p>
-          <div style="text-align: center; margin: 32px 0;">
-            <a href="${verifyUrl}" style="background: linear-gradient(135deg, #b38724 0%, #d4a537 100%); color: #0a0d12; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
-              Verify Email Address
-            </a>
-          </div>
-          <p style="color: #888; font-size: 14px;">Or copy this link:</p>
-          <p style="color: #b38724; word-break: break-all; font-size: 13px; background: #1a1a2e; padding: 12px; border-radius: 8px;">${verifyUrl}</p>
-          <hr style="border: none; border-top: 1px solid #2a2a4a; margin: 32px 0;">
-          <p style="color: #666; font-size: 13px; margin: 0;">This link expires in 24 hours. If you didn't create an account, please ignore this email.</p>
-        </div>
-      </body>
-      </html>
-    `
-    await sendEmail(email, 'Verify your CheckmaîtréX App account', html)
+    await pool.query(
+      `INSERT INTO account (id, "accountId", "providerId", "userId", password, "createdAt", "updatedAt")
+       VALUES ($1, $2, $3, $4, $5, NOW(), NOW())`,
+      [generateId(), email.toLowerCase(), 'email', userId, passwordHash]
+    )
 
-    return c.json({ success: true, message: 'Registration successful. Please verify your email.', data: { userId: verificationToken, cmxPlayerId } }, 201)
+    await pool.query(
+      `INSERT INTO cmx_accounts (user_id, cmx_player_id, username, email, account_status, verified_badge, country_code)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [userId, cmxPlayerId, username, email.toLowerCase(), 'active', false, countryCode.toUpperCase()]
+    )
+
+    // Create session for auto-login
+    const sessionToken = generateId()
+    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+    await pool.query(
+      `INSERT INTO session (id, "userId", token, "expiresAt", "createdAt", "updatedAt")
+       VALUES ($1, $2, $3, $4, NOW(), NOW())`,
+      [generateId(), userId, sessionToken, expiresAt]
+    )
+
+    // Try to send verification email (non-blocking)
+    try {
+      const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://checkmaitrex.vercel.app'}/auth?verify=${sessionToken}&email=${encodeURIComponent(email.toLowerCase())}`
+      const html = `
+        <!DOCTYPE html>
+        <html>
+        <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+          <div style="background: #1a1a2e; border-radius: 16px; padding: 40px; border: 1px solid #2a2a4a;">
+            <h1 style="color: #b38724; margin-top: 0;">CheckmaîtréX App</h1>
+            <h2 style="color: #fff;">Welcome to CheckmaîtréX!</h2>
+            <p style="color: #ccc;">Your account has been created and is active. You can now log in and use all features.</p>
+            <div style="text-align: center; margin: 32px 0;">
+              <a href="${verifyUrl}" style="background: linear-gradient(135deg, #b38724 0%, #d4a537 100%); color: #0a0d12; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
+                Go to Dashboard
+              </a>
+            </div>
+          </div>
+        </body>
+        </html>
+      `
+      await sendEmail(email, 'Welcome to CheckmaîtréX App', html)
+    } catch (emailError) {
+      console.error('Email send failed (non-blocking):', emailError)
+    }
+
+    // Set session cookie
+    c.header('Set-Cookie', `cmx_session=${sessionToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${30*24*60*60}`)
+
+    return c.json({ success: true, message: 'Account created successfully. You are now logged in.', data: { userId, cmxPlayerId, sessionToken } }, 201)
   } catch (error) {
     console.error('Register error:', error)
     return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
@@ -620,10 +637,7 @@ app.post('/api/v1/auth/login', validateBody(loginSchema), async (c) => {
     }
 
     const cmxStatusResult = await pool.query('SELECT account_status FROM cmx_accounts WHERE user_id = $1', [userIdLogin])
-    const accountStatus = cmxStatusResult.rows[0]?.account_status || 'pending_verification'
-    if (accountStatus === 'pending_verification') {
-      return c.json({ success: false, error: 'Please verify your email before signing in', errorCode: 'EMAIL_NOT_VERIFIED' }, 403)
-    }
+    const accountStatus = cmxStatusResult.rows[0]?.account_status || 'active'
     if (accountStatus === 'suspended') {
       return c.json({ success: false, error: 'This account has been suspended', errorCode: 'ACCOUNT_SUSPENDED' }, 403)
     }
