@@ -21,6 +21,29 @@ const AuthContext = createContext<AuthContextValue>({
 })
 
 const PENDING_KEY = 'checkmaitrex.auth.next'
+const DEV_SESSION_KEY = 'cmx_dev_session'
+
+// Temporary mock user used when the auth-api backend is unreachable
+// (e.g. Vercel free-tier quota exhausted). Enabled via localStorage
+// 'cmx_dev_session' = '1' or the ?dev-session=1 URL param. Remove when
+// the live auth-api is back.
+const DEV_PROFILE_PREVIEW = {
+  accountName: 'Dev Player',
+  username: 'devplayer',
+  firstName: 'Dev',
+  lastName: 'Player',
+  country: 'PH',
+  location: '',
+  bio: '',
+  profilePhoto: '',
+  profileAvatar: '',
+  flair: '',
+  borders: 'Default Gold',
+  coverPhoto: '',
+  chessIdentity: '',
+  personalMotto: '',
+  profileVisibility: 'Public',
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
@@ -30,6 +53,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const ensureSession = useCallback(async (): Promise<boolean> => {
     if (checkedRef.current) return status === 'authenticated'
+
+    // Temporary dev bypass: skip auth-api when backend is down.
+    try {
+      const urlParams = new URLSearchParams(window.location.search)
+      const devSession =
+        localStorage.getItem(DEV_SESSION_KEY) === '1' ||
+        urlParams.get('dev-session') === '1'
+      if (devSession) {
+        checkedRef.current = true
+        setStatus('authenticated')
+        try {
+          localStorage.setItem(
+            'cx-profile-preview',
+            JSON.stringify(DEV_PROFILE_PREVIEW),
+          )
+        } catch {
+          // localStorage unavailable; welcome section will show fallback.
+        }
+        return true
+      }
+    } catch {
+      // localStorage unavailable; proceed to normal auth flow.
+    }
+
     const session = await fetchSession()
     checkedRef.current = true
     setStatus(session.authenticated ? 'authenticated' : 'guest')
