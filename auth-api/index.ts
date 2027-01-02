@@ -204,7 +204,10 @@ function validateBody<T extends z.ZodTypeAny>(schema: T) {
 function validateQuery<T extends z.ZodTypeAny>(schema: T) {
   return async (c: any, next: any) => {
     try {
-      const query = Object.fromEntries(c.req.query())
+      // Hono's c.req.query() already returns a Record<string,string>;
+      // Object.fromEntries requires an iterable and threw a TypeError for ANY
+      // query-validated GET route (fixed 2027-01-02).
+      const query = c.req.query() as Record<string, string>
       const result = schema.safeParse(query)
       if (!result.success) {
         const errors = result.error.issues.map((e: any) => `${e.path.join('.')}: ${e.message}`).join('; ')

@@ -7,9 +7,9 @@
 
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 
-const __dirname = fileURLToPath(new URL('.', import.meta.url))
-const CONTENT_DIR = new URL('../data/chess-corner/', __dirname)
+const CONTENT_DIR = fileURLToPath(new URL('../data/chess-corner/', import.meta.url))
 
 interface ContentItem {
   type: 'fact' | 'tip' | 'history'
@@ -29,7 +29,7 @@ function loadContent(): ContentItem[] {
 
   const load = (file: string, type: ContentItem['type'], titleField: (it: unknown) => string) => {
     try {
-      const raw = readFileSync(new URL(file, CONTENT_DIR), 'utf8')
+      const raw = readFileSync(join(CONTENT_DIR, file), 'utf8')
       const data = JSON.parse(raw) as ContentFile
       for (const it of data.items ?? []) {
         items.push({

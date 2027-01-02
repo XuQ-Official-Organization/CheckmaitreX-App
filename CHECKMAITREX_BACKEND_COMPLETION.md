@@ -83,3 +83,11 @@ The **auth API** (`auth-api/`, Hono v4, `@neondatabase/serverless`, BotID, Zod, 
 **Admin:** `GET /api/v1/admin/users` · `GET /api/v1/admin/stats` · `POST /api/v1/admin/users/:id/role`
 
 **Backend status:** auth IMPLEMENTED (prior work); module backends IMPLEMENTED in code, NOT deployed, NOT runtime-verified.
+
+## Post-verification defect found & fixed (2027-01-02)
+
+**Critical pre-existing defect (in `auth-api/index.ts`, shipped since the master-implementation commit):** every GET route using `validateQuery(...)` returned HTTP 400 — `Object.fromEntries(c.req.query())` throws `TypeError` because Hono's `c.req.query()` is already a plain `Record<string,string>` (not iterable). This broke `/api/v1/notifications`, `/api/v1/games/history`, `/api/v1/ratings/*`, `/api/v1/leaderboard`, `/api/v1/admin/users`, puzzles history etc. — on production, right now. Found by local end-to-end verification (see below). Fixed by removing `Object.fromEntries` (`query = c.req.query() as Record<string,string>`).
+
+Also found: `auth-api/lib/searchContent.ts` used `new URL('../data/chess-corner/', __dirname)` where `__dirname` was a filesystem path — `TypeError: Invalid URL` at import time, crashing module load (search route). Fixed by resolving against `import.meta.url` + `path.join`.
+
+**Local API-level end-to-end verification (localhost-only; ephemeral Postgres 16 + stub email endpoint + db driver shimmed to `pg`; no repo code shipped for the shim — applied temporarily and reverted):** register → email verification (token read from local DB, simulating the emailed link) → login → session cookie persistence → record completed game → Elo rating updated (1500→1520, +20) → rating history → games history → streak → notifications → leaderboard → admin gate (403 for user, 200 after local role grant) → logout → session invalidated. Result: see consolidated report — 14→18+ steps PASS; remaining E2E deltas are harness expectation mismatches, not app defects (register returns 201; session body nests under `data.user`).
