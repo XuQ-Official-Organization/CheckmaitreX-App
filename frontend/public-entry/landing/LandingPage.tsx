@@ -14,6 +14,7 @@ import MaitronXSection from './sections/MaitronXSection.tsx'
 import FinalCtaSection from './sections/FinalCtaSection.tsx'
 import LandingFooter from './sections/LandingFooter.tsx'
 import { NAV_LINKS } from './landingData.ts'
+import { useAuth } from '../../shared/features/auth/frontend/AuthProvider.tsx'
 import './landing.css'
 
 /**
@@ -23,6 +24,7 @@ import './landing.css'
  */
 export default function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { status, requireAuth } = useAuth()
   const closeMenu = useCallback(() => setMenuOpen(false), [])
 
   useEffect(() => {
@@ -42,7 +44,19 @@ export default function LandingPage() {
 
       <MotionScope experience="landing" scope="landing-nav" className="cxp-nav-wrap">
         <header className="cxp-nav" data-motion="nav-shell">
-          <a className="cxp-nav-brand" href="#top" aria-label="CheckmaîtréX App — back to top" data-motion="nav-brand">
+          <Link
+            to="/home"
+            className="cxp-nav-brand"
+            aria-label="CheckmaîtréX App — home"
+            data-motion="nav-brand"
+            onClick={(event) => {
+              if (status === 'checking') return
+              if (status === 'guest') {
+                event.preventDefault()
+                void requireAuth('/home')
+              }
+            }}
+          >
             <span className="cxp-nav-mark" data-motion="nav-mark">
               <img src={checkmaitrexLogo} alt="" />
             </span>
@@ -50,7 +64,7 @@ export default function LandingPage() {
               CheckmaîtréX App
               <small>THE CHESS ECOSYSTEM</small>
             </span>
-          </a>
+          </Link>
 
           <nav className="cxp-nav-links" aria-label="Landing page sections">
             {NAV_LINKS.map((link) => (
