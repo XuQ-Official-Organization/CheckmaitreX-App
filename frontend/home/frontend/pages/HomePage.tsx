@@ -57,17 +57,21 @@ import {
   Sparkles,
   Target,
   Newspaper,
+  Play,
 } from 'lucide-react'
 
-const MOCK_CHESS_NEWS = [
-  { category: 'TOURNAMENT SPOTLIGHT', label: 'SAMPLE STORY', headline: 'The Moments That Define a Championship Run', summary: 'A closer look at preparation, momentum, and the critical decisions that shape elite tournament performances.', meta: 'CheckmaîtréX Media', accent: 'championship' },
-  { category: 'PLAYER STORIES', label: 'SAMPLE STORY', headline: 'How the Next Generation Is Changing the Game', summary: 'New approaches to training, technology, and competition are influencing how ambitious players develop.', meta: 'CheckmaîtréX Media', accent: 'players' },
-  { category: 'CHESS CULTURE', label: 'SAMPLE STORY', headline: 'Beyond the Board: The Global Chess Community', summary: 'From local clubs to international events, explore the people and ideas bringing more players into chess.', meta: 'CheckmaîtréX Media', accent: 'community' },
-]
+const NEWS_PLATFORM_CONFIG: Record<string, { category: string; label: string; meta: string; accent: string; icon: string }> = {
+  youtube: { category: 'VIDEO', label: 'VIDEO', meta: 'CheckmaîtréX Media · YouTube', accent: 'championship', icon: 'play' },
+  twic: { category: 'NEWS', label: 'NEWS', meta: 'The Week in Chess', accent: 'players', icon: 'newspaper' },
+  chessbase: { category: 'NEWS', label: 'NEWS', meta: 'ChessBase News', accent: 'championship', icon: 'newspaper' },
+  chesscom: { category: 'NEWS', label: 'NEWS', meta: 'Chess.com News', accent: 'players', icon: 'newspaper' },
+  chessdom: { category: 'NEWS', label: 'NEWS', meta: 'Chessdom', accent: 'community', icon: 'newspaper' },
+  chessbaseindia: { category: 'NEWS', label: 'NEWS', meta: 'ChessBase India', accent: 'players', icon: 'newspaper' },
+  fide: { category: 'NEWS', label: 'NEWS', meta: 'FIDE', accent: 'championship', icon: 'newspaper' },
+  lichess: { category: 'NEWS', label: 'NEWS', meta: 'Lichess Blog', accent: 'community', icon: 'newspaper' },
+}
 
-const NEWS_ACCENTS = ['championship', 'players', 'community']
-
-const [featuredChessNews, setFeaturedChessNews] = useState<typeof MOCK_CHESS_NEWS>(MOCK_CHESS_NEWS)
+const [featuredChessNews, setFeaturedChessNews] = useState<any[]>([])
 
 useEffect(() => {
   fetch('/api/v1/news/media-posts')
@@ -76,18 +80,23 @@ useEffect(() => {
       const data = await res.json()
       const posts = data?.data?.posts || []
       setFeaturedChessNews(
-        posts.map((post: any, index: number) => ({
-          category: (post.platform || 'youtube').toUpperCase(),
-          label: 'VIDEO',
-          headline: post.headline || 'Untitled',
-          summary: post.summary || post.headline || '',
-          meta: 'CheckmaîtréX Media · YouTube',
-          accent: NEWS_ACCENTS[index % NEWS_ACCENTS.length],
-        }))
+        posts.map((post: any) => {
+          const config = NEWS_PLATFORM_CONFIG[post.platform] || NEWS_PLATFORM_CONFIG.youtube
+          return {
+            ...config,
+            headline: post.headline || 'Untitled',
+            summary: post.summary || post.headline || '',
+            source_url: post.source_url || '',
+            image_url: post.image_url || null,
+            posted_at: post.posted_at || '',
+            source_name: post.source_name || config.meta,
+          }
+        })
       )
     })
     .catch(() => {
-      // Keep mock data on error — no UI breakage
+      // Keep empty state on error — cards will show empty gracefully
+      setFeaturedChessNews([])
     })
 }, [])
 
@@ -871,28 +880,49 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
           setNewsIndex(nextIndex)
         }}
       >
-        {featuredChessNews.map((story, index) => (
-          <article className={"cx-news-card cx-news-" + story.accent} key={story.headline} aria-label={"Story " + (index + 1) + " of " + featuredChessNews.length}>
-            <div className="cx-news-card-copy">
-              <div className="cx-news-card-topline">
-                <span className="cx-news-category">{story.category}</span>
-                <span className="cx-news-preview-label">{story.label}</span>
+        {featuredChessNews.map((story, index) => {
+          const isVideo = story.platform === 'youtube'
+          return (
+            <article
+              key={story.headline}
+              className={"cx-news-card cx-news-" + story.accent + (isVideo ? ' cx-news-video' : ' cx-news-text')}
+              aria-label={"Story " + (index + 1) + " of " + featuredChessNews.length}
+              onClick={() => {
+                if (story.source_url) window.open(story.source_url, '_blank', 'noopener,noreferrer')
+              }}
+              style={{ cursor: 'pointer' }}
+            >
+              <div className="cx-news-card-copy">
+                <div className="cx-news-card-topline">
+                  <span className="cx-news-category">{story.category}</span>
+                  <span className="cx-news-preview-label">{story.label}</span>
+                </div>
+                <h3>{story.headline}</h3>
+                <p>{story.summary}</p>
+                <div className="cx-news-card-footer">
+                  <span className="cx-news-author-line" />
+                  <strong>{story.meta}</strong>
+                </div>
               </div>
-              <h3>{story.headline}</h3>
-              <p>{story.summary}</p>
-              <div className="cx-news-card-footer">
-                <span className="cx-news-author-line" />
-                <strong>{story.meta}</strong>
+              <div className="cx-news-art" aria-hidden="true">
+                <div className="cx-news-art-grid" />
+                {isVideo ? (
+                  <>
+                    <span className="cx-news-art-piece">▶</span>
+                    <span className="cx-news-art-mark">{String(index + 1).padStart(2, '0')}</span>
+                    <Play className="cx-news-art-icon" size={22} />
+                  </>
+                ) : (
+                  <>
+                    <span className="cx-news-art-piece">📰</span>
+                    <span className="cx-news-art-mark">{String(index + 1).padStart(2, '0')}</span>
+                    <Newspaper className="cx-news-art-icon" size={22} />
+                  </>
+                )}
               </div>
-            </div>
-            <div className="cx-news-art" aria-hidden="true">
-              <div className="cx-news-art-grid" />
-              <span className="cx-news-art-piece">♞</span>
-              <span className="cx-news-art-mark">{String(index + 1).padStart(2, '0')}</span>
-              <Newspaper className="cx-news-art-icon" size={22} />
-            </div>
-          </article>
-        ))}
+            </article>
+          )
+        })}
       </div>
       {featuredChessNews.length > 1 && (
         <div className="cx-news-indicators" aria-label="Featured news slides">
