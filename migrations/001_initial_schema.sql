@@ -66,6 +66,8 @@ CREATE TABLE IF NOT EXISTS cmx_accounts (
     cmx_player_id TEXT NOT NULL UNIQUE,
     username TEXT NOT NULL UNIQUE,
     email TEXT NOT NULL UNIQUE,
+    first_name TEXT,
+    last_name TEXT,
     password_hash TEXT, -- Legacy support
     account_status TEXT NOT NULL DEFAULT 'pending_verification',
     verified_badge BOOLEAN NOT NULL DEFAULT FALSE,
@@ -164,3 +166,6 @@ CREATE TRIGGER update_cmx_accounts_updated_at BEFORE UPDATE ON cmx_accounts
 DROP TRIGGER IF EXISTS update_cmx_sessions_updated_at ON cmx_sessions;
 CREATE TRIGGER update_cmx_sessions_updated_at BEFORE UPDATE ON cmx_sessions
     FOR EACH ROW EXECUTE FUNCTION update_cmx_accounts_updated_at();
+-- Ensure first_name/last_name columns exist on already-deployed cmx_accounts
+ALTER TABLE cmx_accounts ADD COLUMN IF NOT EXISTS first_name TEXT;
+ALTER TABLE cmx_accounts ADD COLUMN IF NOT EXISTS last_name TEXT;

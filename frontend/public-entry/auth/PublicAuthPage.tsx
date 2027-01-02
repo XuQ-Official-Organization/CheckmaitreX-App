@@ -405,8 +405,18 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     const next: typeof errors = {}
     if (!username.trim()) {
       next.username = 'Enter a username.'
-    } else if (!/^[a-z0-9_]{4,15}$/.test(username.trim())) {
-      next.username = 'Username: 4-15 characters, lowercase letters, numbers, or underscore only.'
+    } else if (!/^[a-z0-9]{4,15}$/.test(username.trim())) {
+      next.username = 'Username: 4-15 characters, lowercase letters and numbers only, no spaces.'
+    }
+    if (!firstName.trim()) {
+      next.firstName = 'Enter your first name.'
+    } else if (!/^[a-zA-Z0-9]{4,15}$/.test(firstName.trim())) {
+      next.firstName = 'First name: 4-15 characters, letters and numbers only, no spaces.'
+    }
+    if (!lastName.trim()) {
+      next.lastName = 'Enter your last name.'
+    } else if (!/^[a-zA-Z0-9]{4,15}$/.test(lastName.trim())) {
+      next.lastName = 'Last name: 4-15 characters, letters and numbers only, no spaces.'
     }
     if (!email.trim()) {
       next.email = 'Enter your email address.'
@@ -503,6 +513,8 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
       const { res, data } = await postJson('/register', {
         email: email.trim(),
         username: username.trim(),
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
         password,
         countryCode,
       })
@@ -511,8 +523,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         setSubmitting(false)
         return
       }
-      setVerificationEmail(email.trim())
-      setView('verify-otp')
+      navigate('/home')
       setResendCooldown(RESEND_COOLDOWN_SECONDS)
       setConfirmPassword('')
     } catch {
@@ -601,7 +612,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
               <div className="cxp-di-field">
                 <label className="cxp-sr-only" htmlFor="cxp-identifier">Username / CMX ID / Email</label>
                 <div className={`cxp-di ${errors.identifier ? 'is-error' : ''}`}>
-                  <Mail size={20} aria-hidden="true" className="cxp-di-icon" />
+                  <User size={20} aria-hidden="true" className="cxp-di-icon" />
                   <input
                     id="cxp-identifier"
                     className="cxp-di-input"

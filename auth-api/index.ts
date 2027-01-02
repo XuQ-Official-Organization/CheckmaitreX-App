@@ -73,7 +73,9 @@ setInterval(() => {
 // Zod validation schemas
 const registerSchema = z.object({
   email: z.string().email('Invalid email'),
-  username: z.string().min(4, 'Username must be at least 4 characters').max(15, 'Username must be at most 15 characters').regex(/^[a-z0-9_]+$/, 'Username: lowercase, numbers, underscore only'),
+  username: z.string().min(4, 'Username must be at least 4 characters').max(15, 'Username must be at most 15 characters').regex(/^[a-z0-9]{4,15}$/, 'Username: 4-15 lowercase letters and numbers, no spaces'),
+  firstName: z.string().min(4, 'First name must be at least 4 characters').max(15, 'First name must be at most 15 characters').regex(/^[a-zA-Z0-9]{4,15}$/, 'First name: 4-15 letters and numbers, no spaces'),
+  lastName: z.string().min(4, 'Last name must be at least 4 characters').max(15, 'Last name must be at most 15 characters').regex(/^[a-zA-Z0-9]{4,15}$/, 'Last name: 4-15 letters and numbers, no spaces'),
   password: z.string().min(8, 'Password must be at least 8 characters').max(60, 'Password must be at most 60 characters'),
   countryCode: z.string().length(2, 'Invalid country code').regex(/^[A-Z]{2}$/, 'Country code must be 2 uppercase letters'),
 })
@@ -504,7 +506,7 @@ app.get('/health', (c) => c.json({ status: 'ok', timestamp: new Date().toISOStri
 // Register - Store pending registration in verification table (no DB write until verified)
 app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
   try {
-    const { email, username, password, countryCode } = ((c as any).validatedBody as any)
+    const { email, username, firstName, lastName, password, countryCode } = ((c as any).validatedBody as any)
 
     const existingUser = await pool.query('SELECT 1 FROM "user" WHERE email = $1', [email.toLowerCase()])
     if (existingUser.rows.length > 0) {
@@ -543,9 +545,9 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
     )
 
     await pool.query(
-      `INSERT INTO cmx_accounts (user_id, cmx_player_id, username, email, account_status, verified_badge, country_code)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-      [userId, cmxPlayerId, username, email.toLowerCase(), 'active', false, countryCode.toUpperCase()]
+      `INSERT INTO cmx_accounts (user_id, cmx_player_id, username, email, first_name, last_name, account_status, verified_badge, country_code)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+      [userId, cmxPlayerId, username, email.toLowerCase(), firstName, lastName, 'active', false, countryCode.toUpperCase()]
     )
 
     // Create session for auto-login
@@ -573,11 +575,19 @@ app.post('/api/v1/auth/login', validateBody(loginSchema), async (c) => {
     const { identifier, password, rememberMe } = ((c as any).validatedBody as any)
 
     let email = identifier.toLowerCase()
-    if (!identifier.includes('@') && !identifier.startsWith('CMX-')) {
-      const result = await pool.query('SELECT email FROM cmx_accounts WHERE username = $1', [identifier])
-      if (result.rows.length > 0) email = result.rows[0].email
+    if (identifier.includes('@')) {
+      // email as-is
     } else if (identifier.startsWith('CMX-')) {
       const result = await pool.query('SELECT email FROM cmx_accounts WHERE cmx_player_id = $1', [identifier])
+      if (result.rows.length > 0) email = result.rows[0].email
+    } else if (identifier.includes(' ')) {
+      const parts = identifier.trim().split(/\s+/)
+      const first = parts[0]
+      const last = parts[1]
+      const result = await pool.query('SELECT email FROM cmx_accounts WHERE first_name = $1 AND last_name = $2', [first, last])
+      if (result.rows.length > 0) email = result.rows[0].email
+    } else {
+      const result = await pool.query('SELECT email FROM cmx_accounts WHERE username = $1', [identifier])
       if (result.rows.length > 0) email = result.rows[0].email
     }
 
