@@ -4,6 +4,68 @@ import { z } from 'zod'
 import { Pool } from '@neondatabase/serverless'
 
 // ============================================
+// YouTube OAuth 2.0 (for auto-upload to YouTube)
+// ============================================
+
+const YOUTUBE_CLIENT_ID = process.env.YOUTUBE_CLIENT_ID
+const YOUTUBE_CLIENT_SECRET = process.env.YOUTUBE_CLIENT_SECRET
+const YOUTUBE_REDIRECT_URI = process.env.YOUTUBE_REDIRECT_URI || 'http://localhost:3000/api/v1/auth/youtube/callback'
+
+const YOUTUBE_OAUTH_AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth'
+const YOUTUBE_OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token'
+const YOUTUBE_UPLOAD_SCOPE = 'https://www.googleapis.com/auth/youtube.upload'
+
+interface YouTubeTokens {
+  access_token: string
+  refresh_token: string
+  expires_in: number
+  scope: string
+  token_type: string
+}
+
+let cachedAccessToken: string | null = null
+let cachedAccessTokenExpiry: number = 0
+
+async function getAccessToken(): Promise<string | null> {
+  const now = Date.now()
+  if (cachedAccessToken && now < cachedAccessTokenExpiry - 60000) {
+    return cachedAccessToken
+  }
+
+  const refreshToken = process.env.YOUTUBE_REFRESH_TOKEN
+  if (!refreshToken || !YOUTUBE_CLIENT_ID || !YOUTUBE_CLIENT_SECRET) {
+    console.error('Missing YouTube OAuth credentials')
+    return null
+  }
+
+  try {
+    const response = await fetch(YOUTUBE_OAUTH_TOKEN_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: YOUTUBE_CLIENT_ID,
+        client_secret: YOUTUBE_CLIENT_SECRET,
+        refresh_token: refreshToken,
+        grant_type: 'refresh_token',
+      })
+    })
+
+    if (!response.ok) {
+      console.error('YouTube OAuth refresh failed:', response.status, await response.text())
+      return null
+    }
+
+    const data: any = await response.json()
+    cachedAccessToken = data.access_token
+    cachedAccessTokenExpiry = now + (data.expires_in || 3600) * 1000
+    return cachedAccessToken
+  } catch (error) {
+    console.error('YouTube OAuth refresh error:', error)
+    return null
+  }
+}
+
+// ============================================
 // CHESS-WORLD-TODAY: Content backend only
 // Multi-source chess news aggregator (RSS + YouTube)
 // No account-related logic here — auth lives in cmx-auth (auth-api)
@@ -827,6 +889,227 @@ app.get(
           error: (error as any)?.message || String(error),
           errorCode: 'SERVER_ERROR',
         },
+        500
+      )
+    }
+  }
+)
+
+// ============================================
+// YouTube OAuth 2.0 endpoints
+// ============================================
+
+// Step 1: Redirect user to Google for authorization
+app.get(
+  '/api/v1/auth/youtube/authorize',
+  async (c) => {
+    if (!YOUTUBE_CLIENT_ID) {
+      return c.json(
+        { success: false, error: 'YOUTUBE_CLIENT_ID not configured' },
+        500
+      )
+    }
+
+    const authUrl = new URL(YOUTUBE_OAUTH_AUTH_URL)
+    authUrl.searchParams.set('client_id', YOUTUBE_CLIENT_ID)
+    authUrl.searchParams.set('redirect_uri', YOUTUBE_REDIRECT_URI)
+    authUrl.searchParams.set('response_type', 'code')
+    authUrl.searchParams.set('scope', YOUTUBE_UPLOAD_SCOPE)
+    authUrl.searchParams.set('access_type', 'offline')
+    authUrl.searchParams.set('prompt', 'consent')
+
+    return c.redirect(authUrl.toString(), 302)
+  }
+)
+
+// Step 2: Google redirects here with authorization code
+app.get(
+  '/api/v1/auth/youtube/callback',
+  async (c) => {
+    const code = c.req.query('code')
+    const error = c.req.query('error')
+
+    if (error) {
+      return c.json(
+        { success: false, error: `OAuth error: ${error}` },
+        400
+      )
+    }
+
+    if (!code) {
+      return c.json(
+        { success: false, error: 'No authorization code provided' },
+        400
+      )
+    }
+
+    if (!YOUTUBE_CLIENT_ID || !YOUTUBE_CLIENT_SECRET) {
+      return c.json(
+        { success: false, error: 'OAuth credentials not configured' },
+        500
+      )
+    }
+
+    try {
+      const response = await fetch(YOUTUBE_OAUTH_TOKEN_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          client_id: YOUTUBE_CLIENT_ID,
+          client_secret: YOUTUBE_CLIENT_SECRET,
+          code: code,
+          grant_type: 'authorization_code',
+          redirect_uri: YOUTUBE_REDIRECT_URI,
+        })
+      })
+
+      if (!response.ok) {
+        const errorText = await response.text()
+        return c.json(
+          {
+            success: false,
+            error: `Token exchange failed: ${errorText}`,
+          },
+          400
+        )
+      }
+
+      const data: any = await response.json()
+      const refreshToken = data.refresh_token
+
+      if (!refreshToken) {
+        return c.json(
+          {
+            success: false,
+            error: 'No refresh token returned. Make sure prompt=consent was used and user has not previously authorized.',
+          },
+          400
+        )
+      }
+
+      return c.json({
+        success: true,
+        message: 'OAuth successful! Save this REFRESH_TOKEN in your Vercel env vars as YOUTUBE_REFRESH_TOKEN:',
+        refresh_token: refreshToken,
+        access_token: data.access_token,
+        expires_in: data.expires_in,
+      })
+    } catch (error) {
+      console.error('OAuth callback error:', error)
+      return c.json(
+        { success: false, error: (error as any)?.message || String(error) },
+        500
+      )
+    }
+  }
+)
+
+// ============================================
+// YouTube Upload (requires OAuth refresh token)
+// ============================================
+
+app.post(
+  '/api/v1/youtube/upload',
+  async (c) => {
+    if (!YOUTUBE_CLIENT_ID || !YOUTUBE_CLIENT_SECRET || !process.env.YOUTUBE_REFRESH_TOKEN) {
+      return c.json(
+        {
+          success: false,
+          error: 'YouTube OAuth not fully configured. Need YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN',
+        },
+        400
+      )
+    }
+
+    const body = await c.req.parseBody()
+    const videoFile = body.file
+    const title = body.title || 'CheckmaîtréX Chess Video'
+    const description = body.description || 'Latest chess content from CheckmaîtréX Media'
+
+    if (!videoFile || typeof videoFile === 'string') {
+      return c.json(
+        { success: false, error: 'No video file provided' },
+        400
+      )
+    }
+
+    const accessToken = await getAccessToken()
+    if (!accessToken) {
+      return c.json(
+        { success: false, error: 'Failed to get access token' },
+        500
+      )
+    }
+
+    try {
+      // Step 1: Initiate upload
+      const initiateResponse = await fetch(
+        'https://www.googleapis.com/upload/youtube/v3/videos?part=snippet,status',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            snippet: {
+              title: title,
+              description: description,
+              categoryId: '27', // People & Blogs
+              tags: ['chess', 'chess-video', 'checkmaîtréx'],
+            },
+            status: {
+              privacyStatus: 'public',
+              embeddable: true,
+              publicStatsViewable: true,
+            },
+          }),
+        }
+      )
+
+      if (!initiateResponse.ok) {
+        const errorText = await initiateResponse.text()
+        return c.json(
+          { success: false, error: `Upload initiate failed: ${errorText}` },
+          400
+        )
+      }
+
+      const initiateData: any = await initiateResponse.json()
+      const videoId = initiateData.id
+
+      // Step 2: Upload video file
+      const uploadResponse = await fetch(
+        `https://www.googleapis.com/upload/youtube/v3/videos?part=snippet,status&uploadType=media&id=${videoId}`,
+        {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'video/*',
+            'X-Upload-Content-Type': 'video/mp4',
+          },
+          body: videoFile,
+        }
+      )
+
+      if (!uploadResponse.ok) {
+        const errorText = await uploadResponse.text()
+        return c.json(
+          { success: false, error: `Video upload failed: ${errorText}` },
+          400
+        )
+      }
+
+      return c.json({
+        success: true,
+        message: 'Video uploaded successfully!',
+        videoId: videoId,
+        videoUrl: `https://www.youtube.com/watch?v=${videoId}`,
+      })
+    } catch (error) {
+      console.error('YouTube upload error:', error)
+      return c.json(
+        { success: false, error: (error as any)?.message || String(error) },
         500
       )
     }
