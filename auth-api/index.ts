@@ -14,22 +14,20 @@ function auditLog(event: string, details: Record<string, unknown> = {}): void {
   }
 }
 
-// Rate limiting configuration
-const RATE_LIMITS = {
-  '/api/v1/auth/register': { max: 5, windowMs: 60 * 1000 }, // 5 req/min
-  '/api/v1/auth/login': { max: 10, windowMs: 60 * 1000 }, // 10 req/min
-  '/api/v1/auth/email/verification/resend': { max: 3, windowMs: 60 * 1000 }, // 3 req/min
-  '/api/v1/auth/password/reset/request': { max: 3, windowMs: 60 * 1000 }, // 3 req/min
-  '/api/v1/notifications': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
-  '/api/v1/puzzles': { max: 60, windowMs: 60 * 1000 }, // 60 req/min
-  '/api/v1/games': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
-  '/api/v1/streak': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
-  '/api/v1/search': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
-  '/api/v1/learn': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
-  '/api/v1/watch': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
-  '/api/v1/tournaments': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
-  '/api/v1/rankings': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
-  '/api/v1/profile': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
+// ============================================
+// CMX-AUTH: Account-related endpoints only
+// ============================================
+// All non-auth routes (puzzles, games, streak, search, learn, watch,
+// tournaments, rankings, friends, calendar, highlights) have been moved
+// to their respective backends. This file handles authentication only.
+
+// Rate limiting configuration (auth endpoints only)
+const RATE_LIMITS: Record<string, { max: number; windowMs: number }> = {
+  '/api/v1/auth/register': { max: 5, windowMs: 60 * 1000 },
+  '/api/v1/auth/login': { max: 10, windowMs: 60 * 1000 },
+  '/api/v1/auth/email/verification/resend': { max: 3, windowMs: 60 * 1000 },
+  '/api/v1/auth/password/reset/request': { max: 3, windowMs: 60 * 1000 },
+  '/api/v1/auth/profile': { max: 30, windowMs: 60 * 1000 },
 } as const
 
 function getClientId(c: any): string {
@@ -72,7 +70,10 @@ async function checkRateLimit(c: any, path: string): Promise<{ allowed: boolean;
   }
 }
 
-// Zod validation schemas
+// ============================================
+// Zod validation schemas (auth only)
+// ============================================
+
 const registerSchema = z.object({
   email: z.string().email('Invalid email'),
   username: z.string().min(4, 'Username must be at least 4 characters').max(15, 'Username must be at most 15 characters').regex(/^[a-z0-9]{4,15}$/, 'Username: 4-15 lowercase letters and numbers, no spaces'),
@@ -128,64 +129,6 @@ const profileUpdateSchema = z.object({
   countryCode: z.string().length(2, 'Invalid country code').regex(/^[A-Z]{2}$/, 'Country code must be 2 uppercase letters').optional().nullable(),
 })
 
-// New module schemas
-const notificationReadSchema = z.object({
-  notificationIds: z.array(z.string()).min(1).optional(),
-  readAll: z.boolean().optional(),
-})
-
-const puzzleSolveSchema = z.object({
-  puzzleId: z.string().min(1),
-  solved: z.boolean(),
-  timeMs: z.number().positive().optional(),
-})
-
-const gameSaveSchema = z.object({
-  whiteUserId: z.string().optional(),
-  blackUserId: z.string().optional(),
-  whiteUsername: z.string(),
-  blackUsername: z.string(),
-  whiteRating: z.number().optional(),
-  blackRating: z.number().optional(),
-  timeControl: z.enum(['bullet', 'blitz', 'rapid', 'classical', 'daily']),
-  initialTime: z.number().positive(),
-  increment: z.number().nonnegative().default(0),
-  mode: z.string().default('standard'),
-  pgn: z.string(),
-  fen: z.string(),
-  movesCount: z.number().nonnegative(),
-  status: z.enum(['in_progress', 'completed', 'abandoned', 'draw_agreed']).default('completed'),
-  result: z.enum(['white', 'black', 'draw']).optional(),
-  termination: z.string().optional(),
-})
-
-const streakClaimSchema = z.object({
-  streakType: z.enum(['daily', 'puzzle', 'game', 'lesson']).default('daily'),
-})
-
-const searchSchema = z.object({
-  q: z.string().min(1).max(100),
-  type: z.enum(['user', 'game', 'puzzle', 'course', 'video', 'tournament', 'all']).default('all'),
-  limit: z.coerce.number().positive().max(50).default(20),
-  cursor: z.string().optional(),
-})
-
-const lessonProgressSchema = z.object({
-  lessonId: z.string(),
-  completed: z.boolean().optional(),
-  progressPercent: z.number().min(0).max(100).optional(),
-  score: z.number().min(0).max(100).optional(),
-})
-
-const friendRequestSchema = z.object({
-  targetUsername: z.string().min(4).max(15).regex(/^[a-z0-9_]+$/),
-})
-
-const friendActionSchema = z.object({
-  friendshipId: z.string(),
-  action: z.enum(['accept', 'decline', 'block', 'remove']),
-})
-
 // Validation middleware factory
 function validateBody<T extends z.ZodTypeAny>(schema: T) {
   return async (c: any, next: any) => {
@@ -196,7 +139,7 @@ function validateBody<T extends z.ZodTypeAny>(schema: T) {
         const errors = result.error.issues.map((e: any) => `${e.path.join('.')}: ${e.message}`).join('; ')
         return c.json({ success: false, error: errors, errorCode: 'VALIDATION_ERROR' }, 400)
       }
-      (c as any).validatedBody = result.data
+      ;(c as any).validatedBody = result.data
       await next()
     } catch (error) {
       return c.json({ success: false, error: 'Invalid JSON body', errorCode: 'INVALID_JSON' }, 400)
@@ -209,33 +152,26 @@ function validateQuery<T extends z.ZodTypeAny>(schema: T) {
   return async (c: any, next: any) => {
     try {
       const queryParams = c.req.query()
-      // Convert query params to object safely
       let query: Record<string, string> = {}
       if (queryParams && typeof queryParams === 'object') {
         if (typeof queryParams.entries === 'function') {
-          // URLSearchParams-like object
           for (const [key, value] of queryParams.entries()) {
             query[key] = value
           }
         } else if (Symbol.iterator in Object(queryParams)) {
-          // Iterable object
           for (const [key, value] of queryParams as any) {
             query[key] = value
           }
         } else {
-          // Plain object
           query = queryParams as Record<string, string>
         }
       }
-      console.log('Validating query:', query)
       const result = schema.safeParse(query)
-      console.log('Validation result:', { success: result.success, error: result.success ? null : result.error?.issues })
       if (!result.success) {
-        console.log('Validation errors:', result.error.issues)
         const errors = result.error.issues.map((e: any) => `${e.path.join('.')}: ${e.message}`).join('; ')
         return c.json({ success: false, error: errors, errorCode: 'VALIDATION_ERROR' }, 400)
       }
-      (c as any).validatedQuery = result.data
+      ;(c as any).validatedQuery = result.data
       await next()
     } catch (error) {
       console.error('Validation error:', error)
@@ -244,6 +180,7 @@ function validateQuery<T extends z.ZodTypeAny>(schema: T) {
   }
 }
 
+// Database pool
 const pool = new Pool({ 
   connectionString: process.env.DATABASE_URL,
   max: 10,
@@ -258,60 +195,34 @@ async function sendEmailViaAppsScript(to: string, subject: string, html: string)
   try {
     const response = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        action: 'sendEmail',
-        to,
-        subject,
-        html,
-        secret: APPS_SCRIPT_SECRET
-      })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'sendEmail', to, subject, html, secret: APPS_SCRIPT_SECRET })
     })
-
     if (!response.ok) {
       const error = await response.text()
       console.error('Apps Script email error:', error)
       return false
     }
-
     const result = await response.json()
-    if (result.success === true) {
-      console.log('Email sent via Google Apps Script:', to)
-      return true
-    } else {
-      console.error('Apps Script returned error:', result)
-      return false
-    }
+    if (result.success === true) return true
+    console.error('Apps Script returned error:', result)
+    return false
   } catch (error) {
     console.error('Apps Script email error:', error)
     return false
   }
 }
 
-// Main email function - Google Apps Script only
 async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
-  console.log('Sending email via Google Apps Script:', to)
-  const appsScriptSuccess = await sendEmailViaAppsScript(to, subject, html)
-  if (appsScriptSuccess) {
-    console.log('Email sent via Google Apps Script:', to)
-    return true
-  }
-  console.error('Google Apps Script failed:', to)
-  return false
+  return await sendEmailViaAppsScript(to, subject, html)
 }
 
 // Password hashing using Web Crypto API
 async function hashPassword(password: string): Promise<string> {
   const encoder = new TextEncoder()
   const salt = randomBytes(16)
-  const key = await crypto.subtle.importKey(
-    'raw', encoder.encode(password), { name: 'PBKDF2' }, false, ['deriveBits']
-  )
-  const hash = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, key, 256
-  )
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), { name: 'PBKDF2' }, false, ['deriveBits'])
+  const hash = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, key, 256)
   const hashArray = new Uint8Array(hash)
   const combined = new Uint8Array(salt.length + hashArray.length)
   combined.set(salt)
@@ -325,12 +236,8 @@ async function verifyPassword(password: string, storedHash: string): Promise<boo
     const salt = combined.slice(0, 16)
     const hash = combined.slice(16)
     const encoder = new TextEncoder()
-    const key = await crypto.subtle.importKey(
-      'raw', encoder.encode(password), { name: 'PBKDF2' }, false, ['deriveBits']
-    )
-    const derivedHash = await crypto.subtle.deriveBits(
-      { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, key, 256
-    )
+    const key = await crypto.subtle.importKey('raw', encoder.encode(password), { name: 'PBKDF2' }, false, ['deriveBits'])
+    const derivedHash = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' }, key, 256)
     return Buffer.from(new Uint8Array(derivedHash)).equals(hash)
   } catch { return false }
 }
@@ -433,9 +340,7 @@ app.use('*', async (c, next) => {
   const path = c.req.path
   const method = c.req.method
   
-  // Only check POST requests to protected paths
   if (method === 'POST' && PROTECTED_PATHS.has(path)) {
-    // Rate limiting check
     const rateLimit = await checkRateLimit(c, path)
     if (!rateLimit.allowed) {
       return c.json({ 
@@ -448,8 +353,6 @@ app.use('*', async (c, next) => {
         'X-RateLimit-Remaining': String(rateLimit.remaining)
       })
     }
-    
-    // Add rate limit headers
     c.header('X-RateLimit-Remaining', String(rateLimit.remaining))
     
     try {
@@ -463,7 +366,7 @@ app.use('*', async (c, next) => {
       
       const result = await checkBotId({ 
         developmentOptions: { 
-          isDevelopment: isDev || bypassValue === 'ALLOWED', // Allow bypass to enable dev mode
+          isDevelopment: isDev || bypassValue === 'ALLOWED',
           bypass: bypassValue
         },
         advancedOptions: { headers } 
@@ -482,7 +385,6 @@ app.use('*', async (c, next) => {
     }
   }
   
-  // Rate limiting for other endpoints
   if (method === 'POST' || method === 'GET') {
     const rateLimit = await checkRateLimit(c, path)
     if (!rateLimit.allowed) {
@@ -509,7 +411,7 @@ app.get('/health', (c) => c.json({ status: 'ok', timestamp: new Date().toISOStri
 // AUTHENTICATION ENDPOINTS
 // ============================================
 
-// Register - Store pending registration in verification table (no DB write until verified)
+// Register
 app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
   try {
     const { email, username, firstName, lastName, password, countryCode, deviceFingerprint } = ((c as any).validatedBody as any)
@@ -524,13 +426,11 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
       return c.json({ success: false, error: 'Username taken', errorCode: 'DUPLICATE_USERNAME' }, 409)
     }
 
-    // Full names are unique too, matching the profile-change rule.
     const existingName = await pool.query('SELECT 1 FROM "user" WHERE lower(name) = lower($1)', [`${firstName} ${lastName}`])
     if (existingName.rows.length > 0) {
       return c.json({ success: false, error: 'This name is already in use', errorCode: 'DUPLICATE_NAME' }, 409)
     }
 
-    // Anti-spam: one account per device/IP per day
     const ip = c.req.header('x-forwarded-for') || c.req.header('x-real-ip') || 'unknown'
     const fpKey = deviceFingerprint ? `register:fp:${deviceFingerprint}` : null
     const ipKey = `register:ip:${ip}`
@@ -556,7 +456,6 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
     const passwordHash = await hashPassword(password)
     const now = new Date()
 
-    // Create user account immediately as 'active' (no email verification required)
     await pool.query(
       `INSERT INTO "user" (id, name, email, "emailVerified", username, "cmxPlayerId", "accountStatus", "verifiedBadge", role, "createdAt", "updatedAt")
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, NOW(), NOW())`,
@@ -575,7 +474,6 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
       [userId, cmxPlayerId, username, email.toLowerCase(), 'active', false, countryCode.toUpperCase()]
     )
 
-    // Create session for auto-login
     const sessionToken = generateId()
     const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
     await pool.query(
@@ -586,7 +484,6 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
 
     auditLog('register_success', { userId, cmxPlayerId, email: email.toLowerCase() })
 
-    // Record daily anti-spam keys
     try {
       await pool.query(`INSERT INTO rate_limit (key, created_at) VALUES ($1, NOW())`, [ipKey])
       if (fpKey) await pool.query(`INSERT INTO rate_limit (key, created_at) VALUES ($1, NOW())`, [fpKey])
@@ -594,7 +491,6 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
       console.error('Failed to record daily limit:', e)
     }
 
-    // Set session cookie
     c.header('Set-Cookie', `cmx_session=${sessionToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${30*24*60*60}`)
 
     return c.json({ success: true, message: 'Account created successfully. You are now logged in.', data: { userId, cmxPlayerId, sessionToken } }, 201)
@@ -819,7 +715,7 @@ app.post('/api/v1/auth/email/verification/resend', validateBody(resendSchema), a
   }
 })
 
-// Email verification via token (from link) - also accepts token as "code" for frontend compatibility
+// Email verification via token
 app.post('/api/v1/auth/email/verification/verify', validateBody(verifySchema), async (c) => {
   try {
     const { token, code } = ((c as any).validatedBody as any)
@@ -903,7 +799,7 @@ app.post('/api/v1/auth/email/verification/verify', validateBody(verifySchema), a
   }
 })
 
-// Alias for frontend compatibility (expects /email/verification/otp) - accepts token as code
+// Alias for frontend compatibility (expects /email/verification/otp)
 app.post('/api/v1/auth/email/verification/otp', validateBody(otpSchema), async (c) => {
   try {
     const { email, code } = (c as any).validatedBody
@@ -1110,7 +1006,6 @@ app.patch('/api/v1/auth/profile', validateBody(profileUpdateSchema), async (c) =
     const userId = sessionResult.rows[0].userId
     const { username, firstName, lastName, countryCode } = ((c as any).validatedBody as any)
 
-    // Fetch current user for cooldown + name tracking
     const currentUserResult = await pool.query(
       'SELECT name, username, "usernameChangedAt", "firstNameChangedAt", "lastNameChangedAt" FROM "user" WHERE id = $1',
       [userId]
@@ -1125,7 +1020,6 @@ app.patch('/api/v1/auth/profile', validateBody(profileUpdateSchema), async (c) =
     const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000
     const FOURTEEN_DAYS = 14 * 24 * 60 * 60 * 1000
 
-    // Username change: 30-day cooldown, globally unique
     if (username !== undefined && username !== currentUser.username) {
       if (currentUser.usernameChangedAt && now - new Date(currentUser.usernameChangedAt).getTime() < THIRTY_DAYS) {
         return c.json({ success: false, error: 'Username can only be changed once every 30 days', errorCode: 'USERNAME_CHANGE_COOLDOWN' }, 429)
@@ -1138,7 +1032,6 @@ app.patch('/api/v1/auth/profile', validateBody(profileUpdateSchema), async (c) =
       await pool.query('UPDATE cmx_accounts SET username = $1, updated_at = NOW() WHERE user_id = $2', [username, userId])
     }
 
-    // First/Last name change: 14-day cooldown each (independent), full name globally unique
     const newFirst = firstName !== undefined ? firstName : currentFirst
     const newLast = lastName !== undefined ? lastName : currentLast
     const nameChanged = (firstName !== undefined && firstName !== currentFirst) || (lastName !== undefined && lastName !== currentLast)
@@ -1245,1468 +1138,6 @@ app.post('/api/v1/auth/password/change', validateBody(passwordChangeSchema), asy
     return c.json({ success: true, message: 'Password changed successfully. You have been logged out of other devices.' })
   } catch (error) {
     console.error('Change password error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// NOTIFICATIONS ENDPOINTS
-// ============================================
-
-app.get('/api/v1/notifications', requireAuth, validateQuery(z.object({
-  limit: z.string().optional(),
-  cursor: z.string().optional(),
-  unreadOnly: z.enum(['true', 'false']).optional(),
-})), async (c) => {
-  try {
-    const user = (c as any).user
-    const { limit, cursor, unreadOnly } = (c as any).validatedQuery
-    const limitNum = limit ? parseInt(limit, 10) : 50
-    const unreadOnlyBool = unreadOnly === 'true'
-
-    let query = `
-      SELECT id, category, title, message, icon_key as "iconKey", destination, read, created_at as "createdAt"
-      FROM notifications
-      WHERE user_id = $1
-    `
-    const params: any[] = [user.id]
-    let paramIndex = 2
-
-    if (unreadOnlyBool) {
-      query += ` AND read = FALSE`
-    }
-
-    if (cursor) {
-      query += ` AND created_at < $${paramIndex}`
-      params.push(new Date(cursor))
-      paramIndex++
-    }
-
-    query += ` ORDER BY created_at DESC LIMIT $${paramIndex}`
-    params.push(limitNum + 1)
-
-    const result = await pool.query(query, params)
-    const hasMore = result.rows.length > limitNum
-    const items = hasMore ? result.rows.slice(0, limitNum) : result.rows
-    const nextCursor = hasMore ? items[items.length - 1].createdAt : null
-
-    // Get unread count
-    const unreadResult = await pool.query(
-      `SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND read = FALSE`,
-      [user.id]
-    )
-
-    return c.json({
-      success: true,
-      data: {
-        items,
-        unreadCount: parseInt(unreadResult.rows[0].count),
-        pagination: { cursor: nextCursor, hasMore }
-      }
-    })
-  } catch (error) {
-    console.error('Get notifications error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.post('/api/v1/notifications/read', requireAuth, validateBody(notificationReadSchema), async (c) => {
-  try {
-    const user = (c as any).user
-    const { notificationIds, readAll } = (c as any).validatedBody
-
-    if (readAll) {
-      await pool.query(`UPDATE notifications SET read = TRUE WHERE user_id = $1 AND read = FALSE`, [user.id])
-    } else if (notificationIds && notificationIds.length > 0) {
-      await pool.query(`UPDATE notifications SET read = TRUE WHERE user_id = $1 AND id = ANY($2)`, [user.id, notificationIds])
-    }
-
-    const unreadResult = await pool.query(
-      `SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND read = FALSE`,
-      [user.id]
-    )
-
-    return c.json({
-      success: true,
-      message: readAll ? 'All notifications marked as read' : 'Notifications marked as read',
-      data: { unreadCount: parseInt(unreadResult.rows[0].count) }
-    })
-  } catch (error) {
-    console.error('Mark notifications read error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.post('/api/v1/notifications/read-all', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-    await pool.query(`UPDATE notifications SET read = TRUE WHERE user_id = $1 AND read = FALSE`, [user.id])
-    
-    const unreadResult = await pool.query(
-      `SELECT COUNT(*) FROM notifications WHERE user_id = $1 AND read = FALSE`,
-      [user.id]
-    )
-
-    return c.json({
-      success: true,
-      message: 'All notifications marked as read',
-      data: { unreadCount: parseInt(unreadResult.rows[0].count) }
-    })
-  } catch (error) {
-    console.error('Mark all notifications read error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// PUZZLES ENDPOINTS
-// ============================================
-
-app.get('/api/v1/puzzles/regions', optionalAuth, async (c) => {
-  try {
-    const user = (c as any).user
-    
-    const regionsResult = await pool.query(`
-      SELECT r.id, r.name, r.description, r.unlock_order as "unlockOrder",
-             json_agg(json_build_object(
-               'id', a.id,
-               'name', a.name,
-               'theme', a.theme,
-               'difficulty', a.difficulty,
-               'unlockOrder', a.unlock_order
-             ) ORDER BY a.unlock_order) as areas
-      FROM puzzle_regions r
-      LEFT JOIN puzzle_areas a ON a.region_id = r.id
-      GROUP BY r.id, r.name, r.description, r.unlock_order
-      ORDER BY r.unlock_order
-    `)
-
-    let userProgress: any = null
-    if (user) {
-      const progressResult = await pool.query(`
-        SELECT ups.*, pr.region_id
-        FROM user_puzzle_progress ups
-        JOIN puzzles p ON p.id = ups.puzzle_id
-        JOIN puzzle_areas pa ON pa.id = p.area_id
-        JOIN puzzle_regions pr ON pr.id = pa.region_id
-        WHERE ups.user_id = $1 AND ups.solved = TRUE
-      `, [user.id])
-      
-      const statsResult = await pool.query(`
-        SELECT * FROM user_puzzle_stats WHERE user_id = $1
-      `, [user.id])
-
-      userProgress = {
-        solvedPuzzles: progressResult.rows.map(r => r.puzzle_id),
-        stats: statsResult.rows[0] || {
-          total_solved: 0,
-          current_streak: 0,
-          longest_streak: 0,
-          battle_rating: 1000,
-          turbo_rating: 1000
-        }
-      }
-    }
-
-    return c.json({
-      success: true,
-      data: {
-        regions: regionsResult.rows,
-        userProgress
-      }
-    })
-  } catch (error) {
-    console.error('Get puzzle regions error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/puzzles/daily', optionalAuth, async (c) => {
-  try {
-    const user = (c as any).user
-    const today = new Date().toISOString().split('T')[0]
-    
-    // Get or create daily puzzle
-    let dailyPuzzle = await pool.query(`
-      SELECT p.*, pa.name as area_name, pa.theme, pt.name as theme_name
-      FROM puzzles p
-      JOIN puzzle_areas pa ON pa.id = p.area_id
-      JOIN puzzle_themes pt ON pt.id = p.theme_id
-      WHERE p.id = (SELECT puzzle_id FROM daily_puzzles WHERE date = $1)
-    `, [today])
-
-    if (dailyPuzzle.rows.length === 0) {
-      // Select a random puzzle for today
-      dailyPuzzle = await pool.query(`
-        SELECT p.*, pa.name as area_name, pa.theme, pt.name as theme_name
-        FROM puzzles p
-        JOIN puzzle_areas pa ON pa.id = p.area_id
-        JOIN puzzle_themes pt ON pt.id = p.theme_id
-        ORDER BY RANDOM()
-        LIMIT 1
-      `)
-      
-      if (dailyPuzzle.rows.length > 0) {
-        await pool.query(`
-          INSERT INTO daily_puzzles (date, puzzle_id) VALUES ($1, $2)
-          ON CONFLICT (date) DO NOTHING
-        `, [today, dailyPuzzle.rows[0].id])
-      }
-    }
-
-    let userSolved = false
-    if (user && dailyPuzzle.rows.length > 0) {
-      const solved = await pool.query(
-        `SELECT 1 FROM user_puzzle_progress WHERE user_id = $1 AND puzzle_id = $2 AND solved = TRUE`,
-        [user.id, dailyPuzzle.rows[0].id]
-      )
-      userSolved = solved.rows.length > 0
-    }
-
-    return c.json({
-      success: true,
-      data: {
-        puzzle: dailyPuzzle.rows[0] || null,
-        date: today,
-        solved: userSolved
-      }
-    })
-  } catch (error) {
-    console.error('Get daily puzzle error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/puzzles/area/:areaId', optionalAuth, async (c) => {
-  try {
-    const user = (c as any).user
-    const areaId = c.req.param('areaId')
-    
-    const puzzlesResult = await pool.query(`
-      SELECT p.*, pt.name as theme_name, pt.icon_key as theme_icon
-      FROM puzzles p
-      JOIN puzzle_themes pt ON pt.id = p.theme_id
-      WHERE p.area_id = $1
-      ORDER BY p.difficulty, p.rating
-    `, [areaId])
-
-    let solvedIds = new Set<string>()
-    if (user) {
-      const progressResult = await pool.query(`
-        SELECT puzzle_id FROM user_puzzle_progress 
-        WHERE user_id = $1 AND puzzle_id = ANY($2) AND solved = TRUE
-      `, [user.id, puzzlesResult.rows.map(r => r.id)])
-      solvedIds = new Set(progressResult.rows.map(r => r.puzzle_id))
-    }
-
-    return c.json({
-      success: true,
-      data: {
-        puzzles: puzzlesResult.rows.map(p => ({
-          ...p,
-          solved: solvedIds.has(p.id)
-        }))
-      }
-    })
-  } catch (error) {
-    console.error('Get area puzzles error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.post('/api/v1/puzzles/solve', requireAuth, validateBody(puzzleSolveSchema), async (c) => {
-  try {
-    const user = (c as any).user
-    const { puzzleId, solved, timeMs } = (c as any).validatedBody
-
-    const puzzleResult = await pool.query(`SELECT * FROM puzzles WHERE id = $1`, [puzzleId])
-    if (puzzleResult.rows.length === 0) {
-      return c.json({ success: false, error: 'Puzzle not found', errorCode: 'NOT_FOUND' }, 404)
-    }
-
-    // Upsert progress
-    await pool.query(`
-      INSERT INTO user_puzzle_progress (user_id, puzzle_id, solved, attempts, best_time_ms, first_solved_at, last_attempt_at)
-      VALUES ($1, $2, $3, 1, $4, $5, NOW())
-      ON CONFLICT (user_id, puzzle_id) DO UPDATE SET
-        solved = GREATEST(user_puzzle_progress.solved, EXCLUDED.solved),
-        attempts = user_puzzle_progress.attempts + 1,
-        best_time_ms = CASE 
-          WHEN EXCLUDED.best_time_ms IS NOT NULL 
-          AND (user_puzzle_progress.best_time_ms IS NULL OR EXCLUDED.best_time_ms < user_puzzle_progress.best_time_ms)
-          THEN EXCLUDED.best_time_ms
-          ELSE user_puzzle_progress.best_time_ms
-        END,
-        first_solved_at = CASE 
-          WHEN EXCLUDED.solved AND user_puzzle_progress.first_solved_at IS NULL
-          THEN EXCLUDED.first_solved_at
-          ELSE user_puzzle_progress.first_solved_at
-        END,
-        last_attempt_at = NOW()
-    `, [user.id, puzzleId, solved, timeMs, solved ? new Date() : null])
-
-    // Update stats
-    if (solved) {
-      await pool.query(`
-        INSERT INTO user_puzzle_stats (user_id, total_solved, total_attempts, current_streak, longest_streak, streak_last_date, updated_at)
-        VALUES ($1, 1, 1, 1, 1, CURRENT_DATE, NOW())
-        ON CONFLICT (user_id) DO UPDATE SET
-          total_solved = user_puzzle_stats.total_solved + 1,
-          total_attempts = user_puzzle_stats.total_attempts + 1,
-          current_streak = CASE 
-            WHEN user_puzzle_stats.streak_last_date = CURRENT_DATE - 1
-            THEN user_puzzle_stats.current_streak + 1
-            WHEN user_puzzle_stats.streak_last_date = CURRENT_DATE
-            THEN user_puzzle_stats.current_streak
-            ELSE 1
-          END,
-          longest_streak = GREATEST(user_puzzle_stats.longest_streak, 
-            CASE 
-              WHEN user_puzzle_stats.streak_last_date = CURRENT_DATE - 1
-              THEN user_puzzle_stats.current_streak + 1
-              WHEN user_puzzle_stats.streak_last_date = CURRENT_DATE
-              THEN user_puzzle_stats.current_streak
-              ELSE 1
-            END),
-          streak_last_date = CURRENT_DATE,
-          updated_at = NOW()
-      `, [user.id])
-    } else {
-      await pool.query(`
-        INSERT INTO user_puzzle_stats (user_id, total_attempts, updated_at)
-        VALUES ($1, 1, NOW())
-        ON CONFLICT (user_id) DO UPDATE SET
-          total_attempts = user_puzzle_stats.total_attempts + 1,
-          updated_at = NOW()
-      `, [user.id])
-    }
-
-    // Get updated stats
-    const statsResult = await pool.query(`SELECT * FROM user_puzzle_stats WHERE user_id = $1`, [user.id])
-
-    return c.json({
-      success: true,
-      message: solved ? 'Puzzle solved!' : 'Keep trying!',
-      data: {
-        stats: statsResult.rows[0],
-        earnedXP: solved ? 10 : 0
-      }
-    })
-  } catch (error) {
-    console.error('Solve puzzle error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/puzzles/progress', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-    
-    const statsResult = await pool.query(`SELECT * FROM user_puzzle_stats WHERE user_id = $1`, [user.id])
-    const progressResult = await pool.query(`
-      SELECT ups.*, p.area_id, pa.region_id
-      FROM user_puzzle_progress ups
-      JOIN puzzles p ON p.id = ups.puzzle_id
-      JOIN puzzle_areas pa ON pa.id = p.area_id
-      WHERE ups.user_id = $1 AND ups.solved = TRUE
-    `, [user.id])
-
-    return c.json({
-      success: true,
-      data: {
-        stats: statsResult.rows[0] || {
-          total_solved: 0,
-          total_attempts: 0,
-          current_streak: 0,
-          longest_streak: 0,
-          battle_rating: 1000,
-          turbo_rating: 1000
-        },
-        solvedPuzzles: progressResult.rows.map(r => r.puzzle_id),
-        regionProgress: progressResult.rows.reduce((acc, r) => {
-          acc[r.region_id] = (acc[r.region_id] || 0) + 1
-          return acc
-        }, {} as Record<string, number>)
-      }
-    })
-  } catch (error) {
-    console.error('Get puzzle progress error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/puzzles/history', requireAuth, validateQuery(z.object({
-  limit: z.string().optional(),
-  cursor: z.string().optional(),
-})), async (c) => {
-  try {
-    const user = (c as any).user
-    const { limit, cursor } = (c as any).validatedQuery
-    const limitNum = limit ? parseInt(limit, 10) : 50
-
-    let query = `
-      SELECT ups.*, p.fen, p.solution, p.difficulty, p.rating, pa.name as area_name, pt.name as theme_name
-      FROM user_puzzle_progress ups
-      JOIN puzzles p ON p.id = ups.puzzle_id
-      JOIN puzzle_areas pa ON pa.id = p.area_id
-      JOIN puzzle_themes pt ON pt.id = p.theme_id
-      WHERE ups.user_id = $1
-    `
-    const params: any[] = [user.id]
-    let paramIndex = 2
-
-    if (cursor) {
-      query += ` AND ups.last_attempt_at < $${paramIndex}`
-      params.push(new Date(cursor))
-      paramIndex++
-    }
-
-    query += ` ORDER BY ups.last_attempt_at DESC LIMIT $${paramIndex}`
-    params.push(limitNum + 1)
-
-    const result = await pool.query(query, params)
-    const hasMore = result.rows.length > limitNum
-    const items = hasMore ? result.rows.slice(0, limitNum) : result.rows
-    const nextCursor = hasMore ? items[items.length - 1].last_attempt_at : null
-
-    return c.json({
-      success: true,
-      data: {
-        items,
-        pagination: { cursor: nextCursor, hasMore }
-      }
-    })
-  } catch (error) {
-    console.error('Get puzzle history error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// GAMES ENDPOINTS
-// ============================================
-
-app.post('/api/v1/games', requireAuth, validateBody(gameSaveSchema), async (c) => {
-  try {
-    const user = (c as any).user
-    const gameData = (c as any).validatedBody
-
-    const gameId = generateId()
-    const now = new Date()
-
-    await pool.query(`
-      INSERT INTO games (
-        id, white_user_id, black_user_id, white_username, black_username,
-        white_rating, black_rating, time_control, initial_time, increment,
-        mode, status, result, termination, pgn, fen, moves_count,
-        started_at, completed_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
-    `, [
-      gameId,
-      gameData.whiteUserId || user.id,
-      gameData.blackUserId,
-      gameData.whiteUsername,
-      gameData.blackUsername,
-      gameData.whiteRating,
-      gameData.blackRating,
-      gameData.timeControl,
-      gameData.initialTime,
-      gameData.increment,
-      gameData.mode,
-      gameData.status,
-      gameData.result,
-      gameData.termination,
-      gameData.pgn,
-      gameData.fen,
-      gameData.movesCount,
-      now,
-      gameData.status === 'completed' ? now : null
-    ])
-
-    // Update user game stats if completed
-    if (gameData.status === 'completed' && gameData.result) {
-      const isWhite = gameData.whiteUserId === user.id
-      const userRating = isWhite ? gameData.whiteRating : gameData.blackRating
-      const ratingChange = isWhite ? (gameData.whiteRating || 0) - (gameData.whiteRating || 0) : (gameData.blackRating || 0) - (gameData.blackRating || 0)
-      
-      // This would need proper Elo calculation in production
-      await pool.query(`
-        INSERT INTO user_game_stats (user_id, total_games, total_wins, total_losses, total_draws, updated_at)
-        VALUES ($1, 1, $2, $3, $4, NOW())
-        ON CONFLICT (user_id) DO UPDATE SET
-          total_games = user_game_stats.total_games + 1,
-          total_wins = user_game_stats.total_wins + $2,
-          total_losses = user_game_stats.total_losses + $3,
-          total_draws = user_game_stats.total_draws + $4,
-          updated_at = NOW()
-      `, [
-        user.id,
-        gameData.result === (isWhite ? 'white' : 'black') ? 1 : 0,
-        gameData.result === (isWhite ? 'black' : 'white') ? 1 : 0,
-        gameData.result === 'draw' ? 1 : 0
-      ])
-    }
-
-    return c.json({
-      success: true,
-      message: 'Game saved successfully',
-      data: { gameId }
-    })
-  } catch (error) {
-    console.error('Save game error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/games/history', requireAuth, validateQuery(z.object({
-  limit: z.string().optional(),
-  cursor: z.string().optional(),
-  timeControl: z.enum(['bullet', 'blitz', 'rapid', 'classical', 'daily']).optional(),
-  status: z.enum(['completed', 'in_progress', 'abandoned', 'draw_agreed']).optional(),
-})), async (c) => {
-  try {
-    const user = (c as any).user
-    const { limit, cursor, timeControl, status } = (c as any).validatedQuery
-    const limitNum = limit ? parseInt(limit, 10) : 30
-
-    let query = `
-      SELECT g.*, 
-        CASE WHEN g.white_user_id = $1 THEN 'white' ELSE 'black' END as user_color,
-        CASE WHEN g.white_user_id = $1 THEN g.white_rating ELSE g.black_rating END as user_rating,
-        CASE WHEN g.white_user_id = $1 THEN g.white_rating_change ELSE g.black_rating_change END as rating_change
-      FROM games g
-      WHERE g.white_user_id = $1 OR g.black_user_id = $1
-    `
-    const params: any[] = [user.id]
-    let paramIndex = 2
-
-    if (timeControl) {
-      query += ` AND g.time_control = $${paramIndex}`
-      params.push(timeControl)
-      paramIndex++
-    }
-
-    if (status) {
-      query += ` AND g.status = $${paramIndex}`
-      params.push(status)
-      paramIndex++
-    }
-
-    if (cursor) {
-      query += ` AND g.completed_at < $${paramIndex}`
-      params.push(new Date(cursor))
-      paramIndex++
-    }
-
-    query += ` ORDER BY g.completed_at DESC NULLS LAST LIMIT $${paramIndex}`
-    params.push(limitNum + 1)
-
-    const result = await pool.query(query, params)
-    const hasMore = result.rows.length > limitNum
-    const items = hasMore ? result.rows.slice(0, limitNum) : result.rows
-    const nextCursor = hasMore ? items[items.length - 1].completed_at : null
-
-    return c.json({
-      success: true,
-      data: {
-        items,
-        pagination: { cursor: nextCursor, hasMore }
-      }
-    })
-  } catch (error) {
-    console.error('Get game history error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/games/:gameId', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-    const gameId = c.req.param('gameId')
-
-    const result = await pool.query(`
-      SELECT g.*,
-        CASE WHEN g.white_user_id = $1 THEN 'white' ELSE 'black' END as user_color
-      FROM games g
-      WHERE g.id = $2 AND (g.white_user_id = $1 OR g.black_user_id = $1)
-    `, [user.id, gameId])
-
-    if (result.rows.length === 0) {
-      return c.json({ success: false, error: 'Game not found', errorCode: 'NOT_FOUND' }, 404)
-    }
-
-    return c.json({
-      success: true,
-      data: { game: result.rows[0] }
-    })
-  } catch (error) {
-    console.error('Get game error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/games/stats', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-
-    const statsResult = await pool.query(`SELECT * FROM user_game_stats WHERE user_id = $1`, [user.id])
-    const recentGamesResult = await pool.query(`
-      SELECT g.*, 
-        CASE WHEN g.white_user_id = $1 THEN 'white' ELSE 'black' END as user_color
-      FROM games g
-      WHERE (g.white_user_id = $1 OR g.black_user_id = $1) AND g.status = 'completed'
-      ORDER BY g.completed_at DESC NULLS LAST
-      LIMIT 10
-    `, [user.id])
-
-    return c.json({
-      success: true,
-      data: {
-        stats: statsResult.rows[0] || {
-          bullet_rating: 1000,
-          blitz_rating: 1000,
-          rapid_rating: 1000,
-          classical_rating: 1000,
-          daily_rating: 1000,
-          total_games: 0,
-          total_wins: 0,
-          total_losses: 0,
-          total_draws: 0
-        },
-        recentGames: recentGamesResult.rows
-      }
-    })
-  } catch (error) {
-    console.error('Get game stats error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// STREAK ENDPOINTS
-// ============================================
-
-app.get('/api/v1/streak', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-
-    const streakResult = await pool.query(`SELECT * FROM user_streaks WHERE user_id = $1`, [user.id])
-
-    return c.json({
-      success: true,
-      data: {
-        streak: streakResult.rows[0] || {
-          current_streak: 0,
-          longest_streak: 0,
-          last_activity_date: null,
-          freeze_count: 0,
-          max_freezes: 3
-        }
-      }
-    })
-  } catch (error) {
-    console.error('Get streak error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.post('/api/v1/streak/claim', requireAuth, validateBody(streakClaimSchema), async (c) => {
-  try {
-    const user = (c as any).user
-    const { streakType } = (c as any).validatedBody
-    const today = new Date().toISOString().split('T')[0]
-
-    const streakResult = await pool.query(`SELECT * FROM user_streaks WHERE user_id = $1`, [user.id])
-    let streak = streakResult.rows[0]
-
-    if (!streak) {
-      await pool.query(`
-        INSERT INTO user_streaks (user_id, current_streak, longest_streak, last_activity_date, streak_type, total_active_days)
-        VALUES ($1, 1, 1, $2, $3, 1)
-      `, [user.id, today, streakType])
-      
-      streak = { current_streak: 1, longest_streak: 1, freeze_count: 0, max_freezes: 3 }
-    } else {
-      const lastDate = streak.last_activity_date
-      let newStreak = streak.current_streak
-      let newLongest = streak.longest_streak
-
-      if (lastDate === today) {
-        // Already claimed today
-      } else if (lastDate === new Date(Date.now() - 86400000).toISOString().split('T')[0]) {
-        // Consecutive day
-        newStreak = streak.current_streak + 1
-        newLongest = Math.max(streak.longest_streak, newStreak)
-      } else if (streak.freeze_used_dates?.includes(today)) {
-        // Used freeze
-        newStreak = streak.current_streak + 1
-        newLongest = Math.max(streak.longest_streak, newStreak)
-      } else {
-        // Streak broken
-        newStreak = 1
-      }
-
-      await pool.query(`
-        UPDATE user_streaks SET
-          current_streak = $1,
-          longest_streak = $2,
-          last_activity_date = $3,
-          total_active_days = total_active_days + 1,
-          updated_at = NOW()
-        WHERE user_id = $4
-      `, [newStreak, newLongest, today, user.id])
-
-      streak = { ...streak, current_streak: newStreak, longest_streak: newLongest }
-    }
-
-    return c.json({
-      success: true,
-      message: 'Streak updated',
-      data: { streak }
-    })
-  } catch (error) {
-    console.error('Claim streak error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.post('/api/v1/streak/freeze', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-    const today = new Date().toISOString().split('T')[0]
-
-    const streakResult = await pool.query(`SELECT * FROM user_streaks WHERE user_id = $1`, [user.id])
-    if (!streakResult.rows.length) {
-      return c.json({ success: false, error: 'No streak found', errorCode: 'NOT_FOUND' }, 404)
-    }
-
-    const streak = streakResult.rows[0]
-    if (streak.freeze_count >= streak.max_freezes) {
-      return c.json({ success: false, error: 'No freezes remaining', errorCode: 'NO_FREEZES' }, 400)
-    }
-
-    if (streak.freeze_used_dates?.includes(today)) {
-      return c.json({ success: false, error: 'Freeze already used today', errorCode: 'FREEZE_USED' }, 400)
-    }
-
-    const freezeDates = [...(streak.freeze_used_dates || []), today]
-    await pool.query(`
-      UPDATE user_streaks SET
-        freeze_count = freeze_count + 1,
-        freeze_used_dates = $1,
-        updated_at = NOW()
-      WHERE user_id = $2
-    `, [freezeDates, user.id])
-
-    return c.json({
-      success: true,
-      message: 'Streak frozen for today',
-      data: { freezesRemaining: streak.max_freezes - streak.freeze_count - 1 }
-    })
-  } catch (error) {
-    console.error('Freeze streak error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// SEARCH ENDPOINTS
-// ============================================
-
-app.get('/api/v1/search', optionalAuth, validateQuery(searchSchema), async (c) => {
-  try {
-    const user = (c as any).user
-    const { q, type, limit, cursor } = (c as any).validatedQuery
-
-    // Simple search using search_index table with full-text search
-    let query = `
-      SELECT entity_type, entity_id, title, content, metadata
-      FROM search_index
-      WHERE to_tsvector('english', title || ' ' || COALESCE(content, '')) @@ plainto_tsquery('english', $1)
-    `
-    const params: any[] = [q]
-    let paramIndex = 2
-
-    if (type !== 'all') {
-      query += ` AND entity_type = $${paramIndex}`
-      params.push(type)
-      paramIndex++
-    }
-
-    if (cursor) {
-      query += ` AND created_at < $${paramIndex}`
-      params.push(new Date(cursor))
-      paramIndex++
-    }
-
-    query += ` ORDER BY ts_rank(to_tsvector('english', title || ' ' || COALESCE(content, '')), plainto_tsquery('english', $1)) DESC LIMIT $${paramIndex}`
-    params.push(limit + 1)
-
-    const result = await pool.query(query, params)
-    const hasMore = result.rows.length > limit
-    const items = hasMore ? result.rows.slice(0, limit) : result.rows
-    const nextCursor = hasMore ? items[items.length - 1].created_at : null
-
-    // Format results by type
-    const formattedResults = items.map(item => ({
-      type: item.entity_type,
-      id: item.entity_id,
-      title: item.title,
-      snippet: item.content?.substring(0, 200),
-      metadata: item.metadata
-    }))
-
-    return c.json({
-      success: true,
-      data: {
-        results: formattedResults,
-        pagination: { cursor: nextCursor, hasMore }
-      }
-    })
-  } catch (error) {
-    console.error('Search error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// LEARN ENDPOINTS
-// ============================================
-
-app.get('/api/v1/learn/courses', optionalAuth, async (c) => {
-  try {
-    const user = (c as any).user
-
-    const coursesResult = await pool.query(`
-      SELECT c.*, 
-        COUNT(l.id) as lesson_count,
-        SUM(l.estimated_duration_minutes) as total_duration
-      FROM courses c
-      LEFT JOIN lessons l ON l.course_id = c.id
-      WHERE c.published = TRUE
-      GROUP BY c.id
-      ORDER BY c.created_at DESC
-    `)
-
-    let userProgress: any = {}
-    if (user) {
-      const progressResult = await pool.query(`
-        SELECT course_id, progress_percent, completed_at
-        FROM user_course_progress
-        WHERE user_id = $1
-      `, [user.id])
-      userProgress = progressResult.rows.reduce((acc, r) => {
-        acc[r.course_id] = { progress: r.progress_percent, completed: r.completed_at }
-        return acc
-      }, {})
-    }
-
-    return c.json({
-      success: true,
-      data: {
-        courses: coursesResult.rows.map(c => ({
-          ...c,
-          userProgress: userProgress[c.id] || null
-        }))
-      }
-    })
-  } catch (error) {
-    console.error('Get courses error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/learn/courses/:courseId', optionalAuth, async (c) => {
-  try {
-    const user = (c as any).user
-    const courseId = c.req.param('courseId')
-
-    const courseResult = await pool.query(`SELECT * FROM courses WHERE id = $1`, [courseId])
-    if (courseResult.rows.length === 0) {
-      return c.json({ success: false, error: 'Course not found', errorCode: 'NOT_FOUND' }, 404)
-    }
-
-    const lessonsResult = await pool.query(`
-      SELECT * FROM lessons WHERE course_id = $1 ORDER BY order_index
-    `, [courseId])
-
-    let lessonProgress: any = {}
-    if (user) {
-      const progressResult = await pool.query(`
-        SELECT lesson_id, completed, progress_percent, score
-        FROM user_lesson_progress
-        WHERE user_id = $1 AND lesson_id = ANY($2)
-      `, [user.id, lessonsResult.rows.map(l => l.id)])
-      lessonProgress = progressResult.rows.reduce((acc, r) => {
-        acc[r.lesson_id] = { completed: r.completed, progress: r.progress_percent, score: r.score }
-        return acc
-      }, {})
-    }
-
-    return c.json({
-      success: true,
-      data: {
-        course: courseResult.rows[0],
-        lessons: lessonsResult.rows.map(l => ({
-          ...l,
-          userProgress: lessonProgress[l.id] || { completed: false, progress: 0 }
-        }))
-      }
-    })
-  } catch (error) {
-    console.error('Get course error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.post('/api/v1/learn/progress', requireAuth, validateBody(lessonProgressSchema), async (c) => {
-  try {
-    const user = (c as any).user
-    const { lessonId, completed, progressPercent, score } = (c as any).validatedBody
-
-    await pool.query(`
-      INSERT INTO user_lesson_progress (user_id, lesson_id, completed, progress_percent, score, completed_at)
-      VALUES ($1, $2, $3, $4, $5, $6)
-      ON CONFLICT (user_id, lesson_id) DO UPDATE SET
-        completed = COALESCE($3, user_lesson_progress.completed),
-        progress_percent = COALESCE($4, user_lesson_progress.progress_percent),
-        score = COALESCE($5, user_lesson_progress.score),
-        completed_at = CASE WHEN $3 = TRUE THEN NOW() ELSE user_lesson_progress.completed_at END
-    `, [user.id, lessonId, completed, progressPercent, score, completed ? new Date() : null])
-
-    // Update course progress
-    const lessonResult = await pool.query(`SELECT course_id FROM lessons WHERE id = $1`, [lessonId])
-    if (lessonResult.rows.length > 0) {
-      const courseId = lessonResult.rows[0].course_id
-      
-      const allLessonsResult = await pool.query(`SELECT id FROM lessons WHERE course_id = $1`, [courseId])
-      const allLessonIds = allLessonsResult.rows.map(r => r.id)
-      
-      const progressResult = await pool.query(`
-        SELECT COUNT(*) as completed_count, COUNT(*) as total_count
-        FROM user_lesson_progress
-        WHERE user_id = $1 AND lesson_id = ANY($2) AND completed = TRUE
-      `, [user.id, allLessonIds])
-      
-      const completedCount = parseInt(progressResult.rows[0].completed_count)
-      const totalCount = allLessonIds.length
-      const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0
-      
-      await pool.query(`
-        INSERT INTO user_course_progress (user_id, course_id, progress_percent, completed_at)
-        VALUES ($1, $2, $3, $4)
-        ON CONFLICT (user_id, course_id) DO UPDATE SET
-          progress_percent = $3,
-          completed_at = CASE WHEN $3 = 100 THEN NOW() ELSE user_course_progress.completed_at END
-      `, [user.id, courseId, progressPercent, progressPercent === 100 ? new Date() : null])
-    }
-
-    return c.json({
-      success: true,
-      message: 'Progress updated',
-      data: { lessonId, completed, progressPercent }
-    })
-  } catch (error) {
-    console.error('Update lesson progress error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// WATCH ENDPOINTS
-// ============================================
-
-app.get('/api/v1/watch/streams', optionalAuth, validateQuery(z.object({
-  limit: z.string().optional(),
-})), async (c) => {
-  try {
-    const { limit } = (c as any).validatedQuery
-    const limitNum = limit ? parseInt(limit, 10) : 20
-
-    let query = `SELECT * FROM streams WHERE 1=1`
-    const params: any[] = []
-    let paramIndex = 1
-
-    query += ` ORDER BY scheduled_at DESC LIMIT $${paramIndex}`
-    params.push(limitNum)
-
-    const result = await pool.query(query, params)
-
-    return c.json({
-      success: true,
-      data: { streams: result.rows }
-    })
-  } catch (error) {
-    console.error('Get streams error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/watch/videos', optionalAuth, validateQuery(z.object({
-  category: z.string().optional(),
-  limit: z.string().optional(),
-  cursor: z.string().optional(),
-})), async (c) => {
-  try {
-    const { category, limit, cursor } = (c as any).validatedQuery
-    const limitNum = limit ? parseInt(limit, 10) : 20
-
-    let query = `SELECT * FROM videos WHERE 1=1`
-    const params: any[] = []
-    let paramIndex = 1
-
-    if (category) {
-      query += ` AND category = $${paramIndex}`
-      params.push(category)
-      paramIndex++
-    }
-
-    if (cursor) {
-      query += ` AND published_at < $${paramIndex}`
-      params.push(new Date(cursor))
-      paramIndex++
-    }
-
-    query += ` ORDER BY published_at DESC LIMIT $${paramIndex}`
-    params.push(limitNum + 1)
-
-    const result = await pool.query(query, params)
-    const hasMore = result.rows.length > limit
-    const items = hasMore ? result.rows.slice(0, limit) : result.rows
-    const nextCursor = hasMore ? items[items.length - 1].published_at : null
-
-    return c.json({
-      success: true,
-      data: {
-        videos: items,
-        pagination: { cursor: nextCursor, hasMore }
-      }
-    })
-  } catch (error) {
-    console.error('Get videos error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// TOURNAMENTS ENDPOINTS
-// ============================================
-
-app.get('/api/v1/tournaments', optionalAuth, validateQuery(z.object({
-  status: z.enum(['upcoming', 'registration', 'live', 'completed', 'cancelled', 'all']).default('all'),
-  limit: z.string().optional(),
-})), async (c) => {
-  try {
-    const { status, limit } = (c as any).validatedQuery
-    const limitNum = limit ? parseInt(limit, 10) : 20
-
-    let query = `SELECT * FROM tournaments WHERE 1=1`
-    const params: any[] = []
-    let paramIndex = 1
-
-    if (status !== 'all') {
-      query += ` AND status = $${paramIndex}`
-      params.push(status)
-      paramIndex++
-    }
-
-    query += ` ORDER BY start_at ASC LIMIT $${paramIndex}`
-    params.push(limitNum)
-
-    const result = await pool.query(query, params)
-
-    return c.json({
-      success: true,
-      data: { tournaments: result.rows }
-    })
-  } catch (error) {
-    console.error('Get tournaments error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.post('/api/v1/tournaments/:tournamentId/register', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-    const tournamentId = c.req.param('tournamentId')
-
-    const tournamentResult = await pool.query(`SELECT * FROM tournaments WHERE id = $1`, [tournamentId])
-    if (tournamentResult.rows.length === 0) {
-      return c.json({ success: false, error: 'Tournament not found', errorCode: 'NOT_FOUND' }, 404)
-    }
-
-    const tournament = tournamentResult.rows[0]
-    if (tournament.status !== 'registration') {
-      return c.json({ success: false, error: 'Registration not open', errorCode: 'REGISTRATION_CLOSED' }, 400)
-    }
-
-    if (tournament.max_players) {
-      const countResult = await pool.query(`SELECT COUNT(*) FROM tournament_registrations WHERE tournament_id = $1`, [tournamentId])
-      if (parseInt(countResult.rows[0].count) >= tournament.max_players) {
-        return c.json({ success: false, error: 'Tournament is full', errorCode: 'TOURNAMENT_FULL' }, 400)
-      }
-    }
-
-    await pool.query(`
-      INSERT INTO tournament_registrations (id, tournament_id, user_id, seed_rating)
-      VALUES ($1, $2, $3, $4)
-      ON CONFLICT (tournament_id, user_id) DO NOTHING
-    `, [generateId(), tournamentId, user.id, 1000]) // Would use actual rating
-
-    return c.json({
-      success: true,
-      message: 'Registered for tournament',
-      data: { tournamentId }
-    })
-  } catch (error) {
-    console.error('Register tournament error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// RANKINGS ENDPOINTS
-// ============================================
-
-app.get('/api/v1/rankings', optionalAuth, validateQuery(z.object({
-  format: z.enum(['bullet', 'blitz', 'rapid', 'classical', 'daily']).default('blitz'),
-  limit: z.string().optional(),
-})), async (c) => {
-  try {
-    const { format, limit } = (c as any).validatedQuery
-    const limitNum = limit ? parseInt(limit, 10) : 50
-
-    const result = await pool.query(`
-      SELECT r.*, u.username, u."cmxPlayerId" as "cmxPlayerId"
-      FROM rankings r
-      JOIN "user" u ON u.id = r.user_id
-      WHERE r.time_control = $1
-      ORDER BY r.rating DESC
-      LIMIT $2
-    `, [format, limitNum])
-
-    return c.json({
-      success: true,
-      data: { rankings: result.rows }
-    })
-  } catch (error) {
-    console.error('Get rankings error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// PROFILE EXTENDED ENDPOINTS
-// ============================================
-
-app.get('/api/v1/profile/journey', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-
-    const gamesResult = await pool.query(`SELECT * FROM user_game_stats WHERE user_id = $1`, [user.id])
-    const achievementsResult = await pool.query(`
-      SELECT ua.*, a.name, a.description, a.rarity, a.category, a.icon_key
-      FROM user_achievements ua
-      JOIN achievements a ON a.id = ua.achievement_id
-      WHERE ua.user_id = $1
-      ORDER BY ua.unlocked_at DESC
-    `, [user.id])
-    const puzzleStatsResult = await pool.query(`SELECT * FROM user_puzzle_stats WHERE user_id = $1`, [user.id])
-
-    return c.json({
-      success: true,
-      data: {
-        gameStats: gamesResult.rows[0] || {},
-        achievements: achievementsResult.rows,
-        puzzleStats: puzzleStatsResult.rows[0] || {}
-      }
-    })
-  } catch (error) {
-    console.error('Get profile journey error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/profile/highlights', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-
-    // Get recent achievements, best games, rating milestones
-    const recentAchievements = await pool.query(`
-      SELECT ua.*, a.name, a.description, a.rarity, a.category, a.icon_key
-      FROM user_achievements ua
-      JOIN achievements a ON a.id = ua.achievement_id
-      WHERE ua.user_id = $1
-      ORDER BY ua.unlocked_at DESC
-      LIMIT 5
-    `, [user.id])
-
-    const bestGames = await pool.query(`
-      SELECT * FROM games
-      WHERE (white_user_id = $1 OR black_user_id = $1) AND status = 'completed'
-      ORDER BY CASE 
-        WHEN white_user_id = $1 THEN white_rating_change
-        ELSE black_rating_change
-      END DESC
-      LIMIT 3
-    `, [user.id])
-
-    return c.json({
-      success: true,
-      data: {
-        recentAchievements: recentAchievements.rows,
-        bestGames: bestGames.rows
-      }
-    })
-  } catch (error) {
-    console.error('Get profile highlights error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.get('/api/v1/profile/ratings', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-
-    const ratingsResult = await pool.query(`
-      SELECT * FROM rankings WHERE user_id = $1
-    `, [user.id])
-
-    const historyResult = await pool.query(`
-      SELECT 
-        g.time_control,
-        CASE WHEN g.white_user_id = $1 THEN g.white_rating ELSE g.black_rating END as rating,
-        CASE WHEN g.white_user_id = $1 THEN g.white_rating_change ELSE g.black_rating_change END as change,
-        g.completed_at
-      FROM games g
-      WHERE (g.white_user_id = $1 OR g.black_user_id = $1) AND g.status = 'completed'
-      ORDER BY g.completed_at DESC
-      LIMIT 50
-    `, [user.id])
-
-    return c.json({
-      success: true,
-      data: {
-        currentRatings: ratingsResult.rows,
-        history: historyResult.rows
-      }
-    })
-  } catch (error) {
-    console.error('Get profile ratings error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// FRIENDS ENDPOINTS
-// ============================================
-
-app.get('/api/v1/friends', requireAuth, async (c) => {
-  try {
-    const user = (c as any).user
-
-    const friendsResult = await pool.query(`
-      SELECT f.*, u.id, u.username, u.name, u."cmxPlayerId" as "cmxPlayerId", u."verifiedBadge" as "verifiedBadge", ca.country_code, ca.account_status
-      FROM friendships f
-      JOIN "user" u ON (u.id = f.requester_id OR u.id = f.addressee_id) AND u.id != $1
-      LEFT JOIN cmx_accounts ca ON ca.user_id = u.id
-      WHERE (f.requester_id = $1 OR f.addressee_id = $1) AND f.status = 'accepted'
-    `, [user.id])
-
-    const pendingResult = await pool.query(`
-      SELECT f.*, u.id, u.username, u.name, u."cmxPlayerId" as "cmxPlayerId"
-      FROM friendships f
-      JOIN "user" u ON u.id = f.requester_id
-      WHERE f.addressee_id = $1 AND f.status = 'pending'
-    `, [user.id])
-
-    const sentResult = await pool.query(`
-      SELECT f.*, u.id, u.username, u.name, u."cmxPlayerId" as "cmxPlayerId"
-      FROM friendships f
-      JOIN "user" u ON u.id = f.addressee_id
-      WHERE f.requester_id = $1 AND f.status = 'pending'
-    `, [user.id])
-
-    return c.json({
-      success: true,
-      data: {
-        friends: friendsResult.rows,
-        pendingRequests: pendingResult.rows,
-        sentRequests: sentResult.rows
-      }
-    })
-  } catch (error) {
-    console.error('Get friends error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.post('/api/v1/friends/request', requireAuth, validateBody(friendRequestSchema), async (c) => {
-  try {
-    const user = (c as any).user
-    const { targetUsername } = (c as any).validatedBody
-
-    if (targetUsername === user.username) {
-      return c.json({ success: false, error: 'Cannot add yourself', errorCode: 'SELF_REQUEST' }, 400)
-    }
-
-    const targetResult = await pool.query(`SELECT id FROM "user" WHERE username = $1`, [targetUsername])
-    if (targetResult.rows.length === 0) {
-      return c.json({ success: false, error: 'User not found', errorCode: 'USER_NOT_FOUND' }, 404)
-    }
-    const targetId = targetResult.rows[0].id
-
-    // Check existing friendship
-    const existingResult = await pool.query(`
-      SELECT * FROM friendships 
-      WHERE (requester_id = $1 AND addressee_id = $2) OR (requester_id = $2 AND addressee_id = $1)
-    `, [user.id, targetId])
-
-    if (existingResult.rows.length > 0) {
-      const existing = existingResult.rows[0]
-      if (existing.status === 'accepted') {
-        return c.json({ success: false, error: 'Already friends', errorCode: 'ALREADY_FRIENDS' }, 409)
-      }
-      if (existing.status === 'pending') {
-        return c.json({ success: false, error: 'Request already sent', errorCode: 'REQUEST_PENDING' }, 409)
-      }
-      if (existing.status === 'blocked') {
-        return c.json({ success: false, error: 'Cannot send request', errorCode: 'BLOCKED' }, 403)
-      }
-    }
-
-    await pool.query(`
-      INSERT INTO friendships (id, requester_id, addressee_id, status)
-      VALUES ($1, $2, $3, 'pending')
-    `, [generateId(), user.id, targetId])
-
-    return c.json({
-      success: true,
-      message: 'Friend request sent',
-      data: { targetUsername }
-    })
-  } catch (error) {
-    console.error('Friend request error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-app.post('/api/v1/friends/action', requireAuth, validateBody(friendActionSchema), async (c) => {
-  try {
-    const user = (c as any).user
-    const { friendshipId, action } = (c as any).validatedBody
-
-    const friendshipResult = await pool.query(`SELECT * FROM friendships WHERE id = $1`, [friendshipId])
-    if (friendshipResult.rows.length === 0) {
-      return c.json({ success: false, error: 'Friendship not found', errorCode: 'NOT_FOUND' }, 404)
-    }
-
-    const friendship = friendshipResult.rows[0]
-
-    if (action === 'accept') {
-      if (friendship.addressee_id !== user.id) {
-        return c.json({ success: false, error: 'Not authorized', errorCode: 'UNAUTHORIZED' }, 403)
-      }
-      await pool.query(`UPDATE friendships SET status = 'accepted', updated_at = NOW() WHERE id = $1`, [friendshipId])
-    } else if (action === 'decline') {
-      if (friendship.addressee_id !== user.id) {
-        return c.json({ success: false, error: 'Not authorized', errorCode: 'UNAUTHORIZED' }, 403)
-      }
-      await pool.query(`UPDATE friendships SET status = 'declined', updated_at = NOW() WHERE id = $1`, [friendshipId])
-    } else if (action === 'block') {
-      if (friendship.requester_id !== user.id && friendship.addressee_id !== user.id) {
-        return c.json({ success: false, error: 'Not authorized', errorCode: 'UNAUTHORIZED' }, 403)
-      }
-      await pool.query(`UPDATE friendships SET status = 'blocked', updated_at = NOW() WHERE id = $1`, [friendshipId])
-    } else if (action === 'remove') {
-      if (friendship.requester_id !== user.id && friendship.addressee_id !== user.id) {
-        return c.json({ success: false, error: 'Not authorized', errorCode: 'UNAUTHORIZED' }, 403)
-      }
-      await pool.query(`DELETE FROM friendships WHERE id = $1`, [friendshipId])
-    }
-
-    return c.json({
-      success: true,
-      message: `Friend ${action}ed`,
-      data: { friendshipId, action }
-    })
-  } catch (error) {
-    console.error('Friend action error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// CALENDAR ENDPOINTS
-// ============================================
-
-app.get('/api/v1/calendar/events', optionalAuth, validateQuery(z.object({
-  start: z.string().optional(),
-  end: z.string().optional(),
-  type: z.string().optional(),
-})), async (c) => {
-  try {
-    const { start, end, type } = (c as any).validatedQuery
-
-    let query = `SELECT * FROM calendar_events WHERE 1=1`
-    const params: any[] = []
-    let paramIndex = 1
-
-    if (start) {
-      query += ` AND end_at >= $${paramIndex}`
-      params.push(new Date(start))
-      paramIndex++
-    }
-
-    if (end) {
-      query += ` AND start_at <= $${paramIndex}`
-      params.push(new Date(end))
-      paramIndex++
-    }
-
-    if (type) {
-      query += ` AND event_type = $${paramIndex}`
-      params.push(type)
-      paramIndex++
-    }
-
-    query += ` ORDER BY start_at ASC`
-
-    const result = await pool.query(query, params)
-
-    return c.json({
-      success: true,
-      data: { events: result.rows }
-    })
-  } catch (error) {
-    console.error('Get calendar events error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// ============================================
-// NEWS/HIGHLIGHTS ENDPOINTS
-// ============================================
-
-app.get('/api/v1/highlights', optionalAuth, validateQuery(z.object({
-  limit: z.string().optional(),
-})), async (c) => {
-  try {
-    const { limit } = (c as any).validatedQuery
-    const limitNum = limit ? parseInt(limit, 10) : 20
-
-    const result = await pool.query(`
-      SELECT * FROM highlights
-      ORDER BY created_at DESC
-      LIMIT $1
-    `, [limitNum])
-
-    return c.json({
-      success: true,
-      data: { highlights: result.rows }
-    })
-  } catch (error) {
-    console.error('Get highlights error:', error)
     return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
   }
 })

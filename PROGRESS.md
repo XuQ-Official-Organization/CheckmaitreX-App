@@ -2,7 +2,7 @@
 
 ## Reconciled state (verified against files + build + git)
 
-Last commit: `ede935c fix: persist dev session to localStorage across navigation`
+Last commit: `b86b4a1 refactor: separate chess-world-today backend from auth-api`
 Branch: `main`, up to date with `origin/main`. No uncommitted changes at baseline.
 
 ### Completed commits (all pushed to main)
@@ -14,12 +14,14 @@ Branch: `main`, up to date with `origin/main`. No uncommitted changes at baselin
 5. `39b8c47 fix: signup button does nothing — missing email field in registration form`
 6. `5215cec feat: temporary dev session bypass for offline auth-api`
 7. `ede935c fix: persist dev session to localStorage across navigation`
+8. `b86b4a1 refactor: separate chess-world-today backend from auth-api`
 
 ### Backend reorganization (current state)
 
 **auth-api/** — Account-related ONLY (cmx-auth)
-- Routes: register, login, session, logout, email verification, profile, password change, health
-- Removed: `/api/v1/news/featured` (moved to chess-world-today)
+- 1145 lines, 14 routes (down from 2713 lines / 47 routes)
+- Routes: register, login, session, logout, email verification (resend/verify/otp), session refresh, profile (GET/PATCH), password change, health
+- Removed ALL non-auth routes: notifications, puzzles, games, streak, search, learn, watch, tournaments, rankings, friends, calendar, highlights, news
 - Deployed to Vercel as `checkmaitrex-auth-api`
 
 **chess-world-today/** — New separate backend for Chess World Today content
