@@ -1,7 +1,9 @@
 import { ArrowUp } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import type { ReactNode } from 'react'
 import checkmaitrexLogo from '../../../shared/assets/logos/CheckmaitreX-App-Logo.png'
 import MotionScope from '../../motion/MotionScope.tsx'
+import { useAuth } from '../../../shared/features/auth/frontend/AuthProvider.tsx'
 
 const footerColumns = [
   {
@@ -44,6 +46,49 @@ const footerLinkCount = footerColumns.reduce(
   0,
 )
 
+// Public/legal footer targets stay reachable without an account; everything
+// else in the footer leads to authenticated app content.
+const PUBLIC_PATHS = [
+  'legal',
+  'terms',
+  'privacy',
+  'cookies',
+  'copyright',
+  'licenses',
+  'community-guidelines',
+  'fair-play',
+  'child-safety',
+  'membership-terms',
+  'refund-policy',
+  'ai-policy',
+]
+
+function isPublicPath(pathname: string): boolean {
+  const clean = pathname.replace(/\/+$/, '')
+  return PUBLIC_PATHS.some((p) => clean === p || clean.startsWith(`${p}/`))
+}
+
+function FooterLink({ to, children }: { to: string; children: ReactNode }) {
+  const { status, requireAuth } = useAuth()
+  return (
+    <Link
+      to={to}
+      data-motion="footer-link"
+      onClick={(event) => {
+        if (isPublicPath(to)) return
+        // Never let an unauthenticated visitor navigate into the app; show
+        // the sign-in/sign-up modal instead.
+        if (status !== 'authenticated') {
+          event.preventDefault()
+          void requireAuth(to)
+        }
+      }}
+    >
+      {children}
+    </Link>
+  )
+}
+
 export default function LandingFooter() {
   return (
     <MotionScope experience="landing" scope="landing-footer" className="cxp-footer" aria-label="CheckmaîtréX App footer">
@@ -71,9 +116,9 @@ export default function LandingFooter() {
               <nav key={column.title} className="cxp-footer-col" aria-label={`${column.title} links`} data-motion="footer-col">
                 <span className="cxp-mini-title">{column.title}</span>
                 {column.links.map((link) => (
-                  <Link key={link.to} to={link.to} data-motion="footer-link">
+                  <FooterLink key={link.to} to={link.to}>
                     {link.label}
-                  </Link>
+                  </FooterLink>
                 ))}
               </nav>
             ))}

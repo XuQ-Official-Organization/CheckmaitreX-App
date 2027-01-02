@@ -320,6 +320,22 @@ async function computeDeviceFingerprint(): Promise<string> {
 }
 
 
+const AUTH_NEXT_KEY = 'checkmaitrex.auth.next'
+
+/** Return a stored post-login destination (validated internal path) or null. */
+function consumeNextDestination(): string | null {
+  try {
+    const next = sessionStorage.getItem(AUTH_NEXT_KEY)
+    if (!next) return null
+    sessionStorage.removeItem(AUTH_NEXT_KEY)
+    // Only allow internal, relative paths to avoid open-redirect.
+    if (next.startsWith('/') && !next.startsWith('//') && !next.includes('http')) return next
+  } catch {
+    /* ignore */
+  }
+  return null
+}
+
 export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   const navigate = useNavigate()
   const location = useLocation()
@@ -375,7 +391,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
           })
           if (res.ok && data.success) {
             // Auto-login successful
-            navigate('/home')
+            navigate(consumeNextDestination() ?? '/home')
             return
           }
           // If auto-verify fails, show error and let user try manually
@@ -542,7 +558,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         if (rememberMe) window.localStorage.setItem(REMEMBER_KEY, identifier.trim())
         else window.localStorage.removeItem(REMEMBER_KEY)
       } catch { /* storage unavailable */ }
-      navigate('/home')
+      navigate(consumeNextDestination() ?? '/home')
     } catch {
       setErrors({ submit: 'Network error. Please try again.' })
       setSubmitting(false)
@@ -570,7 +586,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         setSubmitting(false)
         return
       }
-      navigate('/home')
+      navigate(consumeNextDestination() ?? '/home')
       setResendCooldown(RESEND_COOLDOWN_SECONDS)
       setConfirmPassword('')
     } catch {

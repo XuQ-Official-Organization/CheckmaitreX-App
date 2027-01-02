@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
 import AppLayout from '../layouts/AppLayout'
+import { RequireAuth } from './RequireAuth.tsx'
 
 function NotFoundPage() {
   return (
@@ -150,7 +151,7 @@ function AppRoutes() {
       <Route path="/auth" element={<PublicAuthPage />} />
 
       {/* APPROVED HOME – MORE APP (inside AppLayout) */}
-      <Route element={<AppLayout />}>
+      <Route element={<RequireAuth><AppLayout /></RequireAuth>}>
         {/* SHARED FEATURES */}
         <Route path="home" element={<HomePage />} />
         <Route path="notifications" element={<NotificationsPage />} />
