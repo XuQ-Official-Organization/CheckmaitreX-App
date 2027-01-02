@@ -70,6 +70,7 @@ const registerSchema = z.object({
   lastName: z.string().min(4, 'Last name must be at least 4 characters').max(15, 'Last name must be at most 15 characters').regex(/^[a-zA-Z0-9]{4,15}$/, 'Last name: 4-15 letters and numbers, no spaces'),
   password: z.string().min(8, 'Password must be at least 8 characters').max(60, 'Password must be at most 60 characters'),
   countryCode: z.string().length(2, 'Invalid country code').regex(/^[A-Z]{2}$/, 'Country code must be 2 uppercase letters'),
+  deviceFingerprint: z.string().min(8).max(256).optional(),
 })
 
 const loginSchema = z.object({
@@ -498,7 +499,7 @@ app.get('/health', (c) => c.json({ status: 'ok', timestamp: new Date().toISOStri
 // Register - Store pending registration in verification table (no DB write until verified)
 app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
   try {
-    const { email, username, firstName, lastName, password, countryCode } = ((c as any).validatedBody as any)
+    const { email, username, firstName, lastName, password, countryCode, deviceFingerprint } = ((c as any).validatedBody as any)
 
     const existingUser = await pool.query('SELECT 1 FROM "user" WHERE email = $1', [email.toLowerCase()])
     if (existingUser.rows.length > 0) {
@@ -508,6 +509,19 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
     const existingUsername = await pool.query('SELECT 1 FROM cmx_accounts WHERE username = $1', [username])
     if (existingUsername.rows.length > 0) {
       return c.json({ success: false, error: 'Username taken', errorCode: 'DUPLICATE_USERNAME' }, 409)
+    }
+
+    // Anti-spam: one account per device/IP per day
+    const ip = c.req.header('x-forwarded-for') || c.req.header('x-real-ip') || 'unknown'
+    const fpKey = deviceFingerprint ? `register:fp:${deviceFingerprint}` : null
+    const ipKey = `register:ip:${ip}`
+    const keys = fpKey ? [fpKey, ipKey] : [ipKey]
+    const dailyCheck = await pool.query(
+      `SELECT key FROM rate_limit WHERE key = ANY($1::text[]) AND created_at > NOW() - INTERVAL '24 hours'`,
+      [keys]
+    )
+    if (dailyCheck.rows.length > 0) {
+      return c.json({ success: false, error: 'An account has already been created from this device today. Please try again tomorrow.', errorCode: 'DAILY_LIMIT_EXCEEDED' }, 429)
     }
 
     let cmxPlayerId = ''
@@ -550,6 +564,14 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
        VALUES ($1, $2, $3, $4, NOW(), NOW())`,
       [generateId(), userId, sessionToken, expiresAt]
     )
+
+    // Record daily anti-spam keys
+    try {
+      await pool.query(`INSERT INTO rate_limit (key, created_at) VALUES ($1, NOW())`, [ipKey])
+      if (fpKey) await pool.query(`INSERT INTO rate_limit (key, created_at) VALUES ($1, NOW())`, [fpKey])
+    } catch (e) {
+      console.error('Failed to record daily limit:', e)
+    }
 
     // Set session cookie
     c.header('Set-Cookie', `cmx_session=${sessionToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${30*24*60*60}`)

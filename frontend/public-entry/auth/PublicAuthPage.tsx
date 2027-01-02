@@ -274,6 +274,51 @@ function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
 }
 
+async function computeDeviceFingerprint(): Promise<string> {
+  try {
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
+    if (ctx) {
+      ctx.textBaseline = 'top'
+      ctx.font = '14px Arial'
+      ctx.fillStyle = '#f60'
+      ctx.fillRect(125, 1, 62, 20)
+      ctx.fillStyle = '#069'
+      ctx.fillText('CheckmaîtréX', 2, 15)
+      ctx.fillStyle = 'rgba(102, 204, 0, 0.7)'
+      ctx.fillText('CheckmaîtréX', 4, 17)
+    }
+    const canvasData = canvas.toDataURL()
+
+    const gl = document.createElement('canvas').getContext('webgl')
+    let webgl = ''
+    if (gl) {
+      const debugInfo = gl.getExtension('WEBGL_debug_renderer_info')
+      if (debugInfo) {
+        webgl = gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL) + '|' + gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+      }
+    }
+
+    const parts = [
+      navigator.userAgent,
+      navigator.language,
+      String(screen.width) + 'x' + String(screen.height) + 'x' + String(screen.colorDepth),
+      String(new Date().getTimezoneOffset()),
+      String(navigator.hardwareConcurrency || ''),
+      String((navigator as any).deviceMemory || ''),
+      String(navigator.maxTouchPoints || 0),
+      canvasData,
+      webgl,
+      Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+    ]
+    const raw = parts.join('||')
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('')
+  } catch {
+    return 'unknown-' + Math.random().toString(36).slice(2)
+  }
+}
+
 
 export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   const navigate = useNavigate()
@@ -510,6 +555,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     if (!validateRegister()) return
     setSubmitting(true)
     try {
+      const fingerprint = await computeDeviceFingerprint()
       const { res, data } = await postJson('/register', {
         email: email.trim(),
         username: username.trim(),
@@ -517,6 +563,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         lastName: lastName.trim(),
         password,
         countryCode,
+        deviceFingerprint: fingerprint,
       })
       if (!res.ok || !data.success) {
         applyApiError(data, 'Registration failed. Please try again.')
