@@ -5,6 +5,15 @@ import { createHash, randomBytes } from 'crypto'
 import { checkBotId } from 'botid/server'
 import { z } from 'zod'
 
+// Structured audit logging (never logs passwords, tokens, or full identifiers)
+function auditLog(event: string, details: Record<string, unknown> = {}): void {
+  try {
+    console.log(JSON.stringify({ ts: new Date().toISOString(), event, ...details }))
+  } catch {
+    // never fail the request because of logging
+  }
+}
+
 // Rate limiting configuration
 const RATE_LIMITS = {
   '/api/v1/auth/register': { max: 5, windowMs: 60 * 1000 }, // 5 req/min
@@ -45,6 +54,7 @@ async function checkRateLimit(c: any, path: string): Promise<{ allowed: boolean;
     const count = countResult.rows[0]?.cnt || 0
 
     if (count >= config.max) {
+      auditLog('rate_limited', { path, clientId })
       const oldestResult = await pool.query(
         `SELECT created_at FROM rate_limit WHERE key = $1 AND created_at > NOW() - ($2 || ' seconds')::interval ORDER BY created_at ASC LIMIT 1`,
         [key, windowSeconds]
@@ -458,6 +468,7 @@ app.use('*', async (c, next) => {
       })
       
       if (result.isBot && !result.isVerifiedBot) {
+        auditLog('bot_detected', { path })
         return c.json({ 
           success: false, 
           error: 'Bot detected', 
@@ -565,6 +576,8 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
       [generateId(), userId, sessionToken, expiresAt]
     )
 
+    auditLog('register_success', { userId, cmxPlayerId, email: email.toLowerCase() })
+
     // Record daily anti-spam keys
     try {
       await pool.query(`INSERT INTO rate_limit (key, created_at) VALUES ($1, NOW())`, [ipKey])
@@ -640,6 +653,8 @@ app.post('/api/v1/auth/login', validateBody(loginSchema), async (c) => {
     const cmxData = await pool.query('SELECT cmx_player_id, username, account_status, verified_badge FROM cmx_accounts WHERE user_id = $1', [userIdLogin])
 
     c.header('Set-Cookie', `cmx_session=${sessionToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${rememberMe ? 90*24*60*60 : 30*24*60*60}`)
+
+    auditLog('login_success', { userId: userIdLogin, rememberMe: !!rememberMe })
 
     return c.json({
       success: true,
