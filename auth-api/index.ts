@@ -23,52 +23,44 @@ const RATE_LIMITS = {
   '/api/v1/profile': { max: 30, windowMs: 60 * 1000 }, // 30 req/min
 } as const
 
-// In-memory rate limiter (for serverless, use Redis in production)
-const rateLimitStore = new Map<string, { count: number; resetTime: number }>()
-
 function getClientId(c: any): string {
   const ip = c.req.header('x-forwarded-for') || c.req.header('x-real-ip') || 'unknown'
   const ua = c.req.header('user-agent') || 'unknown'
   return `${ip}:${ua}`
 }
 
-function checkRateLimit(c: any, path: string): { allowed: boolean; retryAfter?: number; remaining: number } {
+async function checkRateLimit(c: any, path: string): Promise<{ allowed: boolean; retryAfter?: number; remaining: number }> {
   const config = RATE_LIMITS[path as keyof typeof RATE_LIMITS]
   if (!config) return { allowed: true, remaining: 999 }
-  
+
   const clientId = getClientId(c)
   const key = `${path}:${clientId}`
-  const now = Date.now()
-  
-  const record = rateLimitStore.get(key)
-  
-  if (!record || now > record.resetTime) {
-    rateLimitStore.set(key, { count: 1, resetTime: now + config.windowMs })
-    return { allowed: true, remaining: config.max - 1 }
-  }
-  
-  if (record.count >= config.max) {
-    return { 
-      allowed: false, 
-      retryAfter: Math.ceil((record.resetTime - now) / 1000),
-      remaining: 0 
-    }
-  }
-  
-  record.count++
-  rateLimitStore.set(key, record)
-  return { allowed: true, remaining: config.max - record.count }
-}
+  const windowSeconds = Math.ceil(config.windowMs / 1000)
 
-// Cleanup old entries periodically
-setInterval(() => {
-  const now = Date.now()
-  for (const [key, record] of rateLimitStore.entries()) {
-    if (now > record.resetTime) {
-      rateLimitStore.delete(key)
+  try {
+    const countResult = await pool.query(
+      `SELECT COUNT(*)::int AS cnt FROM rate_limit WHERE key = $1 AND created_at > NOW() - ($2 || ' seconds')::interval`,
+      [key, windowSeconds]
+    )
+    const count = countResult.rows[0]?.cnt || 0
+
+    if (count >= config.max) {
+      const oldestResult = await pool.query(
+        `SELECT created_at FROM rate_limit WHERE key = $1 AND created_at > NOW() - ($2 || ' seconds')::interval ORDER BY created_at ASC LIMIT 1`,
+        [key, windowSeconds]
+      )
+      const oldest = oldestResult.rows[0]?.created_at
+      const retryAfter = oldest ? Math.max(1, Math.ceil((new Date(oldest).getTime() + config.windowMs - Date.now()) / 1000)) : 60
+      return { allowed: false, retryAfter, remaining: 0 }
     }
+
+    await pool.query(`INSERT INTO rate_limit (key, created_at) VALUES ($1, NOW())`, [key])
+    return { allowed: true, remaining: config.max - count - 1 }
+  } catch (err) {
+    console.error('Rate limit DB error, failing open:', err)
+    return { allowed: true, remaining: config.max }
   }
-}, 5 * 60 * 1000) // Every 5 minutes
+}
 
 // Zod validation schemas
 const registerSchema = z.object({
@@ -431,7 +423,7 @@ app.use('*', async (c, next) => {
   // Only check POST requests to protected paths
   if (method === 'POST' && PROTECTED_PATHS.has(path)) {
     // Rate limiting check
-    const rateLimit = checkRateLimit(c, path)
+    const rateLimit = await checkRateLimit(c, path)
     if (!rateLimit.allowed) {
       return c.json({ 
         success: false, 
@@ -478,7 +470,7 @@ app.use('*', async (c, next) => {
   
   // Rate limiting for other endpoints
   if (method === 'POST' || method === 'GET') {
-    const rateLimit = checkRateLimit(c, path)
+    const rateLimit = await checkRateLimit(c, path)
     if (!rateLimit.allowed) {
       return c.json({ 
         success: false, 
