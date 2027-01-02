@@ -11,6 +11,7 @@ export interface SessionResult {
     name?: string
     username?: string
     cmxPlayerId?: string
+    countryCode?: string | null
   }
 }
 

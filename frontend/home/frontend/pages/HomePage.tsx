@@ -1,5 +1,32 @@
 import { playerProfile } from '../../../shared/data/playerProfile'
 import { useEffect, useRef, useState } from 'react'
+import { fetchSession } from '../../../shared/features/auth/frontend/authApi.ts'
+
+// Representative IANA timezones for account-country fallback (when browser
+// geolocation/timezone is unavailable). Defaults to UTC for unmapped codes.
+const COUNTRY_TIMEZONES: Record<string, string> = {
+  AF: 'Asia/Kabul', AL: 'Europe/Tirane', DZ: 'Africa/Algiers', AR: 'America/Argentina/Buenos_Aires',
+  AU: 'Australia/Sydney', AT: 'Europe/Vienna', BD: 'Asia/Dhaka', BE: 'Europe/Brussels',
+  BR: 'America/Sao_Paulo', CA: 'America/Toronto', CL: 'America/Santiago', CN: 'Asia/Shanghai',
+  CO: 'America/Bogota', CZ: 'Europe/Prague', DK: 'Europe/Copenhagen', EG: 'Africa/Cairo',
+  FI: 'Europe/Helsinki', FR: 'Europe/Paris', DE: 'Europe/Berlin', GR: 'Europe/Athens',
+  HK: 'Asia/Hong_Kong', HU: 'Europe/Budapest', IN: 'Asia/Kolkata', ID: 'Asia/Jakarta',
+  IE: 'Europe/Dublin', IL: 'Asia/Jerusalem', IT: 'Europe/Rome', JP: 'Asia/Tokyo',
+  KE: 'Africa/Nairobi', KR: 'Asia/Seoul', MY: 'Asia/Kuala_Lumpur', MX: 'America/Mexico_City',
+  NL: 'Europe/Amsterdam', NZ: 'Pacific/Auckland', NG: 'Africa/Lagos', NO: 'Europe/Oslo',
+  PK: 'Asia/Karachi', PH: 'Asia/Manila', PL: 'Europe/Warsaw', PT: 'Europe/Lisbon',
+  QA: 'Asia/Qatar', RO: 'Europe/Bucharest', RU: 'Europe/Moscow', SA: 'Asia/Riyadh',
+  SG: 'Asia/Singapore', ZA: 'Africa/Johannesburg', ES: 'Europe/Madrid', SE: 'Europe/Stockholm',
+  CH: 'Europe/Zurich', TH: 'Asia/Bangkok', TR: 'Europe/Istanbul', AE: 'Asia/Dubai',
+  GB: 'Europe/London', US: 'America/New_York', VN: 'Asia/Ho_Chi_Minh',
+}
+
+function resolveWelcomeTimeZone(countryCode?: string | null): string {
+  const browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone
+  if (browserTz) return browserTz
+  if (countryCode && COUNTRY_TIMEZONES[countryCode]) return COUNTRY_TIMEZONES[countryCode]
+  return 'UTC'
+}
 import { Link, useNavigate } from 'react-router-dom'
 import MaitronXAssistant from '../../../shared/features/assistant/frontend/components/MaitronXAssistant'
 import DailyQuote from '../components/DailyQuote'
@@ -361,6 +388,28 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
   const [currentTime, setCurrentTime] = useState(() => new Date())
   const [chessCornerContent, setChessCornerContent] = useState<DailyChessCornerContent | null>(null)
   const [homeDiscoveryLoaded, setHomeDiscoveryLoaded] = useState(false)
+
+  // Load the signed-in user (name + country) for the welcome section.
+  useEffect(() => {
+    let cancelled = false
+    fetchSession()
+      .then((session) => {
+        if (cancelled) return
+        if (session.authenticated && session.user) {
+          setSessionUser({
+            name: session.user.name ?? session.user.username,
+            username: session.user.username,
+            countryCode: session.user.countryCode ?? null,
+          })
+        }
+      })
+      .catch(() => {
+        /* keep guest fallback */
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
   const currentDateKey = currentTime.toDateString()
 
   // Keep the sizeable Chess Corner libraries out of the initial Home chunk.
@@ -520,12 +569,16 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
     }
   })
 
+  const [sessionUser, setSessionUser] = useState<{ name?: string; username?: string; countryCode?: string | null } | null>(null)
+
   const displayName =
     savedProfile.accountName?.trim() ||
     savedProfile.username?.trim() ||
     playerProfile.accountName
 
   const welcomeName =
+    sessionUser?.name?.trim() ||
+    sessionUser?.username?.trim() ||
     (savedProfile.accountName?.trim() &&
       savedProfile.accountName.trim() !== 'Player Name'
       ? savedProfile.accountName.trim()
@@ -535,7 +588,14 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
       ? playerProfile.accountName
       : 'Chess Player')
 
-  const hour = currentTime.getHours()
+  const welcomeTimeZone = resolveWelcomeTimeZone(sessionUser?.countryCode ?? null)
+  const hour = Number(
+    new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric',
+      hour12: false,
+      timeZone: welcomeTimeZone,
+    }).format(currentTime),
+  )
   const welcomeGreeting =
     hour >= 5 && hour < 12
       ? 'Good morning'
@@ -558,6 +618,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
     weekday: 'long',
     month: 'long',
     day: 'numeric',
+    timeZone: welcomeTimeZone,
   }).format(currentTime)
 
   const dailyDiscoveryItems = [
