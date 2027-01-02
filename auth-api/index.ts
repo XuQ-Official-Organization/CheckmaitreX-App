@@ -497,20 +497,6 @@ app.use('*', async (c, next) => {
 // Health check
 app.get('/health', (c) => c.json({ status: 'ok', timestamp: new Date().toISOString() }))
 
-// Debug: Get verification token for testing
-app.get('/debug/verify-token/:email', async (c) => {
-  try {
-    const email = c.req.param('email').toLowerCase()
-    const result = await pool.query(
-      `SELECT value, "expiresAt" FROM verification WHERE identifier = $1 AND "expiresAt" > NOW() ORDER BY "createdAt" DESC LIMIT 1`,
-      [email]
-    )
-    return c.json({ token: result.rows[0]?.value, expiresAt: result.rows[0]?.expiresAt })
-  } catch (error) {
-    return c.json({ error: (error as any)?.message || String(error) }, 500)
-  }
-})
-
 // ============================================
 // AUTHENTICATION ENDPOINTS
 // ============================================
@@ -570,31 +556,6 @@ app.post('/api/v1/auth/register', validateBody(registerSchema), async (c) => {
        VALUES ($1, $2, $3, $4, NOW(), NOW())`,
       [generateId(), userId, sessionToken, expiresAt]
     )
-
-    // Try to send verification email (non-blocking)
-    try {
-      const verifyUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://checkmaitrex.vercel.app'}/auth?verify=${sessionToken}&email=${encodeURIComponent(email.toLowerCase())}`
-      const html = `
-        <!DOCTYPE html>
-        <html>
-        <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-          <div style="background: #1a1a2e; border-radius: 16px; padding: 40px; border: 1px solid #2a2a4a;">
-            <h1 style="color: #b38724; margin-top: 0;">CheckmaîtréX App</h1>
-            <h2 style="color: #fff;">Welcome to CheckmaîtréX!</h2>
-            <p style="color: #ccc;">Your account has been created and is active. You can now log in and use all features.</p>
-            <div style="text-align: center; margin: 32px 0;">
-              <a href="${verifyUrl}" style="background: linear-gradient(135deg, #b38724 0%, #d4a537 100%); color: #0a0d12; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
-                Go to Dashboard
-              </a>
-            </div>
-          </div>
-        </body>
-        </html>
-      `
-      await sendEmail(email, 'Welcome to CheckmaîtréX App', html)
-    } catch (emailError) {
-      console.error('Email send failed (non-blocking):', emailError)
-    }
 
     // Set session cookie
     c.header('Set-Cookie', `cmx_session=${sessionToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${30*24*60*60}`)
@@ -971,94 +932,6 @@ app.post('/api/v1/auth/email/verification/otp', validateBody(otpSchema), async (
     })
   } catch (error) {
     console.error('Email verification error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// Password reset
-app.post('/api/v1/auth/password/reset/request', validateBody(passwordResetRequestSchema), async (c) => {
-  try {
-    const { email } = ((c as any).validatedBody as any)
-
-    const userResult = await pool.query('SELECT id FROM "user" WHERE email = $1', [email.toLowerCase()])
-    if (userResult.rows.length === 0) {
-      return c.json({ success: true, message: 'If the account exists, a reset link has been sent' })
-    }
-
-    const resetToken = generateId()
-    const expiresAt = new Date(Date.now() + 60 * 60 * 1000) // 1 hour
-    
-    await pool.query(
-      `INSERT INTO verification (id, identifier, value, "expiresAt", "createdAt", "updatedAt")
-       VALUES ($1, $2, $3, $4, NOW(), NOW())`,
-      [resetToken, email.toLowerCase(), resetToken, expiresAt]
-    )
-
-    const resetUrl = `${process.env.NEXT_PUBLIC_APP_URL || 'https://checkmaitrex.vercel.app'}/auth?reset=${encodeURIComponent(resetToken)}&email=${encodeURIComponent(email.toLowerCase())}`
-    const html = `
-      <!DOCTYPE html>
-      <html>
-      <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
-        <div style="background: #1a1a2e; border-radius: 16px; padding: 40px; border: 1px solid #2a2a4a;">
-          <h1 style="color: #b38724; margin-top: 0;">CheckmaîtréX App</h1>
-          <h2 style="color: #fff;">Reset Your Password</h2>
-          <p style="color: #ccc;">You requested a password reset. Click the link below to set a new password.</p>
-          <div style="text-align: center; margin: 32px 0;">
-            <a href="${resetUrl}" style="background: linear-gradient(135deg, #b38724 0%, #d4a537 100%); color: #0a0d12; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block;">
-              Reset Password
-            </a>
-          </div>
-          <p style="color: #888; font-size: 14px;">Or copy this link:</p>
-          <p style="color: #b38724; word-break: break-all; font-size: 13px; background: #1a1a2e; padding: 12px; border-radius: 8px;">${resetUrl}</p>
-          <hr style="border: none; border-top: 1px solid #2a2a4a; margin: 32px 0;">
-          <p style="color: #666; font-size: 13px; margin: 0;">This link expires in 1 hour. If you didn't request this, please ignore this email.</p>
-        </div>
-      </body>
-      </html>
-    `
-    await sendEmail(email, 'Reset your CheckmaîtréX App password', html)
-
-    return c.json({ success: true, message: 'If the account exists, a reset link has been sent' })
-  } catch (error) {
-    console.error('Password reset request error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
-// Password reset confirm
-app.post('/api/v1/auth/password/reset/confirm', validateBody(passwordResetConfirmSchema), async (c) => {
-  try {
-    const { token, password } = ((c as any).validatedBody as any)
-
-    const result = await pool.query(
-      `SELECT identifier FROM verification WHERE id = $1 AND "expiresAt" > NOW()`,
-      [token]
-    )
-    if (result.rows.length === 0) {
-      return c.json({ success: false, error: 'Invalid or expired reset token', errorCode: 'INVALID_TOKEN' }, 400)
-    }
-
-    const email = result.rows[0].identifier
-    const passwordHash = await hashPassword(password)
-
-    const userResult = await pool.query('SELECT id FROM "user" WHERE email = $1', [email])
-    if (userResult.rows.length === 0) {
-      return c.json({ success: false, error: 'User not found', errorCode: 'USER_NOT_FOUND' }, 404)
-    }
-    const userId = userResult.rows[0].id
-
-    await pool.query(
-      `UPDATE account SET password = $1, "updatedAt" = NOW() WHERE "userId" = $2 AND "providerId" = 'email'`,
-      [passwordHash, userId]
-    )
-
-    await pool.query(`UPDATE session SET "expiresAt" = NOW() WHERE "userId" = $1`, [userId])
-
-    await pool.query(`DELETE FROM verification WHERE id = $1`, [token])
-
-    return c.json({ success: true, message: 'Password reset successful. Please log in with your new password.' })
-  } catch (error) {
-    console.error('Password reset confirm error:', error)
     return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
   }
 })
