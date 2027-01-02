@@ -1,11 +1,14 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, Download, Play, Trash2 } from 'lucide-react'
 import {
   repository,
   type StoredGame,
 } from '../../../shared/data/repository'
+import { fetchGamesFromAPI } from '../../../shared/data/gamesApi'
 import '../styles/OpeningsPage.css'
+
+const DATA_MODE = (import.meta.env.VITE_DATA_MODE ?? 'mock') as 'mock' | 'api' | 'unavailable'
 
 function loadGames(): StoredGame[] {
   return repository().games()
@@ -17,7 +20,29 @@ function movesPreview(pgn: string): string {
 
 function GameHistoryPage() {
   const navigate = useNavigate()
-  const [games, setGames] = useState<StoredGame[]>(loadGames)
+  const [games, setGames] = useState<StoredGame[]>([])
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    if (DATA_MODE === 'api' && !loaded) {
+      fetchGamesFromAPI().then((apiGames) => {
+        const converted: StoredGame[] = apiGames.map((g) => ({
+          id: g.id,
+          playedAt: g.date,
+          mode: g.mode,
+          result: g.result,
+          reason: g.rating,
+          pgn: g.pgn || '',
+          fen: g.fen || '',
+        }))
+        setGames(converted)
+        setLoaded(true)
+      })
+    } else if (!loaded) {
+      setGames(loadGames())
+      setLoaded(true)
+    }
+  }, [loaded])
 
   const persist = (next: StoredGame[]) => {
     setGames(next)

@@ -1,0 +1,19 @@
+name = "cmx-auth"
+main = "dist/index.js"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "production"
+BETTER_AUTH_URL = "https://checkmaitrex.vercel.app/api/v1/auth"
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "a6f73211fd1a4632b30f98bcf1369f2e"
+
+[build]
+command = "echo 'Using pre-built dist/index.js'"
+
+[alias]
+"pg" = "node:pg"
+

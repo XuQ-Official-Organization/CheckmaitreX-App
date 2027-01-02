@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { searchUsers, type SearchResultItem } from '../data/searchApi'
+const DATA_MODE = (import.meta.env.VITE_DATA_MODE ?? 'mock') as 'mock' | 'api' | 'unavailable'
 import {
   ArrowLeft,
   Search,
@@ -254,6 +256,7 @@ function SearchPage() {
   const [showFilters, setShowFilters] = useState(false)
   const [activeFilters, setActiveFilters] = useState<string[]>([])
   const [hasSearched, setHasSearched] = useState(false)
+  const [apiResults, setApiResults] = useState<SearchResultItem[]>([])
 
   const normalizedQuery = normalizeText(query)
 
@@ -268,6 +271,16 @@ function SearchPage() {
     }
   }, [recentSearches])
 
+  useEffect(() => {
+    if (DATA_MODE === 'api' && normalizedQuery && hasSearched) {
+      searchUsers(normalizedQuery).then((results) => {
+        setApiResults(results)
+      })
+    } else if (DATA_MODE !== 'api') {
+      setApiResults([])
+    }
+  }, [normalizedQuery, hasSearched, DATA_MODE])
+
   const availableFilters = useMemo(() => {
     if (activeCategory === 'All') return []
 
@@ -281,6 +294,41 @@ function SearchPage() {
   }, [activeCategory])
 
   const filteredResults = useMemo(() => {
+    if (DATA_MODE === 'api') {
+      return apiResults.filter((result) => {
+        const matchesCategory =
+          activeCategory === 'All' ||
+          result.category === activeCategory
+
+        const searchableText = [
+          result.title,
+          result.subtitle,
+          result.description,
+          result.category,
+          ...(result.tags || []),
+        ].join(' ')
+
+        const matchesQuery =
+          !normalizedQuery ||
+          matchesSearch(searchableText, normalizedQuery)
+
+        const matchesFilters =
+          activeFilters.length === 0 ||
+          activeFilters.some((filter) =>
+            (result.tags || []).some(
+              (tag: string) =>
+                normalizeText(tag) === normalizeText(filter)
+            )
+          )
+
+        return (
+          matchesCategory &&
+          matchesQuery &&
+          matchesFilters
+        )
+      })
+    }
+
     return searchResults.filter((result) => {
       const matchesCategory =
         activeCategory === 'All' ||
@@ -313,7 +361,7 @@ function SearchPage() {
         matchesFilters
       )
     })
-  }, [activeCategory, activeFilters, normalizedQuery])
+  }, [activeCategory, activeFilters, normalizedQuery, apiResults, DATA_MODE])
 
   const matchingSuggestions = useMemo(() => {
     if (!normalizedQuery) return []
@@ -387,7 +435,7 @@ function SearchPage() {
     setRecentSearches([])
   }
 
-  const handleResultClick = (result: SearchResult) => {
+  const handleResultClick = (result: SearchResult | SearchResultItem) => {
     addRecentSearch(query || result.title)
 
     if (result.destination) {

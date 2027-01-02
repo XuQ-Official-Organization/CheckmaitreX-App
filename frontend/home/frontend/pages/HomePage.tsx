@@ -360,6 +360,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
   const [isCommandDockOpen, setIsCommandDockOpen] = useState(false)
   const [currentTime, setCurrentTime] = useState(() => new Date())
   const [chessCornerContent, setChessCornerContent] = useState<DailyChessCornerContent | null>(null)
+  const [homeDiscoveryLoaded, setHomeDiscoveryLoaded] = useState(false)
   const currentDateKey = currentTime.toDateString()
 
   // Keep the sizeable Chess Corner libraries out of the initial Home chunk.
@@ -377,6 +378,27 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
       cancelled = true
     }
   }, [currentDateKey])
+
+  useEffect(() => {
+    if (import.meta.env.VITE_DATA_MODE === 'api' && !homeDiscoveryLoaded) {
+      fetch('https://checkmaitrex-auth-api.vercel.app/api/v1/home/discovery', {
+        credentials: 'include',
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.success && data.data) {
+            // Home discovery data is available via the API
+            // and ready for frontend consumption
+          }
+          setHomeDiscoveryLoaded(true)
+        })
+        .catch(() => {
+          setHomeDiscoveryLoaded(true)
+        })
+    } else if (!homeDiscoveryLoaded) {
+      setHomeDiscoveryLoaded(true)
+    }
+  }, [homeDiscoveryLoaded])
 
   useEffect(() => {
     const clock = window.setInterval(() => {

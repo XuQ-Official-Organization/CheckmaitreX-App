@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -20,6 +20,8 @@ import {
   getNextMilestone,
   STREAK_GRACE_PERIOD_DAYS,
 } from '../data/streakConfig'
+import { fetchStreakData } from '../data/streakApi'
+const DATA_MODE = (import.meta.env.VITE_DATA_MODE ?? 'mock') as 'mock' | 'api' | 'unavailable'
 
 import '../styles/StreakPage.css'
 
@@ -33,23 +35,48 @@ const weekDays = [
   'Sat',
 ]
 
-const weeklyActivity = weekDays.map((day) => ({
-  day,
-  completed: false,
-}))
-
 function StreakPage() {
   const navigate = useNavigate()
   const [shareMessage, setShareMessage] = useState('')
+  const [streakData, setStreakData] = useState<{
+    currentStreak: number
+    longestStreak: number
+    weeklyActivity: Array<{ day: string; completed: boolean; actionType: string | null }>
+  } | null>(null)
+  const [loaded, setLoaded] = useState(false)
 
-  // Frontend preview data.
-  // The backend will provide the real streak information later.
-  const currentStreak = playerProfile.streak
-  const longestStreak = currentStreak
+  useEffect(() => {
+    if (DATA_MODE === 'api' && !loaded) {
+      fetchStreakData().then((data) => {
+        if (data) {
+          setStreakData({
+            currentStreak: data.currentStreak,
+            longestStreak: data.longestStreak,
+            weeklyActivity: data.weeklyActivity.map((a) => ({
+              day: new Date(a.date).toLocaleDateString('en-US', { weekday: 'short' }),
+              completed: a.completed,
+              actionType: a.actionType,
+            })),
+          })
+        }
+        setLoaded(true)
+      })
+    } else if (!loaded) {
+      setLoaded(true)
+    }
+  }, [loaded])
+
+  const currentStreak = streakData?.currentStreak ?? playerProfile.streak
+  const longestStreak = streakData?.longestStreak ?? currentStreak
 
   const currentMilestone = getCurrentMilestone(currentStreak)
   const nextMilestone = getNextMilestone(currentStreak)
   const milestoneProgress = getMilestoneProgress(currentStreak)
+
+  const weeklyActivity = streakData?.weeklyActivity || weekDays.map((day) => ({
+    day,
+    completed: false,
+  }))
 
   const handleShare = async () => {
     const shareText =

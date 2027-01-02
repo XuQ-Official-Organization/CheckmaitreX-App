@@ -66,3 +66,4 @@ temp/
 *.sqlite3
 *.db
 .vercel
+.env*

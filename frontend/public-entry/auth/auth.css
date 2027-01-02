@@ -820,3 +820,21 @@
     transition: none !important;
   }
 }
+
+/* Spinner for verification loading state */
+.cxp-spinner {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 16px;
+  border: 3px solid rgba(179, 135, 36, 0.2);
+  border-top-color: var(--cxp-gold);
+  border-radius: 50%;
+  animation: cxp-spin 1s linear infinite;
+}
+
+@keyframes cxp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

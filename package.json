@@ -13,20 +13,28 @@
     "audit:daily-quotes": "node scripts/audit-daily-quotes.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@vercel/node": "^44.0.0",
+    "botid": "^1.5.17",
     "chess.js": "^1.4.0",
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.1",
-    "three": "^0.180.0"
+    "three": "^0.180.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.1.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.180.0",
     "@vitejs/plugin-react": "^4.3.4",
     "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
     "tailwindcss": "^4.1.0",
     "typescript": "~5.7.2",
     "vite": "^6.0.5"

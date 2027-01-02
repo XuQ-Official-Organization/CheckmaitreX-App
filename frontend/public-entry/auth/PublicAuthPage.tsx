@@ -4,6 +4,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import checkmaitrexLogo from '../../shared/assets/logos/CheckmaitreX-App-Logo.png'
 import '../public-entry.css'
 import './auth.css'
+// @ts-ignore - initBotId is exported in JS but not in TypeScript types
+import { initBotId } from 'botid/client/core'
 
 type AuthView = 'login' | 'register' | 'forgot' | 'confirmation' | 'verify-otp'
 
@@ -12,8 +14,8 @@ interface PublicAuthPageProps {
 }
 
 const RESEND_COOLDOWN_SECONDS = 30
-const API_BASE = '/api/v1/cmx'
-const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || ''
+// API base: production auth-api deployment. Override with VITE_AUTH_API_URL for local/dev.
+const API_BASE = import.meta.env.VITE_AUTH_API_URL || 'https://checkmaitrex-auth-api.vercel.app/api/v1/auth'
 const REMEMBER_KEY = 'cmx_remembered_identifier'
 
 const COUNTRIES = [
@@ -306,18 +308,48 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     confirmPassword?: string
     email?: string
     countryCode?: string
-    otp?: string
     submit?: string
   }>({})
-  const [submitMessage, setSubmitMessage] = useState<string | null>(null)
   const [socialNotice, setSocialNotice] = useState<string | null>(null)
-  const [otp, setOtp] = useState('')
   const [verificationEmail, setVerificationEmail] = useState('')
   const [resendCooldown, setResendCooldown] = useState(0)
-  const [turnstileToken, setTurnstileToken] = useState('')
-  const [turnstileStatus, setTurnstileStatus] = useState<'idle' | 'success' | 'error'>('idle')
   const [submitting, setSubmitting] = useState(false)
-  const turnstileRef = useRef<HTMLDivElement>(null)
+  const [verifying, setVerifying] = useState(false)
+
+  // Handle verification link from email (auto-verify on mount)
+  useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    const token = params.get('verify')
+    const email = params.get('email')
+    
+    if (token && email) {
+      setVerifying(true)
+      setVerificationEmail(email)
+      setView('verify-otp')
+      
+      // Auto-verify using the token from the link
+      const verifyWithToken = async () => {
+        try {
+          const { res, data } = await postJson('/email/verification/otp', {
+            email: email,
+            code: token,
+          })
+          if (res.ok && data.success) {
+            // Auto-login successful
+            navigate('/home')
+            return
+          }
+          // If auto-verify fails, show error and let user try manually
+          setErrors({ submit: 'Verification link expired or invalid. Please request a new one.' })
+        } catch {
+          setErrors({ submit: 'Network error. Please try again.' })
+        } finally {
+          setVerifying(false)
+        }
+      }
+      verifyWithToken()
+    }
+  }, [location.search, navigate])
 
   useEffect(() => {
     if (resendCooldown <= 0) return
@@ -340,129 +372,23 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     }
   }, [])
 
-  // Load Turnstile script
+  // Initialize Vercel BotID client
   useEffect(() => {
-    if (!document.querySelector('script[src*="turnstile"]')) {
-      const script = document.createElement('script')
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
-      script.async = true
-      script.defer = true
-      document.head.appendChild(script)
-    }
+    initBotId({
+      protect: [
+        { path: '/api/v1/auth/register', method: 'POST' },
+        { path: '/api/v1/auth/login', method: 'POST' },
+        { path: '/api/v1/auth/email/verification/resend', method: 'POST' },
+        { path: '/api/v1/auth/password/reset/request', method: 'POST' },
+      ],
+    })
   }, [])
-
-  const needsTurnstile = view === 'login' || view === 'register' || view === 'forgot'
-
-  // Close the custom country picker on outside click
-  useEffect(() => {
-    if (!countryOpen) return
-    function onPointerDown(event: MouseEvent) {
-      if (countryRef.current && !countryRef.current.contains(event.target as Node)) {
-        setCountryOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', onPointerDown)
-    return () => document.removeEventListener('mousedown', onPointerDown)
-  }, [countryOpen])
-
-  const [turnstileScriptReady, setTurnstileScriptReady] = useState(false)
-  const turnstileWidgetId = useRef<number | null>(null)
-  const turnstileRendered = useRef(false)
-
-  // Load Turnstile script with onload handler so we know exactly when it's ready
-  useEffect(() => {
-    const existing = document.querySelector('script[src*="turnstile"]')
-    if (existing) {
-      setTurnstileScriptReady(true)
-      return
-    }
-    const script = document.createElement('script')
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
-    script.async = true
-    script.defer = true
-    script.onload = () => setTurnstileScriptReady(true)
-    script.onerror = () => setTurnstileScriptReady(false)
-    document.head.appendChild(script)
-    return () => {
-      // Do not remove the script on unmount; it may be shared
-    }
-  }, [])
-
-  // Render Turnstile widget — render once per view, reset token on view change
-  useEffect(() => {
-    if (!needsTurnstile || !turnstileRef.current || !turnstileScriptReady) return
-
-    // Clean up previous widget before rendering a new one (different view = different action)
-    if (turnstileWidgetId.current !== null && (window as any).turnstile) {
-      try {
-        ;(window as any).turnstile.remove(turnstileWidgetId.current)
-      } catch {
-        /* noop */
-      }
-      turnstileWidgetId.current = null
-    }
-    turnstileRendered.current = false
-    turnstileRef.current.innerHTML = ''
-
-    const tryRender = () => {
-      if (!(window as any).turnstile) {
-        setTimeout(tryRender, 200)
-        return
-      }
-      if (turnstileRendered.current) return
-      const id = (window as any).turnstile.render(turnstileRef.current, {
-        sitekey: TURNSTILE_SITE_KEY,
-        theme: 'dark',
-        callback: (token: string) => {
-          setTurnstileToken(token)
-          setTurnstileStatus('success')
-        },
-        'error-callback': () => {
-          setTurnstileStatus('error')
-          setTurnstileToken('')
-        },
-        'expired-callback': () => {
-          setTurnstileStatus('error')
-          setTurnstileToken('')
-        },
-      })
-      turnstileWidgetId.current = id
-      turnstileRendered.current = true
-    }
-
-    tryRender()
-
-    return () => {
-      // Cleanup widget when component unmounts or view changes
-      if (turnstileWidgetId.current !== null && (window as any).turnstile) {
-        try {
-          ;(window as any).turnstile.remove(turnstileWidgetId.current)
-        } catch {
-          /* noop */
-        }
-        turnstileWidgetId.current = null
-      }
-      turnstileRendered.current = false
-    }
-  }, [view, needsTurnstile, turnstileScriptReady])
-
-  function resetTurnstile() {
-    if ((window as any).turnstile && turnstileRef.current) {
-      try { (window as any).turnstile.reset() } catch { /* noop */ }
-    }
-    setTurnstileToken('')
-    setTurnstileStatus('idle')
-  }
 
   function switchView(next: AuthView) {
     setView(next)
     setErrors({})
-    setSubmitMessage(null)
     setSocialNotice(null)
     setCountryOpen(false)
-    setTurnstileToken('')
-    setTurnstileStatus('idle')
-    setOtp('')
   }
 
   function validateLogin(): boolean {
@@ -547,7 +473,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
       setErrors({ submit: 'Please verify your email/OTP before signing in.' })
       if (identifier.includes('@')) {
         setVerificationEmail(identifier.trim())
-        setOtp('')
         setView('verify-otp')
       }
     } else if (data?.errorCode === 'ACCOUNT_SUSPENDED') {
@@ -557,24 +482,17 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
     } else {
       setErrors({ submit: data?.error || fallback })
     }
-    resetTurnstile()
   }
 
   async function handleLoginSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setErrors({})
-    setSubmitMessage(null)
     if (!validateLogin()) return
-    if (!turnstileToken) {
-      setErrors({ submit: 'Please complete the security verification.' })
-      return
-    }
     setSubmitting(true)
     try {
       const { res, data } = await postJson('/login', {
         identifier: identifier.trim(),
         password,
-        turnstileToken,
       })
       if (!res.ok || !data.success) {
         applyApiError(data, 'Sign in failed. Please try again.')
@@ -595,12 +513,7 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   async function handleRegisterSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setErrors({})
-    setSubmitMessage(null)
     if (!validateRegister()) return
-    if (!turnstileToken) {
-      setErrors({ submit: 'Please complete the security verification.' })
-      return
-    }
     setSubmitting(true)
     try {
       const { res, data } = await postJson('/register', {
@@ -608,7 +521,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         username: username.trim(),
         password,
         countryCode,
-        turnstileToken,
       })
       if (!res.ok || !data.success) {
         applyApiError(data, 'Registration failed. Please try again.')
@@ -616,12 +528,9 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         return
       }
       setVerificationEmail(email.trim())
-      setOtp('')
       setView('verify-otp')
       setResendCooldown(RESEND_COOLDOWN_SECONDS)
       setConfirmPassword('')
-      setTurnstileToken('')
-      setTurnstileStatus('idle')
     } catch {
       setErrors({ submit: 'Network error. Please try again.' })
     } finally {
@@ -632,15 +541,10 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   async function handleForgotSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!validateEmail()) return
-    if (!turnstileToken) {
-      setErrors({ submit: 'Please complete the security verification.' })
-      return
-    }
     setSubmitting(true)
     try {
       const { res, data } = await postJson('/password/reset/request', {
         email: email.trim(),
-        turnstileToken,
       })
       if (!res.ok || !data.success) {
         applyApiError(data, 'Failed to send reset link.')
@@ -649,54 +553,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
       }
       setView('confirmation')
       setResendCooldown(RESEND_COOLDOWN_SECONDS)
-      setSubmitMessage(null)
-      setTurnstileToken('')
-      setTurnstileStatus('idle')
-    } catch {
-      setErrors({ submit: 'Network error. Please try again.' })
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
-  async function handleOtpSubmit(event: React.FormEvent) {
-    event.preventDefault()
-    setErrors({})
-    setSubmitMessage(null)
-    if (!verificationEmail) {
-      setErrors({ submit: 'Enter your email address first.' })
-      return
-    }
-    if (!/^\d{6}$/.test(otp)) {
-      setErrors({ otp: 'Enter the 6-digit code.' })
-      return
-    }
-    setSubmitting(true)
-    try {
-      const { res, data } = await postJson('/email/verification/otp', {
-        email: verificationEmail,
-        code: otp,
-      })
-      if (!res.ok || !data.success) {
-        applyApiError(data, 'Could not verify the code.')
-        setSubmitting(false)
-        return
-      }
-
-      setOtp('')
-      const sessionRes = await fetch(`${API_BASE}/session`, { credentials: 'include' })
-      const sessionData = await sessionRes.json().catch(() => ({}))
-      if (sessionRes.ok && sessionData.success) {
-        navigate('/home')
-        return
-      }
-
-      // Sign-up may not have issued a usable session; fall back to login with
-      // the credentials still in memory.
-      setView('login')
-      setIdentifier(verificationEmail)
-      setEmail(verificationEmail)
-      setErrors({ submit: 'Email verified. Please log in.' })
     } catch {
       setErrors({ submit: 'Network error. Please try again.' })
     } finally {
@@ -716,11 +572,9 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
         email: verificationEmail,
       })
       if (!res.ok || !data.success) {
-        applyApiError(data, 'Failed to resend verification code.')
+        applyApiError(data, 'Failed to resend verification link.')
         return
       }
-      setSubmitMessage('New code sent.')
-      setOtp('')
       setResendCooldown(RESEND_COOLDOWN_SECONDS)
     } catch {
       setErrors({ submit: 'Network error. Please try again.' })
@@ -737,17 +591,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
   function backToLogin() {
     switchView('login')
     setPassword('')
-  }
-
-  function renderTurnstile() {
-    return (
-      <div className="cxp-ts-wrap">
-        <div className="cxp-turnstile-slot" ref={turnstileRef} aria-label="Cloudflare Turnstile verification area" />
-        {turnstileStatus === 'error' && (
-          <p className="cxp-field-error" role="alert">Verification failed. Please refresh and try again.</p>
-        )}
-      </div>
-    )
   }
 
   function fieldError(id: string, message?: string) {
@@ -865,8 +708,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                   Forgot password?
                 </button>
               </div>
-
-              {renderTurnstile()}
 
               <button type="submit" className="cxp-auth-submit" disabled={submitting}>
                 <span>{submitting ? 'Logging in…' : 'Log In'}</span>
@@ -1059,8 +900,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                 {fieldError('cxp-country-error', errors.countryCode)}
               </div>
 
-              {renderTurnstile()}
-
               <button type="submit" className="cxp-auth-submit" disabled={submitting}>
                 <span>{submitting ? 'Creating account…' : 'Sign Up'}</span>
                 <ArrowRight size={20} aria-hidden="true" />
@@ -1108,8 +947,6 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
                 {fieldError('cxp-recovery-email-error', errors.email)}
               </div>
 
-              {renderTurnstile()}
-
               <button type="submit" className="cxp-auth-submit" disabled={submitting}>
                 <span>{submitting ? 'Sending…' : 'Send Reset Link'}</span>
                 <ArrowRight size={20} aria-hidden="true" />
@@ -1151,74 +988,67 @@ export default function PublicAuthPage({ mode: _mode }: PublicAuthPageProps) {
           )}
 
           {view === 'verify-otp' && (
-            <form className="cxp-auth-form" onSubmit={handleOtpSubmit} noValidate>
-              <div className="cxp-auth-head">
-                <h1 className="cxp-auth-title">Verify Your Email</h1>
-                <p className="cxp-auth-subtitle">
-                  Enter the 6-digit code we sent to {verificationEmail || 'your email'}.
-                  The code expires in 10 minutes.
-                </p>
-              </div>
-
-              <div className="cxp-di-field">
-                <label className="cxp-sr-only" htmlFor="cxp-otp">Verification code</label>
-                <div className={`cxp-di ${errors.otp ? 'is-error' : ''}`}>
-                  <ShieldCheck size={20} aria-hidden="true" className="cxp-di-icon" />
-                  <input
-                    id="cxp-otp"
-                    className="cxp-di-input cxp-otp-input"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    placeholder="123456"
-                    maxLength={6}
-                    value={otp}
-                    onChange={(event) => setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))}
-                    aria-label="6-digit verification code"
-                    aria-invalid={Boolean(errors.otp)}
-                    aria-describedby={errors.otp ? 'cxp-otp-error' : undefined}
-                    disabled={submitting}
-                  />
+            <div className="cxp-auth-form">
+              {verifying ? (
+                <div className="cxp-auth-head">
+                  <div className="cxp-spinner" aria-label="Verifying..." />
+                  <p className="cxp-auth-subtitle">Verifying your email...</p>
                 </div>
-                {fieldError('cxp-otp-error', errors.otp)}
-              </div>
+              ) : (
+                <>
+                  <div className="cxp-auth-head">
+                    <h1 className="cxp-auth-title">Verify Your Email</h1>
+                    <p className="cxp-auth-subtitle">
+                      We&apos;ve sent a verification link to <strong>{verificationEmail || 'your email'}</strong>.
+                      <br />Click the link in the email to verify your account.
+                      <br />The link expires in 24 hours.
+                    </p>
+                  </div>
 
-              {errors.submit && (
-                <p className="cxp-submit-error" role="alert">{errors.submit}</p>
+                  <div className="cxp-di-field">
+                    <Mail size={20} aria-hidden="true" className="cxp-di-icon" />
+                    <div className="cxp-di cxp-di--readonly">
+                      <input
+                        type="email"
+                        className="cxp-di-input"
+                        value={verificationEmail || 'your email'}
+                        readOnly
+                        aria-label="Verification email"
+                      />
+                    </div>
+                  </div>
+
+                  {errors.submit && (
+                    <p className="cxp-submit-error" role="alert">{errors.submit}</p>
+                  )}
+
+                  <div className="cxp-auth-actions">
+                    <button
+                      type="button"
+                      className="cxp-auth-submit"
+                      onClick={handleResendOtp}
+                      disabled={submitting || resendCooldown > 0}
+                    >
+                      <span>
+                        {resendCooldown > 0 ? `Resend available in ${resendCooldown}s` : 'Resend Verification Link'}
+                      </span>
+                      <ArrowRight size={20} aria-hidden="true" />
+                    </button>
+
+                    <button type="button" className="cxp-btn-ghost" onClick={backToLogin}>
+                      Back to Login
+                    </button>
+                  </div>
+                </>
               )}
-              {submitMessage && (
-                <p className="cxp-inline-note" role="status">{submitMessage}</p>
-              )}
-
-              <button type="submit" className="cxp-auth-submit" disabled={submitting}>
-                <span>{submitting ? 'Verifying…' : 'Verify & Continue'}</span>
-                <ArrowRight size={20} aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                className="cxp-btn-ghost"
-                onClick={handleResendOtp}
-                disabled={submitting || resendCooldown > 0}
-              >
-                <span>
-                  {resendCooldown > 0 ? `Resend available in ${resendCooldown}s` : 'Resend Code'}
-                </span>
-              </button>
-
-              <button type="button" className="cxp-btn-ghost" onClick={backToLogin}>
-                Back to Login
-              </button>
-            </form>
+            </div>
           )}
         </div>
 
         <p className="cxp-auth-footnote">
-          <ShieldCheck size={14} aria-hidden="true" /> Secured with Cloudflare Turnstile
+          <ShieldCheck size={14} aria-hidden="true" /> Secured with Vercel BotID
         </p>
       </div>
     </div>
   )
-}
-// trigger rebuild
-console.log('build trigger:', Date.now());
+}// force rebuild Fri Jan  1 12:53:37 PM UTC 2027

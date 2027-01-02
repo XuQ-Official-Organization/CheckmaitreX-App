@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   Bell,
@@ -17,22 +17,53 @@ import {
   markNotificationRead,
   markAllNotificationsRead,
   partitionNotifications,
+  fetchNotificationsFromAPI,
+  markNotificationReadFromAPI,
 } from '../data/notificationsRepository'
 
 function NotificationsPage() {
   const navigate = useNavigate()
-  const [notifications, setNotifications] = useState(initialNotifications)
+  const [notifications, setNotifications] = useState<NotificationItem[]>([])
   const [selected, setSelected] = useState<NotificationItem | null>(null)
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    if (DATA_MODE === 'api' && !loaded) {
+      fetchNotificationsFromAPI().then((items) => {
+        setNotifications(items)
+        setLoaded(true)
+      })
+    } else if (!loaded) {
+      setNotifications(initialNotifications)
+      setLoaded(true)
+    }
+  }, [loaded])
 
   const unreadCount = getUnreadCount(notifications)
 
   const openNotification = (item: NotificationItem) => {
-    setNotifications((current) => markNotificationRead(current, item.id))
+    if (DATA_MODE === 'api') {
+      markNotificationReadFromAPI(item.id).then(() => {
+        setNotifications((current) =>
+          current.map((i) => (i.id === item.id ? { ...i, read: true } : i))
+        )
+      })
+    } else {
+      setNotifications((current) => markNotificationRead(current, item.id))
+    }
     setSelected({ ...item, read: true })
   }
 
   const markAllAsRead = () => {
-    setNotifications((current) => markAllNotificationsRead(current))
+    if (DATA_MODE === 'api') {
+      markNotificationReadFromAPI('all').then(() => {
+        setNotifications((current) =>
+          current.map((i) => ({ ...i, read: true }))
+        )
+      })
+    } else {
+      setNotifications((current) => markAllNotificationsRead(current))
+    }
   }
 
   const {
