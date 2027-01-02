@@ -25,7 +25,7 @@ Branch: `main`, up to date with `origin/main`. No uncommitted changes at baselin
 | Backend | Folder | Owner | Purpose | Status |
 |---------|--------|-------|---------|--------|
 | **cmx-auth** | `auth-api/` | `mycmx.id@gmail.com` | Account-related only | ✅ Deployed to Vercel |
-| **chess-world-today** | `chess-world-today/` | `checkmaitrex.app@gmail.com` | Content/media only | ✅ Deployed to Vercel |
+| **chess-world-today** | `chess-world-today/` | `checkmaitrex.app@gmail.com` | Content/media only | ✅ Code ready, awaiting deploy |
 
 ### auth-api (cmx-auth) — 1145 lines, 14 routes
 - Register, login, session, logout, email verification, profile, password change, health
@@ -33,17 +33,20 @@ Branch: `main`, up to date with `origin/main`. No uncommitted changes at baselin
 - Deployed to Vercel as `checkmaitrex-auth-api`
 
 ### chess-world-today — Content backend
-- Deployed to Vercel at `https://chess-world-today.vercel.app`
+- Deployed to Vercel at `https://chess-world-today.vercel.app` (pending redeploy after cron addition)
 - `GET /api/v1/news/media-posts` — Multi-source chess news aggregator
   - **YouTube Data API v3**: 3 recent videos from @checkmaitrexmedia
-  - **Multi-source RSS**: 7 sources with RSS feeds (TWIC, ChessBase, Chess.com, Chessdom, ChessBase India, FIDE, Lichess blog)
+  - **Multi-source RSS**: 7 sources with RSS feeds (TWIC, ChessBase, Chess.com, Chessdom, ChessBase India, FIDE, Lichess)
   - **50 total sources configured** from research report (sources without RSS are configured but return empty until scraping added)
   - RSS parsing without external dependencies
   - Deduplication by source_url
   - Stores to Neon `news` table
   - Mixes YouTube videos + text posts in single endpoint (top 6)
   - 30-minute cache with fallback on error
+- `GET /api/v1/news/refresh` — Cron endpoint, force-fetches fresh content
+- **Cron job**: `0 */30 * * *` (every 30 minutes) via Vercel Cron
 - `YOUTUBE_API_KEY` set in Vercel production env vars (user-provided, not in git)
+- `DATABASE_URL` set in Vercel production env vars
 
 ### Frontend (HomePage.tsx)
 - `featuredChessNews` fetches from `/api/v1/news/media-posts`
@@ -54,10 +57,8 @@ Branch: `main`, up to date with `origin/main`. No uncommitted changes at baselin
 - Falls back to empty state if API is down
 
 ### Neon Database
-- Project: `blue-thunder-12081740` (name: `cmx-auth`)
-- Owner: `mycmx.id@gmail.com`
-- Branch: `br-square-breeze-bm4fe4hd` (default, main)
-- Contains both auth tables and content tables (news, videos, etc.) in `public` schema
+- **cmx-auth**: `blue-thunder-12081740`, branch `br-square-breeze-bm4fe4hd`, owner `mycmx.id@gmail.com`
+- **checkmaitrex-app-database**: `billowing-river-96128620`, branch `br-late-tree-bs4jrq0w`, owner `checkmaitrex.app@gmail.com`
 
 ### Verification evidence
 

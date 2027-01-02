@@ -805,4 +805,32 @@ app.get(
   }
 )
 
+// Cron endpoint - called every 30 minutes by Vercel Cron
+// Force-fetches fresh content regardless of cache
+app.get(
+  '/api/v1/news/refresh',
+  async (c) => {
+    try {
+      const posts = await fetchAllPosts()
+      cache = { data: posts, timestamp: Date.now() }
+      return c.json({
+        success: true,
+        data: { posts },
+        count: posts.length,
+        refreshedAt: new Date().toISOString(),
+      })
+    } catch (error) {
+      console.error('Refresh error:', error)
+      return c.json(
+        {
+          success: false,
+          error: (error as any)?.message || String(error),
+          errorCode: 'SERVER_ERROR',
+        },
+        500
+      )
+    }
+  }
+)
+
 export default app

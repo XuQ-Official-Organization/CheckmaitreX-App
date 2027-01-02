@@ -5,5 +5,11 @@
       "main": true
     }
   },
-  "framework": "node"
+  "framework": "node",
+  "crons": [
+    {
+      "path": "/api/v1/news/refresh",
+      "schedule": "0 */30 * * *"
+    }
+  ]
 }
