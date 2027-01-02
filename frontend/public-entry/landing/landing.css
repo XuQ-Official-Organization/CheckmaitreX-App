@@ -11,7 +11,6 @@
 
 .cxp-landing {
   position: relative;
-  min-height: 100vh;
   min-height: 100dvh;
   overflow-x: clip;
   background: #101214;
@@ -3607,4 +3606,53 @@
   background: none;
   -webkit-background-clip: initial;
   background-clip: initial;
+}
+
+/* -------------------------
+   BUTTON BASE (shared with public-entry.css)
+   Defined here so landing page buttons render correctly
+   without importing public-entry.css.
+------------------------- */
+
+.cxp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 24px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.3s var(--cxp-ease),
+    background-color 0.3s var(--cxp-ease),
+    color 0.3s var(--cxp-ease),
+    box-shadow 0.3s var(--cxp-ease);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cxp-btn svg {
+  flex-shrink: 0;
+}
+
+.cxp-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }

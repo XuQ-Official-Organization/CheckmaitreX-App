@@ -61,7 +61,7 @@ const mediaCards = [
   { title: 'Opening Files', meta: 'Study series · preview', piece: 'bishop' as PieceKind, tone: 'ivory' as const },
   { title: 'Endgame Lab', meta: 'Technique series · preview', piece: 'rook' as const, tone: 'gold' as const },
   { title: 'Rising Talents', meta: 'Player stories · preview', piece: 'knight' as const, tone: 'gold' as const },
-  { title: 'Chess Culture', meta: 'Documentary · preview', piece: 'pawns' as const, tone: 'ivory' as const },
+  { title: 'Chess Culture', meta: 'Documentary · preview', piece: 'pawn' as const, tone: 'ivory' as const },
 ]
 
 const tickerItems = [
@@ -144,14 +144,7 @@ export default function WatchSection() {
                 <article key={card.title} className="cxp-watch-card cxp-glass" data-motion="watch-card">
                   <div className="cxp-watch-card-art" aria-hidden="true">
                     <span className="cxp-watch-card-pattern" />
-                    {card.piece === 'pawns' ? (
-                      <span className="cxp-watch-card-pawns">
-                        <ChessPiece kind="pawn" tone={card.tone} />
-                        <ChessPiece kind="pawn" tone={card.tone} />
-                      </span>
-                    ) : (
-                      <ChessPiece kind={card.piece} tone={card.tone} />
-                    )}
+                    <ChessPiece kind={card.piece} tone={card.tone} />
                   </div>
                   <div className="cxp-watch-card-copy">
                     <strong>{card.title}</strong>

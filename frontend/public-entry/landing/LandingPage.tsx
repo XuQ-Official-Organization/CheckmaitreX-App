@@ -14,7 +14,7 @@ import MaitronXSection from './sections/MaitronXSection.tsx'
 import FinalCtaSection from './sections/FinalCtaSection.tsx'
 import LandingFooter from './sections/LandingFooter.tsx'
 import { NAV_LINKS } from './landingData.ts'
-import { useAuth } from '../../shared/features/auth/frontend/AuthProvider.tsx'
+import { useAuth } from '../../shared/features/auth/frontend/AuthProvider'
 import './landing.css'
 
 /**

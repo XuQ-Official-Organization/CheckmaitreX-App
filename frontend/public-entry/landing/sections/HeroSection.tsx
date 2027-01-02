@@ -21,7 +21,7 @@ export default function HeroSection() {
             CHECKMAÎTRÉX APP · THE CHESS ECOSYSTEM
           </p>
 
-          <h1 id="cxp-hero-title" className="cxp-hero-title" aria-label="Every move. One universe.">
+          <h1 id="cxp-hero-title" className="cxp-hero-title">
             <span className="cxp-hero-title-line" data-motion="hero-title-line-1" aria-hidden="true">
               Every move.
             </span>
