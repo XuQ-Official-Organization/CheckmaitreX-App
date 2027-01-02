@@ -2,7 +2,7 @@
 
 ## Reconciled state (verified against files + build + git)
 
-Last commit: `3d241cb feat: connect HomePage Chess World Today to chess-world-today API`
+Last commit: `5bdc022 feat: multi-source chess news aggregation (RSS + YouTube)`
 Branch: `main`, up to date with `origin/main`. No uncommitted changes at baseline.
 
 ### Completed commits (all pushed to main)
@@ -18,6 +18,7 @@ Branch: `main`, up to date with `origin/main`. No uncommitted changes at baselin
 9. `f0066c0 refactor: auth-api is account-related only (cmx-auth)`
 10. `e207303 feat: chess-world-today YouTube Data API v3 integration`
 11. `3d241cb feat: connect HomePage Chess World Today to chess-world-today API`
+12. `5bdc022 feat: multi-source chess news aggregation (RSS + YouTube)`
 
 ### Backend architecture (organized, no halo-halo)
 
@@ -33,18 +34,23 @@ Branch: `main`, up to date with `origin/main`. No uncommitted changes at baselin
 
 ### chess-world-today — Content backend
 - Deployed to Vercel at `https://chess-world-today.vercel.app`
-- `GET /api/v1/news/media-posts` — YouTube Data API v3
-  - Resolves channel ID from handle `@checkmaitrexmedia`
-  - Fetches 3 most recent videos with title, description, thumbnail, publishedAt
-  - 30-minute cache (delay mechanism)
-  - Fallback to cached data on fetch failure
+- `GET /api/v1/news/media-posts` — Multi-source chess news aggregator
+  - **YouTube Data API v3**: 3 recent videos from @checkmaitrexmedia
+  - **Multi-source RSS**: 7 chess news sources (TWIC, ChessBase, Chess.com, Chessdom, ChessBase India, FIDE, Lichess)
+  - RSS parsing without external dependencies
+  - Deduplication by source_url
+  - Stores to Neon `news` table
+  - Mixes YouTube videos + text posts in single endpoint (top 6)
+  - 30-minute cache with fallback on error
 - `YOUTUBE_API_KEY` set in Vercel production env vars (user-provided, not in git)
 
 ### Frontend (HomePage.tsx)
 - `featuredChessNews` fetches from `/api/v1/news/media-posts`
 - Vercel rewrite: `/api/v1/news/:path*` → `https://chess-world-today.vercel.app/api/v1/news/:path*`
 - CSP connect-src includes `https://chess-world-today.vercel.app`
-- Falls back to mock data if API is down
+- Mixed cards: YouTube videos (play icon) + text posts (newspaper icon)
+- Click card opens source URL in new tab
+- Falls back to empty state if API is down
 
 ### Neon Database
 - Project: `blue-thunder-12081740` (name: `cmx-auth`)
@@ -66,12 +72,13 @@ Branch: `main`, up to date with `origin/main`. No uncommitted changes at baselin
 - Set in chess-world-today Vercel production env vars
 - NOT committed to git
 
-### Dev Session Bypass (habang naghintay sa Vercel quota reset / for testing):
+### Dev Session Bypass (for testing):
 - URL: `http://localhost:4174/?dev-session=1`
 - O console: `localStorage.setItem('cmx_dev_session', '1')` then reload
 - Pwede nang makapasok sa `/home`, `/more`, `/profile` nang walang sign-in modal
 
 ### Next Steps (Optional)
-- The system is fully functional. Chess World Today cards on HomePage will now show real YouTube videos from CheckmaîtréX Media channel.
-- Can optionally migrate content tables (news, videos, etc.) to a separate Neon project owned by `checkmaitrex.app@gmail.com` for complete separation.
+- The system is fully operational. Chess World Today cards on HomePage now show real YouTube videos + multi-source chess news.
+- Can optionally migrate content tables to a separate Neon project owned by `checkmaitrex.app@gmail.com` for complete database separation.
+- Can add more RSS sources to `CHESS_NEWS_SOURCES` array in chess-world-today/index.ts.
 - Can add more social platforms (X, Instagram, etc.) to chess-world-today backend later.
