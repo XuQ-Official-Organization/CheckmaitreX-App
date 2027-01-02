@@ -519,7 +519,7 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
 
   useEffect(() => {
     const interval = window.setInterval(() => {
-      setDailyDiscoveryIndex((prev) => (prev + 1) % 12)
+      setDailyDiscoveryIndex((prev) => (prev + 1) % DAILY_DISCOVERY_ITEMS.length)
     }, 4000)
     return () => window.clearInterval(interval)
   }, [])
@@ -878,6 +878,11 @@ function useAutoHorizontalScroll(ref: React.RefObject<HTMLDivElement | null>, sp
           setNewsIndex(nextIndex)
         }}
       >
+        {featuredChessNews.length === 0 && (
+          <div className="cx-news-empty" style={{ padding: 40, textAlign: 'center', color: 'var(--cx-muted)' }}>
+            <p>No chess news available yet. Check back soon!</p>
+          </div>
+        )}
         {featuredChessNews.map((story, index) => {
           const isVideo = story.platform === 'youtube'
           return (
