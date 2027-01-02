@@ -41,7 +41,7 @@ const footerColumns = [
 
 const footerLinkCount = footerColumns.reduce(
   (total, column) => total + column.links.length,
-  1,
+  0,
 )
 
 export default function LandingFooter() {

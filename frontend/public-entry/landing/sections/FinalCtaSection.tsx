@@ -52,7 +52,7 @@ export default function FinalCtaSection() {
         </div>
 
         <p className="cxp-final-note" data-motion="cta-note">
-          Account creation and sign-in are now connected.
+          Account and platform services are being finalized in this build.
         </p>
 
         <span className="cxp-final-rule" data-motion="cta-rule" aria-hidden="true" />
