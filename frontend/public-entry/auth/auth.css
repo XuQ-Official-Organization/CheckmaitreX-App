@@ -86,18 +86,21 @@
 .cxp-auth-mark {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
+  overflow: hidden;
   border: 1px solid rgba(179, 135, 36, 0.55);
-  border-radius: 50%;
-  background: rgba(8, 10, 13, 0.95);
+  border-radius: 14px;
+  background: radial-gradient(circle at 35% 30%, rgba(179, 135, 36, 0.24), rgba(8, 10, 13, 0.92) 70%);
+  box-shadow: 0 0 16px rgba(179, 135, 36, 0.22);
 }
 
 .cxp-auth-mark img {
-  width: 72%;
-  height: 72%;
+  width: 82%;
+  height: 82%;
   object-fit: contain;
+  border-radius: 10px;
 }
 
 .cxp-auth-brand small {
