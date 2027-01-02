@@ -2711,28 +2711,4 @@ app.get('/api/v1/highlights', optionalAuth, validateQuery(z.object({
   }
 })
 
-app.get('/api/v1/news/featured', optionalAuth, validateQuery(z.object({
-  limit: z.string().optional(),
-})), async (c) => {
-  try {
-    const { limit } = (c as any).validatedQuery
-    const limitNum = limit ? parseInt(limit, 10) : 10
-
-    const result = await pool.query(`
-      SELECT * FROM news
-      WHERE featured = TRUE
-      ORDER BY published_at DESC
-      LIMIT $1
-    `, [limitNum])
-
-    return c.json({
-      success: true,
-      data: { news: result.rows }
-    })
-  } catch (error) {
-    console.error('Get featured news error:', error)
-    return c.json({ success: false, error: (error as any)?.message || String(error), errorCode: 'SERVER_ERROR' }, 500)
-  }
-})
-
 export default app

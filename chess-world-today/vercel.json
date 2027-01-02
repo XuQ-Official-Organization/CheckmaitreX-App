@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm install",
+  "git": {
+    "deploymentEnabled": {
+      "main": true
+    }
+  },
+  "framework": "node"
+}

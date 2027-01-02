@@ -1,0 +1,16 @@
+{
+  "name": "chess-world-today",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc --outDir dist --target ES2020 --module ES2020 --moduleResolution node --esModuleInterop --strict --skipLibCheck index.ts"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "hono": "^4.0.0",
+    "typescript": "^5.7.2",
+    "zod": "^4.6.7"
+  }
+}
